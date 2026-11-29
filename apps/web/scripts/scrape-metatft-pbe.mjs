@@ -5,8 +5,8 @@
 //   1. merges the Vietnamese names/descriptions into packages/shared/data/set19.json, next to the
 //      fields `scrape-set-update.mjs` writes — run that one first, this one last, because it
 //      overrides the set-18 guesses with set-19 text;
-//   2. writes packages/shared/data/set19-comps.json from the PBE comp clusters, and downloads the
-//      item art those comps use to public/tft/set19/items.
+//   2. writes packages/shared/data/set19-comps.json from the PBE comp clusters, enriches matched
+//      comps with public TFT Academy Set 19 augments/tips/stages, and downloads the art they use.
 //
 // Run from apps/web: node scripts/scrape-metatft-pbe.mjs
 
@@ -20,7 +20,11 @@ const COMPS = join(APP, '../../packages/shared/data/set19-comps.json');
 const ITEM_DIR = join(APP, 'public/tft/set19/items');
 const LOOKUP = (locale) => `https://data.metatft.com/lookups/TFTSet19_latest_${locale}.json`;
 const API = 'https://api-hc.metatft.com/tft-comps-api';
+const ACADEMY_API = 'https://tftacademy.com/api/tierlist/comps?set=19';
+const ACADEMY_PAGE = 'https://tftacademy.com/tierlist/comps/set19';
 const CDN_ITEM = (icon) => `https://cdn.metatft.com/file/metatft/items/${icon.toLowerCase()}.png`;
+const CDN_AUGMENT = (apiName) => `https://cdn.metatft.com/file/metatft/augments/${apiName.toLowerCase()}.png`;
+const AUGMENT_DIR = join(APP, 'public/tft/set19/augments');
 // The Mystical Instrument units (Bongos, Maracas, …) are board slots, not champions, so the reveal
 // page has no art for them and the comp board would show two initials in a hex.
 const CDN_UNIT = (apiName) => `https://cdn.metatft.com/file/metatft/champions/${apiName.toLowerCase()}.png`;
@@ -63,31 +67,99 @@ function resolveDesc(desc, curveValues) {
       return format ? format(picked) : String(Math.round(picked * 100) / 100);
     })
     .replace(/<br\s*\/?>/gi, ' ')
+    .replace(/<\/?[A-Za-z][^>]*>|<\/>/g, '')
+    .replace(/\s+/g, ' ')
     .trim();
 }
 
 // A description that keeps a tag we cannot resolve is worse than the English one, so both are
 // rejected the same way.
 const usable = (text) => Boolean(text) && !text.includes('<') && !text.includes('\u0000');
+const norm = (value) => String(value ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
-const [vi, en, scraped] = await Promise.all([getJson(LOOKUP('vi_vn')), getJson(LOOKUP('en_us')), readFile(DATA, 'utf8').then(JSON.parse)]);
+async function mapConcurrency(items, worker, concurrency = 8) {
+  let cursor = 0;
+  await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, async () => {
+    while (cursor < items.length) {
+      const index = cursor;
+      cursor += 1;
+      await worker(items[index], index);
+    }
+  }));
+}
+
+async function download(url, target) {
+  let response;
+  let lastError;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try {
+      response = await fetch(url, { headers: UA, signal: AbortSignal.timeout(30_000) });
+      if (response.ok) break;
+      lastError = new Error(`${response.status} for ${url}`);
+    } catch (error) {
+      lastError = error;
+    }
+    if (attempt < 2) await new Promise((resolve) => setTimeout(resolve, 500 * (attempt + 1)));
+  }
+  if (!response?.ok) throw lastError;
+  await mkdir(dirname(target), { recursive: true });
+  await writeFile(target, Buffer.from(await response.arrayBuffer()));
+}
+
+const [vi, en, scraped, academy, live] = await Promise.all([
+  getJson(LOOKUP('vi_vn')),
+  getJson(LOOKUP('en_us')),
+  readFile(DATA, 'utf8').then(JSON.parse),
+  getJson(ACADEMY_API),
+  readFile(join(APP, '../../packages/shared/data/tft.json'), 'utf8').then(JSON.parse),
+]);
+const academyGuides = (academy.guides ?? []).filter((guide) => guide.isPublic && Number(guide.set) === 19);
+if (academyGuides.length < 20) throw new Error(`tftacademy returned only ${academyGuides.length} public Set 19 guides`);
 const enUnits = new Map(en.units.map((unit) => [unit.apiName, unit]));
 const enTraits = new Map(en.traits.map((trait) => [trait.apiName, trait]));
+const enUnitByIcon = new Map(en.units.map((unit) => [norm(unit.apiName), unit]));
+const enTraitByIcon = new Map(en.traits.map((trait) => [norm(trait.apiName), trait]));
 
 // MetaTFT keys units and traits by API name and ships the English name beside the localised one,
 // so every join below is a name join on `en_name`; the localised `name` can be Vietnamese even in
 // the English file (Wukong arrives as "Ngộ Không").
 const viTraitByName = new Map(vi.traits.filter((trait) => trait.en_name).map((trait) => [trait.en_name, trait]));
+const viTraitByApi = new Map(vi.traits.map((trait) => [trait.apiName, trait]));
 const viUnitByName = new Map(vi.units.map((unit) => [unit.en_name, unit]));
+const viUnitByApi = new Map(vi.units.map((unit) => [unit.apiName, unit]));
 const viAugmentByName = new Map(vi.augments.filter((augment) => augment.en_name).map((augment) => [augment.en_name, augment]));
+const viAugmentByApi = new Map(vi.augments.map((augment) => [augment.apiName, augment]));
 const viItemByApi = new Map(vi.items.map((item) => [item.apiName, item]));
+const liveItemByName = new Map((live.items ?? []).map((item) => [norm(item.name), item]));
+const augmentRarity = { Silver: 1, Gold: 2, Prismatic: 3 };
+const existingAugments = new Set(scraped.augments.map((augment) => augment.name));
+const addedAugments = [];
+for (const meta of en.augments) {
+  const name = meta.en_name ?? meta.name;
+  if (!name || existingAugments.has(name)) continue;
+  const desc = resolveDesc(meta.desc ?? '', meta.curveValues);
+  if (!usable(desc) || !augmentRarity[meta.rarity]) continue;
+  const file = `${meta.apiName.toLowerCase()}.png`;
+  scraped.augments.push({
+    apiName: meta.apiName,
+    name,
+    desc,
+    rarity: augmentRarity[meta.rarity],
+    icon: { url: CDN_AUGMENT(meta.apiName), file },
+  });
+  addedAugments.push(scraped.augments.at(-1));
+  existingAugments.add(name);
+}
 
 const keep = (meta, current) => (meta && meta !== '' ? meta : (current ?? null));
 const stats = { traitName: 0, traitDesc: 0, unitName: 0, abilityName: 0, augmentName: 0, augmentDesc: 0, fallbacks: [] };
 
 for (const trait of scraped.traits) {
-  const meta = viTraitByName.get(trait.name);
+  const iconKey = norm(trait.icon?.split('/').pop()?.replace(/\.[^.]+$/, ''));
+  const english = enTraitByIcon.get(iconKey);
+  const meta = english ? viTraitByApi.get(english.apiName) : viTraitByName.get(trait.name);
   if (!meta) continue;
+  if (english) trait.apiName = english.apiName;
   // An untranslated string in this source is the English one again, so the value the set-18 merge
   // already found (same English name, same English description) is the better fallback.
   if (meta.name !== meta.en_name) {
@@ -101,8 +173,18 @@ for (const trait of scraped.traits) {
 }
 
 for (const champion of scraped.champions) {
-  const meta = viUnitByName.get(champion.name);
+  const iconKey = norm(champion.icon?.split('/').pop()?.replace(/\.[^.]+$/, ''));
+  const english = enUnitByIcon.get(iconKey);
+  const meta = english ? viUnitByApi.get(english.apiName) : viUnitByName.get(champion.name);
   if (!meta) continue;
+  if (english) champion.apiName = english.apiName;
+  champion.unlock = english?.unlock
+    ? {
+        en: english.unlock.manual_conditions ?? '',
+        vi: meta.unlock?.manual_conditions ?? english.unlock.manual_conditions ?? '',
+        levelRequired: meta.unlock?.levelRequired ?? english.unlock.levelRequired ?? null,
+      }
+    : null;
   if (meta.name !== meta.en_name) {
     champion.nameVi = meta.name;
     stats.unitName++;
@@ -124,13 +206,17 @@ for (const champion of scraped.champions) {
 }
 
 const enAugments = new Map(en.augments.map((augment) => [augment.en_name, augment]));
+const enAugmentByApi = new Map(en.augments.map((augment) => [augment.apiName, augment]));
 // The reveal page ships tier variants under one display name ("Blind Box" at 5, 8 and 11 gold), and
 // both lookups do the same, so a name join would hand the 11-gold card the 5-gold card's Vietnamese
 // sentence. A name that spells more than one card gets no translation at all.
 const sharedNames = new Set(scraped.augments.map((augment) => augment.name).filter((name, index, names) => names.indexOf(name) !== index));
 for (const augment of scraped.augments) {
   const meta = viAugmentByName.get(augment.name);
+  if (meta) augment.apiName = meta.apiName;
   if (!meta || sharedNames.has(augment.name)) {
+    const candidates = en.augments.filter((entry) => (entry.en_name ?? entry.name) === augment.name && augmentRarity[entry.rarity] === augment.rarity);
+    if (candidates.length === 1) augment.apiName = candidates[0].apiName;
     stats.fallbacks.push(augment.name);
     continue;
   }
@@ -141,13 +227,98 @@ for (const augment of scraped.augments) {
   else if (translated) stats.fallbacks.push(augment.name);
 }
 
+const viEncounterByApi = new Map(vi.encounters.map((encounter) => [encounter.apiName, encounter]));
+scraped.items = en.items.map((item) => {
+  const localized = viItemByApi.get(item.apiName);
+  const desc = resolveDesc(item.desc ?? '', item.curveValues);
+  const viDesc = resolveDesc(localized?.desc ?? '', localized?.curveValues);
+  return {
+    apiName: item.apiName,
+    name: item.en_name ?? item.name,
+    nameVi: localized?.name && localized.name !== (item.en_name ?? item.name) ? localized.name : null,
+    desc,
+    descVi: localized?.desc && localized.desc !== item.desc && usable(viDesc) ? viDesc : null,
+    icon: item.icon ? `/tft/set19/items/${item.icon.toLowerCase()}.png` : null,
+    composition: item.composition ?? [],
+    tags: item.tags ?? [],
+  };
+});
+scraped.encounters = en.encounters.map((encounter) => {
+  const localized = viEncounterByApi.get(encounter.apiName);
+  return {
+    apiName: encounter.apiName,
+    name: encounter.en_name ?? encounter.name,
+    nameVi: localized?.name && localized.name !== (encounter.en_name ?? encounter.name) ? localized.name : null,
+    desc: resolveDesc(encounter.desc ?? '', encounter.curveValues),
+    descVi: localized?.desc && localized.desc !== encounter.desc ? resolveDesc(localized.desc, localized.curveValues) : null,
+    postSpawnDesc: encounter.postSpawnDesc ?? null,
+    icon: null,
+    tags: encounter.tags ?? [],
+  };
+});
+scraped.lookupSource = { provider: 'MetaTFT', ...en._metadata };
+
+await mkdir(AUGMENT_DIR, { recursive: true });
+for (const augment of addedAugments) {
+  const response = await fetch(augment.icon.url, { headers: UA, signal: AbortSignal.timeout(30_000) });
+  if (!response.ok) {
+    augment.icon = null;
+    continue;
+  }
+  await writeFile(join(AUGMENT_DIR, augment.icon.file), Buffer.from(await response.arrayBuffer()));
+  augment.icon = `/tft/set19/augments/${augment.icon.file}`;
+}
+
+await mkdir(ITEM_DIR, { recursive: true });
+await mapConcurrency(scraped.items, async (item) => {
+  if (!item.icon) return;
+  const target = join(ITEM_DIR, item.icon.split('/').pop());
+  const exists = await access(target).then(() => true, () => false);
+  if (exists) return;
+  try {
+    await download(`https://cdn.metatft.com/file/metatft/items/${item.icon.split('/').pop().replace(/\.png$/, '')}`, target);
+  } catch {
+    item.icon = liveItemByName.get(norm(item.name))?.icon ?? null;
+  }
+});
+
 await writeFile(DATA, `${JSON.stringify(scraped, null, 2)}\n`);
 
 // --- comps ---------------------------------------------------------------------------------------
 
-const clusterId = await getJson(`${API}/latest_cluster_id?tft_set=TFTSet19`);
-const clusterInfo = await getJson(`${API}/latest_cluster_info?tft_set=TFTSet19`);
+const [clusterId, clusterInfo, compsStats] = await Promise.all([
+  getJson(`${API}/latest_cluster_id?tft_set=TFTSet19`),
+  getJson(`${API}/latest_cluster_info?tft_set=TFTSet19`),
+  getJson(`${API}/comps_stats?tft_set=TFTSet19`),
+]);
 const clusters = clusterInfo.cluster_info.cluster_details.clusters.map((entry) => entry.Cluster);
+
+const totalGames = compsStats.results.find((r) => r.cluster === '')?.places[0] || 1;
+const statsByCluster = new Map();
+for (const r of compsStats.results) {
+  if (!r.cluster) continue;
+  let placeSum = 0;
+  let count = 0;
+  let top4 = 0;
+  let win = 0;
+  r.places.forEach((c, idx) => {
+    if (idx < 8) {
+      if (idx < 4) top4 += c;
+      if (idx === 0) win += c;
+      placeSum += (idx + 1) * c;
+      count += c;
+    }
+  });
+  const avg = count ? placeSum / count : 0;
+  statsByCluster.set(Number(r.cluster), {
+    count,
+    avg: Number(avg.toFixed(2)),
+    winRate: Number(((win / count) * 100).toFixed(1)),
+    top4Rate: Number(((top4 / count) * 100).toFixed(1)),
+    pickRate: Number(((count / totalGames) * 100).toFixed(2)),
+    places: r.places.slice(0, 8),
+  });
+}
 
 const details = [];
 for (let index = 0; index < clusters.length; index += 6) {
@@ -167,6 +338,19 @@ const itemEntry = (api) => {
     name: item.en_name ?? item.name,
     nameVi: item.name,
     icon: `/tft/set19/items/${item.icon.toLowerCase()}.png`,
+  };
+};
+const scrapedAugmentByName = new Map(scraped.augments.map((augment) => [augment.name, augment]));
+const augmentEntry = (api) => {
+  const meta = viAugmentByApi.get(api) ?? enAugmentByApi.get(api);
+  if (!meta) return null;
+  const name = meta.en_name ?? meta.name;
+  const local = scrapedAugmentByName.get(name);
+  return {
+    api,
+    name,
+    nameVi: local?.nameVi ?? (meta.name !== name ? meta.name : null),
+    icon: local?.icon ?? null,
   };
 };
 
@@ -201,7 +385,8 @@ const comps = details.map(({ results: comp }) => {
 
   // Positioning keys reuse the set-18 api name for a champion whose model carried over
   // (DA_Kobuko19 on the board, DA_18_Kobuko in `positioning`), so try the direct key then the
-  // two alias shapes. cell_1..28 is row-major over the 4x7 board; row 0 is the back line.
+  // two alias shapes. cell_1..28 in Riot engine runs back-to-front (cell 1 = backline left).
+  // MetaTFT maps engine cells to board display (row 0 = frontline at top) via 27 - ((1 + m) * 7 - g).
   const posUnits = comp.positioning?.units ?? {};
   const positionsOf = (api) => {
     const base = api.replace(/^DA_/, '').replace(/19$/, '');
@@ -215,15 +400,18 @@ const comps = details.map(({ results: comp }) => {
   const byPreference = [...units].sort((a, b) => (positionsOf(b.apiName)[0]?.count ?? 0) - (positionsOf(a.apiName)[0]?.count ?? 0));
   for (const unit of byPreference) {
     for (const pos of positionsOf(unit.apiName)) {
-      const index = Number(pos.cell.replace('cell_', '')) - 1;
-      if (taken.has(index)) continue;
-      taken.add(index);
-      placement.set(unit.apiName, { row: Math.floor(index / 7), col: index % 7 });
+      const f = Number(pos.cell.replace('cell_', ''));
+      const m = Math.floor((f - 1) / 7);
+      const g = ((f - 1) % 7) + 1;
+      const posIndex = 27 - ((1 + m) * 7 - g);
+      if (taken.has(posIndex)) continue;
+      taken.add(posIndex);
+      placement.set(unit.apiName, { row: Math.floor(posIndex / 7), col: posIndex % 7, hexCell: pos.cell });
       break;
     }
-    if (!placement.has(unit.apiName)) placement.set(unit.apiName, { row: null, col: null });
+    if (!placement.has(unit.apiName)) placement.set(unit.apiName, { row: null, col: null, hexCell: null });
   }
-  const cellOf = (api) => placement.get(api) ?? { row: null, col: null };
+  const cellOf = (api) => placement.get(api) ?? { row: null, col: null, hexCell: null };
 
   // The star level a unit is most often played at, from the tier distribution MetaTFT keeps per
   // unit. A unit with no stats (never built) gets no star plate rather than a guessed one.
@@ -231,7 +419,8 @@ const comps = details.map(({ results: comp }) => {
   const starsOf = (api) => {
     const tiers = statsByUnit.get(api)?.tiers ?? [];
     if (!tiers.length) return null;
-    return tiers.reduce((best, tier) => (tier.pcnt > best.pcnt ? tier : best)).tier;
+    const topTier = tiers.reduce((best, tier) => (tier.pcnt > best.pcnt ? tier : best)).tier;
+    return topTier >= 3 ? topTier : null;
   };
 
   // Early board: the level with the most games, then its most played unit list. Early lists name
@@ -255,6 +444,8 @@ const comps = details.map(({ results: comp }) => {
       nameVi: unit.name !== unit.en_name ? unit.name : null,
       cost: unit.cost,
       icon: championByName.get(unit.en_name)?.icon ?? null,
+      locked: Boolean(unit.unlock),
+      unlockLabel: unit.unlock?.manual_conditions ?? null,
     }));
   }
 
@@ -302,11 +493,18 @@ const comps = details.map(({ results: comp }) => {
   // carries, and they bury the breakpoints the comp actually hits.
   const active = traits.filter((trait) => trait.count >= 2);
 
+  const stat = statsByCluster.get(Number(comp.cluster));
+  const avg = stat?.avg ?? Number(comp.overall.avg.toFixed(2));
+
   return {
     id: Number(comp.cluster),
     level,
-    count: comp.overall.count,
-    avg: comp.overall.avg,
+    count: stat?.count ?? comp.overall.count,
+    avg,
+    winRate: stat?.winRate ?? null,
+    top4Rate: stat?.top4Rate ?? null,
+    pickRate: stat?.pickRate ?? null,
+    places: stat?.places ?? null,
     traits: active.length ? active : traits,
     carry: carrierList[0] ?? null,
     carriers: carrierList,
@@ -314,12 +512,19 @@ const comps = details.map(({ results: comp }) => {
     early,
     curve,
     counters,
+    augments: [],
+    augmentTypes: [],
+    tips: '',
+    stages: [],
+    academy: null,
     units: units.map((unit) => ({
       api: unit.apiName,
       name: unit.en_name,
       nameVi: unit.name !== unit.en_name ? unit.name : null,
       cost: unit.cost,
       icon: championByName.get(unit.en_name)?.icon ?? null,
+      locked: Boolean(unit.unlock),
+      unlockLabel: unit.unlock?.manual_conditions ?? null,
       ...cellOf(unit.apiName),
       stars: starsOf(unit.apiName),
       items: (buildsByUnit.get(unit.apiName)?.buildName ?? []).map(itemEntry).filter(Boolean),
@@ -327,7 +532,54 @@ const comps = details.map(({ results: comp }) => {
   };
 });
 
-comps.sort((a, b) => b.count - a.count);
+comps.sort((a, b) => a.avg - b.avg || b.count - a.count);
+
+const sortedAvgs = comps.map((comp) => comp.avg).sort((a, b) => a - b);
+const cutAt = (share) => sortedAvgs[Math.min(sortedAvgs.length - 1, Math.floor(sortedAvgs.length * share))];
+const cuts = { S: cutAt(0.1), A: cutAt(0.3), B: cutAt(0.6), C: cutAt(0.85) };
+for (const comp of comps) {
+  comp.tier = comp.avg <= cuts.S ? 'S' : comp.avg <= cuts.A ? 'A' : comp.avg <= cuts.B ? 'B' : comp.avg <= cuts.C ? 'C' : 'D';
+}
+
+const academyCandidates = [];
+for (const comp of comps) {
+  const board = new Set(comp.units.map((unit) => unit.api));
+  for (const guide of academyGuides) {
+    if (guide.mainChampion?.apiName !== comp.carry) continue;
+    const guideBoard = new Set((guide.finalComp ?? []).map((unit) => unit.apiName));
+    const shared = [...board].filter((api) => guideBoard.has(api)).length;
+    const union = new Set([...board, ...guideBoard]).size;
+    const score = union ? shared / union : 0;
+    if (score >= 0.6) academyCandidates.push({ comp, guide, score, shared });
+  }
+}
+academyCandidates.sort((a, b) => b.score - a.score || b.shared - a.shared);
+const usedComps = new Set();
+const usedGuides = new Set();
+const difficultyByAcademy = { EASY: 1, MEDIUM: 2, HARD: 3 };
+let academyMatches = 0;
+for (const candidate of academyCandidates) {
+  const { comp, guide, score, shared } = candidate;
+  if (usedComps.has(comp.id) || usedGuides.has(guide.compSlug)) continue;
+  usedComps.add(comp.id);
+  usedGuides.add(guide.compSlug);
+  const url = `${ACADEMY_PAGE.replace(/\/set19$/, '')}/${guide.compSlug}`;
+  comp.augments = (guide.augments ?? []).filter((augment) => !augment.disabled).map((augment) => augmentEntry(augment.apiName)).filter(Boolean);
+  comp.augmentTypes = (guide.augmentTypes ?? []).map(String);
+  comp.stages = (guide.tips ?? []).filter((tip) => tip.stage && tip.tip).map((tip) => ({ stage: String(tip.stage), text: String(tip.tip) }));
+  comp.tips = [String(guide.augmentsTip ?? '').trim(), `TFT Academy: ${url}`].filter(Boolean).join('\n\n');
+  comp.academy = {
+    slug: guide.compSlug,
+    title: guide.metaTitle || guide.title || guide.compSlug,
+    url,
+    tier: guide.tier || null,
+    style: guide.style || null,
+    difficulty: difficultyByAcademy[guide.difficulty] ?? null,
+    updated: guide.updated || null,
+    match: { score: Number(score.toFixed(3)), sharedUnits: shared },
+  };
+  academyMatches += 1;
+}
 
 // Self-check: a cluster whose board failed to parse produces an empty unit list, which would look
 // like a legitimately tiny comp on the page.
@@ -350,7 +602,16 @@ for (const [apiName, units] of Map.groupBy(comps.flatMap((comp) => comp.units).f
   for (const unit of units) unit.icon = `/tft/set19/champions/${file}`;
 }
 
-await writeFile(COMPS, `${JSON.stringify({ cluster: clusterId.cluster_id, updated: new Date(clusterInfo.cluster_info.updated_at).toISOString(), queue: 'pbe', comps }, null, 2)}\n`);
+const updated = new Date(Math.max(clusterId.updated, compsStats.updated, ...details.map((detail) => detail.updated ?? 0))).toISOString();
+const fetchedAt = new Date().toISOString();
+await writeFile(COMPS, `${JSON.stringify({
+  cluster: clusterId.cluster_id,
+  updated,
+  fetchedAt,
+  queue: 'pbe',
+  source: { primary: 'MetaTFT', editorial: 'TFT Academy', editorialUrl: ACADEMY_PAGE },
+  comps,
+}, null, 2)}\n`);
 
 await mkdir(ITEM_DIR, { recursive: true });
 const icons = new Set(comps.flatMap((comp) => comp.units.flatMap((unit) => unit.items.map((item) => item.icon.split('/').pop()))));
@@ -373,8 +634,10 @@ const count = (rows, field) => rows.filter((row) => (field.includes('.') ? field
 console.log(
   [
     `champions ${scraped.champions.length} · traits ${scraped.traits.length} · augments ${scraped.augments.length}`,
+    `catalog: ${scraped.items.length} items · ${scraped.encounters.length} encounters · ${scraped.champions.filter((champion) => champion.unlock).length} unlockable champions`,
     `VI: trait names ${count(scraped.traits, 'nameVi')}, trait descs ${count(scraped.traits, 'descVi')}, unit names ${count(scraped.champions, 'nameVi')}, ability names ${count(scraped.champions, 'ability.nameVi')}, augment names ${count(scraped.augments, 'nameVi')}, augment descs ${count(scraped.augments, 'descVi')}`,
     `comps ${comps.length} (id ${clusterId.cluster_id}, ${comps[0].count}..${comps.at(-1).count} games)`,
+    `TFT Academy: ${academyMatches}/${comps.length} comps matched from ${academyGuides.length} public guides`,
     `item icons: ${icons.size} referenced, ${downloaded} downloaded${failed.length ? `, ${failed.length} missing (${failed.slice(0, 4).join(', ')})` : ''}`,
     `left in English: ${[...new Set(stats.fallbacks)].slice(0, 8).join(', ')}${stats.fallbacks.length > 8 ? '…' : ''}`,
   ].join('\n'),

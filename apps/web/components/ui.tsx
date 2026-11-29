@@ -4,7 +4,7 @@ import type { Tier } from '@/lib/tiers';
 import type { Lang } from '@/lib/i18n';
 import { messages } from '@/lib/messages';
 import { itemSlugByName } from '@/lib/data';
-import { itemName } from '@/lib/tips';
+import { itemName, traitStyleForNumber } from '@/lib/tips';
 import championFocus from '@/lib/champion-focus.json';
 
 // Portrait art is square and the hexagon is 2/sqrt(3) taller than wide, so
@@ -47,6 +47,7 @@ export const costColor: Record<number, string> = {
   3: 'var(--color-cost-3)',
   4: 'var(--color-cost-4)',
   5: 'var(--color-cost-5)',
+  7: traitStyleForNumber(6).fill,
 };
 
 export const costOf = (cost: number) => costColor[cost] ?? costColor[1];
@@ -165,7 +166,7 @@ export function LevelBars({ level, max = 3 }: { level: number; max?: number }) {
 
 // `tip` is off for units the hover-card database does not know: it matches champions by name, so
 // a set-19 unit would otherwise pop the same-named live champion's stats.
-export function UnitHex({ name, cost, size = 56, stars, icon = null, fill = false, frame, tip = true, className = '' }: { name: string; cost: number; size?: number; stars?: number; icon?: string | null; fill?: boolean; frame?: string; tip?: boolean; className?: string }) {
+export function UnitHex({ name, cost, size = 56, stars, icon = null, fill = false, frame, tip = true, className = '', locked = false, unlockLabel = '' }: { name: string; cost: number; size?: number; stars?: number; icon?: string | null; fill?: boolean; frame?: string; tip?: boolean; className?: string; locked?: boolean; unlockLabel?: string | null }) {
   // Regular pointy-top hexagons are taller than wide: height = width * 2/√3.
   const height = fill ? undefined : Math.round(size * 1.1547);
   const focus = icon ? focusPosition(icon) : undefined;
@@ -187,7 +188,7 @@ export function UnitHex({ name, cost, size = 56, stars, icon = null, fill = fals
           )}
         </div>
       </div>
-      {stars ? (
+      {stars && stars >= 3 ? (
         <span
           className={`pointer-events-none absolute left-1/2 z-30 -translate-x-1/2 border border-black/30 bg-[#f5c542] leading-none tracking-[0.08em] text-[#201a0a] shadow-[0_1px_2px_rgba(0,0,0,0.9)] ${
             fill
@@ -195,7 +196,18 @@ export function UnitHex({ name, cost, size = 56, stars, icon = null, fill = fals
               : 'top-0.5 rounded-[5px] px-1.5 py-[1px] text-[max(9px,calc(var(--hex-w,56px)*0.18))]'
           }`}
         >
-          {'★'.repeat(Math.min(stars, 3))}
+          {'★'.repeat(Math.min(stars, 4))}
+        </span>
+      ) : null}
+      {locked ? (
+        <span
+          role="img"
+          aria-label={unlockLabel || 'Unlockable champion'}
+          title={unlockLabel || 'Unlockable champion'}
+          data-locked="true"
+          className="pointer-events-none absolute -right-1 -top-1 z-40 h-[46%] w-[46%] drop-shadow-[0_2px_3px_rgba(0,0,0,0.85)]"
+        >
+          <img src="/images/tft/set19-unlock.png" alt="" draggable={false} className="h-full w-full object-contain" />
         </span>
       ) : null}
     </div>

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import pbe from '@tftiq/shared/data/pbe.json' with { type: 'json' };
 import tft from '@tftiq/shared/data/tft.json' with { type: 'json' };
 import type { PbeFile } from '@tftiq/shared/patch-notes';
-import { previewSeason, type SeasonFile, type UpcomingSeason } from './season-window.ts';
+import { previewPageActive, previewSeason, type SeasonFile, type UpcomingSeason } from './season-window.ts';
 
 // Self-contained fixtures: the window is a state the fetched feed decides, so the numbers here
 // belong to the fixture rather than to whatever season is shipping today.
@@ -32,6 +32,13 @@ test('a label for the wrong season is the data’s number, not the typed one', (
 test('the label is deleted on launch day, so one left behind fails the build', () => {
   assert.throws(() => previewSeason(season(LABEL), LIVE), /xoá "upcoming"/);
   assert.throws(() => previewSeason(season(LABEL), null), /xoá "upcoming"/);
+});
+
+test('the preview page is advertised only during its cross-set window', () => {
+  assert.equal(previewPageActive(season(LABEL), NEXT), true);
+  assert.equal(previewPageActive(season(), NEXT), false);
+  assert.equal(previewPageActive({ number: NEXT, upcoming: null }, NEXT), false);
+  assert.equal(previewPageActive({ number: NEXT, upcoming: LABEL }, NEXT), false);
 });
 
 // D8-3, read off the artifact the app actually publishes: a row may only link to a page the live

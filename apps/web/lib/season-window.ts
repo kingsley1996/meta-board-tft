@@ -39,3 +39,7 @@ export function previewSeason(season: SeasonFile, pbeSet: number | null): Upcomi
   }
   return upcoming;
 }
+
+export function previewPageActive(season: SeasonFile, setNumber: number): boolean {
+  return season.number < setNumber && season.upcoming?.number === setNumber;
+}

@@ -10,6 +10,8 @@ export type ApiUnit = {
   col: number | null;
   stars: number | null;
   items: { name: string; icon: string | null }[];
+  locked?: boolean;
+  unlockLabel?: string | null;
 };
 export type ApiIcon = { name: string; icon: string | null };
 
@@ -48,6 +50,11 @@ export type ApiComp = {
   // PBE-only: the measured level-by-stage curve. Live comps carry an editorial
   // economy plan instead and omit this.
   pbeCurve?: { stage: string; level: number }[];
+  // PBE stats from MetaTFT
+  avg?: number;
+  winRate?: number | null;
+  top4Rate?: number | null;
+  pickRate?: number | null;
 };
 
 export type CompsResponse = {

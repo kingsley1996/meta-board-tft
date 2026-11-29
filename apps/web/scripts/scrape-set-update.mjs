@@ -24,6 +24,19 @@ const slugify = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace
 // name with a live-set unit cannot overwrite the live set's file. Existing files are skipped:
 // the reveal art is stable and re-downloading ~470 images on every run is not.
 const saved = new Map();
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function mapConcurrency(items, worker, concurrency = 8) {
+  let cursor = 0;
+  await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, async () => {
+    while (cursor < items.length) {
+      const index = cursor;
+      cursor += 1;
+      await worker(items[index], index);
+    }
+  }));
+}
+
 async function saveImage(url, folder, file) {
   const relative = `/tft/set19/${folder}/${file}`;
   if (saved.has(url)) return saved.get(url);
@@ -35,7 +48,19 @@ async function saveImage(url, folder, file) {
     exists = false;
   }
   if (!exists) {
-    const response = await fetch(url);
+    let response;
+    let lastError;
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      try {
+        response = await fetch(url, { signal: AbortSignal.timeout(30_000) });
+        if (response.ok || response.status === 404) break;
+        lastError = new Error(`${response.status} for ${url}`);
+      } catch (error) {
+        lastError = error;
+      }
+      if (attempt < 2) await sleep(500 * (attempt + 1));
+    }
+    if (!response) throw lastError;
     // A few augment icons are dead links on the source page itself; the card renders without art
     // rather than the run failing over decoration.
     if (response.status === 404) {
@@ -209,9 +234,9 @@ function augments(html) {
 }
 
 async function attachIcons(rows, folder, field = 'icon') {
-  await Promise.all(rows.map(async (row) => {
+  await mapConcurrency(rows, async (row) => {
     row[field] = await saveImage(row[field].url, folder, row[field].file);
-  }));
+  });
   // Two rows writing the same file would leave one card showing the other's art.
   const files = rows.map((row) => row[field]).filter(Boolean);
   const duplicates = files.filter((file, index) => files.indexOf(file) !== index);

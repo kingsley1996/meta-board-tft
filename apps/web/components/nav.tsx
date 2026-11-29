@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Lang } from '@/lib/i18n';
 import season from '@tftiq/shared/data/set.json';
 import { messages } from '@/lib/messages';
+import { previewPageActive } from '@/lib/season-window';
 import { AuthNav } from './auth/auth-nav';
 import { LangSwitch } from './lang-switch';
 import { NavIcon, type NavIconName } from './nav-icons';
@@ -113,7 +114,9 @@ export function Nav({ lang, patch }: { lang: Lang; patch: string }) {
   // The next set's reveal page is top-level news while PBE runs; it moves into the season menu
   // (or goes) once the set ships and the live pages measure it.
   const links = [
-    { label: t.set19, href: `/${lang}/set-19`, accent: true, badge: t.newTag },
+    ...(previewPageActive(season, 19)
+      ? [{ label: t.set19, href: `/${lang}/set-19`, accent: true, badge: t.newTag }]
+      : []),
     { label: t.guides, href: `/${lang}/guides` },
     { label: t.membership, href: `/${lang}/membership` },
   ];

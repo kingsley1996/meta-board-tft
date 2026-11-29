@@ -190,7 +190,11 @@ export function HoverCardLayer({ lang }: { lang: Lang }) {
       if (!el || el === active.current) return;
       active.current = el;
       const [kind, ...rest] = (el.dataset.tip ?? '').split(':');
-      const tip = getTip(kind, rest.join(':'), lang);
+      const isSet19 = Boolean(
+        el.closest('[data-set="19"]') ||
+        (typeof window !== 'undefined' && window.location.pathname.includes('/set-19'))
+      );
+      const tip = getTip(kind, rest.join(':'), lang, isSet19 ? 19 : undefined);
       clear();
       if (!tip) return;
       const context = readContext(el);

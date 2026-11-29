@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Chip, Panel, UnitHex, costOf } from '@/components/ui';
+import { redirect } from 'next/navigation';
+import season from '@tftiq/shared/data/set.json';
+import { Chip, ItemHex, Panel, UnitHex, costOf } from '@/components/ui';
 import { PbeComps } from '@/components/pbe-comps';
 import set19 from '@tftiq/shared/data/set19.json';
 import set19Comps from '@tftiq/shared/data/set19-comps.json';
@@ -8,6 +10,7 @@ import type { Lang } from '@/lib/i18n';
 import { messages } from '@/lib/messages';
 import { setSystemsVi } from '@/lib/set19-vi';
 import { traitStyleForNumber } from '@/lib/tips';
+import { previewPageActive } from '@/lib/season-window';
 
 // A snapshot of the reveal page for a set that has not shipped: it answers "what is in the next
 // set" while every stat page still measures the live one. `scripts/scrape-set-update.mjs` writes
@@ -31,7 +34,7 @@ const dateLabel = (iso: string, lang: Lang) =>
     timeZone: 'UTC',
   });
 
-const TABS = ['gameplay', 'units', 'traits', 'augments', 'comps'] as const;
+const TABS = ['gameplay', 'units', 'traits', 'items', 'augments', 'encounters', 'comps'] as const;
 type Tab = (typeof TABS)[number];
 
 // The augment pool splits by tier, the way the live augment pages group it: 1 silver, 2 gold,
@@ -111,6 +114,7 @@ export default async function SetUpdatePage({
   searchParams: Promise<{ tab?: string; rarity?: string; cost?: string; comp?: string }>;
 }) {
   const { lang } = await params;
+  if (!previewPageActive(season, 19)) redirect(`/${lang}/tierlist/comps`);
   const { tab, rarity, cost: costParam, comp: compParam } = await searchParams;
   const active: Tab = TABS.includes(tab as Tab) ? (tab as Tab) : 'gameplay';
   const tier = RARITIES.find((entry) => String(entry) === rarity) ?? null;
@@ -126,14 +130,18 @@ export default async function SetUpdatePage({
     gameplay: t.systems,
     units: t.units,
     traits: t.traits,
+    items: t.items,
     augments: t.augments,
+    encounters: t.encounters,
     comps: t.comps,
   };
   const counts: Record<Tab, number | null> = {
     gameplay: null,
     units: set19.champions.length,
     traits: set19.traits.length,
+    items: set19.items.length,
     augments: set19.augments.length,
+    encounters: set19.encounters.length,
     comps: set19Comps.comps.length,
   };
   const href = (next: Tab) => `/${lang}/set-19${next === 'gameplay' ? '' : `?tab=${next}`}`;
@@ -201,7 +209,9 @@ export default async function SetUpdatePage({
             {[
               { tab: 'units' as Tab, value: set19.champions.length, label: t.units },
               { tab: 'traits' as Tab, value: set19.traits.length, label: t.traits },
+              { tab: 'items' as Tab, value: set19.items.length, label: t.items },
               { tab: 'augments' as Tab, value: set19.augments.length, label: t.augments },
+              { tab: 'encounters' as Tab, value: set19.encounters.length, label: t.encounters },
               { tab: 'comps' as Tab, value: set19Comps.comps.length, label: t.comps },
             ].map((entry) => (
               <Link
@@ -270,6 +280,8 @@ export default async function SetUpdatePage({
                       icon={champion.icon}
                       frame={PRISMATIC_FRAME}
                       tip={false}
+                      locked={Boolean(champion.unlock)}
+                      unlockLabel={champion.unlock ? localized(lang, champion.unlock.en, champion.unlock.vi) : undefined}
                     />
                   </div>
                   <div className="flex flex-col gap-1.5 px-3 pt-7 pb-3">
@@ -281,6 +293,9 @@ export default async function SetUpdatePage({
                         <Chip key={trait}>{localized(lang, trait, champion.traitsVi?.[traitIndex] ?? null)}</Chip>
                       ))}
                     </div>
+                    {champion.unlock ? (
+                      <p className="text-xs leading-relaxed text-mist"><span className="font-semibold text-fog">{t.unlock}:</span> {localized(lang, champion.unlock.en, champion.unlock.vi)}</p>
+                    ) : null}
                   </div>
                 </div>
               ))}
@@ -377,6 +392,8 @@ export default async function SetUpdatePage({
                           icon={champion.icon}
                           frame={champion.cost === 7 ? PRISMATIC_FRAME : undefined}
                           tip={false}
+                          locked={Boolean(champion.unlock)}
+                          unlockLabel={champion.unlock ? localized(lang, champion.unlock.en, champion.unlock.vi) : undefined}
                         />
                       </div>
                     </div>
@@ -394,6 +411,9 @@ export default async function SetUpdatePage({
                           <Chip key={trait}>{localized(lang, trait, champion.traitsVi?.[index] ?? null)}</Chip>
                         ))}
                       </div>
+                      {champion.unlock ? (
+                        <p className="text-xs leading-relaxed text-mist"><span className="font-semibold text-fog">{t.unlock}:</span> {localized(lang, champion.unlock.en, champion.unlock.vi)}</p>
+                      ) : null}
                       <div className="flex items-start gap-2.5 rounded-lg border border-line/60 bg-util/40 p-2.5">
                         {champion.abilityIcon ? (
                           <img
@@ -482,6 +502,35 @@ export default async function SetUpdatePage({
               ) : null}
             </Panel>
           ))}
+        </section>
+      ) : null}
+
+      {active === 'items' ? (
+        <section data-section="set-items" className="flex flex-col gap-4">
+          <div className="grid gap-4 [grid-template-columns:repeat(auto-fill,minmax(280px,1fr))]">
+            {set19.items.map((item) => (
+              <Panel key={item.apiName} className="flex gap-3 p-4">
+                <ItemHex name={item.name} icon={item.icon} size={42} />
+                <div className="min-w-0">
+                  <h2 className="font-display text-base font-semibold text-fog">{localized(lang, item.name, item.nameVi)}</h2>
+                  <p className="mt-1 text-sm leading-relaxed text-mist">{localized(lang, item.desc, item.descVi)}</p>
+                </div>
+              </Panel>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {active === 'encounters' ? (
+        <section data-section="set-encounters" className="flex flex-col gap-4">
+          <div className="grid gap-4 [grid-template-columns:repeat(auto-fill,minmax(280px,1fr))]">
+            {set19.encounters.map((encounter) => (
+              <Panel key={encounter.apiName} className="p-4">
+                <h2 className="font-display text-base font-semibold text-fog">{localized(lang, encounter.name, encounter.nameVi)}</h2>
+                <p className="mt-1 text-sm leading-relaxed text-mist">{localized(lang, encounter.desc, encounter.descVi)}</p>
+              </Panel>
+            ))}
+          </div>
         </section>
       ) : null}
 

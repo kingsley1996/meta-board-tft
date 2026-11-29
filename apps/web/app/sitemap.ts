@@ -4,8 +4,10 @@ import { backendJson } from '@/lib/backend';
 import { locales } from '@/lib/i18n';
 import { lootPages } from '@/lib/loot';
 import { slugToPatch } from '@/lib/patches';
+import { previewPageActive } from '@/lib/season-window';
 import tft from '@tftiq/shared/data/tft.json';
 import pbeFile from '@tftiq/shared/data/pbe.json';
+import season from '@tftiq/shared/data/set.json';
 
 export const dynamic = 'force-dynamic';
 
@@ -33,14 +35,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: 'items', meta: page },
     { path: 'item-priority', meta: page },
     { path: 'augments', meta: page },
-    { path: 'wisps', meta: page },
+    ...(season.features.wisps ? [{ path: 'wisps', meta: page }] : []),
     { path: 'traits', meta: page },
     ...tft.traits.map((trait) => ({ path: `traits/${trait.slug}`, meta: page })),
-    { path: 'encounters', meta: page },
+    ...(season.features.encounters ? [{ path: 'encounters', meta: page }] : []),
     { path: 'tables', meta: page },
     { path: 'tables/gold-income', meta: page },
     { path: 'economy', meta: page },
-    { path: 'set-19', meta: page },
+    ...(previewPageActive(season, 19) ? [{ path: 'set-19', meta: page }] : []),
     ...lootPages.map((loot) => ({ path: `tables/${loot.slug}`, meta: page })),
     { path: 'builder', meta: page },
     { path: 'tier-maker', meta: page },

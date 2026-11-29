@@ -1,8 +1,9 @@
-import set19 from '@tftiq/shared/data/set19.json';
-import set19Comps from '@tftiq/shared/data/set19-comps.json';
+import set19 from '@tftiq/shared/data/set19.json' with { type: 'json' };
+import set19Comps from '@tftiq/shared/data/set19-comps.json' with { type: 'json' };
 import type { ApiComp, ApiUnit, CompsResponse } from './api';
 import type { Lang } from './i18n';
-import { tierBands } from './pbe-tiers';
+import type { Tier } from './tiers';
+import { tierBands } from './pbe-tiers.ts';
 
 // Adapts the MetaTFT PBE scrape into the same ApiComp shape the live tier list
 // renders, so /set-19's comps tab can reuse CompsExplorer + CompPanel verbatim.
@@ -27,8 +28,10 @@ const unitOf = (unit: (typeof set19Comps.comps)[number]['units'][number], lang: 
   icon: unit.icon,
   row: unit.row,
   col: unit.col,
-  stars: unit.stars,
+  stars: unit.stars && unit.stars >= 3 ? unit.stars : null,
   items: unit.items.map((item) => ({ name: localized(lang, item.name, item.nameVi), icon: item.icon })),
+  locked: unit.locked,
+  unlockLabel: unit.unlockLabel,
 });
 
 export function pbeCompsResponse(lang: Lang): CompsResponse {
@@ -40,14 +43,18 @@ export function pbeCompsResponse(lang: Lang): CompsResponse {
     return {
       slug: String(comp.id),
       title,
-      tier: tierOf(comp.avg),
-      situational: false,
-      style: styleOf(comp.level),
-      difficulty: 2,
+      tier: ((comp as any).tier as Tier) ?? tierOf(comp.avg),
+      situational: comp.academy?.tier === 'X',
+      style: comp.academy?.style ?? styleOf(comp.level),
+      difficulty: comp.academy?.difficulty ?? 2,
       trend: null,
       votes: 0,
       // "Popular" on PBE means most games, so the play count rides in views.
       views: comp.count,
+      avg: comp.avg,
+      winRate: (comp as any).winRate ?? null,
+      top4Rate: (comp as any).top4Rate ?? null,
+      pickRate: (comp as any).pickRate ?? null,
       matchups: comp.counters.map((entry) => {
         const other = byId.get(entry.against);
         const trait = other?.traits[0];
@@ -55,7 +62,7 @@ export function pbeCompsResponse(lang: Lang): CompsResponse {
           slug: String(entry.against),
           kind: entry.placeChange > 0 ? ('good' as const) : ('bad' as const),
           title: trait ? `${localized(lang, trait.name, trait.nameVi)} ${trait.count}` : `#${entry.against}`,
-          tier: other ? tierOf(other.avg) : 'C',
+          tier: ((other as any)?.tier as Tier) ?? (other ? tierOf(other.avg) : 'C'),
         };
       }),
       playstyle: '',
@@ -79,16 +86,21 @@ export function pbeCompsResponse(lang: Lang): CompsResponse {
         col: null,
         stars: null,
         items: [],
+        locked: unit.locked,
+        unlockLabel: unit.unlockLabel,
       })),
       carry: unitOf(carryUnit, lang),
       cover: null,
       flex: [],
       items: carryUnit.items.map((item) => ({ name: localized(lang, item.name, item.nameVi), icon: item.icon })),
-      augments: [],
-      tips: '',
-      stages: [],
+      augments: comp.augments.map((augment) => ({
+        name: localized(lang, augment.name, augment.nameVi),
+        icon: augment.icon,
+      })),
+      tips: comp.tips,
+      stages: comp.stages,
       alt: [],
-      augmentTypes: [],
+      augmentTypes: comp.augmentTypes,
       pbeCurve: comp.curve,
     };
   });

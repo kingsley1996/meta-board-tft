@@ -1,4 +1,5 @@
 import tft from '@tftiq/shared/data/tft.json';
+import set19 from '@tftiq/shared/data/set19.json';
 import type { Lang } from './i18n';
 
 // Trait tier palette, values copied from TFTAcademy's stylesheet (`.bronze`,
@@ -52,21 +53,28 @@ const championByName = new Map(tft.champions.map((champion) => [champion.name, c
 const itemByName = new Map(tft.items.map((item) => [item.name, item]));
 const augmentByName = new Map(tft.augments.map((augment) => [augment.name, augment]));
 
+const set19TraitByName = new Map(set19.traits.map((trait) => [trait.name, trait]));
+const set19ChampionByName = new Map(set19.champions.map((champion) => [champion.name, champion]));
+
 const iconByName: Record<string, string> = {};
-for (const entry of [...tft.champions, ...tft.items, ...tft.augments]) {
-  if (entry.icon) iconByName[entry.name] = entry.icon;
+for (const entry of [...tft.champions, ...tft.items, ...tft.augments, ...set19.champions, ...set19.traits]) {
+  if (entry.icon && !iconByName[entry.name]) iconByName[entry.name] = entry.icon;
 }
 
 const pick = <T>(lang: Lang, en: T, vi: T | null | undefined): T => (lang === 'vi' && vi != null && vi !== '' ? vi : en);
 
 // Display-name lookups: data-tip attributes and API payloads always carry the
 // English name, so every lookup key stays English and only the output is localized.
-export const unitName = (name: string, lang: Lang) => pick(lang, name, championByName.get(name)?.nameVi);
+export const unitName = (name: string, lang: Lang) => pick(lang, name, championByName.get(name)?.nameVi ?? set19ChampionByName.get(name)?.nameVi);
 export const unitTraitNames = (name: string, lang: Lang): string[] => {
-  const champion = championByName.get(name);
-  return pick(lang, champion?.traits ?? [], champion?.traitsVi);
+  const champion = championByName.get(name) ?? set19ChampionByName.get(name);
+  if (!champion) return [];
+  if (lang === 'vi' && champion.traitsVi) {
+    return champion.traitsVi.map((t, i) => t ?? champion.traits[i]);
+  }
+  return champion.traits;
 };
-export const traitName = (name: string, lang: Lang) => pick(lang, name, traitByName.get(name)?.nameVi);
+export const traitName = (name: string, lang: Lang) => pick(lang, name, traitByName.get(name)?.nameVi ?? set19TraitByName.get(name)?.nameVi);
 export const itemName = (name: string, lang: Lang) => pick(lang, name, itemByName.get(name)?.nameVi);
 export const augmentName = (name: string, lang: Lang) => pick(lang, name, augmentByName.get(name)?.nameVi);
 
@@ -114,8 +122,41 @@ export type TipData =
   | { kind: 'augment'; name: string; desc: string; rarity: number | null }
   | { kind: 'trait'; name: string; desc: string; icon: string | null; thresholds: number[]; styles: number[]; breakpoints: Breakpoint[] };
 
-export function getTip(kind: string, name: string, lang: Lang): TipData | null {
+export function getTip(kind: string, name: string, lang: Lang, set?: number | string): TipData | null {
+  const isSet19 = set === 19 || set === '19';
   if (kind === 'champion') {
+    const champion19 = isSet19
+      ? set19ChampionByName.get(name)
+      : (!championByName.has(name) ? set19ChampionByName.get(name) : null);
+    if (champion19) {
+      let mana: { start: number; max: number } | null = null;
+      if (champion19.ability?.mana) {
+        const parts = String(champion19.ability.mana).split('/').map(Number);
+        mana = parts.length > 1 ? { start: parts[0] || 0, max: parts[1] || 0 } : { start: 0, max: parts[0] || 0 };
+      }
+      return {
+        kind,
+        name: pick(lang, champion19.name, champion19.nameVi),
+        cost: champion19.cost,
+        traits: champion19.traits.map((trait, index) => {
+          const meta19 = set19TraitByName.get(trait);
+          return {
+            key: trait,
+            name: pick(lang, trait, champion19.traitsVi?.[index] ?? meta19?.nameVi),
+            icon: meta19?.icon ?? null,
+          };
+        }),
+        ability: champion19.ability
+          ? {
+              name: pick(lang, champion19.ability.name, champion19.ability.nameVi),
+              desc: pick(lang, champion19.ability.desc, (champion19.ability as any).descVi),
+              keywords: [],
+              icon: champion19.abilityIcon ?? null,
+            }
+          : null,
+        mana,
+      };
+    }
     const champion = championByName.get(name);
     if (!champion) return null;
     return {
@@ -158,6 +199,27 @@ export function getTip(kind: string, name: string, lang: Lang): TipData | null {
     return { kind, name: augmentName(name, lang), desc: pick(lang, augment.desc, augment.descVi), rarity: augment.rarity };
   }
   if (kind === 'trait') {
+    const trait19 = isSet19
+      ? set19TraitByName.get(name)
+      : (!traitByName.has(name) ? set19TraitByName.get(name) : null);
+    if (trait19) {
+      const thresholds = trait19.breakpoints.map((b) => b.count);
+      const styles = trait19.breakpoints.map((_, i) => [1, 3, 5, 6][Math.min(i, 3)]);
+      const breakpoints = trait19.breakpoints.map((b, i) => ({
+        minUnits: b.count,
+        style: ['bronze', 'silver', 'gold', 'prismatic'][Math.min(i, 3)],
+        text: b.text,
+      }));
+      return {
+        kind,
+        name: pick(lang, trait19.name, trait19.nameVi),
+        desc: pick(lang, trait19.desc, trait19.descVi),
+        icon: trait19.icon ?? null,
+        thresholds,
+        styles,
+        breakpoints,
+      };
+    }
     const trait = traitByName.get(name);
     if (!trait) return null;
     return {

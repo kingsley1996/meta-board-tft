@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Fragment, type ReactNode } from 'react';
 import type { ApiComp, ApiUnit } from '@/lib/api';
 import { itemTierByName, unitStats, units } from '@/lib/data';
+import set19 from '@tftiq/shared/data/set19.json';
 import { economyForComp, economyStrategyByName } from '@/lib/economy';
 import type { Lang } from '@/lib/i18n';
 import { messages } from '@/lib/messages';
@@ -18,11 +19,14 @@ const fallbackCells = [3, 9, 10, 17, 23, 24, 30];
 // item priority, read via data-tip-traits / data-tip-items.
 function unitTipContext(comp: ApiComp, unit: ApiUnit) {
   const counts = new Map(comp.traits.map((trait) => [trait.name, trait.count]));
-  const traits = (units.find((entry) => entry.name === unit.name)?.traits ?? [])
+  const champTraits = units.find((entry) => entry.name === unit.name)?.traits
+    ?? set19.champions.find((entry) => entry.name === unit.name)?.traits
+    ?? [];
+  const traits = champTraits
     .filter((name) => (counts.get(name) ?? 0) > 0)
     .map((name) => `${name}:${counts.get(name)}`)
     .join(',');
-  const priority = unitStats[unit.name]?.items ?? unit.items.map((item) => item.name);
+  const priority = (unit.items.length ? unit.items.map((item) => item.name) : unitStats[unit.name]?.items) ?? [];
   return { traits, items: priority.slice(0, 3).join('|') };
 }
 
@@ -52,7 +56,7 @@ function UnitTile({ unit, context, interactive = true }: { unit: ApiUnit; contex
       data-tip-items={interactive ? context?.items || undefined : undefined}
       className="absolute inset-[2px]"
     >
-      <UnitHex name={unit.name} cost={unit.cost} icon={unit.icon} fill stars={unit.stars ?? undefined} tip={interactive} />
+      <UnitHex name={unit.name} cost={unit.cost} icon={unit.icon} fill stars={unit.stars && unit.stars >= 3 ? unit.stars : undefined} tip={interactive} locked={unit.locked} unlockLabel={unit.unlockLabel} />
       {items.length ? (
         <span className="absolute inset-x-0 bottom-[8%] z-20 flex justify-center gap-[1.5%] [filter:drop-shadow(0_2px_3px_rgba(0,0,0,0.75))]">
           {items.map((item, index) => (
@@ -89,7 +93,7 @@ function PositioningBoard({ comp, pbe = false }: { comp: ApiComp; pbe?: boolean 
     <HexBoard
       renderCell={(row, col) => {
         const unit = cells.get(`${row}:${col}`);
-        return unit ? <UnitTile unit={unit} context={pbe ? undefined : unitTipContext(comp, unit)} interactive={!pbe} /> : null;
+        return unit ? <UnitTile unit={unit} context={unitTipContext(comp, unit)} interactive={true} /> : null;
       }}
     />
   );
@@ -103,7 +107,7 @@ function TraitChip({ trait, pbe = false }: { trait: ApiComp['traits'][number]; p
   const style = traitStyleForNumber(trait.styles[level]);
   return (
     <span
-      data-tip={pbe ? undefined : `trait:${trait.name}`}
+      data-tip={`trait:${trait.name}`}
       className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5"
       style={{ background: style.fill, boxShadow: `inset 0 0 0 1px ${style.edge}` }}
     >
@@ -138,7 +142,7 @@ export function CompPanel({
   lang: Lang;
   toolbar?: ReactNode;
   // PBE renders the same panel from the static scrape: hover tips, champion /
-  // item links, votes and the editorial economy / augment blocks are live-only.
+  // item links and votes stay live-only; editorial blocks appear when the scrape has them.
   pbe?: boolean;
   compHref?: (slug: string) => string;
 }) {
@@ -150,6 +154,8 @@ export function CompPanel({
   // Prerender runs against whichever API is live, and Render boots on its own
   // clock after a push — a payload without `flex` is a real window (18.5c build died).
   const flex = comp.flex ?? [];
+  const showAugments = !pbe || comp.augments.length > 0;
+  const showAugmentTypes = !pbe || comp.augmentTypes.length > 0;
   const economy = economyForComp({ style: comp.style, carry: comp.carry, units: comp.units });
   const tier = tierColor[comp.tier];
   // PBE has no editorial round plan; its curve is the modal level per stage
@@ -166,7 +172,7 @@ export function CompPanel({
     </li>
   ));
   return (
-    <div data-section="comp-panel" className="grid gap-4 rounded-xl border border-line bg-page p-4 pt-16 lg:grid-cols-[300px_1fr]">
+    <div data-section="comp-panel" data-set={pbe ? "19" : undefined} className="grid gap-4 rounded-xl border border-line bg-page p-4 pt-16 lg:grid-cols-[300px_1fr]">
       {/* Left rail after TFT Academy's comp card, in TFTIQ's palette:
           a crest that breaks out through the rail's perforated top edge, a tier
           stamp cocked into the opposite corner, then the meta chips and the
@@ -202,7 +208,7 @@ export function CompPanel({
           />
         </span>
         <div data-pv="carry" className="absolute -top-[52px] left-4" style={{ filter: `drop-shadow(0 10px 22px rgba(0,0,0,.55))` }}>
-          <UnitHex name={comp.carry.name} cost={comp.carry.cost} icon={comp.carry.icon} size={104} stars={comp.carry.stars ?? undefined} frame={tier} tip={!pbe} />
+          <UnitHex name={comp.carry.name} cost={comp.carry.cost} icon={comp.carry.icon} size={104} stars={comp.carry.stars && comp.carry.stars >= 3 ? comp.carry.stars : undefined} frame={tier} tip={true} locked={comp.carry.locked} unlockLabel={comp.carry.unlockLabel} />
           {comp.cover ? (
             <span data-section="comp-cover" data-pv="cover" className="absolute -left-1 bottom-3 z-20">
               <CoverBadge cover={comp.cover} size={36} frame={tier} />
@@ -259,7 +265,7 @@ export function CompPanel({
             </div>
           </div>
         ) : null}
-        {pbe ? null : (
+        {showAugments ? (
           <div data-pv="augments" className="flex flex-col gap-2 border-t border-line/60 pt-4">
             <p className="text-center text-xs font-semibold uppercase tracking-wide text-mist">{t.augments}</p>
             <div className="grid grid-cols-4 justify-items-center gap-2">
@@ -268,8 +274,8 @@ export function CompPanel({
               ))}
             </div>
           </div>
-        )}
-        {pbe ? null : (
+        ) : null}
+        {showAugmentTypes ? (
           <div data-pv="augment-types" className="flex flex-col gap-2 border-t border-line/60 pt-4">
             <p className="text-center text-xs font-semibold uppercase tracking-wide text-mist">{t.augmentPriority}</p>
             <div className="flex flex-wrap items-center justify-center gap-1 text-xs font-semibold">
@@ -285,7 +291,7 @@ export function CompPanel({
               })}
             </div>
           </div>
-        )}
+        ) : null}
         {comp.matchups?.length ? (
           <div data-pv="matchups" className="flex flex-col gap-2 border-t border-line/60 pt-4">
             <p className="text-center text-xs font-semibold uppercase tracking-wide text-mist">{t.matchups}</p>
@@ -327,7 +333,7 @@ export function CompPanel({
           <div className="flex flex-wrap items-center justify-center gap-3 [--hex-w:54px] lg:gap-4 lg:[--hex-w:62.25px]">
             {comp.units.map((unit) => (
               <UnitSlot key={unit.name} href={championHref(unit.name)} label={unit.name} className="smooth relative block aspect-[1/1.1547] w-[var(--hex-w)] shrink-0">
-                <UnitTile unit={unit} context={pbe ? undefined : unitTipContext(comp, unit)} interactive={!pbe} />
+                <UnitTile unit={unit} context={unitTipContext(comp, unit)} interactive={true} />
               </UnitSlot>
             ))}
           </div>
@@ -338,7 +344,7 @@ export function CompPanel({
             <div className="flex flex-wrap items-center justify-center gap-2 [--hex-w:48px] lg:gap-3 lg:[--hex-w:62.25px]">
               {comp.early.map((unit) => (
                 <UnitSlot key={unit.name} href={championHref(unit.name)} label={unit.name} className="smooth relative block aspect-[1/1.1547] w-[var(--hex-w)] shrink-0">
-                  <UnitHex name={unit.name} cost={unit.cost} icon={unit.icon} fill tip={!pbe} />
+                  <UnitHex name={unit.name} cost={unit.cost} icon={unit.icon} fill tip={true} locked={unit.locked} unlockLabel={unit.unlockLabel} />
                 </UnitSlot>
               ))}
             </div>
@@ -380,11 +386,11 @@ export function CompPanel({
                           title={label}
                           className="smooth relative block aspect-[1/1.1547] w-[var(--hex-w)] shrink-0"
                         >
-                          <UnitHex name={pair.name} cost={pair.cost} icon={pair.icon} fill />
+                          <UnitHex name={pair.name} cost={pair.cost} icon={pair.icon} fill locked={pair.locked} unlockLabel={pair.unlockLabel} />
                           {/* The shadow keeps the swapped unit readable where it
                               bites into the art of the unit replacing it. */}
                           <span className="absolute -left-2 -top-2 z-20 aspect-[1/1.1547] w-[50%]" style={{ filter: 'drop-shadow(0 2px 3px rgba(0,0,0,.8))' }}>
-                            <UnitHex name={pair.replaces.name} cost={pair.replaces.cost} icon={pair.replaces.icon} fill />
+                            <UnitHex name={pair.replaces.name} cost={pair.replaces.cost} icon={pair.replaces.icon} fill locked={pair.replaces.locked} unlockLabel={pair.replaces.unlockLabel} />
                           </span>
                         </Link>
                       );
