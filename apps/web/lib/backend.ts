@@ -1,5 +1,7 @@
 // Server-side calls into the API workspace. Returns null on 404
 // so pages can call notFound().
+import { FEED_TAG } from './revalidate.ts';
+
 export const backendUrl = process.env.BACKEND_URL ?? 'http://127.0.0.1:4000';
 
 // A build environment with no BACKEND_URL has no store to read: a preview build,
@@ -40,7 +42,7 @@ export async function backendJson<T>(path: string, init?: BackendInit): Promise<
   // of paying the hop to the API twice per render. Everything else — admin,
   // profile — stays on no-store and must never see a stale row.
   const cacheability = revalidate
-    ? { cache: 'default' as const, next: { revalidate } }
+    ? { cache: 'default' as const, next: { revalidate, tags: [FEED_TAG] } }
     : { cache: 'no-store' as const };
   let lastError: unknown = null;
   for (let attempt = 0; attempt < 2; attempt += 1) {

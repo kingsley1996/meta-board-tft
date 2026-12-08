@@ -25,6 +25,13 @@ const ROUTES: Record<RevalidateKind, string[]> = {
 
 export type Revalidation = { path: string; type?: 'page' };
 
+// Every cacheable API read carries this tag. Marking routes stale does not reach
+// the Cache API writes of pages that were rendered on demand (a detail page for a
+// slug the build never saw), so the tag is what actually drops those payloads:
+// without it a set flip seeded before the web deploy kept every comp detail 404
+// until the 24h window ran out, measured on prod 2026-12-08.
+export const FEED_TAG = 'api-feed';
+
 export function isRevalidateKind(value: unknown): value is RevalidateKind {
   return (REVALIDATE_KINDS as readonly string[]).includes(String(value));
 }
