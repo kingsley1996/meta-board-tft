@@ -38,11 +38,12 @@ export function pbeCompsResponse(lang: Lang): CompsResponse {
   const comps: ApiComp[] = set19Comps.comps.map((comp) => {
     const head = comp.traits[0];
     const carryUnit = comp.units.find((unit) => unit.api === comp.carry) ?? comp.units[0];
-    const title = head ? `${localized(lang, head.name, head.nameVi)} ${head.count}` : `Comp ${comp.id}`;
+    const title = localized(lang, comp.name, comp.nameVi) || (head ? `${localized(lang, head.name, head.nameVi)} ${head.count}` : `Comp ${comp.id}`);
     const byId = new Map(set19Comps.comps.map((entry) => [entry.id, entry]));
     return {
       slug: String(comp.id),
       title,
+      titleVi: comp.nameVi,
       tier: ((comp as any).tier as Tier) ?? tierOf(comp.avg),
       situational: comp.academy?.tier === 'X',
       style: comp.academy?.style ?? styleOf(comp.level),
@@ -57,11 +58,10 @@ export function pbeCompsResponse(lang: Lang): CompsResponse {
       pickRate: (comp as any).pickRate ?? null,
       matchups: comp.counters.map((entry) => {
         const other = byId.get(entry.against);
-        const trait = other?.traits[0];
         return {
           slug: String(entry.against),
           kind: entry.placeChange > 0 ? ('good' as const) : ('bad' as const),
-          title: trait ? `${localized(lang, trait.name, trait.nameVi)} ${trait.count}` : `#${entry.against}`,
+          title: other ? localized(lang, other.name, other.nameVi) : `#${entry.against}`,
           tier: ((other as any)?.tier as Tier) ?? (other ? tierOf(other.avg) : 'C'),
         };
       }),

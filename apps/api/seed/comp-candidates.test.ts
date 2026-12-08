@@ -40,7 +40,9 @@ test('every source behind a board is credited with the tier it publishes', () =>
     );
     for (const link of candidate.links) {
       assert.ok(link.name, `${candidate.slug} has a source row with no name`);
-      assert.ok(link.tier, `${candidate.slug} / ${link.source} has no tier`);
+      // tftips publishes boards and guides but no tier, so its row is honestly empty;
+      // every other source must credit the tier it ranked the board with.
+      if (link.source !== 'tftips') assert.ok(link.tier, `${candidate.slug} / ${link.source} has no tier`);
     }
   }
 });

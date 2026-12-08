@@ -670,7 +670,7 @@ function CompCluster({
         {/* Smaller on phones so a tier still fits four carries per row under
             the now-larger tier bar; 64px from sm up. */}
         <span className="relative block w-12 sm:w-16" style={{ aspectRatio: '1 / 1.1547' }}>
-          <UnitHex name={comp.carry.name} cost={comp.carry.cost} icon={comp.carry.icon} fill tip={true} locked={comp.carry.locked} unlockLabel={comp.carry.unlockLabel} />
+          <UnitHex name={comp.carry.name} cost={comp.carry.cost} icon={comp.carry.icon} fill tip={false} locked={comp.carry.locked} unlockLabel={comp.carry.unlockLabel} />
           {comp.cover ? (
             <span className="absolute inset-x-0 -bottom-1 z-20 mx-auto w-fit">
               <CoverBadge cover={comp.cover} size={24} frame={costOf(comp.carry.cost)} />
@@ -697,10 +697,11 @@ function CompCluster({
       href={hrefFor(comp.slug)}
       scroll={false}
       aria-label={aria}
+      title={comp.title}
       className={`flex items-center gap-3 rounded-lg p-2 ${active ? 'bg-util ring-1 ring-brand' : 'smooth hover:bg-util'}`}
     >
       <span className="relative shrink-0">
-        <UnitHex name={comp.carry.name} cost={comp.carry.cost} icon={comp.carry.icon} size={52} tip={true} locked={comp.carry.locked} unlockLabel={comp.carry.unlockLabel} />
+        <UnitHex name={comp.carry.name} cost={comp.carry.cost} icon={comp.carry.icon} size={52} tip={false} locked={comp.carry.locked} unlockLabel={comp.carry.unlockLabel} />
         {band || trend ? (
           <span title={cornerLabel} className="absolute -left-1.5 -top-1.5 z-20">
             <span className="sr-only">{cornerLabel}</span>

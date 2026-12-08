@@ -521,6 +521,7 @@ const en = {
     count: (shown: number, total: number) => `${shown} of ${total} encounters`,
     empty: 'No encounter matches that search.',
     source: `TFTIQ · Set ${setNumber} encounter pool and odds`,
+    stale: `The source site has not published Set ${setNumber}'s encounter pool yet (the set has one, the table behind this page does not). Nothing is shown rather than last set's odds.`,
   },
   tables: {
     sub: 'Every number behind a roll, a level-up and a gold decision this set — plus the full list of loot tables and drop rates.',
@@ -557,6 +558,7 @@ const en = {
       conditional: 'Conditional odds',
       weight: 'Weight',
       source: `Loot tables and drop rates for Set ${setNumber}; the game stays the source of truth.`,
+      stale: `The source site has not published Set ${setNumber}'s loot tables yet. Shop odds, pool sizes and gold income above are current; the loot tables stay hidden rather than show last set's numbers.`,
     },
   },
   builder: {
@@ -1564,6 +1566,7 @@ const vi: typeof en = {
     count: (shown: number, total: number) => `${shown}/${total} Kỳ ngộ`,
     empty: 'Không có Kỳ ngộ nào khớp tìm kiếm.',
     source: `TFTIQ · bể Kỳ ngộ và tỉ lệ mùa ${setNumber}`,
+    stale: `Trang nguồn chưa đăng bể Kỳ ngộ của mùa ${setNumber} (mùa có Kỳ ngộ, bảng đứng sau trang này thì chưa). Trang để trống thay vì hiện tỉ lệ mùa trước.`,
   },
   tables: {
     sub: 'Toàn bộ con số đằng sau mỗi lần roll, lên cấp và quyết định vàng trong mùa này — cùng danh sách bảng loot và tỉ lệ rơi.',
@@ -1600,6 +1603,7 @@ const vi: typeof en = {
       conditional: 'Tỉ lệ có điều kiện',
       weight: 'Trọng số',
       source: '',
+      stale: `Trang nguồn chưa đăng bảng loot của mùa ${setNumber}. Tỉ lệ cửa hàng, bể tướng và thu nhập vàng ở trên đã đúng mùa này; bảng loot được ẩn thay vì hiện số của mùa trước.`,
     },
   },
   builder: {

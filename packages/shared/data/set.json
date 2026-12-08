@@ -1,18 +1,12 @@
 {
-  "number": 18,
+  "number": 19,
   "name": {
-    "en": "Enchanted Wilds",
-    "vi": "Đại Ngàn Kỳ Bí"
+    "en": "Prismatic Tour",
+    "vi": "Nhạc Hội Muôn Màu"
   },
-  "banner": "/images/tft/enchanted-wilds-banner.webp",
+  "banner": "/images/tft/set19-header.webp",
   "features": {
-    "wisps": true,
+    "wisps": false,
     "encounters": true
-  },
-  "upcoming": {
-    "number": 19,
-    "name": {
-      "en": "Prismatic Tour"
-    }
   }
 }

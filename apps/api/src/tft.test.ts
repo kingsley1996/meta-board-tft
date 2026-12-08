@@ -19,7 +19,8 @@ test('rows carry the columns the catalog tables insert', async () => {
 
   for (const champion of data.champions.slice(0, 20)) {
     assert.equal(typeof champion.api_name, 'string');
-    assert.match(champion.icon, /^\/tft\/champions\/[a-z0-9.-]+\.png$/);
+    // Set 19 ships its art under /tft/set19/<kind>/ as .webp; earlier sets sit at /tft/<kind>/.
+    assert.match(champion.icon, /^\/tft\/(?:set\d+\/)?champions\/[a-z0-9.-]+\.(?:png|webp)$/);
     assert.ok(Array.isArray(champion.traits));
   }
   for (const trait of data.traits.slice(0, 20)) {
@@ -28,7 +29,8 @@ test('rows carry the columns the catalog tables insert', async () => {
   }
   for (const item of data.items.slice(0, 20)) {
     assert.ok(Array.isArray(item.composition));
-    assert.match(item.icon, /^\/tft\/items\//);
+    // Set-19 emblems ship no upstream art; every other item still has its icon.
+    if (item.icon) assert.match(item.icon, /^\/tft\/(?:set\d+\/)?items\//);
   }
   for (const augment of data.augments.slice(0, 20)) {
     assert.ok(augment.rarity === null || [1, 2, 3].includes(augment.rarity));

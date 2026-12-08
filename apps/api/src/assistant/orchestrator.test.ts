@@ -49,7 +49,7 @@ test('intent routing distinguishes stats, patches, mechanics and live strategy',
   assert.equal(detectIntent('patch nay buff gi', [], []), 'patch_change');
   assert.equal(detectIntent('set hien tai', [], []), 'set_patch');
   assert.equal(detectIntent('xin chao', [], []), 'unsupported_or_unknown');
-  assert.equal(detectIntent('how do wisps work', [], []), 'gameplay_knowledge');
+  assert.equal(detectIntent('how does the unlock mechanic work', [], []), 'gameplay_knowledge');
   assert.equal(detectIntent('how does interest work', [], []), 'gameplay_knowledge');
   assert.equal(detectIntent('level 7 40 vang 30 hp nen roll hay len 8', [], []), 'strategy_analysis');
   assert.equal(detectIntent('board nay co du manh de len cap khong', [], []), 'strategy_analysis');

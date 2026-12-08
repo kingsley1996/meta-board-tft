@@ -291,7 +291,9 @@ const [clusterId, clusterInfo, compsStats] = await Promise.all([
   getJson(`${API}/latest_cluster_info?tft_set=TFTSet19`),
   getJson(`${API}/comps_stats?tft_set=TFTSet19`),
 ]);
-const clusters = clusterInfo.cluster_info.cluster_details.clusters.map((entry) => entry.Cluster);
+const clusterEntries = clusterInfo.cluster_info.cluster_details.clusters;
+const clusters = clusterEntries.map((entry) => entry.Cluster);
+const clusterById = new Map(clusterEntries.map((entry) => [entry.Cluster, entry]));
 
 const totalGames = compsStats.results.find((r) => r.cluster === '')?.places[0] || 1;
 const statsByCluster = new Map();
@@ -352,6 +354,12 @@ const augmentEntry = (api) => {
     nameVi: local?.nameVi ?? (meta.name !== name ? meta.name : null),
     icon: local?.icon ?? null,
   };
+};
+const enNameByApi = new Map([...en.units, ...en.traits, ...en.augments].map((entry) => [entry.apiName, entry.en_name ?? entry.name]));
+const viNameByApi = new Map([...vi.units, ...vi.traits, ...vi.augments].map((entry) => [entry.apiName, entry.name]));
+const compName = (cluster, names) => {
+  const raw = cluster?.name_string || cluster?.name?.map((entry) => entry.name).join(', ') || '';
+  return raw.split(/,\s*/).map((api) => names.get(api) ?? api).filter(Boolean).join(' ');
 };
 
 const comps = details.map(({ results: comp }) => {
@@ -498,6 +506,9 @@ const comps = details.map(({ results: comp }) => {
 
   return {
     id: Number(comp.cluster),
+    name: compName(clusterById.get(Number(comp.cluster)), enNameByApi),
+    nameVi: compName(clusterById.get(Number(comp.cluster)), viNameByApi),
+    nameString: clusterById.get(Number(comp.cluster))?.name_string ?? null,
     level,
     count: stat?.count ?? comp.overall.count,
     avg,
@@ -588,6 +599,9 @@ if (comps.length < 30) problems.push(`comps: ${comps.length} < 30`);
 for (const comp of comps) {
   if (comp.units.length < 5) problems.push(`comp ${comp.id}: ${comp.units.length} units`);
   if (!comp.traits.length) problems.push(`comp ${comp.id}: no traits`);
+  if (!comp.name || !comp.nameVi || /\b(?:DA_|TFT)/.test(comp.name) || /\b(?:DA_|TFT)/.test(comp.nameVi)) {
+    problems.push(`comp ${comp.id}: missing localized MetaTFT name`);
+  }
 }
 if (problems.length) throw new Error(problems.join('\n'));
 

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { Chip, ItemTile, Panel, tierColor } from '@/components/ui';
 import { PatchBar } from '@/components/patch-bar';
 import { itemMetaByName, patch, unitStats } from '@/lib/data';
@@ -8,6 +8,7 @@ import type { Tier } from '@/lib/tiers';
 import type { Lang } from '@/lib/i18n';
 import { messages } from '@/lib/messages';
 import tft from '@tftiq/shared/data/tft.json';
+import { previousSlug } from '@/lib/set-redirects';
 import { getTip, itemName } from '@/lib/tips';
 
 const championByName = new Map(tft.champions.map((champion) => [champion.name, champion]));
@@ -57,6 +58,8 @@ function StatCard({ label, value, hint }: { label: string; value: string; hint?:
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang; slug: string }> }): Promise<Metadata> {
   const { lang, slug } = await params;
+  const moved = previousSlug('items', slug);
+  if (moved) permanentRedirect(`/${lang}/items/${moved}`);
   const item = tft.items.find((entry) => entry.slug === slug);
   if (!item) return {};
   const name = itemName(item.name, lang);

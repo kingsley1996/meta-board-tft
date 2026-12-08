@@ -1,15 +1,18 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { Panel, UnitHex } from '@/components/ui';
 import { PatchBar } from '@/components/patch-bar';
 import type { Lang } from '@/lib/i18n';
 import { messages } from '@/lib/messages';
+import { previousSlug } from '@/lib/set-redirects';
 import tft from '@tftiq/shared/data/tft.json';
 import { championNameToSlug, getTip, traitName, traitStyleForName, unitName, unitTraitNames } from '@/lib/tips';
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang; slug: string }> }): Promise<Metadata> {
   const { lang, slug } = await params;
+  const moved = previousSlug('traits', slug);
+  if (moved) permanentRedirect(`/${lang}/traits/${moved}`);
   const trait = tft.traits.find((entry) => entry.slug === slug);
   if (!trait) return {};
   const name = traitName(trait.name, lang);

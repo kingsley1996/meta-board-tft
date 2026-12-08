@@ -41,15 +41,15 @@ async function fixture(customAliases: { alias: string; entityType: string; entit
   const data = await loadStaticGameData();
   return buildCatalog(
     {
-      champions: [championRow(data, 'Ahri'), championRow(data, 'Gromp'), championRow(data, 'Taric')],
-      traits: [traitRow(data, 'Ravager'), traitRow(data, 'Fae')],
+      champions: [championRow(data, 'Ahri'), championRow(data, 'Wukong'), championRow(data, 'Taric')],
+      traits: [traitRow(data, 'Slayer'), traitRow(data, 'Juggernaut')],
       items: [
         itemRow(data, 'B.F. Sword'),
         itemRow(data, "Guinsoo's Rageblade"),
         itemRow(data, 'Giant Slayer'),
         itemRow(data, 'Spirit Visage'),
-        itemRow(data, 'Ravager Emblem'),
-        itemRow(data, 'Fae Emblem'),
+        itemRow(data, 'Slayer Emblem'),
+        itemRow(data, 'Juggernaut Emblem'),
       ],
       augments: [augmentRow(data, 'Cursed Crown'), augmentRow(data, 'Champ Delivery'), augmentRow(data, 'Champ Delivery+')],
     },
@@ -79,11 +79,11 @@ test('curated entity aliases target names that exist in the active set', async (
 
 test('search resolves Vietnamese champion names and API names', async () => {
   const catalog = await fixture();
-  const vietnamese = searchCatalog(catalog, 'coc thanh tinh', 'champion');
-  assert.equal(vietnamese[0]?.entity.name, 'Gromp');
+  const vietnamese = searchCatalog(catalog, 'ngo khong', 'champion');
+  assert.equal(vietnamese[0]?.entity.name, 'Wukong');
   assert.equal(vietnamese[0]?.score, 100);
 
-  const apiName = searchCatalog(catalog, 'DA_18_Ahri', 'champion');
+  const apiName = searchCatalog(catalog, 'DA_19_Ahri', 'champion');
   assert.equal(apiName[0]?.entity.name, 'Ahri');
 });
 
@@ -115,14 +115,14 @@ test('catalog aliases resolve historical item names and trait aliases in natural
   assert.ok(item.some((match) => match.entity.name === 'Spirit Visage'));
 
   const trait = findEntityMentions(catalog, 'Slayer có mốc kích hoạt nào?');
-  assert.ok(trait.some((match) => match.entity.name === 'Ravager'));
+  assert.ok(trait.some((match) => match.entity.name === 'Slayer'));
 
   const translated = findEntityMentions(catalog, 'Mình đang có Cuồng Đao Guinsoo');
   assert.ok(translated.some((match) => match.entity.name === "Guinsoo's Rageblade"));
 });
 
 test('catalog resolves aliases loaded from persistent storage', async () => {
-  const catalog = await fixture([{ alias: 'fox mage', entityType: 'champion', entityId: entityId('champion', 'DA_18_Ahri') }]);
+  const catalog = await fixture([{ alias: 'fox mage', entityType: 'champion', entityId: entityId('champion', 'DA_19_Ahri') }]);
   const matches = findEntityMentions(catalog, 'Is Fox Mage good with this item?');
   assert.ok(matches.some((match) => match.entity.name === 'Ahri'));
 });
@@ -130,9 +130,9 @@ test('catalog resolves aliases loaded from persistent storage', async () => {
 test('search resolves trait and emblem aliases', async () => {
   const catalog = await fixture();
   const trait = searchCatalog(catalog, 'slayer', 'trait');
-  assert.equal(trait[0]?.entity.name, 'Ravager');
+  assert.equal(trait[0]?.entity.name, 'Slayer');
   const emblem = searchCatalog(catalog, 'slayer emblem', 'item');
-  assert.equal(emblem[0]?.entity.name, 'Ravager Emblem');
+  assert.equal(emblem[0]?.entity.name, 'Slayer Emblem');
 });
 
 test('search respects type filter and limit', async () => {
@@ -152,18 +152,18 @@ test('parseEntityId rejects malformed IDs', () => {
 
 test('longer overlapping names win over their trait suffix', async () => {
   const catalog = await fixture();
-  const item = findEntityMentions(catalog, 'Ấn Tiên Linh (Fae Emblem)');
-  assert.deepEqual(item.map((match) => match.entity.id), [entityId('item', 'DA_18_EmblemFae')]);
+  const item = findEntityMentions(catalog, 'Ấn Dũng Sĩ (Juggernaut Emblem)');
+  assert.deepEqual(item.map((match) => match.entity.id), [entityId('item', 'DA_18_EmblemJuggernaut')]);
 
-  const trait = findEntityMentions(catalog, 'Tiên Linh (Fae)');
-  assert.deepEqual(trait.map((match) => match.entity.id), [entityId('trait', 'DA_18_Fae')]);
+  const trait = findEntityMentions(catalog, 'Dũng Sĩ (Juggernaut)');
+  assert.deepEqual(trait.map((match) => match.entity.id), [entityId('trait', 'DA_19_Juggernaut')]);
 });
 
 test('emblem items expose their granted trait', async () => {
   const catalog = await fixture();
-  const emblem = catalog.byId.get(entityId('item', 'DA_18_EmblemFae'));
+  const emblem = catalog.byId.get(entityId('item', 'DA_18_EmblemJuggernaut'));
   assert.ok(emblem);
-  assert.equal(grantedTrait(catalog, emblem)?.id, entityId('trait', 'DA_18_Fae'));
+  assert.equal(grantedTrait(catalog, emblem)?.id, entityId('trait', 'DA_19_Juggernaut'));
   const sword = catalog.byId.get(entityId('item', 'TFT_Item_BFSword'));
   assert.ok(sword);
   assert.equal(grantedTrait(catalog, sword), null);

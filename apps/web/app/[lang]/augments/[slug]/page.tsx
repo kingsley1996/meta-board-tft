@@ -1,15 +1,18 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { AugmentTile, Panel } from '@/components/ui';
 import { PatchBar } from '@/components/patch-bar';
 import type { Lang } from '@/lib/i18n';
 import { messages } from '@/lib/messages';
 import tft from '@tftiq/shared/data/tft.json';
+import { previousSlug } from '@/lib/set-redirects';
 import { augmentName, augmentRarity, getTip } from '@/lib/tips';
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang; slug: string }> }): Promise<Metadata> {
   const { lang, slug } = await params;
+  const moved = previousSlug('augments', slug);
+  if (moved) permanentRedirect(`/${lang}/augments/${moved}`);
   const augment = tft.augments.find((entry) => entry.slug === slug);
   if (!augment) return {};
   const name = augmentName(augment.name, lang);

@@ -122,12 +122,12 @@ export type TipData =
   | { kind: 'augment'; name: string; desc: string; rarity: number | null }
   | { kind: 'trait'; name: string; desc: string; icon: string | null; thresholds: number[]; styles: number[]; breakpoints: Breakpoint[] };
 
+// The live catalog is the game's own data (abilities with keywords, trait ladders with
+// Riot's rank per rung), so it wins; the leaked set-19 file only covers names the feed
+// still lacks.
 export function getTip(kind: string, name: string, lang: Lang, set?: number | string): TipData | null {
-  const isSet19 = set === 19 || set === '19';
   if (kind === 'champion') {
-    const champion19 = isSet19
-      ? set19ChampionByName.get(name)
-      : (!championByName.has(name) ? set19ChampionByName.get(name) : null);
+    const champion19 = !championByName.has(name) ? set19ChampionByName.get(name) : null;
     if (champion19) {
       let mana: { start: number; max: number } | null = null;
       if (champion19.ability?.mana) {
@@ -199,9 +199,7 @@ export function getTip(kind: string, name: string, lang: Lang, set?: number | st
     return { kind, name: augmentName(name, lang), desc: pick(lang, augment.desc, augment.descVi), rarity: augment.rarity };
   }
   if (kind === 'trait') {
-    const trait19 = isSet19
-      ? set19TraitByName.get(name)
-      : (!traitByName.has(name) ? set19TraitByName.get(name) : null);
+    const trait19 = !traitByName.has(name) ? set19TraitByName.get(name) : null;
     if (trait19) {
       const thresholds = trait19.breakpoints.map((b) => b.count);
       const styles = trait19.breakpoints.map((_, i) => [1, 3, 5, 6][Math.min(i, 3)]);

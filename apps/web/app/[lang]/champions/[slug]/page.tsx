@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { ItemTile, Panel, UnitHex, itemHref, tierColor } from '@/components/ui';
 import { ChampionStatsPanel, type StatBlock } from '@/components/champion-stats-panel';
 import { HexBoard } from '@/components/hex-board';
@@ -10,6 +10,7 @@ import { backendJson } from '@/lib/backend';
 import { compStatsBySlug, iconByName, itemTierByName, itemTiers, unitAbilityAttributes, unitRoles, type UnitStatBlock, unitStats } from '@/lib/data';
 import { locales, type Lang } from '@/lib/i18n';
 import { messages } from '@/lib/messages';
+import { previousSlug } from '@/lib/set-redirects';
 import { championDetail, championSlugToName, keywordsFor } from '@/lib/tips';
 
 // Same list URL the comps routes fetch, so this render reads it from Next's data
@@ -41,6 +42,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Lan
 
 export default async function ChampionPage({ params }: { params: Promise<{ lang: Lang; slug: string }> }) {
   const { lang, slug } = await params;
+  const moved = previousSlug('champions', slug);
+  if (moved) permanentRedirect(`/${lang}/champions/${moved}`);
   const champion = await detail(slug, lang);
   if (!champion) notFound();
   const t = messages[lang].champion;

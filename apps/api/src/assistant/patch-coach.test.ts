@@ -14,14 +14,18 @@ import { ProviderError, type ProviderRequest, type ProviderResult, type Provider
 const snapshot = await readPatchNotes();
 const live = snapshot.patches.find((entry) => entry.patch === snapshot.livePatch)!;
 assert.ok(live?.rows.length, 'The committed live patch must contain changes');
-const historical = snapshot.patches.find((entry) => entry.patch !== live.patch && entry.release === 'base' && entry.rows.length)!;
-const micro = snapshot.patches.find((entry) => entry.patch !== live.patch && entry.release === 'mid_patch' && entry.rows.length)!;
-assert.ok(historical, 'The snapshot must contain historical base notes');
-assert.ok(micro, 'The snapshot must contain exact micro-patch notes');
+// A rotation window carries only the live set's articles: the base is the live patch itself
+// until the next one ships, and 19.1b-style mid-patches sit beside it.
+const historical = snapshot.patches.find((entry) => entry.release === 'base' && entry.rows.length)!;
+const micro = snapshot.patches.find((entry) => entry.release === 'mid_patch' && entry.rows.length)!;
+assert.ok(historical?.rows.length, 'The snapshot must contain base notes');
+assert.ok(micro?.rows.length, 'The snapshot must contain exact micro-patch notes');
 const pbe = JSON.parse(await readFile(new URL(import.meta.resolve('@tftiq/shared/data/pbe.json')), 'utf8')) as PatchNotesPbeFile;
 const stats = await loadMetaStats();
-const impactRow = live.rows.find((row) => row.kind === 'trait')!;
-assert.ok(impactRow, 'The live snapshot must contain a trait for the synthetic board');
+// A launch patch can ship no trait balance change at all, so the synthetic board points at
+// whichever live row exists; the impact path is what this fixture exercises.
+const impactRow = live.rows.find((row) => row.kind === 'trait') ?? live.rows[0]!;
+assert.ok(impactRow, 'The live snapshot must contain a row for the synthetic board');
 
 // Ambient metadata must not overwrite each patch source's version.
 const ACTIVE_PATCH = '0.0';
@@ -219,9 +223,8 @@ test('current patch overview uses the real live notes, then regenerates with ful
 });
 
 test('previous-patch comparison fetches both patches across tool rounds', async (t) => {
-  const liveIndex = snapshot.patches.findIndex((entry) => entry.patch === snapshot.livePatch);
-  const previous = snapshot.patches[liveIndex + 1];
-  assert.ok(previous?.rows.length, 'The snapshot must contain a previous released patch with rows');
+  const previous = snapshot.patches.find((entry) => entry.patch !== snapshot.livePatch && entry.rows.length);
+  assert.ok(previous, 'The snapshot must contain another released patch with rows');
   const overview = await getPatchNotes({}, 'vi');
   const prevNotes = await getPatchNotes({ patch: previous.patch }, 'vi');
   assert.deepEqual(overview.availablePatches, snapshot.patches.map((entry) => entry.patch));
@@ -309,7 +312,7 @@ test('entity no-match does not repeat a claimed buff percentage or infer that no
 
 test('nerf plus strategy/stats wording keeps patch intent across three tool rounds and the six-source cap', async (t) => {
   const overview = await getPatchNotes({}, 'en');
-  const focused = await getPatchNotes({ query: impactRow.name.en, kind: 'trait' }, 'en');
+  const focused = await getPatchNotes({ query: impactRow.name.en, kind: impactRow.kind }, 'en');
   const generate = scripted(t, [
     plan(call('get_patch_notes', {}), call('search_comps', { query: 'Patch Lab', limit: 5 })),
     (req) => {
@@ -325,7 +328,7 @@ test('nerf plus strategy/stats wording keeps patch intent across three tool roun
       const board = toolData<{ comp: { units: { name: string }[]; traits: { name: string }[] } }>(req, 'get_comp')[0].data.comp;
       assert.equal(board.units[0].name, SENTINEL);
       assert.equal(board.traits[0].name, impactRow.name.en);
-      return result('', [call('get_patch_notes', { query: board.traits[0].name, kind: 'trait' })]);
+      return result('', [call('get_patch_notes', { query: board.traits[0].name, kind: impactRow.kind })]);
     },
     (req) => {
       const evidence = finalEvidence(req, [overview, focused]);

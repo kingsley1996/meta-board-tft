@@ -28,8 +28,13 @@ test('PBE adapter exposes Academy editorials only on matched comps', () => {
   assert.ok(enriched.augments.length);
   assert.ok(enriched.stages.length);
   assert.ok(enriched.tips.includes('TFT Academy:'));
+  assert.equal(enriched.title, source.name);
+  assert.equal(enriched.titleVi, source.nameVi);
   assert.equal(enriched.style, academy.style);
   assert.equal(enriched.difficulty, academy.difficulty);
+
+  const vietnamese = pbeCompsResponse('vi').comps.find((comp) => comp.slug === String(source.id));
+  assert.equal(vietnamese?.title, source.nameVi);
 
   const unmatched = response.comps.find((comp) => !comp.augments.length);
   if (!unmatched) throw new Error('expected at least one unmatched comp');

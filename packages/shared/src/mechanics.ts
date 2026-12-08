@@ -1,7 +1,7 @@
-// Set 18 system tables (patch 18.4). Values cross-checked against MetaTFT /
-// TFTFlow / LoL Wiki tables — these are game rules, not our statistics, so the
-// site only mirrors them: the game stays the source of truth.
-export const mechanicsPatch = '18.4';
+// Set 19 system tables (patch 19.1b). Values cross-checked against tftips'
+// /tables/shop-odds and /specs/player, which mirror the live client: these are
+// game rules, not our statistics, so the site only mirrors them.
+export const mechanicsPatch = '19.1';
 
 export const shopOdds: { level: number; odds: number[] }[] = [
   { level: 1, odds: [100, 0, 0, 0, 0] },
@@ -18,7 +18,8 @@ export const shopOdds: { level: number; odds: number[] }[] = [
 ];
 
 // XP needed to reach each level (2 XP free every round, 4 XP costs 4 gold).
-// Matches the Set 18 leveling table published on tftflow (7→8 costs 56 XP).
+// Set 19 restored 7→8 to 60 (patch 19.1: 56 → 60); level 10 still has no
+// published 10→11 cost, so the table stops there.
 export const xpTable: { level: number; xp: number }[] = [
   { level: 2, xp: 2 },
   { level: 3, xp: 2 },
@@ -26,17 +27,20 @@ export const xpTable: { level: number; xp: number }[] = [
   { level: 5, xp: 10 },
   { level: 6, xp: 20 },
   { level: 7, xp: 36 },
-  { level: 8, xp: 56 },
+  { level: 8, xp: 60 },
   { level: 9, xp: 68 },
   { level: 10, xp: 68 },
 ];
 
+// Set 19 shop pools: the four 7-cost units draw from the 5-cost pool (9 copies
+// each), not a pool of their own — hence the note on the last row.
 export const poolSizes: { cost: number; copies: number; distinct: number }[] = [
-  { cost: 1, copies: 30, distinct: 14 },
-  { cost: 2, copies: 25, distinct: 13 },
-  { cost: 3, copies: 18, distinct: 14 },
-  { cost: 4, copies: 10, distinct: 14 },
-  { cost: 5, copies: 9, distinct: 10 },
+  { cost: 1, copies: 30, distinct: 15 },
+  { cost: 2, copies: 25, distinct: 18 },
+  { cost: 3, copies: 18, distinct: 16 },
+  { cost: 4, copies: 10, distinct: 22 },
+  { cost: 5, copies: 9, distinct: 19 },
+  { cost: 7, copies: 9, distinct: 4 },
 ];
 
 export const incomeBase: { rounds: string; gold: number }[] = [

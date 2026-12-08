@@ -37,23 +37,25 @@ function fixture(text: string, lang: 'en' | 'vi' = 'en'): Evidence {
 test('semantic mechanics matching covers topics and paraphrases', () => {
   assert.equal(mechanicsFor('hello', 'en'), null);
   assert.equal(isMechanicsQuestion('hello'), false);
-  assert.equal(mechanicsFor('How do Wisps work?', 'en')!.topic, 'wisps');
+  assert.equal(mechanicsFor('How do Wisps work?', 'en', '18')!.topic, 'wisps');
+  assert.equal(mechanicsFor('How does K/DA work?', 'en')!.topic, 'kda');
   assert.match(mechanicsFor('Lãi vàng hoạt động thế nào?', 'vi')!.rules.join(' '), /10-19:1/);
   assert.match(mechanicsFor('Should I save gold for interest?', 'en')!.rules.join(' '), /Interest/);
   assert.match(mechanicsFor('When should I level up?', 'en')!.rules.join(' '), /XP/);
   assert.match(mechanicsFor('What does the emblem do?', 'en')!.rules.join(' '), /grant \+1 trait/);
-  const coven = mechanicsFor('How does Coven work?', 'en')!;
+  const coven = mechanicsFor('How does Coven work?', 'en', '18')!;
   assert.match(coven.rules.join(' '), /Essence/);
   assert.doesNotMatch(coven.rules.join(' '), /Elderwood/);
-  assert.equal(mechanicsFor('Coven và Wisp tương tác thế nào?', 'vi')!.topic, 'wisps,coven');
-  assert.match(mechanicsFor('What is Set 18?', 'en')!.rules.join(' '), /Enchanted Wilds/);
-  assert.equal(mechanicsFor('Wisp và Blossom tương tác thế nào?', 'vi')!.topic, 'wisps,blossom');
+  assert.equal(mechanicsFor('Coven và Wisp tương tác thế nào?', 'vi', '18')!.topic, 'wisps,coven');
+  assert.match(mechanicsFor('What is Set 18?', 'en', '18')!.rules.join(' '), /Enchanted Wilds/);
+  assert.equal(mechanicsFor('Wisp và Blossom tương tác thế nào?', 'vi', '18')!.topic, 'wisps,blossom');
 });
 
 test('mechanics data carries patch and source metadata', () => {
-  const source = mechanicsSource('18');
+  // The default set is the live one, so its patch must be the patch the rest of the app reports.
+  const source = mechanicsSource();
   assert.equal(source.patch, mechanicsPatch);
-  assert.equal(source.title, 'Enchanted Wilds mechanics');
+  assert.equal(source.title, 'Prismatic Tour mechanics');
   assert.match(source.updated, /^2026-/);
   assert.equal(mechanicsFor('How do Wisps work?', 'en', '18')!.setName, 'Enchanted Wilds');
 });

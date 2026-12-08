@@ -3,15 +3,15 @@ import assert from 'node:assert/strict';
 import { translateCompTitle } from './tftflow-comps.ts';
 
 test('translates champion and trait words in tftflow titles', () => {
-  assert.equal(translateCompTitle('Yunara Executioner Reroll'), 'Yunara Đao Phủ Reroll');
-  assert.equal(translateCompTitle('Invoker Brambleback'), 'Thuật Sĩ Bụi Gai Đỏ');
-  assert.equal(translateCompTitle('Blossom'), 'Hoa Linh');
-  assert.equal(translateCompTitle('Master Yi Adaptor'), 'Master Yi Thích Ứng');
-  assert.equal(translateCompTitle('Elise Ravager-Emblem'), 'Ấn Elise Tàn Phá');
+  assert.equal(translateCompTitle('Yunara Slayer Reroll'), 'Yunara Đồ Tể Reroll');
+  assert.equal(translateCompTitle('Ahri Arcanist'), 'Ahri Pháp Sư');
+  assert.equal(translateCompTitle('Slayer'), 'Đồ Tể');
+  assert.equal(translateCompTitle('Elise Juggernaut'), 'Elise Dũng Sĩ');
+  assert.equal(translateCompTitle('Elise Slayer-Emblem'), 'Ấn Elise Đồ Tể');
 });
 
 test('keeps separators and unknown words as written', () => {
-  assert.equal(translateCompTitle('Cinderling / Pebbles Riftbeast'), 'Mầm Non / Sỏi Quái Rừng');
-  assert.equal(translateCompTitle('Karma & Yunara Blossom'), 'Karma & Yunara Hoa Linh');
-  assert.equal(translateCompTitle('Azir Reroll'), 'Azir Reroll');
+  assert.equal(translateCompTitle('Cinderling / Pebbles Riftbeast'), 'Cinderling / Pebbles Riftbeast');
+  assert.equal(translateCompTitle('Yunara & Elise Slayer'), 'Yunara & Elise Đồ Tể');
+  assert.equal(translateCompTitle('Yunara Reroll'), 'Yunara Reroll');
 });

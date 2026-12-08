@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "node --watch --env-file-if-exists=.env src/index.ts",
-    "start": "node src/index.ts",
+    "start": "node --env-file-if-exists=.env src/index.ts",
     "seed": "node --env-file-if-exists=.env seed/seed.ts",
     "seed:economy": "node --env-file-if-exists=.env seed/add-economy-comps.ts",
     "seed:tiers": "node --env-file-if-exists=.env seed/sync-tiers.ts",

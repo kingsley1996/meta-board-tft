@@ -24,6 +24,15 @@ test('Set 19 catalog has stable ids, unlocks, items, and encounters', () => {
   assert.equal(set19.encounters.length, 25);
 });
 
+test('every PBE comp uses its localized MetaTFT name', () => {
+  for (const comp of set19Comps.comps) {
+    assert.ok(comp.name, `comp ${comp.id} has no English name`);
+    assert.ok(comp.nameVi, `comp ${comp.id} has no Vietnamese name`);
+    assert.ok(!/\b(?:DA_|TFT)/.test(comp.name), `comp ${comp.id} still has an API-name title`);
+    assert.ok(!/\b(?:DA_|TFT)/.test(comp.nameVi), `comp ${comp.id} still has an API-name Vietnamese title`);
+  }
+});
+
 test('Set 19 catalog icons resolve to real files', () => {
   const icons = [
     ...set19.champions.map((row) => row.icon),

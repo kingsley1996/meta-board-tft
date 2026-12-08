@@ -1,27 +1,27 @@
 {
-  "generatedAt": "2026-11-21T08:41:01.114Z",
-  "latestPatch": "18.7",
-  "livePatch": "18.7",
+  "generatedAt": "2026-12-07T05:11:08.599Z",
+  "latestPatch": "19.1b",
+  "livePatch": "19.1",
   "patches": [
     {
-      "patch": "18.7",
-      "release": "base",
-      "base": "18.7",
-      "dayDate": null,
-      "set": 18,
-      "title": "Teamfight Tactics patch 18.7",
-      "titleVi": "Đấu Trường Chân Lý - Bản Cập Nhật 18.7",
-      "publishedAt": "2026-11-17T19:00:00.000Z",
-      "updatedAt": "2026-11-17T19:00:00.000Z",
-      "version": "18.7",
-      "revision": "628zSxFc5A9zpvgy9XxE5R",
+      "patch": "19.1b",
+      "release": "mid_patch",
+      "base": "19.1",
+      "dayDate": "2026-12-02",
+      "set": 19,
+      "title": "Teamfight Tactics patch 19.1b",
+      "titleVi": "Đấu Trường Chân Lý - Bản Cập Nhật 19.1b",
+      "publishedAt": "2026-12-02",
+      "updatedAt": "2026-12-01T19:00:00.000Z",
+      "version": "19.1b",
+      "revision": "OV5jT1e9dW2MthCL2a72r3",
       "sha256": {
-        "en": "79195c2f5c08f1659e66d3d91eb181497cbdffd075ed5b0459a343a4d849a963",
-        "vi": "c0a4f2c04afba377168e499b21d73cd52383d0b1d3e55d344df3d1fd685bd44f"
+        "en": "5ac6dcf1d53994ee9b1f19769f8daf7d7cbbc1d3913e026886aa32fc440f29ea",
+        "vi": "086f541e283520c397e29d8b70f3b21982720aee8b66b0fd571b2e37d458f5c0"
       },
       "url": {
-        "en": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-18-7",
-        "vi": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-18-7"
+        "en": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1",
+        "vi": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-19-1"
       },
       "source": {
         "name": "Riot Games",
@@ -31,580 +31,263 @@
         }
       },
       "stats": {
-        "articleArrows": 39,
-        "rows": 34,
-        "unmatched": 4
+        "articleArrows": 38,
+        "rows": 8,
+        "unmatched": 0
       },
       "counts": {
-        "buff": 12,
-        "nerf": 10,
-        "adjust": 12
+        "buff": 3,
+        "nerf": 2,
+        "adjust": 3
       },
       "headings": [
         {
-          "en": "TRAITS",
-          "vi": "TỘC/HỆ"
-        },
-        {
-          "en": "UNITS: TIER 3",
-          "vi": "TƯỚNG: BẬC 3"
-        },
-        {
           "en": "AUGMENTS",
           "vi": "NÂNG CẤP"
+        },
+        {
+          "en": "ITEMS",
+          "vi": "TRANG BỊ"
+        },
+        {
+          "en": "RADIANT ITEMS",
+          "vi": "TRANG BỊ"
         }
       ],
       "rows": [
         {
-          "ref": "DA_18_Coven",
-          "slug": "da-18-coven",
-          "kind": "trait",
-          "table": "traits",
-          "name": {
-            "en": "Coven",
-            "vi": "Tiên Hắc Ám"
-          },
-          "icon": "/tft/traits/da-18-coven.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "TRAITS",
-          "field": {
-            "en": "Essence per loss",
-            "vi": "Tinh hoa mỗi trận thua"
-          },
-          "from": "22/28/35/60",
-          "to": "22/28/35/70",
-          "direction": "adjust"
-        },
-        {
-          "ref": "DA_18_Eclipse",
-          "slug": "da-18-eclipse",
-          "kind": "trait",
-          "table": "traits",
-          "name": {
-            "en": "Eclipse",
-            "vi": "Thiên Thực"
-          },
-          "icon": "/tft/traits/da-18-eclipse.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "TRAITS",
-          "field": {
-            "en": "delay",
-            "vi": "Độ trễ Thiên Thực"
-          },
-          "from": "8 seconds",
-          "to": "9 seconds",
-          "direction": "adjust"
-        },
-        {
-          "ref": "DA_18_Eclipse",
-          "slug": "da-18-eclipse",
-          "kind": "trait",
-          "table": "traits",
-          "name": {
-            "en": "Eclipse",
-            "vi": "Thiên Thực"
-          },
-          "icon": "/tft/traits/da-18-eclipse.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "TRAITS",
-          "field": {
-            "en": "Repeating kill time",
-            "vi": "Thời gian hạ gục lặp lại"
-          },
-          "from": "3.5 seconds",
-          "to": "3 seconds",
-          "direction": "adjust"
-        },
-        {
-          "ref": "DA_18_Elderwood",
-          "slug": "da-18-elderwood",
-          "kind": "trait",
-          "table": "traits",
-          "name": {
-            "en": "Elderwood",
-            "vi": "Thần Rừng"
-          },
-          "icon": "/tft/traits/da-18-elderwood.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "TRAITS",
-          "field": {
-            "en": "5 Elderwood bonus tree HP",
-            "vi": "(5) - Thưởng Máu cho cây"
-          },
-          "from": "200",
-          "to": "125",
-          "direction": "nerf"
-        },
-        {
-          "ref": "DA_18_Elderwood",
-          "slug": "da-18-elderwood",
-          "kind": "trait",
-          "table": "traits",
-          "name": {
-            "en": "Elderwood",
-            "vi": "Thần Rừng"
-          },
-          "icon": "/tft/traits/da-18-elderwood.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "TRAITS",
-          "field": {
-            "en": "Deepwood Protector Base HP",
-            "vi": "Hộ Vệ Rừng - Máu Cơ Bản"
-          },
-          "from": "450",
-          "to": "375",
-          "direction": "adjust"
-        },
-        {
-          "ref": "DA_18_Fae",
-          "slug": "da-18-fae",
-          "kind": "trait",
-          "table": "traits",
-          "name": {
-            "en": "Fae",
-            "vi": "Tiên Linh"
-          },
-          "icon": "/tft/traits/da-18-fae.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "TRAITS",
-          "field": {
-            "en": "Final breakpoint"
-          },
-          "from": "888888",
-          "to": "720000",
-          "direction": "adjust"
-        },
-        {
-          "ref": "DA_18_Inferno",
-          "slug": "da-18-inferno",
-          "kind": "trait",
-          "table": "traits",
-          "name": {
-            "en": "Inferno",
-            "vi": "Hỏa Ngục"
-          },
-          "icon": "/tft/traits/da-18-inferno.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "TRAITS",
-          "field": {
-            "en": "burn",
-            "vi": "Thiêu Đốt"
-          },
-          "from": "1/1/3/4",
-          "to": "1/1/4/5",
-          "direction": "adjust"
-        },
-        {
-          "ref": "DA_18_Sprykin",
-          "slug": "da-18-sprykin",
-          "kind": "trait",
-          "table": "traits",
-          "name": {
-            "en": "Sprykin",
-            "vi": "Tinh Nghịch"
-          },
-          "icon": "/tft/traits/da-18-sprykin.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "TRAITS",
-          "field": {
-            "en": "Bonus Health %",
-            "vi": "% Máu Cộng Thêm"
-          },
-          "from": "15/40/55",
-          "to": "15/40/45",
-          "direction": "nerf"
-        },
-        {
-          "ref": "DA_18_Sprykin",
-          "slug": "da-18-sprykin",
-          "kind": "trait",
-          "table": "traits",
-          "name": {
-            "en": "Sprykin",
-            "vi": "Tinh Nghịch"
-          },
-          "icon": "/tft/traits/da-18-sprykin.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "TRAITS",
-          "field": {
-            "en": "Bonus Attack Speed %",
-            "vi": "% Tốc Độ Đánh Cộng Thêm"
-          },
-          "from": "15/35/55",
-          "to": "15/35/45",
-          "direction": "nerf"
-        },
-        {
-          "ref": "DA_18_Sprykin",
-          "slug": "da-18-sprykin",
-          "kind": "trait",
-          "table": "traits",
-          "name": {
-            "en": "Sprykin",
-            "vi": "Tinh Nghịch"
-          },
-          "icon": "/tft/traits/da-18-sprykin.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "TRAITS",
-          "field": {
-            "en": "7 bonus",
-            "vi": "(7) cộng thêm"
-          },
-          "from": "100%",
-          "to": "75%",
-          "direction": "nerf"
-        },
-        {
-          "ref": "DA_18_Inferno",
-          "slug": "da-18-inferno",
-          "kind": "trait",
-          "table": "traits",
-          "name": {
-            "en": "Inferno",
-            "vi": "Hỏa Ngục"
-          },
-          "icon": "/tft/traits/da-18-inferno.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "TRAITS",
-          "field": {
-            "en": "burn",
-            "vi": "Thiêu Đốt"
-          },
-          "from": "1/1/3/4",
-          "to": "1/1/4/5",
-          "direction": "adjust"
-        },
-        {
-          "ref": "DA_Cinderling18",
-          "slug": "da-cinderling18",
+          "ref": "DA_19_Seraphine",
+          "slug": "da-19-seraphine",
           "kind": "champion",
           "table": "champions",
           "name": {
-            "en": "Cinderling",
-            "vi": "Mầm Non"
+            "en": "Seraphine",
+            "vi": "Seraphine"
           },
-          "icon": "/tft/champions/da-cinderling18.png",
-          "cost": 1,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 1",
-          "field": {
-            "en": "Spell Damage AD"
-          },
-          "from": "310/465/700/1200",
-          "to": "330/495/745/1265",
-          "direction": "buff"
-        },
-        {
-          "ref": "DA_18_Kobuko",
-          "slug": "da-18-kobuko",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Kobuko",
-            "vi": "Kobuko"
-          },
-          "icon": "/tft/champions/da-18-kobuko.png",
-          "cost": 1,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 1",
-          "field": {
-            "en": "Spell Damage AP"
-          },
-          "from": "70/105/150/255",
-          "to": "80/120/180/30",
-          "direction": "nerf"
-        },
-        {
-          "ref": "DA_18_Kobuko",
-          "slug": "da-18-kobuko",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Kobuko",
-            "vi": "Kobuko"
-          },
-          "icon": "/tft/champions/da-18-kobuko.png",
-          "cost": 1,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 1",
-          "field": {
-            "en": "Spell Damage Hp scaling"
-          },
-          "from": "10%",
-          "to": "15%",
-          "direction": "buff"
-        },
-        {
-          "ref": "DA_18_Leona",
-          "slug": "da-18-leona",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Leona",
-            "vi": "Leona"
-          },
-          "icon": "/tft/champions/da-18-leona.png",
-          "cost": 1,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 1",
-          "field": {
-            "en": "Spell Damage AR scaling"
-          },
-          "from": "1.5/2.7/4.06",
-          "to": "1.8/3/4.36",
-          "direction": "buff"
-        },
-        {
-          "ref": "DA_18_Ornn",
-          "slug": "da-18-ornn",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Ornn",
-            "vi": "Ornn"
-          },
-          "icon": "/tft/champions/da-18-ornn.png",
-          "cost": 1,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 1",
-          "field": {
-            "en": "Artifact threshold"
-          },
-          "from": "90,000/230,000/410,000/",
-          "to": "90,000/210,000/370,000",
-          "direction": "adjust"
-        },
-        {
-          "ref": "DA_18_Sentry",
-          "slug": "da-18-sentry",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Pebbles",
-            "vi": "Sỏi"
-          },
-          "icon": "/tft/champions/da-18-sentry.png",
-          "cost": 1,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 1",
-          "field": {
-            "en": "Spell Damage AP"
-          },
-          "from": "160/240/360/615",
-          "to": "170/255/385/655",
-          "direction": "buff"
-        },
-        {
-          "ref": "DA_18_Elise",
-          "slug": "da-18-elise",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Elise",
-            "vi": "Elise"
-          },
-          "icon": "/tft/champions/da-18-elise.png",
+          "icon": "/tft/set19/champions/da-seraphine19-indie.webp",
           "cost": 2,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 2",
+          "day": "DECEMBER 2ND",
+          "dayDate": "2026-12-02",
+          "heading": "BALANCE CHANGES",
           "field": {
-            "en": "Spell Damage AP"
+            "en": "3-star Ability Damage"
           },
-          "from": "35/50/80/110",
-          "to": "40/60/90/130",
-          "direction": "buff"
+          "from": "1240 AP",
+          "to": "1160 AP",
+          "direction": "nerf"
         },
         {
-          "ref": "DA_18_Kayle",
-          "slug": "da-18-kayle",
+          "ref": "DA_19_Ahri",
+          "slug": "da-19-ahri",
+          "kind": "champion",
+          "table": "champions",
+          "name": {
+            "en": "Ahri",
+            "vi": "Ahri"
+          },
+          "icon": "/tft/set19/champions/da-19-ahri.webp",
+          "cost": 4,
+          "day": "DECEMBER 2ND",
+          "dayDate": "2026-12-02",
+          "heading": "BALANCE CHANGES",
+          "field": {
+            "en": "Foxfire Damage"
+          },
+          "from": "28/42 AP",
+          "to": "27/40",
+          "direction": "nerf"
+        },
+        {
+          "ref": "DA_19_Kayle",
+          "slug": "da-19-kayle",
           "kind": "champion",
           "table": "champions",
           "name": {
             "en": "Kayle",
             "vi": "Kayle"
           },
-          "icon": "/tft/champions/da-18-kayle.png",
-          "cost": 2,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 2",
+          "icon": "/tft/set19/champions/da-kayle19.webp",
+          "cost": 4,
+          "day": "DECEMBER 2ND",
+          "dayDate": "2026-12-02",
+          "heading": "BALANCE CHANGES",
           "field": {
-            "en": "On-hit Spell Damage AP"
+            "en": "Bonus Ability Damage Per Sword"
           },
-          "from": "65/97/110/115",
-          "to": "68/102/115/120",
+          "from": "42/63 AP",
+          "to": "45/68 AP",
           "direction": "buff"
         },
         {
-          "ref": "DA_18_Teemo",
-          "slug": "da-18-teemo",
+          "ref": "DA_19_Yone",
+          "slug": "da-19-yone",
           "kind": "champion",
           "table": "champions",
           "name": {
-            "en": "Teemo",
-            "vi": "Teemo"
+            "en": "Yone",
+            "vi": "Yone"
           },
-          "icon": "/tft/champions/da-18-teemo.png",
-          "cost": 2,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 2",
+          "icon": "/tft/set19/champions/da-yone19.webp",
+          "cost": 4,
+          "day": "DECEMBER 2ND",
+          "dayDate": "2026-12-02",
+          "heading": "BALANCE CHANGES",
           "field": {
-            "en": "Shroom print chance %"
+            "en": "Strikes on Primary Target"
           },
-          "from": "10/12/15",
-          "to": "12/15/18",
-          "direction": "adjust",
-          "note": {
-            "en": "LeBlanc is now slightly better at printing units"
-          }
-        },
-        {
-          "ref": "DA_18_Warwick",
-          "slug": "da-18-warwick",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Warwick",
-            "vi": "Warwick"
-          },
-          "icon": "/tft/champions/da-18-warwick.png",
-          "cost": 2,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 2",
-          "field": {
-            "en": "Bite Damage"
-          },
-          "from": "230/345/535/910",
-          "to": "230/345/560/950",
-          "direction": "buff"
-        },
-        {
-          "ref": "DA_18_KhaZix",
-          "slug": "da-18-khazix",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Kha'Zix",
-            "vi": "Kha'Zix"
-          },
-          "icon": "/tft/champions/da-18-khazix.png",
-          "cost": 3,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 3",
-          "field": {
-            "en": "Base Damage",
-            "vi": "Sát Thương Cơ Bản"
-          },
-          "from": "230/310/450 AP",
-          "to": "240/325/480",
-          "direction": "buff"
-        },
-        {
-          "ref": "DA_18_KhaZix",
-          "slug": "da-18-khazix",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Kha'Zix",
-            "vi": "Kha'Zix"
-          },
-          "icon": "/tft/champions/da-18-khazix.png",
-          "cost": 3,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 3",
-          "field": {
-            "en": "Isolated Damage",
-            "vi": "Sát Thương Cô Lập"
-          },
-          "from": "250/350/530 AP",
-          "to": "260/360/540",
-          "direction": "buff"
-        },
-        {
-          "ref": "DA_Krug18",
-          "slug": "da-krug18",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Krug",
-            "vi": "Quái Đá Krug"
-          },
-          "icon": "/tft/champions/da-krug18.png",
-          "cost": 3,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 3",
-          "field": {
-            "en": "lettes Base HP"
-          },
-          "from": "50/100/180",
-          "to": "50/75/150",
+          "from": "50%",
+          "to": "60%",
           "direction": "adjust"
         },
         {
-          "ref": "DA_18_Aphelios",
-          "slug": "da-18-aphelios",
+          "ref": "DA_19_Yone",
+          "slug": "da-19-yone",
           "kind": "champion",
           "table": "champions",
           "name": {
-            "en": "Aphelios",
-            "vi": "Aphelios"
+            "en": "Yone",
+            "vi": "Yone"
           },
-          "icon": "/tft/champions/da-18-aphelios.png",
+          "icon": "/tft/set19/champions/da-yone19.webp",
           "cost": 4,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 4",
+          "day": "DECEMBER 2ND",
+          "dayDate": "2026-12-02",
+          "heading": "BALANCE CHANGES",
           "field": {
-            "en": "Lunar Blast Damage"
+            "en": "Ability Damage Small Strikes"
           },
-          "from": "450/675",
-          "to": "500/750",
+          "from": "40/60 AD/AP",
+          "to": "42/63 AD/AP",
           "direction": "buff"
         },
         {
-          "ref": "TFT_Augment_AdvancedLoan",
-          "slug": "tft-augment-advancedloan",
+          "ref": "DA_19_Yone",
+          "slug": "da-19-yone",
+          "kind": "champion",
+          "table": "champions",
+          "name": {
+            "en": "Yone",
+            "vi": "Yone"
+          },
+          "icon": "/tft/set19/champions/da-yone19.webp",
+          "cost": 4,
+          "day": "DECEMBER 2ND",
+          "dayDate": "2026-12-02",
+          "heading": "BALANCE CHANGES",
+          "field": {
+            "en": "Primary Target Damage"
+          },
+          "from": "185/280 AD/AP",
+          "to": "200/300 AD/AP",
+          "direction": "buff"
+        },
+        {
+          "ref": "DA_19_Sona",
+          "slug": "da-19-sona",
+          "kind": "champion",
+          "table": "champions",
+          "name": {
+            "en": "Sona",
+            "vi": "Sona"
+          },
+          "icon": "/tft/set19/champions/da-sona19.webp",
+          "cost": 7,
+          "day": "DECEMBER 2ND",
+          "dayDate": "2026-12-02",
+          "heading": "BALANCE CHANGES",
+          "field": {
+            "en": "KDA Mana Regen Per 3"
+          },
+          "from": "30",
+          "to": "22",
+          "direction": "adjust"
+        },
+        {
+          "ref": "DA_19_Sona",
+          "slug": "da-19-sona",
+          "kind": "champion",
+          "table": "champions",
+          "name": {
+            "en": "Sona",
+            "vi": "Sona"
+          },
+          "icon": "/tft/set19/champions/da-sona19.webp",
+          "cost": 7,
+          "day": "DECEMBER 2ND",
+          "dayDate": "2026-12-02",
+          "heading": "BALANCE CHANGES",
+          "field": {
+            "en": "Total Mana"
+          },
+          "from": "220",
+          "to": "240",
+          "direction": "adjust"
+        }
+      ],
+      "unmatched": []
+    },
+    {
+      "patch": "19.1",
+      "release": "base",
+      "base": "19.1",
+      "dayDate": null,
+      "set": 19,
+      "title": "Teamfight Tactics patch 19.1",
+      "titleVi": "Đấu Trường Chân Lý - Bản Cập Nhật 19.1",
+      "publishedAt": "2026-12-01T19:00:00.000Z",
+      "updatedAt": "2026-12-01T19:00:00.000Z",
+      "version": "19.1",
+      "revision": "OV5jT1e9dW2MthCL2a72r3",
+      "sha256": {
+        "en": "5ac6dcf1d53994ee9b1f19769f8daf7d7cbbc1d3913e026886aa32fc440f29ea",
+        "vi": "086f541e283520c397e29d8b70f3b21982720aee8b66b0fd571b2e37d458f5c0"
+      },
+      "url": {
+        "en": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1",
+        "vi": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-19-1"
+      },
+      "source": {
+        "name": "Riot Games",
+        "label": {
+          "en": "Riot Games",
+          "vi": "Riot Games"
+        }
+      },
+      "stats": {
+        "articleArrows": 38,
+        "rows": 25,
+        "unmatched": 3
+      },
+      "counts": {
+        "buff": 7,
+        "nerf": 6,
+        "adjust": 12
+      },
+      "headings": [
+        {
+          "en": "AUGMENTS",
+          "vi": "NÂNG CẤP"
+        },
+        {
+          "en": "ITEMS",
+          "vi": "TRANG BỊ"
+        },
+        {
+          "en": "RADIANT ITEMS",
+          "vi": "TRANG BỊ"
+        }
+      ],
+      "rows": [
+        {
+          "ref": "DA_AdvancedLoan",
+          "slug": "da-advancedloan",
           "kind": "augment",
           "table": "augments",
           "name": {
             "en": "Advanced Loan",
             "vi": "Vay Tạm Ứng"
           },
-          "icon": "/tft/augments/tft-augment-advancedloan.png",
+          "icon": "/tft/set19/augments/da-advancedloan2.webp",
           "cost": null,
           "day": null,
           "dayDate": null,
@@ -613,2106 +296,457 @@
             "en": "Gold",
             "vi": "Vàng"
           },
-          "from": "20",
-          "to": "22",
+          "from": "22",
+          "to": "24",
           "direction": "buff"
         },
         {
-          "ref": "TFT_Augment_ComebackStory",
-          "slug": "tft-augment-comebackstory",
+          "ref": "DA_BonusGift",
+          "slug": "da-bonusgift",
           "kind": "augment",
           "table": "augments",
           "name": {
-            "en": "Comeback Story",
-            "vi": "Cố Gắng Lật Kèo"
+            "en": "Bonus Gifts",
+            "vi": "Quà Tặng Thêm"
           },
-          "icon": "/tft/augments/tft-augment-comebackstory.png",
+          "icon": "/tft/set19/augments/da-bonusgift2.webp",
           "cost": null,
           "day": null,
           "dayDate": null,
           "heading": "AUGMENTS",
           "field": {
-            "en": "Attack Speed Per Missing HP",
-            "vi": "Tốc Độ Đánh Mỗi Máu Đã Mất"
+            "en": "Proc chance",
+            "vi": "Tỉ lệ kích hoạt"
           },
-          "from": "0.3%",
-          "to": "0.4%",
-          "direction": "buff"
-        },
-        {
-          "ref": "TFT_Augment_Corrosion",
-          "slug": "tft-augment-corrosion",
-          "kind": "augment",
-          "table": "augments",
-          "name": {
-            "en": "Corrosion",
-            "vi": "Ăn Mòn"
-          },
-          "icon": "/tft/augments/tft-augment-corrosion.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "AUGMENTS",
-          "field": {
-            "en": "Resist Loss Per 2 Seconds",
-            "vi": "Kháng Mất Đi Mỗi 2 Giây"
-          },
-          "from": "4",
-          "to": "3",
-          "direction": "adjust"
-        },
-        {
-          "ref": "TFT6_Augment_Electrocharge2",
-          "slug": "tft6-augment-electrocharge2",
-          "kind": "augment",
-          "table": "augments",
-          "name": {
-            "en": "Electrocharge II",
-            "vi": "Tụ Điện II"
-          },
-          "icon": "/tft/augments/tft6-augment-electrocharge2.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "AUGMENTS",
-          "field": {
-            "en": "Damage Per Stage",
-            "vi": "Sát Thương Mỗi Giai Đoạn"
-          },
-          "from": "80/110/140",
-          "to": "65/90/120",
-          "direction": "nerf",
-          "note": {
-            "en": "Expected Unexpectedness: Shortened delay between dice rolls"
-          }
-        },
-        {
-          "ref": "TFT_Augment_MarksMan",
-          "slug": "tft-augment-marksman",
-          "kind": "augment",
-          "table": "augments",
-          "name": {
-            "en": "Focused Fire",
-            "vi": "Tập Trung Hỏa Lực"
-          },
-          "icon": "/tft/augments/tft-augment-marksman.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "AUGMENTS",
-          "field": {
-            "en": "Attack Damage Per 5s",
-            "vi": "Sức Mạnh Công Kích Mỗi 5 giây"
-          },
-          "from": "5%",
-          "to": "4%",
-          "direction": "nerf"
-        },
-        {
-          "ref": "TFT_Augment_ForgedInStrength",
-          "slug": "tft-augment-forgedinstrength",
-          "kind": "augment",
-          "table": "augments",
-          "name": {
-            "en": "Forged in Strength",
-            "vi": "Tôi Luyện Sức Mạnh"
-          },
-          "icon": "/tft/augments/tft-augment-forgedinstrength.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "AUGMENTS",
-          "field": {
-            "en": "Components",
-            "vi": "Trang Bị Thành Phần"
-          },
-          "from": "2",
-          "to": "3",
+          "from": "25%",
+          "to": "35%",
           "direction": "adjust",
           "note": {
-            "en": "Investment Strategy I/II: Bonus HP properly works with % HP sources."
+            "en": "Non-PVE orbs are now less likely to drop bonus orbs."
           }
         },
         {
-          "ref": "TFT_Augment_InvestmentStrategy1",
-          "slug": "tft-augment-investmentstrategy1",
+          "ref": "TFT6_Augment_Twins2",
+          "slug": "tft6-augment-twins2",
           "kind": "augment",
           "table": "augments",
           "name": {
-            "en": "Investment Strategy I",
-            "vi": "Chiến Thuật Đầu Tư I"
+            "en": "Double Trouble",
+            "vi": "Cặp Đôi Hoàn Cảnh"
           },
-          "icon": "/tft/augments/tft-augment-investmentstrategy1.png",
+          "icon": "/tft/set19/augments/da-doubletrouble2.webp",
           "cost": null,
           "day": null,
           "dayDate": null,
           "heading": "AUGMENTS",
           "field": {
-            "en": "Health Per Interest",
-            "vi": "Máu Mỗi Lợi Tức"
+            "en": "All stats",
+            "vi": "Tất cả các chỉ số"
           },
-          "from": "9",
-          "to": "8",
-          "direction": "nerf"
-        },
-        {
-          "ref": "TFT_Augment_InvestmentStrategy2",
-          "slug": "tft-augment-investmentstrategy2",
-          "kind": "augment",
-          "table": "augments",
-          "name": {
-            "en": "Investment Strategy II",
-            "vi": "Chiến Thuật Đầu Tư II"
-          },
-          "icon": "/tft/augments/tft-augment-investmentstrategy2.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "AUGMENTS",
-          "field": {
-            "en": "Health Per Interest",
-            "vi": "Máu Mỗi Lợi Tức"
-          },
-          "from": "12",
-          "to": "10",
-          "direction": "nerf",
-          "note": {
-            "en": "NO SCOUT NO PIVOT: Tooltip updated"
-          }
-        },
-        {
-          "ref": "TFT_Augment_WeStickTogether",
-          "slug": "tft-augment-westicktogether",
-          "kind": "augment",
-          "table": "augments",
-          "name": {
-            "en": "We Stick Together",
-            "vi": "Kề Vai Sát Cánh"
-          },
-          "icon": "/tft/augments/tft-augment-westicktogether.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "AUGMENTS",
-          "field": {
-            "en": "Attack Speed",
-            "vi": "Tốc Độ Đánh"
-          },
-          "from": "30%",
-          "to": "25%",
-          "direction": "nerf"
-        }
-      ],
-      "unmatched": [
-        {
-          "name": "Phoenix",
-          "kind": "trait",
-          "heading": "TRAITS",
-          "day": null,
-          "dayDate": null,
-          "lines": [
-            {
-              "label": "Max components given",
-              "from": "4",
-              "to": "6"
-            },
-            {
-              "label": "Kills per component",
-              "from": "14",
-              "to": "12"
-            }
-          ]
-        },
-        {
-          "name": "7 Riftbeast",
-          "kind": "trait",
-          "heading": "TRAITS",
-          "day": null,
-          "dayDate": null,
-          "lines": [
-            {
-              "label": "AD/AP",
-              "from": "5%",
-              "to": "4%"
-            }
-          ]
-        },
-        {
-          "name": "Now attacks while burrowed",
-          "kind": "champion",
-          "heading": "UNITS: TIER 2",
-          "day": null,
-          "dayDate": null,
-          "lines": [
-            {
-              "label": "Base AD",
-              "from": "50/75/112.5/168.75",
-              "to": "60/90/135/202.5"
-            }
-          ]
-        },
-        {
-          "name": "Pandora’s Items II++:",
-          "kind": "augment",
-          "heading": "AUGMENTS",
-          "day": null,
-          "dayDate": null,
-          "lines": [
-            {
-              "label": "Initial Gold",
-              "from": "6",
-              "to": "7"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "patch": "18.6",
-      "release": "base",
-      "base": "18.6",
-      "dayDate": null,
-      "set": 18,
-      "title": "Teamfight Tactics patch 18.6",
-      "titleVi": "Đấu Trường Chân Lý - Bản Cập Nhật 18.6",
-      "publishedAt": "2026-11-03T19:00:00.000Z",
-      "updatedAt": "2026-11-03T19:00:00.000Z",
-      "version": "18.6",
-      "revision": "El9SUR6RDRmKNBwRFHDMP0",
-      "sha256": {
-        "en": "ca7a08f719bd3ebd3c898f9796e5229981eb183ee9f380adbdcc0c02dbcdb080",
-        "vi": "2a171c05cec3a6f7893560307492fe6b1f4056158b026c2a1b0270a93255c458"
-      },
-      "url": {
-        "en": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-18-6",
-        "vi": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-18-6"
-      },
-      "source": {
-        "name": "Riot Games",
-        "label": {
-          "en": "Riot Games",
-          "vi": "Riot Games"
-        }
-      },
-      "stats": {
-        "articleArrows": 22,
-        "rows": 18,
-        "unmatched": 2
-      },
-      "counts": {
-        "buff": 4,
-        "nerf": 3,
-        "adjust": 11
-      },
-      "headings": [
-        {
-          "en": "TRAITS",
-          "vi": "TỘC/HỆ"
-        },
-        {
-          "en": "AUGMENTS",
-          "vi": "NÂNG CẤP"
-        },
-        {
-          "en": "WISPS",
-          "vi": "TINH LINH"
-        }
-      ],
-      "rows": [
-        {
-          "ref": "DA_18_Blossom",
-          "slug": "da-18-blossom",
-          "kind": "trait",
-          "table": "traits",
-          "name": {
-            "en": "Blossom",
-            "vi": "Hoa Linh"
-          },
-          "icon": "/tft/traits/da-18-blossom.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "TRAITS",
-          "field": {
-            "en": "AD/AP",
-            "vi": "SMCK/SMPT"
-          },
-          "from": "12/30/50/55%",
-          "to": "12/30/55/65%",
+          "from": "25",
+          "to": "30",
           "direction": "adjust"
         },
         {
-          "ref": "DA_18_Elderwood",
-          "slug": "da-18-elderwood",
-          "kind": "trait",
-          "table": "traits",
+          "ref": "DA_Flexible",
+          "slug": "da-flexible",
+          "kind": "augment",
+          "table": "augments",
           "name": {
-            "en": "Elderwood",
-            "vi": "Thần Rừng"
+            "en": "Flexible",
+            "vi": "Linh Hoạt"
           },
-          "icon": "/tft/traits/da-18-elderwood.png",
+          "icon": "/tft/set19/augments/da-flexible3.webp",
           "cost": null,
           "day": null,
           "dayDate": null,
-          "heading": "TRAITS",
+          "heading": "AUGMENTS",
           "field": {
-            "en": "9 Piece HP Bonus",
-            "vi": "9 Tướng - Thưởng Máu"
+            "en": "Health per emblem",
+            "vi": "Máu mỗi ấn"
           },
-          "from": "25%",
+          "from": "30",
+          "to": "18",
+          "direction": "nerf"
+        },
+        {
+          "ref": "TFT19_Augment_Good_For_Something",
+          "slug": "tft19-augment-good-for-something",
+          "kind": "augment",
+          "table": "augments",
+          "name": {
+            "en": "Good For Something",
+            "vi": "Được Cái Này Mất Cái Kia"
+          },
+          "icon": null,
+          "cost": null,
+          "day": null,
+          "dayDate": null,
+          "heading": "AUGMENTS",
+          "field": {
+            "en": "Drop chance",
+            "vi": "Tỉ lệ rớt"
+          },
+          "from": "40%",
+          "to": "45%",
+          "direction": "adjust"
+        },
+        {
+          "ref": "DA_SoulAwakening",
+          "slug": "da-soulawakening",
+          "kind": "augment",
+          "table": "augments",
+          "name": {
+            "en": "Soul Awakening",
+            "vi": "Thức Tỉnh Linh Hồn"
+          },
+          "icon": "/tft/set19/augments/da-soulawakening3.webp",
+          "cost": null,
+          "day": null,
+          "dayDate": null,
+          "heading": "AUGMENTS",
+          "field": {
+            "en": "Max Stack True Damage",
+            "vi": "Cộng Dồn Sát Thương Chuẩn Tối Đa"
+          },
+          "from": "12%",
           "to": "10%",
           "direction": "nerf"
         },
         {
-          "ref": "DA_18_Sprykin",
-          "slug": "da-18-sprykin",
-          "kind": "trait",
-          "table": "traits",
-          "name": {
-            "en": "Sprykin",
-            "vi": "Tinh Nghịch"
-          },
-          "icon": "/tft/traits/da-18-sprykin.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "TRAITS",
-          "field": {
-            "en": "BFF Ranged AD/AP",
-            "vi": "LXKL - SMCK/SMPT Đánh Xa"
-          },
-          "from": "15/28/33%",
-          "to": "15/30/38%",
-          "direction": "adjust"
-        },
-        {
-          "ref": "DA_18_Kobuko",
-          "slug": "da-18-kobuko",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Kobuko",
-            "vi": "Kobuko"
-          },
-          "icon": "/tft/champions/da-18-kobuko.png",
-          "cost": 1,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 1",
-          "field": {
-            "en": "Spell Healing (AP)"
-          },
-          "from": "285/335/480",
-          "to": "300/350/550",
-          "direction": "adjust"
-        },
-        {
-          "ref": "DA_18_RekSai",
-          "slug": "da-18-reksai",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Rek'Sai",
-            "vi": "Rek'Sai"
-          },
-          "icon": "/tft/champions/da-18-reksai.png",
-          "cost": 1,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 1",
-          "field": {
-            "en": "Spell Healing (AP)"
-          },
-          "from": "10/14/20",
-          "to": "10/16/24",
-          "direction": "adjust"
-        },
-        {
-          "ref": "DA_Murkwolf18",
-          "slug": "da-murkwolf18",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Murkwolf",
-            "vi": "Sói Hắc Ám"
-          },
-          "icon": "/tft/champions/da-murkwolf18.png",
-          "cost": 2,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 2",
-          "field": {
-            "en": "Empowered Attack Damage"
-          },
-          "from": "65/100/160 AD",
-          "to": "65/100/180 AD",
-          "direction": "buff"
-        },
-        {
-          "ref": "DA_18_Malphite",
-          "slug": "da-18-malphite",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Malphite",
-            "vi": "Malphite"
-          },
-          "icon": "/tft/champions/da-18-malphite.png",
-          "cost": 4,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 4",
-          "field": {
-            "en": "Shield"
-          },
-          "from": "735/885/2000 (AP)",
-          "to": "750/925/2000 (AP)",
-          "direction": "buff"
-        },
-        {
-          "ref": "DA_18_Malphite",
-          "slug": "da-18-malphite",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Malphite",
-            "vi": "Malphite"
-          },
-          "icon": "/tft/champions/da-18-malphite.png",
-          "cost": 4,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 4",
-          "field": {
-            "en": "Spell Damage (AP)"
-          },
-          "from": "40/60/2000",
-          "to": "100/150/2000",
-          "direction": "buff"
-        },
-        {
-          "ref": "DA_Sentinel18",
-          "slug": "da-sentinel18",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Sentinel",
-            "vi": "Người Đá"
-          },
-          "icon": "/tft/champions/da-sentinel18.png",
-          "cost": 4,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 4",
-          "field": {
-            "en": "Shield HP Ratio"
-          },
-          "from": "10%",
-          "to": "12%",
-          "direction": "buff"
-        },
-        {
-          "ref": "TFT_Augment_ClockworkAccelerator",
-          "slug": "tft-augment-clockworkaccelerator",
+          "ref": "DA_SpiritOfRedemption",
+          "slug": "da-spiritofredemption",
           "kind": "augment",
           "table": "augments",
           "name": {
-            "en": "Clockwork Accelerator",
-            "vi": "Động Cơ Tăng Tốc"
+            "en": "Spirit Of Redemption",
+            "vi": "Linh Hồn Chuộc Tội"
           },
-          "icon": "/tft/augments/tft-augment-clockworkaccelerator.png",
+          "icon": "/tft/set19/augments/da-spiritofredemption2.webp",
           "cost": null,
           "day": null,
           "dayDate": null,
           "heading": "AUGMENTS",
           "field": {
-            "en": "AS per Proc",
-            "vi": "Tốc Đánh mỗi lần Kích Hoạt"
+            "en": "Healing",
+            "vi": "Hồi Máu"
           },
-          "from": "10%",
-          "to": "12%",
-          "direction": "adjust"
+          "from": "9%",
+          "to": "8%",
+          "direction": "nerf"
         },
         {
-          "ref": "DA_18_FaeTraitAugment",
-          "slug": "da-18-faetraitaugment",
+          "ref": "TFT19_Augment_Verticality",
+          "slug": "tft19-augment-verticality",
           "kind": "augment",
           "table": "augments",
           "name": {
-            "en": "Embiggen",
-            "vi": "Hóa Lớn"
+            "en": "Verticality",
+            "vi": "Chỉ Một Con Đường"
           },
-          "icon": null,
+          "icon": "/tft/set19/augments/da-verticalityi1.webp",
           "cost": null,
           "day": null,
           "dayDate": null,
           "heading": "AUGMENTS",
-          "field": {
-            "en": "Bonus Pixie AD/AP",
-            "vi": "SMCK/SMPT cộng thêm từ Pixie"
-          },
-          "from": "50%",
-          "to": "35%",
-          "direction": "nerf"
-        },
-        {
-          "ref": "TFT_Augment_PlotArmor",
-          "slug": "tft-augment-plotarmor",
-          "kind": "augment",
-          "table": "augments",
-          "name": {
-            "en": "Plot Armor",
-            "vi": "Hào Quang Nhân Vật Chính"
-          },
-          "icon": "/tft/augments/tft-augment-plotarmor.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "AUGMENTS",
-          "field": {
-            "en": "Base Resists",
-            "vi": "Chống Chịu Cơ Bản"
-          },
-          "from": "8",
-          "to": "10",
-          "direction": "adjust"
-        },
-        {
-          "ref": "TFT9_Augment_HighEndSector",
-          "slug": "tft9-augment-highendsector",
-          "kind": "augment",
-          "table": "augments",
-          "name": {
-            "en": "Shopping Spree",
-            "vi": "Tín Đồ Mua Sắm"
-          },
-          "icon": "/tft/augments/tft9-augment-highendsector.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "AUGMENTS",
-          "field": {
-            "en": "Initial Gold Granted",
-            "vi": "Vàng Được Cho Khởi Đầu"
-          },
-          "from": "6",
-          "to": "7",
-          "direction": "adjust"
-        },
-        {
-          "ref": "DA_18_RivalsAugment",
-          "slug": "da-18-rivalsaugment",
-          "kind": "augment",
-          "table": "augments",
-          "name": {
-            "en": "Unrivaled",
-            "vi": "Không Đối Thủ"
-          },
-          "icon": null,
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "AUGMENTS",
-          "field": {
-            "en": "Rengar Heal Share",
-            "vi": "Rengar - Máu Chia Sẻ"
-          },
-          "from": "25%",
-          "to": "50%",
-          "direction": "adjust"
-        },
-        {
-          "ref": "DA_18_RivalsAugment",
-          "slug": "da-18-rivalsaugment",
-          "kind": "augment",
-          "table": "augments",
-          "name": {
-            "en": "Unrivaled",
-            "vi": "Không Đối Thủ"
-          },
-          "icon": null,
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "AUGMENTS",
-          "field": {
-            "en": "Kha'Zix Mana Share",
-            "vi": "Kha'Zix - Năng Lượng Chia Sẻ"
-          },
-          "from": "50%",
-          "to": "70%",
-          "direction": "adjust"
-        },
-        {
-          "ref": "DA_CurioCart18",
-          "kind": "wisp",
-          "table": "wisps",
-          "name": {
-            "en": "Curio Cart",
-            "vi": "Xe Đồ Lạ"
-          },
-          "icon": "https://cdn.metatft.com/cdn-cgi/image/width=64,format=auto/https://cdn.metatft.com/file/metatft/charms/categories/t_shopcardsicon18_item_tier2.png",
-          "cost": 17,
-          "day": null,
-          "dayDate": null,
-          "heading": "WISPS",
-          "field": {
-            "en": "Emblem Cost",
-            "vi": "Giá Ấn"
-          },
-          "from": "15",
-          "to": "17",
-          "direction": "adjust"
-        },
-        {
-          "ref": "DA_MiddlePath18",
-          "kind": "wisp",
-          "table": "wisps",
-          "name": {
-            "en": "Middle Path",
-            "vi": "Chơi Đường Giữa"
-          },
-          "icon": "https://cdn.metatft.com/cdn-cgi/image/width=64,format=auto/https://cdn.metatft.com/file/metatft/charms/categories/t_shopcardsicon18_shop_tier2.png",
-          "cost": 5,
-          "day": null,
-          "dayDate": null,
-          "heading": "WISPS",
-          "field": {
-            "en": "Cost",
-            "vi": "Giá"
-          },
-          "from": "4",
-          "to": "5",
-          "direction": "nerf"
-        },
-        {
-          "ref": "DA_MiddlePath18",
-          "kind": "wisp",
-          "table": "wisps",
-          "name": {
-            "en": "Middle Path",
-            "vi": "Chơi Đường Giữa"
-          },
-          "icon": "https://cdn.metatft.com/cdn-cgi/image/width=64,format=auto/https://cdn.metatft.com/file/metatft/charms/categories/t_shopcardsicon18_shop_tier2.png",
-          "cost": 5,
-          "day": null,
-          "dayDate": null,
-          "heading": "WISPS",
-          "field": {
-            "en": "Upgrade Cost",
-            "vi": "Giá Nâng Cấp"
-          },
-          "from": "3",
-          "to": "4",
-          "direction": "adjust"
-        }
-      ],
-      "unmatched": [
-        {
-          "name": "AD Form",
-          "kind": "champion",
-          "heading": "UNITS: TIER 4",
-          "day": null,
-          "dayDate": null,
-          "lines": [
-            {
-              "label": "Heal",
-              "from": "300/450/2000 (AP)",
-              "to": "325/550/2000 (AP)"
-            },
-            {
-              "label": "Third Cast Bonus Damage",
-              "from": "125%",
-              "to": "140%"
-            }
-          ]
-        },
-        {
-          "name": "AP Form",
-          "kind": "champion",
-          "heading": "UNITS: TIER 4",
-          "day": null,
-          "dayDate": null,
-          "lines": [
-            {
-              "label": "Empowered Attack Damage",
-              "from": "185/275/2000 (AP)",
-              "to": "195/295/2000 (AP)"
-            },
-            {
-              "label": "Third Attack Damage",
-              "from": "330/500/3000 (AP)",
-              "to": "350/525/3000 (AP)"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "patch": "18.5c",
-      "release": "mid_patch",
-      "base": "18.5",
-      "dayDate": "2026-10-27",
-      "set": 18,
-      "title": "TFT patch 18.5c",
-      "titleVi": "TFT patch 18.5c",
-      "publishedAt": "2026-10-27",
-      "updatedAt": "2026-10-20T18:00:00.000Z",
-      "version": "18.5c",
-      "revision": "sdF3RqhuOsemY4WOprgRDh",
-      "sha256": {
-        "en": "f7f4c6226c596fd3e46bb0bf8f4862639ed7c05f88bf402def3940393fc6f2eb",
-        "vi": "3fbcaddf313089918327b0d73ee0f6a02495e6206ff405fc764c4a940c9deb23"
-      },
-      "url": {
-        "en": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-18-5",
-        "vi": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-18-5"
-      },
-      "source": {
-        "name": "Riot Games",
-        "label": {
-          "en": "Riot Games",
-          "vi": "Riot Games"
-        }
-      },
-      "stats": {
-        "articleArrows": 84,
-        "rows": 6,
-        "unmatched": 0
-      },
-      "counts": {
-        "buff": 0,
-        "nerf": 2,
-        "adjust": 4
-      },
-      "headings": [
-        {
-          "en": "CHAMPIONS",
-          "vi": "TƯỚNG"
-        },
-        {
-          "en": "WISPS",
-          "vi": "TINH LINH"
-        },
-        {
-          "en": "TRAITS",
-          "vi": "TỘC/HỆ"
-        },
-        {
-          "en": "UNITS: TIER 2",
-          "vi": "TƯỚNG: BẬC 2"
-        },
-        {
-          "en": "UNITS: TIER 3",
-          "vi": "TƯỚNG: BẬC 3"
-        },
-        {
-          "en": "UNITS: TIER 4",
-          "vi": "TƯỚNG: BẬC 4"
-        },
-        {
-          "en": "UNITS: TIER 5",
-          "vi": "TƯỚNG: BẬC 5"
-        },
-        {
-          "en": "RADIANT ITEMS",
-          "vi": "TRANG BỊ ÁNH SÁNG"
-        },
-        {
-          "en": "AUGMENTS",
-          "vi": "NÂNG CẤP"
-        }
-      ],
-      "rows": [
-        {
-          "ref": "DA_18_KhaZix",
-          "slug": "da-18-khazix",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Kha'Zix",
-            "vi": "Kha'Zix"
-          },
-          "icon": "/tft/champions/da-18-khazix.png",
-          "cost": 3,
-          "day": "OCTOBER 27TH",
-          "dayDate": "2026-10-27",
-          "heading": "OCTOBER 27TH",
-          "field": {
-            "en": "Base Damage"
-          },
-          "from": "250/345/500",
-          "to": "230/310/450 AP",
-          "direction": "nerf"
-        },
-        {
-          "ref": "DA_18_KhaZix",
-          "slug": "da-18-khazix",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Kha'Zix",
-            "vi": "Kha'Zix"
-          },
-          "icon": "/tft/champions/da-18-khazix.png",
-          "cost": 3,
-          "day": "OCTOBER 27TH",
-          "dayDate": "2026-10-27",
-          "heading": "OCTOBER 27TH",
-          "field": {
-            "en": "Isolated Damage"
-          },
-          "from": "280/390/590",
-          "to": "250/350/530 AP",
-          "direction": "nerf"
-        },
-        {
-          "ref": "DA_Brambleback18",
-          "slug": "da-brambleback18",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Brambleback",
-            "vi": "Bụi Gai Đỏ"
-          },
-          "icon": "/tft/champions/da-brambleback18.png",
-          "cost": 4,
-          "day": "OCTOBER 27TH",
-          "dayDate": "2026-10-27",
-          "heading": "OCTOBER 27TH",
-          "field": {
-            "en": "Armor Ignore (AP)"
-          },
-          "from": "25%",
-          "to": "10%",
-          "direction": "adjust"
-        },
-        {
-          "ref": "DA_Brambleback18",
-          "slug": "da-brambleback18",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Brambleback",
-            "vi": "Bụi Gai Đỏ"
-          },
-          "icon": "/tft/champions/da-brambleback18.png",
-          "cost": 4,
-          "day": "OCTOBER 27TH",
-          "dayDate": "2026-10-27",
-          "heading": "OCTOBER 27TH",
-          "field": {
-            "en": "Armor Ignore Base"
-          },
-          "from": "25%",
-          "to": "30%",
-          "direction": "adjust"
-        },
-        {
-          "ref": "TFT_Item_UnstableConcoction",
-          "slug": "tft-item-unstableconcoction",
-          "kind": "item",
-          "table": "items",
-          "name": {
-            "en": "Hand Of Justice",
-            "vi": "Bàn Tay Công Lý"
-          },
-          "icon": "/tft/items/tft-item-unstableconcoction.png",
-          "cost": null,
-          "day": "OCTOBER 27TH",
-          "dayDate": "2026-10-27",
-          "heading": "OCTOBER 27TH",
-          "field": {
-            "en": "Omnivamp"
-          },
-          "from": "15%",
-          "to": "12%",
-          "direction": "adjust"
-        },
-        {
-          "ref": "TFT5_Item_HandOfJusticeRadiant",
-          "slug": "tft5-item-handofjusticeradiant",
-          "kind": "item",
-          "table": "items",
-          "name": {
-            "en": "Radiant Hand of Justice",
-            "vi": "Bàn Tay Công Lý Ánh Sáng"
-          },
-          "icon": "/tft/items/tft5-item-handofjusticeradiant.png",
-          "cost": null,
-          "day": "OCTOBER 27TH",
-          "dayDate": "2026-10-27",
-          "heading": "OCTOBER 27TH",
-          "field": {
-            "en": "Radiant Omnivamp"
-          },
-          "from": "30%",
-          "to": "25%",
-          "direction": "adjust"
-        }
-      ],
-      "unmatched": []
-    },
-    {
-      "patch": "18.5b",
-      "release": "mid_patch",
-      "base": "18.5",
-      "dayDate": "2026-10-22",
-      "set": 18,
-      "title": "TFT patch 18.5b",
-      "titleVi": "TFT patch 18.5b",
-      "publishedAt": "2026-10-22",
-      "updatedAt": "2026-10-20T18:00:00.000Z",
-      "version": "18.5b",
-      "revision": "sdF3RqhuOsemY4WOprgRDh",
-      "sha256": {
-        "en": "f7f4c6226c596fd3e46bb0bf8f4862639ed7c05f88bf402def3940393fc6f2eb",
-        "vi": "3fbcaddf313089918327b0d73ee0f6a02495e6206ff405fc764c4a940c9deb23"
-      },
-      "url": {
-        "en": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-18-5",
-        "vi": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-18-5"
-      },
-      "source": {
-        "name": "Riot Games",
-        "label": {
-          "en": "Riot Games",
-          "vi": "Riot Games"
-        }
-      },
-      "stats": {
-        "articleArrows": 84,
-        "rows": 7,
-        "unmatched": 0
-      },
-      "counts": {
-        "buff": 0,
-        "nerf": 1,
-        "adjust": 6
-      },
-      "headings": [
-        {
-          "en": "CHAMPIONS",
-          "vi": "TƯỚNG"
-        },
-        {
-          "en": "WISPS",
-          "vi": "TINH LINH"
-        },
-        {
-          "en": "TRAITS",
-          "vi": "TỘC/HỆ"
-        },
-        {
-          "en": "UNITS: TIER 2",
-          "vi": "TƯỚNG: BẬC 2"
-        },
-        {
-          "en": "UNITS: TIER 3",
-          "vi": "TƯỚNG: BẬC 3"
-        },
-        {
-          "en": "UNITS: TIER 4",
-          "vi": "TƯỚNG: BẬC 4"
-        },
-        {
-          "en": "UNITS: TIER 5",
-          "vi": "TƯỚNG: BẬC 5"
-        },
-        {
-          "en": "RADIANT ITEMS",
-          "vi": "TRANG BỊ ÁNH SÁNG"
-        },
-        {
-          "en": "AUGMENTS",
-          "vi": "NÂNG CẤP"
-        }
-      ],
-      "rows": [
-        {
-          "ref": "DA_Brambleback18",
-          "slug": "da-brambleback18",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Brambleback",
-            "vi": "Bụi Gai Đỏ"
-          },
-          "icon": "/tft/champions/da-brambleback18.png",
-          "cost": 4,
-          "day": "OCTOBER 22ND",
-          "dayDate": "2026-10-22",
-          "heading": "CHAMPIONS",
-          "field": {
-            "en": "Healing On-Hit",
-            "vi": "Hồi Máu Trên Đòn Đánh"
-          },
-          "from": "5%",
-          "to": "4%",
-          "direction": "nerf"
-        },
-        {
-          "ref": "DA_DieRoll18",
-          "kind": "wisp",
-          "table": "wisps",
-          "name": {
-            "en": "Die Roll",
-            "vi": "Đổ Xúc Xắc"
-          },
-          "icon": "https://cdn.metatft.com/cdn-cgi/image/width=64,format=auto/https://cdn.metatft.com/file/metatft/charms/categories/t_shopcardsicon18_goldxp_tier1.png",
-          "cost": 2,
-          "day": "OCTOBER 22ND",
-          "dayDate": "2026-10-22",
-          "heading": "WISPS",
-          "field": {
-            "en": "Upgrade Cost",
-            "vi": "Giá Nâng Cấp"
-          },
-          "from": "3",
-          "to": "2",
-          "direction": "adjust"
-        },
-        {
-          "ref": "DA_Downpour18",
-          "kind": "wisp",
-          "table": "wisps",
-          "name": {
-            "en": "Downpour",
-            "vi": "Mưa Như Trút"
-          },
-          "icon": "https://cdn.metatft.com/cdn-cgi/image/width=64,format=auto/https://cdn.metatft.com/file/metatft/charms/categories/t_shopcardsicon18_combat_tier2.png",
-          "cost": 2,
-          "day": "OCTOBER 22ND",
-          "dayDate": "2026-10-22",
-          "heading": "WISPS",
-          "field": {
-            "en": "Upgrade Cost",
-            "vi": "Giá Nâng Cấp"
-          },
-          "from": "3",
-          "to": "2",
-          "direction": "adjust"
-        },
-        {
-          "ref": "DA_HerosEntrance18",
-          "kind": "wisp",
-          "table": "wisps",
-          "name": {
-            "en": "Hero's Entrance",
-            "vi": "Siêu Hùng Giáng Thế"
-          },
-          "icon": "https://cdn.metatft.com/cdn-cgi/image/width=64,format=auto/https://cdn.metatft.com/file/metatft/charms/categories/t_shopcardsicon18_combat_tier3.png",
-          "cost": 2,
-          "day": "OCTOBER 22ND",
-          "dayDate": "2026-10-22",
-          "heading": "WISPS",
-          "field": {
-            "en": "Upgraded Cost",
-            "vi": "Giá Nâng Cấp"
-          },
-          "from": "4",
-          "to": "2",
-          "direction": "adjust"
-        },
-        {
-          "ref": "DA_Hireling18",
-          "kind": "wisp",
-          "table": "wisps",
-          "name": {
-            "en": "Hireling",
-            "vi": "Tay Sai"
-          },
-          "icon": "https://cdn.metatft.com/cdn-cgi/image/width=64,format=auto/https://cdn.metatft.com/file/metatft/charms/categories/t_shopcardsicon18_combat_tier3.png",
-          "cost": 5,
-          "day": "OCTOBER 22ND",
-          "dayDate": "2026-10-22",
-          "heading": "WISPS",
-          "field": {
-            "en": "Base Cost",
-            "vi": "Giá Cơ Bản"
-          },
-          "from": "2",
-          "to": "5",
-          "direction": "adjust"
-        },
-        {
-          "ref": "DA_KnickKnackBag18",
-          "kind": "wisp",
-          "table": "wisps",
-          "name": {
-            "en": "Knick-Knack Bag",
-            "vi": "Bị Đồ Lỉnh Kỉnh"
-          },
-          "icon": "https://cdn.metatft.com/cdn-cgi/image/width=64,format=auto/https://cdn.metatft.com/file/metatft/charms/categories/t_shopcardsicon18_misc_tier1.png",
-          "cost": null,
-          "day": "OCTOBER 22ND",
-          "dayDate": "2026-10-22",
-          "heading": "WISPS",
-          "field": {
-            "en": "Upgrade Cost",
-            "vi": "Giá Nâng Cấp"
-          },
-          "from": "2",
-          "to": "1",
-          "direction": "adjust"
-        },
-        {
-          "ref": "DA_MoonlightRitual18",
-          "kind": "wisp",
-          "table": "wisps",
-          "name": {
-            "en": "Moonlight Ritual",
-            "vi": "Nghi Thức Ánh Trăng"
-          },
-          "icon": "https://cdn.metatft.com/cdn-cgi/image/width=64,format=auto/https://cdn.metatft.com/file/metatft/charms/categories/t_shopcardsicon18_combat_tier2.png",
-          "cost": 3,
-          "day": "OCTOBER 22ND",
-          "dayDate": "2026-10-22",
-          "heading": "WISPS",
-          "field": {
-            "en": "Base Cost",
-            "vi": "Giá Cơ Bản"
-          },
-          "from": "2",
-          "to": "3",
-          "direction": "adjust"
-        }
-      ],
-      "unmatched": []
-    },
-    {
-      "patch": "18.5",
-      "release": "base",
-      "base": "18.5",
-      "dayDate": null,
-      "set": 18,
-      "title": "TFT patch 18.5",
-      "titleVi": "TFT patch 18.5",
-      "publishedAt": "2026-10-20T18:00:00.000Z",
-      "updatedAt": "2026-10-20T18:00:00.000Z",
-      "version": "18.5",
-      "revision": "sdF3RqhuOsemY4WOprgRDh",
-      "sha256": {
-        "en": "f7f4c6226c596fd3e46bb0bf8f4862639ed7c05f88bf402def3940393fc6f2eb",
-        "vi": "3fbcaddf313089918327b0d73ee0f6a02495e6206ff405fc764c4a940c9deb23"
-      },
-      "url": {
-        "en": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-18-5",
-        "vi": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-18-5"
-      },
-      "source": {
-        "name": "Riot Games",
-        "label": {
-          "en": "Riot Games",
-          "vi": "Riot Games"
-        }
-      },
-      "stats": {
-        "articleArrows": 84,
-        "rows": 70,
-        "unmatched": 1
-      },
-      "counts": {
-        "buff": 19,
-        "nerf": 17,
-        "adjust": 34
-      },
-      "headings": [
-        {
-          "en": "CHAMPIONS",
-          "vi": "TƯỚNG"
-        },
-        {
-          "en": "WISPS",
-          "vi": "TINH LINH"
-        },
-        {
-          "en": "TRAITS",
-          "vi": "TỘC/HỆ"
-        },
-        {
-          "en": "UNITS: TIER 2",
-          "vi": "TƯỚNG: BẬC 2"
-        },
-        {
-          "en": "UNITS: TIER 3",
-          "vi": "TƯỚNG: BẬC 3"
-        },
-        {
-          "en": "UNITS: TIER 4",
-          "vi": "TƯỚNG: BẬC 4"
-        },
-        {
-          "en": "UNITS: TIER 5",
-          "vi": "TƯỚNG: BẬC 5"
-        },
-        {
-          "en": "RADIANT ITEMS",
-          "vi": "TRANG BỊ ÁNH SÁNG"
-        },
-        {
-          "en": "AUGMENTS",
-          "vi": "NÂNG CẤP"
-        }
-      ],
-      "rows": [
-        {
-          "ref": "DA_18_Blackthorn",
-          "slug": "da-18-blackthorn",
-          "kind": "trait",
-          "table": "traits",
-          "name": {
-            "en": "Blackthorn",
-            "vi": "Gai Đen"
-          },
-          "icon": "/tft/traits/da-18-blackthorn.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "TRAITS",
-          "field": {
-            "en": "6 Piece Enhanced Bonus",
-            "vi": "Thưởng Cường Hóa 6 Mảnh"
-          },
-          "from": "60%",
-          "to": "50%",
-          "direction": "nerf"
-        },
-        {
-          "ref": "DA_18_Blackthorn",
-          "slug": "da-18-blackthorn",
-          "kind": "trait",
-          "table": "traits",
-          "name": {
-            "en": "Blackthorn",
-            "vi": "Gai Đen"
-          },
-          "icon": "/tft/traits/da-18-blackthorn.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "TRAITS",
-          "field": {
-            "en": "Base AP Sacrifice",
-            "vi": "SMPT Cơ Bản - Hiến Tế"
-          },
-          "from": "12% Damage Amp + 2 Mana Regen",
-          "to": "10% Damage Amp + 2 Mana Regen",
-          "direction": "adjust"
-        },
-        {
-          "ref": "DA_18_Elderwood",
-          "slug": "da-18-elderwood",
-          "kind": "trait",
-          "table": "traits",
-          "name": {
-            "en": "Elderwood",
-            "vi": "Thần Rừng"
-          },
-          "icon": "/tft/traits/da-18-elderwood.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "TRAITS",
-          "field": {
-            "en": "9-Piece Summon Bonus Health",
-            "vi": "Máu Cộng Thêm Khi Triệu Hồi Đủ 9 Mảnh"
-          },
-          "from": "140%",
-          "to": "125%",
-          "direction": "nerf"
-        },
-        {
-          "ref": "DA_18_Fae",
-          "slug": "da-18-fae",
-          "kind": "trait",
-          "table": "traits",
-          "name": {
-            "en": "Fae",
-            "vi": "Tiên Linh"
-          },
-          "icon": "/tft/traits/da-18-fae.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "TRAITS",
-          "field": {
-            "en": "Heal",
-            "vi": "Hồi máu"
-          },
-          "from": "2.5/4%",
-          "to": "3/5%",
-          "direction": "buff"
-        },
-        {
-          "ref": "DA_18_Fae",
-          "slug": "da-18-fae",
-          "kind": "trait",
-          "table": "traits",
-          "name": {
-            "en": "Fae",
-            "vi": "Tiên Linh"
-          },
-          "icon": "/tft/traits/da-18-fae.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "TRAITS",
-          "field": {
-            "en": "4th Pixie Threshold"
-          },
-          "from": "30000",
-          "to": "25,000",
-          "direction": "adjust"
-        },
-        {
-          "ref": "DA_18_Fae",
-          "slug": "da-18-fae",
-          "kind": "trait",
-          "table": "traits",
-          "name": {
-            "en": "Fae",
-            "vi": "Tiên Linh"
-          },
-          "icon": "/tft/traits/da-18-fae.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "TRAITS",
-          "field": {
-            "en": "5th Pixie Threshold"
-          },
-          "from": "70000",
-          "to": "60,000",
-          "direction": "adjust"
-        },
-        {
-          "ref": "DA_18_Fae",
-          "slug": "da-18-fae",
-          "kind": "trait",
-          "table": "traits",
-          "name": {
-            "en": "Fae",
-            "vi": "Tiên Linh"
-          },
-          "icon": "/tft/traits/da-18-fae.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "TRAITS",
-          "field": {
-            "en": "6th Pixie Threshold"
-          },
-          "from": "110000",
-          "to": "100,000",
-          "direction": "adjust"
-        },
-        {
-          "ref": "DA_FloraFatalis18",
-          "slug": "da-florafatalis18",
-          "kind": "trait",
-          "table": "traits",
-          "name": {
-            "en": "Flora Fatalis",
-            "vi": "Thực Vật"
-          },
-          "icon": "/tft/traits/da-florafatalis18.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "TRAITS",
-          "field": {
-            "en": "Max Health Healing",
-            "vi": "Máu Tối Đa - Hồi Máu"
-          },
-          "from": "8%",
-          "to": "7%",
-          "direction": "nerf"
-        },
-        {
-          "ref": "DA_18_Rapidfire",
-          "slug": "da-18-rapidfire",
-          "kind": "trait",
-          "table": "traits",
-          "name": {
-            "en": "Rapidfire",
-            "vi": "Liên Kích"
-          },
-          "icon": "/tft/traits/da-18-rapidfire.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "TRAITS",
-          "field": {
-            "en": "AS Per Attack",
-            "vi": "Tốc Đánh mỗi Đòn Đánh"
-          },
-          "from": "3/5/8/12%",
-          "to": "3/5/7/10%",
-          "direction": "adjust"
-        },
-        {
-          "ref": "DA_Riftbeast18",
-          "slug": "da-riftbeast18",
-          "kind": "trait",
-          "table": "traits",
-          "name": {
-            "en": "Riftbeast",
-            "vi": "Quái Rừng"
-          },
-          "icon": "/tft/traits/da-riftbeast18.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "TRAITS",
           "field": {
             "en": "AD/AP",
             "vi": "SMCK/SMPT"
           },
-          "from": "6%",
-          "to": "5%",
+          "from": "1.5/2.5/4",
+          "to": "1/2/3.5",
           "direction": "adjust"
         },
         {
-          "ref": "DA_18_Caitlyn",
-          "slug": "da-18-caitlyn",
-          "kind": "champion",
-          "table": "champions",
+          "ref": "TFT19_Augment_Verticality",
+          "slug": "tft19-augment-verticality",
+          "kind": "augment",
+          "table": "augments",
           "name": {
-            "en": "Caitlyn",
-            "vi": "Caitlyn"
+            "en": "Verticality",
+            "vi": "Chỉ Một Con Đường"
           },
-          "icon": "/tft/champions/da-18-caitlyn.png",
-          "cost": 2,
+          "icon": "/tft/set19/augments/da-verticalityi1.webp",
+          "cost": null,
           "day": null,
           "dayDate": null,
-          "heading": "UNITS: TIER 2",
-          "field": {
-            "en": "Empowered Auto Damage",
-            "vi": "Sát Thương Đòn Đánh Cường Hóa"
-          },
-          "from": "190/285/470 AD",
-          "to": "200/300/490 AD",
-          "direction": "buff"
-        },
-        {
-          "ref": "DA_18_Azir",
-          "slug": "da-18-azir",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Azir",
-            "vi": "Azir"
-          },
-          "icon": "/tft/champions/da-18-azir.png",
-          "cost": 3,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 3",
-          "field": {
-            "en": "Ability Damage",
-            "vi": "Sát Thương Kỹ Năng"
-          },
-          "from": "46/69/110 AP",
-          "to": "43/65/105 AP",
-          "direction": "nerf"
-        },
-        {
-          "ref": "DA_18_KhaZix",
-          "slug": "da-18-khazix",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Kha'Zix",
-            "vi": "Kha'Zix"
-          },
-          "icon": "/tft/champions/da-18-khazix.png",
-          "cost": 3,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 3",
-          "field": {
-            "en": "Unisolated Damage",
-            "vi": "Sát Thương Không Cô Lập"
-          },
-          "from": "255/360/515 AP",
-          "to": "250/345/500 AP",
-          "direction": "nerf"
-        },
-        {
-          "ref": "DA_18_KhaZix",
-          "slug": "da-18-khazix",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Kha'Zix",
-            "vi": "Kha'Zix"
-          },
-          "icon": "/tft/champions/da-18-khazix.png",
-          "cost": 3,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 3",
-          "field": {
-            "en": "Isolated Damage",
-            "vi": "Sát Thương Cô Lập"
-          },
-          "from": "285/410/605 AP",
-          "to": "280/390/590 AP",
-          "direction": "nerf"
-        },
-        {
-          "ref": "DA_CrimsonRaptor18",
-          "slug": "da-crimsonraptor18",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Mama Beak",
-            "vi": "Chim Mẹ"
-          },
-          "icon": "/tft/champions/da-crimsonraptor18.png",
-          "cost": 3,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 3",
-          "field": {
-            "en": "Ability Attack Damage",
-            "vi": "Kỹ Năng - Sức Mạnh Công Kích"
-          },
-          "from": "22/33/52 AD",
-          "to": "20/30/50 AD",
-          "direction": "nerf",
-          "note": {
-            "en": "Mana lock now ends when the Tiny Beaks start to despawn rather than finish, reducing total Mana Lock time by ~1 second."
-          }
-        },
-        {
-          "ref": "DA_18_MasterYi_AD",
-          "slug": "da-18-masteryi-ad",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Master Yi",
-            "vi": "Master Yi"
-          },
-          "icon": "/tft/champions/da-18-masteryi-ad.png",
-          "cost": 3,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 3",
-          "field": {
-            "en": "AD Form",
-            "vi": "Dạng SMCK"
-          },
-          "from": "Starting Attack Damage: 60",
-          "to": "63",
-          "direction": "adjust"
-        },
-        {
-          "ref": "DA_18_MasterYi_AD",
-          "slug": "da-18-masteryi-ad",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Master Yi",
-            "vi": "Master Yi"
-          },
-          "icon": "/tft/champions/da-18-masteryi-ad.png",
-          "cost": 3,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 3",
-          "field": {
-            "en": "AP Form",
-            "vi": "Dạng SMPT"
-          },
-          "from": "AP Ability Damage: 125/190/285 AP",
-          "to": "135/200/320 AP",
-          "direction": "adjust"
-        },
-        {
-          "ref": "DA_18_Tristana",
-          "slug": "da-18-tristana",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Tristana",
-            "vi": "Tristana"
-          },
-          "icon": "/tft/champions/da-18-tristana.png",
-          "cost": 3,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 3",
-          "field": {
-            "en": "Mana Buff",
-            "vi": "Tăng Năng Lượng"
-          },
-          "from": "0/60",
-          "to": "0/50",
-          "direction": "adjust"
-        },
-        {
-          "ref": "DA_18_Tristana",
-          "slug": "da-18-tristana",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Tristana",
-            "vi": "Tristana"
-          },
-          "icon": "/tft/champions/da-18-tristana.png",
-          "cost": 3,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 3",
-          "field": {
-            "en": "Ability Damage per Attack",
-            "vi": "Sát Thương Mỗi Đòn Đánh"
-          },
-          "from": "10/15/25 AD",
-          "to": "12/18/28 AD",
-          "direction": "buff"
-        },
-        {
-          "ref": "DA_Brambleback18",
-          "slug": "da-brambleback18",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Brambleback",
-            "vi": "Bụi Gai Đỏ"
-          },
-          "icon": "/tft/champions/da-brambleback18.png",
-          "cost": 4,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 4",
-          "field": {
-            "en": "Alpha Mark Heal",
-            "vi": "Dấu Ấn Đầu Đàn - Hồi Máu"
-          },
-          "from": "4%",
-          "to": "5%",
-          "direction": "adjust"
-        },
-        {
-          "ref": "DA_Brambleback18",
-          "slug": "da-brambleback18",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Brambleback",
-            "vi": "Bụi Gai Đỏ"
-          },
-          "icon": "/tft/champions/da-brambleback18.png",
-          "cost": 4,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 4",
-          "field": {
-            "en": "Armor Ignore",
-            "vi": "Bỏ Qua Giáp"
-          },
-          "from": "20% + 25% AP",
-          "to": "25% + 25% AP",
-          "direction": "adjust"
-        },
-        {
-          "ref": "DA_18_Malphite",
-          "slug": "da-18-malphite",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Malphite",
-            "vi": "Malphite"
-          },
-          "icon": "/tft/champions/da-18-malphite.png",
-          "cost": 4,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 4",
-          "field": {
-            "en": "Shield",
-            "vi": "Lá Chắn"
-          },
-          "from": "700/850 AP",
-          "to": "735/885 AP",
-          "direction": "buff"
-        },
-        {
-          "ref": "DA_18_Morgana",
-          "slug": "da-18-morgana",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Morgana",
-            "vi": "Morgana"
-          },
-          "icon": "/tft/champions/da-18-morgana.png",
-          "cost": 4,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 4",
-          "field": {
-            "en": "Initial Curse Damage",
-            "vi": "Sát Thương Nguyền Rủa Ban Đầu"
-          },
-          "from": "60/90 AP",
-          "to": "70/105 AP",
-          "direction": "buff"
-        },
-        {
-          "ref": "DA_18_Morgana",
-          "slug": "da-18-morgana",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Morgana",
-            "vi": "Morgana"
-          },
-          "icon": "/tft/champions/da-18-morgana.png",
-          "cost": 4,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 4",
-          "field": {
-            "en": "Curse Bonus Damage",
-            "vi": "Nguyền Rủa - Sát Thương Cộng Thêm"
-          },
-          "from": "22/33 AP",
-          "to": "25/38 AP",
-          "direction": "buff"
-        },
-        {
-          "ref": "DA_Sentinel18",
-          "slug": "da-sentinel18",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Sentinel",
-            "vi": "Người Đá"
-          },
-          "icon": "/tft/champions/da-sentinel18.png",
-          "cost": 4,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 4",
-          "field": {
-            "en": "Stun Duration",
-            "vi": "Thời Gian Choáng"
-          },
-          "from": "1s",
-          "to": "0.5s",
-          "direction": "adjust"
-        },
-        {
-          "ref": "DA_Sentinel18",
-          "slug": "da-sentinel18",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Sentinel",
-            "vi": "Người Đá"
-          },
-          "icon": "/tft/champions/da-sentinel18.png",
-          "cost": 4,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 4",
-          "field": {
-            "en": "Shield",
-            "vi": "Lá Chắn"
-          },
-          "from": "350/450 AP",
-          "to": "375/475 AP",
-          "direction": "buff"
-        },
-        {
-          "ref": "DA_18_Sett",
-          "slug": "da-18-sett",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Sett",
-            "vi": "Sett"
-          },
-          "icon": "/tft/champions/da-18-sett.png",
-          "cost": 4,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 4",
-          "field": {
-            "en": "Heal AP Amount",
-            "vi": "Hồi Máu - Lượng SMPT"
-          },
-          "from": "225/275 AP",
-          "to": "250/300 AP",
-          "direction": "buff"
-        },
-        {
-          "ref": "DA_18_Sivir",
-          "slug": "da-18-sivir",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Sivir",
-            "vi": "Sivir"
-          },
-          "icon": "/tft/champions/da-18-sivir.png",
-          "cost": 4,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 4",
-          "field": {
-            "en": "Ability Damage",
-            "vi": "Sát Thương Kỹ Năng"
-          },
-          "from": "200/300 AD",
-          "to": "220/330 AD",
-          "direction": "buff"
-        },
-        {
-          "ref": "DA_18_Sivir",
-          "slug": "da-18-sivir",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Sivir",
-            "vi": "Sivir"
-          },
-          "icon": "/tft/champions/da-18-sivir.png",
-          "cost": 4,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 4",
-          "field": {
-            "en": "Bounce Damage",
-            "vi": "Sát Thương Nảy"
-          },
-          "from": "20% of initial",
-          "to": "18% of initial",
-          "direction": "nerf"
-        },
-        {
-          "ref": "DA_18_Soraka",
-          "slug": "da-18-soraka",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Soraka",
-            "vi": "Soraka"
-          },
-          "icon": "/tft/champions/da-18-soraka.png",
-          "cost": 4,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 4",
-          "field": {
-            "en": "Initial Star Damage",
-            "vi": "Sát Thương Sao Ban Đầu"
-          },
-          "from": "225/335 AP",
-          "to": "235/355 AP",
-          "direction": "buff"
-        },
-        {
-          "ref": "DA_18_Soraka",
-          "slug": "da-18-soraka",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Soraka",
-            "vi": "Soraka"
-          },
-          "icon": "/tft/champions/da-18-soraka.png",
-          "cost": 4,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 4",
-          "field": {
-            "en": "Additional Star Damage",
-            "vi": "Sát Thương Sao Cộng Thêm"
-          },
-          "from": "100/150 AP",
-          "to": "110/165 AP",
-          "direction": "buff"
-        },
-        {
-          "ref": "DA_18_Alune",
-          "slug": "da-18-alune",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Alune",
-            "vi": "Alune"
-          },
-          "icon": "/tft/champions/da-18-alune.png",
-          "cost": 5,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 5",
-          "field": {
-            "en": "Moonshard Damage",
-            "vi": "Mảnh Nguyệt Thạch - Sát Thương"
-          },
-          "from": "55/83 AP",
-          "to": "58/88 AP",
-          "direction": "buff"
-        },
-        {
-          "ref": "DA_18_Alune",
-          "slug": "da-18-alune",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Alune",
-            "vi": "Alune"
-          },
-          "icon": "/tft/champions/da-18-alune.png",
-          "cost": 5,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 5",
-          "field": {
-            "en": "Attack Speed",
-            "vi": "Tốc Độ Đánh"
-          },
-          "from": "0.8",
-          "to": "0.85",
-          "direction": "buff"
-        },
-        {
-          "ref": "DA_18_Alune",
-          "slug": "da-18-alune",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Alune",
-            "vi": "Alune"
-          },
-          "icon": "/tft/champions/da-18-alune.png",
-          "cost": 5,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 5",
-          "field": {
-            "en": "Attuned Durability",
-            "vi": "Hòa Hợp - Chống Chịu"
-          },
-          "from": "7%",
-          "to": "5%",
-          "direction": "adjust"
-        },
-        {
-          "ref": "DA_18_Ashe",
-          "slug": "da-18-ashe",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Ashe",
-            "vi": "Ashe"
-          },
-          "icon": "/tft/champions/da-18-ashe.png",
-          "cost": 5,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 5",
-          "field": {
-            "en": "DoT Damage",
-            "vi": "Sát Thương Theo Thời Gian"
-          },
-          "from": "9/14 AD",
-          "to": "11/16 AD",
-          "direction": "buff"
-        },
-        {
-          "ref": "DA_Taric18",
-          "slug": "da-taric18",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Taric",
-            "vi": "Taric"
-          },
-          "icon": "/tft/champions/da-taric18.png",
-          "cost": 5,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 5",
+          "heading": "AUGMENTS",
           "field": {
             "en": "Resists",
-            "vi": "Chống Chịu"
+            "vi": "Kháng Phép"
           },
-          "from": "65",
-          "to": "70",
+          "from": "1.5/2/3.5",
+          "to": "1.5/2/3",
           "direction": "adjust"
         },
         {
-          "ref": "DA_Taric18",
-          "slug": "da-taric18",
-          "kind": "champion",
-          "table": "champions",
-          "name": {
-            "en": "Taric",
-            "vi": "Taric"
-          },
-          "icon": "/tft/champions/da-taric18.png",
-          "cost": 5,
-          "day": null,
-          "dayDate": null,
-          "heading": "UNITS: TIER 5",
-          "field": {
-            "en": "Ability empowered two attacks Damage",
-            "vi": "Kỹ Năng cường hóa 2 đòn đánh - Sát thương"
-          },
-          "from": "100/150 AP",
-          "to": "130/200 AP",
-          "direction": "buff"
-        },
-        {
-          "ref": "TFT5_Item_AdaptiveHelmRadiant",
-          "slug": "tft5-item-adaptivehelmradiant",
+          "ref": "TFT_Item_Bloodthirster",
+          "slug": "tft-item-bloodthirster",
           "kind": "item",
           "table": "items",
           "name": {
-            "en": "Radiant Adaptive Helm",
-            "vi": "Mũ Thích Nghi Ánh Sáng"
+            "en": "Bloodthirster",
+            "vi": "Huyết Kiếm"
           },
-          "icon": "/tft/items/tft5-item-adaptivehelmradiant.png",
+          "icon": "/tft/set19/items/t_bloodthirster.png",
           "cost": null,
           "day": null,
           "dayDate": null,
-          "heading": "RADIANT ITEMS",
+          "heading": "ITEMS",
+          "field": {
+            "en": "AD/AP",
+            "vi": "SMCK/SMPT"
+          },
+          "from": "18%",
+          "to": "15%",
+          "direction": "adjust",
+          "note": {
+            "en": "Now grants the holder an additional 15% Omnivamp after the shield triggers."
+          }
+        },
+        {
+          "ref": "TFT_Item_Bloodthirster",
+          "slug": "tft-item-bloodthirster",
+          "kind": "item",
+          "table": "items",
+          "name": {
+            "en": "Bloodthirster",
+            "vi": "Huyết Kiếm"
+          },
+          "icon": "/tft/set19/items/t_bloodthirster.png",
+          "cost": null,
+          "day": null,
+          "dayDate": null,
+          "heading": "ITEMS",
+          "field": {
+            "en": "Shield HP Ratio",
+            "vi": "Tỉ Lệ Máu Của Lá Chắn"
+          },
+          "from": "30%",
+          "to": "25%",
+          "direction": "nerf",
+          "note": {
+            "en": "Now grants the holder an additional 15% Omnivamp after the shield triggers."
+          }
+        },
+        {
+          "ref": "TFT_Item_BlueBuff",
+          "slug": "tft-item-bluebuff",
+          "kind": "item",
+          "table": "items",
+          "name": {
+            "en": "Blue Buff",
+            "vi": "Bùa Xanh"
+          },
+          "icon": "/tft/set19/items/t_bluebuff.png",
+          "cost": null,
+          "day": null,
+          "dayDate": null,
+          "heading": "ITEMS",
           "field": {
             "en": "Mana Regen",
             "vi": "Hồi Năng Lượng"
           },
-          "from": "7",
+          "from": "5",
           "to": "6",
-          "direction": "adjust"
+          "direction": "adjust",
+          "note": {
+            "en": "Effect no longer grants bonus AD and AP from all sources."
+          }
         },
         {
-          "ref": "TFT5_Item_AdaptiveHelmRadiant",
-          "slug": "tft5-item-adaptivehelmradiant",
+          "ref": "TFT_Item_Crownguard",
+          "slug": "tft-item-crownguard",
           "kind": "item",
           "table": "items",
           "name": {
-            "en": "Radiant Adaptive Helm",
-            "vi": "Mũ Thích Nghi Ánh Sáng"
+            "en": "Crownguard",
+            "vi": "Vương Miện Hoàng Gia"
           },
-          "icon": "/tft/items/tft5-item-adaptivehelmradiant.png",
+          "icon": "/tft/set19/items/t_crownguard.png",
+          "cost": null,
+          "day": null,
+          "dayDate": null,
+          "heading": "ITEMS",
+          "field": {
+            "en": "Health",
+            "vi": "Máu"
+          },
+          "from": "100",
+          "to": "150",
+          "direction": "buff",
+          "note": {
+            "en": "No longer grants bonus AP upon shield expiration."
+          }
+        },
+        {
+          "ref": "TFT_Item_Crownguard",
+          "slug": "tft-item-crownguard",
+          "kind": "item",
+          "table": "items",
+          "name": {
+            "en": "Crownguard",
+            "vi": "Vương Miện Hoàng Gia"
+          },
+          "icon": "/tft/set19/items/t_crownguard.png",
+          "cost": null,
+          "day": null,
+          "dayDate": null,
+          "heading": "ITEMS",
+          "field": {
+            "en": "AP",
+            "vi": "SMPT"
+          },
+          "from": "20",
+          "to": "10",
+          "direction": "nerf",
+          "note": {
+            "en": "No longer grants bonus AP upon shield expiration."
+          }
+        },
+        {
+          "ref": "TFT_Item_Deathblade",
+          "slug": "tft-item-deathblade",
+          "kind": "item",
+          "table": "items",
+          "name": {
+            "en": "Deathblade",
+            "vi": "Kiếm Tử Thần"
+          },
+          "icon": "/tft/set19/items/t_deathblade.png",
+          "cost": null,
+          "day": null,
+          "dayDate": null,
+          "heading": "ITEMS",
+          "field": {
+            "en": "AD",
+            "vi": "SMCK"
+          },
+          "from": "55%",
+          "to": "60%",
+          "direction": "buff",
+          "note": {
+            "en": "No longer grants Damage Amp."
+          }
+        },
+        {
+          "ref": "TFT_Item_IonicSpark",
+          "slug": "tft-item-ionicspark",
+          "kind": "item",
+          "table": "items",
+          "name": {
+            "en": "Ionic Spark",
+            "vi": "Nỏ Sét"
+          },
+          "icon": "/tft/set19/items/t_ionicspark.png",
+          "cost": null,
+          "day": null,
+          "dayDate": null,
+          "heading": "ITEMS",
+          "field": {
+            "en": "HP",
+            "vi": "Máu"
+          },
+          "from": "250",
+          "to": "350",
+          "direction": "buff"
+        },
+        {
+          "ref": "TFT_Item_RabadonsDeathcap",
+          "slug": "tft-item-rabadonsdeathcap",
+          "kind": "item",
+          "table": "items",
+          "name": {
+            "en": "Rabadon's Deathcap",
+            "vi": "Mũ Phù Thủy Rabadon"
+          },
+          "icon": "/tft/set19/items/t_rabadonsdeathcap.png",
+          "cost": null,
+          "day": null,
+          "dayDate": null,
+          "heading": "ITEMS",
+          "field": {
+            "en": "AP",
+            "vi": "SMPT"
+          },
+          "from": "55%",
+          "to": "60%",
+          "direction": "buff",
+          "note": {
+            "en": "No longer grants Damage Amp."
+          }
+        },
+        {
+          "ref": "TFT_Item_SpearOfShojin",
+          "slug": "tft-item-spearofshojin",
+          "kind": "item",
+          "table": "items",
+          "name": {
+            "en": "Spear of Shojin",
+            "vi": "Ngọn Giáo Shojin"
+          },
+          "icon": "/tft/set19/items/t_spearofshojin.png",
+          "cost": null,
+          "day": null,
+          "dayDate": null,
+          "heading": "ITEMS",
+          "field": {
+            "en": "AD/AP",
+            "vi": "SMCK/SMPT"
+          },
+          "from": "15%",
+          "to": "18%",
+          "direction": "adjust"
+        },
+        {
+          "ref": "TFT5_Item_BloodthirsterRadiant",
+          "slug": "tft5-item-bloodthirsterradiant",
+          "kind": "item",
+          "table": "items",
+          "name": {
+            "en": "Radiant Bloodthirster",
+            "vi": "Huyết Kiếm Ánh Sáng"
+          },
+          "icon": "/tft/set19/items/t_bloodthirster.png",
           "cost": null,
           "day": null,
           "dayDate": null,
           "heading": "RADIANT ITEMS",
           "field": {
-            "en": "Non Tank/Fighter AD/AP",
-            "vi": "Tướng Không Phải Đỡ Đòn/Đấu Sĩ - SMCK/SMPT"
+            "en": "AD/AP",
+            "vi": "SMCK/SMPT"
           },
-          "from": "40",
-          "to": "35",
-          "direction": "adjust"
+          "from": "40%",
+          "to": "30%",
+          "direction": "adjust",
+          "note": {
+            "en": "Now grants the holder an additional 30% Omnivamp after the shield triggers."
+          }
+        },
+        {
+          "ref": "TFT5_Item_BloodthirsterRadiant",
+          "slug": "tft5-item-bloodthirsterradiant",
+          "kind": "item",
+          "table": "items",
+          "name": {
+            "en": "Radiant Bloodthirster",
+            "vi": "Huyết Kiếm Ánh Sáng"
+          },
+          "icon": "/tft/set19/items/t_bloodthirster.png",
+          "cost": null,
+          "day": null,
+          "dayDate": null,
+          "heading": "RADIANT ITEMS",
+          "field": {
+            "en": "Shield HP Ratio",
+            "vi": "Tỉ Lệ Máu Của Lá Chắn"
+          },
+          "from": "60%",
+          "to": "50%",
+          "direction": "nerf",
+          "note": {
+            "en": "Now grants the holder an additional 30% Omnivamp after the shield triggers."
+          }
         },
         {
           "ref": "TFT5_Item_BlueBuffRadiant",
@@ -2723,706 +757,167 @@
             "en": "Radiant Blue Buff",
             "vi": "Bùa Xanh Ánh Sáng"
           },
-          "icon": "/tft/items/tft5-item-bluebuffradiant.png",
+          "icon": "/tft/set19/items/t_bluebuff.png",
           "cost": null,
           "day": null,
           "dayDate": null,
           "heading": "RADIANT ITEMS",
           "field": {
-            "en": "Base AD/AP",
-            "vi": "SMCK/SMPT Cơ Bản"
-          },
-          "from": "30%",
-          "to": "25%",
-          "direction": "adjust"
-        },
-        {
-          "ref": "TFT11_Augment_Buildabud",
-          "slug": "tft11-augment-buildabud",
-          "kind": "augment",
-          "table": "augments",
-          "name": {
-            "en": "Build a Bud",
-            "vi": "Tự Lập Đội"
-          },
-          "icon": "/tft/augments/tft11-augment-buildabud.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "AUGMENTS",
-          "field": {
-            "en": "Gold Granted",
-            "vi": "Vàng Kiếm Được"
-          },
-          "from": "6",
-          "to": "9",
-          "direction": "adjust"
-        },
-        {
-          "ref": "DA_ChallengersGrace",
-          "slug": "da-challengersgrace",
-          "kind": "augment",
-          "table": "augments",
-          "name": {
-            "en": "Challenger's Grace",
-            "vi": "Ân Huệ Thách Đấu"
-          },
-          "icon": "/tft/augments/da-challengersgrace.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "AUGMENTS",
-          "field": {
-            "en": "AS Buff",
-            "vi": "Tăng Tốc Đánh"
+            "en": "AD/AP",
+            "vi": "SMCK/SMPT"
           },
           "from": "25%",
-          "to": "30%",
-          "direction": "adjust"
-        },
-        {
-          "ref": "TFT_Augment_CookingPot",
-          "slug": "tft-augment-cookingpot",
-          "kind": "augment",
-          "table": "augments",
-          "name": {
-            "en": "Cooking Pot",
-            "vi": "Nồi Nấu Ăn"
-          },
-          "icon": "/tft/augments/tft-augment-cookingpot.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "AUGMENTS",
-          "field": {
-            "en": "HP per Emblem",
-            "vi": "Máu mỗi Ấn"
-          },
-          "from": "60",
-          "to": "70",
-          "direction": "buff",
-          "note": {
-            "en": "Is now excluded from Coronation, Spreading Roots+, The Trait Tree+"
-          }
-        },
-        {
-          "ref": "DA_18_FloraFatalisAugment",
-          "slug": "da-18-florafatalisaugment",
-          "kind": "augment",
-          "table": "augments",
-          "name": {
-            "en": "Consuming Flora",
-            "vi": "Thực Vật Hấp Thụ"
-          },
-          "icon": null,
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "AUGMENTS",
-          "field": {
-            "en": "Bonus Effectiveness",
-            "vi": "Hiệu Quả Cộng Thêm"
-          },
-          "from": "50%",
-          "to": "70%",
-          "direction": "buff"
-        },
-        {
-          "ref": "TFT_Augment_CryMeARiver",
-          "slug": "tft-augment-crymeariver",
-          "kind": "augment",
-          "table": "augments",
-          "name": {
-            "en": "Cry Me A River",
-            "vi": "Giọt Lệ Bi Ai"
-          },
-          "icon": "/tft/augments/tft-augment-crymeariver.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "AUGMENTS",
-          "field": {
-            "en": "Mana Regen Bonus",
-            "vi": "Thưởng Hồi Năng Lượng"
-          },
-          "from": "4",
-          "to": "3",
-          "direction": "nerf"
-        },
-        {
-          "ref": "DA_18_CovenTraitAugment_LootToAP",
-          "slug": "da-18-coventraitaugment-loottoap",
-          "kind": "augment",
-          "table": "augments",
-          "name": {
-            "en": "Dark Ritual",
-            "vi": "Tà Thuật"
-          },
-          "icon": null,
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "AUGMENTS",
-          "field": {
-            "en": "AP Granted",
-            "vi": "SMPT Nhận Được"
-          },
-          "from": "7/12/33/50/100/175/300/400",
-          "to": "5/10/28/45/85/175/300/400",
-          "direction": "adjust"
-        },
-        {
-          "ref": "DA_18_FaeTraitAugment",
-          "slug": "da-18-faetraitaugment",
-          "kind": "augment",
-          "table": "augments",
-          "name": {
-            "en": "Embiggen",
-            "vi": "Hóa Lớn"
-          },
-          "icon": null,
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "AUGMENTS",
-          "field": {
-            "en": "Base AD/AP Bonus"
-          },
-          "from": "10%",
-          "to": "18%",
-          "direction": "buff"
-        },
-        {
-          "ref": "TFT_Augment_ExpectedUnexpectedness",
-          "slug": "tft-augment-expectedunexpectedness",
-          "kind": "augment",
-          "table": "augments",
-          "name": {
-            "en": "Expected Unexpectedness",
-            "vi": "Kỳ Vọng Bất Ngờ"
-          },
-          "icon": "/tft/augments/tft-augment-expectedunexpectedness.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "AUGMENTS",
-          "field": {
-            "en": "Stage 3 Gold Granted",
-            "vi": "Vàng Thưởng Giai Đoạn 3"
-          },
-          "from": "18",
-          "to": "15",
+          "to": "40%",
           "direction": "adjust",
           "note": {
-            "en": "5 Cost roll reward now additionally grants 3 gold."
+            "en": "Effect no longer grants bonus AD and AP from all sources."
           }
         },
         {
-          "ref": "TFT_Augment_ExpectedUnexpectedness",
-          "slug": "tft-augment-expectedunexpectedness",
-          "kind": "augment",
-          "table": "augments",
+          "ref": "TFT5_Item_BlueBuffRadiant",
+          "slug": "tft5-item-bluebuffradiant",
+          "kind": "item",
+          "table": "items",
           "name": {
-            "en": "Expected Unexpectedness",
-            "vi": "Kỳ Vọng Bất Ngờ"
+            "en": "Radiant Blue Buff",
+            "vi": "Bùa Xanh Ánh Sáng"
           },
-          "icon": "/tft/augments/tft-augment-expectedunexpectedness.png",
+          "icon": "/tft/set19/items/t_bluebuff.png",
           "cost": null,
           "day": null,
           "dayDate": null,
-          "heading": "AUGMENTS",
+          "heading": "RADIANT ITEMS",
           "field": {
-            "en": "Stage 4 Gold Granted",
-            "vi": "Vàng Thưởng Giai Đoạn 4"
-          },
-          "from": "20",
-          "to": "18",
-          "direction": "adjust",
-          "note": {
-            "en": "5 Cost roll reward now additionally grants 3 gold."
-          }
-        },
-        {
-          "ref": "TFT_Augment_ExpectedUnexpectedness",
-          "slug": "tft-augment-expectedunexpectedness",
-          "kind": "augment",
-          "table": "augments",
-          "name": {
-            "en": "Expected Unexpectedness",
-            "vi": "Kỳ Vọng Bất Ngờ"
-          },
-          "icon": "/tft/augments/tft-augment-expectedunexpectedness.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "AUGMENTS",
-          "field": {
-            "en": "Stage 4 5 Costs Granted",
-            "vi": "Tướng 5 Vàng Nhận Được Ở Giai Đoạn 4"
-          },
-          "from": "3",
-          "to": "2",
-          "direction": "adjust",
-          "note": {
-            "en": "5 Cost roll reward now additionally grants 3 gold."
-          }
-        },
-        {
-          "ref": "TFT_Augment_ComponentQuestTear",
-          "slug": "tft-augment-componentquesttear",
-          "kind": "augment",
-          "table": "augments",
-          "name": {
-            "en": "Flowing Tears",
-            "vi": "Lệ Lưu Ly"
-          },
-          "icon": "/tft/augments/tft-augment-componentquesttear.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "AUGMENTS",
-          "field": {
-            "en": "Mana Threshold for Cashout"
-          },
-          "from": "6500",
-          "to": "7000",
-          "direction": "adjust"
-        },
-        {
-          "ref": "TFT_Augment_InvestmentStrategy1",
-          "slug": "tft-augment-investmentstrategy1",
-          "kind": "augment",
-          "table": "augments",
-          "name": {
-            "en": "Investment Strategy I",
-            "vi": "Chiến Thuật Đầu Tư I"
-          },
-          "icon": "/tft/augments/tft-augment-investmentstrategy1.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "AUGMENTS",
-          "field": {
-            "en": "Initial Gold",
-            "vi": "Vàng Khởi Đầu"
-          },
-          "from": "6",
-          "to": "3",
-          "direction": "adjust",
-          "note": {
-            "en": "Re-disabled due to a bug."
-          }
-        },
-        {
-          "ref": "TFT_Augment_InvestmentStrategy2",
-          "slug": "tft-augment-investmentstrategy2",
-          "kind": "augment",
-          "table": "augments",
-          "name": {
-            "en": "Investment Strategy II",
-            "vi": "Chiến Thuật Đầu Tư II"
-          },
-          "icon": "/tft/augments/tft-augment-investmentstrategy2.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "AUGMENTS",
-          "field": {
-            "en": "Initial Gold",
-            "vi": "Vàng Khởi Đầu"
+            "en": "Mana Regen",
+            "vi": "Hồi Năng Lượng"
           },
           "from": "10",
-          "to": "6",
-          "direction": "adjust"
-        },
-        {
-          "ref": "TFT_Augment_MirroredMonetization",
-          "slug": "tft-augment-mirroredmonetization",
-          "kind": "augment",
-          "table": "augments",
-          "name": {
-            "en": "Malicious Monetization",
-            "vi": "Dòng Tiền Mờ Ám"
-          },
-          "icon": "/tft/augments/tft-augment-mirroredmonetization.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "AUGMENTS",
-          "field": {
-            "en": "Initial Gold Granted",
-            "vi": "Vàng Được Cho Khởi Đầu"
-          },
-          "from": "4",
-          "to": "6",
-          "direction": "adjust"
-        },
-        {
-          "ref": "DA_NestingAnvils",
-          "slug": "da-nestinganvils",
-          "kind": "augment",
-          "table": "augments",
-          "name": {
-            "en": "Nesting Anvils",
-            "vi": "Gói Trang Bị Bất Ngờ"
-          },
-          "icon": null,
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "AUGMENTS",
-          "field": {
-            "en": "Gold Granted",
-            "vi": "Vàng Kiếm Được"
-          },
-          "from": "4",
-          "to": "6",
-          "direction": "adjust"
-        },
-        {
-          "ref": "DA_18_RiftbeastTraitAugment",
-          "slug": "da-18-riftbeasttraitaugment",
-          "kind": "augment",
-          "table": "augments",
-          "name": {
-            "en": "Omega Riftbeast",
-            "vi": "Quái Rừng Omega"
-          },
-          "icon": null,
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "AUGMENTS",
-          "field": {
-            "en": "Bonus HP",
-            "vi": "Tốc Độ Đánh cộng thêm"
-          },
-          "from": "10%",
-          "to": "8%",
-          "direction": "nerf"
-        },
-        {
-          "ref": "DA_18_RiftbeastTraitAugment",
-          "slug": "da-18-riftbeasttraitaugment",
-          "kind": "augment",
-          "table": "augments",
-          "name": {
-            "en": "Omega Riftbeast",
-            "vi": "Quái Rừng Omega"
-          },
-          "icon": null,
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "AUGMENTS",
-          "field": {
-            "en": "Bonus AS",
-            "vi": "Tốc Độ Đánh cộng thêm"
-          },
-          "from": "10%",
-          "to": "8%",
-          "direction": "nerf"
-        },
-        {
-          "ref": "TFT7_Augment_PandorasBench",
-          "slug": "tft7-augment-pandorasbench",
-          "kind": "augment",
-          "table": "augments",
-          "name": {
-            "en": "Pandora's Bench",
-            "vi": "Hàng Chờ Pandora"
-          },
-          "icon": "/tft/augments/tft7-augment-pandorasbench.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "AUGMENTS",
-          "field": {
-            "en": "Gold Granted",
-            "vi": "Vàng Kiếm Được"
-          },
-          "from": "4",
-          "to": "1",
-          "direction": "adjust"
-        },
-        {
-          "ref": "TFT9_Augment_PandorasItems2",
-          "slug": "tft9-augment-pandorasitems2",
-          "kind": "augment",
-          "table": "augments",
-          "name": {
-            "en": "Pandora's Items II",
-            "vi": "Hộp Pandora II"
-          },
-          "icon": "/tft/augments/tft9-augment-pandorasitems2.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "AUGMENTS",
-          "field": {
-            "en": "Gold Granted",
-            "vi": "Vàng Kiếm Được"
-          },
-          "from": "4",
-          "to": "1",
+          "to": "12",
           "direction": "adjust",
           "note": {
-            "en": "NEW: Pandora’s Items II+"
+            "en": "Effect no longer grants bonus AD and AP from all sources."
           }
         },
         {
-          "ref": "TFT_Augment_PatienceIsAVirtue",
-          "slug": "tft-augment-patienceisavirtue",
-          "kind": "augment",
-          "table": "augments",
+          "ref": "TFT5_Item_IonicSparkRadiant",
+          "slug": "tft5-item-ionicsparkradiant",
+          "kind": "item",
+          "table": "items",
           "name": {
-            "en": "Patience is a Virtue",
-            "vi": "Kiên Nhẫn Là Một Đức Tính"
+            "en": "Radiant Ionic Spark",
+            "vi": "Nỏ Sét Ánh Sáng"
           },
-          "icon": "/tft/augments/tft-augment-patienceisavirtue.png",
+          "icon": "/tft/set19/items/t_ionicspark.png",
           "cost": null,
           "day": null,
           "dayDate": null,
-          "heading": "AUGMENTS",
+          "heading": "RADIANT ITEMS",
           "field": {
-            "en": "Initial Rerolls",
-            "vi": "Số Lượt Đổi Ban Đầu"
+            "en": "HP",
+            "vi": "Máu"
           },
-          "from": "4",
-          "to": "5",
-          "direction": "adjust",
-          "note": {
-            "en": "NEW: Pandora’s Items II++"
-          }
-        },
-        {
-          "ref": "TFT_Augment_PrismaticDestiny",
-          "slug": "tft-augment-prismaticdestiny",
-          "kind": "augment",
-          "table": "augments",
-          "name": {
-            "en": "Prismatic Destiny",
-            "vi": "Vận Mệnh Kim Cương"
-          },
-          "icon": "/tft/augments/tft-augment-prismaticdestiny.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "AUGMENTS",
-          "field": {
-            "en": "Gold Granted",
-            "vi": "Vàng Kiếm Được"
-          },
-          "from": "4",
-          "to": "2",
-          "direction": "adjust"
-        },
-        {
-          "ref": "DA_PromisedProtection",
-          "slug": "da-promisedprotection",
-          "kind": "augment",
-          "table": "augments",
-          "name": {
-            "en": "Promised Protection",
-            "vi": "Thệ Ước Bảo Hộ"
-          },
-          "icon": "/tft/augments/da-promisedprotection.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "AUGMENTS",
-          "field": {
-            "en": "HP Granted",
-            "vi": "Máu Nhận Được"
-          },
-          "from": "200",
-          "to": "175",
-          "direction": "nerf"
-        },
-        {
-          "ref": "TFT_Augment_SeraphimsStaff",
-          "slug": "tft-augment-seraphimsstaff",
-          "kind": "augment",
-          "table": "augments",
-          "name": {
-            "en": "Seraphim's Staff",
-            "vi": "Trượng Đại Thiên Sứ"
-          },
-          "icon": "/tft/augments/tft-augment-seraphimsstaff.png",
-          "cost": null,
-          "day": null,
-          "dayDate": null,
-          "heading": "AUGMENTS",
-          "field": {
-            "en": "AP Threshold",
-            "vi": "Ngưỡng SMPT"
-          },
-          "from": "90%",
-          "to": "110%",
-          "direction": "adjust"
-        },
-        {
-          "ref": "DA_AbandonShip18",
-          "kind": "wisp",
-          "table": "wisps",
-          "name": {
-            "en": "Abandon Ship",
-            "vi": "Rời Tàu"
-          },
-          "icon": "https://cdn.metatft.com/cdn-cgi/image/width=64,format=auto/https://cdn.metatft.com/file/metatft/charms/categories/t_shopcardsicon18_risky_tier3.png",
-          "cost": 2,
-          "day": null,
-          "dayDate": null,
-          "heading": "WISPS",
-          "field": {
-            "en": "Cost",
-            "vi": "Giá"
-          },
-          "from": "0g",
-          "to": "2g",
-          "direction": "nerf",
-          "note": {
-            "en": "Wisps that filter by number of itemized champions now also include Benched champions."
-          }
-        },
-        {
-          "ref": "DA_BeggarsWisp18",
-          "kind": "wisp",
-          "table": "wisps",
-          "name": {
-            "en": "Beggar's Wisp",
-            "vi": "Tinh Linh Nghèo Khó"
-          },
-          "icon": "https://cdn.metatft.com/cdn-cgi/image/width=64,format=auto/https://cdn.metatft.com/file/metatft/charms/categories/t_shopcardsicon18_goldxp_tier1.png",
-          "cost": 0,
-          "day": null,
-          "dayDate": null,
-          "heading": "WISPS",
-          "field": {
-            "en": "Gold",
-            "vi": "Vàng"
-          },
-          "from": "3/5g",
-          "to": "2/3g",
-          "direction": "nerf"
-        },
-        {
-          "ref": "DA_BloodAndIron18",
-          "kind": "wisp",
-          "table": "wisps",
-          "name": {
-            "en": "Blood and Iron",
-            "vi": "Máu Và Sắt"
-          },
-          "icon": "https://cdn.metatft.com/cdn-cgi/image/width=64,format=auto/https://cdn.metatft.com/file/metatft/charms/categories/t_shopcardsicon18_item_tier2.png",
-          "cost": 4,
-          "day": null,
-          "dayDate": null,
-          "heading": "WISPS",
-          "field": {
-            "en": "Cost",
-            "vi": "Giá"
-          },
-          "from": "3g (bug)",
-          "to": "4g",
-          "direction": "nerf"
-        },
-        {
-          "ref": "DA_HandOfBaron18",
-          "kind": "wisp",
-          "table": "wisps",
-          "name": {
-            "en": "Hand Of Baron",
-            "vi": "Baron Chi Viện"
-          },
-          "icon": "https://cdn.metatft.com/cdn-cgi/image/width=64,format=auto/https://cdn.metatft.com/file/metatft/charms/categories/t_shopcardsicon18_combat_tier3.png",
-          "cost": 4,
-          "day": null,
-          "dayDate": null,
-          "heading": "WISPS",
-          "field": {
-            "en": "Cost",
-            "vi": "Giá"
-          },
-          "from": "6g",
-          "to": "4g",
+          "from": "500",
+          "to": "700",
           "direction": "buff"
         },
         {
-          "ref": "DA_HandOfBaron18",
-          "kind": "wisp",
-          "table": "wisps",
+          "ref": "TFT5_Item_RabadonsDeathcapRadiant",
+          "slug": "tft5-item-rabadonsdeathcapradiant",
+          "kind": "item",
+          "table": "items",
           "name": {
-            "en": "Hand Of Baron",
-            "vi": "Baron Chi Viện"
+            "en": "Radiant Rabadon's Deathcap",
+            "vi": "Mũ Phù Thủy Rabadon Ánh Sáng"
           },
-          "icon": "https://cdn.metatft.com/cdn-cgi/image/width=64,format=auto/https://cdn.metatft.com/file/metatft/charms/categories/t_shopcardsicon18_combat_tier3.png",
-          "cost": 4,
+          "icon": "/tft/set19/items/t_rabadonsdeathcap.png",
+          "cost": null,
           "day": null,
           "dayDate": null,
-          "heading": "WISPS",
+          "heading": "RADIANT ITEMS",
           "field": {
-            "en": "Stats",
-            "vi": "Chỉ số"
+            "en": "AP",
+            "vi": "SMPT"
           },
-          "from": "33/55 HP + 3/5% Resists/AD/AP/AS/Omnivamp/Durability/Damage Amp",
-          "to": "Stats: 22/33 HP + 2/3% Resists/AD/AP/AS/Omnivamp/Durability/Damage Amp",
+          "from": "100",
+          "to": "115",
+          "direction": "buff",
+          "note": {
+            "en": "No longer grants Damage Amp."
+          }
+        },
+        {
+          "ref": "TFT5_Item_SpearOfShojinRadiant",
+          "slug": "tft5-item-spearofshojinradiant",
+          "kind": "item",
+          "table": "items",
+          "name": {
+            "en": "Radiant Spear of Shojin",
+            "vi": "Ngọn Giáo Shojin Ánh Sáng"
+          },
+          "icon": "/tft/set19/items/t_spearofshojin.png",
+          "cost": null,
+          "day": null,
+          "dayDate": null,
+          "heading": "RADIANT ITEMS",
+          "field": {
+            "en": "AD/AP",
+            "vi": "SMCK/SMPT"
+          },
+          "from": "18%",
+          "to": "35%",
           "direction": "adjust"
-        },
-        {
-          "ref": "DA_HandOfBaron18",
-          "kind": "wisp",
-          "table": "wisps",
-          "name": {
-            "en": "Hand Of Baron",
-            "vi": "Baron Chi Viện"
-          },
-          "icon": "https://cdn.metatft.com/cdn-cgi/image/width=64,format=auto/https://cdn.metatft.com/file/metatft/charms/categories/t_shopcardsicon18_combat_tier3.png",
-          "cost": 4,
-          "day": null,
-          "dayDate": null,
-          "heading": "WISPS",
-          "field": {
-            "en": "Crit Chance",
-            "vi": "Tỉ Lệ Chí Mạng"
-          },
-          "from": "10/15%",
-          "to": "6/8%",
-          "direction": "nerf"
-        },
-        {
-          "ref": "DA_18_HeroicSacrifice",
-          "kind": "wisp",
-          "table": "wisps",
-          "name": {
-            "en": "Heroic Sacrifice",
-            "vi": "Hy Sinh Anh Dũng"
-          },
-          "icon": "https://cdn.metatft.com/cdn-cgi/image/width=64,format=auto/https://cdn.metatft.com/file/metatft/charms/categories/t_shopcardsicon18_combat_tier3.png",
-          "cost": 5,
-          "day": null,
-          "dayDate": null,
-          "heading": "WISPS",
-          "field": {
-            "en": "Bonus Health"
-          },
-          "from": "1200/1500",
-          "to": "1000/1250",
-          "direction": "nerf"
         }
       ],
       "unmatched": [
         {
-          "name": "Resists per Trait",
+          "name": "9 piece reward",
           "kind": "augment",
           "heading": "AUGMENTS",
           "day": null,
           "dayDate": null,
           "lines": [
             {
-              "label": "Resists per Trait",
-              "from": "3%",
-              "to": "2.5%"
+              "label": "",
+              "from": "2x 5 cost, 2g",
+              "to": "3x 5 cost"
+            }
+          ]
+        },
+        {
+          "name": "13 piece reward",
+          "kind": "augment",
+          "heading": "AUGMENTS",
+          "day": null,
+          "dayDate": null,
+          "lines": [
+            {
+              "label": "",
+              "from": "8 gold remover, 4 components",
+              "to": "Radiant TG"
+            }
+          ]
+        },
+        {
+          "name": "AP",
+          "kind": "item",
+          "heading": "RADIANT ITEMS",
+          "day": null,
+          "dayDate": null,
+          "lines": [
+            {
+              "label": "AP",
+              "from": "40",
+              "to": "10"
+            },
+            {
+              "label": "Armor",
+              "from": "40",
+              "to": "20"
+            },
+            {
+              "label": "Shield HP Ratio",
+              "from": "50%",
+              "to": "30%"
             }
           ]
         }

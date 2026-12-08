@@ -26,7 +26,7 @@ async function fixture(): Promise<Catalog> {
     return { api_name: found.apiName, name: found.name, description: found.desc ?? '', rarity: found.rarity ?? null, icon: null };
   };
   const rows: DbRows = {
-    champions: [champion('Ahri'), champion('Taric'), champion('Gromp')],
+    champions: [champion('Ahri'), champion('Taric'), champion('Elise')],
     traits: [],
     items: [
       item('B.F. Sword'),
@@ -75,7 +75,7 @@ function comp(catalog: Catalog, overrides: Partial<CompData> = {}): CompData {
     playstyle: 'Test',
     units: [unit(catalog, 'Ahri'), unit(catalog, 'Taric')],
     traits: [],
-    early: [unit(catalog, 'Gromp')],
+    early: [unit(catalog, 'Elise')],
     carry: unit(catalog, 'Ahri'),
     items: [named(catalog, "Guinsoo's Rageblade")],
     augments: [named(catalog, 'Cursed Crown')],
