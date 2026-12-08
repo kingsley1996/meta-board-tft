@@ -6,12 +6,13 @@ import { LootOutcomes, LootPlainTableView, lootKindLabel } from '@/components/lo
 import { Chip, Panel } from '@/components/ui';
 import { PatchBar } from '@/components/patch-bar';
 import type { Lang } from '@/lib/i18n';
-import { lootPageBySlug, lootPages, lootTableGroups } from '@/lib/loot';
+import { lootIsCurrent, lootPageBySlug, lootPages, lootTableGroups } from '@/lib/loot';
 import { messages } from '@/lib/messages';
 import { translateText } from '@/lib/translate';
 
 export function generateStaticParams() {
-  return lootPages.map((page) => ({ slug: page.slug }));
+  // A stale snapshot's pages are not built at all: a notice belongs on the hub, not 30 dead URLs.
+  return lootIsCurrent ? lootPages.map((page) => ({ slug: page.slug })) : [];
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang; slug: string }> }): Promise<Metadata> {
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Lan
 export default async function LootTablePage({ params }: { params: Promise<{ lang: Lang; slug: string }> }) {
   const { lang, slug } = await params;
   const page = lootPageBySlug[slug];
-  if (!page) notFound();
+  if (!page || !lootIsCurrent) notFound();
   const t = messages[lang].tables.loot;
 
   return (

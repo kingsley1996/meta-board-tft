@@ -1,4 +1,5 @@
 import snapshot from '@tftiq/shared/data/loot-tables.json';
+import season from '@tftiq/shared/data/set.json';
 
 export type LootItem = {
   kind: string;
@@ -83,6 +84,12 @@ const loot = snapshot as unknown as {
 };
 
 export const lootSource = loot.source;
+
+// The snapshot comes from tftflow's table pages, which rotate separately from the game. A
+// snapshot from another set must not wear this set's label, so every loot-driven page checks
+// this flag instead of trusting the file's shape. `npm run fetch-loot` in the crawler
+// regenerates it from /tables/<set>.
+export const lootIsCurrent = loot.source.set === `set${season.number}`;
 
 export const lootPages: LootPage[] = loot.pages;
 

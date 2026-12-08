@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import type { CompsResponse } from '@/lib/api';
 import { backendJson } from '@/lib/backend';
 import { locales } from '@/lib/i18n';
-import { lootPages } from '@/lib/loot';
+import { lootIsCurrent, lootPages } from '@/lib/loot';
 import { slugToPatch } from '@/lib/patches';
 import { previewPageActive } from '@/lib/season-window';
 import tft from '@tftiq/shared/data/tft.json';
@@ -43,7 +43,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: 'tables/gold-income', meta: page },
     { path: 'economy', meta: page },
     ...(previewPageActive(season, 19) ? [{ path: 'set-19', meta: page }] : []),
-    ...lootPages.map((loot) => ({ path: `tables/${loot.slug}`, meta: page })),
+    ...lootPages.filter(() => lootIsCurrent).map((loot) => ({ path: `tables/${loot.slug}`, meta: page })),
     { path: 'builder', meta: page },
     { path: 'tier-maker', meta: page },
     { path: 'quiz', meta: page },

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PatchBar } from '@/components/patch-bar';
-import { lootPageBySlug, lootPages, type LootCell } from '@/lib/loot';
+import { lootIsCurrent, lootPageBySlug, lootPages, type LootCell } from '@/lib/loot';
 import type { Lang } from '@/lib/i18n';
 import { messages } from '@/lib/messages';
 import { translateText } from '@/lib/translate';
@@ -22,18 +22,22 @@ const percent = (value: string) => Number(value.replace('%', '').trim());
 
 const table = lootPageBySlug['encounter-odds']?.tables[0];
 
-const encounters: Encounter[] = (table?.rows ?? []).map(([name, odds, description]: LootCell[]) => {
-  const otherTable = lootPages.find((page) => page.name === name.value && page.slug !== 'encounter-odds');
-  return {
-    slug: slugify(name.value),
-    name: name.value,
-    nameVi: translateText('vi', 'loot', 'cell', name.value),
-    desc: description.value,
-    odds: percent(odds.value),
-    icon: name.icon,
-    tableSlug: otherTable?.slug ?? null,
-  };
-});
+// Set 19 keeps a fourth "Excluded Augments" column and writes its separator
+// rows as bare labels, so only rows that carry an odds cell are encounters.
+const encounters: Encounter[] = (table?.rows ?? [])
+  .filter((row) => row.length > 1 && row[1].value.trim().endsWith('%'))
+  .map(([name, odds, description]: LootCell[]) => {
+    const otherTable = lootPages.find((page) => page.name === name.value && page.slug !== 'encounter-odds');
+    return {
+      slug: slugify(name.value),
+      name: name.value,
+      nameVi: translateText('vi', 'loot', 'cell', name.value),
+      desc: description?.value ?? '',
+      odds: percent(odds.value),
+      icon: name.icon,
+      tableSlug: otherTable?.slug ?? null,
+    };
+  });
 
 const maxOdds = Math.max(...encounters.map((encounter) => encounter.odds));
 
@@ -42,6 +46,20 @@ export default async function EncountersPage({ params, searchParams }: { params:
   const { q = '' } = await searchParams;
   if (!table) notFound();
   const t = messages[lang].encountersDb;
+  if (!lootIsCurrent) {
+    // The set has encounters, but the only table this page can read is last set's snapshot.
+    return (
+      <div className="flex flex-col gap-6">
+        <PatchBar lang={lang} />
+        <h1 data-section="page-head" className="font-display text-3xl font-bold tracking-tight text-fog">
+          {messages[lang].meta.encounters.title}
+        </h1>
+        <p data-section="encounters-stale" className="rounded-xl border border-line bg-panel p-8 text-sm leading-relaxed text-mist">
+          {t.stale}
+        </p>
+      </div>
+    );
+  }
   const query = q.trim().toLowerCase();
 
   const nameOf = (encounter: Encounter) => translateText(lang, 'loot', 'cell', encounter.name);

@@ -3,6 +3,7 @@ import { Panel } from '@/components/ui';
 import { LootHub } from '@/components/loot';
 import { PatchBar } from '@/components/patch-bar';
 import type { Lang } from '@/lib/i18n';
+import { lootIsCurrent } from '@/lib/loot';
 import { mechanicsPatch } from '@tftiq/shared/mechanics';
 import { messages } from '@/lib/messages';
 
@@ -27,7 +28,13 @@ export default async function TablesPage({ params }: { params: Promise<{ lang: L
           <p className="font-display text-lg font-semibold text-fog">{t.loot.title}</p>
           <p className="text-xs leading-relaxed text-mist">{t.loot.hint}</p>
         </div>
-        <LootHub lang={lang} />
+        {lootIsCurrent ? (
+          <LootHub lang={lang} />
+        ) : (
+          <p data-section="loot-stale" className="rounded-xl border border-line bg-panel p-6 text-sm leading-relaxed text-mist">
+            {t.loot.stale}
+          </p>
+        )}
       </Panel>
       <p className="text-xs leading-relaxed text-mist">{t.source(mechanicsPatch)}</p>
     </div>
