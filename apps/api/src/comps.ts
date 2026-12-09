@@ -364,7 +364,7 @@ export async function writeComp(comp: CompInput): Promise<void> {
     for (const stage of comp.stages) {
       await client.query(
         `INSERT INTO comp_stages (comp_slug, stage, text, text_vi) VALUES ($1, $2, $3, $4)
-         ON CONFLICT (comp_slug, stage) DO UPDATE SET text = EXCLUDED.text`,
+         ON CONFLICT (comp_slug, stage) DO UPDATE SET text = EXCLUDED.text, text_vi = EXCLUDED.text_vi`,
         [comp.slug, Number(stage.stage.replace(/\D+/g, '')), stage.text, stage.textVi]
       );
     }
