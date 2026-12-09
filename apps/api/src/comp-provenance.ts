@@ -31,6 +31,7 @@ export type CompRow = {
   matchups: { slug: string; kind: string }[];
   votes: number;
   views: number;
+  rank: number | null;
 };
 
 export type UnitRow = {

@@ -60,6 +60,9 @@ export type CompInput = {
   alt: AltUnit[];
   augmentTypes: string[];
   matchups: { slug: string; kind: string }[];
+  // Position in the published order (the seed snapshot's array). Null means the
+  // row was created by hand and sorts after the ranked ones.
+  rank?: number | null;
 };
 
 async function nameSets() {
@@ -293,6 +296,7 @@ let compsColumnsReady: Promise<void> | undefined;
 export function ensureCompsColumns(): Promise<void> {
   compsColumnsReady ??= (async () => {
     await pool.query('ALTER TABLE comps ADD COLUMN IF NOT EXISTS set_number int');
+    await pool.query('ALTER TABLE comps ADD COLUMN IF NOT EXISTS rank int');
     await pool.query(`
       UPDATE comps SET set_number = (SELECT value::int FROM meta WHERE key = 'set_number')
       WHERE set_number IS NULL AND (SELECT value FROM meta WHERE key = 'set_number') IS NOT NULL
@@ -310,8 +314,8 @@ export async function writeComp(comp: CompInput): Promise<void> {
   try {
     await client.query('BEGIN');
     await client.query(
-      `INSERT INTO comps (slug, title, title_vi, tier, situational, style, difficulty, trend, playstyle, playstyle_vi, carry, cover, tips, tips_vi, augment_types, matchups, set_number)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16,
+      `INSERT INTO comps (slug, title, title_vi, tier, situational, style, difficulty, trend, playstyle, playstyle_vi, carry, cover, tips, tips_vi, augment_types, matchups, rank, set_number)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17,
          (SELECT value::int FROM meta WHERE key = 'set_number'))
        ON CONFLICT (slug) DO UPDATE SET
          title = EXCLUDED.title, title_vi = EXCLUDED.title_vi, tier = EXCLUDED.tier,
@@ -320,8 +324,9 @@ export async function writeComp(comp: CompInput): Promise<void> {
          playstyle = EXCLUDED.playstyle, playstyle_vi = EXCLUDED.playstyle_vi,
          carry = EXCLUDED.carry, cover = EXCLUDED.cover, tips = EXCLUDED.tips, tips_vi = EXCLUDED.tips_vi,
          augment_types = EXCLUDED.augment_types, matchups = EXCLUDED.matchups,
+         rank = COALESCE(EXCLUDED.rank, comps.rank),
          set_number = COALESCE(comps.set_number, EXCLUDED.set_number), updated_at = now()`,
-      [comp.slug, comp.title, comp.titleVi, comp.tier, comp.situational, comp.style, comp.difficulty, comp.trend, comp.playstyle, comp.playstyleVi, comp.carry, comp.cover ? JSON.stringify(comp.cover) : null, comp.tips, comp.tipsVi, comp.augmentTypes, JSON.stringify(comp.matchups)]
+      [comp.slug, comp.title, comp.titleVi, comp.tier, comp.situational, comp.style, comp.difficulty, comp.trend, comp.playstyle, comp.playstyleVi, comp.carry, comp.cover ? JSON.stringify(comp.cover) : null, comp.tips, comp.tipsVi, comp.augmentTypes, JSON.stringify(comp.matchups), comp.rank ?? null]
     );
     for (const table of ['comp_units', 'comp_items', 'comp_augments']) {
       await client.query(`DELETE FROM ${table} WHERE comp_slug = $1`, [comp.slug]);
@@ -407,7 +412,14 @@ export function listComps(slug?: string, lang: 'en' | 'vi' = 'en', sort?: string
 async function listCompsUncached(slug?: string, lang: 'en' | 'vi' = 'en', sort?: string): Promise<any[]> {
   await ensureCompsColumns();
   const vi = lang === 'vi';
-  const order = !slug && sort === 'popular' ? 'ORDER BY votes DESC, created_at, slug' : 'ORDER BY created_at, slug';
+  // Publication order, not insert order: the seed snapshot is ranked by the
+  // crawler's score, and `rank` is the only thing that keeps that ranking when a
+  // row is rewritten in place (created_at never moves). Rows added by hand carry
+  // no rank and sort after the ranked ones.
+  const order =
+    !slug && sort === 'popular'
+      ? 'ORDER BY votes DESC, rank NULLS LAST, created_at, slug'
+      : 'ORDER BY rank NULLS LAST, created_at, slug';
   // D4: the board only shows rows tagged for the live set; last season's comps stay in
   // the table (votes/covers survive) but drop off the list. IS NOT DISTINCT keeps rows
   // visible on databases whose meta has no set yet. Single-slug reads stay unfiltered so

@@ -1,6 +1,6 @@
 import { pathToFileURL } from 'node:url';
 import { getMeta, pool } from '../src/db.ts';
-import { validateCompPayload, writeComp, type CompInput } from '../src/comps.ts';
+import { ensureCompsColumns, validateCompPayload, writeComp, type CompInput } from '../src/comps.ts';
 import { flushRevalidate, notifyRevalidate } from '../src/revalidate.ts';
 import { changedSections, desiredSections, loadStoredComps, readCompExtras, readSnapshot, storedSections } from '../src/comp-provenance.ts';
 
@@ -15,10 +15,11 @@ export async function syncComps(source: Record<string, unknown>[], options: { dr
   }
 
   const extras = await readCompExtras();
+  await ensureCompsColumns();
   const storedComps = await loadStoredComps();
   const pending: { comp: CompInput; changed: string[] }[] = [];
   const invalid: { slug: string; error: string }[] = [];
-  for (const raw of source) {
+  for (const [index, raw] of source.entries()) {
     const slug = String(raw.slug ?? '').trim().toLowerCase();
     const have = storedComps.get(slug);
     const cover = extras[slug]?.cover ?? have?.row.cover ?? null;
@@ -27,9 +28,12 @@ export async function syncComps(source: Record<string, unknown>[], options: { dr
       invalid.push({ slug, error: result.error });
       continue;
     }
-    const comp = result.comp;
+    // The array position is the published order; it survives a rewrite, which
+    // created_at does not.
+    const comp: CompInput = { ...result.comp, rank: index };
     const changed: string[] = have ? changedSections(desiredSections(comp), storedSections(have)) : ['new'];
     if (have && (comp.cover?.kind !== have.row.cover?.kind || comp.cover?.name !== have.row.cover?.name)) changed.push('cover');
+    if (have && have.row.rank !== index) changed.push('rank');
     if (changed.length) pending.push({ comp, changed });
   }
 

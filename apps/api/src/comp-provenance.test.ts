@@ -68,6 +68,7 @@ function asStored(input: CompInput): StoredComp {
     matchups: input.matchups,
     votes: 0,
     views: 0,
+    rank: input.rank ?? null,
   };
   return {
     row,

@@ -41,13 +41,13 @@ if (tftAcademySource?.retrievedAt) {
 const seedComps = JSON.parse(await readFile(join(here, 'comps.json'), 'utf8'));
 await pool.query('DELETE FROM comps');
 let seeded = 0;
-for (const raw of seedComps) {
+for (const [index, raw] of seedComps.entries()) {
   const result = await validateCompPayload(raw);
   if ('error' in result) {
     console.error(`skipped ${raw.slug}: ${result.error}`);
     continue;
   }
-  await writeComp(result.comp);
+  await writeComp({ ...result.comp, rank: index });
   seeded += 1;
 }
 console.log(`seeded ${seeded}/${seedComps.length} comps from seed/comps.json (existing comps replaced)`);

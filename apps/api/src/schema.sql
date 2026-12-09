@@ -58,6 +58,9 @@ CREATE TABLE IF NOT EXISTS comps (
   updated_at timestamptz NOT NULL DEFAULT now()
 );
 ALTER TABLE comps ADD COLUMN IF NOT EXISTS trend text;
+-- Publication order: the seed snapshot's array position, so a rewrite in place
+-- keeps its place (created_at never moves on an upsert).
+ALTER TABLE comps ADD COLUMN IF NOT EXISTS rank int;
 DO $$ BEGIN
   ALTER TABLE comps ADD CONSTRAINT comps_trend_values CHECK (trend IN ('up', 'down'));
 EXCEPTION WHEN duplicate_object THEN NULL; END $$;
