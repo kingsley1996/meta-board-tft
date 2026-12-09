@@ -157,7 +157,8 @@
           "stage": "Stage 4",
           "text": "Level and roll for Jinx 2 and upgraded frontline. Play around whoever you upgrade first between Yuumi / Mel. Once stable, go 9 for 5 costs."
         }
-      ]
+      ],
+      "cover": null
     },
     {
       "slug": "k-da-ahri-alune",
@@ -298,7 +299,8 @@
           "stage": "Stage 4",
           "text": "Level to 8 and roll for Ahri 2, A 2 star frontliner, and Alune 2. Once stable, push 9 for Mundo. Late game drop viego for Nidalee/Rakan."
         }
-      ]
+      ],
+      "cover": null
     },
     {
       "slug": "jazz-kayle",
@@ -435,7 +437,8 @@
           "stage": "Stage 4",
           "text": "Fast 8 and look for Kayle 2 with upgraded frontline. Once stable enough, start saving and pushing 9 to get to Smeech."
         }
-      ]
+      ],
+      "cover": null
     },
     {
       "slug": "classical-jazz-jhin",
@@ -580,7 +583,8 @@
           "stage": "Stage 4",
           "text": "Level to 8 at 4-1/4-2 with Thresh unlocked. Position to unlock Vladimir. Look for Jhin 2, Thresh 2, and Mel then go 9 for Smeech / 5 costs."
         }
-      ]
+      ],
+      "cover": null
     },
     {
       "slug": "slayer-viego-briar-reroll",
@@ -731,7 +735,8 @@
           "stage": "Stage 4",
           "text": "Aim to have Viego 2, Briar 2, and Amumu 2* by 4-1. Then econ up and slow roll for 3*."
         }
-      ]
+      ],
+      "cover": null
     },
     {
       "slug": "hyperpop-ziggs-reroll",
@@ -844,7 +849,8 @@
           "stage": "Stage 4",
           "text": "Finish your 4th 3* and start leveling for more frontline. Level up for Choreographer or Arcanist. Teemo 2 with items caps your board."
         }
-      ]
+      ],
+      "cover": null
     },
     {
       "slug": "locke-aurora",
@@ -996,7 +1002,8 @@
           "stage": "Stage 4",
           "text": "Unlock Pyke as the main priority before your Level 8 roll down. You should be stable on upgraded tank + Locke 2 + Aurora 2. Then go 9 for 5 costs."
         }
-      ]
+      ],
+      "cover": null
     },
     {
       "slug": "collab-sona",
@@ -1151,7 +1158,8 @@
           "stage": "Stage 4",
           "text": "Begin to sac rounds and prepare for a fast 9. You likely will need to roll some on 9 first to stabilze before going to 10."
         }
-      ]
+      ],
+      "cover": null
     },
     {
       "slug": "swifstriker-graves",
@@ -1298,7 +1306,11 @@
           "stage": "Stage 4",
           "text": "Level to 8 and roll down for Graves 2 and a 4-cost Juggernaut tank upgrade. If you don't have Pyke unlocked, play any Renegade instead."
         }
-      ]
+      ],
+      "cover": {
+        "kind": "item",
+        "name": "Swiftstriker Emblem"
+      }
     },
     {
       "slug": "lulu-ashe-reroll",
@@ -1440,7 +1452,8 @@
           "stage": "Stage 4",
           "text": "Finish your 3* then push levels for more frontline / Beachpop. Leftover carry items on Taliyah."
         }
-      ]
+      ],
+      "cover": null
     },
     {
       "slug": "bodyguard-jax-edm-reroll",
@@ -1596,7 +1609,8 @@
           "stage": "Stage 4",
           "text": "If Lillia or Kennen 3 is too hard to get, abandon Seraphine's 4th 3* and get to 6 Bodyguard ASAP. Look for Vi for 2 EDM. Cap with Zeri."
         }
-      ]
+      ],
+      "cover": null
     },
     {
       "slug": "beach-pop-illbeats-encore-graves",
@@ -1759,7 +1773,11 @@
           "stage": "Stage 4",
           "text": "Level to 8 and roll down for 7 Beach Pop and Yuumi. Upgrade all your 4 cost item holders before pushing levels. Save up for Pyke on your way to 9."
         }
-      ]
+      ],
+      "cover": {
+        "kind": "item",
+        "name": "Beach Pop Emblem"
+      }
     },
     {
       "slug": "renegade-qiyana-reroll",
@@ -1905,7 +1923,8 @@
           "stage": "Stage 4",
           "text": "Cash out a big True Damage reward (400+) and finish your 3*. Push levels for more frontline / Renegades. Akali caps your board."
         }
-      ]
+      ],
+      "cover": null
     },
     {
       "slug": "bodyguard-renata-glasc-reroll",
@@ -2062,7 +2081,11 @@
           "stage": "Stage 4",
           "text": "Finish your 3* then level for 6 Bodyguard. If you have Jax 3 fully itemized, look for Vi for 2 EDM. Can also cap the board with Zeri."
         }
-      ]
+      ],
+      "cover": {
+        "kind": "item",
+        "name": "Bodyguard Emblem"
+      }
     },
     {
       "slug": "he-s-electric-kennen-reroll",
@@ -2221,7 +2244,11 @@
           "stage": "Stage 4",
           "text": "Rush 6 Bodyguards as your default level 8 board. Akali ideally caps your board. If you get to 9, look for Vi / EDM."
         }
-      ]
+      ],
+      "cover": {
+        "kind": "augment",
+        "name": "He's Electric"
+      }
     },
     {
       "slug": "tibbers-i-can-t-see-the-stage-annie-hero-augment",
@@ -2383,7 +2410,11 @@
           "stage": "Stage 4",
           "text": "Finish your 3* then push levels for 7 Ionic Spark to start scaling stats. If you can't get Tibbers 3, prioritize Shyvana tank instead."
         }
-      ]
+      ],
+      "cover": {
+        "kind": "augment",
+        "name": "Tibbers! I Can't See the Stage"
+      }
     },
     {
       "slug": "k-da-ahri-akali-kai-sa",
@@ -2530,7 +2561,11 @@
           "stage": "Stage 4",
           "text": "Level to 8 and roll for Ahri 2, Leona 2, and unlock Akali. If you're not chasing a 3* 3 cost, push 9 for 5 costs."
         }
-      ]
+      ],
+      "cover": {
+        "kind": "item",
+        "name": "K/DA Emblem"
+      }
     },
     {
       "slug": "pentakill-kayle-yorick-mordekaiser",
@@ -2676,7 +2711,11 @@
           "stage": "Stage 4",
           "text": "Level to 8 and roll for 7 Pentakill to unlock Mordekaiser. Once stable, go 9 for 5 costs / Choreographers."
         }
-      ]
+      ],
+      "cover": {
+        "kind": "item",
+        "name": "Pentakill Emblem"
+      }
     },
     {
       "slug": "trickshot-draven-viego-reroll",
@@ -2827,7 +2866,8 @@
           "stage": "Stage 4",
           "text": "Aim to have Viego 2 and Draven 2 with upgraded frontline tank 2* by 4-1. Then econ up and slow roll for 3*. Once you finish, push levels for 4 Trickshot and Choreographer."
         }
-      ]
+      ],
+      "cover": null
     },
     {
       "slug": "prodigy-malzahar-reroll",
@@ -2969,7 +3009,8 @@
           "stage": "Stage 4",
           "text": "Aim to have Malazahar 2 and upgraded frontline tank 2* by 4-1. Then econ up and slow roll for 3*. Once you finish, push levels for Managers or Baron Nashor."
         }
-      ]
+      ],
+      "cover": null
     },
     {
       "slug": "axe-crescendo-olaf-reroll",
@@ -3109,7 +3150,11 @@
           "stage": "Stage 4",
           "text": "Finish your 3* then push levels for 6 Juggernauts. Cap with Graves 2 + Renegade with items."
         }
-      ]
+      ],
+      "cover": {
+        "kind": "augment",
+        "name": "Axe Crescendo"
+      }
     },
     {
       "slug": "juggernaut-kayle",
@@ -3272,7 +3317,8 @@
           "stage": "Stage 4",
           "text": "Level and roll for 6 Juggernauts + Kayle and a duo-carry. You can push 9 when you hit upgraded item holders. Leftover AD items on Vi."
         }
-      ]
+      ],
+      "cover": null
     },
     {
       "slug": "rock-vayne-locke",
@@ -3434,7 +3480,8 @@
           "stage": "Stage 4",
           "text": "Unlock Vayne and Pyke. Roll hard on level 8 to upgrade Vayne and get 7 Rock online. Then go 9 for 5 costs."
         }
-      ]
+      ],
+      "cover": null
     },
     {
       "slug": "trickshot-k-da-draven-kai-sa-reroll",
@@ -3575,7 +3622,8 @@
           "stage": "Stage 4",
           "text": "Aim to have Kai'Sa 2 and Draven 2 with upgraded frontline tank 2* by 4-1. Then econ up and slow roll for 3*. Once you finish, push levels for 4 Trickshot."
         }
-      ]
+      ],
+      "cover": null
     },
     {
       "slug": "edm-zeri-vi-jazz",
@@ -3721,7 +3769,8 @@
           "stage": "Stage 4",
           "text": "If healthy, you can sac Stage 4 and push level 9 by 5-1 / 5-2. Aim for around 70+ gold for the rolldown. Look for 9 traits to unlock Smeech."
         }
-      ]
+      ],
+      "cover": null
     },
     {
       "slug": "choreographer-jazz-ahri",
@@ -3864,7 +3913,8 @@
           "stage": "Stage 4",
           "text": "Level to 8 and roll for Ahri 2, Leona 2, and Mel. Once stable, push 9 for Smeech. Save a Viego on bench for post-Smeech."
         }
-      ]
+      ],
+      "cover": null
     },
     {
       "slug": "k-da-ahri-yuumi",
@@ -4002,7 +4052,8 @@
           "stage": "Stage 4",
           "text": "Level to 8 and roll for Ahri 2, A 2 star frontliner and Yuumi 2. Once stable, push 9 for Smeech."
         }
-      ]
+      ],
+      "cover": null
     },
     {
       "slug": "jazz-vayne-smeech",
@@ -4153,7 +4204,8 @@
           "stage": "Stage 4",
           "text": "Unlock Pyke + Vlad + roll for Vayne 2 on level 8. You can push levels once you upgrade Vayne + frontline. Leftover AP on Vlad, AD on Pyke"
         }
-      ]
+      ],
+      "cover": null
     },
     {
       "slug": "heartsteel-aphelios-alune",
@@ -4315,7 +4367,11 @@
           "stage": "Stage 4",
           "text": "Level to 8 and roll for Yone 2 / Alune 2 to unlock Aphelios."
         }
-      ]
+      ],
+      "cover": {
+        "kind": "item",
+        "name": "Heartsteel Emblem"
+      }
     },
     {
       "slug": "bite-marks-elise-reroll",
@@ -4453,7 +4509,11 @@
           "stage": "Stage 4",
           "text": "Rush 7 Ionic Spark + Swain as your default level 8 board. Transfer items to Gwen when you unlock her. Give leftover AD on Jinx, AP on Aurora."
         }
-      ]
+      ],
+      "cover": {
+        "kind": "augment",
+        "name": "Bite Marks"
+      }
     },
     {
       "slug": "ionic-spark-jinx-gwen",
@@ -4593,7 +4653,8 @@
           "stage": "Stage 4",
           "text": "Level to 8 and look for Jinx 2 and Shyvana 2. Aurora holds items until you unlock Gwen. Cap the board with Miss Fortune on 9."
         }
-      ]
+      ],
+      "cover": null
     },
     {
       "slug": "k-da-kai-sa-reroll",
@@ -4751,7 +4812,8 @@
           "stage": "Stage 4",
           "text": "Aim to have Kai'Sa 2 and Evelynn 2 with upgraded frontline tank 2* by 4-1. Then econ up and slow roll for 3*. Once you finish, push levels for 15 K/DA + Akali."
         }
-      ]
+      ],
+      "cover": null
     },
     {
       "slug": "juggernaut-vayne-graves",
@@ -4902,7 +4964,8 @@
           "stage": "Stage 4",
           "text": "Level and roll for Vayne 2 and 4 Trickshot. You can push 9 when you hit upgraded item holders. Leftover AD items on Pyke / Draven."
         }
-      ]
+      ],
+      "cover": null
     },
     {
       "slug": "trickshot-juggernaut-vayne",
@@ -5049,7 +5112,8 @@
           "stage": "Stage 4",
           "text": "Level and roll for Vayne 2 and 4 Trickshot. You can push 9 when you hit upgraded item holders. Leftover AD items on Pyke / Draven."
         }
-      ]
+      ],
+      "cover": null
     },
     {
       "slug": "punch-line-sett-reroll",
@@ -5189,7 +5253,11 @@
           "stage": "Stage 4",
           "text": "Rush 7 Heartsteel + Manager as your default level 8 board. Extra items go on Aphelios. Give leftover AP on Alune."
         }
-      ]
+      ],
+      "cover": {
+        "kind": "augment",
+        "name": "Punch Line"
+      }
     },
     {
       "slug": "gu-feng-xayah-wukong-lee-sin-janna",
@@ -5333,7 +5401,8 @@
           "stage": "Stage 4",
           "text": "Level to 8 and roll until you have Xayah 2 + Wukong 2 then push 9. If the lobby is very high cap, take Scroll of Prayer to be safe."
         }
-      ]
+      ],
+      "cover": null
     },
     {
       "slug": "encore-ezreal-reroll",
@@ -5477,7 +5546,8 @@
           "stage": "Stage 4",
           "text": "Finish your 3* then push levels for more 4 Encore. Leftover utility / AD on Lucian. Any 4 Encore will do, but Jhin / Yuumi are best."
         }
-      ]
+      ],
+      "cover": null
     },
     {
       "slug": "true-damage-akali-yasuo",
@@ -5610,7 +5680,8 @@
           "stage": "Stage 4",
           "text": "Cash out a big True Damage reward (400+) and finish your 3*. Push levels for more frontline / Renegades. Akali caps your board."
         }
-      ]
+      ],
+      "cover": null
     },
     {
       "slug": "juggernaut-yuumi",
@@ -5752,7 +5823,8 @@
           "stage": "Stage 4",
           "text": "Level and roll for 6 Juggernauts + Yuumi. You can push 9 when you hit upgraded item holders. Leftover AD items on Vi."
         }
-      ]
+      ],
+      "cover": null
     },
     {
       "slug": "juggernaut-karthus-reroll",
@@ -5881,7 +5953,8 @@
           "stage": "Stage 4",
           "text": "Finish your 4th 3* and start leveling for more frontline. Level up for 6 Juggernauts, Beach Pop, or more Arcanists as needed."
         }
-      ]
+      ],
+      "cover": null
     },
     {
       "slug": "dancin-n-prancin-lillia-reroll",
@@ -6003,7 +6076,11 @@
           "stage": "Stage 4",
           "text": "Finish your 4th 3* and start leveling for more frontline. Rush for 15 K/DA and frontline units. Akali 2 with items cap your board."
         }
-      ]
+      ],
+      "cover": {
+        "kind": "augment",
+        "name": "Dancin' n' Prancin'"
+      }
     },
     {
       "slug": "k-da-reroll",
@@ -6122,7 +6199,8 @@
           "stage": "Stage 4",
           "text": "Finish your 4th 3* and start leveling for more frontline. Rush for 15 K/DA and frontline units. Akali 2 with items cap your board."
         }
-      ]
+      ],
+      "cover": null
     },
     {
       "slug": "heartsteel-true-damage-senna-reroll",
@@ -6257,7 +6335,8 @@
           "stage": "Stage 4",
           "text": "Aim to have Senna 2 with upgraded tank 2* latest by 4-1. Cash out ASAP, everyone wants to be strong now. You can chase more 3* or level for 5 costs."
         }
-      ]
+      ],
+      "cover": null
     }
   ],
   "items": [

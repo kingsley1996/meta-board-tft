@@ -1,6 +1,6 @@
 import { pathToFileURL } from 'node:url';
 import { getMeta, pool } from '../src/db.ts';
-import { ensureCompsColumns, validateCompPayload, writeComp, type CompInput } from '../src/comps.ts';
+import { ensureCompsColumns, validateCompPayload, writeComp, type CompCover, type CompInput } from '../src/comps.ts';
 import { flushRevalidate, notifyRevalidate } from '../src/revalidate.ts';
 import { changedSections, desiredSections, loadStoredComps, readCompExtras, readSnapshot, storedSections } from '../src/comp-provenance.ts';
 
@@ -22,7 +22,9 @@ export async function syncComps(source: Record<string, unknown>[], options: { dr
   for (const [index, raw] of source.entries()) {
     const slug = String(raw.slug ?? '').trim().toLowerCase();
     const have = storedComps.get(slug);
-    const cover = extras[slug]?.cover ?? have?.row.cover ?? null;
+    // A cover present in the seed is authoritative, even when null: losing the
+    // academy's mapping must clear the stored badge rather than keep a stale one.
+    const cover = raw.cover !== undefined ? (raw.cover as CompCover | null) : extras[slug]?.cover ?? have?.row.cover ?? null;
     const result = await validateCompPayload({ ...raw, cover });
     if ('error' in result) {
       invalid.push({ slug, error: result.error });

@@ -2,7 +2,6 @@ import { readFileSync } from 'node:fs';
 import { pool } from './db.ts';
 import { translateText } from './assistant/translate.ts';
 import { cached, invalidateCachePrefix } from './cache.ts';
-import { deriveCover } from './comp-cover.ts';
 import { notifyRevalidate } from './revalidate.ts';
 import { sharedDataPath } from './shared-data.ts';
 
@@ -451,11 +450,6 @@ async function listCompsUncached(slug?: string, lang: 'en' | 'vi' = 'en', sort?:
   );
   const itemIconByName = new Map<string, string | null>(itemIcons.rows.map((row) => [row.name, row.icon]));
   const augmentIconByName = new Map<string, string | null>(augmentIcons.rows.map((row) => [row.name, row.icon]));
-  // Names only, and only ones with art: deriveCover picks the first match, so a
-  // hero augment with no icon anywhere (cdragon, tftflow) would win the title
-  // match and render an empty hex. Filtered, that comp falls back to its carry's
-  // item, which has art.
-  const augmentNames = [...augmentIconByName].filter(([, icon]) => icon).map(([name]) => name);
 
   // Resolve matchup slugs to titles/tiers; entries pointing at deleted comps are dropped.
   const referenced = new Set<string>();
@@ -512,19 +506,10 @@ async function listCompsUncached(slug?: string, lang: 'en' | 'vi' = 'en', sort?:
     const compUnits = unitsBySlug.get(row.slug) ?? [];
     const role = (value: string) => compUnits.filter((entry) => entry.role === value).map(unit);
     const extra = compExtras[row.slug];
-    // An editor's cover wins; otherwise the badge is derived from the board, so
-    // a fresh set is not a wall of bare carry hexes (comp-extras covers only the
-    // boards someone has mapped by hand).
-    const mapped: CompCover | null =
-      (row.cover as CompCover | null) ??
-      deriveCover({
-        title: row.title,
-        boardItems: compUnits
-          .flatMap((entry) => (entry.role === 'board' ? entry.items ?? [] : []))
-          .filter((name) => Boolean(itemIconByName.get(name))),
-        carryItems: (itemsBySlug.get(row.slug) ?? []).map((entry) => entry.name).filter((name) => Boolean(itemIconByName.get(name))),
-        augmentNames,
-      });
+    // The badge the editor (or the academy-derived seed) stored. No inference
+    // here: comps without a mapped badge show none, which is the rule editors
+    // asked for — a guessed badge reads as an official one.
+    const mapped: CompCover | null = (row.cover as CompCover | null) ?? null;
     const cover = mapped
       ? {
           kind: mapped.kind,
