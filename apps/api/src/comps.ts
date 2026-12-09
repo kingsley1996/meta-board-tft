@@ -451,9 +451,11 @@ async function listCompsUncached(slug?: string, lang: 'en' | 'vi' = 'en', sort?:
   );
   const itemIconByName = new Map<string, string | null>(itemIcons.rows.map((row) => [row.name, row.icon]));
   const augmentIconByName = new Map<string, string | null>(augmentIcons.rows.map((row) => [row.name, row.icon]));
-  // Names only: deriveCover matches a comp title against these, so it never
-  // badges something the catalog cannot draw.
-  const augmentNames = [...augmentIconByName.keys()];
+  // Names only, and only ones with art: deriveCover picks the first match, so a
+  // hero augment with no icon anywhere (cdragon, tftflow) would win the title
+  // match and render an empty hex. Filtered, that comp falls back to its carry's
+  // item, which has art.
+  const augmentNames = [...augmentIconByName].filter(([, icon]) => icon).map(([name]) => name);
 
   // Resolve matchup slugs to titles/tiers; entries pointing at deleted comps are dropped.
   const referenced = new Set<string>();
@@ -517,8 +519,10 @@ async function listCompsUncached(slug?: string, lang: 'en' | 'vi' = 'en', sort?:
       (row.cover as CompCover | null) ??
       deriveCover({
         title: row.title,
-        boardItems: compUnits.flatMap((entry) => (entry.role === 'board' ? entry.items ?? [] : [])),
-        carryItems: (itemsBySlug.get(row.slug) ?? []).map((entry) => entry.name),
+        boardItems: compUnits
+          .flatMap((entry) => (entry.role === 'board' ? entry.items ?? [] : []))
+          .filter((name) => Boolean(itemIconByName.get(name))),
+        carryItems: (itemsBySlug.get(row.slug) ?? []).map((entry) => entry.name).filter((name) => Boolean(itemIconByName.get(name))),
         augmentNames,
       });
     const cover = mapped
