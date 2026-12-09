@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T06:25:28.576Z",
+  "generatedAt": "2026-12-09T03:16:53.187Z",
   "set": 19,
   "patch": "19.1",
   "sources": [
@@ -354,7 +354,7 @@
       ],
       "slug": "jazz-zeri-vlad",
       "gaps": [],
-      "score": 0.146,
+      "score": 0.117,
       "rescued": null,
       "overlay": {
         "slug": "bard-swiftstriker",
@@ -786,7 +786,7 @@
     {
       "title": "Lifeguard on Duty Renekton Reroll",
       "titleVi": null,
-      "tier": "X",
+      "tier": "A",
       "situational": true,
       "style": "Reroll",
       "difficulty": 1,
@@ -929,7 +929,7 @@
       ],
       "slug": "lifeguard-on-duty-renekton-reroll",
       "gaps": [],
-      "score": 0.263,
+      "score": 0.388,
       "rescued": null,
       "overlay": {
         "slug": "renekton-flex",
@@ -2102,7 +2102,7 @@
       "gaps": [
         "augments"
       ],
-      "score": 0.422,
+      "score": 0.414,
       "rescued": null,
       "overlay": null,
       "reason": "thiếu: augments"

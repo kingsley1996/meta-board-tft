@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { pool } from './db.ts';
 import { translateText } from './assistant/translate.ts';
 import { cached, invalidateCachePrefix } from './cache.ts';
+import { deriveCover } from './comp-cover.ts';
 import { notifyRevalidate } from './revalidate.ts';
 import { sharedDataPath } from './shared-data.ts';
 
@@ -438,6 +439,9 @@ async function listCompsUncached(slug?: string, lang: 'en' | 'vi' = 'en', sort?:
   );
   const itemIconByName = new Map<string, string | null>(itemIcons.rows.map((row) => [row.name, row.icon]));
   const augmentIconByName = new Map<string, string | null>(augmentIcons.rows.map((row) => [row.name, row.icon]));
+  // Names only: deriveCover matches a comp title against these, so it never
+  // badges something the catalog cannot draw.
+  const augmentNames = [...augmentIconByName.keys()];
 
   // Resolve matchup slugs to titles/tiers; entries pointing at deleted comps are dropped.
   const referenced = new Set<string>();
@@ -494,12 +498,22 @@ async function listCompsUncached(slug?: string, lang: 'en' | 'vi' = 'en', sort?:
     const compUnits = unitsBySlug.get(row.slug) ?? [];
     const role = (value: string) => compUnits.filter((entry) => entry.role === value).map(unit);
     const extra = compExtras[row.slug];
-    const stored: CompCover | null = row.cover ?? null;
-    const cover = stored
+    // An editor's cover wins; otherwise the badge is derived from the board, so
+    // a fresh set is not a wall of bare carry hexes (comp-extras covers only the
+    // boards someone has mapped by hand).
+    const mapped: CompCover | null =
+      (row.cover as CompCover | null) ??
+      deriveCover({
+        title: row.title,
+        boardItems: compUnits.flatMap((entry) => (entry.role === 'board' ? entry.items ?? [] : [])),
+        carryItems: (itemsBySlug.get(row.slug) ?? []).map((entry) => entry.name),
+        augmentNames,
+      });
+    const cover = mapped
       ? {
-          kind: stored.kind,
-          name: stored.name,
-          icon: (stored.kind === 'item' ? itemIconByName : augmentIconByName).get(stored.name) ?? null,
+          kind: mapped.kind,
+          name: mapped.name,
+          icon: (mapped.kind === 'item' ? itemIconByName : augmentIconByName).get(mapped.name) ?? null,
         }
       : null;
     const dbAlt = role('alt');
