@@ -168,7 +168,7 @@ export function CompPanel({
   const rounds = curve.map((entry) => (
     <li key={entry.stage} className="flex flex-col gap-1 border-b border-line/50 pb-2 last:border-b-0 last:pb-0 sm:flex-row sm:gap-4">
       <span className="w-16 shrink-0 font-display text-sm font-bold text-brand">{entry.stage}</span>
-      <span className="text-sm leading-relaxed text-mist">{entry.text}</span>
+      <span className="text-sm leading-relaxed text-fog">{entry.text}</span>
     </li>
   ));
   return (
@@ -232,7 +232,7 @@ export function CompPanel({
               </p>
               <Link
                 href={`/${lang}/assistant?comp=${comp.slug}`}
-                className="smooth mt-1 inline-flex rounded-full border border-line bg-util px-3 py-1.5 text-xs font-semibold text-mist hover:border-brand hover:text-fog"
+                className="smooth mt-1 inline-flex rounded-full border border-line bg-util px-3 py-1.5 text-xs font-semibold text-fog hover:border-brand hover:text-fog"
               >
                 {t.askAssistant}
               </Link>
@@ -259,7 +259,7 @@ export function CompPanel({
         </div>
         {comp.traits?.length ? (
           <div data-pv="traits" className="flex flex-col gap-2 border-t border-line/60 pt-4">
-            <p className="text-center text-xs font-semibold uppercase tracking-wide text-mist">{t.activeTraits}</p>
+            <p className="text-center text-xs font-semibold uppercase tracking-wide text-fog">{t.activeTraits}</p>
             <div className="flex flex-wrap justify-center gap-1.5">
               {comp.traits.map((trait) => <TraitChip key={trait.name} trait={trait} pbe={pbe} />)}
             </div>
@@ -267,7 +267,7 @@ export function CompPanel({
         ) : null}
         {showAugments ? (
           <div data-pv="augments" className="flex flex-col gap-2 border-t border-line/60 pt-4">
-            <p className="text-center text-xs font-semibold uppercase tracking-wide text-mist">{t.augments}</p>
+            <p className="text-center text-xs font-semibold uppercase tracking-wide text-fog">{t.augments}</p>
             <div className="grid grid-cols-4 justify-items-center gap-2">
               {comp.augments.slice(0, 8).map((augment, index) => (
                 <AugmentTile key={`${augment.name}-${index}`} name={augment.name} icon={augment.icon} size={52} />
@@ -277,14 +277,14 @@ export function CompPanel({
         ) : null}
         {showAugmentTypes ? (
           <div data-pv="augment-types" className="flex flex-col gap-2 border-t border-line/60 pt-4">
-            <p className="text-center text-xs font-semibold uppercase tracking-wide text-mist">{t.augmentPriority}</p>
+            <p className="text-center text-xs font-semibold uppercase tracking-wide text-fog">{t.augmentPriority}</p>
             <div className="flex flex-wrap items-center justify-center gap-1 text-xs font-semibold">
               {(comp.augmentTypes.length ? comp.augmentTypes : ['ECON', 'ITEMS', 'COMBAT']).map((type, index) => {
                 const labels: Record<string, string> = { ITEMS: t.items, ECON: t.economy, COMBAT: t.combat, EMBLEM: t.emblem };
                 const label = labels[type] ?? type;
                 return (
                   <span key={type} className="flex items-center gap-1">
-                    {index > 0 ? <span className="text-mist">{'\u25B8'}</span> : null}
+                    {index > 0 ? <span className="text-fog">{'\u25B8'}</span> : null}
                     <span className="rounded-full border border-brand/60 bg-util px-3 py-1 text-brand">{label}</span>
                   </span>
                 );
@@ -294,7 +294,7 @@ export function CompPanel({
         ) : null}
         {comp.matchups?.length ? (
           <div data-pv="matchups" className="flex flex-col gap-2 border-t border-line/60 pt-4">
-            <p className="text-center text-xs font-semibold uppercase tracking-wide text-mist">{t.matchups}</p>
+            <p className="text-center text-xs font-semibold uppercase tracking-wide text-fog">{t.matchups}</p>
             <div className="flex flex-col gap-1.5">
               {(['good', 'bad'] as const).map((kind) => {
                 const entries = comp.matchups.filter((entry) => entry.kind === kind);
@@ -308,7 +308,7 @@ export function CompPanel({
                       <Link
                         key={entry.slug}
                         href={hrefComp(entry.slug)}
-                        className="smooth rounded-md border border-line bg-util px-2 py-0.5 text-xs font-semibold text-mist hover:border-brand hover:text-fog"
+                        className="smooth rounded-md border border-line bg-util px-2 py-0.5 text-xs font-semibold text-fog hover:border-brand hover:text-fog"
                       >
                         {entry.title}
                       </Link>
@@ -340,7 +340,7 @@ export function CompPanel({
         </Panel>
         <div className="grid gap-4 md:grid-cols-2">
           <Panel pv="early" className="p-4">
-            <p className="mb-3 text-center text-xs font-semibold uppercase tracking-wide text-mist">{t.earlyUnits}</p>
+            <p className="mb-3 text-center text-xs font-semibold uppercase tracking-wide text-fog">{t.earlyUnits}</p>
             <div className="flex flex-wrap items-center justify-center gap-2 [--hex-w:48px] lg:gap-3 lg:[--hex-w:62.25px]">
               {comp.early.map((unit) => (
                 <UnitSlot key={unit.name} href={championHref(unit.name)} label={unit.name} className="smooth relative block aspect-[1/1.1547] w-[var(--hex-w)] shrink-0">
@@ -350,13 +350,13 @@ export function CompPanel({
             </div>
           </Panel>
           <Panel pv="items" className="p-4">
-            <p className="mb-3 text-center text-xs font-semibold uppercase tracking-wide text-mist">{t.itemPriority}</p>
+            <p className="mb-3 text-center text-xs font-semibold uppercase tracking-wide text-fog">{t.itemPriority}</p>
             {/* One row, same ▸ language as the rail's augment priority; the tier
                 ring on each tile still carries ItemRanking's colour information. */}
             <div className="flex flex-wrap items-center justify-center gap-2">
               {comp.items.map(({ name, icon }, index) => (
                 <Fragment key={`${name}-${index}`}>
-                  {index > 0 ? <span className="text-xs text-mist">{'\u25B8'}</span> : null}
+                  {index > 0 ? <span className="text-xs text-fog">{'\u25B8'}</span> : null}
                   <ItemTile name={name} icon={icon} tier={itemTierByName[name]} size={38} href={pbe ? undefined : itemHref(name, lang)} />
                 </Fragment>
               ))}
@@ -365,14 +365,14 @@ export function CompPanel({
         </div>
         <div className={flex.length || comp.alt.length ? 'grid gap-4 md:grid-cols-[1fr_200px]' : ''}>
           <Panel pv="positioning" className="p-4">
-            <p className="mb-3 text-center text-xs font-semibold uppercase tracking-wide text-mist">{t.positioning}</p>
+            <p className="mb-3 text-center text-xs font-semibold uppercase tracking-wide text-fog">{t.positioning}</p>
             <PositioningBoard comp={comp} pbe={pbe} />
           </Panel>
           {flex.length || comp.alt.length ? (
             <div className="flex flex-col gap-4">
               {flex.length ? (
                 <Panel section="flex-units" pv="flex" className="p-4">
-                  <p className="mb-3 text-center text-xs font-semibold uppercase tracking-wide text-mist">{t.flexUnits}</p>
+                  <p className="mb-3 text-center text-xs font-semibold uppercase tracking-wide text-fog">{t.flexUnits}</p>
                   {/* Pair language from TFT Academy: the big hex is the unit
                       that comes in, the small corner hex is the one it swaps. */}
                   <div className="flex flex-wrap items-start justify-center gap-x-4 gap-y-3 px-3 pt-2 [--hex-w:52px] lg:[--hex-w:60px]">
@@ -400,7 +400,7 @@ export function CompPanel({
               ) : null}
               {comp.alt.length ? (
                 <Panel section="alt-builds" pv="alt" className="flex flex-col items-start gap-3 p-4">
-                  <p className="w-full text-center text-xs font-semibold uppercase tracking-wide text-mist">{t.altBuilds}</p>
+                  <p className="w-full text-center text-xs font-semibold uppercase tracking-wide text-fog">{t.altBuilds}</p>
                   <div className="flex flex-wrap items-center justify-center gap-2.5 self-center pt-2 [--hex-w:48px] lg:[--hex-w:60px]">
                     {comp.alt.map((unit, index) => (
                       <Link key={`${unit.name}-${index}`} href={`/${lang}/champions/${championNameToSlug[unit.name]}`} aria-label={unit.name} className="smooth relative block aspect-[1/1.1547] w-[var(--hex-w)] shrink-0">
@@ -418,7 +418,7 @@ export function CompPanel({
             <p className="mb-2 flex justify-center">
               <span className="rounded-full border border-line bg-util px-4 py-1 text-xs font-semibold text-fog">{t.tips}</span>
             </p>
-            <p className="text-center text-sm leading-relaxed text-mist">{comp.tips}</p>
+            <p className="text-center text-sm leading-relaxed text-fog">{comp.tips}</p>
           </Panel>
         ) : null}
         {comp.stages.length ? (
@@ -428,7 +428,7 @@ export function CompPanel({
                 <p className="mb-2 flex justify-center">
                   <span className="rounded-full border border-line bg-util px-3 py-0.5 text-xs font-semibold text-fog">{stage.stage}</span>
                 </p>
-                <p className="text-sm leading-relaxed text-mist">{stage.text}</p>
+                <p className="text-sm leading-relaxed text-fog">{stage.text}</p>
               </Panel>
             ))}
           </div>
@@ -453,7 +453,7 @@ export function CompPanel({
                    content box then gets its size from the flex algorithm, which
                    Chrome recomputes in one step instead of transitioning. */
                 <details className="smooth-disclosure group relative pb-8">
-                  <summary className="smooth absolute inset-x-0 bottom-0 cursor-pointer list-none rounded-full border border-line bg-util px-3 py-1 text-center text-xs font-semibold text-mist hover:border-brand hover:text-fog">
+                  <summary className="smooth absolute inset-x-0 bottom-0 cursor-pointer list-none rounded-full border border-line bg-util px-3 py-1 text-center text-xs font-semibold text-fog hover:border-brand hover:text-fog">
                     <span className="group-open:hidden">{t.showAll}</span>
                     <span className="hidden group-open:inline">{t.hide}</span>
                   </summary>
