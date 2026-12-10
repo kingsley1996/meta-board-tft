@@ -48,7 +48,7 @@ CREATE INDEX IF NOT EXISTS augments_name_idx ON augments (name);
 CREATE TABLE IF NOT EXISTS comps (
   slug text PRIMARY KEY,
   title text NOT NULL,
-  tier text NOT NULL CHECK (tier IN ('S', 'A', 'B', 'C', 'X')),
+  tier text NOT NULL CHECK (tier IN ('S', 'A', 'B', 'C', 'D', 'X')),
   style text NOT NULL CHECK (style IN ('Reroll', 'Fast 8', 'Fast 9', 'Flex', 'Tempo')),
   difficulty int NOT NULL CHECK (difficulty BETWEEN 1 AND 3),
   playstyle text NOT NULL,
@@ -71,6 +71,14 @@ EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 ALTER TABLE comps DROP CONSTRAINT IF EXISTS comps_style_check;
 DO $$ BEGIN
   ALTER TABLE comps ADD CONSTRAINT comps_style_check CHECK (style IN ('Reroll', 'Fast 8', 'Fast 9', 'Flex', 'Tempo'));
+EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+
+-- D is datatft's lowest power band (the tier source for comps), so the seeded
+-- letters need room. Databases created before it keep the inline CHECK from
+-- CREATE TABLE, which the statement above does not rewrite.
+ALTER TABLE comps DROP CONSTRAINT IF EXISTS comps_tier_check;
+DO $$ BEGIN
+  ALTER TABLE comps ADD CONSTRAINT comps_tier_check CHECK (tier IN ('S', 'A', 'B', 'C', 'D', 'X'));
 EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 -- Community signals: helpful votes (one per visitor) and anonymous view counts.

@@ -8,7 +8,7 @@ import { messages } from '@/lib/messages';
 import type { Tier } from '@/lib/tiers';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
-const TIERS: Tier[] = ['S', 'A', 'B', 'C', 'X'];
+const TIERS: Tier[] = ['S', 'A', 'B', 'C', 'D', 'X'];
 
 type Layout = { w: number; h: number; l: number; r: number; t: number; b: number };
 const PAGE: Layout = { w: 900, h: 500, l: 58, r: 872, t: 30, b: 432 };

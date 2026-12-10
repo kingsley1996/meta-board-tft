@@ -14,7 +14,7 @@ export type QuizComp = { slug: string; title: string; tier: Tier; early: string[
 
 const MAX_UNITS = 3;
 const MAX_ITEMS = 2;
-const tierRank: Record<string, number> = { S: 0, A: 1, B: 2, C: 3, X: 4 };
+const tierRank: Record<string, number> = { S: 0, A: 1, B: 2, C: 3, D: 4, X: 5 };
 
 // Score a comp against the picks: early units weigh most (they decide the line),
 // then board units, then items the player already holds.

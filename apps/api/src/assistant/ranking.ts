@@ -10,7 +10,7 @@ import {
 } from './contracts.ts';
 import { localizedName, type Catalog } from './entities.ts';
 
-const TIER_SCORE: Record<string, number> = { S: 0, A: 1, B: 2, C: 3, X: 4 };
+const TIER_SCORE: Record<string, number> = { S: 0, A: 1, B: 2, C: 3, D: 4, X: 5 };
 
 function unique<T>(values: T[]): T[] {
   return [...new Set(values)];

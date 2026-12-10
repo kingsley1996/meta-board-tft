@@ -20,7 +20,7 @@ export default async function AdminCompsPage() {
     <>
       <AdminPageHeader
         title="Comps"
-        sub={`${comps.length} comps · ${['S', 'A', 'B', 'C', 'X'].map((tier) => `${tier}:${counts[tier] ?? 0}`).join('  ')}`}
+        sub={`${comps.length} comps · ${['S', 'A', 'B', 'C', 'D', 'X'].map((tier) => `${tier}:${counts[tier] ?? 0}`).join('  ')}`}
       >
         <Link href="/admin/comps/new" className={btnGhost}>
           New comp

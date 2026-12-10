@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T03:16:53.187Z",
+  "generatedAt": "2026-12-10T05:56:29.809Z",
   "set": 19,
   "patch": "19.1",
   "sources": [
@@ -26,7 +26,7 @@
   "seedSimilar": 0.6,
   "measureSimilar": 0.5,
   "overlaySimilar": 0.6,
-  "total": 14,
+  "total": 12,
   "candidates": [
     {
       "title": "Beach Pop Graves Aurora",
@@ -166,6 +166,7 @@
           "text": "Level to 8 and roll down for 7 Beach Pop and Aurora. Upgrade all your 4 cost item holders before pushing to 9."
         }
       ],
+      "cover": null,
       "sources": [
         "tftacademy"
       ],
@@ -193,7 +194,7 @@
     {
       "title": "Jazz Zeri Vlad",
       "titleVi": null,
-      "tier": "C",
+      "tier": "A",
       "situational": false,
       "style": "Fast 9",
       "difficulty": 3,
@@ -201,9 +202,9 @@
       "playstyle": "Fast 9 · Zeri carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 4.3326,
-        "games": 767134,
-        "level": 9.11
+        "avg": 3.5098,
+        "games": 8198,
+        "level": 9.38
       },
       "statsSource": "datatft",
       "units": [
@@ -339,6 +340,7 @@
           "text": "Unlock Vlad on 8 and immediately transfer AP items. If healthy, you can sac Stage 4 and push level 9 by 5-1 / 5-2. Aim for around 70+ gold for the rolldown."
         }
       ],
+      "cover": null,
       "sources": [
         "tftacademy"
       ],
@@ -354,13 +356,169 @@
       ],
       "slug": "jazz-zeri-vlad",
       "gaps": [],
-      "score": 0.117,
+      "score": 0.46,
       "rescued": null,
       "overlay": {
         "slug": "bard-swiftstriker",
         "jaccard": 1,
         "tier": "C"
       },
+      "reason": "1 nguồn guide, số liệu chưa đủ cứu"
+    },
+    {
+      "title": "R&B Arcanist Mel Rell",
+      "titleVi": null,
+      "tier": "B",
+      "situational": false,
+      "style": "Fast 8",
+      "difficulty": 2,
+      "trend": null,
+      "playstyle": "Fast 8 · Mel carry",
+      "playstyleVi": null,
+      "stats": {
+        "avg": null,
+        "games": 0,
+        "level": null
+      },
+      "statsSource": null,
+      "units": [
+        {
+          "name": "Mel",
+          "row": 3,
+          "col": 6,
+          "items": [
+            "Blue Buff",
+            "Void Staff",
+            "Archangel's Staff"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Rell",
+          "row": 0,
+          "col": 4,
+          "items": [
+            "Gargoyle Stoneplate",
+            "Warmog's Armor",
+            "Protector's Vow"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Vladimir",
+          "row": 2,
+          "col": 3,
+          "items": [
+            "Morellonomicon",
+            "Adaptive Helm"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Nunu & Willump",
+          "row": 2,
+          "col": 0,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Annie",
+          "row": 1,
+          "col": 3,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Nasus",
+          "row": 1,
+          "col": 2,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Swain",
+          "row": 1,
+          "col": 1,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Dr. Mundo",
+          "row": 1,
+          "col": 0,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Leona",
+          "row": 1,
+          "col": 4,
+          "items": [],
+          "stars": null
+        }
+      ],
+      "early": [
+        "Annie",
+        "Taric",
+        "Zoe",
+        "Renekton"
+      ],
+      "carry": "Mel",
+      "items": [
+        "Blue Buff",
+        "Void Staff",
+        "Archangel's Staff"
+      ],
+      "augments": [
+        "Flowing Tears",
+        "Duo Queue",
+        "Staffsmith",
+        "Seraphim's Staff",
+        "Wand Overflow",
+        "Hold the Line",
+        "Cybernetic Uplink"
+      ],
+      "augmentTypes": [
+        "ITEMS",
+        "ECON",
+        "COMBAT"
+      ],
+      "alt": [],
+      "tips": "Core of the comp is Mel + Rell + Vlad. Every other unit is a flex slot. Managers are the most common cap option but you can also play more Frontman, Classical, Choreographers, or even push for Sona if you can get to 10.",
+      "tipsVi": null,
+      "stages": [
+        {
+          "stage": "Stage 2",
+          "text": "Look for any upgraded AP opener and play for win streak. Example shown: Zoe can hold items for Mel. Outside of Blue Buff don't overgreed for BIS."
+        },
+        {
+          "stage": "Stage 3",
+          "text": "Flex in more Arcanists and frontline. Focus heavily on econ and items. Finish your Mel and tank items."
+        },
+        {
+          "stage": "Stage 4",
+          "text": "Level and roll for Mel 2 and upgraded frontline. Once stable, go 9 for 5 costs. Always itemize your upgraded units as a priority."
+        }
+      ],
+      "cover": null,
+      "sources": [
+        "tftacademy"
+      ],
+      "sourceCount": 1,
+      "variants": [],
+      "links": [
+        {
+          "source": "tftacademy",
+          "name": "R&B Arcanist Mel Rell",
+          "url": null,
+          "tier": "B"
+        }
+      ],
+      "slug": "r-b-arcanist-mel-rell",
+      "gaps": [],
+      "score": 0.325,
+      "rescued": null,
+      "overlay": null,
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
     },
     {
@@ -510,6 +668,7 @@
           "text": "Level to 8 and roll down for Graves 2 and a 4-cost Juggernaut tank upgrade. If you don't have Pyke unlocked, play any Renegade instead."
         }
       ],
+      "cover": null,
       "sources": [
         "tftacademy"
       ],
@@ -653,6 +812,7 @@
           "text": "Level to 7, roll until board mostly upgraded. Never go below 10g even if missing tank or carry."
         }
       ],
+      "cover": null,
       "sources": [
         "tftflow"
       ],
@@ -758,6 +918,7 @@
       "tips": "A 4-cost comp combining Jazz and Vayne . Since your main carry Vayne is an unlock unit, you are guaranteed to hit at least one copy. You can transfer items directly from Gnar to Vayne , so no difficult transitions are needed. At level 9, swap Smeech and Lucian and slot in Twisted Fate to complete the comp. When you have Guinsoo's Rageblade When playing around Gnar",
       "tipsVi": null,
       "stages": [],
+      "cover": null,
       "sources": [
         "tftips"
       ],
@@ -782,6 +943,144 @@
       "rescued": null,
       "overlay": null,
       "reason": "thiếu: tier, early, items, augments"
+    },
+    {
+      "title": "Lifeguard on Duty Renekton",
+      "titleVi": null,
+      "tier": "A",
+      "situational": false,
+      "style": "Reroll",
+      "difficulty": 1,
+      "trend": null,
+      "playstyle": "Reroll · Renekton carry",
+      "playstyleVi": null,
+      "stats": {
+        "avg": 4.4092,
+        "games": 2400,
+        "level": 7.71
+      },
+      "statsSource": "datatft",
+      "units": [
+        {
+          "name": "Illaoi",
+          "row": 0,
+          "col": 3,
+          "items": [
+            "Crownguard",
+            "Gargoyle Stoneplate"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Renekton",
+          "row": 2,
+          "col": 1,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Shyvana",
+          "row": 2,
+          "col": 2,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Ashe",
+          "row": 3,
+          "col": 0,
+          "items": [
+            "Gold Collector",
+            "Last Whisper",
+            "Infinity Edge"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Nunu & Willump",
+          "row": 3,
+          "col": 2,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Sett",
+          "row": 3,
+          "col": 4,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Swain",
+          "row": 3,
+          "col": 5,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Zoe",
+          "row": 3,
+          "col": 6,
+          "items": [],
+          "stars": null
+        }
+      ],
+      "early": [
+        "Renekton",
+        "Illaoi",
+        "Swain",
+        "Zoe"
+      ],
+      "carry": "Renekton",
+      "items": [
+        "Crownguard",
+        "Gargoyle Stoneplate",
+        "Sterak's Gage"
+      ],
+      "augments": [],
+      "augmentTypes": [
+        "ITEMS",
+        "COMBAT"
+      ],
+      "alt": [],
+      "tips": "Requires Lifeguard on Duty augment. Generally only play with Renekton copies and good components. Level to 7 if you haven't already. Level to 8 as soon as possible. This may not happen until 5-5 or in some games, stage 6. Level to 9 whenever possible. This is rare, but can happen in the games you have a chance of winning. There are a few ways to play this line: 6 Frontman, 4 Frontman, 7 Beach Pop, and the Jax reroll version. The best version is not solved yet. Frontman versions theorized to be best because they can play around solo frontline Illaoi which delays the time it takes for Renekton to join the battle, allowing him to gain even more AD. Stats imply other versions are good too though",
+      "tipsVi": null,
+      "stages": [
+        {
+          "stage": "Stage 2",
+          "text": "Level to 4 if you have upgrades and a good item to place on one of those upgrades."
+        },
+        {
+          "stage": "Stage 3",
+          "text": "Level to 6. Roll until stable. \"Stable\" changes depending on rank, items, augments, composition, and patch, but generally it involves 2-starring your desired 2-cost carry and a tank with items. Major divergence between elos: The lower your elo, the less upgrades you need to be \"stable\" and thus lower elo players should generally roll less than high elo players on 3-2."
+        },
+        {
+          "stage": "Stage 4",
+          "text": "If you are high HP relative to the lobby, continue slow rolling to 52g each turn. If you are lower HP, you should roll to hit your first 2-cost 3 star on 4-1 or 4-2. If you have to roll below 30g, your placement is usually capped at 3rd or 4th."
+        }
+      ],
+      "cover": null,
+      "sources": [
+        "tftflow"
+      ],
+      "sourceCount": 1,
+      "variants": [],
+      "links": [
+        {
+          "source": "tftflow",
+          "name": "Lifeguard on Duty Renekton",
+          "url": "https://tftflow.com/composition/set19/lifeguard-on-duty-renekton",
+          "tier": "B"
+        }
+      ],
+      "slug": "lifeguard-on-duty-renekton",
+      "gaps": [
+        "augments"
+      ],
+      "score": 0.378,
+      "rescued": null,
+      "overlay": null,
+      "reason": "thiếu: augments"
     },
     {
       "title": "Lifeguard on Duty Renekton Reroll",
@@ -914,6 +1213,10 @@
           "text": "Finish your 3* then push levels for more Jazz value. Make sure to unlock Zac on 7 with Beach Pop + Juggernauts. Cap with Vi / 5 costs."
         }
       ],
+      "cover": {
+        "kind": "augment",
+        "name": "Lifeguard on Duty"
+      },
       "sources": [
         "tftacademy"
       ],
@@ -936,154 +1239,6 @@
         "jaccard": 1,
         "tier": "A"
       },
-      "reason": "1 nguồn guide, số liệu chưa đủ cứu"
-    },
-    {
-      "title": "R&B Arcanist Mel Rell",
-      "titleVi": null,
-      "tier": "B",
-      "situational": false,
-      "style": "Fast 8",
-      "difficulty": 2,
-      "trend": null,
-      "playstyle": "Fast 8 · Mel carry",
-      "playstyleVi": null,
-      "stats": {
-        "avg": null,
-        "games": 0,
-        "level": null
-      },
-      "statsSource": null,
-      "units": [
-        {
-          "name": "Mel",
-          "row": 3,
-          "col": 6,
-          "items": [
-            "Blue Buff",
-            "Void Staff",
-            "Archangel's Staff"
-          ],
-          "stars": null
-        },
-        {
-          "name": "Rell",
-          "row": 0,
-          "col": 4,
-          "items": [
-            "Gargoyle Stoneplate",
-            "Warmog's Armor",
-            "Protector's Vow"
-          ],
-          "stars": null
-        },
-        {
-          "name": "Vladimir",
-          "row": 2,
-          "col": 3,
-          "items": [
-            "Morellonomicon",
-            "Adaptive Helm"
-          ],
-          "stars": null
-        },
-        {
-          "name": "Annie",
-          "row": 1,
-          "col": 3,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Nasus",
-          "row": 1,
-          "col": 2,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Swain",
-          "row": 1,
-          "col": 1,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Dr. Mundo",
-          "row": 1,
-          "col": 0,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Leona",
-          "row": 1,
-          "col": 4,
-          "items": [],
-          "stars": null
-        }
-      ],
-      "early": [
-        "Annie",
-        "Taric",
-        "Zoe",
-        "Renekton"
-      ],
-      "carry": "Mel",
-      "items": [
-        "Blue Buff",
-        "Void Staff",
-        "Archangel's Staff"
-      ],
-      "augments": [
-        "Flowing Tears",
-        "Duo Queue",
-        "Staffsmith",
-        "Seraphim's Staff",
-        "Wand Overflow",
-        "Hold the Line",
-        "Cybernetic Uplink"
-      ],
-      "augmentTypes": [
-        "ITEMS",
-        "ECON",
-        "COMBAT"
-      ],
-      "alt": [],
-      "tips": "Core of the comp is Mel + Rell + Vlad. Every other unit is a flex slot. Managers are the most common cap option but you can also play more Frontman, Classical, Choreographers, or even push for Sona if you can get to 10.",
-      "tipsVi": null,
-      "stages": [
-        {
-          "stage": "Stage 2",
-          "text": "Look for any upgraded AP opener and play for win streak. Example shown: Zoe can hold items for Mel. Outside of Blue Buff don't overgreed for BIS."
-        },
-        {
-          "stage": "Stage 3",
-          "text": "Flex in more Arcanists and frontline. Focus heavily on econ and items. Finish your Mel and tank items."
-        },
-        {
-          "stage": "Stage 4",
-          "text": "Level and roll for Mel 2 and upgraded frontline. Once stable, go 9 for 5 costs. Always itemize your upgraded units as a priority."
-        }
-      ],
-      "sources": [
-        "tftacademy"
-      ],
-      "sourceCount": 1,
-      "variants": [],
-      "links": [
-        {
-          "source": "tftacademy",
-          "name": "R&B Arcanist Mel Rell",
-          "url": null,
-          "tier": "B"
-        }
-      ],
-      "slug": "r-b-arcanist-mel-rell",
-      "gaps": [],
-      "score": 0.325,
-      "rescued": null,
-      "overlay": null,
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
     },
     {
@@ -1224,6 +1379,7 @@
           "text": "Finish your 3* then push levels for more frontline. Leftover carry items on Jax. Zeri and Vi cap your board."
         }
       ],
+      "cover": null,
       "sources": [
         "tftacademy"
       ],
@@ -1350,6 +1506,7 @@
       "tips": "",
       "tipsVi": null,
       "stages": [],
+      "cover": null,
       "sources": [
         "tftacademy"
       ],
@@ -1373,297 +1530,6 @@
       "rescued": null,
       "overlay": null,
       "reason": "thiếu: early, augments, tips"
-    },
-    {
-      "title": "Sad Senna",
-      "titleVi": null,
-      "tier": "C",
-      "situational": false,
-      "style": "Reroll",
-      "difficulty": 3,
-      "trend": null,
-      "playstyle": "Reroll · Senna carry",
-      "playstyleVi": null,
-      "stats": {
-        "avg": null,
-        "games": 0,
-        "level": null
-      },
-      "statsSource": null,
-      "units": [
-        {
-          "name": "Senna",
-          "row": 3,
-          "col": 6,
-          "items": [
-            "Spear of Shojin",
-            "Infinity Edge",
-            "Deathblade"
-          ],
-          "stars": 3
-        },
-        {
-          "name": "Xayah",
-          "row": 3,
-          "col": 5,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Amumu",
-          "row": 0,
-          "col": 4,
-          "items": [
-            "Gargoyle Stoneplate",
-            "Warmog's Armor",
-            "Spirit Visage"
-          ],
-          "stars": 3
-        },
-        {
-          "name": "Yone",
-          "row": 3,
-          "col": 0,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Ekko",
-          "row": 3,
-          "col": 1,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Kennen",
-          "row": 3,
-          "col": 2,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Akali (True Damage)",
-          "row": 3,
-          "col": 4,
-          "items": [
-            "Edge of Night",
-            "Morellonomicon"
-          ],
-          "stars": null
-        },
-        {
-          "name": "Yasuo",
-          "row": 3,
-          "col": 3,
-          "items": [],
-          "stars": null
-        }
-      ],
-      "early": [
-        "Kennen",
-        "Lillia",
-        "Qiyana",
-        "Senna"
-      ],
-      "carry": "Senna",
-      "items": [
-        "Spear of Shojin",
-        "Infinity Edge",
-        "Deathblade"
-      ],
-      "augments": [
-        "Heroic Grab Bag",
-        "Swordsmith",
-        "Legion Of Threes",
-        "Focused Fire",
-        "Glass Cannon II",
-        "Carve a Path",
-        "True Damage Crown"
-      ],
-      "augmentTypes": [
-        "ITEMS",
-        "ECON",
-        "EMBLEM"
-      ],
-      "alt": [],
-      "tips": "Can also tank Ekko + Braum instead of Ksante + Kennen. If you can't get Akali, look for Yasuo + Yone instead.",
-      "tipsVi": null,
-      "stages": [
-        {
-          "stage": "Stage 2",
-          "text": "Get 3 True Damage online ASAP. It's better to A-side win streak but you can also play for B-side lose streak if you have no slams / upgrades."
-        },
-        {
-          "stage": "Stage 3",
-          "text": "If A-Side, maintain win streak and play standard. If you are lose streaking heavily, level to 7 at 3-5 and roll for upgrades. Then cash out and flip to A-side."
-        },
-        {
-          "stage": "Stage 4",
-          "text": "Aim to have Senna 2 with upgraded tank 2* latest by 4-1. Cash out ASAP, everyone wants to be strong now. You can chase more 3* or level for 5 costs."
-        }
-      ],
-      "sources": [
-        "tftacademy"
-      ],
-      "sourceCount": 1,
-      "variants": [],
-      "links": [
-        {
-          "source": "tftacademy",
-          "name": "Sad Senna",
-          "url": null,
-          "tier": "C"
-        }
-      ],
-      "slug": "sad-senna",
-      "gaps": [],
-      "score": 0.294,
-      "rescued": null,
-      "overlay": null,
-      "reason": "1 nguồn guide, số liệu chưa đủ cứu"
-    },
-    {
-      "title": "Senna Reroll",
-      "titleVi": null,
-      "tier": null,
-      "situational": false,
-      "style": "Reroll",
-      "difficulty": 1,
-      "trend": null,
-      "playstyle": "Reroll · Senna carry",
-      "playstyleVi": null,
-      "stats": {
-        "avg": null,
-        "games": 0,
-        "level": null
-      },
-      "statsSource": null,
-      "units": [
-        {
-          "name": "Braum",
-          "row": 0,
-          "col": 3,
-          "items": [
-            "Crownguard",
-            "Gargoyle Stoneplate",
-            "Warmog's Armor"
-          ],
-          "stars": null
-        },
-        {
-          "name": "Galio",
-          "row": 2,
-          "col": 2,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Akali (True Damage)",
-          "row": 2,
-          "col": 3,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Illaoi",
-          "row": 2,
-          "col": 4,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Ekko",
-          "row": 2,
-          "col": 5,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Senna",
-          "row": 3,
-          "col": 0,
-          "items": [
-            "Silvermere Dawn",
-            "Blue Buff",
-            "Infinity Edge"
-          ],
-          "stars": null
-        },
-        {
-          "name": "Lucian",
-          "row": 3,
-          "col": 1,
-          "items": [
-            "Spear of Shojin",
-            "Last Whisper",
-            "Red Buff"
-          ],
-          "stars": null
-        },
-        {
-          "name": "Ezreal",
-          "row": 3,
-          "col": 6,
-          "items": [],
-          "stars": null
-        }
-      ],
-      "early": [
-        "Kennen",
-        "Qiyana",
-        "Senna",
-        "Lucian"
-      ],
-      "carry": "Senna",
-      "items": [
-        "Silvermere Dawn",
-        "Blue Buff",
-        "Infinity Edge"
-      ],
-      "augments": [],
-      "augmentTypes": [
-        "ITEMS",
-        "ECON"
-      ],
-      "alt": [],
-      "tips": "Generally only play with Silvermere Dawn + Blue Buff. Roll until you hit 3-star carry and tank. Can go to 0g. Only greed gold if you are above ~60 HP. If you hit, you can level to 8. Otherwise stay 7. Holds true for every round for the rest of the game. Generally avoid playing this line unless you have Silvermere Dawn. If you have Silvermere Dawn, you MUST build Blue Buff to pair with it or Senna will struggle to cast. There are two ways to play Senna: Illbeats or Heartsteel. While Heartsteel is the most played line, it can't easily play True Damage on Level 7 while the Illbeats version can so it comes down to the balance of units and how good True Damage bonus damage / cashouts are. By defa",
-      "tipsVi": null,
-      "stages": [
-        {
-          "stage": "Stage 2",
-          "text": "Level to 4 if strong."
-        },
-        {
-          "stage": "Stage 3",
-          "text": "Level to 6, unless it places you below 30g."
-        },
-        {
-          "stage": "Stage 4",
-          "text": "Level to 7, roll until board mostly upgraded. Never go below 10g even if missing tank or carry."
-        }
-      ],
-      "sources": [
-        "tftflow"
-      ],
-      "sourceCount": 1,
-      "variants": [],
-      "links": [
-        {
-          "source": "tftflow",
-          "name": "Senna Reroll",
-          "url": "https://tftflow.com/composition/set19/senna-reroll-4",
-          "tier": "D"
-        }
-      ],
-      "slug": "senna-reroll",
-      "gaps": [
-        "tier",
-        "augments"
-      ],
-      "score": 0.263,
-      "rescued": null,
-      "overlay": null,
-      "reason": "thiếu: tier, augments"
     },
     {
       "title": "Slayer Kayn Katarina Reroll",
@@ -1812,6 +1678,10 @@
           "text": "Finish your 3* then push levels for more Slayers / frontline. You can add in Yone and look for 5 Heartsteel or add in value 5 costs."
         }
       ],
+      "cover": {
+        "kind": "augment",
+        "name": "Early Learnings"
+      },
       "sources": [
         "tftacademy"
       ],
@@ -1957,6 +1827,7 @@
           "text": "Aim to have Bard 2 and Amumu 2* by 4-1. Then econ up and slow roll for 3*. Once you finish, push levels for 5 costs."
         }
       ],
+      "cover": null,
       "sources": [
         "tftacademy"
       ],
@@ -1976,136 +1847,6 @@
       "rescued": null,
       "overlay": null,
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
-    },
-    {
-      "title": "Lifeguard on Duty Renekton",
-      "titleVi": null,
-      "tier": "B",
-      "situational": false,
-      "style": "Reroll",
-      "difficulty": 1,
-      "trend": null,
-      "playstyle": "Reroll · Renekton carry",
-      "playstyleVi": null,
-      "stats": {
-        "avg": 3.9583,
-        "games": 108000,
-        "level": 7.87
-      },
-      "statsSource": "datatft",
-      "units": [
-        {
-          "name": "Illaoi",
-          "row": 0,
-          "col": 3,
-          "items": [
-            "Crownguard",
-            "Gargoyle Stoneplate"
-          ],
-          "stars": null
-        },
-        {
-          "name": "Renekton",
-          "row": 2,
-          "col": 1,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Shyvana",
-          "row": 2,
-          "col": 2,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Ashe",
-          "row": 3,
-          "col": 0,
-          "items": [
-            "Gold Collector",
-            "Last Whisper",
-            "Infinity Edge"
-          ],
-          "stars": null
-        },
-        {
-          "name": "Sett",
-          "row": 3,
-          "col": 4,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Swain",
-          "row": 3,
-          "col": 5,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Zoe",
-          "row": 3,
-          "col": 6,
-          "items": [],
-          "stars": null
-        }
-      ],
-      "early": [
-        "Renekton",
-        "Illaoi",
-        "Swain",
-        "Zoe"
-      ],
-      "carry": "Renekton",
-      "items": [
-        "Crownguard",
-        "Gargoyle Stoneplate",
-        "Sterak's Gage"
-      ],
-      "augments": [],
-      "augmentTypes": [
-        "ITEMS",
-        "COMBAT"
-      ],
-      "alt": [],
-      "tips": "Requires Lifeguard on Duty augment. Generally only play with Renekton copies and good components. Level to 7 if you haven't already. Level to 8 as soon as possible. This may not happen until 5-5 or in some games, stage 6. Level to 9 whenever possible. This is rare, but can happen in the games you have a chance of winning. There are a few ways to play this line: 6 Frontman, 4 Frontman, 7 Beach Pop, and the Jax reroll version. The best version is not solved yet. Frontman versions theorized to be best because they can play around solo frontline Illaoi which delays the time it takes for Renekton to join the battle, allowing him to gain even more AD. Stats imply other versions are good too though",
-      "tipsVi": null,
-      "stages": [
-        {
-          "stage": "Stage 2",
-          "text": "Level to 4 if you have upgrades and a good item to place on one of those upgrades."
-        },
-        {
-          "stage": "Stage 3",
-          "text": "Level to 6. Roll until stable. \"Stable\" changes depending on rank, items, augments, composition, and patch, but generally it involves 2-starring your desired 2-cost carry and a tank with items. Major divergence between elos: The lower your elo, the less upgrades you need to be \"stable\" and thus lower elo players should generally roll less than high elo players on 3-2."
-        },
-        {
-          "stage": "Stage 4",
-          "text": "If you are high HP relative to the lobby, continue slow rolling to 52g each turn. If you are lower HP, you should roll to hit your first 2-cost 3 star on 4-1 or 4-2. If you have to roll below 30g, your placement is usually capped at 3rd or 4th."
-        }
-      ],
-      "sources": [
-        "tftflow"
-      ],
-      "sourceCount": 1,
-      "variants": [],
-      "links": [
-        {
-          "source": "tftflow",
-          "name": "Lifeguard on Duty Renekton",
-          "url": "https://tftflow.com/composition/set19/lifeguard-on-duty-renekton",
-          "tier": "B"
-        }
-      ],
-      "slug": "lifeguard-on-duty-renekton",
-      "gaps": [
-        "augments"
-      ],
-      "score": 0.414,
-      "rescued": null,
-      "overlay": null,
-      "reason": "thiếu: augments"
     }
   ]
 }

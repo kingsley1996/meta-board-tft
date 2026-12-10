@@ -5,7 +5,9 @@ import { cached, invalidateCachePrefix } from './cache.ts';
 import { notifyRevalidate } from './revalidate.ts';
 import { sharedDataPath } from './shared-data.ts';
 
-const TIERS = ['S', 'A', 'B', 'C', 'X'];
+// D is datatft's lowest power band and the crawler seeds it as-is, so the
+// validator has to accept what the tier list can draw (apps/web/lib/tiers.ts).
+const TIERS = ['S', 'A', 'B', 'C', 'D', 'X'];
 const STYLES = ['Reroll', 'Fast 8', 'Fast 9', 'Flex', 'Tempo'];
 const AUGMENT_TYPES = ['ITEMS', 'ECON', 'COMBAT', 'EMBLEM'];
 
@@ -109,7 +111,7 @@ export async function validateCompPayload(input: unknown, originalSlug?: string)
   if (originalSlug !== undefined && slug !== originalSlug) return fail('slug cannot be changed on an existing comp');
 
   const tier = str(raw.tier);
-  if (!TIERS.includes(tier)) return fail('tier must be one of S, A, B, C, X');
+  if (!TIERS.includes(tier)) return fail('tier must be one of S, A, B, C, D, X');
   // Situational = "needs a condition (emblem, item, augment) to run". The tier
   // rail groups these under X while tier itself keeps the comp's real band.
   const situational = raw.situational === true;
@@ -311,6 +313,15 @@ export function ensureCompsColumns(): Promise<void> {
   compsColumnsReady ??= (async () => {
     await pool.query('ALTER TABLE comps ADD COLUMN IF NOT EXISTS set_number int');
     await pool.query('ALTER TABLE comps ADD COLUMN IF NOT EXISTS rank int');
+    // D is datatft's lowest band and the seed ships it, so a database created
+    // before it needs the wider CHECK — the inline one from CREATE TABLE stays.
+    const tierCheck = await pool.query<{ def: string }>(
+      "SELECT pg_get_constraintdef(oid) AS def FROM pg_constraint WHERE conrelid = 'comps'::regclass AND conname = 'comps_tier_check'",
+    );
+    if (tierCheck.rows[0] && !tierCheck.rows[0].def.includes("'D'")) {
+      await pool.query('ALTER TABLE comps DROP CONSTRAINT comps_tier_check');
+      await pool.query(`ALTER TABLE comps ADD CONSTRAINT comps_tier_check CHECK (tier IN ('S', 'A', 'B', 'C', 'D', 'X'))`);
+    }
     await pool.query(`
       UPDATE comps SET set_number = (SELECT value::int FROM meta WHERE key = 'set_number')
       WHERE set_number IS NULL AND (SELECT value FROM meta WHERE key = 'set_number') IS NOT NULL

@@ -32,7 +32,7 @@ export default async function AdminOverviewPage() {
       </AdminPageHeader>
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <AdminStat label="Comps" value={comps.length} hint={['S', 'A', 'B', 'C', 'X'].map((tier) => `${tier}:${counts[tier] ?? 0}`).join(' · ')} />
+        <AdminStat label="Comps" value={comps.length} hint={['S', 'A', 'B', 'C', 'D', 'X'].map((tier) => `${tier}:${counts[tier] ?? 0}`).join(' · ')} />
         <AdminStat label="Guides" value={guides.length} hint={`${guides.filter((guide) => guide.featured).length} featured on the index`} />
         <AdminStat label="Patch" value={patch.version} hint={`Set ${compsData.set} · stats ${compsData.patch.version} · ${compsData.patch.updated}`} />
       </div>

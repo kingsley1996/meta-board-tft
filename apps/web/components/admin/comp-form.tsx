@@ -329,7 +329,7 @@ export function CompForm({
         </Field>
         <Field label="Tier">
           <select className={inputCls} value={form.tier} onChange={set('tier')}>
-            {['S', 'A', 'B', 'C', 'X'].map((tier) => <option key={tier}>{tier}</option>)}
+            {['S', 'A', 'B', 'C', 'D', 'X'].map((tier) => <option key={tier}>{tier}</option>)}
           </select>
         </Field>
         <label className="flex items-center gap-2 text-sm font-semibold text-mist">

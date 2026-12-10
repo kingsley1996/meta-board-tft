@@ -120,7 +120,7 @@ export const ASSISTANT_TOOLS: ProviderTool[] = [
           augments: { type: 'array', items: { type: 'string', maxLength: 80 }, maxItems: 5, description: 'Augment names, max 5.' },
           style: { type: 'string', maxLength: 30, description: 'Fast 8, Fast 9, Reroll, Flex or Tempo.' },
           difficulty: { type: 'integer', minimum: 1, maximum: 3 },
-          tier: { type: 'string', enum: ['S', 'A', 'B', 'C', 'X'] },
+          tier: { type: 'string', enum: ['S', 'A', 'B', 'C', 'D', 'X'] },
           limit: { type: 'integer', minimum: 1, maximum: 5 },
         },
       },
@@ -136,7 +136,7 @@ export const ASSISTANT_TOOLS: ProviderTool[] = [
         additionalProperties: false,
         properties: {
           query: { type: 'string', maxLength: 80, description: 'Comp name, trait or short theme. Empty string browses all.' },
-          tier: { type: 'string', enum: ['S', 'A', 'B', 'C', 'X'] },
+          tier: { type: 'string', enum: ['S', 'A', 'B', 'C', 'D', 'X'] },
           style: { type: 'string', maxLength: 30 },
           limit: { type: 'integer', minimum: 1, maximum: 5 },
         },
@@ -890,7 +890,7 @@ function strings(value: unknown, key: string, max: number): string[] {
 function tier(value: unknown): string | undefined {
   const result = text(value, 'tier', 2)?.toUpperCase();
   if (!result) return undefined;
-  if (!['S', 'A', 'B', 'C', 'X'].includes(result)) throw new AssistantToolError('tier must be S, A, B, C or X.');
+  if (!['S', 'A', 'B', 'C', 'D', 'X'].includes(result)) throw new AssistantToolError('tier must be S, A, B, C, D or X.');
   return result;
 }
 
