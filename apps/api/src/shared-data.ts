@@ -7,6 +7,7 @@ export type SharedDataFile =
   | 'mechanics-knowledge.json'
   | 'meta.json'
   | 'patch-notes.json'
+  | 'set19.json'
   | 'tft.json'
   | 'translation-catalog.json';
 

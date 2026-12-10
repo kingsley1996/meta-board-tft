@@ -22,6 +22,21 @@ type CompExtras = {
 const compExtras: Record<string, CompExtras> =
   JSON.parse(readFileSync(sharedDataPath('comp-extras.json'), 'utf8')).comps ?? {};
 
+// Set 19 hides 32 champions behind an in-game quest (complete it and the unit
+// starts showing up in your shop). The live catalog has no such field, so the
+// board reads it from the reveal snapshot. That snapshot describes one set, and
+// set 18 shares most of these names, so the badge is gated on the comp's own
+// set — an old row reached by deep link must not wear a set-19 lock.
+type Unlock = { en: string; vi: string; levelRequired: number | null };
+const unlockSnapshot = JSON.parse(readFileSync(sharedDataPath('set19.json'), 'utf8')) as {
+  set: { number: number };
+  champions: { name: string; unlock: Unlock | null }[];
+};
+const unlockSet = unlockSnapshot.set.number;
+const unlockByName = new Map<string, Unlock>(
+  unlockSnapshot.champions.flatMap((champion) => (champion.unlock ? [[champion.name, champion.unlock] as const] : []))
+);
+
 export type BoardUnit = {
   name: string;
   row: number | null;
@@ -474,7 +489,11 @@ async function listCompsUncached(slug?: string, lang: 'en' | 'vi' = 'en', sort?:
   const stagesBySlug = group(stages.rows, 'comp_slug');
 
   const icon = (name: string, map: Map<string, string | null>) => ({ name, icon: map.get(name) ?? null });
-  const unit = (entry: any) => {
+  // `unlockLabel` is already the readable condition, so a unit wears the badge
+  // only when the snapshot has one for it. shortcut: the snapshot's
+  // levelRequired (the level a champion can first appear from) is not shown;
+  // add it here if a quest alone turns out to read as the whole gate.
+  const unit = (entry: any, unlockLabel: string | null = null) => {
     const found = championByName.get(entry.name);
     return {
       name: entry.name,
@@ -484,6 +503,7 @@ async function listCompsUncached(slug?: string, lang: 'en' | 'vi' = 'en', sort?:
       col: entry.col ?? null,
       stars: entry.stars ?? null,
       items: (entry.items ?? []).map((name: string) => icon(name, itemIconByName)),
+      ...(unlockLabel ? { locked: true, unlockLabel } : {}),
     };
   };
 
@@ -504,7 +524,13 @@ async function listCompsUncached(slug?: string, lang: 'en' | 'vi' = 'en', sort?:
 
   return comps.rows.map((row) => {
     const compUnits = unitsBySlug.get(row.slug) ?? [];
-    const role = (value: string) => compUnits.filter((entry) => entry.role === value).map(unit);
+    const unlockOf = (name: string) => {
+      if (Number(row.set_number) !== unlockSet) return null;
+      const unlock = unlockByName.get(name);
+      return unlock ? (vi ? unlock.vi : unlock.en) : null;
+    };
+    const unitOf = (entry: any) => unit(entry, unlockOf(entry.name));
+    const role = (value: string) => compUnits.filter((entry) => entry.role === value).map(unitOf);
     const extra = compExtras[row.slug];
     // The badge the editor (or the academy-derived seed) stored. No inference
     // here: comps without a mapped badge show none, which is the rule editors
@@ -520,7 +546,7 @@ async function listCompsUncached(slug?: string, lang: 'en' | 'vi' = 'en', sort?:
     const dbAlt = role('alt');
     const alt = dbAlt.length
       ? dbAlt
-      : (extra?.alt ?? []).map((entry) => unit({ name: entry.name, stars: null, items: entry.items }));
+      : (extra?.alt ?? []).map((entry) => unitOf({ name: entry.name, stars: null, items: entry.items }));
     return {
       slug: row.slug,
       title: vi ? translateText('vi', 'comps', 'comp-title', row.title, row.title_vi) : row.title,
@@ -538,11 +564,11 @@ async function listCompsUncached(slug?: string, lang: 'en' | 'vi' = 'en', sort?:
       units: role('board'),
       traits: compTraits(compUnits.filter((entry) => entry.role === 'board').map((entry) => entry.name)),
       early: role('early'),
-      carry: unit({ name: row.carry }),
+      carry: unitOf({ name: row.carry }),
       cover,
       flex: (extra?.flex ?? []).map((pair) => ({
-        ...unit({ name: pair.name }),
-        replaces: unit({ name: pair.replaces }),
+        ...unitOf({ name: pair.name }),
+        replaces: unitOf({ name: pair.replaces }),
       })),
       items: (itemsBySlug.get(row.slug) ?? []).map((entry) => icon(entry.name, itemIconByName)),
       augments: (augmentsBySlug.get(row.slug) ?? []).map((entry) => icon(entry.name, augmentIconByName)),

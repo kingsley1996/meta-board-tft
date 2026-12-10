@@ -1,5 +1,5 @@
-import tft from '@tftiq/shared/data/tft.json';
-import set19 from '@tftiq/shared/data/set19.json';
+import tft from '@tftiq/shared/data/tft.json' with { type: 'json' };
+import set19 from '@tftiq/shared/data/set19.json' with { type: 'json' };
 import type { Lang } from './i18n';
 
 // Trait tier palette, values copied from TFTAcademy's stylesheet (`.bronze`,
@@ -55,6 +55,16 @@ const augmentByName = new Map(tft.augments.map((augment) => [augment.name, augme
 
 const set19TraitByName = new Map(set19.traits.map((trait) => [trait.name, trait]));
 const set19ChampionByName = new Map(set19.champions.map((champion) => [champion.name, champion]));
+
+// Set 19 gates 32 champions behind an in-game quest; the snapshot's `unlock` is
+// the only copy the live catalog does not carry. Same text the comp board shows
+// on the unit (apps/api/src/comps.ts), so the badge and the popup agree.
+// shortcut: keyed by name, so Akali (two entries, two quests) shows the last
+// entry's quest; key by apiName when a surface knows which one it drew.
+const unlockOf = (name: string, lang: Lang): string | null => {
+  const unlock = set19ChampionByName.get(name)?.unlock;
+  return unlock ? pick(lang, unlock.en, unlock.vi) : null;
+};
 
 const iconByName: Record<string, string> = {};
 for (const entry of [...tft.champions, ...tft.items, ...tft.augments, ...set19.champions, ...set19.traits]) {
@@ -117,7 +127,7 @@ export function championDetail(name: string, lang: Lang): ChampionDetail | null 
 }
 
 export type TipData =
-  | { kind: 'champion'; name: string; cost: number; traits: { key: string; name: string; icon: string | null }[]; ability: { name: string; desc: string; keywords: string[]; icon: string | null } | null; mana: { start: number; max: number } | null }
+  | { kind: 'champion'; name: string; cost: number; traits: { key: string; name: string; icon: string | null }[]; ability: { name: string; desc: string; keywords: string[]; icon: string | null } | null; mana: { start: number; max: number } | null; unlock: string | null }
   | { kind: 'item'; name: string; desc: string; composition: NamedIcon[] }
   | { kind: 'augment'; name: string; desc: string; rarity: number | null }
   | { kind: 'trait'; name: string; desc: string; icon: string | null; thresholds: number[]; styles: number[]; breakpoints: Breakpoint[] };
@@ -155,6 +165,7 @@ export function getTip(kind: string, name: string, lang: Lang, set?: number | st
             }
           : null,
         mana,
+        unlock: unlockOf(champion19.name, lang),
       };
     }
     const champion = championByName.get(name);
@@ -177,6 +188,7 @@ export function getTip(kind: string, name: string, lang: Lang, set?: number | st
           }
         : null,
       mana: champion.mana,
+      unlock: unlockOf(name, lang),
     };
   }
   if (kind === 'item') {

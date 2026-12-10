@@ -605,7 +605,7 @@ const en = {
     match: 'match',
     view: 'View comp',
   },
-  hover: { buildsFrom: 'Builds from', itemPriority: 'Item priority' },
+  hover: { buildsFrom: 'Builds from', itemPriority: 'Item priority', unlock: 'Unlock' },
   comps: {
     small: 'Comp',
     big: 'Rankings',
@@ -1650,7 +1650,7 @@ const vi: typeof en = {
     match: 'điểm khớp',
     view: 'Xem đội hình',
   },
-  hover: { buildsFrom: 'Ghép từ', itemPriority: 'Trang bị ưu tiên' },
+  hover: { buildsFrom: 'Ghép từ', itemPriority: 'Trang bị ưu tiên', unlock: 'Mở khoá' },
   comps: {
     small: 'Đội hình',
     big: 'Xếp hạng',

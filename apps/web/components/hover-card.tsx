@@ -28,6 +28,15 @@ function ChampionCard({ tip, context, lang }: { tip: Extract<TipData, { kind: 'c
           </div>
         ))}
       </div>
+      {tip.unlock ? (
+        <div className="mt-2.5 flex gap-2 border-t border-line pt-2.5">
+          <img src="/images/tft/set19-unlock.png" alt="" draggable={false} className="mt-0.5 h-4 w-4 shrink-0 object-contain" />
+          <div className="min-w-0">
+            <p className="text-[10px] font-semibold uppercase tracking-wide text-mist">{messages[lang].hover.unlock}</p>
+            <p className="mt-0.5 text-xs leading-relaxed text-fog">{tip.unlock}</p>
+          </div>
+        </div>
+      ) : null}
       {tip.ability ? (
         <div className="mt-2.5 flex gap-2.5 border-t border-line pt-2.5">
           {tip.ability.icon ? <img src={tip.ability.icon} alt="" draggable={false} className="h-10 w-10 shrink-0 rounded-lg border border-line object-cover" /> : null}
