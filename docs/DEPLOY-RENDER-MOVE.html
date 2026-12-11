@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chuyển API sang Render mới — việc còn lại</title>
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --card: #ffffff;
+    --ink: #16181d;
+    --muted: #5c6470;
+    --line: #e2e5ea;
+    --green: #147a3d;
+    --green-bg: #e8f6ee;
+    --red: #b3261e;
+    --red-bg: #fdecea;
+    --amber: #9a5b00;
+    --amber-bg: #fdf3e2;
+    --accent: #1f4fd8;
+    --accent-bg: #eef2ff;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 32px 20px 96px; }
+
+  header.hero {
+    background: linear-gradient(135deg, #101828 0%, #1d2b4f 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 28px 28px 24px;
+    box-shadow: 0 10px 30px rgba(16, 24, 40, .18);
+  }
+  header.hero h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: -.3px; }
+  header.hero p { margin: 0; color: #c3cbe0; font-size: 15px; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .chip {
+    font: 13px/1.4 var(--mono);
+    background: rgba(255,255,255,.10);
+    border: 1px solid rgba(255,255,255,.16);
+    color: #e8edf9;
+    padding: 6px 10px;
+    border-radius: 8px;
+  }
+
+  .progress {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(245,246,248,.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    margin: 20px -20px 0;
+    padding: 12px 20px;
+  }
+  .progress-inner { max-width: 900px; margin: 0 auto; display: flex; align-items: center; gap: 14px; }
+  .bar { flex: 1; height: 8px; background: #dfe3e9; border-radius: 99px; overflow: hidden; }
+  .bar > span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #1f4fd8, #147a3d); transition: width .25s ease; }
+  #count { font: 600 13px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+  #reset { font-size: 12px; color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; cursor: pointer; }
+  #reset:hover { color: var(--red); border-color: #e6b8b3; }
+
+  h2 { font-size: 19px; margin: 36px 0 12px; letter-spacing: -.2px; }
+  h2 .n {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; margin-right: 9px;
+    background: var(--ink); color: #fff; border-radius: 8px;
+    font: 600 13px/1 var(--mono);
+  }
+  .lead { color: var(--muted); font-size: 14px; margin: -4px 0 14px; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin: 10px 0;
+  }
+  .card.done { background: var(--green-bg); border-color: #c6e6d3; }
+  .card.blocker { border-left: 4px solid var(--red); }
+  .card.warn { border-left: 4px solid #d69e2e; }
+  .card h3 { margin: 0 0 4px; font-size: 16px; display: flex; align-items: flex-start; gap: 10px; }
+  .card h3 input[type=checkbox] { margin-top: 4px; width: 17px; height: 17px; accent-color: var(--accent); flex: none; cursor: pointer; }
+  .card p { margin: 6px 0 0; font-size: 14.5px; }
+  .card p.why { color: var(--muted); font-size: 13.5px; }
+  .where { font: 600 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .5px; color: var(--muted); }
+
+  ul.status { list-style: none; padding: 0; margin: 0; }
+  ul.status li {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 9px 0; border-bottom: 1px dashed var(--line); font-size: 14.5px;
+  }
+  ul.status li:last-child { border-bottom: 0; }
+  .dot { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; margin-top: 2px; }
+  .ok { background: var(--green); color: #fff; }
+  .bad { background: var(--red); color: #fff; }
+  .mid { background: #d69e2e; color: #fff; }
+  code { font: 13px/1.5 var(--mono); background: #eef0f4; padding: 1px 5px; border-radius: 4px; word-break: break-word; }
+  .card.done code { background: rgba(255,255,255,.6); }
+
+  .cmd { position: relative; margin: 10px 0 0; }
+  pre {
+    margin: 0; padding: 12px 44px 12px 14px;
+    background: #101828; color: #e6edf7;
+    border-radius: 9px; overflow-x: auto;
+    font: 13px/1.65 var(--mono);
+  }
+  pre .c { color: #8fa3c0; }
+  .copy {
+    position: absolute; top: 7px; right: 7px;
+    background: rgba(255,255,255,.10); color: #cfd9ea;
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 6px; padding: 4px 8px;
+    font: 11px/1 var(--mono); cursor: pointer;
+  }
+  .copy:hover { background: rgba(255,255,255,.2); color: #fff; }
+  .copy.ok { background: #147a3d; border-color: #147a3d; color: #fff; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font: 600 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .4px; color: var(--muted); }
+  td code { white-space: nowrap; }
+
+  .note {
+    background: var(--accent-bg); border: 1px solid #c9d5fb; color: #1b3a8f;
+    border-radius: 10px; padding: 12px 15px; font-size: 14px; margin: 12px 0;
+  }
+  .note b { color: #14275e; }
+  footer { margin-top: 44px; color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--line); padding-top: 14px; }
+  @media (max-width: 560px) { .wrap { padding: 18px 14px 80px; } header.hero { padding: 22px 18px; } header.hero h1 { font-size: 21px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>Chuyển API sang Render mới</h1>
+  <p>Trạng thái và các bước còn lại. Kiểm trực tiếp lúc 03/12/2026 18:42 (giờ VN).</p>
+  <div class="hero-meta">
+    <span class="chip">API mới: meta-board-tft.onrender.com</span>
+    <span class="chip">Web: www.tftiq.com (Vercel)</span>
+    <span class="chip">API cũ: metaboard-api.onrender.com — đã suspend</span>
+  </div>
+</header>
+
+<div class="progress">
+  <div class="progress-inner">
+    <div class="bar"><span id="fill"></span></div>
+    <span id="count">0/0</span>
+    <button id="reset" type="button">Đặt lại</button>
+  </div>
+</div>
+
+<h2><span class="n">✓</span>Đã xong — kiểm trực tiếp</h2>
+<p class="lead">Các mục dưới đây đã trả lời đúng từ deployment mới, không cần làm lại.</p>
+<div class="card done">
+  <ul class="status">
+    <li><span class="dot ok">✓</span><div><b>API sống.</b> <code>/api/health</code> và <code>/api/health/ready</code> đều 200 — process chạy và pool chạm được Supabase.</div></li>
+    <li><span class="dot ok">✓</span><div><b>Catalog đã nạp.</b> <code>/api/tft/set</code> trả patch 18.7, set 18, <code>catalog_release f604d9b536b9</code> — bước <code>applyCatalog()</code> lúc boot đã ghi DB.</div></li>
+    <li><span class="dot ok">✓</span><div><b><code>AUTH_WEB_ORIGIN</code> đúng.</b> <code>/api/auth/google/start</code> redirect về <code>https://www.tftiq.com/api/auth/google/callback</code> — link email, OAuth và revalidate đều trỏ đúng web.</div></li>
+    <li><span class="dot ok">✓</span><div><b>Turnstile bật.</b> <code>/api/auth/turnstile</code> trả 200 kèm site key (thiếu một trong hai biến là API từ chối boot).</div></li>
+    <li><span class="dot ok">✓</span><div><b>SePay đủ cấu hình.</b> POST rỗng vào <code>/api/payments/webhook/sepay</code> trả <code>401 invalid_webhook</code> (không phải 503) — chữ ký đang bật.</div></li>
+    <li><span class="dot ok">✓</span><div><b>Voice/STT sống.</b> <code>/api/voice/status</code> trả <code>available: true</code>, provider deepgram.</div></li>
+    <li><span class="dot ok">✓</span><div><b>Web Vercel sống.</b> <code>www.tftiq.com/en</code> 200.</div></li>
+    <li><span class="dot bad">✗</span><div><b>Web → API vẫn trỏ host cũ.</b> <code>www.tftiq.com/api/health</code> trả 503 <i>“This service has been suspended”</i> (header <code>x-render-routing: suspend</code>). Đây là việc duy nhất đang chặn.</div></li>
+  </ul>
+</div>
+
+<div class="note">
+  <b>Vì sao site vẫn “trông ổn”:</b> các trang data đang được phục vụ từ ISR cache của Vercel. Hết hạn cache (24h) hoặc một lần admin lưu comp là trang regenerate qua API và trả 500. Đừng để qua ngày.
+</div>
+
+<h2><span class="n">1</span>Chặn — trỏ web sang API mới</h2>
+<p class="lead">Làm trên Vercel, môi trường <b>Production</b>. Cả hai biến phải có mặt lúc <b>build</b>, không chỉ runtime.</p>
+
+<div class="card blocker">
+  <h3><input type="checkbox" data-k="s1"><span><span class="where">Vercel → Environment Variables</span><br><code>BACKEND_URL</code> = origin API mới</span></h3>
+  <p class="why">Next bake rewrite <code>/api/*</code> vào routes-manifest lúc build. Sửa env mà không build lại thì vẫn trỏ host cũ.</p>
+  <div class="cmd">
+    <pre>BACKEND_URL=https://meta-board-tft.onrender.com</pre>
+    <button class="copy" type="button">Copy</button>
+  </div>
+</div>
+
+<div class="card blocker">
+  <h3><input type="checkbox" data-k="s2"><span><span class="where">Vercel → Environment Variables</span><br><code>NEXT_PUBLIC_TEMPLE_WS</code> = origin WS của API mới</span></h3>
+  <p class="why">Biến <code>NEXT_PUBLIC_*</code> nhúng vào bundle client lúc build. WebSocket không đi qua proxy <code>/api</code> nên phải nối thẳng, và phải là <code>wss://</code>.</p>
+  <div class="cmd">
+    <pre>NEXT_PUBLIC_TEMPLE_WS=wss://meta-board-tft.onrender.com</pre>
+    <button class="copy" type="button">Copy</button>
+  </div>
+</div>
+
+<div class="card blocker">
+  <h3><input type="checkbox" data-k="s3"><span>Redeploy web, <b>không</b> dùng lại build cache</span></h3>
+  <p class="why">Vercel → Deployments → Redeploy → bỏ tick “Use existing build cache”. Chỉ khi đó hai biến ở trên mới vào build.</p>
+</div>
+
+<div class="card">
+  <h3><input type="checkbox" data-k="s4"><span>Xác nhận proxy đã sang host mới</span></h3>
+  <p class="why">Chạy sau khi deploy xanh. Cả ba phải trả JSON của API mới, không còn trang “Service Suspended”.</p>
+  <div class="cmd">
+    <pre>curl -s https://www.tftiq.com/api/health          <span class="c"># {"ok":true}</span>
+curl -s https://www.tftiq.com/api/health/ready    <span class="c"># {"ok":true}</span>
+curl -s https://www.tftiq.com/api/auth/turnstile  <span class="c"># {"site_key":"..."} (không phải 503)</span></pre>
+    <button class="copy" type="button">Copy</button>
+  </div>
+</div>
+
+<h2><span class="n">2</span>Callback bên thứ ba — dễ bỏ sót nhất</h2>
+<p class="lead">Những URL này do bên ngoài gọi vào API, không đi qua Vercel, nên đổi host là phải sửa ở dashboard của họ.</p>
+
+<div class="card warn">
+  <h3><input type="checkbox" data-k="s5"><span><span class="where">SePay dashboard</span><br>Webhook URL → host API mới</span></h3>
+  <p class="why">Nếu còn trỏ <code>metaboard-api.onrender.com</code>: tiền vào tài khoản nhưng đơn không bao giờ chuyển <code>paid</code>, không cấp kỳ Plus. Hỏng âm thầm, không có log lỗi phía web.</p>
+  <div class="cmd">
+    <pre>https://meta-board-tft.onrender.com/api/payments/webhook/sepay</pre>
+    <button class="copy" type="button">Copy</button>
+  </div>
+</div>
+
+<div class="card warn">
+  <h3><input type="checkbox" data-k="s6"><span><span class="where">payOS dashboard</span><br>Webhook URL → host API mới</span></h3>
+  <p class="why">Chỉ cần nếu đang dùng payOS. Return/cancel URL trỏ web origin nên không đổi.</p>
+  <div class="cmd">
+    <pre>https://meta-board-tft.onrender.com/api/payments/webhook/payos</pre>
+    <button class="copy" type="button">Copy</button>
+  </div>
+</div>
+
+<div class="card">
+  <h3><input type="checkbox" data-k="s7"><span><span class="where">Cloudflare Turnstile</span><br>Hostname allowlist có <code>www.tftiq.com</code></span></h3>
+  <p class="why">Widget chỉ chạy trên hostname đã khai. Tài liệu cũ ghi <code>tftiq.com</code>; site thật phục vụ ở <code>www.tftiq.com</code> nên kiểm lại danh sách, thêm nếu thiếu.</p>
+</div>
+
+<div class="card">
+  <h3><input type="checkbox" data-k="s8"><span><span class="where">Google Cloud Console</span><br>Authorized redirect URI</span></h3>
+  <p class="why">Không cần sửa nếu <code>AUTH_WEB_ORIGIN</code> vẫn là <code>https://www.tftiq.com</code> (đã xác nhận). Chỉ đối chiếu cho chắc.</p>
+  <div class="cmd">
+    <pre>https://www.tftiq.com/api/auth/google/callback</pre>
+    <button class="copy" type="button">Copy</button>
+  </div>
+</div>
+
+<h2><span class="n">3</span>Kiểm tra sau khi cắt</h2>
+
+<div class="card">
+  <h3><input type="checkbox" data-k="s9"><span>Đăng nhập / đăng ký</span></h3>
+  <p class="why">Turnstile hiện widget, không bị <code>403 turnstile_rejected</code>; cookie <code>mb_session</code> set được (Secure + same-origin qua proxy).</p>
+</div>
+
+<div class="card">
+  <h3><input type="checkbox" data-k="s10"><span>Sửa một comp ở <code>/admin/comps</code> rồi mở trang comp</span></h3>
+  <p class="why">Chứng minh <code>WEB_REVALIDATE_TOKEN</code> khớp giữa Vercel và API. Lệch token thì API im lặng, trang chỉ cập nhật sau 24h. Hai giá trị phải giống hệt nhau.</p>
+</div>
+
+<div class="card">
+  <h3><input type="checkbox" data-k="s11"><span>Vào <code>/en/temple</code> bằng hai tab</span></h3>
+  <p class="why">Kiểm <code>NEXT_PUBLIC_TEMPLE_WS</code>: phải thấy người chơi thứ hai trong sảnh. Không nối được là bundle vẫn giữ URL cũ hoặc thiếu <code>wss://</code>.</p>
+</div>
+
+<div class="card">
+  <h3><input type="checkbox" data-k="s12"><span>Checkout thử một đơn nhỏ (nếu đang bán)</span></h3>
+  <p class="why">Tạo đơn → quét QR → webhook về host mới → đơn <code>paid</code> và kỳ Plus được cấp. Đây là end-to-end duy nhất chứng minh mục 5 và 6.</p>
+</div>
+
+<div class="card">
+  <h3><input type="checkbox" data-k="s13"><span>Coach AI và voice</span></h3>
+  <p class="why">Hỏi một câu ở <code>/en/assistant</code>, thử một đoạn TTS tiếng Việt. Đường Vercel → API có trần 120 s; câu dài chia chunk phải nằm dưới trần.</p>
+</div>
+
+<h2><span class="n">4</span>Dọn dẹp cho lần sau</h2>
+
+<div class="card">
+  <h3><input type="checkbox" data-k="s14"><span><span class="where">Render → service meta-board-tft → Settings</span><br>Bỏ bước build web thừa</span></h3>
+  <p class="why">API không có build step; service đang chạy <code>npm install &amp;&amp; npm run build</code> (build cả Next) nên chậm và từng chết vì Tailwind. Đổi cho khớp <code>render.yaml</code>.</p>
+  <table>
+    <tr><th>Trường</th><th>Giá trị</th></tr>
+    <tr><td>Build Command</td><td><code>npm ci</code></td></tr>
+    <tr><td>Start Command</td><td><code>npm run start --workspace @tftiq/api</code></td></tr>
+    <tr><td>Health Check Path</td><td><code>/api/health</code></td></tr>
+    <tr><td>Instances</td><td><code>1</code> — vé và phòng chùa nằm trong RAM một process</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h3><input type="checkbox" data-k="s15"><span>Xoá service cũ và cron cũ trên Render</span></h3>
+  <p class="why">Service <code>metaboard-api</code> đã suspend; nếu dashboard còn cron <code>metaboard-tft-refresh</code> thì xoá — blueprint <code>sync: false</code> không tự xoá resource đã tạo.</p>
+</div>
+
+<div class="card">
+  <h3><input type="checkbox" data-k="s16"><span>Cập nhật <code>render.yaml</code> cho khớp thực tế</span></h3>
+  <p class="why">Blueprint vẫn khai <code>name: metaboard-api</code> trong khi service thật tên <code>meta-board-tft</code>. Dựng lại từ blueprint sẽ ra URL khác. Sửa <code>name</code> (và <code>region</code> nếu khác) để lần sau tái lập đúng.</p>
+  <div class="cmd">
+    <pre>services:
+  - type: web
+    name: meta-board-tft      <span class="c"># khớp service đang chạy</span>
+    region: singapore</pre>
+    <button class="copy" type="button">Copy</button>
+  </div>
+</div>
+
+<div class="card">
+  <h3><input type="checkbox" data-k="s17"><span>Cập nhật bảng “Bản đồ host” trong <code>docs/DEPLOYMENT.md</code></span></h3>
+  <p class="why">Ghi origin API mới để lần sau không ai phải đi tìm trong dashboard.</p>
+</div>
+
+<h2><span class="n">!</span>Rủi ro cần nhớ</h2>
+<div class="card">
+  <table>
+    <tr><th>Quên bước</th><th>Hậu quả</th></tr>
+    <tr><td>1 — <code>BACKEND_URL</code></td><td>Site 200 nhưng mọi trang data 503/500; chỉ còn cache cũ</td></tr>
+    <tr><td>1b — <code>NEXT_PUBLIC_TEMPLE_WS</code></td><td>Chánh điện không nối được phòng, sảnh luôn chỉ có một người</td></tr>
+    <tr><td>5 — webhook SePay</td><td>Tiền vào mà đơn không <code>paid</code>; user mất tiền, không có lỗi nào hiện</td></tr>
+    <tr><td>10 — token revalidate</td><td>Admin sửa comp xong trang vẫn cũ tới 24h</td></tr>
+  </table>
+</div>
+
+<footer>
+  Số liệu trong trang này lấy từ probe trực tiếp hai host lúc tạo file, không phải từ tài liệu.
+  File: <code>docs/DEPLOY-RENDER-MOVE.html</code> — mở lại bằng <code>open docs/DEPLOY-RENDER-MOVE.html</code>.
+</footer>
+
+</div>
+
+<script>
+  (function () {
+    var KEY = 'render-move-checklist-v1';
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('input[type=checkbox][data-k]'));
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+
+    function paint() {
+      var done = boxes.filter(function (b) { return b.checked; }).length;
+      document.getElementById('fill').style.width = boxes.length ? (done / boxes.length * 100) + '%' : '0';
+      document.getElementById('count').textContent = done + '/' + boxes.length;
+      boxes.forEach(function (b) { b.closest('.card').classList.toggle('done', b.checked); });
+    }
+
+    boxes.forEach(function (b) {
+      b.checked = Boolean(saved[b.dataset.k]);
+      b.addEventListener('change', function () {
+        saved[b.dataset.k] = b.checked;
+        localStorage.setItem(KEY, JSON.stringify(saved));
+        paint();
+      });
+    });
+
+    document.getElementById('reset').addEventListener('click', function () {
+      saved = {};
+      localStorage.removeItem(KEY);
+      boxes.forEach(function (b) { b.checked = false; });
+      paint();
+    });
+
+    document.querySelectorAll('.copy').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var text = btn.parentElement.querySelector('pre').innerText.replace(/^\s*#.*$/gm, '').trim();
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = 'Đã copy';
+          btn.classList.add('ok');
+          setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('ok'); }, 1400);
+        });
+      });
+    });
+
+    paint();
+  })();
+</script>
+</body>
+</html>
