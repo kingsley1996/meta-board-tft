@@ -3743,7 +3743,7 @@
       "name": "3/4 Time",
       "desc": "Gain 3 gold, 3 player Health, and 3 rerolls now, and a random 3-cost champion in 4 rounds.",
       "rarity": 1,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-threefourtime.webp",
       "nameVi": "Nhịp 3/4",
       "descVi": "Nhận 3 vàng, 3 Máu Người Chơi, và 3 lượt đổi ngay bây giờ, cùng 1 tướng 3 vàng ngẫu nhiên trong 4 vòng đấu.",
       "apiName": "DA_ThreeFourTime"
@@ -3752,7 +3752,7 @@
       "name": "4/4 Time",
       "desc": "Gain 4 gold, 4 player Health, and 4 rerolls now, and a random 4-cost champion in 4 rounds.",
       "rarity": 1,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-fourfourtime.webp",
       "nameVi": "Nhịp 4/4",
       "descVi": "Nhận 4 vàng, 4 Máu Người Chơi, và 4 lượt đổi ngay bây giờ, cùng 1 tướng 4 vàng ngẫu nhiên trong 4 vòng đấu.",
       "apiName": "DA_FourFourTime"
@@ -3761,7 +3761,7 @@
       "name": "Augmented Power",
       "desc": "Your next augment is one tier higher.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-augmentedpower1.webp",
+      "icon": "/tft/set19/augments/da-augmentedpower.webp",
       "nameVi": "Nâng Tầm Uy Lực",
       "descVi": "Nâng Cấp tiếp theo của bạn được tăng một bậc.",
       "apiName": "DA_AugmentedPower"
@@ -3770,7 +3770,7 @@
       "name": "Axe Crescendo",
       "desc": "Gain an Olaf. Your strongest Olaf becomes a ranged Attack Marksman with a single target Ability that gets stronger with each cast.",
       "rarity": 1,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-olaf19-heroaugment.webp",
       "nameVi": "Rìu Khúc Tột Đỉnh",
       "descVi": "Nhận 1 Olaf. Olaf mạnh nhất của bạn trở thành Xạ Thủ Vật Lý đánh xa với Kỹ Năng đơn mục tiêu và mạnh dần lên sau mỗi lần tung chiêu.",
       "apiName": "DA_Olaf19_HeroAugment"
@@ -3779,7 +3779,7 @@
       "name": "Backup Bows",
       "desc": "Gain a Recurve Bow. After your champions attack 1000 times, get 2 more.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-backupbows1.webp",
+      "icon": "/tft/set19/augments/da-backupbows.webp",
       "nameVi": "Cung Dự Phòng",
       "descVi": "Nhận 1 Cung Gỗ. Sau khi các tướng của bạn tấn công 1000 lần, nhận thêm 2 Cung Gỗ.",
       "apiName": "DA_BackupBows"
@@ -3788,7 +3788,7 @@
       "name": "Band of Thieves",
       "desc": "Gain 1 Thief's Gloves.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-bandofthieves1.webp",
+      "icon": "/tft/set19/augments/da-bandofthieves.webp",
       "nameVi": "Băng Trộm",
       "descVi": "Nhận 1 Găng Đạo Tặc.",
       "apiName": "DA_BandOfThieves"
@@ -3797,7 +3797,7 @@
       "name": "Beltsmith",
       "desc": "Gain 1 random completed item that builds from Giant's Belt.",
       "rarity": 1,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-beltsmith1.webp",
       "nameVi": "Thợ Rèn Đai",
       "descVi": "Nhận 1 trang bị hoàn chỉnh ngẫu nhiên được ghép từ Đai Khổng Lồ.",
       "apiName": "DA_BeltSmith1"
@@ -3806,7 +3806,7 @@
       "name": "Bite Marks",
       "desc": "Gain an Elise. Your strongest Elise becomes a Magic Assassin with a bite that she recasts on low Health enemies on kill.",
       "rarity": 1,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-elise19-heroaugment.webp",
       "nameVi": "Vết Cắn",
       "descVi": "Nhận 1 Elise. Elise mạnh nhất của bạn trở thành một Sát Thủ Phép với cú cắn có thể tái thi triển lên kẻ địch thấp Máu mỗi khi hạ gục mục tiêu.",
       "apiName": "DA_Elise19_HeroAugment"
@@ -3833,7 +3833,7 @@
       "name": "Blind Box",
       "desc": "Gain a random Gold Augment, but lose 14 gold.",
       "rarity": 1,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-blindboxplusplus.webp",
       "nameVi": null,
       "descVi": null,
       "apiName": "DA_VIPAccessPlusPlus"
@@ -3842,7 +3842,7 @@
       "name": "Boxing Lessons",
       "desc": "Your team gains 30 Health for each ally that starts combat in the front row.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-boxinglessons1.webp",
+      "icon": "/tft/set19/augments/da-boxinglessons.webp",
       "nameVi": "Tập Chịu Đòn",
       "descVi": "Đội của bạn nhận 30 Máu với mỗi đồng minh bắt đầu giao tranh ở 2 hàng đầu.",
       "apiName": "DA_BoxingLessons"
@@ -3851,7 +3851,7 @@
       "name": "Branching Out",
       "desc": "Gain a random Emblem.",
       "rarity": 1,
-      "icon": "/tft/augments/tft-augment-branchingout.png",
+      "icon": "/tft/set19/augments/da-branchingout.webp",
       "nameVi": "Phân Nhánh",
       "descVi": "Nhận 1 Ấn ngẫu nhiên.",
       "apiName": "DA_BranchingOut"
@@ -3860,7 +3860,7 @@
       "name": "Branching Out+",
       "desc": "Gain a random Emblem and a Reforger.",
       "rarity": 1,
-      "icon": "/tft/augments/tft-augment-branchingoutplus.png",
+      "icon": "/tft/set19/augments/da-branchingoutplus.webp",
       "nameVi": "Phân Nhánh+",
       "descVi": "Nhận 1 Ấn ngẫu nhiên và 1 Búa Rèn.",
       "apiName": "DA_BranchingOutPlus"
@@ -3878,7 +3878,7 @@
       "name": "Called Shot",
       "desc": "Set your win streak to +4. Gain 4 gold.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-calledshot1.webp",
+      "icon": "/tft/set19/augments/da-calledshot.webp",
       "nameVi": "Đòn Quyết Định",
       "descVi": "Đặt chuỗi thắng của bạn thành +4. Nhận 4 vàng.",
       "apiName": "DA_CalledShot"
@@ -3887,7 +3887,7 @@
       "name": "Capital Gains",
       "desc": "Store gold equal to the interest you earn. On 3-3, gain gold equal to 100% of the stored gold. Gain 1 gold now.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-capitalgainsi1.webp",
+      "icon": "/tft/set19/augments/da-capitalgainsi.webp",
       "nameVi": "Tăng Vốn",
       "descVi": "Tích trữ vàng bằng với lượng lợi tức bạn kiếm được. Ở vòng 3-3, nhận lượng vàng bằng 100% số vàng đã tích trữ. Nhận ngay 1 vàng.",
       "apiName": "DA_CapitalGainsI"
@@ -3896,7 +3896,7 @@
       "name": "Caretaker's Ally",
       "desc": "Gain a random 2-cost champion now. Gain the same one again every time you level up.",
       "rarity": 1,
-      "icon": "/tft/augments/tft9-augment-bardplaybook1.png",
+      "icon": "/tft/set19/augments/da-caretakersally.webp",
       "nameVi": "Đồng Minh Của Bụt",
       "descVi": "Nhận ngay 1 tướng 2 vàng ngẫu nhiên. Mỗi lần thăng cấp, nhận được tướng này một lần nữa.",
       "apiName": "DA_CaretakersAlly"
@@ -3905,7 +3905,7 @@
       "name": "Carve a Path",
       "desc": "Gain a B.F. Sword. After your champions deal 65000 physical damage, gain 2 more.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-carveapath1.webp",
+      "icon": "/tft/set19/augments/da-carveapath.webp",
       "nameVi": "Mở Lối",
       "descVi": "Nhận 1 Kiếm B.F. Sau khi các tướng của bạn gây 65000 sát thương vật lý, nhận thêm 2 Kiếm B.F.",
       "apiName": "DA_CarveAPath"
@@ -3914,7 +3914,7 @@
       "name": "Caster Apprentice",
       "desc": "Gain a Tear Of The Goddess. After 3 player combats, gain a Needlessly Large Rod.",
       "rarity": 1,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-casterapprentice.webp",
       "nameVi": "Thuật Sư Tập Sự",
       "descVi": "Nhận 1 Nước Mắt Nữ Thần. Sau 3 giao tranh người chơi, nhận 1 Gậy Quá Khổ.",
       "apiName": "DA_CasterApprentice"
@@ -3923,7 +3923,7 @@
       "name": "Celestial Blessing",
       "desc": "Your team gains 12% Omnivamp. Excess healing is converted to a shield up to 200 Health.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-celestialblessingi1.webp",
+      "icon": "/tft/set19/augments/da-celestialblessingi.webp",
       "nameVi": "Thiên Giới Ban Phước",
       "descVi": "Đội của bạn nhận 12% Hút Máu Toàn Phần. Lượng hồi máu phụ trội sẽ được chuyển thành lá chắn, tối đa 200 Máu.",
       "apiName": "DA_CelestialBlessingI"
@@ -3932,7 +3932,7 @@
       "name": "Champ Delivery",
       "desc": "Gain 3 2-cost champions. After 6 rounds, gain 3 more.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-champdelivery1.webp",
+      "icon": "/tft/set19/augments/da-champdelivery.webp",
       "nameVi": "Phân Phối Tướng",
       "descVi": "Nhận 3 tướng 2 vàng. Sau 6 vòng, nhận thêm 3 tướng cùng bậc.",
       "apiName": "DA_ChampDelivery"
@@ -3941,7 +3941,7 @@
       "name": "Champ Delivery+",
       "desc": "Gain 3 3-cost champions. After 6 rounds, gain 3 more.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-champdeliveryplus1.webp",
+      "icon": "/tft/set19/augments/da-champdeliveryplus.webp",
       "nameVi": "Phân Phối Tướng+",
       "descVi": "Nhận 3 tướng 3 vàng. Sau 6 vòng, nhận thêm 3 tướng cùng bậc.",
       "apiName": "DA_ChampDeliveryPlus"
@@ -3950,7 +3950,7 @@
       "name": "Champ Delivery++",
       "desc": "Gain 3 4-cost champions. After 6 rounds, gain 3 more.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-champdeliveryplusplus1.webp",
+      "icon": "/tft/set19/augments/da-champdeliveryplusplus.webp",
       "nameVi": "Phân Phối Tướng++",
       "descVi": "Nhận 3 tướng 4 vàng. Sau 6 vòng, nhận thêm 3 tướng cùng bậc.",
       "apiName": "DA_ChampDeliveryPlusPlus"
@@ -3959,7 +3959,7 @@
       "name": "Cheat Code",
       "desc": "Now and at the start of each stage, get a new cheat code. The first time you perform that exact sequence of actions, gain a reward.",
       "rarity": 1,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-cheatcode.webp",
       "nameVi": "Mã Gian Lận",
       "descVi": "Ngay bây giờ và khi bắt đầu mỗi vòng đấu, nhận được một mã gian lận mới. Lần đầu tiên bạn thực hiện chính xác chuỗi hành động đó, nhận một phần thưởng.",
       "apiName": "DA_CheatCode"
@@ -3968,7 +3968,7 @@
       "name": "Corrosion",
       "desc": "Enemies in the first two rows lose 3 Armor and Magic Resist every 2 seconds.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-corrosion1.webp",
+      "icon": "/tft/set19/augments/da-corrosion.webp",
       "nameVi": "Ăn Mòn",
       "descVi": "Tướng địch đứng ở 2 hàng trên sẽ bị mất 3 Giáp và Kháng Phép sau mỗi 2 giây.",
       "apiName": "DA_Corrosion"
@@ -3977,7 +3977,7 @@
       "name": "Crafted Crafting",
       "desc": "Whenever you craft a completed item, gain 2 rerolls.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-craftedcrafting1.webp",
+      "icon": "/tft/set19/augments/da-craftedcrafting.webp",
       "nameVi": "Khéo Tay Hay Làm",
       "descVi": "Mỗi khi bạn chế tạo 1 trang bị hoàn chỉnh, nhận 2 lượt đổi.",
       "apiName": "DA_CraftedCrafting"
@@ -3995,7 +3995,7 @@
       "name": "Crit Rune+",
       "desc": "Gain 14 gold. Your team gains 1% Critical Strike Chance.",
       "rarity": 1,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-critquintessenceplus.webp",
       "nameVi": "Ngọc Chí Mạng+",
       "descVi": "Nhận 14 vàng. Đội của bạn nhận 1% Tỉ Lệ Chí Mạng.",
       "apiName": "DA_CritQuintessence"
@@ -4004,7 +4004,7 @@
       "name": "Dancin' n' Prancin'",
       "desc": "Gain a Lillia. Your strongest Lillia becomes a Magic Fighter that prances around the board and deals stacking magic damage over time.",
       "rarity": 1,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-lillia19-heroaugment.webp",
       "nameVi": "Nhảy Múa Tung Tăng",
       "descVi": "Nhận 1 Lillia. Lillia mạnh nhất của bạn trở thành Đấu Sĩ Phép, tung tăng khắp bàn đấu và gây sát thương phép cộng dồn theo thời gian.",
       "apiName": "DA_Lillia19_HeroAugment"
@@ -4013,7 +4013,7 @@
       "name": "Dummify",
       "desc": "Lose all champions on your board and bench. Gain a Training Dummy with 60% of their combined health. The dummy gains 1150 Health per stage. Gain a random non-tank 2-star 2 cost champion.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-dummify1.webp",
+      "icon": "/tft/set19/augments/da-dummify.webp",
       "nameVi": "Hình Nhân Hóa",
       "descVi": "Mất đi tất cả tướng trên bàn đấu và hàng chờ của bạn. Nhận 1 Hình Nhân mang 60% tổng máu của tất cả các tướng đó. Hình Nhân nhận thêm 1150 Máu mỗi giai đoạn. Nhận ngẫu nhiên 1 tướng 2 vàng 2 sao không phải đỡ đòn.",
       "apiName": "DA_Dummify"
@@ -4022,7 +4022,7 @@
       "name": "Electrocharge",
       "desc": "Every 4 attacks an ally takes, they deal 25-80 (based on current Stage) magic damage to nearby enemies (1 second cooldown).",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-electrochargei1.webp",
+      "icon": "/tft/set19/augments/da-electrochargei.webp",
       "nameVi": "Tụ Điện",
       "descVi": "Mỗi khi đồng minh nhận 4 đòn đánh, họ sẽ gây 25 - 80 (dựa trên Giai Đoạn hiện tại) sát thương phép lên kẻ địch gần đó (1 giây hồi chiêu).",
       "apiName": "DA_ElectrochargeI"
@@ -4031,7 +4031,7 @@
       "name": "Expedition",
       "desc": "At the start of every round, lose the champion in the rightmost bench slot. After losing 33 gold of champions in this way, gain a powerful reward. Gain a 3-cost champion now.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-expedition1.webp",
+      "icon": "/tft/set19/augments/da-expedition.webp",
       "nameVi": "Cuộc Viễn Chinh",
       "descVi": "Khi bắt đầu mỗi vòng đấu, mất đi vị tướng ở ô ngoài cùng bên phải hàng dự bị. Sau khi tổng giá tướng mất đi theo cách này là 33 vàng, nhận một phần thưởng mạnh mẽ. Nhận ngay 1 tướng 3 vàng.",
       "apiName": "DA_Expedition"
@@ -4040,7 +4040,7 @@
       "name": "Extra Buckles",
       "desc": "Gain a Giant's Belt. After your champions take 75000 damage, get 2 more.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-extrabuckles1.webp",
+      "icon": "/tft/set19/augments/da-extrabuckles.webp",
       "nameVi": "Khóa Dự Phòng",
       "descVi": "Nhận 1 Đai Khổng Lồ. Sau khi các tướng của bạn chịu 75000 sát thương, nhận thêm 2 Đai Khổng Lồ.",
       "apiName": "DA_ExtraBuckles"
@@ -4058,7 +4058,7 @@
       "name": "Feeling Lucky+",
       "desc": "Gain 18 gold, then flip a coin. If heads, gain 6 more gold.",
       "rarity": 1,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-feelingluckyplus.webp",
       "nameVi": "Cảm Thấy May Mắn+",
       "descVi": "Nhận 18 vàng, sau đó tung đồng xu. Nếu ra mặt ngửa, nhận thêm 6 vàng.",
       "apiName": "DA_FeelingLucky"
@@ -4067,7 +4067,7 @@
       "name": "Fighter Apprentice",
       "desc": "Gain Sparring Gloves. After 3 player combats, gain a Chain Vest.",
       "rarity": 1,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-fighterapprentice.webp",
       "nameVi": "Đấu Sĩ Tập Sự",
       "descVi": "Nhận Găng Đấu Tập. Sau 3 giao tranh người chơi, nhận 1 Giáp Lưới.",
       "apiName": "DA_FighterApprentice"
@@ -4076,7 +4076,7 @@
       "name": "Fighter Flight",
       "desc": "Your Fighters and Assassins move faster and gain 10% Attack Speed. These bonuses are doubled while below 50% Health.",
       "rarity": 1,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-fighterflight.webp",
       "nameVi": "Phi Đội Đấu Sĩ",
       "descVi": "Tướng Đấu Sĩ và Sát Thủ của bạn di chuyển nhanh hơn và nhận 10% Tốc Độ Đánh. Các hiệu ứng thưởng này được nhân đôi khi còn dưới 50% Máu.",
       "apiName": "DA_FighterFlight"
@@ -4085,7 +4085,7 @@
       "name": "Find Your Center",
       "desc": "Your champion that starts combat in the center of the front row gains 15% Damage Amp and 25% max Health.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-findyourcenter1.webp",
+      "icon": "/tft/set19/augments/da-findyourcenter.webp",
       "nameVi": "Tiền Vệ Trung Tâm",
       "descVi": "Tướng bắt đầu giao tranh ở chính giữa hàng trên sẽ được nhận 15% Khuếch Đại Sát Thương và 25% Máu tối đa.",
       "apiName": "DA_FindYourCenter"
@@ -4094,7 +4094,7 @@
       "name": "Flowing Tears",
       "desc": "Gain a Tear of the Goddess. After your champions spend 7000 Mana, gain 2 more.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-flowingtears1.webp",
+      "icon": "/tft/set19/augments/da-flowingtears.webp",
       "nameVi": "Lệ Lưu Ly",
       "descVi": "Nhận 1 Nước Mắt Nữ Thần. Sau khi các tướng của bạn tiêu tốn 7000 Năng Lượng, nhận thêm 2 Nước Mắt Nữ Thần.",
       "apiName": "DA_FlowingTears"
@@ -4103,7 +4103,7 @@
       "name": "Focused Fire",
       "desc": "Your team gains 10% Attack Damage. Every 5 seconds, they gain 4% more.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-focusedfire1.webp",
+      "icon": "/tft/set19/augments/da-focusedfire.webp",
       "nameVi": "Tập Trung Hỏa Lực",
       "descVi": "Đội của bạn nhận thêm 10% Sức Mạnh Công Kích. Cứ mỗi 5 giây, họ nhận thêm 4% nữa.",
       "apiName": "DA_FocusedFire"
@@ -4112,7 +4112,7 @@
       "name": "Forge A Friend",
       "desc": "The next 1-cost champion you buy is 3-star. Gain 5 gold.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-forgeafriend1.webp",
+      "icon": "/tft/set19/augments/da-forgeafriend.webp",
       "nameVi": "Chế Tạo Bằng Hữu",
       "descVi": "Tướng 1 vàng tiếp theo bạn mua được nâng lên 3 sao. Nhận 5 vàng.",
       "apiName": "DA_ForgeAFriend"
@@ -4121,7 +4121,7 @@
       "name": "Future Focused",
       "desc": "Your Tactician loses 20 Health, but after 5 player combats, gain 3 4-cost champions and 5 gold.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-futurefocused1.webp",
+      "icon": "/tft/set19/augments/da-futurefocused.webp",
       "nameVi": "Định Hướng Tương Lai",
       "descVi": "Linh Thú của bạn mất 20 Máu, nhưng sau 5 giao tranh người chơi, nhận 3 tướng 4 vàng và 5 vàng.",
       "apiName": "DA_FutureFocused"
@@ -4130,7 +4130,7 @@
       "name": "Glass Cannon",
       "desc": "Allies that start combat in the back row begin combat at 80% Health but gain 16% Damage Amp.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-glasscannon-silver1.webp",
+      "icon": "/tft/set19/augments/da-glasscannon-silver.webp",
       "nameVi": "Lấy Công Bù Thủ",
       "descVi": "Đồng minh bắt đầu giao tranh ở hàng sau sẽ khởi đầu với 80% Máu nhưng được tăng 16% Khuếch Đại Sát Thương.",
       "apiName": "DA_GlassCannon_Silver"
@@ -4139,7 +4139,7 @@
       "name": "Good For Something",
       "desc": "Champions that aren't holding items have a 45% chance to drop 1 gold on death.",
       "rarity": 1,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-goodforsomethingi.webp",
       "nameVi": "Được Cái Này Mất Cái Kia",
       "descVi": "Tướng không mang trang bị có 45% xác suất rơi ra 1 vàng khi hy sinh.",
       "apiName": "DA_GoodForSomethingI"
@@ -4148,7 +4148,7 @@
       "name": "Group Hug",
       "desc": "Combat start: Allies grant other adjacent allies 7 Armor and Magic Resist. This effect stacks.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-grouphugi1.webp",
+      "icon": "/tft/set19/augments/da-grouphugi.webp",
       "nameVi": "Ôm Tập Thể",
       "descVi": "Bắt đầu giao tranh: Đồng minh sẽ tăng cho các đồng minh liền kề khác 7 Giáp và Kháng Phép. Hiệu ứng này có thể cộng dồn.",
       "apiName": "DA_GroupHugI"
@@ -4157,7 +4157,7 @@
       "name": "He's Electric",
       "desc": "Gain a Kennen. Your strongest Kennen becomes a Magic Assassin who permanently adds True Damage to his Ability on kills.",
       "rarity": 1,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-kennen19-heroaugment.webp",
       "nameVi": "Anh Chàng Sấm Sét",
       "descVi": "Nhận 1 Kennen. Kennen mạnh nhất của bạn trở thành Sát Thủ Phép, vĩnh viễn cộng thêm Sát Thương Chuẩn vào Kỹ Năng của mình khi hạ gục kẻ địch.",
       "apiName": "DA_Kennen19_HeroAugment"
@@ -4166,7 +4166,7 @@
       "name": "Healing Orbs",
       "desc": "When an enemy dies, a nearby ally is healed for 250 Health.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-healingorbsi1.webp",
+      "icon": "/tft/set19/augments/da-healingorbsi.webp",
       "nameVi": "Cầu Hồi Phục",
       "descVi": "Khi 1 kẻ địch bị hạ gục, 1 đồng minh gần đó sẽ được hồi 250 Máu.",
       "apiName": "DA_HealingOrbsI"
@@ -4175,7 +4175,7 @@
       "name": "Iron Assets",
       "desc": "Gain a component anvil and 3 gold.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-ironassets1.webp",
+      "icon": "/tft/set19/augments/da-ironassets.webp",
       "nameVi": "Kho Báu Sắt",
       "descVi": "Nhận 1 gói trang bị thành phần và 3 vàng.",
       "apiName": "DA_IronAssets"
@@ -4184,7 +4184,7 @@
       "name": "Item Grab Bag",
       "desc": "Gain 1 random completed item.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-itemgrabbag1.webp",
+      "icon": "/tft/set19/augments/da-itemgrabbag.webp",
       "nameVi": "Tiếp Tế Trang Bị",
       "descVi": "Nhận 1 trang bị hoàn chỉnh ngẫu nhiên.",
       "apiName": "DA_ItemGrabBag"
@@ -4193,7 +4193,7 @@
       "name": "Keeping Tempo",
       "desc": "After winning player combat, gain a free Shop reroll.",
       "rarity": 1,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-keepingtempo.webp",
       "nameVi": "Giữ Nhịp",
       "descVi": "Sau khi thắng giao tranh người chơi, nhận một lượt đổi Cửa Hàng miễn phí.",
       "apiName": "DA_Steamroll"
@@ -4202,7 +4202,7 @@
       "name": "Kick Start",
       "desc": "Gain a random 2-star 2-cost champion and 1 gold.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-kickstart1.webp",
+      "icon": "/tft/set19/augments/da-kickstart.webp",
       "nameVi": "Khởi Động Nhanh",
       "descVi": "Nhận 1 tướng 2 vàng 2 sao ngẫu nhiên và 1 vàng.",
       "apiName": "DA_KickStart"
@@ -4211,7 +4211,7 @@
       "name": "Kingslayer",
       "desc": "After winning player combat, gain 1 gold. If they had more health than you, gain 6 Gold instead. Gain 1 gold.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-kingslayer1.webp",
+      "icon": "/tft/set19/augments/da-kingslayer.webp",
       "nameVi": "Đồ Vương",
       "descVi": "Sau khi thắng giao tranh người chơi, nhận 1 vàng. Nếu đối thủ có nhiều máu hơn bạn, thay vào đó nhận 6 Vàng. Nhận 1 vàng.",
       "apiName": "DA_Kingslayer"
@@ -4220,7 +4220,7 @@
       "name": "Knowledge Download",
       "desc": "Gain 20 XP.",
       "rarity": 1,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-knowledgedownloadi.webp",
       "nameVi": "Tải Xuống Tri Thức",
       "descVi": "Nhận 20 XP.",
       "apiName": "DA_KnowledgeDownload"
@@ -4229,7 +4229,7 @@
       "name": "Late Game Specialist",
       "desc": "When you reach Level 9, gain 27 gold.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-lategamespecialist1.webp",
+      "icon": "/tft/set19/augments/da-lategamespecialist.webp",
       "nameVi": "Hướng Đến Hồi Kết",
       "descVi": "Khi bạn đạt Cấp 9, nhận 27 vàng.",
       "apiName": "DA_LateGameSpecialist"
@@ -4238,7 +4238,7 @@
       "name": "Latent Forge",
       "desc": "After 8 player combats, gain an Artifact Anvil.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-latentforge1.webp",
+      "icon": "/tft/set19/augments/da-latentforge.webp",
       "nameVi": "Lò Rèn Tiềm Ẩn",
       "descVi": "Sau 8 giao tranh người chơi, nhận 1 Gói Trang Bị Tạo Tác.",
       "apiName": "DA_LatentForge"
@@ -4247,7 +4247,7 @@
       "name": "Makeshift Armor",
       "desc": "Champions without items equipped gain 30 Armor and Magic Resist.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-makeshiftarmori1.webp",
+      "icon": "/tft/set19/augments/da-makeshiftarmori.webp",
       "nameVi": "Giáp Tự Chế",
       "descVi": "Các tướng không mang trang bị nhận 30 Giáp và Kháng Phép.",
       "apiName": "DA_MakeshiftArmorI"
@@ -4256,7 +4256,7 @@
       "name": "Marksman Apprentice",
       "desc": "Gain a Recurve Bow. After 3 player combats, gain a B.F. Sword.",
       "rarity": 1,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-marksmanapprentice.webp",
       "nameVi": "Xạ Thủ Tập Sự",
       "descVi": "Nhận 1 Cung Gỗ. Sau 3 giao tranh người chơi, nhận 1 Kiếm B.F.",
       "apiName": "DA_MarksmanApprentice"
@@ -4265,7 +4265,7 @@
       "name": "Missed Connections",
       "desc": "Gain a copy of each 1-cost champion.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-missedconnections1.webp",
+      "icon": "/tft/set19/augments/da-missedconnections.webp",
       "nameVi": "Kết Nối Gián Đoạn",
       "descVi": "Nhận 1 bản sao của mỗi tướng 1 vàng.",
       "apiName": "DA_MissedConnections"
@@ -4274,7 +4274,7 @@
       "name": "One Twos Three",
       "desc": "Gain 2 1-cost champions, 2 2-cost champions, and 1 3-cost champion.",
       "rarity": 1,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-onetwosthree.webp",
       "nameVi": "Một, Hai, Ba",
       "descVi": "Nhận 2 tướng 1 vàng, 2 tướng 2 vàng và 1 tướng 3 vàng.",
       "apiName": "DA_OneTwosThree"
@@ -4283,7 +4283,7 @@
       "name": "One, Two, Five!",
       "desc": "Gain 1 random component, 2 gold, and 1 random 5-cost champion.",
       "rarity": 1,
-      "icon": "/tft/augments/tft6-augment-onetwofive.png",
+      "icon": "/tft/set19/augments/da-onetwofive.webp",
       "nameVi": "Một, Hai, Năm!",
       "descVi": "Nhận 1 trang bị thành phần ngẫu nhiên, 2 vàng và 1 tướng 5 vàng ngẫu nhiên",
       "apiName": "DA_OneTwoFive"
@@ -4292,7 +4292,7 @@
       "name": "Pandora's Bench",
       "desc": "At the start of every round, champions on the 3 rightmost bench slots transform into random champions of the same cost. Gain 1 gold.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-pandorasbench1.webp",
+      "icon": "/tft/set19/augments/da-pandorasbench.webp",
       "nameVi": "Hàng Chờ Pandora",
       "descVi": "Ở đầu mỗi vòng đấu, các tướng ở 3 ô ngoài cùng bên phải hàng chờ sẽ được chuyển đổi thành tướng ngẫu nhiên cùng giá tiền. Nhận 1 vàng.",
       "apiName": "DA_PandorasBench"
@@ -4301,7 +4301,7 @@
       "name": "Pandora's Items",
       "desc": "Round start: items on your bench are randomized.Gain 1 random component.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-pandorasitemsi1.webp",
+      "icon": "/tft/set19/augments/da-pandorasitemsi.webp",
       "nameVi": "Trang Bị Pandora",
       "descVi": "Bắt đầu vòng đấu: Các trang bị trên hàng chờ được đánh tráo ngẫu nhiên. Nhận 1 trang bị thành phần ngẫu nhiên.",
       "apiName": "DA_PandorasItemsI"
@@ -4310,7 +4310,7 @@
       "name": "Partial Ascension",
       "desc": "After 12 seconds of combat, your units gain 20% Damage Amp.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-partialascension1.webp",
+      "icon": "/tft/set19/augments/da-partialascension.webp",
       "nameVi": "Bán Thăng Hoa",
       "descVi": "Sau 12 giây giao tranh, các tướng của bạn nhận thêm 20% Khuếch Đại Sát Thương.",
       "apiName": "DA_PartialAscension"
@@ -4319,7 +4319,7 @@
       "name": "Patience Is A Virtue",
       "desc": "Gain 5 rerolls now. Each round, gain 1 free reroll if you did not buy a champion last round.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-patienceisavirtue1.webp",
+      "icon": "/tft/set19/augments/da-patienceisavirtue.webp",
       "nameVi": "Kiên Nhẫn Là Một Đức Tính",
       "descVi": "Nhận ngay 5 lượt đổi lại. Mỗi vòng đấu, nhận 1 lượt đổi miễn phí nếu bạn không mua tướng ở vòng đấu trước.",
       "apiName": "DA_PatienceIsAVirtue"
@@ -4328,7 +4328,7 @@
       "name": "Punch Line",
       "desc": "Gain a Sett. Your strongest Sett becomes an Attack Fighter with a punch that can execute enemies, making them fly away.",
       "rarity": 1,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-sett19-heroaugment.webp",
       "nameVi": "Cú Chốt",
       "descVi": "Nhận 1 Sett. Sett mạnh nhất của bạn trở thành Đấu Sĩ Vật Lý với một cú đấm có thể hành quyết kẻ địch, hất bay chúng đi.",
       "apiName": "DA_Sett19_HeroAugment"
@@ -4337,7 +4337,7 @@
       "name": "Pyramid Scheme, Level 2",
       "desc": "Combat start: If your opponent isn't already in the Pyramid Scheme, steal 2 gold from them and give them a weaker copy of this augment.",
       "rarity": 1,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-pyramidscheme-level2.webp",
       "nameVi": "Mô Hình Đa Cấp Độ, Cấp 2",
       "descVi": "Bắt đầu giao tranh: Nếu đối thủ của bạn chưa nằm trong Mô Hình Đa Cấp Độ, đánh cắp 2 vàng từ họ và cho họ một bản sao yếu hơn của nâng cấp này.",
       "apiName": "DA_19_PyramidScheme_Level2"
@@ -4346,7 +4346,7 @@
       "name": "Pyramid Scheme, Level 3",
       "desc": "Combat start: If your opponent isn't already in the Pyramid Scheme, steal 1 gold from them and give them a weaker copy of this augment.",
       "rarity": 1,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-pyramidscheme-level3.webp",
       "nameVi": "Mô Hình Đa Cấp Độ, Cấp 3",
       "descVi": "Bắt đầu giao tranh: Nếu đối thủ của bạn chưa nằm trong Mô Hình Đa Cấp Độ, đánh cắp 1 vàng từ họ và cho họ một bản sao yếu hơn của nâng cấp này.",
       "apiName": "DA_19_PyramidScheme_Level3"
@@ -4355,7 +4355,7 @@
       "name": "Pyramid Scheme, Level 4",
       "desc": "Combat start: If your opponent isn't already in the Pyramid Scheme, steal 1 gold from them and give them a weaker copy of this augment.",
       "rarity": 1,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-pyramidscheme-level4.webp",
       "nameVi": "Mô Hình Đa Cấp Độ, Cấp 4",
       "descVi": "Bắt đầu giao tranh: Nếu đối thủ của bạn chưa nằm trong Mô Hình Đa Cấp, đánh cắp 1 vàng từ họ và cho họ 1 bản sao yếu hơn của nâng cấp này.",
       "apiName": "DA_19_PyramidScheme_Level4"
@@ -4364,7 +4364,7 @@
       "name": "Pyramid Scheme, Level 5",
       "desc": "Combat start: If your opponent isn't already in the Pyramid Scheme, steal 1 gold from them and give them a weaker copy of this augment.",
       "rarity": 1,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-pyramidscheme-level5.webp",
       "nameVi": "Mô Hình Đa Cấp Độ, Cấp 5",
       "descVi": "Bắt đầu giao tranh: Nếu đối thủ của bạn chưa nằm trong Mô Hình Đa Cấp Độ, đánh cắp 1 vàng từ họ và cho họ một bản sao yếu hơn của nâng cấp này.",
       "apiName": "DA_19_PyramidScheme_Level5"
@@ -4373,7 +4373,7 @@
       "name": "Pyramid Scheme, Level 6",
       "desc": "Combat start: If your opponent isn't already in the Pyramid Scheme, steal 1 gold from them and give them a weaker copy of this augment.",
       "rarity": 1,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-pyramidscheme-level6.webp",
       "nameVi": "Mô Hình Đa Cấp Độ, Cấp 6",
       "descVi": "Bắt đầu giao tranh: Nếu đối thủ của bạn chưa nằm trong Mô Hình Đa Cấp Độ, đánh cắp 1 vàng từ họ và cho họ 1 bản sao yếu hơn của nâng cấp này.",
       "apiName": "DA_19_PyramidScheme_Level6"
@@ -4382,7 +4382,7 @@
       "name": "Pyramid Scheme, Level 7",
       "desc": "Combat start: If your opponent isn't already in the Pyramid Scheme, steal ? gold from them and give them a weaker copy of this augment.",
       "rarity": 1,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-pyramidscheme-level7.webp",
       "nameVi": "Mô Hình Đa Cấp Độ, Cấp 7",
       "descVi": null,
       "apiName": "DA_19_PyramidScheme_Level7"
@@ -4391,7 +4391,7 @@
       "name": "Pyramid Scheme, Level 8",
       "desc": "Combat start: If your opponent isn't already in the Pyramid Scheme, steal 1 gold from them and give them a weaker copy of this augment.",
       "rarity": 1,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-pyramidscheme-level8.webp",
       "nameVi": "Mô Hình Đa Cấp Độ, Cấp 8",
       "descVi": "Bắt đầu giao tranh: Nếu đối thủ của bạn chưa nằm trong Mô Hình Đa Cấp Độ, đánh cắp 1 vàng từ họ và cho họ một bản sao yếu hơn của nâng cấp này.",
       "apiName": "DA_19_PyramidScheme_Level8"
@@ -4400,7 +4400,7 @@
       "name": "Quick Streaks",
       "desc": "You gain twice as much progress towards win and loss streaks. Gain 2 gold.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-quickstreaks1.webp",
+      "icon": "/tft/set19/augments/da-quickstreaks.webp",
       "nameVi": "Tích Chuỗi Nhanh",
       "descVi": "Bạn nhận được gấp đôi tiến trình chuỗi thắng và chuỗi thua. Nhận 2 vàng.",
       "apiName": "DA_QuickStreaks"
@@ -4409,7 +4409,7 @@
       "name": "Recombobulator",
       "desc": "Champions on your board permanently transform into random champions 1 cost tier higher (max 5). Gain 2 Magnetic Removers and 3 free rerolls.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-recombobulator1.webp",
+      "icon": "/tft/set19/augments/da-recombobulator.webp",
       "nameVi": "Xoay Bài Tự Động",
       "descVi": "Tất cả tướng trên sân đấu của bạn sẽ vĩnh viễn chuyển thành tướng ngẫu nhiên với giá cao hơn 1 bậc (tối đa 5). Nhận 2 Nam Châm Ma Thuật và 3 lượt đổi miễn phí.",
       "apiName": "DA_Recombobulator"
@@ -4418,7 +4418,7 @@
       "name": "Reunion Show",
       "desc": "Gain 10 gold of champions that all share a trait.",
       "rarity": 1,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-reunionshowi.webp",
       "nameVi": "Chương Trình Đoàn Tụ",
       "descVi": "Nhận các tướng có tổng giá trị 10 vàng cùng chung 1 tộc/hệ.",
       "apiName": "DA_ReunionShowI"
@@ -4427,7 +4427,7 @@
       "name": "Rolling For Days",
       "desc": "Gain 10 free Shop rerolls.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-rollingfordays1.webp",
+      "icon": "/tft/set19/augments/da-rollingfordays.webp",
       "nameVi": "Xúc Xắc Vô Tận",
       "descVi": "Nhận 10 lượt đổi Cửa Hàng miễn phí.",
       "apiName": "DA_RollingForDays"
@@ -4436,7 +4436,7 @@
       "name": "Silver Destiny",
       "desc": "Gain a random Silver Augment and 2 gold.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-silverdestiny1.webp",
+      "icon": "/tft/set19/augments/da-silverdestiny.webp",
       "nameVi": "Vận Mệnh Bạc",
       "descVi": "Nhận 1 Nâng Cấp Bạc và 2 vàng.",
       "apiName": "DA_SilverDestiny"
@@ -4445,7 +4445,7 @@
       "name": "Silver Destiny+",
       "desc": "Gain a random Silver Augment and 4 gold.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-silverdestinyplus1.webp",
+      "icon": "/tft/set19/augments/da-silverdestinyplus.webp",
       "nameVi": "Vận Mệnh Bạc+",
       "descVi": "Nhận 1 Nâng Cấp Bạc và 4 vàng.",
       "apiName": "DA_SilverDestinyPlus"
@@ -4454,7 +4454,7 @@
       "name": "Silver Destiny++",
       "desc": "Gain a random Silver Augment and 7 gold.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-silverdestinyplusplus1.webp",
+      "icon": "/tft/set19/augments/da-silverdestinyplusplus.webp",
       "nameVi": "Vận Mệnh Bạc++",
       "descVi": "Nhận 1 Nâng Cấp Bạc và 7 vàng.",
       "apiName": "DA_SilverDestinyPlusPlus"
@@ -4463,7 +4463,7 @@
       "name": "Silver Spoon",
       "desc": "Gain 10 XP.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-silverspoon1.webp",
+      "icon": "/tft/set19/augments/da-silverspoon.webp",
       "nameVi": "Đặc Quyền Phú Gia",
       "descVi": "Nhận 10 XP.",
       "apiName": "DA_SilverSpoon"
@@ -4472,7 +4472,7 @@
       "name": "Slice of Life",
       "desc": "Twice per stage, gain a random champion. Its cost increases by Stage. This effect ends after receiving 1 5-cost champion.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-sliceoflife1.webp",
+      "icon": "/tft/set19/augments/da-sliceoflife.webp",
       "nameVi": "Chuyện Đời Thường",
       "descVi": "Hai lần mỗi giai đoạn, nhận 1 tướng ngẫu nhiên. Giá của tướng tăng theo Giai Đoạn. Hiệu ứng này kết thúc sau khi nhận được 1 tướng 5 vàng.",
       "apiName": "DA_SliceOfLife"
@@ -4481,7 +4481,7 @@
       "name": "Slightly Magic Roll",
       "desc": "Roll a die. Gain rewards based on the number rolled.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-slightlymagicroll1.webp",
+      "icon": "/tft/set19/augments/da-slightlymagicroll.webp",
       "nameVi": "Quay Trúng Thưởng",
       "descVi": "Đổ 1 con xúc xắc. Nhận thưởng dựa trên số xúc xắc đổ ra. {Augment.Variant.SlightlyMagicRoll.Reward}",
       "apiName": "DA_SlightlyMagicRoll"
@@ -4490,7 +4490,7 @@
       "name": "Small Grab Bag",
       "desc": "Gain 2 random item components.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-smallgrabbag1.webp",
+      "icon": "/tft/set19/augments/da-smallgrabbag.webp",
       "nameVi": "Túi Đồ Cỡ Nhỏ",
       "descVi": "Nhận 2 trang bị thành phần ngẫu nhiên.",
       "apiName": "DA_SmallGrabBag"
@@ -4499,7 +4499,7 @@
       "name": "Staffsmith",
       "desc": "Gain 1 random completed item that builds from Needlessly Large Rod.",
       "rarity": 1,
-      "icon": "/tft/augments/tft-augment-forgerod.png",
+      "icon": "/tft/set19/augments/da-staffsmith1.webp",
       "nameVi": "Thợ Rèn Gậy",
       "descVi": "Nhận 1 trang bị hoàn chỉnh ngẫu nhiên được ghép từ Gậy Quá Khổ.",
       "apiName": "DA_StaffSmith1"
@@ -4508,7 +4508,7 @@
       "name": "Stats On Stats",
       "desc": "Now and after every 5 rounds, gain 2 stat boosting consumables.",
       "rarity": 1,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-statsonstats.webp",
       "nameVi": "Bội Thu Chỉ Số",
       "descVi": "Ngay lập tức và sau mỗi 5 vòng, nhận 2 vật phẩm tiêu thụ tăng chỉ số.",
       "apiName": "DA_StatsOnStats"
@@ -4517,7 +4517,7 @@
       "name": "Strange Duet",
       "desc": "Allies that start combat isolated in pairs gain 3% Durability and 5% Damage Amp.",
       "rarity": 1,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-strangeduet.webp",
       "nameVi": "Song Ca Kỳ Lạ",
       "descVi": "Đồng minh bắt đầu giao tranh tách biệt theo cặp nhận 3% Chống Chịu và 5% Khuếch Đại Sát Thương.",
       "apiName": "DA_DangerousDuet"
@@ -4526,7 +4526,7 @@
       "name": "Swordsmith",
       "desc": "Gain 1 random completed item that builds from B.F. Sword.",
       "rarity": 1,
-      "icon": "/tft/augments/tft-augment-forgesword.png",
+      "icon": "/tft/set19/augments/da-swordsmith1.webp",
       "nameVi": "Thợ Rèn Kiếm",
       "descVi": "Nhận 1 trang bị hoàn chỉnh ngẫu nhiên được ghép từ Kiếm B.F.",
       "apiName": "DA_SwordSmith1"
@@ -4535,7 +4535,7 @@
       "name": "Tank Apprentice",
       "desc": "Gain a Giant's Belt. After 3 player combats, gain a Negatron Cloak.",
       "rarity": 1,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-tankapprentice.webp",
       "nameVi": "Đỡ Đòn Tập Sự",
       "descVi": "Nhận 1 Đai Khổng Lồ. Sau 3 giao tranh người chơi, nhận 1 Áo Choàng Bạc.",
       "apiName": "DA_TankApprentice"
@@ -4544,7 +4544,7 @@
       "name": "Team Building",
       "desc": "Gain a Lesser Champion Duplicator. Gain another after 5 player combats.This item allows you to copy a 3-cost or less champion.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-teambuilding1.webp",
+      "icon": "/tft/set19/augments/da-teambuilding.webp",
       "nameVi": "Xây Dựng Đội Hình",
       "descVi": "Nhận 1 Máy Sao Chép Tướng Cỡ Nhỏ. Nhận thêm 1 Máy Sao Chép Tướng Cỡ Nhỏ nữa sau 5 vòng giao tranh người chơi. Trang bị này cho phép bạn sao chép 1 tướng 3 vàng trở xuống.",
       "apiName": "DA_TeamBuilding"
@@ -4553,7 +4553,7 @@
       "name": "The Drop",
       "desc": "After 12 seconds of combat, your team heals 12% max Health and enemies take 8% max Health true damage.",
       "rarity": 1,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-thedrop.webp",
       "nameVi": "Cực Bốc",
       "descVi": "Sau 12 giây giao tranh, đội của bạn hồi máu bằng 12% Máu tối đa và kẻ địch chịu sát thương chuẩn bằng 8% Máu tối đa.",
       "apiName": "DA_TheDrop"
@@ -4562,7 +4562,7 @@
       "name": "The Tower",
       "desc": "Gain a giant Training Dummy. Every 4 seconds, it zaps the 3 nearest enemies dealing 5% max Health true damage.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-thetower1.webp",
+      "icon": "/tft/set19/augments/da-thetower.webp",
       "nameVi": "Tòa Tháp",
       "descVi": "Nhận 1 Hình Nhân khổng lồ. Cứ mỗi 4 giây, nó phóng điện vào 3 kẻ địch gần nhất, gây sát thương chuẩn tương đương 5% Máu tối đa.",
       "apiName": "DA_TheTower"
@@ -4571,7 +4571,7 @@
       "name": "Twin Guardians",
       "desc": "If you have exactly 2 allies in your first row, grant them 100 Health, 35 Armor, and 35 Magic Resist.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-twinguardians1.webp",
+      "icon": "/tft/set19/augments/da-twinguardians.webp",
       "nameVi": "Song Vệ",
       "descVi": "Nếu bạn có đúng 2 đồng minh ở hàng đầu, tăng cho họ 100 Máu, 35 Giáp và 35 Kháng Phép.",
       "apiName": "DA_TwinGuardians"
@@ -4580,7 +4580,7 @@
       "name": "Verticality",
       "desc": "Champions gain 1% Attack Damage, 1% Ability Power, 1.5 Armor, and 1.5 Magic Resist for each ally that shares a trait with them.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-verticalityi1.webp",
+      "icon": "/tft/set19/augments/da-verticalityi.webp",
       "nameVi": "Chỉ Một Con Đường",
       "descVi": "Các Tướng nhận được 1% Sức Mạnh Công Kích, 1% Sức Mạnh Phép Thuật, 1.5 Giáp và 1.5 Kháng Phép cho mỗi đồng minh có cùng tộc/hệ với họ.",
       "apiName": "DA_VerticalityI"
@@ -4589,7 +4589,7 @@
       "name": "World Tour",
       "desc": "After every 7 player combats, gain a completed item anvil.",
       "rarity": 1,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-worldtour.webp",
       "nameVi": null,
       "descVi": "Sau mỗi 7 giao tranh người chơi, nhận 1 gói trang bị hoàn chỉnh.",
       "apiName": "DA_WorldTour"
@@ -4598,7 +4598,7 @@
       "name": "Young and Wild and Free",
       "desc": "You can always move freely on Carousel rounds. Gain 5 gold.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da-youngandwildandfree1.webp",
+      "icon": "/tft/set19/augments/da-youngandwildandfree.webp",
       "nameVi": "Trẻ, Khỏe & Tự Do",
       "descVi": "Bạn sẽ luôn được di chuyển tự do trong Vòng Đi Chợ. Nhận 5 vàng.",
       "apiName": "DA_YoungAndWildAndFree"
@@ -4607,7 +4607,7 @@
       "name": "Advanced Loan",
       "desc": "Gain 24 Gold. Your next augment is one tier lower.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-advancedloan2.webp",
+      "icon": "/tft/set19/augments/da-advancedloan.webp",
       "nameVi": "Vay Tạm Ứng",
       "descVi": "Nhận 24 Vàng. Nâng cấp tiếp theo của bạn bị giảm 1 bậc.",
       "apiName": "DA_AdvancedLoan"
@@ -4616,7 +4616,7 @@
       "name": "Advanced Loan+",
       "desc": "Gain 33 Gold. Your next augment is one tier lower.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-advancedloanplus2.webp",
+      "icon": "/tft/set19/augments/da-advancedloanplus.webp",
       "nameVi": "Vay Tạm Ứng+",
       "descVi": "Nhận 33 Vàng. Nâng cấp tiếp theo của bạn bị giảm 1 bậc.",
       "apiName": "DA_AdvancedLoanPlus"
@@ -4625,7 +4625,7 @@
       "name": "Aim High",
       "desc": "The first 2 times you purchase a unique unlockable 5-cost champion, gain a recommended item for them.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-aimhigh.webp",
       "nameVi": "Hướng Tới Đỉnh Cao",
       "descVi": "2 lần đầu tiên bạn mua 1 tướng 5 vàng có thể mở khóa riêng biệt, nhận 1 trang bị khuyên dùng cho tướng đó.",
       "apiName": "DA_19_AimHigh"
@@ -4634,7 +4634,7 @@
       "name": "All That Shimmers",
       "desc": "Choose a gold-generating Artifact. Gain a Magnetic Remover.",
       "rarity": 2,
-      "icon": "/tft/augments/tft9-augment-allthatshimmers.png",
+      "icon": "/tft/set19/augments/da-allthatshimmers.webp",
       "nameVi": "Kim Long Lấp Lánh",
       "descVi": "Chọn 1 Tạo Tác sinh vàng. Nhận 1 Nam Châm Ma Thuật.",
       "apiName": "DA_AllThatShimmers"
@@ -4643,7 +4643,7 @@
       "name": "All That Shimmers+",
       "desc": "Choose a gold-generating Artifact. Gain a Magnetic Remover and 4 gold.",
       "rarity": 2,
-      "icon": "/tft/augments/tft-augment-allthatshimmersplus.png",
+      "icon": "/tft/set19/augments/da-allthatshimmers.webp",
       "nameVi": "Kim Long Lấp Lánh+",
       "descVi": "Chọn 1 Tạo Tác sinh vàng. Nhận 1 Nam Châm Ma Thuật và 4 vàng.",
       "apiName": "DA_AllThatShimmers+"
@@ -4652,7 +4652,7 @@
       "name": "Arcane Viktor-y",
       "desc": "After 8 seconds of combat, stun the enemy team for 1.5 seconds. Repeat this after 18 seconds of combat.TFT Macao Open, 2024",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-arcaneviktory2.webp",
+      "icon": "/tft/set19/augments/da-arcaneviktory.webp",
       "nameVi": "Arcane Viktor-y",
       "descVi": "Sau 8 giây giao tranh, làm choáng đội địch trong 1.5 giây. Lặp lại hiệu ứng này sau 18 giây giao tranh. ĐTCL Macao Open, 2024",
       "apiName": "DA_ArcaneViktory"
@@ -4661,7 +4661,7 @@
       "name": "Armed and Generous",
       "desc": "Gain a Hextech Gunblade. Your Gunblades' ally heal is now granted to a second target at 75% effectiveness.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-armedandgenerous.webp",
       "nameVi": "Vũ Trang Và Hào Phóng",
       "descVi": "Nhận 1 Kiếm Súng Hextech. Hiệu ứng hồi máu cho đồng minh của các Kiếm Súng giờ cũng áp dụng lên mục tiêu thứ hai với 75% hiệu quả.",
       "apiName": "DA_ArmedAndGenerous"
@@ -4670,7 +4670,7 @@
       "name": "Armor Stand",
       "desc": "Gain a Training Dummy with a Thief's Gloves. It always rolls Tank items.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-armorstand.webp",
       "nameVi": "Giá Treo Giáp",
       "descVi": "Nhận 1 Hình Nhân mang Găng Đạo Tặc. Nó luôn xuất hiện trang bị Đỡ Đòn.",
       "apiName": "DA_ArmorStand"
@@ -4679,7 +4679,7 @@
       "name": "Ascension",
       "desc": "After 12 seconds of combat, your units gain 35% Damage Amp.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-ascension2.webp",
+      "icon": "/tft/set19/augments/da-ascension.webp",
       "nameVi": "Thăng Hoa",
       "descVi": "Sau 12 giây giao tranh, các tướng của bạn nhận thêm 35% Khuếch Đại Sát Thương.",
       "apiName": "DA_Ascension"
@@ -4688,7 +4688,7 @@
       "name": "Backline Blueprint",
       "desc": "Gain a 3-cost non-Tank champion and an Emblem that matches their class.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-backlineblueprint2.webp",
+      "icon": "/tft/set19/augments/da-backlineblueprint.webp",
       "nameVi": "Sơ Đồ Tuyến Sau",
       "descVi": "Nhận 1 tướng 3 vàng không phải Đỡ Đòn và 1 Ấn phù hợp với hệ của tướng đó.",
       "apiName": "DA_BacklineBlueprint"
@@ -4697,7 +4697,7 @@
       "name": "Battle of the Bands",
       "desc": "If you have 2 or more active Bands, your team gains 18% Attack Damage and Ability Power.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-battleofthebands.webp",
       "nameVi": "Ban Nhạc Đại Chiến",
       "descVi": "Nếu bạn có 2 Ban Nhạc đang kích hoạt trở lên, đội của bạn nhận 18% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật.",
       "apiName": "DA_BattleOfTheBands"
@@ -4706,7 +4706,7 @@
       "name": "Beltsmith II",
       "desc": "Gain 1 random completed item that builds from Giant's Belt now and another in 1 round.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-beltsmith2.webp",
       "nameVi": "Thợ Rèn Đai II",
       "descVi": "Nhận 1 trang bị hoàn chỉnh ngẫu nhiên ghép từ Đai Khổng Lồ ngay lập tức và 1 trang bị nữa sau 1 vòng đấu.",
       "apiName": "DA_BeltSmith2"
@@ -4715,7 +4715,7 @@
       "name": "Big Grab Bag",
       "desc": "Gain 3 random components, 2 gold, and 1 Reforger.",
       "rarity": 2,
-      "icon": "/tft/augments/tft9-augment-biggrabbag.png",
+      "icon": "/tft/set19/augments/da-biggrabbag.webp",
       "nameVi": "Túi Đồ Cỡ Đại",
       "descVi": "Nhận 3 trang bị thành phần ngẫu nhiên, 2 vàng và 1 Búa Rèn.",
       "apiName": "DA_BigGrabBag"
@@ -4724,7 +4724,7 @@
       "name": "Big Solo",
       "desc": "Your Heartsteel Biases gain 150% more of all active Heartsteel bonuses. Gain a Sett, a Kayn, and an Ezreal.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-augment19-heartsteel-bigsolo.webp",
       "nameVi": "Màn Solo Đỉnh Cao",
       "descVi": "Các Bias Heartsteel của bạn nhận thêm 150% mọi hiệu ứng thưởng Heartsteel đang kích hoạt. Nhận 1 Sett, 1 Kayn và 1 Ezreal.",
       "apiName": "DA_Augment19_Heartsteel_BigSolo"
@@ -4733,7 +4733,7 @@
       "name": "Birthday Reunion",
       "desc": "Gain a random 2-star 2-cost champion. At Level 6, gain a random item component. At Level 9, gain a random 2-star 5-cost champion.Inkborn Fables Tactician's Crown, 2024",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-birthdayreunion2.webp",
+      "icon": "/tft/set19/augments/da-birthdayreunion.webp",
       "nameVi": "Sinh Nhật Đoàn Tụ",
       "descVi": "Nhận 1 tướng 2 vàng 2 sao ngẫu nhiên. Ở Cấp 6, nhận 1 trang bị thành phần ngẫu nhiên. Ở Cấp 9, nhận 1 tướng 5 vàng 2 sao ngẫu nhiên. Tactician's Crown Họa Thế Chi Linh, 2024",
       "apiName": "DA_BirthdayReunion"
@@ -4751,7 +4751,7 @@
       "name": "Blind Box II",
       "desc": "Gain a random Prismatic Augment, but lose 12 gold.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-blindboxiiplus.webp",
       "nameVi": null,
       "descVi": null,
       "apiName": "DA_VIPAccessIIPlus"
@@ -4760,7 +4760,7 @@
       "name": "Bodyguard Training",
       "desc": "Allies gain 15 Armor and Magic Resist, increased by 2 per player level.Gizmos & Gadgets Championship, 2022",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-bodyguardtraining2.webp",
+      "icon": "/tft/set19/augments/da-bodyguardtraining.webp",
       "nameVi": "Huấn Luyện Cận Vệ",
       "descVi": "Các đồng minh nhận 15 Giáp và Kháng Phép, tăng thêm 2 với mỗi cấp người chơi. Chung Kết Thế Giới Thời Đại Công Nghệ, 2022",
       "apiName": "DA_BodyguardTraining"
@@ -4769,7 +4769,7 @@
       "name": "Bonus Gifts",
       "desc": "Whenever you open a loot orb, you have a 35% chance to gain a gray loot orb. Gain 1 gray loot orbs.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-bonusgift2.webp",
+      "icon": "/tft/set19/augments/da-bonusgift.webp",
       "nameVi": "Quà Tặng Thêm",
       "descVi": "Bất cứ khi nào bạn mở hộp vật phẩm, bạn có 35% cơ hội nhận được 1 hộp vật phẩm xám. Nhận 1 hộp vật phẩm xám.",
       "apiName": "DA_BonusGift"
@@ -4778,7 +4778,7 @@
       "name": "Bonus Gifts+",
       "desc": "Whenever you open a loot orb, you have a 35% chance to gain a gray loot orb. Gain 2 gray loot orbs.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-bonusgiftplus2.webp",
+      "icon": "/tft/set19/augments/da-bonusgiftplus.webp",
       "nameVi": "Quà Tặng Thêm+",
       "descVi": "Bất cứ khi nào bạn mở hộp vật phẩm, bạn có 35% cơ hội nhận được 1 hộp vật phẩm xám. Nhận 2 hộp vật phẩm xám.",
       "apiName": "DA_BonusGiftPlus"
@@ -4787,7 +4787,7 @@
       "name": "Booster Pack",
       "desc": "Gain 12 gold of random champions. (At least one 3-cost guaranteed!)",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-boosterpack2.webp",
+      "icon": "/tft/set19/augments/da-boosterpack.webp",
       "nameVi": "Gói Tăng Cường",
       "descVi": "Nhận các tướng ngẫu nhiên có tổng giá là 12 vàng. (Đảm bảo có ít nhất một tướng 3 vàng!)",
       "apiName": "DA_BoosterPack"
@@ -4796,7 +4796,7 @@
       "name": "Booster Pack+",
       "desc": "Gain 18 gold of random champions. (At least one 4-cost guaranteed!)",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-boosterpackplus2.webp",
+      "icon": "/tft/set19/augments/da-boosterpackplus.webp",
       "nameVi": "Gói Tăng Cường+",
       "descVi": "Nhận các tướng ngẫu nhiên có tổng giá là 18 vàng. (Đảm bảo có ít nhất một tướng 4 vàng!)",
       "apiName": "DA_BoosterPackPlus"
@@ -4805,7 +4805,7 @@
       "name": "Booster Pack++",
       "desc": "Gain 26 gold of random champions. (At least one 5-cost guaranteed!)",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-boosterpackplusplus2.webp",
+      "icon": "/tft/set19/augments/da-boosterpackplusplus.webp",
       "nameVi": "Gói Tăng Cường++",
       "descVi": "Nhận các tướng ngẫu nhiên có tổng giá là 26 vàng. (Đảm bảo có ít nhất một tướng 5 vàng!)",
       "apiName": "DA_BoosterPackPlusPlus"
@@ -4814,7 +4814,7 @@
       "name": "Bundle o' Shrooms II",
       "desc": "Gain 11 mushrooms, which each grant either 1 reroll, 2 XP, or 3 Tactician Health.Mushrooms have a small chance to be HUGE and grant double loot.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-bundleoshroomsgold.webp",
       "nameVi": "Bó Nấm II",
       "descVi": "Nhận 11 nấm, mỗi cây cho 1 lượt đổi, 2 XP hoặc 3 Máu Linh Thú. Nấm có một tỉ lệ nhỏ trở nên KHỔNG LỒ và cho gấp đôi chiến lợi phẩm.",
       "apiName": "DA_BundleOShrooms"
@@ -4823,7 +4823,7 @@
       "name": "Calculated Loss",
       "desc": "After losing your combat, gain 2 gold and a free Shop reroll.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-calculatedloss2.webp",
+      "icon": "/tft/set19/augments/da-calculatedloss.webp",
       "nameVi": "Thua Có Tính Toán",
       "descVi": "Sau khi thua giao tranh, nhận 2 vàng và 1 lượt đổi Cửa Hàng miễn phí.",
       "apiName": "DA_CalculatedLoss"
@@ -4832,7 +4832,7 @@
       "name": "Capital Gains II",
       "desc": "Store gold equal to the interest you earn. On 3-3, gain gold equal to 125% of the stored gold. Gain 3 gold now.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-capitalgainsii2.webp",
+      "icon": "/tft/set19/augments/da-capitalgainsii.webp",
       "nameVi": "Tăng Vốn II",
       "descVi": "Tích trữ vàng bằng với lượng lợi tức bạn kiếm được. Ở vòng 3-3, nhận lượng vàng bằng 125% số vàng đã tích trữ. Nhận ngay 3 vàng.",
       "apiName": "DA_CapitalGainsII"
@@ -4841,7 +4841,7 @@
       "name": "Caretaker's Favor",
       "desc": "Gain a component anvil when you reach level 5, 6, 7, and 8.Component anvils offer 4 choices.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-caretakersfavor2.webp",
+      "icon": "/tft/set19/augments/da-caretakersfavor.webp",
       "nameVi": "Chúc Phúc Của Bụt",
       "descVi": "Nhận 1 gói trang bị thành phần khi bạn đạt cấp 5, 6, 7 và 8. Gói trang bị thành phần cho 4 lựa chọn.",
       "apiName": "DA_CaretakersFavor"
@@ -4850,7 +4850,7 @@
       "name": "Celestial Blessing II",
       "desc": "Your team gains 18% Omnivamp. Excess healing is converted to a shield up to 400 Health.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-celestialblessingii2.webp",
+      "icon": "/tft/set19/augments/da-celestialblessingii.webp",
       "nameVi": "Phước Lành Vũ Trụ II",
       "descVi": "Đội của bạn nhận 18% Hút Máu Toàn Phần. Lượng hồi máu phụ trội sẽ được chuyển thành lá chắn, tối đa 400 Máu.",
       "apiName": "DA_CelestialBlessingII"
@@ -4859,7 +4859,7 @@
       "name": "Chalice of Power",
       "desc": "Gain a Chalice of Power, an item which grants 25% Ability Power and 1 Mana Regen to the holder and allies within 2 hexes in the same row.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-chaliceofpoweraugment.webp",
       "nameVi": "Cốc Sức Mạnh",
       "descVi": "Nhận 1 Cốc Sức Mạnh, trang bị này cho chủ sở hữu và đồng minh trong phạm vi 2 ô cùng hàng 25% Sức Mạnh Phép Thuật và 1 Hồi Năng Lượng.",
       "apiName": "DA_ChaliceOfPowerAugment"
@@ -4868,7 +4868,7 @@
       "name": "Champion Airdrop",
       "desc": "Gain 3 2-cost champions now and 3 more after 5 rounds. After each airdrop, increase the round delay and the number of champions by 1.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-championairdrop.webp",
       "nameVi": "Tiếp Tế Tướng",
       "descVi": "Nhận ngay 3 tướng 2 vàng và thêm 3 tướng nữa cùng bậc giá sau 5 vòng. Sau mỗi lần thả vật phẩm, tăng thời gian chờ giữa các vòng và số lượng tướng thêm 1.",
       "apiName": "DA_ChampionAirdrop"
@@ -4877,7 +4877,7 @@
       "name": "Cheat Code II",
       "desc": "Now and at the start of each stage, get a new cheat code. The first time you perform that exact sequence of actions, gain a reward.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-cheatcodegold.webp",
       "nameVi": "Mã Gian Lận II",
       "descVi": "Ngay bây giờ và khi bắt đầu mỗi vòng đấu, nhận được một mã gian lận mới. Lần đầu tiên bạn thực hiện chính xác chuỗi hành động đó, nhận một phần thưởng.",
       "apiName": "DA_CheatCodeGold"
@@ -4886,7 +4886,7 @@
       "name": "Clear Mind",
       "desc": "If there are no champions on your bench at the end of player combat, gain 3 XP.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-clearmind2.webp",
+      "icon": "/tft/set19/augments/da-clearmind.webp",
       "nameVi": "Thông Thoáng",
       "descVi": "Nếu không có tướng trong hàng chờ khi kết thúc giao tranh người chơi, nhận 3 XP.",
       "apiName": "DA_ClearMind"
@@ -4895,7 +4895,7 @@
       "name": "Cluttered Mind",
       "desc": "Gain 4 1-cost champions now. If your bench is full at the end of player combat, gain 3 XP.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-clutteredmind2.webp",
+      "icon": "/tft/set19/augments/da-clutteredmind.webp",
       "nameVi": "Bừa Bộn",
       "descVi": "Nhận 4 tướng 1 vàng ngay lập tức. Nếu hàng chờ của bạn đầy khi kết thúc giao tranh người chơi, nhận 3 XP.",
       "apiName": "DA_ClutteredMind"
@@ -4904,7 +4904,7 @@
       "name": "Cognitive Overload",
       "desc": "Gain 7 gold, 1 2-star 1-cost champion, 1 2-cost champion, 2 3-cost champions, 1 XP, and 1 Shop reroll.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-cognitiveoverload2.webp",
+      "icon": "/tft/set19/augments/da-cognitiveoverload.webp",
       "nameVi": "Quá Tải Tư Duy",
       "descVi": "Nhận 7 vàng, 1 tướng 1 vàng 2 sao, 1 tướng 2 vàng, 2 tướng 3 vàng, 1 XP và 1 lượt đổi Cửa Hàng.",
       "apiName": "DA_CognitiveOverload"
@@ -4913,7 +4913,7 @@
       "name": "Construct a Companion",
       "desc": "The next 1-cost champion you buy is 3-star. Gain 2 gold.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-constructacompanion2.webp",
+      "icon": "/tft/set19/augments/da-constructacompanion.webp",
       "nameVi": "Người Bạn Vàng",
       "descVi": "Tướng 1 vàng tiếp theo bạn mua được nâng lên 3 sao. Nhận 2 vàng.",
       "apiName": "DA_ConstructACompanion"
@@ -4922,7 +4922,7 @@
       "name": "Cooking Pot",
       "desc": "At the start of each round, all allies holding a Frying Pan or Spatula item grant the nearest champion 70 permanent Health. Gain a Frying Pan.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-cookingpot2.webp",
+      "icon": "/tft/set19/augments/da-cookingpot.webp",
       "nameVi": "Nồi Nấu Ăn",
       "descVi": "Khi bắt đầu mỗi vòng đấu, tất cả các đồng minh đang mang trang bị Xẻng Vàng hoặc Chảo Vàng sẽ vĩnh viễn tăng cho tướng gần nhất 70 Máu. Nhận 1 Chảo Vàng.",
       "apiName": "DA_CookingPot"
@@ -4931,7 +4931,7 @@
       "name": "Cry Me A River",
       "desc": "Gain a Tear of the Goddess. Your team gains 1 Mana Regen. After 12 seconds in combat, increase this to 3.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-crymeariver2.webp",
+      "icon": "/tft/set19/augments/da-crymeariver.webp",
       "nameVi": "Giọt Lệ Bi Ai",
       "descVi": "Nhận 1 Nước Mắt Nữ Thần. Đội của bạn nhận 1 Hồi Năng Lượng. Sau 12 giây giao tranh, tăng hiệu ứng này lên thành 3.",
       "apiName": "DA_CryMeARiver"
@@ -4940,7 +4940,7 @@
       "name": "Cybernetic Implants",
       "desc": "Your champions holding an item gain 100 Health and 15% Attack Damage. Gain a B.F. Sword.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-cyberneticimplants-gold2.webp",
+      "icon": "/tft/set19/augments/da-cyberneticimplants-gold.webp",
       "nameVi": "Cấy Ghép Siêu Công Nghệ",
       "descVi": "Tướng có sở hữu trang bị nhận 100 Máu và 15% Sức Mạnh Công Kích. Nhận 1 Kiếm B.F.",
       "apiName": "DA_CyberneticImplants_Gold"
@@ -4949,7 +4949,7 @@
       "name": "Cybernetic Uplink",
       "desc": "Your champions holding an item gain 100 Health and 2 Mana Regen. Gain a Tear of the Goddess.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-cyberneticuplink-gold2.webp",
+      "icon": "/tft/set19/augments/da-cyberneticuplink-gold.webp",
       "nameVi": "Trí Tuệ Siêu Công Nghệ",
       "descVi": "Tướng có sở hữu trang bị nhận 100 Máu và 2 Hồi Phục Năng Lượng. Nhận 1 Nước Mắt Nữ Thần.",
       "apiName": "DA_CyberneticUplink_Gold"
@@ -4958,7 +4958,7 @@
       "name": "Dance Party",
       "desc": "When you win combat, each surviving champion has a 5% chance to drop 1 gold. The chance increases by 15% for each Choreographer you're fielding. Gain 2 Choreographers.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-choreographer19-danceparty.webp",
       "nameVi": "Đại Tiệc Khiêu Vũ",
       "descVi": "Khi bạn thắng giao tranh, mỗi tướng sống sót có 5% tỉ lệ rơi ra 1 vàng. Tỉ lệ này tăng thêm 15% với mỗi tướng Biên Đạo bạn đang triển khai. Nhận 2 tướng Biên Đạo.",
       "apiName": "DA_Choreographer19_DanceParty"
@@ -4967,7 +4967,7 @@
       "name": "Death by a Thousand Cuts",
       "desc": "After 250 and 1000 Swiftstriker attacks, gain a Completed Item Anvil and 12 Gold. Gain a Ziggs and a Yunara.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-swiftstriker19-deathbyathousandcuts.webp",
       "nameVi": "Ngàn Nhát Cắt",
       "descVi": "Sau 250 và 1000 đòn đánh của tướng Tốc Kích, nhận 1 Gói Trang Bị Hoàn Chỉnh và 12 Vàng. Nhận 1 Ziggs và 1 Yunara.",
       "apiName": "DA_Swiftstriker19_DeathByAThousandCuts"
@@ -4976,7 +4976,7 @@
       "name": "Deathbringer",
       "desc": "Every 2 takedowns by Rock champions or the Infernal Idol permanently grants him 15 Health and 2% Attack Damage and Ability Power. Gain a Varus, an Olaf, and a Camille.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-demonvision19-deathbringer.webp",
       "nameVi": "Tử Thần",
       "descVi": "Sau mỗi 2 mạng hạ gục của các tướng Rock hoặc Thần Tượng Hỏa Ngục, hắn nhận vĩnh viễn 15 Máu cùng 2% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật. Nhận 1 Varus, 1 Olaf và 1 Camille.",
       "apiName": "DA_DemonVision19_Deathbringer"
@@ -4985,7 +4985,7 @@
       "name": "Dig on This",
       "desc": "Your Jazz champions gain 150% increased Health and Damage Amp from the Jazz trait. Gain a Lucian and a Galio.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-jazz19-digonthis.webp",
       "nameVi": "Tận Hưởng Nào",
       "descVi": "Các tướng Jazz của bạn nhận thêm 150% Máu và Khuếch Đại Sát Thương từ tộc/hệ Jazz. Nhận 1 Lucian và 1 Galio.",
       "apiName": "DA_Jazz19_DigOnThis"
@@ -4994,7 +4994,7 @@
       "name": "Double Trouble",
       "desc": "When you field exactly 2 copies of a champion, they both gain 30% Attack Damage and Ability Power and 30 Armor, and Magic Resist. When you 3-star, gain a 2-star copy.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-doubletrouble2.webp",
+      "icon": "/tft/set19/augments/da-doubletrouble.webp",
       "nameVi": "Cặp Đôi Hoàn Cảnh",
       "descVi": "Khi triển khai đúng 2 bản sao của một tướng, cả 2 tướng đó được tăng 30% SMCK & SMPT, và 30 Giáp & Kháng Phép. Khi ghép tướng 3 sao, nhận 1 bản sao 2 sao.",
       "apiName": "DA_DoubleTrouble"
@@ -5003,7 +5003,7 @@
       "name": "Duo Queue",
       "desc": "Gain 2 random 5-cost champions and 2 copies of a random component.",
       "rarity": 2,
-      "icon": "/tft/augments/tft-augment-duoqueue.png",
+      "icon": "/tft/set19/augments/da-duoqueue.webp",
       "nameVi": "Hàng Chờ Đấu Đôi",
       "descVi": "Nhận 2 tướng 5 vàng ngẫu nhiên và 2 bản sao của một trang bị thành phần ngẫu nhiên.",
       "apiName": "DA_DuoQueue"
@@ -5012,7 +5012,7 @@
       "name": "Early Learnings",
       "desc": "Your team gains 3% Attack Damage & Ability Power. This increases by 1% after each player combat. 1-cost champions gain double.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-earlylearnings2.webp",
+      "icon": "/tft/set19/augments/da-earlylearnings.webp",
       "nameVi": "Bài Học Sơ Khai",
       "descVi": "Đội của bạn nhận 3% Sức Mạnh Công Kích & Sức Mạnh Phép Thuật. Lượng này sẽ tăng thêm 1% sau mỗi giao tranh người chơi. Tướng 1 vàng nhận gấp đôi.",
       "apiName": "DA_EarlyLearnings"
@@ -5021,7 +5021,7 @@
       "name": "Electrocharge II",
       "desc": "Every 4 attacks an ally takes, they deal 55-110 (based on current Stage) magic damage to nearby enemies (1 second cooldown).",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-electrochargeii2.webp",
+      "icon": "/tft/set19/augments/da-electrochargeii.webp",
       "nameVi": "Tụ Điện II",
       "descVi": "Mỗi khi đồng minh nhận 4 đòn đánh, họ sẽ gây 55 - 110 (dựa trên Giai Đoạn hiện tại) sát thương phép lên kẻ địch gần đó (1 giây hồi chiêu).",
       "apiName": "DA_ElectrochargeII"
@@ -5030,7 +5030,7 @@
       "name": "Epic Rolldown",
       "desc": "When you reach Level 8, gain 20 Shop rerolls.Runeterra Reforged Championship, 2023",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-epicrolldown2.webp",
+      "icon": "/tft/set19/augments/da-epicrolldown.webp",
       "nameVi": "Xúc Xắc Hoành Tráng",
       "descVi": "Khi đạt Cấp 8, nhận 20 lượt đổi Cửa Hàng. Giải Vô Địch Runeterra Tái Hợp, 2023",
       "apiName": "DA_EpicRolldown"
@@ -5039,7 +5039,7 @@
       "name": "Epoch",
       "desc": "Now, and at the start of every stage, gain 4 XP and 2 free rerolls.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-epoch2.webp",
+      "icon": "/tft/set19/augments/da-epoch.webp",
       "nameVi": "Kỷ Nguyên",
       "descVi": "Ngay lập tức, và khi bắt đầu mỗi giai đoạn, nhận 4 XP và 2 lượt đổi miễn phí.",
       "apiName": "DA_Epoch"
@@ -5048,7 +5048,7 @@
       "name": "Epoch+",
       "desc": "Now, and at the start of every stage, gain 8 XP and 2 free rerolls.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-epochplus2.webp",
+      "icon": "/tft/set19/augments/da-epochplus.webp",
       "nameVi": "Kỷ Nguyên+",
       "descVi": "Ngay lập tức, và khi bắt đầu mỗi giai đoạn, nhận 8 XP và 2 lượt đổi miễn phí.",
       "apiName": "DA_EpochPlus"
@@ -5057,7 +5057,7 @@
       "name": "Espresso",
       "desc": "Gain a Recurve Bow. Your team gains 10% Attack Speed. After 12 seconds of combat, increase this to 30%.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-thatsthatespresso.webp",
       "nameVi": null,
       "descVi": "Nhận 1 Cung Gỗ. Đội của bạn nhận thêm 10% Tốc Độ Đánh. Sau 12 giây giao tranh, tăng lượng này lên 30%.",
       "apiName": "DA_ThatsThatEspresso"
@@ -5066,7 +5066,7 @@
       "name": "Exclusive Customization",
       "desc": "Gain a Lucky Item Chest, a Magnetic Remover and 7 gold.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-exclusivecustomization2.webp",
+      "icon": "/tft/set19/augments/da-exclusivecustomization.webp",
       "nameVi": "Lựa Chọn Độc Quyền",
       "descVi": "Nhận 1 Rương Trang Bị May Mắn, 1 Nam Châm Ma Thuật và 7 vàng.",
       "apiName": "DA_ExclusiveCustomization"
@@ -5075,7 +5075,7 @@
       "name": "FOURcing",
       "desc": "Gain a random 4-cost champion. For each item equipped to that champion, your team gains 100 health.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-18-fourcing2.webp",
+      "icon": "/tft/set19/augments/da-18-fourcing.webp",
       "nameVi": "Ép Bốn",
       "descVi": "Nhận 1 tướng 4 vàng ngẫu nhiên. Với mỗi trang bị được gắn trên tướng đó, đội của bạn nhận 100 máu.",
       "apiName": "DA_18_FOURcing"
@@ -5084,7 +5084,7 @@
       "name": "Fighter Flight II",
       "desc": "Your Fighters and Assassins move faster and gain 18% Attack Speed. These bonuses are doubled while below 50% Health.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-fighterflightii.webp",
       "nameVi": "Phi Đội Đấu Sĩ II",
       "descVi": "Tướng Đấu Sĩ và Sát Thủ của bạn di chuyển nhanh hơn và nhận 18% Tốc Độ Đánh. Các hiệu ứng thưởng này được nhân đôi khi còn dưới 50% Máu.",
       "apiName": "DA_FighterFlightII"
@@ -5093,7 +5093,7 @@
       "name": "Forever Burning Brighter",
       "desc": "Your Ionic Spark champions gain 5% Attack Damage and Ability Power, increased permanently by 1% for every 50 gifts given by fans. Gain an Elise, a Yunara, and an Annie.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-ionicspark19-foreverburningbrighter.webp",
       "nameVi": "Mãi Mãi Cháy Sáng",
       "descVi": "Các tướng Ionic Spark của bạn nhận 5% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật, tăng vĩnh viễn thêm 1% với mỗi 50 món quà từ người hâm mộ. Nhận 1 Elise, 1 Yunara và 1 Annie.",
       "apiName": "DA_IonicSpark19_ForeverBurningBrighter"
@@ -5102,7 +5102,7 @@
       "name": "Frontline Foundation",
       "desc": "Gain a 2-star 1-cost Tank champion and an Emblem that matches their class.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-frontlinefoundation2.webp",
+      "icon": "/tft/set19/augments/da-frontlinefoundation.webp",
       "nameVi": "Củng Cố Tuyến Trước",
       "descVi": "Nhận 1 tướng Đỡ Đòn 1 vàng 2 sao và 1 Ấn phù hợp với hệ của tướng đó.",
       "apiName": "DA_FrontlineFoundation"
@@ -5129,7 +5129,7 @@
       "name": "Gathering Storm",
       "desc": "Your Pentakill champions gain 8 Health permanently every time the Pentakill trait executes an enemy. Gain an Olaf, a Gnar, and a Karthus.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-pentakill19-gatheringstorm.webp",
       "nameVi": "Cuồng Phong Tích Tụ",
       "descVi": "Các tướng Pentakill của bạn nhận vĩnh viễn 8 Máu mỗi khi tộc/hệ Pentakill hành quyết một kẻ địch. Nhận 1 Olaf, 1 Gnar và 1 Karthus.",
       "apiName": "DA_Pentakill19_GatheringStorm"
@@ -5138,7 +5138,7 @@
       "name": "Gilded Steel",
       "desc": "Gain two 5-cost champions. If you field at least one 5-cost champion, your 1 to 4-cost champions gain 8% Durability.K.O. Coliseum Tactician's Crown, 2025",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-gildedsteel2.webp",
+      "icon": "/tft/set19/augments/da-gildedsteel.webp",
       "nameVi": "Thép Mạ Vàng",
       "descVi": "Nhận 2 tướng 5 vàng. Nếu bạn triển khai ít nhất 1 tướng 5 vàng, các tướng từ 1 đến 4 vàng của bạn nhận được 8% Chống Chịu. Tactician’s Crown K.O. Đại Chiến Anh Hùng, 2025",
       "apiName": "DA_GildedSteel"
@@ -5147,7 +5147,7 @@
       "name": "Glass Cannon II",
       "desc": "Allies that start combat in the back row begin combat at 80% Health but gain 25% Damage Amp.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-glasscannon-gold2.webp",
+      "icon": "/tft/set19/augments/da-glasscannon-gold.webp",
       "nameVi": "Lấy Công Bù Thủ II",
       "descVi": "Đồng minh bắt đầu giao tranh ở hàng sau sẽ khởi đầu với 80% Máu nhưng được tăng 25% Khuếch Đại Sát Thương.",
       "apiName": "DA_GlassCannon_Gold"
@@ -5156,7 +5156,7 @@
       "name": "Gold Destiny",
       "desc": "Gain a random Gold Augment and 3 gold.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-golddestiny2.webp",
+      "icon": "/tft/set19/augments/da-golddestiny.webp",
       "nameVi": "Vận Mệnh Vàng",
       "descVi": "Nhận 1 Nâng Cấp Vàng ngẫu nhiên và 3 vàng.",
       "apiName": "DA_GoldDestiny"
@@ -5165,7 +5165,7 @@
       "name": "Gold Destiny+",
       "desc": "Gain a random Gold Augment and 5 gold.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-golddestinyplus2.webp",
+      "icon": "/tft/set19/augments/da-golddestinyplus.webp",
       "nameVi": "Vận Mệnh Vàng+",
       "descVi": "Nhận 1 Nâng Cấp Vàng ngẫu nhiên và 5 vàng.",
       "apiName": "DA_GoldDestinyPlus"
@@ -5174,7 +5174,7 @@
       "name": "Good FOURtune",
       "desc": "Open a shop of 2-star 4-cost champions. You can only buy 1. Gain 16 gold.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-goodfourtune.webp",
       "nameVi": "May Mắn Nhân Bốn",
       "descVi": "Mở một cửa hàng gồm các tướng 4 vàng 2 sao. Bạn chỉ có thể mua 1. Nhận 16 vàng.",
       "apiName": "DA_GoodFOURtune"
@@ -5183,7 +5183,7 @@
       "name": "Group Hug II",
       "desc": "Combat start: Allies grant other adjacent allies 10 Armor and Magic Resist. This effect stacks.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-grouphugii2.webp",
+      "icon": "/tft/set19/augments/da-grouphugii.webp",
       "nameVi": "Ôm Tập Thể II",
       "descVi": "Bắt đầu giao tranh: Đồng minh sẽ tăng cho các đồng minh liền kề khác 10 Giáp và Kháng Phép. Hiệu ứng này có thể cộng dồn.",
       "apiName": "DA_GroupHugII"
@@ -5192,7 +5192,7 @@
       "name": "Hard Bargain",
       "desc": "You cannot choose your Carousel rewards. Gain an additional 6 player health and 8 gold each carousel round.When you do not pick a Carousel Reward, you are given an unpicked champion and the item it carries.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-hardbargain2.webp",
+      "icon": "/tft/set19/augments/da-hardbargain.webp",
       "nameVi": "Thương Vụ Khó Xơi",
       "descVi": "Bạn không thể chọn phần thưởng trong Vòng Đi Chợ. Nhận thêm 6 máu người chơi và 8 vàng mỗi vòng đi chợ. Khi bạn không chọn Phần Thưởng Ở Vòng Đi Chợ, bạn sẽ được trao 1 tướng chưa có người chọn cùng trang bị đi kèm.",
       "apiName": "DA_HardBargain"
@@ -5201,7 +5201,7 @@
       "name": "Healing Orbs II",
       "desc": "When an enemy dies, a nearby ally is healed for 575 Health.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-healingorbsii2.webp",
+      "icon": "/tft/set19/augments/da-healingorbsii.webp",
       "nameVi": "Cầu Hồi Phục II",
       "descVi": "Khi 1 kẻ địch bị hạ gục, 1 đồng minh gần đó sẽ được hồi 575 Máu.",
       "apiName": "DA_HealingOrbsII"
@@ -5210,7 +5210,7 @@
       "name": "Heart of Steel",
       "desc": "Gain a Steadfast Heart. Every 10 seconds of combat its holder survives, Steadfast Heart gains additional 18 permanent max Health.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-heartofsteel2.webp",
+      "icon": "/tft/set19/augments/da-heartofsteel.webp",
       "nameVi": "Trái Tim Sắt Đá",
       "descVi": "Nhận 1 Trái Tim Kiên Định. Mỗi 10 giây mà chủ sở hữu sống sót trong giao tranh, Trái Tim Kiên Định nhận thêm vĩnh viễn 18 Máu tối đa.",
       "apiName": "DA_HeartOfSteel"
@@ -5219,7 +5219,7 @@
       "name": "Heroic Grab Bag",
       "desc": "Gain 2 Lesser Champion Duplicators. Gain 6 gold.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-heroicgrabbag2.webp",
+      "icon": "/tft/set19/augments/da-heroicgrabbag.webp",
       "nameVi": "Túi Đồ Siêu Hùng",
       "descVi": "Nhận 2 Máy Sao Chép Tướng Cỡ Nhỏ. Nhận 6 vàng.",
       "apiName": "DA_HeroicGrabBag"
@@ -5228,7 +5228,7 @@
       "name": "Heroic Grab Bag+",
       "desc": "Gain 2 Lesser Champion Duplicators. Gain 8 gold.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-heroicgrabbagplus2.webp",
+      "icon": "/tft/set19/augments/da-heroicgrabbagplus.webp",
       "nameVi": "Túi Đồ Siêu Hùng+",
       "descVi": "Nhận 2 Máy Sao Chép Tướng Cỡ Nhỏ. Nhận 8 vàng.",
       "apiName": "DA_HeroicGrabBagPlus"
@@ -5237,7 +5237,7 @@
       "name": "Heroic Grab Bag++",
       "desc": "Gain 2 Lesser Champion Duplicators. Gain 14 gold.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-heroicgrabbagplusplus2.webp",
+      "icon": "/tft/set19/augments/da-heroicgrabbagplusplus.webp",
       "nameVi": "Túi Đồ Siêu Hùng++",
       "descVi": "Nhận 2 Máy Sao Chép Tướng Cỡ Nhỏ. Nhận 14 vàng.",
       "apiName": "DA_HeroicGrabBagPlusPlus"
@@ -5246,7 +5246,7 @@
       "name": "High Rolling",
       "desc": "Renegade kills have a chance to drop loot, scaling with Critical Strike Chance. The value of the loot given can also critically strike, granting even more loot. Gain a Qiyana.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-renegade19-highrolling.webp",
       "nameVi": "Đặt Cược Rủi Ro",
       "descVi": "Khi tướng Ngoại Đạo tiêu diệt kẻ địch, có cơ hội rớt ra báu vật, xác suất tăng theo Tỉ Lệ Chí Mạng. Giá trị của báu vật cũng có thể chí mạng, cho ra báu vật còn giá trị hơn. Nhận 1 Qiyana.",
       "apiName": "DA_Renegade19_HighRolling"
@@ -5255,7 +5255,7 @@
       "name": "Hustler",
       "desc": "You no longer gain interest but gain 3 gold at the start of every player combat round. Gain 3 gold now.Interest is extra gold you gain per 10g saved.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-hustler2.webp",
+      "icon": "/tft/set19/augments/da-hustler.webp",
       "nameVi": "Sống Vội",
       "descVi": "Bạn không còn lợi tức, nhưng sẽ nhận 3 vàng khi bắt đầu mỗi vòng giao tranh người chơi. Nhận ngay 3 vàng. Lợi tức là lượng vàng bạn nhận được thêm từ mỗi 10 vàng bạn giữ lại.",
       "apiName": "DA_Hustler"
@@ -5264,7 +5264,7 @@
       "name": "Immortalized in Theater",
       "desc": "The first 3 allies to die each combat become statues. When the statues die, they Captivate adjacent enemies for 4 seconds. Gain a Katarina and a Renata Glasc.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-classical19-combataugment.webp",
       "nameVi": "Lưu Danh Nhà Hát",
       "descVi": "3 đồng minh đầu tiên bị hạ gục trong mỗi giao tranh sẽ hóa thành tượng. Khi các bức tượng bị phá hủy, chúng Mê Hoặc kẻ địch liền kề trong 4 giây. Nhận 1 Katarina và 1 Renata Glasc.",
       "apiName": "DA_Classical19_CombatAugment"
@@ -5273,7 +5273,7 @@
       "name": "Infinity Protection",
       "desc": "Gain 5 gold now. On Stage 3-7, gain an Infinity Force. Infinity Force gives allies in the same row a 15% Health shield.Monsters Attack Championship, 2023",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-infinityprotection2.webp",
+      "icon": "/tft/set19/augments/da-infinityprotection.webp",
       "nameVi": "Bảo Hộ Vô Tận",
       "descVi": "Nhận ngay 5 vàng. Tại Vòng 3-7, nhận 1 Tam Luyện Kiếm. Tam Luyện Kiếm trao cho các đồng minh cùng hàng một lá chắn bằng 15% Máu. Giải Vô Địch Quái Vật Tấn Công, 2023",
       "apiName": "DA_InfinityProtection"
@@ -5282,7 +5282,7 @@
       "name": "Investment Strategy",
       "desc": "Your champions gain 8 permanent max health per interest you earn. Gain 3 gold now.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-investmentstrategyi2.webp",
+      "icon": "/tft/set19/augments/da-investmentstrategyi.webp",
       "nameVi": "Chiến Thuật Đầu Tư",
       "descVi": "Tướng của bạn nhận thêm vĩnh viễn 8 máu tối đa với mỗi vàng lợi tức bạn kiếm được. Nhận ngay 3 vàng.",
       "apiName": "DA_InvestmentStrategyI"
@@ -5291,7 +5291,7 @@
       "name": "It's Me, Baby",
       "desc": "Gain a championship hex in the bottom right corner. The champion in it gains 15% Damage Amp and 15% Attack Speed, and drops 1 gold every 5 takedowns.Lore & Legends Tactician's Crown, 2026",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-itsmebaby2.webp",
+      "icon": "/tft/set19/augments/da-itsmebaby.webp",
       "nameVi": "Là Ta Đây",
       "descVi": "Nhận 1 ô vô địch ở góc dưới bên phải. Tướng bên trong nhận 15% Khuếch Đại Sát Thương và 15% Tốc Độ Đánh, đồng thời rơi ra 1 vàng mỗi 5 lần tham gia hạ gục. Tactician's Crown Truyền Thuyết & Huyền Thoại, 2026",
       "apiName": "DA_ItsMeBaby"
@@ -5300,7 +5300,7 @@
       "name": "Jeweled Lotus",
       "desc": "Your team gains 15% Critical Strike Chance and Precision.Precision: Ability damage can critically strike. Additional Precision grants 10% Critical Strike Damage.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-jeweledlotus-i2.webp",
+      "icon": "/tft/set19/augments/da-jeweledlotus-i.webp",
       "nameVi": "Khảm Bảo Thạch",
       "descVi": "Đội của bạn nhận 15% Tỉ Lệ Chí Mạng và Chuẩn Xác. Chuẩn Xác: Sát thương kỹ năng có thể chí mạng. Chỉ số Chuẩn Xác cộng thêm tăng 10% Sát Thương Chí Mạng.",
       "apiName": "DA_JeweledLotus_I"
@@ -5309,7 +5309,7 @@
       "name": "Knowledge Download II",
       "desc": "Gain 30 XP.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-knowledgedownloadii.webp",
       "nameVi": "Tải Xuống Tri Thức II",
       "descVi": "Nhận 30 XP.",
       "apiName": "DA_GainGold"
@@ -5318,7 +5318,7 @@
       "name": "Late Game Scaling",
       "desc": "Gain 2 XP at the start of player combat rounds. Your 5-cost champions gain 12% Health and 12% Attack Speed.Cyber City Tactician's Crown, 2025",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-lategamescaling2.webp",
+      "icon": "/tft/set19/augments/da-lategamescaling.webp",
       "nameVi": "Thăng Tiến Cuối Trận",
       "descVi": "Nhận 2 XP khi bắt đầu vòng giao tranh người chơi. Các tướng 5 vàng của bạn nhận thêm 12% Máu và 12% Tốc Độ Đánh. Tactician's Crown Thành Phố Công Nghệ, 2025",
       "apiName": "DA_LateGameScaling"
@@ -5327,7 +5327,7 @@
       "name": "Legion Of Threes",
       "desc": "Gain a random Emblem. Your 3-cost champions and all allies equipped with an Emblem gain 150 Health and 12% Attack Speed.Reckoning Championship, 2021",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-legionofthrees2.webp",
+      "icon": "/tft/set19/augments/da-legionofthrees.webp",
       "nameVi": "Quân Đoàn 3 Sao",
       "descVi": "Nhận 1 Ấn ngẫu nhiên. Các tướng 3 vàng của bạn và mọi đồng minh được trang bị Ấn nhận 150 Máu và 12% Tốc Độ Đánh. Giải Vô Địch Ngày Phán Quyết, 2021",
       "apiName": "DA_LegionOfThrees"
@@ -5336,7 +5336,7 @@
       "name": "Lifeguard on Duty",
       "desc": "Gain a Renekton. Your strongest Renekton becomes an Attack Fighter who starts combat sunbathing, diving into action when an ally is in danger.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-renekton19-heroaugment.webp",
       "nameVi": "Cứu Hộ Sẵn Sàng",
       "descVi": "Nhận 1 Renekton. Renekton mạnh nhất của bạn trở thành một Đấu Sĩ Vật Lý, bắt đầu giao tranh bằng cách tắm nắng và sẽ lao vào hành động khi một đồng minh gặp nguy hiểm.",
       "apiName": "DA_Renekton19_HeroAugment"
@@ -5345,7 +5345,7 @@
       "name": "Light up the Sky",
       "desc": "Every 3 seconds, the 3 highest Health enemies take 5% max Health magic damage + 1% for every Ionic Spark champion you have fielded. Gain an Elise, a Yunara, and an Annie.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-ionicspark19-lightupthesky.webp",
       "nameVi": "Thắp Sáng Bầu Trời",
       "descVi": "Sau mỗi 3 giây, 3 kẻ địch có Máu cao nhất chịu sát thương phép bằng 5% Máu tối đa + 1% với mỗi tướng Ionic Spark bạn đang triển khai. Nhận 1 Elise, 1 Yunara và 1 Annie.",
       "apiName": "DA_IonicSpark19_LightUpTheSky"
@@ -5354,7 +5354,7 @@
       "name": "Magic Roll",
       "desc": "Roll 3 dice. Gain rewards based on their total.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-magicroll2.webp",
+      "icon": "/tft/set19/augments/da-magicroll.webp",
       "nameVi": "Xúc Xắc Ma Pháp",
       "descVi": "Đổ 3 xúc xắc. Nhận nhiều loại phần thưởng dựa trên tổng số đã đổ được. {Augment.Variant.MagicRoll.Reward}",
       "apiName": "DA_MagicRoll"
@@ -5363,7 +5363,7 @@
       "name": "Makeshift Armor II",
       "desc": "Champions without items equipped gain 50 Armor and Magic Resist.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-makeshiftarmorii2.webp",
+      "icon": "/tft/set19/augments/da-makeshiftarmorii.webp",
       "nameVi": "Giáp Tự Chế II",
       "descVi": "Các tướng không mang trang bị nhận 50 Giáp và Kháng Phép.",
       "apiName": "DA_MakeshiftArmorII"
@@ -5372,7 +5372,7 @@
       "name": "Max Build",
       "desc": "Gain 10 free Shop rerolls. When you reach level 9, gain 3 free Shop rerolls and a Champion Duplicator.Galaxies Championship, 2020",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-maxbuild2.webp",
+      "icon": "/tft/set19/augments/da-maxbuild.webp",
       "nameVi": "Đội Hình Tối Ưu",
       "descVi": "Nhận 10 lượt đổi Cửa Hàng miễn phí. Khi bạn đạt cấp 9, nhận 3 lượt làm mới Cửa Hàng miễn phí và 1 Máy Sao Chép Tướng. Giải Vô Địch Thiên Hà, 2020",
       "apiName": "DA_MaxBuild"
@@ -5381,7 +5381,7 @@
       "name": "Money Hungry",
       "desc": "Gain 7 gold now, then 7 gold at the start of every stage. Picking up gold makes your Tactician larger.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-moneyhungry-notbroken2.webp",
+      "icon": "/tft/set19/augments/da-moneyhungry-notbroken.webp",
       "nameVi": "Cơn Khát Vàng",
       "descVi": "Nhận 7 vàng ngay lập tức, sau đó nhận thêm 7 vàng vào khởi đầu mỗi giai đoạn. Nhặt vàng sẽ khiến Linh Thú của bạn to hơn.",
       "apiName": "DA_MoneyHungry_NotBroken"
@@ -5390,7 +5390,7 @@
       "name": "Money Hungry+",
       "desc": "Gain 13 gold now, then 7 gold at the start of every stage. Picking up gold makes your Tactician larger.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-moneyhungryplus2.webp",
+      "icon": "/tft/set19/augments/da-moneyhungryplus.webp",
       "nameVi": "Cơn Khát Vàng+",
       "descVi": "Nhận 13 vàng ngay lập tức, sau đó nhận thêm 7 vàng vào khởi đầu mỗi giai đoạn. Nhặt vàng sẽ khiến Linh Thú của bạn to hơn.",
       "apiName": "DA_MoneyHungryPlus"
@@ -5399,7 +5399,7 @@
       "name": "NO SCOUT NO PIVOT",
       "desc": "Champions that fight in player combat cannot be benched or sold. Your champions gain 1% Health, and 1% Attack Damage and Ability Power after player combat.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-noscoutnopivot2.webp",
+      "icon": "/tft/set19/augments/da-noscoutnopivot.webp",
       "nameVi": "NHẮM MẮT CHƠI BỪA",
       "descVi": "Các tướng tham gia giao tranh người chơi không thể được đưa về hàng chờ hoặc bán. Tướng của bạn nhận 1% Máu, 1% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật sau giao tranh người chơi.",
       "apiName": "DA_NoScoutNoPivot"
@@ -5408,7 +5408,7 @@
       "name": "Our Hearts Aligned",
       "desc": "Every time Ionic Spark champions collectively spend 650 Mana, they all gain a 10% max Health Shield for 6 seconds. Gain an Elise, a Yunara, and an Annie.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-ionicspark19-ourheartsaligned.webp",
       "nameVi": "Trái Tim Hòa Nhịp",
       "descVi": "Mỗi khi các tướng Ionic Spark tiêu hao tổng cộng 650 Năng Lượng, họ nhận được Lá Chắn bằng 10% Máu tối đa trong 6 giây. Nhận 1 Elise, 1 Yunara và 1 Annie.",
       "apiName": "DA_IonicSpark19_OurHeartsAligned"
@@ -5417,7 +5417,7 @@
       "name": "Pandora's Items II",
       "desc": "Round start: items on your bench are randomized.Gain 2 random components and 1 gold.",
       "rarity": 2,
-      "icon": "/tft/augments/tft9-augment-pandorasitems2.png",
+      "icon": "/tft/set19/augments/da-pandorasitemsiiminus.webp",
       "nameVi": "Trang Bị Pandora II",
       "descVi": "Bắt đầu vòng đấu: Các trang bị trên hàng chờ được đánh tráo ngẫu nhiên. Nhận 2 trang bị thành phần ngẫu nhiên và 1 vàng.",
       "apiName": "DA_PandorasItemsIIMinus"
@@ -5426,7 +5426,7 @@
       "name": "Pandora's Items II+",
       "desc": "Round start: items on your bench are randomized.Gain 2 random components and 4 gold.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-pandorasitemsiiplus.webp",
       "nameVi": "Trang Bị Pandora II+",
       "descVi": "Bắt đầu vòng đấu: Các trang bị trên hàng chờ được đánh tráo ngẫu nhiên. Nhận 2 trang bị thành phần ngẫu nhiên và 4 vàng.",
       "apiName": "DA_PandorasItemsIIPlus"
@@ -5435,7 +5435,7 @@
       "name": "Pandora's Items II++",
       "desc": "Round start: items on your bench are randomized.Gain 2 random components and 7 gold.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-pandorasitemsiiplusplus.webp",
       "nameVi": "Trang Bị Pandora II++",
       "descVi": "Bắt đầu vòng đấu: Các trang bị trên hàng chờ được đánh tráo ngẫu nhiên. Nhận 2 trang bị thành phần ngẫu nhiên và 7 vàng.",
       "apiName": "DA_PandorasItemsIIPlusPlus"
@@ -5444,7 +5444,7 @@
       "name": "Patient Study",
       "desc": "After player combat, gain 2 XP if you won or 3 XP if you lost.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-patientstudy2.webp",
+      "icon": "/tft/set19/augments/da-patientstudy.webp",
       "nameVi": "Kiên Nhẫn Học Tập",
       "descVi": "Sau giao tranh người chơi, nhận thêm 2 XP nếu bạn thắng hoặc 3 XP nếu bạn thua.",
       "apiName": "DA_PatientStudy"
@@ -5453,7 +5453,7 @@
       "name": "Pilfer",
       "desc": "Each round, gain a 1-star copy of the first champion you killed last combat. The first time you gain 21 gold worth of champions in this way, gain a Thief's Gloves.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-pilfer2.webp",
+      "icon": "/tft/set19/augments/da-pilfer.webp",
       "nameVi": "Ăn Trộm",
       "descVi": "Mỗi vòng đấu, nhận 1 bản sao 1 sao của tướng đầu tiên bạn tiêu diệt ở vòng giao tranh trước. Lần đầu tiên bạn nhận được số lượng tướng trị giá 21 vàng theo cách này, nhận 1 Găng Đạo Tặc.",
       "apiName": "DA_Pilfer"
@@ -5462,7 +5462,7 @@
       "name": "Piñata",
       "desc": "Gain a Training Dummy with 3 Giant's Belts. Your training dummies drop 1 gold for every 700 damage they take.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-pinata.webp",
       "nameVi": null,
       "descVi": "Nhận 1 Hình Nhân mang 3 Đai Khổng Lồ. Các hình nhân của bạn sẽ rơi ra 1 vàng với mỗi 700 sát thương gánh chịu.",
       "apiName": "DA_Pinata"
@@ -5471,7 +5471,7 @@
       "name": "Plot Armor",
       "desc": "Your team gains 10 Armor and Magic Resist. After falling below 50% Health, increase this to 40 for the rest of combat.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-plotarmor2.webp",
+      "icon": "/tft/set19/augments/da-plotarmor.webp",
       "nameVi": "Hào Quang Nhân Vật Chính",
       "descVi": "Đội của bạn nhận 10 Giáp và Kháng Phép. Sau khi còn dưới 50% Máu, tăng hiệu ứng này lên thành 40 cho đến hết giao tranh.",
       "apiName": "DA_PlotArmor"
@@ -5480,7 +5480,7 @@
       "name": "Portable Forge",
       "desc": "Choose 1 of 4 Artifacts. Artifacts are more powerful items with a unique effect.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-portableforge2.webp",
+      "icon": "/tft/set19/augments/da-portableforge.webp",
       "nameVi": "Lò Rèn Thần Thoại",
       "descVi": "Chọn 1 trong 4 Tạo Tác. Tạo Tác là những trang bị mạnh mẽ hơn với hiệu ứng đặc biệt.",
       "apiName": "DA_PortableForge"
@@ -5489,7 +5489,7 @@
       "name": "Promised Protection",
       "desc": "Gain a Protector's Vow. Protector's Vow grants its holder 20% additional Mana from all sources and 175 max Health.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-promisedprotection2.webp",
+      "icon": "/tft/set19/augments/da-promisedprotection.webp",
       "nameVi": "Thệ Ước Bảo Hộ",
       "descVi": "Nhận 1 Lời Thề Hộ Vệ. Lời Thề Hộ Vệ cho chủ sở hữu thêm 20% Năng Lượng từ mọi nguồn và 175 Máu tối đa.",
       "apiName": "DA_PromisedProtection"
@@ -5498,7 +5498,7 @@
       "name": "Randuin's Omen",
       "desc": "Gain a Randuin's Omen, an item which grants 33 Armor and Magic Resist to the holder and allies within 1 hex.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-randuinsomenaugment.webp",
       "nameVi": "Khiên Băng Randuin",
       "descVi": "Nhận 1 Khiên Băng Randuin, trang bị trao 33 Giáp & Kháng Phép cho chủ sở hữu và đồng minh trong phạm vi 1 ô.",
       "apiName": "DA_RanduinsOmenAugment"
@@ -5507,7 +5507,7 @@
       "name": "Rare Collection",
       "desc": "Your team gains 40 Health and 3% Attack Speed per unique unlockable champion fielded.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-rarecollection.webp",
       "nameVi": "Bộ Sưu Tập Hiếm",
       "descVi": "Đội của bạn nhận 40 Máu và 3% Tốc Độ Đánh với mỗi tướng có thể mở khóa khác nhau được triển khai.",
       "apiName": "DA_19_RareCollection"
@@ -5516,7 +5516,7 @@
       "name": "Replication",
       "desc": "Choose 1 of 3 components. For the next 2 rounds, gain a copy of that component.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-replication2.webp",
+      "icon": "/tft/set19/augments/da-replication.webp",
       "nameVi": "Nhân Bản",
       "descVi": "Chọn 1 trong 3 trang bị thành phần. Trong 2 vòng đấu tiếp theo, nhận 1 bản sao của trang bị thành phần đó.",
       "apiName": "DA_Replication"
@@ -5525,7 +5525,7 @@
       "name": "Reunion Show II",
       "desc": "Gain 16 gold of champions that all share a trait.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-reunionshowii.webp",
       "nameVi": "Chương Trình Đoàn Tụ II",
       "descVi": "Nhận các tướng có tổng giá trị 16 vàng cùng chung 1 tộc/hệ.",
       "apiName": "DA_ReunionShowII"
@@ -5534,7 +5534,7 @@
       "name": "Rock All Nite",
       "desc": "Rock champions gain 10% Attack Damage and Ability Power. Every 2 seconds the Infernal Idol lives, they gain 1% more. Gain a Varus, an Olaf, and a Camille.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-demonvision19-rockallnite.webp",
       "nameVi": "Rock Xuyên Màn Đêm",
       "descVi": "Các tướng Rock nhận 10% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật. Mỗi 2 giây Thần Tượng Hỏa Ngục tồn tại, họ nhận thêm 1%. Nhận 1 Varus, 1 Olaf và 1 Camille.",
       "apiName": "DA_DemonVision19_RockAllNite"
@@ -5543,7 +5543,7 @@
       "name": "Running Wild",
       "desc": "At Combat Start, your 2 strongest K/DA champions without 3 items get a temporary recommended item and 30 Health. Gain a Neeko and a Lillia.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-kda19-runningwild.webp",
       "nameVi": "Tả Xung Hữu Đột",
       "descVi": "Khi Bắt Đầu Giao Tranh, 2 tướng K/DA mạnh nhất không có 3 trang bị của bạn sẽ nhận một trang bị khuyên dùng tạm thời và 30 Máu. Nhận 1 Neeko và 1 Lillia.",
       "apiName": "DA_KDA19_RunningWild"
@@ -5552,7 +5552,7 @@
       "name": "Sacrificial Dummy",
       "desc": "Gain a Training Dummy with 60% Durability. While it lives, all damage your champions would take is redirected to the dummy.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-omelas.webp",
       "nameVi": "Hình Nhân Hiến Tế",
       "descVi": "Nhận 1 Hình Nhân với 60% Chống Chịu. Khi nó còn sống, mọi sát thương các tướng của bạn phải gánh chịu sẽ được chuyển hướng sang hình nhân.",
       "apiName": "DA_Omelas"
@@ -5561,7 +5561,7 @@
       "name": "Salvage Bin",
       "desc": "Gain 1 random completed item now, and 1 component after 8 player combats. Selling champions breaks completed items into components (excluding Tactician's items and Emblems).",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-salvagebin2.webp",
+      "icon": "/tft/set19/augments/da-salvagebin.webp",
       "nameVi": "Nhà Máy Tái Chế",
       "descVi": "Nhận 1 trang bị hoàn chỉnh ngẫu nhiên ngay lập tức, và 1 trang bị thành phần sau 8 vòng giao tranh người chơi. Bán tướng sẽ tách trang bị hoàn chỉnh của tướng đó ra thành trang bị thành phần (ngoại trừ các trang bị Chiến Thuật và Ấn).",
       "apiName": "DA_SalvageBin"
@@ -5570,7 +5570,7 @@
       "name": "Salvage Bin+",
       "desc": "Gain 1 random completed item now, and 1 component after 4 player combats. Selling champions breaks completed items into components (excluding Tactician's items and Emblems).",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-salvagebinplus2.webp",
+      "icon": "/tft/set19/augments/da-salvagebinplus.webp",
       "nameVi": "Nhà Máy Tái Chế+",
       "descVi": "Nhận 1 trang bị hoàn chỉnh ngẫu nhiên ngay lập tức, và 1 trang bị thành phần sau 4 vòng giao tranh người chơi. Bán tướng sẽ tách trang bị hoàn chỉnh của tướng đó ra thành trang bị thành phần (ngoại trừ các trang bị Chiến Thuật và Ấn).",
       "apiName": "DA_SalvageBinPlus"
@@ -5579,7 +5579,7 @@
       "name": "Seraphim's Staff",
       "desc": "Gain an Archangel's Staff. Archangel's Staff grants 2 additional Mana Regen if its holder has 110% or more Ability Power.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-seraphimsstaff2.webp",
+      "icon": "/tft/set19/augments/da-seraphimsstaff.webp",
       "nameVi": "Trượng Đại Thiên Sứ",
       "descVi": "Nhận 1 Quyền Trượng Thiên Thần. Quyền Trượng Thiên Thần tăng thêm 2 Hồi Phục Năng Lượng nếu chủ sở hữu có 110% Sức Mạnh Phép Thuật trở lên.",
       "apiName": "DA_SeraphimsStaff"
@@ -5588,7 +5588,7 @@
       "name": "Slammin'",
       "desc": "Gain 3 gold. After each player combat, if there are no items on your bench (other than consumables), gain 2 XP.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-slammin2.webp",
+      "icon": "/tft/set19/augments/da-slammin.webp",
       "nameVi": "Hạ Đo Ván",
       "descVi": "Nhận 3 vàng. Sau mỗi giao tranh người chơi, nếu không có trang bị nào của bạn nằm ở hàng chờ (ngoài các trang bị tiêu thụ), nhận 2 XP.",
       "apiName": "DA_Slammin"
@@ -5597,7 +5597,7 @@
       "name": "Slammin'+",
       "desc": "Gain 4 gold and 10 XP now. After each player combat, if there are no items on your bench (other than consumables), gain 2 XP.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-slamminplus2.webp",
+      "icon": "/tft/set19/augments/da-slamminplus.webp",
       "nameVi": "Hạ Đo Ván+",
       "descVi": "Nhận ngay 4 vàng và 10 XP. Sau mỗi giao tranh người chơi, nếu không có trang bị nào của bạn nằm ở hàng chờ (ngoài các trang bị tiêu thụ), nhận 2 XP.",
       "apiName": "DA_SlamminPlus"
@@ -5606,7 +5606,7 @@
       "name": "Small Squad",
       "desc": "When you field 3 or fewer Heartsteel champions, increase their bonuses by 125%. Gain a Sett and an Ezreal.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-augment19-heartsteel-smallsquad.webp",
       "nameVi": "Biệt Đội Nhỏ",
       "descVi": "Khi triển khai ít hơn 3 tướng Heartsteel, tăng các chỉ số cộng thêm của họ thêm 125%. Nhận 1 Sett và 1 Ezreal.",
       "apiName": "DA_Augment19_Heartsteel_SmallSquad"
@@ -5615,7 +5615,7 @@
       "name": "Solo Leveling",
       "desc": "For the next 5 combats, your team size is 1, but the champion you field has massively increased stats. Gain 1 XP for every kill they get. Afterwards, gain 2 item components.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-sololeveling2.webp",
+      "icon": "/tft/set19/augments/da-sololeveling.webp",
       "nameVi": "Tôi Thăng Cấp Một Mình",
       "descVi": "Trong 5 giao tranh tiếp theo, bạn chỉ được triển khai 1 tướng, nhưng tướng đó sẽ được tăng mạnh chỉ số. Nhận 1 XP với mỗi mạng hạ gục tướng đó đạt được. Sau đó, nhận 2 trang bị thành phần.",
       "apiName": "DA_SoloLeveling"
@@ -5624,7 +5624,7 @@
       "name": "Solo Plate",
       "desc": "Gain a Gargoyle Stoneplate. Allies holding Gargoyle Stoneplate gain 17% max Health if they start combat alone in their row.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-soloplate2.webp",
+      "icon": "/tft/set19/augments/da-soloplate.webp",
       "nameVi": "Khiên Đơn Đấu",
       "descVi": "Nhận 1 Thú Tượng Thạch Giáp. Các đồng minh mang Thú Tượng Thạch Giáp nhận 17% Máu tối đa nếu họ đứng một mình một hàng khi bắt đầu giao tranh.",
       "apiName": "DA_SoloPlate"
@@ -5633,7 +5633,7 @@
       "name": "Speedy Double Kill",
       "desc": "Gain a Guinsoo's Rageblade. When 2 players are eliminated, gain 40 gold.Fates Championship, 2021",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-speedydoublekill2.webp",
+      "icon": "/tft/set19/augments/da-speedydoublekill.webp",
       "nameVi": "Song Sát Tốc Hành",
       "descVi": "Nhận 1 Cuồng Đao Guinsoo. Sau khi 2 người chơi đã bị loại, nhận 40 vàng. Giải Vô Địch Định Mệnh, 2021",
       "apiName": "DA_SpeedyDoubleKill"
@@ -5642,7 +5642,7 @@
       "name": "Spirit Of Redemption",
       "desc": "Gain a Spirit Visage. Every 5 seconds, Spirit Visage heals allies within 1 hex for 8% of their missing Health.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-spiritofredemption2.webp",
+      "icon": "/tft/set19/augments/da-spiritofredemption.webp",
       "nameVi": "Linh Hồn Chuộc Tội",
       "descVi": "Nhận 1 Giáp Tâm Linh. Mỗi 5 giây, Giáp Tâm Linh hồi lại cho các đồng minh trong phạm vi 1 ô 8% Máu đã mất của họ.",
       "apiName": "DA_SpiritOfRedemption"
@@ -5651,7 +5651,7 @@
       "name": "Spreading Roots",
       "desc": "Gain a random Emblems. After 3 combats, gain another.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-spreadingroots2.webp",
+      "icon": "/tft/set19/augments/da-spreadingroots.webp",
       "nameVi": "Cắm Rễ Phân Tán",
       "descVi": "Nhận 1 Ấn ngẫu nhiên. Sau 3 giao tranh, nhận thêm 1 Ấn nữa.",
       "apiName": "DA_SpreadingRoots"
@@ -5660,7 +5660,7 @@
       "name": "Spreading Roots+",
       "desc": "Gain 2 random Emblems and 2 gold.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-spreadingrootsplus2.webp",
+      "icon": "/tft/set19/augments/da-spreadingrootsplus.webp",
       "nameVi": "Cắm Rễ Phân Tán+",
       "descVi": "Nhận 2 Ấn ngẫu nhiên và 2 vàng.",
       "apiName": "DA_SpreadingRootsPlus"
@@ -5669,7 +5669,7 @@
       "name": "Staffsmith II",
       "desc": "Gain 1 random completed item that builds from Needlessly Large Rod now and another in 1 round.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-staffsmith2.webp",
+      "icon": "/tft/set19/augments/da-staffsmith.webp",
       "nameVi": "Thợ Rèn Gậy II",
       "descVi": "Nhận 1 trang bị hoàn chỉnh ngẫu nhiên được ghép từ Gậy Quá Khổ ngay lập tức và sau 1 vòng đấu.",
       "apiName": "DA_Staffsmith"
@@ -5678,7 +5678,7 @@
       "name": "Stakeholder Management",
       "desc": "Gain 2 additional Manager hexes. Managers placed in Manager hexes gain 10% max Health and an additional 50% of hex bonuses. In 4 rounds gain a Leona and 2 Prodigy champions.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-augment19-manager-stakeholdermeeting.webp",
       "nameVi": "Quản Lý Cổ Đông",
       "descVi": "Nhận thêm 2 ô Quản Lý. Tướng Quản Lý đặt ở ô Quản Lý nhận thêm 10% Máu tối đa và thêm 50% hiệu ứng thưởng từ ô. Sau 4 vòng đấu, nhận 1 Leona và 2 tướng Phi Thường.",
       "apiName": "DA_Augment19_Manager_StakeholderMeeting"
@@ -5687,7 +5687,7 @@
       "name": "Stakeholder Management+",
       "desc": "Gain 2 additional Manager hexes. Managers placed in Manager hexes gain 10% max Health and an additional 50% of hex bonuses. Gain a Leona and 2 Prodigy champions.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-augment19-manager-stakeholdermeetinglate.webp",
       "nameVi": "Quản Lý Cổ Đông+",
       "descVi": "Nhận thêm 2 ô Quản Lý. Tướng Quản Lý đặt ở ô Quản Lý nhận thêm 10% Máu tối đa và thêm 50% hiệu ứng thưởng từ ô. Nhận 1 Leona và 2 tướng Phi Thường.",
       "apiName": "DA_Augment19_Manager_StakeholderMeetingLate"
@@ -5696,7 +5696,7 @@
       "name": "Star Power",
       "desc": "When you 2-star a K/DA champion, gain a free K/DA champion. Gain a Lillia and a Neeko.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-kda19-starpower.webp",
       "nameVi": "Sức Mạnh Siêu Sao",
       "descVi": "Khi bạn nâng 1 tướng K/DA lên 2 sao, nhận miễn phí 1 tướng K/DA. Nhận 1 Lillia và 1 Neeko.",
       "apiName": "DA_KDA19_StarPower"
@@ -5705,7 +5705,7 @@
       "name": "Stats On Stats II",
       "desc": "Now and after every 5 rounds, gain 3 stat boosting consumables.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-statsonstatsii.webp",
       "nameVi": "Bội Thu Chỉ Số II",
       "descVi": "Ngay lập tức và sau mỗi 5 vòng, nhận 3 vật phẩm tiêu thụ tăng chỉ số.",
       "apiName": "DA_StatsOnStatsII"
@@ -5714,7 +5714,7 @@
       "name": "Strange Duet II",
       "desc": "Allies that start combat isolated in pairs gain 5% Durability and 8% Damage Amp.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-strangeduetii.webp",
       "nameVi": "Song Ca Kỳ Lạ II",
       "descVi": "Đồng minh bắt đầu giao tranh tách biệt theo cặp nhận 5% Chống Chịu và 8% Khuếch Đại Sát Thương.",
       "apiName": "DA_DangerousDuetII"
@@ -5723,7 +5723,7 @@
       "name": "Submit to the Pit",
       "desc": "Your and your opponent’s front 2 rows are The Pit. Allies gain 3% Attack Damage and Ability Power for every second they are in The Pit.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-submittothepit.webp",
       "nameVi": "Quy Phục Đấu Trường",
       "descVi": "2 hàng đầu của bạn và đối thủ là Đấu Trường. Đồng minh nhận 3% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật cho mỗi giây họ ở trong Đấu Trường.",
       "apiName": "DA_SubmitToThePit"
@@ -5732,7 +5732,7 @@
       "name": "Swordsmith II",
       "desc": "Gain 1 random completed item that builds from B.F. Sword now and another in 1 round.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-swordsmith2.webp",
+      "icon": "/tft/set19/augments/da-swordsmith.webp",
       "nameVi": "Thợ Rèn Kiếm II",
       "descVi": "Nhận 1 trang bị hoàn chỉnh ngẫu nhiên được ghép từ Kiếm B.F. ngay lập tức và sau 1 vòng đấu.",
       "apiName": "DA_Swordsmith"
@@ -5741,7 +5741,7 @@
       "name": "The Drop II",
       "desc": "After 12 seconds of combat, your team heals 16% max Health and enemies take 12% max Health true damage.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-thedropgold.webp",
       "nameVi": "Cực Bốc II",
       "descVi": "Sau 12 giây giao tranh, đội của bạn hồi máu bằng 16% Máu tối đa và kẻ địch chịu sát thương chuẩn bằng 12% Máu tối đa.",
       "apiName": "DA_TheDropGold"
@@ -5750,7 +5750,7 @@
       "name": "The Golden Dragon",
       "desc": "Gain a Mogul's Mail. Champions holding Mogul's Mail take up +1 team slot but gain 600 Health and 15% Durability.Mogul's Mail gives gold as well as combat power.Dragonlands Championship, 2022",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-thegoldendragon2.webp",
+      "icon": "/tft/set19/augments/da-thegoldendragon.webp",
       "nameVi": "Kim Long",
       "descVi": "Nhận 1 Giáp Đại Hãn. Tướng sở hữu Giáp Đại Hãn chiếm +1 vị trí trong đội hình nhưng nhận thêm 600 Máu và 15% Chống Chịu. Giáp Đại Hãn này mang lại vàng và tăng sức mạnh chiến đấu. Giải Vô Địch Thế Giới Rồng, 2022",
       "apiName": "DA_TheGoldenDragon"
@@ -5759,7 +5759,7 @@
       "name": "Tibbers! I Can't See the Stage",
       "desc": "Gain an Annie and unlock Tibbers. Your strongest Annie becomes a Magic Caster that leaps onto your strongest Tibbers at the start of combat.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-annie19-heroaugment.webp",
       "nameVi": "Tibbers! Tôi Không Thể Nhìn Thấy Sân Khấu",
       "descVi": "Nhận 1 Annie và mở khóa Tibbers. Annie mạnh nhất của bạn trở thành một Thuật Sư Phép và sẽ nhảy lên Tibbers mạnh nhất của bạn khi bắt đầu giao tranh.",
       "apiName": "DA_Annie19_HeroAugment"
@@ -5768,7 +5768,7 @@
       "name": "Time Skip",
       "desc": "Disable your Shop for the next 3 rounds. Then gain 32 XP.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-timeskip2.webp",
+      "icon": "/tft/set19/augments/da-timeskip.webp",
       "nameVi": "Vượt Thời Gian",
       "descVi": "Vô hiệu hóa cửa hàng của bạn trong 3 vòng tiếp theo. Sau đó nhận 32 XP.",
       "apiName": "DA_TimeSkip"
@@ -5777,7 +5777,7 @@
       "name": "Tons of Stats!",
       "desc": "Your team gains 44 Health, 4% Attack Damage, 4% Ability Power, 4 Armor, 4 Magic Resist, 4% Attack Speed, and 4 Mana.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-tonsofstatsi2.webp",
+      "icon": "/tft/set19/augments/da-tonsofstatsi.webp",
       "nameVi": "Cộng Mệt Nghỉ!",
       "descVi": "Đội của bạn nhận thêm 44 Máu, 4% Sức Mạnh Công Kích, 4% Sức Mạnh Phép Thuật, 4 Giáp, 4 Kháng Phép, 4% Tốc Độ Đánh và 4 Năng Lượng.",
       "apiName": "DA_TonsOfStatsI"
@@ -5786,7 +5786,7 @@
       "name": "Trade Sector",
       "desc": "Gain a Shop reroll every round. Gain 2 gold.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-tradesector2.webp",
+      "icon": "/tft/set19/augments/da-tradesector.webp",
       "nameVi": "Khu Giao Dịch",
       "descVi": "Nhận 1 lượt đổi Cửa Hàng mỗi vòng đấu. Nhận 2 vàng.",
       "apiName": "DA_TradeSector"
@@ -5795,7 +5795,7 @@
       "name": "Trade Sector+",
       "desc": "Gain a Shop reroll every round. Gain 8 gold.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-tradesectorplus2.webp",
+      "icon": "/tft/set19/augments/da-tradesectorplus.webp",
       "nameVi": "Khu Giao Dịch+",
       "descVi": "Nhận 1 lượt đổi Cửa Hàng mỗi vòng đấu. Nhận 8 vàng.",
       "apiName": "DA_TradeSectorPlus"
@@ -5804,7 +5804,7 @@
       "name": "U.R.F",
       "desc": "Gain a Spatula. Spatula and Frying Pan items gain 20% Attack Speed and 3 Mana Regen.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-urf2.webp",
+      "icon": "/tft/set19/augments/da-urf.webp",
       "nameVi": "U.R.F.",
       "descVi": "Nhận 1 Xẻng Vàng. Xẻng Vàng và Chảo Vàng nhận thêm 20% Tốc Độ Đánh và 3 Hồi Năng Lượng.",
       "apiName": "DA_URF"
@@ -5813,7 +5813,7 @@
       "name": "Verticality II",
       "desc": "Champions gain 2% Attack Damage, 2% Ability Power, 2 Armor, and 2 Magic Resist for each ally that shares a trait with them.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-verticalityii2.webp",
+      "icon": "/tft/set19/augments/da-verticalityii.webp",
       "nameVi": "Chỉ Một Con Đường II",
       "descVi": "Các Tướng nhận được 2% Sức Mạnh Công Kích, 2% Sức Mạnh Phép Thuật, 2 Giáp và 2 Kháng Phép cho mỗi đồng minh có cùng tộc/hệ với họ.",
       "apiName": "DA_VerticalityII"
@@ -5822,7 +5822,7 @@
       "name": "Warpath",
       "desc": "Gain a 2-star 2-cost champion. After dealing 80 player damage, gain a chest of high cost champions and items.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-warpath2.webp",
+      "icon": "/tft/set19/augments/da-warpath.webp",
       "nameVi": "Đường Ra Trận",
       "descVi": "Nhận 1 tướng 2 vàng 2 sao. Sau khi gây 80 sát thương lên người chơi, nhận 1 rương chứa các trang bị và tướng bậc cao.",
       "apiName": "DA_Warpath"
@@ -5831,7 +5831,7 @@
       "name": "Weight The Worth",
       "desc": "The first time you 3-star a champion, gain a copy of them each round for the rest of the game. 3-starring the same champion again grants additional copies. Gain a Lesser Champion Duplicator.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-18-weighttheworth2.webp",
+      "icon": "/tft/set19/augments/da-18-weighttheworth.webp",
       "nameVi": "Xứng Đáng Chờ Đợi",
       "descVi": "Lần đầu tiên bạn nâng một tướng lên 3 sao, nhận 1 bản sao của tướng đó mỗi vòng đấu cho đến hết trận. Nâng tướng đó lên 3 sao lần nữa sẽ nhận thêm bản sao. Nhận 1 Máy Sao Chép Tướng Cỡ Nhỏ.",
       "apiName": "DA_18_WeightTheWorth"
@@ -5840,7 +5840,7 @@
       "name": "Worth the Wait",
       "desc": "Gain a random 1-cost champion. Gain another copy of them at the start of each round for the rest of the game.",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-worththewait2.webp",
+      "icon": "/tft/set19/augments/da-worththewait.webp",
       "nameVi": "Chờ Đợi Xứng Đáng",
       "descVi": "Nhận 1 tướng 1 vàng ngẫu nhiên. Nhận 1 bản sao nữa của tướng đó khi bắt đầu mỗi vòng đấu cho đến hết trận.",
       "apiName": "DA_WorththeWait"
@@ -5849,7 +5849,7 @@
       "name": "Woven Magic",
       "desc": "Gain a random item component. Every 2200 Mana spent by your champions, grants an additional component (max: 3).",
       "rarity": 2,
-      "icon": "/tft/set19/augments/da-wovenmagic2.webp",
+      "icon": "/tft/set19/augments/da-wovenmagic.webp",
       "nameVi": "Ma Thuật Đan Kết",
       "descVi": "Nhận 1 trang bị thành phần ngẫu nhiên. Mỗi 2200 Năng Lượng tướng của bạn tiêu hao sẽ trao thêm 1 trang bị thành phần (tối đa: /3).",
       "apiName": "DA_WovenMagic"
@@ -5858,7 +5858,7 @@
       "name": "Zeke's Herald",
       "desc": "Gain a Zeke's Herald, an item which grants 33% Attack Speed to the holder and allies within 2 hexes in the same row.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-zekesheraldaugment.webp",
       "nameVi": "Tụ Bão Zeke",
       "descVi": "Nhận 1 Tụ Bão Zeke, trang bị cho chủ sở hữu và các đồng minh trong phạm vi 2 ô cùng hàng 33% Tốc Độ Đánh.",
       "apiName": "DA_ZekesHeraldAugment"
@@ -5867,7 +5867,7 @@
       "name": "Zz'Rot Portal",
       "desc": "Gain a Zz'Rot Portal, an item which summons a large Voidspawn.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-zzrotaugment.webp",
       "nameVi": "Thông Đạo Zz'rot",
       "descVi": "Nhận 1 Thông Đạo Zz'rot, một trang bị triệu hồi 1 Bọ Hư Không lớn.",
       "apiName": "DA_ZZRotAugment"
@@ -5876,7 +5876,7 @@
       "name": "reroll.exe",
       "desc": "At the start of every stage, including this one, gain 2 free rerolls, plus 1 for every 250 Hyperpop Hype you have. Gain a 2-star Ziggs.",
       "rarity": 2,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-glitterbomb19-rerollexe.webp",
       "nameVi": null,
       "descVi": "Khi bắt đầu mỗi giai đoạn, bao gồm cả giai đoạn này, nhận 2 lượt đổi miễn phí, cộng thêm 1 cho mỗi 250 Hyperpop Phấn Khích bạn có. Nhận 1 Ziggs 2 sao.",
       "apiName": "DA_Glitterbomb19_RerollExe"
@@ -5885,7 +5885,7 @@
       "name": "Arcanist Circlet",
       "desc": "Gain an Arcanist Emblem, a Tear of the Goddess, and a Swain.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-arcanistcirclet.webp",
       "nameVi": "Vòng Tròn Pháp Sư",
       "descVi": "Nhận 1 Ấn Pháp Sư, 1 Nước Mắt Nữ Thần và 1 Swain.",
       "apiName": "DA_19_ArcanistCirclet"
@@ -5894,7 +5894,7 @@
       "name": "Arcanist Crown",
       "desc": "Gain an Arcanist Emblem, a Jeweled Gauntlet, and a Swain.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-arcanistcrown.webp",
       "nameVi": "Vương Miện Pháp Sư",
       "descVi": "Nhận 1 Ấn Pháp Sư, 1 Găng Bảo Thạch và 1 Swain.",
       "apiName": "DA_19_ArcanistCrown"
@@ -5903,7 +5903,7 @@
       "name": "Band of Thieves II",
       "desc": "Gain 2 Thief's Gloves. After 5 player combats, gain another.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-bandofthievesii3.webp",
+      "icon": "/tft/set19/augments/da-bandofthievesii.webp",
       "nameVi": "Băng Trộm II",
       "descVi": "Nhận 2 Găng Đạo Tặc. Sau 5 giao tranh người chơi, nhận thêm 1 Găng Đạo Tặc.",
       "apiName": "DA_BandOfThievesII"
@@ -5912,7 +5912,7 @@
       "name": "Band of Thieves II+",
       "desc": "Gain 2 Thief's Gloves. After 5 player combats, gain another.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-bandofthievesiiplus3.webp",
+      "icon": "/tft/set19/augments/da-bandofthievesiiplus.webp",
       "nameVi": "Băng Trộm II+",
       "descVi": "Nhận 2 Găng Đạo Tặc. Sau 5 giao tranh người chơi, nhận thêm 1 Găng Đạo Tặc.",
       "apiName": "DA_BandOfThievesIIPlus"
@@ -5921,7 +5921,7 @@
       "name": "Band of Thieves II++",
       "desc": "Gain 2 Thief's Gloves. After 3 player combats, gain another.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-bandofthievesiiplusplus3.webp",
+      "icon": "/tft/set19/augments/da-bandofthievesiiplusplus.webp",
       "nameVi": "Băng Trộm II++",
       "descVi": "Nhận 2 Găng Đạo Tặc. Sau 3 giao tranh người chơi, nhận thêm 1 Găng Đạo Tặc.",
       "apiName": "DA_BandOfThievesIIPlusPlus"
@@ -5930,7 +5930,7 @@
       "name": "Baron's Lair",
       "desc": "Gain a random Tank item. After 8 seconds of combat, your team gains 4% bonus Attack Damage and Ability Power every second for the rest of combat.TFT Paris Open, 2025",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-baronslair3.webp",
+      "icon": "/tft/set19/augments/da-baronslair.webp",
       "nameVi": "Hang Ổ Baron",
       "descVi": "Nhận 1 trang bị Đỡ Đòn ngẫu nhiên. Sau 8 giây giao tranh, đội của bạn nhận thêm 4% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật mỗi giây cho đến hết giao tranh. TFT Paris Open, 2025",
       "apiName": "DA_BaronsLair"
@@ -5939,7 +5939,7 @@
       "name": "Beach Pop Circlet",
       "desc": "Gain a Beach Pop Emblem, a Sparring Gloves, and a Syndra.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-oceansongcirclet.webp",
       "nameVi": "Vòng Tròn Beach Pop",
       "descVi": "Nhận 1 Ấn Beach Pop, 1 Găng Đấu Tập và 1 Syndra.",
       "apiName": "DA_19_OceanSongCirclet"
@@ -5948,7 +5948,7 @@
       "name": "Beach Pop Crown",
       "desc": "Gain a Beach Pop Emblem, a Blue Buff, and a Syndra.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-oceansongcrown.webp",
       "nameVi": "Vương Miện Beach Pop",
       "descVi": "Nhận 1 Ấn Beach Pop, 1 Bùa Xanh và 1 Syndra.",
       "apiName": "DA_19_OceanSongCrown"
@@ -5957,7 +5957,7 @@
       "name": "Belt Overflow",
       "desc": "Gain 4 Giant's Belts. Your Giant's Belts grant +85 bonus Health.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-beltoverflow3.webp",
+      "icon": "/tft/set19/augments/da-beltoverflow.webp",
       "nameVi": "Đam Mê Đai Lưng",
       "descVi": "Nhận 4 Đai Khổng Lồ. Đai Khổng Lồ của bạn cho thêm +85 Máu.",
       "apiName": "DA_BeltOverflow"
@@ -5966,7 +5966,7 @@
       "name": "Birthday Present",
       "desc": "Gain a 2-star champion and 1 gold each time you level up. The champion's cost tier is your level minus 4 (max: 5-cost).",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-birthdaypresent3.webp",
+      "icon": "/tft/set19/augments/da-birthdaypresent.webp",
       "nameVi": "Quà Sinh Nhật",
       "descVi": "Nhận một tướng 2 sao và 1 vàng mỗi lần bạn lên cấp. Bậc của tướng sẽ là cấp của bạn trừ 4 (tối đa: 5 vàng).",
       "apiName": "DA_BirthdayPresent"
@@ -5975,7 +5975,7 @@
       "name": "Booster Box",
       "desc": "Now and at the start of the next 2 stages, gain a pack of champions. (At least one holographic guaranteed!)",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-boosterbox.webp",
       "nameVi": "Hộp Tăng Cường",
       "descVi": "Ngay bây giờ và vào thời điểm bắt đầu của 2 vòng tiếp theo, nhận 1 gói tướng. (Đảm bảo có ít nhất một tướng dạng ba chiều!)",
       "apiName": "DA_BoosterBox"
@@ -5984,7 +5984,7 @@
       "name": "Build A Bud",
       "desc": "Gain a random 3-star 1-cost champion. Gain 9 gold.",
       "rarity": 3,
-      "icon": "/tft/augments/da-buildabud.png",
+      "icon": "/tft/set19/augments/da-buildabud.webp",
       "nameVi": "Tự Lập Đội",
       "descVi": "Nhận 1 tướng 1 vàng 3 sao ngẫu nhiên. Nhận 9 vàng.",
       "apiName": "DA_BuildABud"
@@ -5993,7 +5993,7 @@
       "name": "Buried Treasures III",
       "desc": "Gain a random item component now and at the start of the next 6 rounds.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-buriedtreasuresiii3.webp",
+      "icon": "/tft/set19/augments/da-buriedtreasuresiii.webp",
       "nameVi": "Kho Báu Chôn Giấu III",
       "descVi": "Nhận 1 trang bị thành phần ngẫu nhiên ngay bây giờ và khi bắt đầu 6 vòng tiếp theo.",
       "apiName": "DA_BuriedTreasuresIII"
@@ -6002,7 +6002,7 @@
       "name": "Call To Chaos",
       "desc": "Gain a powerful and random reward.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-calltochaos3.webp",
+      "icon": "/tft/set19/augments/da-calltochaos.webp",
       "nameVi": "Triệu Gọi Hỗn Mang",
       "descVi": "Nhận 1 phần thưởng mạnh mẽ và ngẫu nhiên.",
       "apiName": "DA_CallToChaos"
@@ -6011,7 +6011,7 @@
       "name": "Celestial Blessing III",
       "desc": "Your team gains 25% Omnivamp. Excess healing is converted to a shield up to 1000 Health.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-celestialblessingiii3.webp",
+      "icon": "/tft/set19/augments/da-celestialblessingiii.webp",
       "nameVi": "Phước Lành Vũ Trụ III",
       "descVi": "Đội của bạn nhận 25% Hút Máu Toàn Phần. Lượng hồi máu phụ trội sẽ được chuyển thành lá chắn, tối đa 1000 Máu.",
       "apiName": "DA_CelestialBlessingIII"
@@ -6020,7 +6020,7 @@
       "name": "Cheat Code III",
       "desc": "Now and at the start of each stage, get a new cheat code. The first time you perform that exact sequence of actions, gain a reward.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-cheatcodeprismatic.webp",
       "nameVi": "Mã Gian Lận III",
       "descVi": "Ngay bây giờ và khi bắt đầu mỗi vòng đấu, nhận được một mã gian lận mới. Lần đầu tiên bạn thực hiện chính xác chuỗi hành động đó, nhận một phần thưởng.",
       "apiName": "DA_CheatCodePrismatic"
@@ -6029,7 +6029,7 @@
       "name": "Choreographer Circlet",
       "desc": "Gain a Choreographer Emblem, a Giant's Belt, and a Garen.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-choreographercirclet.webp",
       "nameVi": "Vòng Tròn Biên Đạo",
       "descVi": "Nhận 1 Ấn Biên Đạo, 1 Đai Khổng Lồ và 1 Garen",
       "apiName": "DA_19_ChoreographerCirclet"
@@ -6038,7 +6038,7 @@
       "name": "Choreographer Crown",
       "desc": "Gain a Choreographer Emblem, an Adaptive Helm, and a Syndra.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-choreographercrown.webp",
       "nameVi": "Vương Miện Biên Đạo",
       "descVi": "Nhận 1 Ấn Biên Đạo, 1 Mũ Thích Nghi và 1 Syndra.",
       "apiName": "DA_19_ChoreographerCrown"
@@ -6047,7 +6047,7 @@
       "name": "Classical Circlet",
       "desc": "Gain a Classical Emblem, a Tear of the Goddess, and a 2-star Renata.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-virtuososcirclet.webp",
       "nameVi": "Vòng Tròn Cổ Điển",
       "descVi": "Nhận 1 Ấn Cổ Điển, 1 Nước Mắt Nữ Thần và 1 Renata 2 sao.",
       "apiName": "DA_19_VirtuososCirclet"
@@ -6056,7 +6056,7 @@
       "name": "Classical Crown",
       "desc": "Gain a Classical Emblem, a Gargoyle Stoneplate, and a Nasus.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-virtuososcrown.webp",
       "nameVi": "Vương Miện Cổ Điển",
       "descVi": "Nhận 1 Ấn Cổ Điển, 1 Thú Tượng Thạch Giáp và 1 Nasus.",
       "apiName": "DA_19_VirtuososCrown"
@@ -6065,7 +6065,7 @@
       "name": "Cloning",
       "desc": "After each player combat, gain a copy of a random champion on your board.If you have fewer than 3 unique champions, you may instead gain gold.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-cloning.webp",
       "nameVi": "Nhân Bản",
       "descVi": "Sau mỗi giao tranh người chơi, nhận 1 bản sao của một tướng ngẫu nhiên trên bàn đấu của bạn. Nếu bạn có ít hơn 3 tướng khác nhau, bạn có thể nhận vàng thay vì tướng.",
       "apiName": "DA_Cloning"
@@ -6074,7 +6074,7 @@
       "name": "Comeback Story",
       "desc": "Your team gains 4 Health and 0.4% Attack Speed per missing player Health.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-comebackstory3.webp",
+      "icon": "/tft/set19/augments/da-comebackstory.webp",
       "nameVi": "Cố Gắng Lật Kèo",
       "descVi": "Đội của bạn nhận 4 Máu và 0% Tốc Độ Đánh với mỗi Máu người chơi đã mất.",
       "apiName": "DA_ComebackStory"
@@ -6083,7 +6083,7 @@
       "name": "Commerce Core",
       "desc": "Gain 16 free Shop rerolls now and 3 every round for the rest of the game.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-commercecore3.webp",
+      "icon": "/tft/set19/augments/da-commercecore.webp",
       "nameVi": "Trung Tâm Thương Mại",
       "descVi": "Nhận 16 lượt đổi cửa hàng miễn phí ngay lập tức và 3 lượt đổi mỗi vòng đấu cho đến hết trận.",
       "apiName": "DA_CommerceCore"
@@ -6092,7 +6092,7 @@
       "name": "Component Quest",
       "desc": "Gain a random component and 1 gold. The next 7 times you win a player combat, gain a different random component. Afterwards, gain 1 gold.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-componentquest3.webp",
+      "icon": "/tft/set19/augments/da-componentquest.webp",
       "nameVi": "Nhiệm Vụ Trang Bị",
       "descVi": "Nhận 1 trang bị thành phần ngẫu nhiên và 1 vàng. Trong 7 lần tiếp theo bạn thắng giao tranh người chơi, nhận 1 trang bị thành phần ngẫu nhiên khác nhau. Sau đó, nhận 1 vàng.",
       "apiName": "DA_ComponentQuest"
@@ -6101,7 +6101,7 @@
       "name": "Cursed Crown",
       "desc": "Gain +2 max team size, but you take double player damage when you lose a player combat.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-cursedcrown3.webp",
+      "icon": "/tft/set19/augments/da-cursedcrown.webp",
       "nameVi": "Vương Miện Hắc Hóa",
       "descVi": "Tăng +2 số lượng tướng tối đa, nhưng bạn sẽ nhận gấp đôi sát thương lên Linh Thú khi thua giao tranh người chơi.",
       "apiName": "DA_CursedCrown"
@@ -6110,7 +6110,7 @@
       "name": "Deadlier Blades",
       "desc": "Gain a Deathblade. Deathblades permanently gain 1% Attack Damage whenever their holders score a takedown.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-deadlierblades3.webp",
+      "icon": "/tft/set19/augments/da-deadlierblades.webp",
       "nameVi": "Kiếm Tử Thần",
       "descVi": "Nhận 1 Kiếm Tử Thần. Kiếm Tử Thần vĩnh viễn tăng thêm 1% Sức Mạnh Công Kích mỗi khi chủ sở hữu tham gia hạ gục.",
       "apiName": "DA_DeadlierBlades"
@@ -6119,7 +6119,7 @@
       "name": "Deadlier Caps",
       "desc": "Gain a Rabadon's Deathcap. Rabadon's Deathcaps grant 1 Mana Regen and permanently gain 1% Ability Power whenever their holders score a takedown.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-deadliercaps3.webp",
+      "icon": "/tft/set19/augments/da-deadliercaps.webp",
       "nameVi": "Mũ Tử Thần",
       "descVi": "Nhận 1 Mũ Phù Thủy Rabadon. Mũ Phù Thủy Rabadon cho 1 Hồi Năng Lượng và vĩnh viễn tăng thêm 1% Sức Mạnh Phép Thuật mỗi khi chủ sở hữu tham gia hạ gục.",
       "apiName": "DA_DeadlierCaps"
@@ -6128,7 +6128,7 @@
       "name": "Duplicator Deal",
       "desc": "Gain 3 Champion Duplicators. You can no longer 3-star champions.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-duplicatordeal.webp",
       "nameVi": "Ưu Đãi Nhân Bản",
       "descVi": "Nhận 3 Máy Sao Chép Tướng. Bạn không thể nâng tướng lên 3 sao nữa.",
       "apiName": "DA_DuplicatorDeal"
@@ -6137,7 +6137,7 @@
       "name": "Expected Unexpectedness",
       "desc": "Now and at the start of the next 2 stages, roll 3 dice. Gain various rewards based on their total.",
       "rarity": 3,
-      "icon": "/tft/augments/tft-augment-expectedunexpectedness.png",
+      "icon": "/tft/set19/augments/da-expectedunexpectedness.webp",
       "nameVi": "Kỳ Vọng Bất Ngờ",
       "descVi": "Ngay bây giờ và khi bắt đầu 2 giai đoạn tiếp theo, đổ 3 xúc xắc. Nhận nhiều loại phần thưởng dựa trên tổng số đổ được.",
       "apiName": "DA_ExpectedUnexpectedness"
@@ -6146,7 +6146,7 @@
       "name": "Flexible",
       "desc": "Gain 1 random Emblem. At the start of every Stage, gain a random Emblem. Your team gains 18 Health for each Emblem they are holding.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-flexible3.webp",
+      "icon": "/tft/set19/augments/da-flexible.webp",
       "nameVi": "Linh Hoạt",
       "descVi": "Nhận 1 Ấn ngẫu nhiên. Khi bắt đầu mỗi Giai Đoạn, nhận 1 Ấn ngẫu nhiên. Đội của bạn nhận 18 Máu với mỗi Ấn mà họ đang mang.",
       "apiName": "DA_Flexible"
@@ -6155,7 +6155,7 @@
       "name": "Forged In Strength",
       "desc": "Gain 1 random Artifact. When you drop below 35 Health, gain 1 more random Artifact, 1 random completed item, and 3 random components.Remix Rumble Championship, 2023",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-forgedinstrength3.webp",
+      "icon": "/tft/set19/augments/da-forgedinstrength.webp",
       "nameVi": "Tôi Luyện Sức Mạnh",
       "descVi": "Nhận 1 Tạo Tác ngẫu nhiên. Khi bạn xuống dưới 35 Máu, nhận thêm 1 Tạo Tác ngẫu nhiên, 1 trang bị hoàn chỉnh ngẫu nhiên, và 3 trang bị thành phần ngẫu nhiên. Giải Vô Địch Remix Rumble, 2023",
       "apiName": "DA_ForgedInStrength"
@@ -6164,7 +6164,7 @@
       "name": "Giant and Mighty",
       "desc": "Your team becomes large, gaining 225 Health and 10% max Health.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-giantandmighty3.webp",
+      "icon": "/tft/set19/augments/da-giantandmighty.webp",
       "nameVi": "To Lớn & Mạnh Mẽ",
       "descVi": "Đội của bạn hóa lớn, được tăng 225 Máu và 10% Máu tối đa.",
       "apiName": "DA_GiantAndMighty"
@@ -6173,7 +6173,7 @@
       "name": "Golden Gamble",
       "desc": "Gain 2 gold and flip a coin. If heads, gain a Radiant Lucky Item Chest. If tails, gain 2 Completed Item anvils.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-goldengamble3.webp",
+      "icon": "/tft/set19/augments/da-goldengamble.webp",
       "nameVi": "Ván Cược Hoàng Kim",
       "descVi": "Nhận 2 vàng và tung đồng xu. Nếu ra mặt ngửa, nhận 1 Rương Trang Bị Ánh Sáng May Mắn. Nếu ra mặt sấp, nhận 2 Gói Trang Bị Hoàn Chỉnh.",
       "apiName": "DA_GoldenGamble"
@@ -6182,7 +6182,7 @@
       "name": "Golden Gamble+",
       "desc": "Gain 3 gold and flip a coin. If heads, gain a Radiant Lucky Item Chest. If tails, gain 2 Completed Item anvils.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-goldengambleplus3.webp",
+      "icon": "/tft/set19/augments/da-goldengambleplus.webp",
       "nameVi": "Ván Cược Hoàng Kim+",
       "descVi": "Nhận 3 vàng và tung đồng xu. Nếu ra mặt ngửa, nhận 1 Rương Trang Bị Ánh Sáng May Mắn. Nếu ra mặt sấp, nhận 2 Gói Trang Bị Hoàn Chỉnh.",
       "apiName": "DA_GoldenGamblePlus"
@@ -6191,7 +6191,7 @@
       "name": "Golden Gamble++",
       "desc": "Gain 6 gold and flip a coin. If heads, gain a Radiant Lucky Item Chest. If tails, gain 2 Completed Item anvils.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-goldengambleplusplus3.webp",
+      "icon": "/tft/set19/augments/da-goldengambleplusplus.webp",
       "nameVi": "Ván Cược Hoàng Kim++",
       "descVi": "Nhận 6 vàng và tung đồng xu. Nếu ra mặt ngửa, nhận 1 Rương Trang Bị Ánh Sáng May Mắn. Nếu ra mặt sấp, nhận 2 Gói Trang Bị Hoàn Chỉnh.",
       "apiName": "DA_GoldenGamblePlusPlus"
@@ -6200,7 +6200,7 @@
       "name": "Heartsteel Circlet",
       "desc": "Gain a Heartsteel Emblem, a Sparring Gloves, and a K'Sante.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-heartsteelcirclet.webp",
       "nameVi": "Vòng Tròn Heartsteel",
       "descVi": "Nhận 1 Ấn Heartsteel, 1 Găng Đấu Tập và 1 K'Sante.",
       "apiName": "DA_19_HeartsteelCirclet"
@@ -6209,7 +6209,7 @@
       "name": "Heartsteel Crown",
       "desc": "Gain a Heartsteel Emblem, a Steadfast Heart, and a K'Sante.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-heartsteelcrown.webp",
       "nameVi": "Vương Miện Heartsteel",
       "descVi": "Nhận 1 Ấn Heartsteel, 1 Trái Tim Kiên Định và 1 K'Sante.",
       "apiName": "DA_19_HeartsteelCrown"
@@ -6218,7 +6218,7 @@
       "name": "Heartsteel Prismatic Tour",
       "desc": "Gain the Heartsteel Prismatic Quest, 3 Heartsteel champions, a Lucky Item Chest, and 7 gold.Have Heartsteel allies deal damage, block damage, and heal health with 7 Heartsteel active!",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-heartsteelprismatictour.webp",
       "nameVi": "Heartsteel Nhạc Hội Muôn Màu",
       "descVi": "Nhận Nhiệm Vụ Kim Cương Heartsteel, 3 tướng Heartsteel, 1 Rương Trang Bị May Mắn và 7 vàng. Để các đồng đội Heartsteel gây sát thương, chặn sát thương và hồi máu khi đang kích hoạt 7 Heartsteel!",
       "apiName": "DA_19_HeartsteelPrismaticTour"
@@ -6227,7 +6227,7 @@
       "name": "Heartsteel Prismatic Tour+",
       "desc": "Gain the Heartsteel Prismatic Quest, 3 Heartsteel champions, 3 components, and 2 gold.Have Heartsteel allies deal damage, block damage, and heal health with 7 Heartsteel active!",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-heartsteelprismatictourplus.webp",
       "nameVi": "Heartsteel Nhạc Hội Muôn Màu+",
       "descVi": "Nhận Nhiệm Vụ Kim Cương Heartsteel, 3 tướng Heartsteel, 3 trang bị thành phần và 2 vàng. Để các đồng minh Heartsteel gây sát thương, chặn sát thương và hồi máu khi đang kích hoạt 7 Heartsteel!",
       "apiName": "DA_19_HeartsteelPrismaticTourPlus"
@@ -6236,7 +6236,7 @@
       "name": "Hedge Fund",
       "desc": "Gain 22 gold. Your max interest is increased to 10.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-hedgefund3.webp",
+      "icon": "/tft/set19/augments/da-hedgefund.webp",
       "nameVi": "Quỹ Phòng Hộ",
       "descVi": "Nhận 22 vàng. Lợi tức tối đa của bạn tăng lên thành 10.",
       "apiName": "DA_HedgeFund"
@@ -6245,7 +6245,7 @@
       "name": "Hitmaker Circlet",
       "desc": "Gain a Hitmaker Emblem, a B.F. Sword, and a Senna.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-hitmakercirclet.webp",
       "nameVi": "Vòng Tròn Hitmaker",
       "descVi": "Nhận 1 Ấn Hitmaker, 1 Kiếm B.F. và 1 Senna.",
       "apiName": "DA_19_HitmakerCirclet"
@@ -6254,7 +6254,7 @@
       "name": "Hitmaker Crown",
       "desc": "Gain a Hitmaker Emblem, an Infinity Edge, and a Senna.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-hitmakercrown.webp",
       "nameVi": "Vương Miện Hitmaker",
       "descVi": "Nhận 1 Ấn Hitmaker, 1 Vô Cực Kiếm và 1 Senna.",
       "apiName": "DA_19_HitmakerCrown"
@@ -6263,7 +6263,7 @@
       "name": "Hold the Line",
       "desc": "Allies in your back 2 rows gain 11% Ability Power and 11% Attack Damage for each ally that starts combat in your front row.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-holdtheline3.webp",
+      "icon": "/tft/set19/augments/da-holdtheline.webp",
       "nameVi": "Giữ Vững Hàng Ngũ",
       "descVi": "Các đồng minh ở 2 hàng sau nhận 11% Sức Mạnh Phép Thuật và 11% Sức Mạnh Công Kích với mỗi đồng minh bắt đầu giao tranh ở hàng trên.",
       "apiName": "DA_HoldTheLine"
@@ -6272,7 +6272,7 @@
       "name": "Illbeats Circlet",
       "desc": "Gain an Illbeats Emblem, a Tear Of The Goddess, and a Draven.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-illbeatscirclet.webp",
       "nameVi": "Vòng Tròn Illbeats",
       "descVi": "Nhận 1 Ấn Illbeats, 1 Nước Mắt Nữ Thần và 1 Draven.",
       "apiName": "DA_19_IllBeatsCirclet"
@@ -6281,7 +6281,7 @@
       "name": "Illbeats Crown",
       "desc": "Gain an Illbeats Emblem, a Spear of Shojin, and a Draven.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-illbeatscrown.webp",
       "nameVi": "Vương Miện Illbeats",
       "descVi": "Nhận 1 Ấn Illbeats, 1 Ngọn Giáo Shojin và 1 Draven.",
       "apiName": "DA_19_IllBeatsCrown"
@@ -6290,7 +6290,7 @@
       "name": "Invested+",
       "desc": "Gain 26 gold. At the start of each round, gain 1 Shop reroll for every 10 gold above 50 (max 80 gold).",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-investedplus3.webp",
+      "icon": "/tft/set19/augments/da-investedplus.webp",
       "nameVi": "Đầu Tư+",
       "descVi": "Nhận 26 vàng. Khi bắt đầu mỗi vòng đấu, nhận 1 lượt làm mới Cửa Hàng với mỗi 10 vàng vượt hơn 50 (tối đa 80 vàng).",
       "apiName": "DA_InvestedPlus"
@@ -6299,7 +6299,7 @@
       "name": "Invested++",
       "desc": "Gain 45 gold. At the start of each round, gain 1 Shop reroll for every 10 gold above 50 (max 80 gold).",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-investedplusplus3.webp",
+      "icon": "/tft/set19/augments/da-investedplusplus.webp",
       "nameVi": "Đầu Tư++",
       "descVi": "Nhận 45 vàng. Khi bắt đầu mỗi vòng đấu, nhận 1 lượt làm mới Cửa Hàng với mỗi 10 vàng vượt hơn 50 (tối đa 80 vàng).",
       "apiName": "DA_InvestedPlusPlus"
@@ -6308,7 +6308,7 @@
       "name": "Investment Strategy II",
       "desc": "Your champions gain 10 permanent max health per interest you earn. Your max interest is increased by 2. Gain 6 gold now.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-investmentstrategy3.webp",
+      "icon": "/tft/set19/augments/da-investmentstrategy.webp",
       "nameVi": "Chiến Thuật Đầu Tư II",
       "descVi": "Tướng của bạn nhận thêm vĩnh viễn 10 máu tối đa với mỗi vàng lợi tức bạn kiếm được. Lợi tức tối đa của bạn được tăng thêm 2. Nhận ngay 6 vàng.",
       "apiName": "DA_InvestmentStrategy"
@@ -6317,7 +6317,7 @@
       "name": "Ionic Spark Circlet",
       "desc": "Gain an Ionic Spark Emblem, a Needlessly Large Rod, and a Briar.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-ionicsparkcirclet.webp",
       "nameVi": "Vòng Tròn Ionic Spark",
       "descVi": "Nhận 1 Ấn Ionic Spark, 1 Gậy Quá Khổ và 1 Briar.",
       "apiName": "DA_19_IonicSparkCirclet"
@@ -6326,7 +6326,7 @@
       "name": "Ionic Spark Crown",
       "desc": "Gain an Ionic Spark Emblem, a Negatron Cloak, and an Elise.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-ionicsparkcrown.webp",
       "nameVi": "Vương Miện Ionic Spark",
       "descVi": "Nhận 1 Ấn Ionic Spark, 1 Áo Choàng Bạc và 1 Elise.",
       "apiName": "DA_19_IonicSparkCrown"
@@ -6335,7 +6335,7 @@
       "name": "Ionic Spark Prismatic Tour",
       "desc": "Gain the Ionic Spark Prismatic Quest, 3 Ionic Spark champions, a Lucky Item Chest, and 7 gold.With 7 Ionic Spark active, collect album signatures over 10 rounds, then field 10 Ionic Spark!",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-ionicsparkprismatictour.webp",
       "nameVi": "Nhạc Hội Muôn Màu Ionic Spark",
       "descVi": "Nhận Nhiệm Vụ Kim Cương Ionic Spark, 3 tướng Ionic Spark, 1 Rương Trang Bị May Mắn và 7 vàng. Khi 7 Ionic Spark đang kích hoạt, thu thập chữ ký album trong 10 vòng đấu, rồi triển khai 10 Ionic Spark!",
       "apiName": "DA_19_IonicSparkPrismaticTour"
@@ -6344,7 +6344,7 @@
       "name": "Ionic Spark Prismatic Tour+",
       "desc": "Gain the Ionic Spark Prismatic Quest, 3 Ionic Spark champions, 2 components, and 10 gold.With 7 Ionic Spark active, collect album signatures over 10 rounds, then field 10 Ionic Spark!",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-ionicsparkprismatictourplus.webp",
       "nameVi": "Ionic Spark Nhạc Hội Muôn Màu+",
       "descVi": "Nhận Nhiệm Vụ Kim Cương Ionic Spark, 3 tướng Ionic Spark, 2 trang bị thành phần và 10 vàng. Khi kích hoạt 7 Ionic Spark, thu thập chữ ký album trong 10 vòng, sau đó triển khai 10 Ionic Spark!",
       "apiName": "DA_19_IonicSparkPrismaticTourPlus"
@@ -6353,7 +6353,7 @@
       "name": "Jazz Circlet",
       "desc": "Gain a Jazz Emblem, a Recurve Bow, and a Bard.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-jazzcirclet.webp",
       "nameVi": "Vòng Tròn Jazz",
       "descVi": "Nhận 1 Ấn Jazz, 1 Cung Gỗ và 1 Bard.",
       "apiName": "DA_19_JazzCirclet"
@@ -6362,7 +6362,7 @@
       "name": "Jazz Crown",
       "desc": "Gain a Jazz Emblem, a Spirit Visage, and a Galio.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-jazzcrown.webp",
       "nameVi": "Vương Miện Jazz",
       "descVi": "Nhận 1 Ấn Jazz, 1 Giáp Tâm Linh và 1 Galio.",
       "apiName": "DA_19_JazzCrown"
@@ -6371,7 +6371,7 @@
       "name": "Jeweled Lotus II",
       "desc": "Your team gains 25% Critical Strike Chance, 10% Critical Strike Damage, and Precision.Precision: Ability damage can critically strike. Additional Precision grants 10% Critical Strike Damage.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-jeweledlotus-ii3.webp",
+      "icon": "/tft/set19/augments/da-jeweledlotus-ii.webp",
       "nameVi": "Khảm Bảo Thạch II",
       "descVi": "Đội của bạn nhận 25% Tỉ Lệ Chí Mạng, 10% Sát Thương Chí Mạng và Chuẩn Xác. Chuẩn Xác: Sát thương kỹ năng có thể chí mạng. Chỉ số Chuẩn Xác cộng thêm tăng 10% Sát Thương Chí Mạng.",
       "apiName": "DA_JeweledLotus_II"
@@ -6380,7 +6380,7 @@
       "name": "K/DA Circlet",
       "desc": "Gain a K/DA Emblem, a Needlessly Large Rod, and a Kai'Sa.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-kdacirclet.webp",
       "nameVi": "Vòng Tròn K/DA",
       "descVi": "Nhận 1 Ấn K/DA, 1 Gậy Quá Khổ và 1 Kai'Sa.",
       "apiName": "DA_19_KDACirclet"
@@ -6389,7 +6389,7 @@
       "name": "K/DA Crown",
       "desc": "Gain a K/DA Emblem, a Needlessly Large Rod, and a Neeko.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-kdacrown.webp",
       "nameVi": "Vương Miện K/DA",
       "descVi": "Nhận 1 Ấn K/DA, 1 Gậy Quá Khổ và 1 Neeko.",
       "apiName": "DA_19_KDACrown"
@@ -6398,7 +6398,7 @@
       "name": "K/DA Prismatic Tour",
       "desc": "Gain the K/DA Prismatic Quest, 3 K/DA champions, 2 Tiny Duplicators, a Lesser Champion Duplicator, and 10 gold.Reach 21 star levels of K/DA champions!",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-kdaprismatictour.webp",
       "nameVi": "Nhạc Hội Muôn Màu K/DA",
       "descVi": null,
       "apiName": "DA_19_KDAPrismaticTour"
@@ -6407,7 +6407,7 @@
       "name": "K/DA Prismatic Tour+",
       "desc": "Gain the K/DA Prismatic Quest, 3 K/DA champions, 1 Tiny Duplicators, 1 Lesser Champion Duplicators, and 6 free rerolls.Reach 21 star levels of K/DA champions!",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-kdaprismatictourplus.webp",
       "nameVi": "K/DA Nhạc Hội Muôn Màu+",
       "descVi": "Nhận Nhiệm Vụ Kim Cương K/DA, 3 tướng K/DA, 1 Máy Sao Chép Tí Hon, 1 Máy Sao Chép Tướng Cỡ Nhỏ và 6 lượt làm mới miễn phí. Đạt 21 cấp sao tướng K/DA!",
       "apiName": "DA_19_KDAPrismaticTourPlus"
@@ -6416,7 +6416,7 @@
       "name": "Level Up!",
       "desc": "When you buy XP, gain an additional 2. Gain 10 immediately.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-levelup3.webp",
+      "icon": "/tft/set19/augments/da-levelup.webp",
       "nameVi": "Thăng Cấp!",
       "descVi": "Khi bạn mua XP, nhận thêm 2 XP. Ngay lập tức nhận 10 XP.",
       "apiName": "DA_LevelUp"
@@ -6425,7 +6425,7 @@
       "name": "Living Forge",
       "desc": "Gain an Artifact Anvil now and after every 10 player combats.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-livingforge3.webp",
+      "icon": "/tft/set19/augments/da-livingforge.webp",
       "nameVi": "Chế Tạo Tại Chỗ",
       "descVi": "Nhận 1 Gói Trang Bị Tạo Tác ngay lập tức và sau mỗi 10 giao tranh người chơi.",
       "apiName": "DA_LivingForge"
@@ -6434,7 +6434,7 @@
       "name": "Lucky Gloves",
       "desc": "Thief's Gloves will always give your champions ideal items. Gain 2 Sparring Gloves and 4 gold.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-luckygloves3.webp",
+      "icon": "/tft/set19/augments/da-luckygloves.webp",
       "nameVi": "Đo Ni Đóng Giày",
       "descVi": "Găng Đạo Tặc sẽ luôn cho tướng của bạn những trang bị lý tưởng. Nhận 2 Găng Đấu Tập và 4 vàng.",
       "apiName": "DA_LuckyGloves"
@@ -6443,7 +6443,7 @@
       "name": "Lucky Gloves+",
       "desc": "Thief's Gloves will always give your champions ideal items. Gain 2 Sparring Gloves now, then another after 4 player combats.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-luckyglovesplus3.webp",
+      "icon": "/tft/set19/augments/da-luckyglovesplus.webp",
       "nameVi": "Đo Ni Đóng Giày+",
       "descVi": "Găng Đạo Tặc sẽ luôn cho tướng của bạn những trang bị lý tưởng. Nhận ngay 2 Găng Đấu Tập, nhận thêm 1 găng sau 4 giao tranh người chơi.",
       "apiName": "DA_LuckyGlovesPlus"
@@ -6452,7 +6452,7 @@
       "name": "Luxury Subscription",
       "desc": "Gain a package containing a 5-cost champion, a 2-star 1-cost champion, and 5 gold.At the start of the next 2 stages, gain the package again.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-luxurysubscription3.webp",
+      "icon": "/tft/set19/augments/da-luxurysubscription.webp",
       "nameVi": "Gói Đăng Ký Hạng Sang",
       "descVi": "Nhận 1 gói quà chứa 1 tướng 5 vàng, 1 tướng 1 vàng 2 sao và 5 vàng. Khi bắt đầu 2 giai đoạn tiếp theo, nhận gói quà này một lần nữa.",
       "apiName": "DA_LuxurySubscription"
@@ -6461,7 +6461,7 @@
       "name": "Mad Science",
       "desc": "Each ally randomly becomes huge or tiny.Huge units gain 12% max Health and 20% Attack Damage and Ability Power. Tiny units gain 11% Durability and 20% Attack Speed",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-madscience.webp",
       "nameVi": "Khoa Học Điên Rồ",
       "descVi": "Mỗi đồng minh ngẫu nhiên trở thành khổng lồ hoặc tí hon. Đơn vị khổng lồ nhận 12% Máu tối đa cũng như 20% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật. Đơn vị tí hon nhận 11% Chống Chịu và 20% Tốc Độ Đánh",
       "apiName": "DA_MadScience"
@@ -6470,7 +6470,7 @@
       "name": "Management Track",
       "desc": "Gain a Manager Emblem and a Leona. When champions gain bonuses from Manager there is a 40% chance to gain 1 gold. After collecting 35 gold from the Manager trait, gain a Dr. Mundo and a Warmog's Armor.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-augment19-manager-managementtrack.webp",
       "nameVi": "Tiến Trình Quản Lý",
       "descVi": "Nhận 1 Ấn Quản Lý và 1 Leona. Khi tướng nhận hiệu ứng thưởng từ Quản Lý, có 40% tỉ lệ nhận 1 vàng. Sau khi thu được 35 vàng từ tộc/hệ Quản Lý, nhận 1 Dr. Mundo và 1 Giáp Máu Warmog.",
       "apiName": "DA_Augment19_Manager_ManagementTrack"
@@ -6479,7 +6479,7 @@
       "name": "Management Track+",
       "desc": "Gain a Manager Emblem and a Leona. When champions gain bonuses from Manager there is a 40% chance to gain 1 gold. After collecting 20 gold from the Manager trait, gain a Dr. Mundo and a Warmog's Armor.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-augment19-manager-managementtrackplus.webp",
       "nameVi": "Tiến Trình Quản Lý+",
       "descVi": "Nhận 1 Ấn Quản Lý và 1 Leona. Khi tướng nhận hiệu ứng thưởng từ Quản Lý, có 40% tỉ lệ nhận 1 vàng. Sau khi thu được 20 vàng từ tộc/hệ Quản Lý, nhận 1 Dr. Mundo và 1 Giáp Máu Warmog.",
       "apiName": "DA_Augment19_Manager_ManagementTrackPlus"
@@ -6488,7 +6488,7 @@
       "name": "Min-Max",
       "desc": "Gain a Golden Item Remover, 4 random components, and 4 gold.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-min-max3.webp",
+      "icon": "/tft/set19/augments/da-min-max.webp",
       "nameVi": "Tối Đa Hóa",
       "descVi": "Nhận 1 Nam Châm Hoàng Kim, 4 trang bị thành phần ngẫu nhiên và 4 vàng.",
       "apiName": "DA_Min_Max"
@@ -6497,7 +6497,7 @@
       "name": "Money Monsoon",
       "desc": "Gain 7 gold now and every round for the rest of the game.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-moneymonsoon3.webp",
+      "icon": "/tft/set19/augments/da-moneymonsoon.webp",
       "nameVi": "Bão Vàng",
       "descVi": "Nhận 7 vàng ngay bây giờ và mỗi vòng đấu cho đến hết trận.",
       "apiName": "DA_MoneyMonsoon"
@@ -6506,7 +6506,7 @@
       "name": "Nesting Anvils",
       "desc": "Gain an Artifact Anvil. After you open it, gain a Component Anvil. After you open that, gain 6 gold.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-nestinganvils3.webp",
+      "icon": "/tft/set19/augments/da-nestinganvils.webp",
       "nameVi": "Gói Trang Bị Bất Ngờ",
       "descVi": "Nhận 1 Gói Trang Bị Tạo Tác. Sau khi bạn mở nó, nhận 1 Gói Trang Bị Thành Phần. Sau khi bạn mở thứ đó, nhận 6 vàng.",
       "apiName": "DA_NestingAnvils"
@@ -6515,7 +6515,7 @@
       "name": "Nesting Anvils+",
       "desc": "Gain an Artifact Anvil. After you open it, gain a Component Anvil. After you open that, gain 8 gold.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-nestinganvilsplus3.webp",
+      "icon": "/tft/set19/augments/da-nestinganvilsplus.webp",
       "nameVi": "Gói Trang Bị Bất Ngờ+",
       "descVi": "Nhận 1 Gói Trang Bị Tạo Tác. Sau khi bạn mở nó, nhận 1 Gói Trang Bị Thành Phần. Sau khi bạn mở thứ đó, nhận 8 vàng.",
       "apiName": "DA_NestingAnvilsPlus"
@@ -6524,7 +6524,7 @@
       "name": "One Buff Two Buff",
       "desc": "Gain a Red Buff, a Blue Buff, and a Champion Duplicator.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-onebufftwobuff3.webp",
+      "icon": "/tft/set19/augments/da-onebufftwobuff.webp",
       "nameVi": "Một Bùa, Hai Bùa",
       "descVi": "Nhận 1 Bùa Đỏ, 1 Bùa Xanh và 1 Máy Sao Chép Tướng.",
       "apiName": "DA_OneBuffTwoBuff"
@@ -6533,7 +6533,7 @@
       "name": "Pain into Passion",
       "desc": "On the A-Side, True Damage champions gain 1% Attack Speed and 10 Health for every 30 Bling collected. On the B-Side, gain 3 Gold after losing combat. Gain a Kennen, a Qiyana, and a Senna.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-truedamage19-painintopassion.webp",
       "nameVi": "Đau Thương Hóa Đam Mê",
       "descVi": "Ở Mặt A, tướng True Damage nhận 1% Tốc Độ Đánh và 10 Máu cho mỗi 30 Hào Nhoáng thu thập được. Ở Mặt B, nhận 3 Vàng sau khi thua giao tranh. Nhận 1 Kennen, 1 Qiyana và 1 Senna.",
       "apiName": "DA_TrueDamage19_PainIntoPassion"
@@ -6542,7 +6542,7 @@
       "name": "Pandora's Box",
       "desc": "Champions on your board permanently transform into random champions 1 cost tier higher (max 5). Then reforge all of your items, gain a random gold augment, and gain a random completed item.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-pandorasbox.webp",
       "nameVi": "Hộp Pandora",
       "descVi": "Tất cả tướng trên sân đấu của bạn sẽ vĩnh viễn chuyển thành tướng ngẫu nhiên với giá cao hơn 1 bậc (tối đa 5). Sau đó rèn lại tất cả trang bị của bạn, nhận 1 nâng cấp vàng ngẫu nhiên và nhận 1 trang bị hoàn chỉnh ngẫu nhiên.",
       "apiName": "DA_PandorasBox"
@@ -6551,7 +6551,7 @@
       "name": "Pandora's Items III",
       "desc": "Round start: items on your bench are randomized.Gain 1 Radiant item.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-pandorasitemsiii3.webp",
+      "icon": "/tft/set19/augments/da-pandorasitemsiii.webp",
       "nameVi": "Trang Bị Pandora III",
       "descVi": "Bắt đầu vòng đấu: Các trang bị trên hàng chờ được đánh tráo ngẫu nhiên. Nhận 1 trang bị Ánh Sáng.",
       "apiName": "DA_PandorasItemsIII"
@@ -6560,7 +6560,7 @@
       "name": "Pentakill Circlet",
       "desc": "Gain a Pentakill Emblem, a Negatron Cloak, and a Viego.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-pentakillcirclet.webp",
       "nameVi": "Vòng Tròn Pentakill",
       "descVi": "Nhận 1 Ấn Pentakill, 1 Áo Choàng Bạc và 1 Viego.",
       "apiName": "DA_19_PentakillCirclet"
@@ -6569,7 +6569,7 @@
       "name": "Pentakill Crown",
       "desc": "Gain a Pentakill Emblem, a Recurve Bow, and a Gnar.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-pentakillcrown.webp",
       "nameVi": "Vương Miện Pentakill",
       "descVi": "Nhận 1 Ấn Pentakill, 1 Cung Gỗ và 1 Gnar.",
       "apiName": "DA_19_PentakillCrown"
@@ -6578,7 +6578,7 @@
       "name": "Pentakill Prismatic Tour",
       "desc": "Gain the Pentakill Prismatic Quest, 3 Pentakill champions, a Lucky Item Chest, and 7 gold.With 7 Pentakill active, have the Lightbringer get kills and reach level 10!",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-pentakillprismatictour.webp",
       "nameVi": "Nhạc Hội Muôn Màu Pentakill",
       "descVi": "Nhận Nhiệm Vụ Kim Cương Pentakill, 3 tướng Pentakill, 1 Rương Trang Bị May Mắn và 7 vàng. Khi kích hoạt mốc 7 Pentakill, hãy để Lightbringer hạ gục kẻ địch và đạt cấp 10!",
       "apiName": "DA_19_PentakillPrismaticTour"
@@ -6587,7 +6587,7 @@
       "name": "Pentakill Prismatic Tour+",
       "desc": "Gain the Pentakill Prismatic Quest, 3 Pentakill champions, 2 components, and 10 gold.With 7 Pentakill active, have the Lightbringer get kills and reach level 10!",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-pentakillprismatictourplus.webp",
       "nameVi": "Pentakill Nhạc Hội Muôn Màu+",
       "descVi": "Nhận Nhiệm Vụ Kim Cương Pentakill, 3 tướng Pentakill, 2 trang bị thành phần và 10 vàng. Khi kích hoạt mốc 7 Pentakill, hãy để Lightbringer hạ gục kẻ địch và đạt cấp 10!",
       "apiName": "DA_19_PentakillPrismaticTourPlus"
@@ -6596,7 +6596,7 @@
       "name": "Prismatic Destiny",
       "desc": "Gain a random Prismatic Augment and 2 gold.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-prismaticdestiny3.webp",
+      "icon": "/tft/set19/augments/da-prismaticdestiny.webp",
       "nameVi": "Vận Mệnh Kim Cương",
       "descVi": "Nhận 1 Nâng Cấp Kim Cương ngẫu nhiên và 2 vàng.",
       "apiName": "DA_PrismaticDestiny"
@@ -6605,7 +6605,7 @@
       "name": "Prismatic Destiny+",
       "desc": "Gain a random Prismatic Augment and 7 gold.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-prismaticdestinyplus3.webp",
+      "icon": "/tft/set19/augments/da-prismaticdestinyplus.webp",
       "nameVi": "Vận Mệnh Kim Cương+",
       "descVi": "Nhận 1 Nâng Cấp Kim Cương ngẫu nhiên và 7 vàng.",
       "apiName": "DA_PrismaticDestinyPlus"
@@ -6614,7 +6614,7 @@
       "name": "Prismatic Ticket",
       "desc": "Each time your shop is rerolled you have a 45% chance to gain a free reroll.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-prismaticticket3.webp",
+      "icon": "/tft/set19/augments/da-prismaticticket.webp",
       "nameVi": "Vé Kim Cương",
       "descVi": "Mỗi khi cửa hàng được đổi lại, bạn có 45% tỉ lệ nhận được thêm 1 lượt đổi miễn phí.",
       "apiName": "DA_PrismaticTicket"
@@ -6623,7 +6623,7 @@
       "name": "Pyramid Scheme",
       "desc": "After fighting a player who isn't in the Pyramid Scheme, steal 3 gold from them and give them a weaker copy of this augment. Round Start: Gain 1 gold per player in the Scheme, or 10 gold if all players are in the Scheme",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-pyramidscheme.webp",
       "nameVi": "Mô Hình Đa Cấp Độ",
       "descVi": "Sau khi giao đấu với một người chơi chưa nằm trong Mô Hình Đa Cấp Độ, đánh cắp 3 vàng từ họ và cho họ một bản sao yếu hơn của nâng cấp này. Bắt Đầu Vòng Đấu: Nhận 1 vàng với mỗi người chơi trong Mô Hình, hoặc 10 vàng nếu tất cả người chơi đều trong Mô Hình",
       "apiName": "DA_19_PyramidScheme"
@@ -6632,7 +6632,7 @@
       "name": "Radiant Rascal",
       "desc": "Gain a Radiant Thief's Gloves item. This equips 2 random Radiant items every round.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-radiantrascal3.webp",
+      "icon": "/tft/set19/augments/da-radiantrascal.webp",
       "nameVi": "Quang Lân Tiểu Yêu",
       "descVi": "Nhận 1 trang bị Găng Đạo Tặc Ánh Sáng. Vật phẩm này sẽ lắp 2 trang bị Ánh Sáng ngẫu nhiên mỗi vòng đấu.",
       "apiName": "DA_RadiantRascal"
@@ -6641,7 +6641,7 @@
       "name": "Radiant Relics",
       "desc": "Choose 1 of 5 Radiant Items. Gain a Magnetic Remover.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-radiantrelic3.webp",
+      "icon": "/tft/set19/augments/da-radiantrelic.webp",
       "nameVi": "Kho Thần Tích",
       "descVi": "Chọn 1 trong 5 Trang Bị Ánh Sáng. Nhận 1 Nam Châm Ma Thuật.",
       "apiName": "DA_RadiantRelic"
@@ -6650,7 +6650,7 @@
       "name": "Renegade Circlet",
       "desc": "Gain a Renegade Emblem, a Sparring Gloves, and a 2-star Qiyana.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-renegadecirclet.webp",
       "nameVi": "Vòng Tròn Ngoại Đạo",
       "descVi": "Nhận 1 Ấn Ngoại Đạo, 1 Găng Đấu Tập và 1 Qiyana 2 sao.",
       "apiName": "DA_19_RenegadeCirclet"
@@ -6659,7 +6659,7 @@
       "name": "Renegade Crown",
       "desc": "Gain a Renegade Emblem, a Hand of Justice, and a Qiyana.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-renegadecrown.webp",
       "nameVi": "Vương Miện Ngoại Đạo",
       "descVi": "Nhận 1 Ấn Ngoại Đạo, 1 Bàn Tay Công Lý và 1 Qiyana.",
       "apiName": "DA_19_RenegadeCrown"
@@ -6668,7 +6668,7 @@
       "name": "Rock Circlet",
       "desc": "Gain a Rock Emblem, a Needlessly Large Rod, and a Swain.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-demonvisioncirclet.webp",
       "nameVi": "Vòng Tròn Rock",
       "descVi": "Nhận 1 Ấn Rock, 1 Gậy Quá Khổ và 1 Swain.",
       "apiName": "DA_19_DemonVisionCirclet"
@@ -6677,7 +6677,7 @@
       "name": "Rock Crown",
       "desc": "Gain a Rock Emblem, a Hand Of Justice, and a Camille.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-demonvisioncrown.webp",
       "nameVi": "Vương Miện Rock",
       "descVi": "Nhận 1 Ấn Rock, 1 Bàn Tay Công Lý và 1 Camille.",
       "apiName": "DA_19_DemonVisionCrown"
@@ -6686,7 +6686,7 @@
       "name": "Royalties",
       "desc": "Gain a Tactician’s Crown and 2 gold. Every round for the rest of the game, gain 2 gold.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-royalties.webp",
       "nameVi": "Tiền Bản Quyền",
       "descVi": "Nhận 1 Vương Miện Chiến Thuật và 2 vàng. Mỗi vòng đấu cho đến hết trận, nhận 2 vàng.",
       "apiName": "DA_Royalties"
@@ -6695,7 +6695,7 @@
       "name": "Shimmerscale Essence",
       "desc": "Gain a Gambler's Blade. After 6 player combats, gain a Mogul's Mail.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-shimmerscaleessence3.webp",
+      "icon": "/tft/set19/augments/da-shimmerscaleessence.webp",
       "nameVi": "Tinh Túy Kim Long",
       "descVi": "Nhận 1 Kiếm Của Tay Bạc. Sau 6 giao tranh người chơi, nhận 1 Giáp Đại Hãn.",
       "apiName": "DA_ShimmerscaleEssence"
@@ -6704,7 +6704,7 @@
       "name": "Shopping Spree",
       "desc": "When you level up, gain a number of Shop refreshes equal to your level +1. Gain 7 gold.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-shoppingspree3.webp",
+      "icon": "/tft/set19/augments/da-shoppingspree.webp",
       "nameVi": "Tín Đồ Mua Sắm",
       "descVi": "Khi bạn thăng cấp, nhận số lượt đổi Cửa Hàng tương đương với cấp của bạn +1. Nhận 7 vàng.",
       "apiName": "DA_ShoppingSpree"
@@ -6713,7 +6713,7 @@
       "name": "Slayer Circlet",
       "desc": "Gain a Slayer Emblem, a Chain Vest, and a Briar.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-moshercirclet.webp",
       "nameVi": "Vòng Tròn Đồ Tể",
       "descVi": "Nhận 1 Ấn Đồ Tể, 1 Giáp Lưới và 1 Briar.",
       "apiName": "DA_19_MosherCirclet"
@@ -6722,7 +6722,7 @@
       "name": "Slayer Crown",
       "desc": "Gain a Slayer Emblem, a Titan's Resolve, and a Camille.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-moshercrown.webp",
       "nameVi": "Vương Miện Đồ Tể",
       "descVi": "Nhận 1 Ấn Đồ Tể, 1 Quyền Năng Khổng Lồ và 1 Camille.",
       "apiName": "DA_19_MosherCrown"
@@ -6731,7 +6731,7 @@
       "name": "Soul Awakening",
       "desc": "Combat start: Your team gains 1.5% Attack Damage and Ability Power per second for 10 seconds. At max stacks, deal 10% bonus true damage.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-soulawakening3.webp",
+      "icon": "/tft/set19/augments/da-soulawakening.webp",
       "nameVi": "Thức Tỉnh Linh Hồn",
       "descVi": "Bắt đầu giao tranh: Đội của bạn nhận 2% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật mỗi giây trong 10 giây. Khi đạt cộng dồn tối đa, gây thêm 10% sát thương chuẩn.",
       "apiName": "DA_SoulAwakening"
@@ -6740,7 +6740,7 @@
       "name": "Star of the Show",
       "desc": "Gain a 2-star 1-cost non-Tank champion and an Emblem for one of their traits. On Stage 3-1, gain 6 more copies of that champion.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-staroftheshow.webp",
       "nameVi": "Ngôi Sao Tâm Điểm",
       "descVi": "Nhận 1 tướng không phải Đỡ Đòn 1 vàng 2 sao và 1 Ấn của một trong các tộc/hệ của tướng đó. Tại Vòng 3-1, nhận thêm 6 bản sao của tướng đó.",
       "apiName": "DA_StarOfTheShow"
@@ -6749,7 +6749,7 @@
       "name": "Strange Duet III",
       "desc": "Allies that start combat isolated in pairs gain 8% Durability and 14% Damage Amp.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-strangeduetiii.webp",
       "nameVi": "Song Ca Kỳ Lạ III",
       "descVi": "Đồng minh bắt đầu giao tranh tách biệt theo cặp nhận 8% Chống Chịu và 14% Khuếch Đại Sát Thương.",
       "apiName": "DA_DangerousDuetIII"
@@ -6758,7 +6758,7 @@
       "name": "Sweet Treats",
       "desc": "Gain an Artifact anvil. Your team gains 16 Health for each item equipped on champions.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-sweettreats3.webp",
+      "icon": "/tft/set19/augments/da-sweettreats.webp",
       "nameVi": "Món Quà Ngọt Ngào",
       "descVi": "Nhận 1 gói Trang Bị Tạo Tác. Đội của bạn nhận 16 Máu với mỗi trang bị đang mang trên tướng.",
       "apiName": "DA_SweetTreats"
@@ -6767,7 +6767,7 @@
       "name": "Swiftstriker Circlet",
       "desc": "Gain a Swiftstriker Emblem, a Recurve Bow, and a Bard.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-swiftstrikercirclet.webp",
       "nameVi": "Vòng Tròn Tốc Kích",
       "descVi": "Nhận 1 Ấn Tốc Kích, 1 Cung Gỗ và 1 Bard.",
       "apiName": "DA_19_SwiftstrikerCirclet"
@@ -6776,7 +6776,7 @@
       "name": "Swiftstriker Crown",
       "desc": "Gain a Swiftstriker Emblem, a Rabadon's Deathcap, and a Bard.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-swiftstrikercrown.webp",
       "nameVi": "Vương Miện Tốc Kích",
       "descVi": "Nhận 1 Ấn Tốc Kích, 1 Mũ Phù Thủy Rabadon và 1 Bard.",
       "apiName": "DA_19_SwiftstrikerCrown"
@@ -6785,7 +6785,7 @@
       "name": "Sword Overflow",
       "desc": "Gain 4 BF Swords. Your BF Swords grant +4% Attack Speed.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-swordoverflow3.webp",
+      "icon": "/tft/set19/augments/da-swordoverflow.webp",
       "nameVi": "Đam Mê Kiếm",
       "descVi": "Nhận 4 Kiếm BF. Kiếm BF của bạn sẽ cho +4% Tốc Độ Đánh.",
       "apiName": "DA_SwordOverflow"
@@ -6794,7 +6794,7 @@
       "name": "TONS of Stats!",
       "desc": "Your team gains 88 Health, 8% Attack Damage, 8% Ability Power, 8 Armor, 8 Magic Resist, 8% Attack Speed, and 8 Mana.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-tonsofstatsii3.webp",
+      "icon": "/tft/set19/augments/da-tonsofstatsii.webp",
       "nameVi": "Cộng Mệt Nghỉ!",
       "descVi": "Đội của bạn nhận thêm 88 Máu, 8% Sức Mạnh Công Kích, 8% Sức Mạnh Phép Thuật, 8 Giáp, 8 Kháng Phép, 8% Tốc Độ Đánh và 8 Năng Lượng.",
       "apiName": "DA_TonsOfStatsII"
@@ -6803,7 +6803,7 @@
       "name": "Tactician's Kitchen",
       "desc": "Gain a random Emblem. After 3 rounds, gain a Tactician's Cape.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-tacticianskitchen3.webp",
+      "icon": "/tft/set19/augments/da-tacticianskitchen.webp",
       "nameVi": "Linh Thú Vào Bếp",
       "descVi": "Nhận 1 Ấn ngẫu nhiên. Sau 3 vòng đấu, nhận 1 Áo Choàng Chiến Thuật.",
       "apiName": "DA_TacticiansKitchen"
@@ -6812,7 +6812,7 @@
       "name": "The Golden Egg",
       "desc": "Gain a golden egg that hatches in 11 rounds for a huge amount of loot. Winning player combat speeds up the hatch timer by an extra round.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-goldenegg3.webp",
+      "icon": "/tft/set19/augments/da-goldenegg.webp",
       "nameVi": "Rồng Đẻ Trứng Vàng",
       "descVi": "Nhận 1 trứng vàng nở ra sau 11 vòng đấu, cho lượng lớn báu vật. Chiến thắng vòng giao tranh người chơi sẽ đẩy nhanh thời gian nở trứng thêm 1 vòng đấu.",
       "apiName": "DA_GoldenEgg"
@@ -6821,7 +6821,7 @@
       "name": "The Immortal Journey",
       "desc": "Gain a Xayah, a Spear of Shojin and 10 gold.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-heavenscale19-theimmortaljourney.webp",
       "nameVi": "Hành Trình Bất Tử",
       "descVi": "Nhận 1 Xayah, 1 Ngọn Giáo Shojin và 10 vàng.",
       "apiName": "DA_Heavenscale19_TheImmortalJourney"
@@ -6830,7 +6830,7 @@
       "name": "The Trait Tree",
       "desc": "Gain 3 random Emblems and 2 gold.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-thetraittree3.webp",
+      "icon": "/tft/set19/augments/da-thetraittree.webp",
       "nameVi": "Cây Tộc/Hệ",
       "descVi": "Nhận 3 Ấn ngẫu nhiên và 2 vàng.",
       "apiName": "DA_TheTraitTree"
@@ -6839,7 +6839,7 @@
       "name": "The Trait Tree+",
       "desc": "Gain 3 random Emblems, a Reforger, and 4 gold.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-thetraittreeplus3.webp",
+      "icon": "/tft/set19/augments/da-thetraittreeplus.webp",
       "nameVi": "Cây Tộc/Hệ+",
       "descVi": "Nhận 3 Ấn ngẫu nhiên, 1 Búa Rèn và 4 vàng.",
       "apiName": "DA_TheTraitTreePlus"
@@ -6848,7 +6848,7 @@
       "name": "Three Steps Ahead",
       "desc": "The next 3 times you lose a player combat, gain a 5-cost champion and 2 components.Space Gods Tactician's Crown, 2026",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-threestepsahead.webp",
       "nameVi": "Đi Trước 3 Bước",
       "descVi": "Trong 3 lần thua giao tranh với người chơi tiếp theo, nhận 1 tướng 5 vàng và 2 trang bị thành phần. Tactician's Crown Thần Không Gian, 2026",
       "apiName": "DA_ThreeStepsAhead"
@@ -6857,7 +6857,7 @@
       "name": "Trait Ladder",
       "desc": "Gain a random emblem. After fielding 2 non-unique traits in a player combat, gain a reward. Then increase the number of traits needed and the size of the reward.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-traitladder3.webp",
+      "icon": "/tft/set19/augments/da-traitladder.webp",
       "nameVi": "Thứ Hạng Tộc Hệ",
       "descVi": "Nhận 1 ấn ngẫu nhiên. Sau khi triển khai 2 tộc/hệ không độc nhất trong giao tranh người chơi, nhận 1 phần thưởng. Sau đó tăng số tộc/hệ cần thiết và giá trị của phần thưởng.",
       "apiName": "DA_TraitLadder"
@@ -6866,7 +6866,7 @@
       "name": "True Damage Circlet",
       "desc": "Gain a True Damage Emblem, a Giant's Belt, and an Ekko.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-truedamagecirclet.webp",
       "nameVi": "Vòng Tròn True Damage",
       "descVi": "Nhận 1 Ấn True Damage, 1 Đai Khổng Lồ và 1 Ekko.",
       "apiName": "DA_19_TrueDamageCirclet"
@@ -6875,7 +6875,7 @@
       "name": "True Damage Crown",
       "desc": "Gain a True Damage Emblem, an Infinity Edge, and a Senna.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-truedamagecrown.webp",
       "nameVi": "Vương Miện True Damage",
       "descVi": "Nhận 1 Ấn True Damage, 1 Vô Cực Kiếm và 1 Senna.",
       "apiName": "DA_19_TrueDamageCrown"
@@ -6884,7 +6884,7 @@
       "name": "True Damage Prismatic Tour",
       "desc": "Gain the True Damage Prismatic Quest, 3 True Damage champions, 3 components, and 2 gold.Hit the right sequence of wins and losses with 5 True Damage active!",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-19-truedamageprismatictour.webp",
       "nameVi": "True Damage Nhạc Hội Muôn Màu",
       "descVi": "Nhận Nhiệm Vụ Kim Cương True Damage, 3 tướng True Damage, 3 trang bị thành phần và 2 vàng. Đạt đúng chuỗi thắng và thua với 5 tướng True Damage được kích hoạt!",
       "apiName": "DA_19_TrueDamagePrismaticTour"
@@ -6893,7 +6893,7 @@
       "name": "Unearthed Treasure",
       "desc": "After player combat, each unique Beach Pop champion empowered by a Beach Pop instrument has a chance to uncover some loot! Gain a Taric, a Zoe, and a Renekton.",
       "rarity": 3,
-      "icon": null,
+      "icon": "/tft/set19/augments/da-oceansong19-econaugment.webp",
       "nameVi": "Kho Báu Được Khai Quật",
       "descVi": "Sau giao tranh người chơi, mỗi tướng Beach Pop khác nhau được cường hóa bởi một nhạc cụ Beach Pop có tỉ lệ tìm thấy báu vật! Nhận 1 Taric, 1 Zoe và 1 Renekton.",
       "apiName": "DA_Oceansong19_EconAugment"
@@ -6902,7 +6902,7 @@
       "name": "Upward Mobility",
       "desc": "Buying XP costs 1 less. Gain 2 Health and 2 Shop rerolls whenever you level up.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-upwardmobility3.webp",
+      "icon": "/tft/set19/augments/da-upwardmobility.webp",
       "nameVi": "Đẩy Nhanh Tiến Độ",
       "descVi": "Giảm 1 vàng khi mua XP. Nhận 2 Máu và 2 lượt đổi Cửa Hàng mỗi khi bạn thăng cấp.",
       "apiName": "DA_UpwardMobility"
@@ -6911,7 +6911,7 @@
       "name": "Urf's Grab Bag",
       "desc": "Gain 1 Spatula, 3 random components, and 5 gold.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-urfsgrabbag3.webp",
+      "icon": "/tft/set19/augments/da-urfsgrabbag.webp",
       "nameVi": "Túi Đồ Urf",
       "descVi": "Nhận 1 Xẻng Vàng, 3 trang bị thành phần ngẫu nhiên và 5 vàng.",
       "apiName": "DA_UrfsGrabBag"
@@ -6920,7 +6920,7 @@
       "name": "Verticality III",
       "desc": "Champions gain 3.5% Attack Damage, 3.5% Ability Power, 3 Armor, and 3 Magic Resist for each ally that shares a trait with them.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-verticalityiii3.webp",
+      "icon": "/tft/set19/augments/da-verticalityiii.webp",
       "nameVi": "Chỉ Một Con Đường III",
       "descVi": "Các Tướng nhận được 4% Sức Mạnh Công Kích, 4% Sức Mạnh Phép Thuật, 3 Giáp và 3 Kháng Phép cho mỗi đồng minh có cùng tộc/hệ với họ.",
       "apiName": "DA_VerticalityIII"
@@ -6929,7 +6929,7 @@
       "name": "Wand Overflow",
       "desc": "Gain 4 Needlessly Large Rods. Your Needlessly Large Rods grant +5% Attack Speed.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-wandoverflow3.webp",
+      "icon": "/tft/set19/augments/da-wandoverflow.webp",
       "nameVi": "Đam Mê Gậy",
       "descVi": "Nhận 4 Gậy Quá Khổ. Gậy Quá Khổ của bạn sẽ cho +5% Tốc Độ Đánh.",
       "apiName": "DA_WandOverflow"
@@ -6938,7 +6938,7 @@
       "name": "We Stick Together",
       "desc": "Gain an Emblem of a random trait and a completed item anvil. Allies with that trait gain 25% Attack Speed.Into The Arcane Tactician's Crown, 2025",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-westicktogether3.webp",
+      "icon": "/tft/set19/augments/da-westicktogether.webp",
       "nameVi": "Kề Vai Sát Cánh",
       "descVi": "Nhận 1 Ấn tộc/hệ ngẫu nhiên và một gói trang bị hoàn chỉnh. Các đồng minh mang tộc/hệ đó nhận 25% Tốc Độ Đánh. {Augment.Variant.WeStickTogether.Tooltip} {Augment.Variant.WeStickTogether.Trait} Tactician's Crown Bước Vào Arcane, 2025",
       "apiName": "DA_WeStickTogether"
@@ -6947,7 +6947,7 @@
       "name": "Worth the Wait II",
       "desc": "Gain 2 copies of a random 2-cost champion. Gain another copy of them at the start of each round for the rest of the game.",
       "rarity": 3,
-      "icon": "/tft/set19/augments/da-worththewaitii3.webp",
+      "icon": "/tft/set19/augments/da-worththewaitii.webp",
       "nameVi": "Chờ Đợi Xứng Đáng II",
       "descVi": "Nhận 2 bản sao của 1 tướng 2 vàng ngẫu nhiên. Nhận 1 bản sao nữa của tướng đó khi bắt đầu mỗi vòng đấu cho đến hết trận.",
       "apiName": "DA_WorththeWaitII"
@@ -7073,7 +7073,7 @@
       "name": "Component Buffet",
       "desc": "Whenever you would get a component, gain a component anvil instead. Gain a random component. The anvil offers 4 choices.",
       "rarity": 1,
-      "icon": "/tft/set19/augments/da_componentbuffet.png",
+      "icon": "/tft/set19/augments/da-componentbuffet.webp",
       "nameVi": "Đại Tiệc Trang Bị",
       "descVi": "Mỗi khi nhận 1 trang bị thành phần, nó biến đổi thành gói trang bị thành phần. Nhận 1 trang bị thành phần ngẫu nhiên. Gói trang bị này sẽ đưa ra 4 lựa chọn.",
       "apiName": "DA_ComponentBuffet"
