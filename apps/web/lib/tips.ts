@@ -61,9 +61,10 @@ const set19ChampionByName = new Map(set19.champions.map((champion) => [champion.
 // on the unit (apps/api/src/comps.ts), so the badge and the popup agree.
 // shortcut: keyed by name, so Akali (two entries, two quests) shows the last
 // entry's quest; key by apiName when a surface knows which one it drew.
-const unlockOf = (name: string, lang: Lang): string | null => {
+const unlockOf = (name: string, lang: Lang): { text: string | null; levelRequired: number | null } => {
   const unlock = set19ChampionByName.get(name)?.unlock;
-  return unlock ? pick(lang, unlock.en, unlock.vi) : null;
+  if (!unlock) return { text: null, levelRequired: null };
+  return { text: pick(lang, unlock.en, unlock.vi), levelRequired: unlock.levelRequired ?? null };
 };
 
 const iconByName: Record<string, string> = {};
@@ -127,7 +128,7 @@ export function championDetail(name: string, lang: Lang): ChampionDetail | null 
 }
 
 export type TipData =
-  | { kind: 'champion'; name: string; cost: number; traits: { key: string; name: string; icon: string | null }[]; ability: { name: string; desc: string; keywords: string[]; icon: string | null } | null; mana: { start: number; max: number } | null; unlock: string | null }
+  | { kind: 'champion'; name: string; cost: number; traits: { key: string; name: string; icon: string | null }[]; ability: { name: string; desc: string; keywords: string[]; icon: string | null } | null; mana: { start: number; max: number } | null; unlock: string | null; levelRequired: number | null }
   | { kind: 'item'; name: string; desc: string; composition: NamedIcon[] }
   | { kind: 'augment'; name: string; desc: string; rarity: number | null }
   | { kind: 'trait'; name: string; desc: string; icon: string | null; thresholds: number[]; styles: number[]; breakpoints: Breakpoint[] };
@@ -144,6 +145,7 @@ export function getTip(kind: string, name: string, lang: Lang, set?: number | st
         const parts = String(champion19.ability.mana).split('/').map(Number);
         mana = parts.length > 1 ? { start: parts[0] || 0, max: parts[1] || 0 } : { start: 0, max: parts[0] || 0 };
       }
+      const unlock = unlockOf(champion19.name, lang);
       return {
         kind,
         name: pick(lang, champion19.name, champion19.nameVi),
@@ -165,7 +167,8 @@ export function getTip(kind: string, name: string, lang: Lang, set?: number | st
             }
           : null,
         mana,
-        unlock: unlockOf(champion19.name, lang),
+        unlock: unlock.text,
+        levelRequired: unlock.levelRequired,
       };
     }
     const champion = championByName.get(name);
@@ -188,7 +191,8 @@ export function getTip(kind: string, name: string, lang: Lang, set?: number | st
           }
         : null,
       mana: champion.mana,
-      unlock: unlockOf(name, lang),
+      unlock: unlockOf(name, lang).text,
+      levelRequired: unlockOf(name, lang).levelRequired,
     };
   }
   if (kind === 'item') {

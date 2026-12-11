@@ -35,6 +35,11 @@ function ChampionCard({ tip, context, lang }: { tip: Extract<TipData, { kind: 'c
             <p className="text-[10px] font-semibold uppercase tracking-wide text-mist">{messages[lang].hover.unlock}</p>
             <p className="mt-0.5 text-xs leading-relaxed text-fog">{tip.unlock}</p>
           </div>
+          {tip.levelRequired != null ? (
+            <div className="shrink-0 flex h-6 items-center justify-center rounded-md border border-brand bg-brand/10 px-2 py-0.5 text-[10px] font-semibold text-brand uppercase tracking-wider" title={messages[lang].hover.levelRequired(tip.levelRequired)}>
+              <span className="mr-0.5">Lv {tip.levelRequired}</span>
+            </div>
+          ) : null}
         </div>
       ) : null}
       {tip.ability ? (
