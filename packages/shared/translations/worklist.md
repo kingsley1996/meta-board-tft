@@ -1,22 +1,20 @@
 # Bản dịch tiếng Việt — danh sách chuỗi cần dịch
 
-Sinh tự động bởi `scripts/extract-translation-tasks.mjs` — 2026-10-22T18:35:54.592Z
+Sinh tự động bởi `scripts/extract-translation-tasks.mjs` — 2026-12-09T12:40:22.460Z
 
-Tổng cộng **1038** chuỗi.
-Trong đó **1038** đã có bản tiếng Việt từ dữ liệu hiện có,
-còn **0** chuỗi hoặc đoạn nội dung chưa dịch.
+Tổng cộng **1300** chuỗi.
+Trong đó **696** đã có bản tiếng Việt từ dữ liệu hiện có,
+còn **604** chuỗi hoặc đoạn nội dung chưa dịch.
 Sau khi điền `vi`, chạy lại script để tạo `packages/shared/data/translation-catalog.json`; các trang EN/VI sẽ đọc bản dịch này.
 
 | Nhóm | Tổng | Sẵn có | Cần dịch | Loại |
 |---|---|---|---|---|
-| `loot` | 544 | 544 | 0 | augment-odds-title, board-feature, board-title, card-name, category-heading, cell, column-header, fact-label, outcome-item, owner-description, owner-name, page-name, page-title, table-group, table-note, table-title |
-| `economy` | 297 | 297 | 0 | comp-name, comp-tip, round-plan, strategy-name |
+| `loot` | 834 | 385 | 449 | augment-odds-title, card-name, category-heading, cell, column-header, outcome-item, owner-description, owner-name, page-name, page-title, table-note, table-title |
+| `economy` | 229 | 76 | 153 | comp-name, comp-tip, round-plan, strategy-name |
 | `tips` | 18 | 18 | 0 | article-list-item, article-paragraph |
-| `wisps` | 8 | 8 | 0 | wisp-category, wisp-name |
-| `mechanics` | 27 | 27 | 0 | set-name, topic-title |
-| `tft` | 1 | 1 | 0 | set-name |
-| `ui` | 1 | 1 | 0 | message |
-| `comps` | 142 | 142 | 0 | comp-stage, comp-tips |
+| `mechanics` | 28 | 27 | 1 | set-name, topic-title |
+| `tft` | 1 | 0 | 1 | set-name |
+| `comps` | 190 | 190 | 0 | comp-playstyle, comp-stage, comp-tips |
 
 Cách làm: điền giá trị vào trường `vi` trong `packages/shared/translations/worklist.json`.
 Chạy lại `node scripts/extract-translation-tasks.mjs` để cập nhật danh sách; bản dịch đã nhập sẽ được giữ lại.
@@ -24,560 +22,1013 @@ Chạy lại `node scripts/extract-translation-tasks.mjs` để cập nhật dan
 > Chỉ dịch văn bản tiếng Anh. Giữ nguyên tên tướng, tộc hệ, trang bị,
 > nâng cấp, con số và ký hiệu (`2-1`, `4-2`, `Lv.8`, `%`).
 
-## loot (544)
+## loot (834)
 
-### Đã có sẵn — cần kiểm tra lại (544)
+### Cần dịch (449)
+
+| # | Loại | EN | VI | Xuất hiện |
+|---|---|---|---|---|
+| 1 | cell | 60 XP | |  |
+| 2 | augment-odds-title | Gold &gt; Gold: 31.19% of games | |  |
+| 3 | augment-odds-title | Gold &gt; Silver: 18.35% of games | |  |
+| 4 | augment-odds-title | Gold &gt; Prismatic: 15.6% of games | |  |
+| 5 | augment-odds-title | Silver &gt; Gold: 15.6% of games | |  |
+| 6 | augment-odds-title | Silver &gt; Silver: 9.17% of games | |  |
+| 7 | augment-odds-title | Silver &gt; Prismatic: 0.92% of games | |  |
+| 8 | augment-odds-title | Prismatic &gt; Silver: 4.59% of games | |  |
+| 9 | augment-odds-title | Prismatic &gt; Gold: 2.75% of games | |  |
+| 10 | augment-odds-title | Prismatic &gt; Prismatic: 1.83% of games | |  |
+| 11 | augment-odds-title | Gold &gt; Gold &gt; Gold: 20.18% of games | |  |
+| 12 | augment-odds-title | Gold &gt; Gold &gt; Prismatic: 11.01% of games | |  |
+| 13 | augment-odds-title | Gold &gt; Silver &gt; Gold: 16.51% of games | |  |
+| 14 | augment-odds-title | Gold &gt; Silver &gt; Prismatic: 1.83% of games | |  |
+| 15 | augment-odds-title | Gold &gt; Prismatic &gt; Gold: 9.17% of games | |  |
+| 16 | augment-odds-title | Gold &gt; Prismatic &gt; Silver: 5.5% of games | |  |
+| 17 | augment-odds-title | Gold &gt; Prismatic &gt; Prismatic: 0.92% of games | |  |
+| 18 | augment-odds-title | Silver &gt; Gold &gt; Gold: 11.01% of games | |  |
+| 19 | augment-odds-title | Silver &gt; Gold &gt; Prismatic: 4.59% of games | |  |
+| 20 | augment-odds-title | Silver &gt; Silver &gt; Gold: 4.59% of games | |  |
+| 21 | augment-odds-title | Silver &gt; Silver &gt; Prismatic: 4.59% of games | |  |
+| 22 | augment-odds-title | Silver &gt; Prismatic &gt; Prismatic: 0.92% of games | |  |
+| 23 | augment-odds-title | Prismatic &gt; Silver &gt; Gold: 3.67% of games | |  |
+| 24 | augment-odds-title | Prismatic &gt; Silver &gt; Prismatic: 0.92% of games | |  |
+| 25 | augment-odds-title | Prismatic &gt; Gold &gt; Gold: 1.83% of games | |  |
+| 26 | augment-odds-title | Prismatic &gt; Gold &gt; Prismatic: 0.92% of games | |  |
+| 27 | augment-odds-title | Prismatic &gt; Prismatic &gt; Prismatic: 0.92% of games | |  |
+| 28 | augment-odds-title | Prismatic &gt; Prismatic &gt; Gold: 0.92% of games | |  |
+| 29 | cell | 1 9 Stage 2 Normal | |  |
+| 30 | cell | 1 9 Twos And Threes | |  |
+| 31 | cell | 1 9 All Threes | | ×2 |
+| 32 | cell | 1 9 All Twos | |  |
+| 33 | cell | 1 9 Opening | | ×3 |
+| 34 | cell | 1 9 One Of All | | ×3 |
+| 35 | cell | 1 9 Spats And Random | | ×3 |
+| 36 | cell | 1 9 Stage 3 Normal | |  |
+| 37 | cell | 1 9 Threes And Fours | |  |
+| 38 | cell | 1 9 Stage 4 Normal | |  |
+| 39 | cell | 1 9 More Fives | | ×4 |
+| 40 | cell | 1 9 Fours And Fives | | ×4 |
+| 41 | cell | 1 9 All Fours | | ×4 |
+| 42 | cell | 1 9 Stage 5 Normal | | ×3 |
+| 43 | cell | 1 9 All Random Full | |  |
+| 44 | cell | 1 9 Completed Unbuilt | | ×3 |
+| 45 | cell | 1 9 Completed And 2 Emblems | | ×3 |
+| 46 | cell | 1 9 Completed And 3 Emblems | | ×3 |
+| 47 | cell | 1 9 Sword Full | |  |
+| 48 | cell | 1 9 Vest Full | |  |
+| 49 | cell | 1 9 Belt Full | |  |
+| 50 | cell | 1 9 Bow Full | |  |
+| 51 | cell | 1 9 Cloak Full | |  |
+| 52 | cell | 1 9 Tear Full | |  |
+| 53 | cell | 1 9 Gloves Full | |  |
+| 54 | cell | 1 9 Rod Full | |  |
+| 55 | cell | 1 9 All Tactician Items | |  |
+| 56 | cell | 1 9 Half Full Half Comp | | ×2 |
+| 57 | cell | x3 x5 Upgraded | |  |
+| 58 | cell | x5 Upgraded | | ×2 |
+| 59 | cell | x4 Upgraded | | ×2 |
+| 60 | cell | x2 x3 Upgraded | |  |
+| 61 | cell | x5 x3 Upgraded | |  |
+| 62 | cell | x3 x3 Upgraded | |  |
+| 63 | cell | x2 Upgraded | | ×4 |
+| 64 | cell | x3 Upgraded | | ×4 |
+| 65 | cell | x2 x2 Upgraded | |  |
+| 66 | table-title | Dragon | |  |
+| 67 | table-title | Elder Dragon | |  |
+| 68 | column-header | Excluded Augments | |  |
+| 69 | cell | Augment Crescendo | |  |
+| 70 | cell | Malzahar changes augments this game to be silver, gold, then prismatic tier. | |  |
+| 71 | cell | Janna modifies each level to cost 2 XP less. | |  |
+| 72 | cell | Excluded: | | ×9 |
+| 73 | cell | Mel changes all augments to gold tier this game. | |  |
+| 74 | cell | Ekko grants you a completed item anvil. | |  |
+| 75 | cell | Jinx gives you two component anvils. | |  |
+| 76 | cell | Illaoi grants you gold at the start of every stage. | |  |
+| 77 | cell | Rell turns the last augment to gold this game. | |  |
+| 78 | cell | Ahri changes the first augment to be gold this game. | |  |
+| 79 | cell | Gwen's Gifts | |  |
+| 80 | cell | After the first 2 carousels, Gwen gifts players a component and a special pair of scissors. | |  |
+| 81 | cell | On Stage 3-3, all players gain 2 random completed items and 2 Reforgers. | |  |
+| 82 | cell | Teemo grants you free Shop rerolls every stage. | |  |
+| 83 | cell | Scuttle Party | |  |
+| 84 | cell | The stage is overrun with crabs that drop bonus loot! | |  |
+| 85 | cell | Kobuko upgrades your starting champion to 2-star. | |  |
+| 86 | cell | Beat Drop | |  |
+| 87 | cell | Braum drops you powerful loot at 40 player health. | |  |
+| 88 | cell | Smeech begins your journey with 3 random emblems. | |  |
+| 89 | cell | Prismatic Finale | |  |
+| 90 | cell | Nunu & Willump make the final augment round prismatic! | |  |
+| 91 | cell | Akali changes the first augment to prismatic this game. | |  |
+| 92 | cell | Rakan changes all augments to prismatic tier this game. | |  |
+| 93 | cell | Star Attraction | |  |
+| 94 | cell | Gain a 5-cost champion holding a recommended item that cannot be fielded until Stage 4-6. | |  |
+| 95 | cell | Lucky Treasure | |  |
+| 96 | cell | On Stage 3-5, all players gain a Radiant Lucky Item Chest. | |  |
+| 97 | cell | Prismatic Tour | |  |
+| 98 | cell | All augments offered this game will be prismatic tier. Gain 3 different 1-cost Prismatic Tour members. | |  |
+| 99 | cell | Gain another copy of your starting champion every 2 combats. | |  |
+| 100 | page-title | How Miss Fortune's 8-Bit Trait Works | |  |
+| 101 | table-title | 8-Bit High Score Cashouts | | ×2 |
+| 102 | column-header | Score | | ×2 |
+| 103 | column-header | Rewards | | ×7 |
+| 104 | cell | x4 Gold Coin | |  |
+| 105 | cell | Lesser Champion Duplicator x4 Gold Coin | |  |
+| 106 | cell | Random 5-cost Random 4-cost | |  |
+| 107 | cell | Unique Completed Item x2 Reforger | |  |
+| 108 | cell | Artifact Item Anvil | | ×3 |
+| 109 | cell | Radiant Spear of Shojin Radiant Infinity Edge Radiant Deathblade Golden Item Remover | |  |
+| 110 | cell | x9 Champion Duplicator | |  |
+| 111 | page-title | How Collab Works | |  |
+| 112 | owner-description | Collab champions become inspired after taking or dealing damage 8 times, gaining Attack Damage and Ability Power. Every 7 inspirations during player combat, gain copies of Collab champions. (0/7) (3) 12% (5) 22% Each game a different set of champions gain the Collab trait! | |  |
+| 113 | table-title | Collab Champion Groups | |  |
+| 114 | table-title | Collab Cashout Odds by Stage | | ×4 |
+| 115 | cell | 1-cost Collab Champion | |  |
+| 116 | cell | x2 1-cost Collab Champion | | ×2 |
+| 117 | cell | 2-cost Collab Champion | | ×2 |
+| 118 | cell | 3-cost Collab Champion | | ×3 |
+| 119 | cell | Average Value | | ×4 |
+| 120 | cell | 2-cost Collab Champion 1-cost Collab Champion | | ×2 |
+| 121 | cell | 4-cost Collab Champion | | ×3 |
+| 122 | cell | x2 2-cost Collab Champion | | ×2 |
+| 123 | cell | 3-cost Collab Champion 1-cost Collab Champion | | ×2 |
+| 124 | cell | 5-cost Collab Champion | | ×2 |
+| 125 | column-header | Stage 5+ | | ×2 |
+| 126 | cell | 3-cost Collab Champion 2-cost Collab Champion | |  |
+| 127 | cell | 4-cost Collab Champion 1-cost Collab Champion | |  |
+| 128 | page-title | How Gu Feng Works | |  |
+| 129 | owner-description | Gu Feng champions gain stats, scaling with your player level. (2) 2% and 2 per level. (3) and 2% per level. (4) Choose between two Scrolls that can be equipped by Gu Feng champions. One of the Scrolls opens a dangerous path to Level 11. Stats: % , , 0% | |  |
+| 130 | table-title | Heavenscale 19 Items | |  |
+| 131 | outcome-item | Scroll of Heavenly Prayer | |  |
+| 132 | outcome-item | Scroll of The Beast | |  |
+| 133 | table-title | Gu Feng Stats per Level | |  |
+| 134 | page-title | Hyperpop Tables | |  |
+| 135 | owner-description | Hyperpop champions gain Health and Attack Speed. After player combat, they generate 3/6/12/40 Hype based on their star level + 1 Hype per takedown. Each time you hit a new Hype Level, gain special rewards! At higher trait tiers, gain more Hype! (2) 100 , 10% (3) 150 , 15% , 1.5x Hype (4) 200 , 20% , 2.5x Hype (5) 350 , 33% , 3x Hype | |  |
+| 136 | table-title | How Hype Works | |  |
+| 137 | column-header | 2 &times;1 | |  |
+| 138 | column-header | 3 &times;1.5 | |  |
+| 139 | column-header | 4 &times;2.5 | |  |
+| 140 | column-header | 5 &times;3 | |  |
+| 141 | table-title | Hyperpop Tables | | ×3 |
+| 142 | column-header | Hype | | ×3 |
+| 143 | cell | x1 Gold Coin | |  |
+| 144 | cell | Tiny Champion Duplicator | |  |
+| 145 | cell | x2 Gold Coin | |  |
+| 146 | cell | x3 Gold Coin | |  |
+| 147 | cell | Tiny Champion Duplicator x1 Gold Coin | |  |
+| 148 | cell | Elise 12.5% Sett 12.5% Zoe 12.5% Yunara 12.5% x2 Renekton 12.5% x2 Illaoi 12.5% x2 Lucian 12.5% x2 Karthus 12.5% | |  |
+| 149 | cell | x2 Gold Coin x2 Item Remover | |  |
+| 150 | cell | Lesser Champion Duplicator | | ×2 |
+| 151 | cell | Unique Component | |  |
+| 152 | cell | x9 Gold Coin | | ×2 |
+| 153 | cell | Ahri 20% Garen 20% Xayah 20% Locke 20% Shyvana 20% | |  |
+| 154 | cell | x3 Gold Coin Component Anvil | |  |
+| 155 | cell | Ahri 20% Garen 20% Xayah 20% Locke 20% Shyvana 20% + Random 5-cost | |  |
+| 156 | cell | Same Component | |  |
+| 157 | cell | Arcanist Emblem 20% Choreographer Emblem 20% Frontman Emblem 20% Hitmaker Emblem 20% Swiftstriker Emblem 20% | |  |
+| 158 | cell | x2 Random 5-cost | |  |
+| 159 | cell | x50 Gold Coin | |  |
+| 160 | cell | Hyperpop Radiant Finale x80 Gold Coin x2 Tacticians Crown | |  |
+| 161 | page-title | How Illbeats Works: Mixer, Decibels and Gold per Kill | |  |
+| 162 | owner-description | Open the Illbeats Mixer to allocate Decibels. Illbeats champions receive different stats based on your mix. Your team gains 50% of the mix. (2) 10 Decibels (3) 15 Decibels (4) 18 Decibels. The mix is 65% stronger. Health: Attack Damage: Ability Power: Gold Chance on Kill: (Total Gold: 0 ) | |  |
+| 163 | table-title | Illbeat Decibel Stat Conversions | |  |
+| 164 | column-header | dB | |  |
+| 165 | column-header | Health | |  |
+| 166 | column-header | Attack Damage | |  |
+| 167 | column-header | Ability Power | |  |
+| 168 | column-header | Gold Chance on Kill | |  |
+| 169 | table-title | Illbeats Gold on Kill | |  |
+| 170 | page-title | How Ionic Spark Works | |  |
+| 171 | owner-description | Fans cheer on Ionic Spark members with gifts every 4 seconds. Ionic Spark members gain Health. (3) 100 ; Letters that restore 2% Health and grant 7% (5) 225 ; Personalized gifts that grant 22% or 22% (7) 400 ; Every 2 player combats, gain gold and a consumable! (10) Fans rush the stage! Next Delivery: 0 player combats | |  |
+| 172 | table-title | Ionic Spark 19 Reward Table 2 | |  |
+| 173 | outcome-item | Random AS small snack | | ×4 |
+| 174 | table-title | Ionic Spark 19 Small AD 5G | |  |
+| 175 | outcome-item | Fearless Charm | |  |
+| 176 | table-title | Ionic Spark 19 Small AP 5G | |  |
+| 177 | outcome-item | Passion Charm | |  |
+| 178 | table-title | Ionic Spark 19 Small HP 5G | |  |
+| 179 | outcome-item | Joyous Charm | |  |
+| 180 | page-title | How True Damage Works | |  |
+| 181 | owner-description | While on the A-Side, earn Bling for winning player combat. On the B-Side, earn Bling for losing. Every 4 rounds, choose to convert Bling into rewards or Keep Rising. A-Side: Win 3) True Damage members deal 18% bonus true damage. Gain 2 Bling on kill + 15 if you win combat. 5) 30% true damage. 4 Bling on kill + 20 if you win combat. 5) 67% true damage. 10 Bling on kill + 30 if you win combat. Prismatic: KNOW MY NAME blasts from the record player! True Damage members deal 99% bonus true damage and earn double the bling. B-Side: Lose 3) After losing, gain 20 Bling + 4 per consecutive loss on the B-Side. If you win, lose 20% of your Bling. 5) Each round after combat, heal 2 player Health and gain 2 XP. 5) Each round after combat, heal 2 player Health and gain 2 XP. Prismatic: GIANTS blasts from the record player! True Damage members deal 99% bonus true damage and drop gold on kill. | |  |
+| 182 | table-title | True Damage Bling Cashouts | | ×12 |
+| 183 | outcome-item | 3-cost True Damage Champion | |  |
+| 184 | outcome-item | Unique Emblem | |  |
+| 185 | outcome-item | Unique Completed Item | | ×2 |
+| 186 | outcome-item | Unique Radiant Item | |  |
+| 187 | outcome-item | Akali | | ×2 |
+| 188 | outcome-item | Unique Tacticians | | ×2 |
+| 189 | outcome-item | Random 5-cost 3-star | |  |
+| 190 | table-title | How to Earn Bling | |  |
+| 191 | column-header | 5 Prismatic | |  |
+| 192 | cell | Win | |  |
+| 193 | cell | Kill | |  |
+| 194 | page-title | How Seraphine and the Indie Trait Works | |  |
+| 195 | table-title | Bank Contributions | |  |
+| 196 | cell | Bank Gold | |  |
+| 197 | table-title | Tailored or Random Chance | |  |
+| 198 | cell | Copies | |  |
+| 199 | table-title | Unit Provided | |  |
+| 200 | cell | Random | |  |
+| 201 | cell | Tailored | |  |
+| 202 | table-title | Restrictions | |  |
+| 203 | cell | Bank needed | |  |
+| 204 | table-title | How Seraphine and the Indie Trait Works | | ×2 |
+| 205 | column-header | Number of 3-stars | | ×2 |
+| 206 | cell | Component Anvil x5 Gold Coin | |  |
+| 207 | table-title | Example Game | |  |
+| 208 | column-header | Gift 1 | |  |
+| 209 | column-header | Gift 2 | |  |
+| 210 | column-header | Gift 3 | |  |
+| 211 | column-header | Gift 4 | |  |
+| 212 | column-header | Gift 5 | |  |
+| 213 | cell | Stage 2 +1 per round | |  |
+| 214 | cell | Elise Random 2-5 Before 0 Added +1 Cost &minus;1 After 0 | |  |
+| 215 | cell | Gnar Random 2-6 Before 0 Added +1 Cost &minus;1 After 0 | |  |
+| 216 | cell | Katarina Random 2-7 Before 0 Added +1 Cost &minus;1 After 0 | |  |
+| 217 | cell | Stage 3 +1.5 per round | |  |
+| 218 | cell | Kayn Random 3-2 Before 0 Added +1.5 Cost &minus;1 After 0.5 | |  |
+| 219 | cell | Kennen Tailored 3-3 Before 0.5 Added +1.5 Cost &minus;1.5 After 0.5 | |  |
+| 220 | cell | Lillia Tailored 3-5 Before 0.5 Added +1.5 Cost &minus;1.5 After 0.5 | |  |
+| 221 | cell | Neeko Tailored 3-6 Before 0.5 Added +1.5 Cost &minus;1.5 After 0.5 | |  |
+| 222 | cell | Olaf Random 3-7 Before 0.5 Added +1.5 Cost &minus;1 After 1 | |  |
+| 223 | cell | Stage 4 +1.5 per round | |  |
+| 224 | cell | Sett Tailored 4-2 Before 1 Added +1.5 Cost &minus;1.5 After 1 | |  |
+| 225 | cell | Taric Tailored 4-3 Before 1 Added +1.5 Cost &minus;1.5 After 1 | |  |
+| 226 | cell | Varus Tailored 4-5 Before 1 Added +1.5 Cost &minus;1.5 After 1 | |  |
+| 227 | cell | Yunara Random 4-6 Before 1 Added +1.5 Cost &minus;1 After 1.5 | |  |
+| 228 | cell | Annie Tailored 4-7 Before 1.5 Added +1.5 Cost &minus;3 After 0 | |  |
+| 229 | cell | Stage 5 +2 per round | |  |
+| 230 | cell | Ziggs Tailored 5-2 Before 0 Added +2 Cost &minus;1.5 After 0.5 | |  |
+| 231 | cell | Zoe Tailored 5-3 Before 0.5 Added +2 Cost &minus;1.5 After 1 | |  |
+| 232 | cell | Elise Random 5-5 Before 1 Added +2 Cost &minus;1 After 2 | |  |
+| 233 | cell | Amumu Tailored 5-6 Before 2 Added +2 Cost &minus;4 After 0 | |  |
+| 234 | cell | Gnar Tailored 5-7 Before 0 Added +2 Cost &minus;1.5 After 0.5 | |  |
+| 235 | cell | Stage 6 +2.5 per round | |  |
+| 236 | cell | Camille Tailored 6-2 Before 0.5 Added +2.5 Cost &minus;3 After 0 | |  |
+| 237 | cell | Katarina Random 6-3 Before 0 Added +2.5 Cost &minus;1 After 1.5 | |  |
+| 238 | cell | Bard Tailored 6-5 Before 1.5 Added +2.5 Cost &minus;4 After 0 | |  |
+| 239 | cell | Kayn Tailored 6-6 Before 0 Added +2.5 Cost &minus;1.5 After 1 | |  |
+| 240 | page-title | Twisted Fate Tables | |  |
+| 241 | table-title | Twisted Fate 19 Hand Loot Fire Started | |  |
+| 242 | table-title | Twisted Fate 19 Hand Loot Four | |  |
+| 243 | table-title | Twisted Fate 19 Hand Loot Heart | |  |
+| 244 | table-title | Twisted Fate 19 Hand Loot Lucky 7s | |  |
+| 245 | table-title | Twisted Fate 19 Hand Loot Royal Flush | |  |
+| 246 | table-title | Twisted Fate 19 3Of AKind Loot | |  |
+| 247 | table-title | Twisted Fate 19 4Of AKind Loot | |  |
+| 248 | outcome-item | Unique 4-cost | | ×3 |
+| 249 | table-title | Twisted Fate 19 5Of AKind Loot | |  |
+| 250 | table-title | Twisted Fate 19 5Of AKind Repeat Loot | |  |
+| 251 | table-title | Twisted Fate Hand Rankings | |  |
+| 252 | column-header | Hand | |  |
+| 253 | column-header | Needs | |  |
+| 254 | column-header | Reward | |  |
+| 255 | cell | 1 or 2 of a Kind Any shop that isn't one of the below hands. | |  |
+| 256 | cell | Twisted Fate Gold 1 1 100 100 | |  |
+| 257 | cell | 3 of a Kind! 3 champs of the same cost. | |  |
+| 258 | cell | Random 3-cost 75% Random 4-cost 20% Random 5-cost 5% | |  |
+| 259 | cell | Four of a Kind! 4 champs of the same cost. | |  |
+| 260 | cell | x2 Unique 4-cost 33.33% x8 Gold Coin 33.33% Unique Component 33.33% | |  |
+| 261 | cell | Five of a Kind! Five champs of the same cost! | |  |
+| 262 | cell | First time each game 33.33% Completed Item Anvil x12 Gold Coin 33.33% Component Anvil x2 Twisted Fate x5 Gold Coin 33.33% Lucky Item Chest x10 Gold Coin Every time after 33.33% Random 4-cost Random 3-cost Random 2-cost Random 1-cost 33.33% x12 Gold Coin 33.33% Random 5-cost x6 Gold Coin | |  |
+| 263 | cell | fire started The full K/DA lineup: Evelynn, Ahri, K/DA Akali, and Kai'Sa. | |  |
+| 264 | cell | Hellfire Hatchet Reforger | |  |
+| 265 | cell | Royal Flush Five unique royals: Ashe, Viego, Qiyana, Wukong, Elise, Baron Nashor, Swain, or Mel. | |  |
+| 266 | cell | Any 5 different | |  |
+| 267 | cell | Lucky 7s 3 7-costs in a row: Baron Nashor, Sona, Smeech, or Rakan. Duplicates count. | |  |
+| 268 | cell | 3 in a row | |  |
+| 269 | cell | x40 Gold Coin | |  |
+| 270 | cell | FOUR! Exactly four Jhins. | |  |
+| 271 | cell | x4 B.F. Sword x4 Shop Reroll x4 Gold Coin | |  |
+| 272 | cell | Partner in Crime Four or more Graves. | |  |
+| 273 | cell | Graves Beach Pop Emblem Reforger Eternal Pact | |  |
+| 274 | cell | Perfect 5 of a Kind 5 copies of the same champ. | |  |
+| 275 | cell | That champion Random Completed Item | |  |
+| 276 | cell | Nothin' But a Bunch of Jokers Five Twisted Fates. | |  |
+| 277 | page-title | Baron's Lair Table | |  |
+| 278 | owner-description | Gain a random Tank item. After 8 seconds of combat, your team gains 4% bonus Attack Damage and Ability Power every second for the rest of combat. TFT Paris Open, 2025 | |  |
+| 279 | page-title | Big Grab Bag Table | |  |
+| 280 | owner-description | Gain 3 random components, 2 gold, and 1 Reforger. | |  |
+| 281 | table-title | Big Grab Bag Loot | |  |
+| 282 | page-title | Booster Box Tables | |  |
+| 283 | owner-description | Now and at the start of the next 2 stages, gain a pack of champions. (At least one holographic guaranteed!) | |  |
+| 284 | table-title | Booster Box Stage 2 Loot Distribution | |  |
+| 285 | table-title | Booster Box Stage 3 Loot Distribution | |  |
+| 286 | table-title | Booster Box Stage 4 Loot Distribution | |  |
+| 287 | owner-description | Gain 12 gold of random champions. (At least one 3-cost guaranteed!) (Each champion has a small chance of being holographic!) | |  |
+| 288 | owner-description | Gain 18 gold of random champions. (At least one 4-cost guaranteed!) (Each champion has a small chance of being holographic!) | |  |
+| 289 | owner-description | Gain 26 gold of random champions. (At least one 5-cost guaranteed!) (Each champion has a small chance of being holographic!) | |  |
+| 290 | page-title | Call To Chaos Table | |  |
+| 291 | page-title | How Cheat Code Works | |  |
+| 292 | owner-description | Now and at the start of each stage, get a new cheat code. The first time you perform that exact sequence of actions, gain a reward. Cheat Code: | | ×3 |
+| 293 | table-title | Cheat Code Silver Loot Stage 2 | |  |
+| 294 | table-title | Cheat Code Silver Loot Stage 3 | |  |
+| 295 | table-title | Cheat Code Silver Loot Stage 4 | |  |
+| 296 | table-title | Cheat Code Silver Loot Stage 5 | |  |
+| 297 | table-title | Cheat Code Silver Loot Stage 6 | |  |
+| 298 | page-title | How Cheat Code II Works | |  |
+| 299 | table-title | Cheat Code Gold Loot Stage 2 | |  |
+| 300 | table-title | Cheat Code Gold Loot Stage 3 | |  |
+| 301 | table-title | Cheat Code Gold Loot Stage 4 | |  |
+| 302 | table-title | Cheat Code Gold Loot Stage 5 | |  |
+| 303 | table-title | Cheat Code Gold Loot Stage 6 | |  |
+| 304 | page-title | How Cheat Code III Works | |  |
+| 305 | table-title | Cheat Code Prismatic Loot Stage 2 | |  |
+| 306 | table-title | Cheat Code Prismatic Loot Stage 3 | |  |
+| 307 | table-title | Cheat Code Prismatic Loot Stage 4 | |  |
+| 308 | table-title | Cheat Code Prismatic Loot Stage 5 | |  |
+| 309 | table-title | Cheat Code Prismatic Loot Stage 6 | |  |
+| 310 | page-title | How Cloning Works | |  |
+| 311 | owner-description | After each player combat, gain a copy of a random champion on your board. If you have fewer than 3 unique champions, you may instead gain gold. | |  |
+| 312 | table-title | Stage 2 | |  |
+| 313 | table-title | Stage 3 | |  |
+| 314 | table-title | Stage 4 | |  |
+| 315 | table-title | How Expected Unexpectedness Works | |  |
+| 316 | cell | 25% Total 4-8 | |  |
+| 317 | cell | x15 Gold Coin | |  |
+| 318 | cell | x18 Gold Coin | |  |
+| 319 | cell | 36.11% Total 9-11 | |  |
+| 320 | cell | x2 Random 4-cost | |  |
+| 321 | cell | x2 Lesser Champion Duplicator x5 Gold Coin | |  |
+| 322 | cell | x2 Random 5-cost x3 Gold Coin | |  |
+| 323 | cell | 31.94% Total 12-15 | |  |
+| 324 | cell | x2 Component Anvil x3 Reforger | |  |
+| 325 | cell | Completed Item Anvil x3 Gold Coin | |  |
+| 326 | cell | Lucky Item Chest x5 Gold Coin | |  |
+| 327 | cell | 4.17% Total 16-17 | |  |
+| 328 | cell | x3 Random Components | |  |
+| 329 | cell | x2 Random Components Random Completed Item | |  |
+| 330 | cell | x2 Random Emblems | |  |
+| 331 | cell | x3 Random 5-cost Champion Duplicator | |  |
+| 332 | owner-description | At the start of every round, lose the champion in the rightmost bench slot. After losing 33 gold of champions in this way, gain a powerful reward. Gain a 3-cost champion now. Current: 0/33 | |  |
+| 333 | page-title | Heartsteel Prismatic Tour Table | |  |
+| 334 | owner-description | Gain the Heartsteel Prismatic Quest, 3 Heartsteel champions, a Lucky Item Chest, and 7 gold. Have Heartsteel allies deal damage, block damage, and heal health with 7 Heartsteel active! | |  |
+| 335 | outcome-item | Heartsteel Prismatic Quest | | ×2 |
+| 336 | page-title | Heartsteel Prismatic Tour+ Table | |  |
+| 337 | owner-description | Gain the Heartsteel Prismatic Quest, 3 Heartsteel champions, 3 components, and 2 gold. Have Heartsteel allies deal damage, block damage, and heal health with 7 Heartsteel active! | |  |
+| 338 | table-title | Heartsteel Prismatic Tour Plus | |  |
+| 339 | page-title | How High Rolling Works | |  |
+| 340 | owner-description | Renegade kills have a chance to drop loot, scaling with Critical Strike Chance. The value of the loot given can also critically strike, granting even more loot. Gain a Qiyana. Total Value Earned: 0 gold | |  |
+| 341 | table-title | Renegade 19 High Rolling Champion 1Pool | |  |
+| 342 | outcome-item | Unique 1-cost | |  |
+| 343 | table-title | Renegade 19 High Rolling Champion 2Pool | |  |
+| 344 | table-title | Renegade 19 High Rolling Champion 3Pool | |  |
+| 345 | outcome-item | Unique 3-cost | |  |
+| 346 | table-title | Renegade 19 High Rolling Champion 4Pool | |  |
+| 347 | table-title | Renegade 19 High Rolling Champion 5Pool | |  |
+| 348 | table-title | Renegade 19 High Rolling Component Pool | |  |
+| 349 | table-title | How High Rolling Drops Loot | |  |
+| 350 | column-header | Normal Kill | |  |
+| 351 | column-header | Crit Kill | |  |
+| 352 | cell | Chance | |  |
+| 353 | cell | 1 - Renegade Crit Chance | |  |
+| 354 | cell | Renegade Crit Chance | |  |
+| 355 | cell | Counts as | |  |
+| 356 | cell | 1 Kill | |  |
+| 357 | cell | 1.4 Kills or more (scales with Crit Damage Multiplier) | |  |
+| 358 | table-title | What Each High Rolling Drop Gives by Stage | |  |
+| 359 | column-header | Drop Value | |  |
+| 360 | column-header | Gives | |  |
+| 361 | cell | 1 Gold | |  |
+| 362 | cell | x1 1 Gold | |  |
+| 363 | cell | 2 Gold | |  |
+| 364 | cell | x2 2 Gold | |  |
+| 365 | cell | 3 Gold | |  |
+| 366 | cell | 3-cost 50% x3 3 Gold 50% | |  |
+| 367 | cell | 4 Gold | |  |
+| 368 | cell | 4-cost 50% x4 4 Gold 50% | |  |
+| 369 | cell | 5 Gold | |  |
+| 370 | cell | 5-cost 50% x5 5 Gold 50% | |  |
+| 371 | cell | 6 Gold | |  |
+| 372 | cell | 5-cost 50% x6 6 Gold 50% | |  |
+| 373 | cell | Only from Crit Loot | | ×2 |
+| 374 | cell | 7 Gold | |  |
+| 375 | cell | Component 1 78% 1, 2 5-cost 11% x7 7 Gold 11% | |  |
+| 376 | page-title | Ionic Spark Prismatic Tour Table | |  |
+| 377 | owner-description | Gain the Ionic Spark Prismatic Quest, 3 Ionic Spark champions, a Lucky Item Chest, and 7 gold. With 7 Ionic Spark active, collect album signatures over 10 rounds, then field 10 Ionic Spark! | |  |
+| 378 | outcome-item | Ionic Spark Prismatic Quest | | ×2 |
+| 379 | page-title | Ionic Spark Prismatic Tour+ Table | |  |
+| 380 | owner-description | Gain the Ionic Spark Prismatic Quest, 3 Ionic Spark champions, 2 components, and 10 gold. With 7 Ionic Spark active, collect album signatures over 10 rounds, then field 10 Ionic Spark! | |  |
+| 381 | table-title | Ionic Spark Prismatic Tour Plus | |  |
+| 382 | page-title | K/DA Prismatic Tour Table | |  |
+| 383 | owner-description | Gain the K/DA Prismatic Quest, 3 K/DA champions, 2 Tiny Duplicators, a Lesser Champion Duplicator, and 10 gold. Reach 21 star levels of K/DA champions! | |  |
+| 384 | table-title | KDAPrismatic Tour | |  |
+| 385 | outcome-item | Tiny Champion Duplicator | | ×2 |
+| 386 | outcome-item | KDA Prismatic Quest | | ×2 |
+| 387 | page-title | K/DA Prismatic Tour+ Table | |  |
+| 388 | owner-description | Gain the K/DA Prismatic Quest, 3 K/DA champions, 1 Tiny Duplicators, 1 Lesser Champion Duplicators, and 6 free rerolls. Reach 21 star levels of K/DA champions! | |  |
+| 389 | table-title | KDAPrismatic Tour Plus | |  |
+| 390 | outcome-item | Reward: Your champions grow larger and gain Health | |  |
+| 391 | page-title | Pentakill Prismatic Tour Table | |  |
+| 392 | owner-description | Gain the Pentakill Prismatic Quest, 3 Pentakill champions, a Lucky Item Chest, and 7 gold. With 7 Pentakill active, have the Lightbringer get kills and reach level 10! | |  |
+| 393 | outcome-item | Pentakill Prismatic Quest | | ×2 |
+| 394 | page-title | Pentakill Prismatic Tour+ Table | |  |
+| 395 | owner-description | Gain the Pentakill Prismatic Quest, 3 Pentakill champions, 2 components, and 10 gold. With 7 Pentakill active, have the Lightbringer get kills and reach level 10! | |  |
+| 396 | table-title | Pentakill Prismatic Tour Plus | |  |
+| 397 | page-title | Reunion Show Table | |  |
+| 398 | owner-description | Gain 10 gold of champions that all share a trait. | |  |
+| 399 | table-title | Reunion Show Trait Outcomes | |  |
+| 400 | page-title | Reunion Show II Table | |  |
+| 401 | owner-description | Gain 16 gold of champions that all share a trait. | |  |
+| 402 | table-title | Reunion Show II Trait Outcomes | |  |
+| 403 | outcome-item | Reward: Hugeify | |  |
+| 404 | owner-description | Gain a golden egg that hatches in 11 rounds for a huge amount of loot. Winning player combat speeds up the hatch timer by an extra round. | |  |
+| 405 | owner-description | Gain a random emblem. After fielding 2 non-unique traits in a player combat, gain a reward. Then increase the number of traits needed and the size of the reward. Traits needed: /0 traits | |  |
+| 406 | table-title | 2 Traits | |  |
+| 407 | table-title | 3 Traits | |  |
+| 408 | table-title | 4 Traits | |  |
+| 409 | table-title | 5 Traits | |  |
+| 410 | table-title | 6 Traits | |  |
+| 411 | table-title | 7 Traits | |  |
+| 412 | table-title | 8 Traits | |  |
+| 413 | table-title | 9 Traits | |  |
+| 414 | table-title | 13 Traits | |  |
+| 415 | table-title | 14 Traits | |  |
+| 416 | page-title | True Damage Prismatic Tour Table | |  |
+| 417 | owner-description | Gain the True Damage Prismatic Quest, 3 True Damage champions, 3 components, and 2 gold. Hit the right sequence of wins and losses with 5 True Damage active! | |  |
+| 418 | outcome-item | True Damage Prismatic Quest | |  |
+| 419 | page-title | How Unearthed Treasure Works | |  |
+| 420 | owner-description | After player combat, each unique Beach Pop champion empowered by a Beach Pop instrument has a chance to uncover some loot! Gain a Taric, a Zoe, and a Renekton. | |  |
+| 421 | table-title | Stage 2 Silver Orb | |  |
+| 422 | table-title | Stage 3 Silver Orb | |  |
+| 423 | table-title | Stage 3 Blue Orb | |  |
+| 424 | table-title | Stage 4 Silver Orb | |  |
+| 425 | table-title | Stage 4 Blue Orb | |  |
+| 426 | table-title | Stage 5 Silver Orb | |  |
+| 427 | table-title | Stage 5 Blue Orb | |  |
+| 428 | table-title | Stage 6+ Silver Orb | |  |
+| 429 | table-title | Stage 6+ Blue Orb | |  |
+| 430 | table-title | How does Unearthed Treasure work? | |  |
+| 431 | cell | Silver Orb | |  |
+| 432 | cell | Blue Orb | |  |
+| 433 | cell | Blue Orb limit | |  |
+| 434 | owner-description | Gain a 2-star 2-cost champion. After dealing 80 player damage, gain a chest of high cost champions and items. Current: | |  |
+| 435 | page-title | Radiant Thief's Gloves Table | |  |
+| 436 | page-title | Beat Drop Table | |  |
+| 437 | page-name | Beat Drop | |  |
+| 438 | owner-name | Beat Drop | |  |
+| 439 | table-title | Standard | |  |
+| 440 | outcome-item | 25 Gold | |  |
+| 441 | outcome-item | 5 Gold | | ×3 |
+| 442 | outcome-item | 10 Gold | | ×3 |
+| 443 | outcome-item | 4 Gold | | ×2 |
+| 444 | table-title | High Quality | |  |
+| 445 | outcome-item | 40 Gold | |  |
+| 446 | outcome-item | 1 Gold | |  |
+| 447 | outcome-item | 17 Gold | |  |
+| 448 | outcome-item | 20 Gold | |  |
+| 449 | outcome-item | 3 Gold | |  |
+
+### Đã có sẵn — cần kiểm tra lại (385)
 
 | # | Loại | EN | VI (từ nguồn sẵn có) | Nguồn |
 |---|---|---|---|---|
-| 1 | page-title | Expected Unexpectedness Tables | Bảng Kỳ Vọng Bất Ngờ | worklist.json |
-| 2 | page-name | Expected Unexpectedness | Kỳ Vọng Bất Ngờ | tft.json |
-| 3 | owner-name | Expected Unexpectedness | Kỳ Vọng Bất Ngờ | tft.json |
-| 4 | owner-description | Now and at the start of the next 2 stages, roll 3 dice. Gain various rewards based on their total. | Tung 3 xúc xắc ngay bây giờ và vào đầu 2 giai đoạn tiếp theo. Nhận các phần thưởng khác nhau tùy theo tổng điểm xúc xắc. | worklist.json |
-| 5 | table-title | Expected Unexpectedness Jackpot Reward Stage 2 | Phần Thưởng Đặc Biệt Kỳ Vọng Bất Ngờ – Giai Đoạn 2 | worklist.json |
-| 6 | outcome-item | Tacticians Crown | Vương Miện Chiến Thuật | tft.json |
-| 7 | table-title | Expected Unexpectedness Jackpot Reward Stage 3 | Phần Thưởng Đặc Biệt Kỳ Vọng Bất Ngờ – Giai Đoạn 3 | worklist.json |
-| 8 | outcome-item | Random Emblems | Ấn Ngẫu Nhiên | worklist.json |
-| 9 | table-title | Expected Unexpectedness Jackpot Reward Stage 4 | Phần Thưởng Đặc Biệt Kỳ Vọng Bất Ngờ – Giai Đoạn 4 | worklist.json |
-| 10 | outcome-item | Random 5-cost | Tướng 5 vàng ngẫu nhiên | worklist.json |
-| 11 | outcome-item | Champion Duplicator | Máy Nhân Bản Tướng | worklist.json |
-| 12 | table-title | Expected Unexpectedness Reward 1Stage 2 | Phần thưởng Kỳ Vọng Bất Ngờ – 1Giai đoạn 2 | worklist.json |
-| 13 | outcome-item | Gold Coin | Đồng Vàng | worklist.json |
-| 14 | table-title | Expected Unexpectedness Reward 1Stage 3 | Phần thưởng Kỳ Vọng Bất Ngờ – 1Giai đoạn 3 | worklist.json |
-| 15 | table-title | Expected Unexpectedness Reward 1Stage 4 | Phần thưởng Kỳ Vọng Bất Ngờ – 1Giai đoạn 4 | worklist.json |
-| 16 | table-title | Expected Unexpectedness Reward 2Stage 2 | Phần thưởng Kỳ Vọng Bất Ngờ – 2Giai đoạn 2 | worklist.json |
-| 17 | outcome-item | Random 4-cost | Tướng 4 vàng ngẫu nhiên | worklist.json |
-| 18 | table-title | Expected Unexpectedness Reward 2Stage 3 | Phần thưởng Kỳ Vọng Bất Ngờ – 2Giai đoạn 3 | worklist.json |
-| 19 | outcome-item | Lesser Champion Duplicator | Máy Nhân Bản Tướng Cấp Thấp | worklist.json |
-| 20 | table-title | Expected Unexpectedness Reward 2Stage 4 | Phần thưởng Kỳ Vọng Bất Ngờ – 2Giai đoạn 4 | worklist.json |
-| 21 | table-title | Expected Unexpectedness Reward 3Stage 2 | Phần thưởng Kỳ Vọng Bất Ngờ – 3Giai đoạn 2 | worklist.json |
-| 22 | outcome-item | Component Anvil | Đe Linh Kiện | worklist.json |
-| 23 | outcome-item | Reforger | Búa Rèn Lại | worklist.json |
-| 24 | table-title | Expected Unexpectedness Reward 3Stage 3 | Phần thưởng Kỳ Vọng Bất Ngờ – 3Giai đoạn 3 | worklist.json |
-| 25 | outcome-item | Completed Item Anvil | Đe Trang Bị Hoàn Chỉnh | worklist.json |
-| 26 | table-title | Expected Unexpectedness Reward 3Stage 4 | Phần thưởng Kỳ Vọng Bất Ngờ – 3Giai đoạn 4 | worklist.json |
-| 27 | outcome-item | Lucky Item Chest | Rương Trang Bị May Mắn | worklist.json |
-| 28 | table-title | Expected Unexpectedness Reward 4Stage 2 | Phần thưởng Kỳ Vọng Bất Ngờ – 4Giai đoạn 2 | worklist.json |
-| 29 | outcome-item | Artifact Item Anvil | Đe Trang Bị Tạo Tác | worklist.json |
-| 30 | table-title | Expected Unexpectedness Reward 4Stage 3 | Phần thưởng Kỳ Vọng Bất Ngờ – 4Giai đoạn 3 | worklist.json |
-| 31 | outcome-item | Random Components | Linh Kiện Ngẫu Nhiên | worklist.json |
-| 32 | table-title | Expected Unexpectedness Reward 4Stage 4 | Phần thưởng Kỳ Vọng Bất Ngờ – 4Giai đoạn 4 | worklist.json |
-| 33 | outcome-item | Random Completed Item | Trang Bị Hoàn Chỉnh Ngẫu Nhiên | worklist.json |
-| 34 | page-title | Greenfather Tables | Bảng Thụ Thần | worklist.json |
-| 35 | page-name | Greenfather | Thụ Thần | tft.json |
-| 36 | owner-name | Greenfather | Thụ Thần | tft.json |
-| 37 | owner-description | Gain 1 seed when your strongest Ivern casts, plus 3 every combat. Ivern uses 5 seeds to grow a hex on your board that grants a bonus to its occupant. Seeds: 0 / 5Current Biome: | Nhận 1 hạt giống mỗi khi Ivern mạnh nhất của bạn tung chiêu, và thêm 3 hạt sau mỗi giao tranh. Ivern dùng 5 hạt để tạo một ô trên bàn cờ, đem lại hiệu ứng cộng thêm cho tướng đứng trên đó. Hạt giống: 0/5. Sinh cảnh hiện tại: | worklist.json |
-| 38 | board-title | Forest | Rừng | worklist.json |
-| 39 | board-feature | Trees: 6%/10%/200% | Cây: 6%/10%/200% | worklist.json |
-| 40 | board-feature | Flower: 10%/15%/200% | Hoa: 10%/15%/200% | worklist.json |
-| 41 | board-feature | Mushroom: 6%/10%/200% | Nấm: 6%/10%/200% | worklist.json |
-| 42 | board-title | Bog | Đầm Lầy | worklist.json |
-| 43 | board-feature | Water: 1/2/30 | Nước: 1/2/30 | worklist.json |
-| 44 | board-title | Waterfall | Thác Nước | worklist.json |
-| 45 | board-feature | Rocks: 8/12/500 | Đá: 8/12/500 | worklist.json |
-| 46 | board-title | Creek | Suối | worklist.json |
-| 47 | board-title | Mountainside | Sườn Núi | worklist.json |
-| 48 | page-title | Blackthorn Table | Bảng Gai Đen | worklist.json |
-| 49 | page-name | Blackthorn | Gai Đen | tft.json |
-| 50 | owner-name | Blackthorn | Gai Đen | tft.json |
-| 51 | owner-description | The ally on the Blackthorn hex is sacrificed before combat, granting your champions Health. Blackthorn champions gain additional stats based on the sacrifice's Role, Star Level, and Cost. 175  350 ; Bonus is 30% stronger 600 ; Bonus is 60% stronger(2)(4)(6) | Đồng minh đứng trên ô Blackthorn sẽ bị hiến tế trước giao tranh, giúp các tướng của bạn nhận thêm Máu. Tướng Blackthorn nhận thêm chỉ số dựa trên vai trò, số sao và giá vàng của tướng bị hiến tế. 175 350; hiệu ứng cộng thêm mạnh hơn 30%; 600; hiệu ứng cộng thêm mạnh hơn 60% (2)(4)(6) | worklist.json |
-| 52 | table-title | Sacrifice Base Values | Giá Trị Cơ Bản Khi Hiến Tế | worklist.json |
-| 53 | column-header | Role | Vai Trò | worklist.json |
-| 54 | column-header | Stats | Chỉ Số | worklist.json |
-| 55 | cell | Tank | Chống Chịu | worklist.json |
-| 56 | cell | Attack (Non-Tank) | Tấn Công (Không Phải Chống Chịu) | worklist.json |
-| 57 | cell | Magic (Non-Tank) | Phép Thuật (Không Phải Chống Chịu) | worklist.json |
-| 58 | table-title | Blackthorn Sacrifice Scaling | Tỉ Lệ Gia Tăng Hiến Tế Gai Đen | worklist.json |
-| 59 | cell | No Tier | Không Có Bậc | worklist.json |
-| 60 | page-title | Gold Subscription Table | Bảng Đăng Ký Vàng | worklist.json |
-| 61 | page-name | Gold Subscription | Đăng Ký Vàng | worklist.json |
-| 62 | table-title | Gold by Stage | Vàng Theo Giai Đoạn | worklist.json |
-| 63 | column-header | Odds | Tỉ Lệ | worklist.json |
-| 64 | column-header | Stage 1 | Giai Đoạn 1 | worklist.json |
-| 65 | column-header | Stage 2 | Giai Đoạn 2 | worklist.json |
-| 66 | column-header | Stage 3 | Giai Đoạn 3 | worklist.json |
-| 67 | column-header | Stage 4 | Giai Đoạn 4 | worklist.json |
-| 68 | column-header | Stage 5 | Giai Đoạn 5 | worklist.json |
-| 69 | column-header | Stage 6 | Giai Đoạn 6 | worklist.json |
-| 70 | column-header | Stage 7 | Giai Đoạn 7 | worklist.json |
-| 71 | column-header | Stage 8 | Giai Đoạn 8 | worklist.json |
-| 72 | page-title | Encounter Odds | Tỉ Lệ Xuất Hiện Cuộc Gặp | worklist.json |
-| 73 | page-name | Encounter Odds | Tỉ Lệ Xuất Hiện Cuộc Gặp | worklist.json |
-| 74 | table-title | Encounter Odds | Tỉ Lệ Xuất Hiện Cuộc Gặp | worklist.json |
-| 75 | column-header | Encounter | Cuộc Gặp | worklist.json |
-| 76 | column-header | Description | Mô Tả | worklist.json |
-| 77 | cell | 2 Cost Start | Khởi Đầu Với Tướng 2 Vàng | worklist.json |
-| 78 | cell | Start with a random 2-cost champion this game. | Bắt đầu trận này với một tướng 2 vàng ngẫu nhiên. | worklist.json |
-| 79 | cell | Completed Item Anvil | Đe Trang Bị Hoàn Chỉnh | worklist.json |
-| 80 | cell | Yunara grants you a completed item anvil. | Yunara ban cho bạn một Đe Trang Bị Hoàn Chỉnh. | worklist.json |
-| 81 | cell | Component Anvils | Đe Linh Kiện | worklist.json |
-| 82 | cell | Sivir grants you two component anvils! | Sivir ban cho bạn hai Đe Linh Kiện! | worklist.json |
-| 83 | cell | Final Showdown | Trận Quyết Đấu Cuối Cùng | worklist.json |
-| 84 | cell | The last two surviving players gain 70 gold for an epic final fight. | Hai người chơi trụ lại cuối cùng nhận 70 vàng để bước vào trận chiến quyết định. | worklist.json |
-| 85 | cell | Golden Gala | Dạ Tiệc Hoàng Kim | worklist.json |
-| 86 | cell | Leona changes all augments to gold tier this game. | Leona biến tất cả Nâng Cấp trong trận này thành bậc Vàng. | worklist.json |
-| 87 | cell | Howling Abyss | Vực Gió Hú | worklist.json |
-| 88 | cell | Gain a team of 5 random 1-cost champions. | Nhận một đội hình gồm 5 tướng 1 vàng ngẫu nhiên. | worklist.json |
-| 89 | cell | Upgraded Start | Khởi Đầu Nâng Cấp | worklist.json |
-| 90 | cell | Leblanc upgrades your starting champion to 2-star. | LeBlanc nâng tướng khởi đầu của bạn lên 2 sao. | worklist.json |
-| 91 | cell | 3 Cost Start | Khởi Đầu Với Tướng 3 Vàng | worklist.json |
-| 92 | cell | Start with a random 3-cost champion this game. | Bắt đầu trận này với một tướng 3 vàng ngẫu nhiên. | worklist.json |
-| 93 | cell | Cheaper Levels | Lên Cấp Rẻ Hơn | worklist.json |
-| 94 | cell | Ashe modifies each level to cost 2 XP less. | Ashe giảm 2 XP cần thiết cho mỗi lần lên cấp. | worklist.json |
-| 95 | cell | Gold Subscription | Đăng Ký Vàng | worklist.json |
-| 96 | cell | Kobuko grants you gold at the start of every stage. | Kobuko ban cho bạn vàng khi bắt đầu mỗi giai đoạn. | worklist.json |
-| 97 | cell | Golden Finale | Màn Kết Hoàng Kim | worklist.json |
-| 98 | cell | Ivern turns the last augment to gold this game. | Ivern biến Nâng Cấp cuối cùng trong trận này thành bậc Vàng. | worklist.json |
-| 99 | cell | Golden Prelude | Mở Màn Hoàng Kim | worklist.json |
-| 100 | cell | Amumu changes the first augment to be gold this game. | Amumu biến Nâng Cấp đầu tiên trong trận này thành bậc Vàng. | worklist.json |
-| 101 | cell | Prismatic Finisher | Kết Thúc Ánh Kim | worklist.json |
-| 102 | cell | Karma changes the last augment to be prismatic this game. | Karma biến Nâng Cấp cuối cùng trong trận này thành bậc Kim Cương. | worklist.json |
-| 103 | cell | Prismatic Opener | Khởi Đầu Bậc Kim Cương | worklist.json |
-| 104 | cell | Morgana changes the first augment to prismatic this game. | Morgana biến Nâng Cấp đầu tiên của ván này thành bậc Kim Cương. | worklist.json |
-| 105 | cell | Scouting Party | Đội Do Thám | worklist.json |
-| 106 | cell | Gain +1 Augment rerolls this game. | Nhận thêm 1 lượt đổi Nâng Cấp trong ván này. | worklist.json |
-| 107 | cell | Item Forge | Lò Rèn Trang Bị | worklist.json |
-| 108 | cell | All players start with 2 completed item anvils. | Tất cả người chơi bắt đầu với 2 đe trang bị hoàn chỉnh. | worklist.json |
-| 109 | cell | No Encounter | Không Có Gặp Gỡ | worklist.json |
-| 110 | cell | It's a calm day in the Enchanted Wilds. No encounter this game. | Một ngày yên bình ở Khu Rừng Huyền Bí. Ván này không có Gặp Gỡ. | worklist.json |
-| 111 | cell | Reroll Subscription | Gói Roll Miễn Phí | worklist.json |
-| 112 | cell | Kayle grants you free Shop rerolls every stage. | Kayle cho bạn lượt đổi cửa hàng miễn phí ở mỗi giai đoạn. | worklist.json |
-| 113 | cell | Emblem Ensemble | Bộ Ấn | worklist.json |
-| 114 | cell | Lux begins your journey with 3 random emblems. | Lux giúp bạn bắt đầu trận đấu với 3 Ấn ngẫu nhiên. | worklist.json |
-| 115 | cell | Prismatic Party | Hội Kim Cương | worklist.json |
-| 116 | cell | Elder Dragon changes all augments to prismatic tier this game. | Rồng Cổ Đại biến tất cả Nâng Cấp trong ván này thành bậc Kim Cương. | worklist.json |
-| 117 | page-title | Player Damage Calculator | Công Cụ Tính Sát Thương Người Chơi | worklist.json |
-| 118 | page-name | Player Damage Calculator | Công Cụ Tính Sát Thương Người Chơi | worklist.json |
-| 119 | table-title | Player Damage Formula | Công Thức Sát Thương Lên Người Chơi | worklist.json |
-| 120 | table-note | Player Damage is equal to the base stage damage + the number of surviving units on the enemy's board. For example, if you lose a player combat on Stage 2 and the opponent has 3 surviving units, you will take 2 + 3 = 5 damage. | Sát thương người chơi phải nhận bằng sát thương cơ bản của giai đoạn + số đơn vị còn sống trên bàn đối thủ. Ví dụ, nếu thua giao tranh người chơi ở Giai đoạn 2 và đối thủ còn 3 đơn vị sống sót, bạn sẽ nhận 2 + 3 = 5 sát thương. | worklist.json |
-| 121 | column-header | Stage | Giai đoạn | worklist.json |
-| 122 | column-header | Base Damage | Sát thương cơ bản | worklist.json |
-| 123 | cell | Stage 2 | Giai Đoạn 2 | worklist.json |
-| 124 | cell | Stage 3 | Giai Đoạn 3 | worklist.json |
-| 125 | cell | Stage 4 | Giai Đoạn 4 | worklist.json |
-| 126 | cell | Stage 5 | Giai Đoạn 5 | worklist.json |
-| 127 | cell | Stage 6 | Giai Đoạn 6 | worklist.json |
-| 128 | cell | Stage 7 | Giai Đoạn 7 | worklist.json |
-| 129 | cell | Stage 8+ | Giai đoạn 8 trở đi | worklist.json |
-| 130 | table-title | Damage Calculator | Máy Tính Sát Thương | worklist.json |
-| 131 | column-header | Units You Can Survive | Số tướng có thể sống sót | worklist.json |
-| 132 | page-title | Stage Loot & Orbs | Chiến Lợi Phẩm & Cầu Thưởng Theo Giai Đoạn | worklist.json |
-| 133 | page-name | Stage Loot & Orbs | Chiến Lợi Phẩm & Cầu Thưởng Theo Giai Đoạn | worklist.json |
-| 134 | table-title | Upgraded Loot Roll | Tỉ Lệ Rơi Chiến Lợi Phẩm Nâng Cấp | worklist.json |
-| 135 | table-note | Secretly rolled once at the start of the game to determine how many stages have "Upgraded" loot. The stage loot tables below already factor these odds in. | Đầu trận, trò chơi bí mật tung một lần để xác định có bao nhiêu giai đoạn nhận chiến lợi phẩm “Nâng Cấp”. Các bảng chiến lợi phẩm theo giai đoạn bên dưới đã tính sẵn xác suất này. | worklist.json |
-| 136 | column-header | Roll | Lượt roll | worklist.json |
-| 137 | cell | No High | Không có kết quả cao | worklist.json |
-| 138 | cell | One High | Một kết quả cao | worklist.json |
-| 139 | cell | Two High | Hai kết quả cao | worklist.json |
-| 140 | cell | Three High | Ba kết quả cao | worklist.json |
-| 141 | cell | All High | Tất cả đều cao | worklist.json |
-| 142 | table-title | Loot | Chiến Lợi Phẩm | worklist.json |
-| 143 | column-header | Loot | Chiến Lợi Phẩm | worklist.json |
-| 144 | cell | x3x5Upgraded | x3x5Nâng cấp | worklist.json |
-| 145 | cell | x5Upgraded | x5Nâng cấp | worklist.json |
-| 146 | cell | x4Upgraded | x4Nâng cấp | worklist.json |
-| 147 | cell | x2x3Upgraded | x2x3Nâng cấp | worklist.json |
-| 148 | cell | x5x3Upgraded | x5x3Nâng cấp | worklist.json |
-| 149 | table-title | Silver Orb (Stages 1-2) | Cầu Bạc (Giai đoạn 1–2) | worklist.json |
-| 150 | column-header | Contents | Vật phẩm bên trong | worklist.json |
-| 151 | table-title | Blue Orb (Stages 1-3) | Cầu Xanh (Giai đoạn 1–3) | worklist.json |
-| 152 | cell | x3x3Upgraded | x3x3Nâng cấp | worklist.json |
-| 153 | cell | x2Upgraded | x2Nâng cấp | worklist.json |
-| 154 | table-title | Gold Orb (Stages 2-3) | Cầu Vàng (Giai đoạn 2–3) | worklist.json |
-| 155 | cell | x3Upgraded | x3Nâng cấp | worklist.json |
-| 156 | table-title | Silver Orb (Stage 3+) | Cầu Bạc (Giai đoạn 3 trở đi) | worklist.json |
-| 157 | table-title | Prismatic Orb (Stage 3+) | Cầu Kim Cương (Giai đoạn 3 trở đi) | worklist.json |
-| 158 | cell | x2x2Upgraded | x2x2Nâng cấp | worklist.json |
-| 159 | cell | Upgraded | Nâng cấp | messages.ts |
-| 160 | table-title | Blue Orb (Stage 4+) | Cầu Xanh (Giai đoạn 4 trở đi) | worklist.json |
-| 161 | table-title | Gold Orb (Stage 4+) | Cầu Vàng (Giai đoạn 4 trở đi) | worklist.json |
-| 162 | table-title | Xerath | Xerath | worklist.json |
-| 163 | column-header | Drop | Rơi ra | worklist.json |
-| 164 | column-header | Monster Health | Máu quái | worklist.json |
-| 165 | page-title | Carousel Odds | Tỉ Lệ Vòng Đi Chợ | worklist.json |
-| 166 | page-name | Carousel Odds | Tỉ Lệ Vòng Đi Chợ | worklist.json |
-| 167 | table-title | Carousel Size | Kích thước vòng đi chợ | worklist.json |
-| 168 | column-header | Champions | Tướng | messages.ts |
-| 169 | table-title | Champion Arrangements | Cách sắp xếp tướng | worklist.json |
-| 170 | column-header | Type | Loại | worklist.json |
-| 171 | cell | Stage 2 Normal | Giai đoạn 2 thường | worklist.json |
-| 172 | cell | All Twos | Chỉ 2 Vàng | wisps.json |
-| 173 | cell | Twos And Threes | Hai và ba | worklist.json |
-| 174 | cell | All Threes | Chỉ 3 Vàng | wisps.json |
-| 175 | table-title | Item Arrangements | Cách sắp xếp trang bị | worklist.json |
-| 176 | cell | Opening | Khởi đầu | worklist.json |
-| 177 | cell | One Of All | Mỗi loại một món | worklist.json |
-| 178 | cell | Spats And Random | Ấn và ngẫu nhiên | worklist.json |
-| 179 | cell | Stage 3 Normal | Giai đoạn 3 thường | worklist.json |
-| 180 | cell | Threes And Fours | Ba và bốn | worklist.json |
-| 181 | cell | Stage 4 Normal | Giai đoạn 4 thường | worklist.json |
-| 182 | cell | More Fives | Nhiều tướng 5 vàng hơn | worklist.json |
-| 183 | cell | Fours And Fives | Bốn và năm | worklist.json |
-| 184 | cell | All Fours | Chỉ 4 Vàng | wisps.json |
-| 185 | cell | Stage 5 Normal | Giai đoạn 5 thường | worklist.json |
-| 186 | cell | All Random Full | Tất cả ngẫu nhiên, đầy đủ | worklist.json |
-| 187 | cell | Completed Unbuilt | Trang bị hoàn chỉnh, chưa ghép | worklist.json |
-| 188 | cell | Completed And 2 Emblems | Trang bị hoàn chỉnh và 2 Ấn | worklist.json |
-| 189 | cell | Completed And 3 Emblems | Trang bị hoàn chỉnh và 3 Ấn | worklist.json |
-| 190 | cell | All Tactician Items | Tất cả trang bị của Linh Thú | worklist.json |
-| 191 | cell | Sword Full | Đầy Kiếm | worklist.json |
-| 192 | cell | Vest Full | Đầy Giáp | worklist.json |
-| 193 | cell | Belt Full | Đầy Đai | worklist.json |
-| 194 | cell | Bow Full | Đầy Cung | worklist.json |
-| 195 | cell | Cloak Full | Đầy Áo Choàng | worklist.json |
-| 196 | cell | Tear Full | Đầy Nước Mắt | worklist.json |
-| 197 | cell | Gloves Full | Đầy Găng | worklist.json |
-| 198 | cell | Rod Full | Đầy Gậy | worklist.json |
-| 199 | cell | Half Full Half Comp | Một nửa hoàn chỉnh, một nửa linh kiện | worklist.json |
-| 200 | page-title | Augment Odds | Tỉ Lệ Xuất Hiện Nâng Cấp | worklist.json |
-| 201 | page-name | Augment Odds | Tỉ Lệ Xuất Hiện Nâng Cấp | worklist.json |
-| 202 | augment-odds-title | Gold: 65.14% of games | Gold: 65.14% số ván | worklist.json |
-| 203 | augment-odds-title | Silver: 25.69% of games | Silver: 25.69% số ván | worklist.json |
-| 204 | augment-odds-title | Prismatic: 9.17% of games | Prismatic: 9.17% số ván | worklist.json |
-| 205 | augment-odds-title | Gold > Gold: 31.19% of games | Gold > Gold: 31.19% số ván | worklist.json |
-| 206 | augment-odds-title | Gold > Silver: 18.35% of games | Gold > Silver: 18.35% số ván | worklist.json |
-| 207 | augment-odds-title | Gold > Prismatic: 15.6% of games | Gold > Prismatic: 15.6% số ván | worklist.json |
-| 208 | augment-odds-title | Silver > Gold: 15.6% of games | Silver > Gold: 15.6% số ván | worklist.json |
-| 209 | augment-odds-title | Silver > Silver: 9.17% of games | Silver > Silver: 9.17% số ván | worklist.json |
-| 210 | augment-odds-title | Silver > Prismatic: 0.92% of games | Silver > Prismatic: 0.92% số ván | worklist.json |
-| 211 | augment-odds-title | Prismatic > Silver: 4.59% of games | Prismatic > Silver: 4.59% số ván | worklist.json |
-| 212 | augment-odds-title | Prismatic > Gold: 2.75% of games | Prismatic > Gold: 2.75% số ván | worklist.json |
-| 213 | augment-odds-title | Prismatic > Prismatic: 1.83% of games | Prismatic > Prismatic: 1.83% số ván | worklist.json |
-| 214 | augment-odds-title | Gold > Gold > Gold: 20.18% of games | Gold > Gold > Gold: 20.18% số ván | worklist.json |
-| 215 | augment-odds-title | Gold > Gold > Prismatic: 11.01% of games | Gold > Gold > Prismatic: 11.01% số ván | worklist.json |
-| 216 | augment-odds-title | Gold > Silver > Gold: 16.51% of games | Gold > Silver > Gold: 16.51% số ván | worklist.json |
-| 217 | augment-odds-title | Gold > Silver > Prismatic: 1.83% of games | Gold > Silver > Prismatic: 1.83% số ván | worklist.json |
-| 218 | augment-odds-title | Gold > Prismatic > Gold: 9.17% of games | Gold > Prismatic > Gold: 9.17% số ván | worklist.json |
-| 219 | augment-odds-title | Gold > Prismatic > Silver: 5.5% of games | Gold > Prismatic > Silver: 5.5% số ván | worklist.json |
-| 220 | augment-odds-title | Gold > Prismatic > Prismatic: 0.92% of games | Gold > Prismatic > Prismatic: 0.92% số ván | worklist.json |
-| 221 | augment-odds-title | Silver > Gold > Gold: 11.01% of games | Silver > Gold > Gold: 11.01% số ván | worklist.json |
-| 222 | augment-odds-title | Silver > Gold > Prismatic: 4.59% of games | Silver > Gold > Prismatic: 4.59% số ván | worklist.json |
-| 223 | augment-odds-title | Silver > Silver > Gold: 4.59% of games | Silver > Silver > Gold: 4.59% số ván | worklist.json |
-| 224 | augment-odds-title | Silver > Silver > Prismatic: 4.59% of games | Silver > Silver > Prismatic: 4.59% số ván | worklist.json |
-| 225 | augment-odds-title | Silver > Prismatic > Prismatic: 0.92% of games | Silver > Prismatic > Prismatic: 0.92% số ván | worklist.json |
-| 226 | augment-odds-title | Prismatic > Silver > Gold: 3.67% of games | Prismatic > Silver > Gold: 3.67% số ván | worklist.json |
-| 227 | augment-odds-title | Prismatic > Silver > Prismatic: 0.92% of games | Prismatic > Silver > Prismatic: 0.92% số ván | worklist.json |
-| 228 | augment-odds-title | Prismatic > Gold > Gold: 1.83% of games | Prismatic > Gold > Gold: 1.83% số ván | worklist.json |
-| 229 | augment-odds-title | Prismatic > Gold > Prismatic: 0.92% of games | Prismatic > Gold > Prismatic: 0.92% số ván | worklist.json |
-| 230 | augment-odds-title | Prismatic > Prismatic > Prismatic: 0.92% of games | Prismatic > Prismatic > Prismatic: 0.92% số ván | worklist.json |
-| 231 | augment-odds-title | Prismatic > Prismatic > Gold: 0.92% of games | Prismatic > Prismatic > Gold: 0.92% số ván | worklist.json |
-| 232 | page-title | Shop Odds, Pool Size, & XP Table | Tỉ Lệ Cửa Hàng, Số Lượng Tướng Trong Bể & Bảng XP | worklist.json |
-| 233 | page-name | Shop Odds, Pool Size, & XP Table | Tỉ Lệ Cửa Hàng, Số Lượng Tướng Trong Bể & Bảng XP | worklist.json |
-| 234 | table-title | Shop Odds by Level | Tỷ lệ cửa hàng theo cấp | worklist.json |
-| 235 | table-note | Each shop slot has a chance of rolling a specific cost of unit depending on your level. This table shows the probability distribution at each level. | Mỗi ô cửa hàng có xác suất xuất hiện tướng thuộc một mức giá nhất định tùy theo cấp của bạn. Bảng này cho biết phân bố xác suất ở từng cấp. | worklist.json |
-| 236 | column-header | Level | Cấp | messages.ts |
-| 237 | table-title | Champion Pool Size | Số lượng tướng trong bể chung | worklist.json |
-| 238 | table-note | There are a fixed number of each unit cost in the shared champion pool. This table demonstrates why it is bad to be contested, especially when rolling for 3-stars. | Mỗi mức giá có số lượng tướng cố định trong bể chung. Bảng này cho thấy vì sao bị tranh bài là bất lợi, đặc biệt khi roll tìm tướng 3 sao. | worklist.json |
-| 239 | column-header | Rarity | Độ hiếm | messages.ts |
-| 240 | column-header | Bag Size | Kích thước bể tướng | worklist.json |
-| 241 | column-header | Unique Champions | Số tướng khác nhau | worklist.json |
-| 242 | column-header | Total in Pool | Tổng số trong bể tướng | worklist.json |
-| 243 | table-title | Leveling | Lên cấp | worklist.json |
-| 244 | column-header | XP Required | XP cần thiết | worklist.json |
-| 245 | cell | Level 1 to 2 | Từ cấp 1 lên 2 | worklist.json |
-| 246 | cell | 2 XP | 2 XP | worklist.json |
-| 247 | cell | Level 2 to 3 | Từ cấp 2 lên 3 | worklist.json |
-| 248 | cell | Level 3 to 4 | Từ cấp 3 lên 4 | worklist.json |
-| 249 | cell | 6 XP | 6 XP | worklist.json |
-| 250 | cell | Level 4 to 5 | Từ cấp 4 lên 5 | worklist.json |
-| 251 | cell | 10 XP | 10 XP | worklist.json |
-| 252 | cell | Level 5 to 6 | Từ cấp 5 lên 6 | worklist.json |
-| 253 | cell | 20 XP | 20 XP | worklist.json |
-| 254 | cell | Level 6 to 7 | Từ cấp 6 lên 7 | worklist.json |
-| 255 | cell | 36 XP | 36 XP | worklist.json |
-| 256 | cell | Level 7 to 8 | Từ cấp 7 lên 8 | worklist.json |
-| 257 | cell | 56 XP | 56 XP | worklist.json |
-| 258 | cell | Level 8 to 9 | Từ cấp 8 lên 9 | worklist.json |
-| 259 | cell | 68 XP | 68 XP | worklist.json |
-| 260 | cell | Level 9 to 10 | Từ cấp 9 lên 10 | worklist.json |
-| 261 | page-title | Warpath Tables | Bảng Warpath | worklist.json |
-| 262 | page-name | Warpath | Đường Ra Trận | tft.json |
-| 263 | owner-name | Warpath | Đường Ra Trận | tft.json |
-| 264 | owner-description | Gain a 2-star 2-cost champion. After dealing 80 player damage, gain a chest of high cost champions and items.Current: | Nhận một tướng 2 vàng 2 sao. Sau khi gây 80 sát thương lên người chơi, nhận một rương chứa tướng và trang bị giá trị cao. Hiện tại: | worklist.json |
-| 265 | table-title | Warpath Final Loot | Chiến lợi phẩm cuối cùng của Warpath | worklist.json |
-| 266 | outcome-item | Random 4-cost 2-star | Tướng 4 vàng 2 sao ngẫu nhiên | worklist.json |
-| 267 | table-title | Warpath Initial Loot | Chiến lợi phẩm ban đầu của Warpath | worklist.json |
-| 268 | outcome-item | Random 2-cost 2-star | Tướng 2 vàng 2 sao ngẫu nhiên | worklist.json |
-| 269 | page-title | Trait Ladder Tables | Bảng Bậc Tộc/Hệ | worklist.json |
-| 270 | page-name | Trait Ladder | Thứ Hạng Tộc Hệ | tft.json |
-| 271 | owner-name | Trait Ladder | Thứ Hạng Tộc Hệ | tft.json |
-| 272 | owner-description | Gain a random emblem. After fielding 2 non-unique traits in a player combat, gain a reward. Then increase the number of traits needed and the size of the reward.Traits needed: /0 traits | Nhận một Ấn ngẫu nhiên. Sau khi đưa vào sân các tộc/hệ không độc nhất trong giao tranh người chơi, nhận phần thưởng. Sau đó, số tộc/hệ cần có và giá trị phần thưởng sẽ tăng. Số tộc/hệ cần có: /0 tộc/hệ | worklist.json |
-| 273 | table-title | Trait Ladder Loot 2 | Chiến lợi phẩm Bậc Tộc/Hệ 2 | worklist.json |
-| 274 | fact-label | Traits | Tộc hệ | messages.ts |
-| 275 | table-title | Trait Ladder Loot 3 | Chiến lợi phẩm Bậc Tộc/Hệ 3 | worklist.json |
-| 276 | table-title | Trait Ladder Loot 4 | Chiến lợi phẩm Bậc Tộc/Hệ 4 | worklist.json |
-| 277 | table-title | Trait Ladder Loot 5 | Chiến lợi phẩm Bậc Tộc/Hệ 5 | worklist.json |
-| 278 | outcome-item | Random Component | Mảnh trang bị ngẫu nhiên | worklist.json |
-| 279 | table-title | Trait Ladder Loot 6 | Chiến lợi phẩm Bậc Tộc/Hệ 6 | worklist.json |
-| 280 | outcome-item | Random 3-cost | Tướng 3 vàng ngẫu nhiên | worklist.json |
-| 281 | table-title | Trait Ladder Loot 7 | Chiến lợi phẩm Bậc Tộc/Hệ 7 | worklist.json |
-| 282 | table-title | Trait Ladder Loot 8 | Chiến lợi phẩm Bậc Tộc/Hệ 8 | worklist.json |
-| 283 | outcome-item | Unique Components | Các mảnh trang bị khác nhau | worklist.json |
-| 284 | table-title | Trait Ladder Loot 9 | Chiến lợi phẩm Bậc Tộc/Hệ 9 | worklist.json |
-| 285 | table-title | Trait Ladder Loot 10 | Chiến lợi phẩm Bậc Tộc/Hệ 10 | worklist.json |
-| 286 | table-title | Trait Ladder Loot 11 | Chiến lợi phẩm Bậc Tộc/Hệ 11 | worklist.json |
-| 287 | outcome-item | Tactician's Cape | Áo Choàng Chiến Thuật | tft.json |
-| 288 | outcome-item | Tacticians Shield | Lá Chắn Chiến Thuật | tft.json |
-| 289 | table-title | Trait Ladder Loot 12 | Chiến lợi phẩm Bậc Tộc/Hệ 12 | worklist.json |
-| 290 | table-title | Trait Ladder Loot 13 | Chiến lợi phẩm Bậc Tộc/Hệ 13 | worklist.json |
-| 291 | outcome-item | Item Remover | Dụng Cụ Gỡ Trang Bị | worklist.json |
-| 292 | table-title | Trait Ladder Loot 14 | Chiến lợi phẩm Bậc Tộc/Hệ 14 | worklist.json |
-| 293 | outcome-item | Masterwork Upgrade | Nâng Cấp Tuyệt Phẩm | worklist.json |
-| 294 | page-title | Slightly Magic Roll Table | Bảng Roll Hơi Kỳ Diệu | worklist.json |
-| 295 | page-name | Slightly Magic Roll | Quay Trúng Thưởng | tft.json |
-| 296 | owner-name | Slightly Magic Roll | Quay Trúng Thưởng | tft.json |
-| 297 | owner-description | Roll a die. Gain rewards based on the number rolled. | Tung một xúc xắc và nhận phần thưởng tùy theo số điểm xuất hiện. | worklist.json |
-| 298 | table-title | Outcomes | Kết quả | worklist.json |
-| 299 | outcome-item | Shop Reroll | Lượt đổi cửa hàng | worklist.json |
-| 300 | outcome-item | +160 HP | +160 máu | worklist.json |
-| 301 | outcome-item | +15% Size | +15% kích thước | worklist.json |
-| 302 | outcome-item | Random Emblem | Ấn ngẫu nhiên | worklist.json |
-| 303 | page-title | Magic Roll Tables | Bảng Roll Phép Thuật | worklist.json |
-| 304 | page-name | Magic Roll | Xúc Xắc Ma Pháp | tft.json |
-| 305 | owner-name | Magic Roll | Xúc Xắc Ma Pháp | tft.json |
-| 306 | owner-description | Roll 3 dice. Gain rewards based on their total. | Tung 3 xúc xắc và nhận phần thưởng dựa trên tổng điểm. | worklist.json |
-| 307 | outcome-item | Random 1-cost 2-star | Tướng 1 vàng 2 sao ngẫu nhiên | worklist.json |
-| 308 | outcome-item | Random 3-cost 2-star | Tướng 3 vàng 2 sao ngẫu nhiên | worklist.json |
-| 309 | outcome-item | Same Component | Mảnh trang bị cùng loại | worklist.json |
-| 310 | outcome-item | +250 HP | +250 máu | worklist.json |
-| 311 | outcome-item | Frying Pan | Chảo Vàng | tft.json |
-| 312 | outcome-item | The Golden Egg | Rồng Đẻ Trứng Vàng | tft.json |
-| 313 | table-title | Magic Roll Secret Reward | Phần thưởng bí mật của Magic Roll | worklist.json |
-| 314 | outcome-item | Unique 5-cost | Tướng 5 vàng độc nhất | worklist.json |
-| 315 | page-title | Expedition Table | Bảng Thám Hiểm | worklist.json |
-| 316 | page-name | Expedition | Cuộc Viễn Chinh | tft.json |
-| 317 | owner-name | Expedition | Cuộc Viễn Chinh | tft.json |
-| 318 | owner-description | At the start of every round, lose the champion in the rightmost bench slot. After losing 33 gold of champions in this way, gain a powerful reward. Gain a 3-cost champion now.Current: 0/33 | Đầu mỗi vòng, mất tướng ở ô ngoài cùng bên phải của hàng chờ. Sau khi mất tổng cộng 33 vàng giá trị tướng theo cách này, nhận phần thưởng mạnh. Nhận ngay một tướng 3 vàng. Hiện tại: 0/33 | worklist.json |
-| 319 | table-title | Expedition | Cuộc Viễn Chinh | tft.json |
-| 320 | page-title | The Golden Egg Table | Bảng Trứng Vàng | worklist.json |
-| 321 | page-name | The Golden Egg | Rồng Đẻ Trứng Vàng | tft.json |
-| 322 | owner-name | The Golden Egg | Rồng Đẻ Trứng Vàng | tft.json |
-| 323 | owner-description | Gain a golden egg that hatches in 11 turns for a huge amount of loot. Winning player combat speeds up the hatch timer by an extra turn. | Nhận một quả trứng vàng sẽ nở sau 11 vòng và cho rất nhiều chiến lợi phẩm. Mỗi trận thắng người chơi giúp trứng nở sớm thêm 1 vòng. | worklist.json |
-| 324 | table-title | Egg Reward | Phần thưởng Trứng | worklist.json |
-| 325 | outcome-item | Thief's Gloves | Găng Đạo Tặc | tft.json |
-| 326 | outcome-item | Radiant Thief's Gloves | Găng Đạo Tặc Ánh Sáng | tft.json |
-| 327 | outcome-item | Random Radiant Item | Trang bị Ánh Sáng ngẫu nhiên | worklist.json |
-| 328 | outcome-item | Infinity Force | Tam Luyện Kiếm | tft.json |
-| 329 | outcome-item | Zhonya's Paradox | Lưỡng Cực Zhonya | tft.json |
-| 330 | outcome-item | The Indomitable | Bất Khuất | tft.json |
-| 331 | outcome-item | Random Artifact | Trang Bị Tạo Tác ngẫu nhiên | worklist.json |
-| 332 | outcome-item | Infinity Edge | Vô Cực Kiếm | tft.json |
-| 333 | outcome-item | Jeweled Gauntlet | Găng Bảo Thạch | tft.json |
-| 334 | outcome-item | Striker's Flail | Chùy Đoản Côn | tft.json |
-| 335 | outcome-item | Hand Of Justice | Bàn Tay Công Lý | tft.json |
-| 336 | outcome-item | Quicksilver | Áo Choàng Thủy Ngân | tft.json |
-| 337 | page-title | Call To Chaos Rewards Table | Bảng Phần Thưởng Lời Gọi Hỗn Mang | worklist.json |
-| 338 | page-name | Call To Chaos | Triệu Gọi Hỗn Mang | tft.json |
-| 339 | owner-name | Call To Chaos | Triệu Gọi Hỗn Mang | tft.json |
-| 340 | owner-description | Gain a powerful and random reward. | Nhận một phần thưởng ngẫu nhiên mạnh mẽ. | worklist.json |
-| 341 | table-title | Rewards | Phần thưởng | worklist.json |
-| 342 | outcome-item | Gold | Vàng | messages.ts |
-| 343 | outcome-item | XP | XP | worklist.json |
-| 344 | outcome-item | Shop Rerolls | Lượt đổi cửa hàng | worklist.json |
-| 345 | outcome-item | Radiant Lucky Item Chest | Rương trang bị may mắn Ánh Sáng | worklist.json |
-| 346 | outcome-item | Spatula | Siêu Xẻng | tft.json |
-| 347 | page-title | Booster Pack Table | Bảng Gói Tăng Cường | worklist.json |
-| 348 | page-name | Booster Pack | Gói Tăng Cường | tft.json |
-| 349 | owner-name | Booster Pack | Gói Tăng Cường | tft.json |
-| 350 | owner-description | Gain 12 gold of random champions. (At least one 3-cost guaranteed!)(Each champion has a small chance of being holographic!) | Nhận các tướng ngẫu nhiên có tổng giá trị 12 vàng. (Đảm bảo có ít nhất một tướng 3 vàng!)(Mỗi tướng có một tỉ lệ nhỏ xuất hiện dưới dạng hologram!) | worklist.json |
-| 351 | table-title | Booster Pack Loot Distribution | Phân phối chiến lợi phẩm Booster Pack | worklist.json |
-| 352 | outcome-item | Random 1-cost | Tướng 1 vàng ngẫu nhiên | worklist.json |
-| 353 | outcome-item | Random 2-cost | Tướng 2 vàng ngẫu nhiên | worklist.json |
-| 354 | page-title | Booster Pack+ Table | Bảng Gói Tăng Cường+ | worklist.json |
-| 355 | page-name | Booster Pack+ | Gói Tăng Cường+ | tft.json |
-| 356 | owner-name | Booster Pack+ | Gói Tăng Cường+ | tft.json |
-| 357 | owner-description | Gain 18 gold of random champions. (At least one 4-cost guaranteed!)(Each champion has a small chance of being holographic!) | Nhận các tướng ngẫu nhiên có tổng giá trị 18 vàng. (Đảm bảo có ít nhất một tướng 4 vàng!)(Mỗi tướng có một tỉ lệ nhỏ xuất hiện dưới dạng hologram!) | worklist.json |
-| 358 | table-title | Booster Pack Plus Loot Distribution | Phân phối chiến lợi phẩm Booster Pack Plus | worklist.json |
-| 359 | outcome-item | Random 1-cost 3-star | Tướng 1 vàng ngẫu nhiên, 3 sao | worklist.json |
-| 360 | page-title | Booster Pack++ Table | Bảng Gói Tăng Cường++ | worklist.json |
-| 361 | page-name | Booster Pack++ | Gói Tăng Cường++ | tft.json |
-| 362 | owner-name | Booster Pack++ | Gói Tăng Cường++ | tft.json |
-| 363 | owner-description | Gain 26 gold of random champions. (At least one 5-cost guaranteed!)(Each champion has a small chance of being holographic!) | Nhận các tướng ngẫu nhiên có tổng giá trị 26 vàng. (Đảm bảo có ít nhất một tướng 5 vàng!)(Mỗi tướng có một tỉ lệ nhỏ xuất hiện dưới dạng hologram!) | worklist.json |
-| 364 | table-title | Booster Pack Plus Plus Loot Distribution | Phân phối chiến lợi phẩm Booster Pack Plus Plus | worklist.json |
-| 365 | outcome-item | Random 2-cost 3-star | Tướng 2 vàng ngẫu nhiên, 3 sao | worklist.json |
-| 366 | outcome-item | Random 5-cost 2-star | Tướng 5 vàng ngẫu nhiên, 2 sao | worklist.json |
-| 367 | page-title | Blossom Table | Bảng Blossom | worklist.json |
-| 368 | page-name | Blossom | Hoa Linh | tft.json |
-| 369 | owner-name | Blossom | Hoa Linh | tft.json |
-| 370 | owner-description | After combat, your Wisps are empowered. Blossom champions gain Attack Damage, Ability Power, and 10% max Health. Wisps are upgraded, 12%  Wisps are in every shop, 30%  Gain 4 gold after buying a Wisp, 50%  You can buy 2 Wisps per round, 55%  Wisps overflow with power, 100% (3)(5)(7)(9)(11) | Sau giao tranh, Wisp của bạn được cường hóa. Tướng Blossom nhận SMCK, SMPT và 10% máu tối đa. Wisp được nâng cấp: 12% — xuất hiện Wisp trong mọi cửa hàng; 30% — nhận 4 vàng sau khi mua Wisp; 50% — có thể mua 2 Wisp mỗi vòng; 55% — Wisp tràn đầy sức mạnh; 100% (3)(5)(7)(9)(11) | worklist.json |
-| 371 | table-title | Blossom 18 Prismatic Charms | 18 Bùa Prismatic của Blossom | worklist.json |
-| 372 | outcome-item | Tattered Armor | Giáp Tả Tơi | wisps.json |
-| 373 | outcome-item | Hummingbird | Chim Ruồi | wisps.json |
-| 374 | outcome-item | Ultra Ascension | Siêu Thăng Hoa | wisps.json |
-| 375 | outcome-item | Hugify | Khổng Lồ Hóa | wisps.json |
-| 376 | outcome-item | Barrier | Lá Chắn | wisps.json |
-| 377 | outcome-item | Clone Companion | Bản Sao Đồng Hành | wisps.json |
-| 378 | outcome-item | Combust | Bốc Cháy | wisps.json |
-| 379 | outcome-item | Downpour | Mưa Như Trút | wisps.json |
-| 380 | outcome-item | Lightning Storm | Bão Sét | wisps.json |
-| 381 | outcome-item | Stand Alone | Đứng Một Mình | wisps.json |
-| 382 | outcome-item | Phantom Armor | Giáp Bóng Ma | wisps.json |
-| 383 | outcome-item | Truce | Đình Chiến | wisps.json |
-| 384 | outcome-item | Lucky 7 | Số 7 May Mắn | wisps.json |
-| 385 | outcome-item | Counterspell | Phản Phép | wisps.json |
-| 386 | outcome-item | Hireling | Tay Sai | wisps.json |
-| 387 | outcome-item | Blaze | Bỏng | wisps.json |
-| 388 | outcome-item | Late Bloomer | Lớn Muộn | wisps.json |
-| 389 | outcome-item | Tremors | Động Đất | wisps.json |
-| 390 | outcome-item | Treetop Archers | Cung Thủ Ngọn Cây | wisps.json |
-| 391 | outcome-item | Giant's Aura | Hào Quang Khổng Lồ | wisps.json |
-| 392 | page-title | Baron’s Lair Table | Bảng Hang Ổ Baron | worklist.json |
-| 393 | page-name | Baron's Lair | Hang Ổ Baron | tft.json |
-| 394 | owner-name | Baron's Lair | Hang Ổ Baron | tft.json |
-| 395 | owner-description | Gain a random Tank item. After 8 seconds of combat, your team gains 4% bonus Attack Damage and Ability Power every second for the rest of combat.TFT Paris Open, 2025 | Nhận một trang bị chống chịu ngẫu nhiên. Sau 8 giây giao tranh, đội của bạn nhận thêm 4% SMCK và SMPT mỗi giây trong phần thời gian còn lại của giao tranh. TFT Paris Open, 2025 | worklist.json |
-| 396 | table-title | Barons Lair Tank Items | Trang bị chống chịu trong Hang Ổ Baron | worklist.json |
-| 397 | outcome-item | Warmog's Armor | Giáp Máu Warmog | tft.json |
-| 398 | outcome-item | Gargoyle Stoneplate | Thú Tượng Thạch Giáp | tft.json |
-| 399 | outcome-item | Spirit Visage | Giáp Tâm Linh | tft.json |
-| 400 | outcome-item | Dragon's Claw | Vuốt Rồng | tft.json |
-| 401 | outcome-item | Bramble Vest | Áo Choàng Gai | tft.json |
-| 402 | outcome-item | Sunfire Cape | Áo Choàng Lửa | tft.json |
-| 403 | outcome-item | Protector's Vow | Lời Thề Hộ Vệ | tft.json |
-| 404 | outcome-item | Evenshroud | Giáp Vai Nguyệt Thần | tft.json |
-| 405 | outcome-item | Steadfast Heart | Trái Tim Kiên Định | tft.json |
-| 406 | outcome-item | Ionic Spark | Nỏ Sét | tft.json |
-| 407 | page-title | Coven Cashout Tables | Bảng Quy Đổi Coven | worklist.json |
-| 408 | page-name | Coven | Tiên Hắc Ám | tft.json |
-| 409 | owner-name | Coven | Tiên Hắc Ám | tft.json |
-| 410 | owner-description | Gather Essence by killing champions, plus more by losing player combat. Beginning at 40 Essence, choose to convert Essence to rewards or continue gathering Essence. Each reward requires increasing amounts of Essence. 2 Essence per kill, 22 Essence per loss 2 per kill, 28 per loss 3 per kill, 35 per loss 10 per kill, 60 per loss(3)(4)(5)(7) | Thu thập Tinh Túy bằng cách hạ tướng; nhận thêm khi thua giao tranh người chơi. Khi đạt 40 Tinh Túy, chọn đổi Tinh Túy lấy phần thưởng hoặc tiếp tục tích lũy. Mỗi phần thưởng tiếp theo cần nhiều Tinh Túy hơn. 2 Tinh Túy mỗi mạng hạ gục, 22 khi thua; 2 mỗi mạng, 28 khi thua; 3 mỗi mạng, 35 khi thua; 10 mỗi mạng, 60 khi thua (3)(4)(5)(7) | worklist.json |
-| 411 | table-title | Coven Cashout 1 | Coven — Thu hoạch 1 | worklist.json |
-| 412 | fact-label | Essence | Tinh Hoa | worklist.json |
-| 413 | fact-label | Est. Value | Giá trị ước tính | worklist.json |
-| 414 | outcome-item | Unique 2-cost | Tướng 2 vàng độc nhất | worklist.json |
-| 415 | outcome-item | Cassiopeia | Cassiopeia | tft.json |
-| 416 | outcome-item | Camille | Camille | tft.json |
-| 417 | table-title | Coven Cashout 2 | Coven — Thu hoạch 2 | worklist.json |
-| 418 | outcome-item | Elise | Elise | tft.json |
-| 419 | table-title | Coven Cashout 3 | Coven — Thu hoạch 3 | worklist.json |
-| 420 | outcome-item | Unique Component | Linh kiện độc nhất | worklist.json |
-| 421 | outcome-item | Caitlyn | Caitlyn | tft.json |
-| 422 | table-title | Coven Cashout 4 | Coven — Thu hoạch 4 | worklist.json |
-| 423 | table-title | Coven Cashout 5 | Coven — Thu hoạch 5 | worklist.json |
-| 424 | outcome-item | Morgana | Morgana | tft.json |
-| 425 | outcome-item | Lux | Lux | tft.json |
-| 426 | table-title | Coven Cashout 6 | Coven — Thu hoạch 6 | worklist.json |
-| 427 | outcome-item | Unique Radiant Items | Các trang bị Ánh Sáng độc nhất | worklist.json |
-| 428 | outcome-item | Sentinel | Người Đá | tft.json |
-| 429 | outcome-item | Kennen | Kennen | tft.json |
-| 430 | outcome-item | Invoker Emblem | Ấn Thuật Sĩ | tft.json |
-| 431 | outcome-item | Draven | Draven | tft.json |
-| 432 | outcome-item | Golden Item Remover | Máy Gỡ Trang Bị Vàng | worklist.json |
-| 433 | table-title | Coven Cashout 7 | Coven — Thu hoạch 7 | worklist.json |
-| 434 | outcome-item | Unique Completed Items | Các trang bị hoàn chỉnh độc nhất | worklist.json |
-| 435 | outcome-item | Unique Emblems | Các Ấn độc nhất | worklist.json |
-| 436 | table-title | Coven Cashout 8 | Coven — Thu hoạch 8 | worklist.json |
-| 437 | table-title | Coven Cashout 9 | Coven — Thu hoạch 9 | worklist.json |
-| 438 | page-title | Teemo Tables | Bảng Teemo | worklist.json |
-| 439 | page-name | Teemo | Teemo | tft.json |
-| 440 | owner-name | Teemo | Teemo | tft.json |
-| 441 | table-title | Teemo 18 Mushroom Green | Teemo 18 — Nấm xanh | worklist.json |
-| 442 | outcome-item | One Max Health Payload | Một vật thể gây sát thương theo máu tối đa | worklist.json |
-| 443 | table-title | Teemo 18 Mushroom Red | Teemo 18 — Nấm đỏ | worklist.json |
-| 444 | table-title | Teemo 18 Mushroom Yellow | Teemo 18 — Nấm vàng | worklist.json |
-| 445 | outcome-item | Two XPPayload | Hai vật thể XP | worklist.json |
-| 446 | page-title | Kayle Table | Bảng Kayle | worklist.json |
-| 447 | page-name | Kayle | Kayle | tft.json |
-| 448 | owner-name | Kayle | Kayle | tft.json |
-| 449 | table-title | Recommended Items Table Kayle | Bảng trang bị đề xuất cho Kayle | worklist.json |
-| 450 | outcome-item | Guinsoo's Rageblade | Cuồng Đao Guinsoo | tft.json |
-| 451 | outcome-item | Red Buff | Bùa Đỏ | tft.json |
-| 452 | outcome-item | Giant Slayer | Diệt Khổng Lồ | tft.json |
-| 453 | outcome-item | Archangel's Staff | Quyền Trượng Thiên Thần | worklist.json |
-| 454 | outcome-item | Hextech Gunblade | Kiếm Súng Hextech | tft.json |
-| 455 | outcome-item | Rabadon's Deathcap | Mũ Phù Thủy Rabadon | tft.json |
-| 456 | outcome-item | Morellonomicon | Quỷ Thư Morello | tft.json |
-| 457 | page-title | Radiant Thief’s Gloves Table | Bảng Găng Đạo Tặc Ánh Sáng | worklist.json |
-| 458 | page-name | Radiant Thief's Gloves | Găng Đạo Tặc Ánh Sáng | tft.json |
-| 459 | owner-name | Radiant Thief's Gloves | Găng Đạo Tặc Ánh Sáng | tft.json |
-| 460 | table-title | Radiant Thiefs Gloves Data | Dữ liệu Găng Đạo Tặc Ánh Sáng | worklist.json |
-| 461 | outcome-item | Radiant Deathblade | Kiếm Tử Thần Ánh Sáng | tft.json |
-| 462 | outcome-item | Radiant Blue Buff | Bùa Xanh Ánh Sáng | tft.json |
-| 463 | outcome-item | Radiant Giant Slayer | Diệt Khổng Lồ Ánh Sáng | tft.json |
-| 464 | outcome-item | Radiant Gargoyle Stoneplate | Thú Tượng Thạch Giáp Ánh Sáng | tft.json |
-| 465 | outcome-item | Radiant Edge of Night | Áo Choàng Bóng Tối Ánh Sáng | tft.json |
-| 466 | outcome-item | Radiant Nashor's Tooth | Nanh Nashor Ánh Sáng | tft.json |
-| 467 | outcome-item | Radiant Bloodthirster | Huyết Kiếm Ánh Sáng | tft.json |
-| 468 | outcome-item | Radiant Archangel's Staff | Quyền Trượng Thiên Thần Ánh Sáng | tft.json |
-| 469 | outcome-item | Radiant Hextech Gunblade | Kiếm Súng Hextech Ánh Sáng | tft.json |
-| 470 | outcome-item | Radiant Protector's Vow | Lời Thề Hộ Vệ Ánh Sáng | tft.json |
-| 471 | outcome-item | Radiant Spear of Shojin | Ngọn Giáo Shojin Ánh Sáng | tft.json |
-| 472 | outcome-item | Radiant Striker's Flail | Chùy Đoản Côn Ánh Sáng | tft.json |
-| 473 | outcome-item | Radiant Sterak's Gage | Móng Vuốt Sterak Ánh Sáng | tft.json |
-| 474 | outcome-item | Radiant Sunfire Cape | Áo Choàng Lửa Ánh Sáng | tft.json |
-| 475 | outcome-item | Radiant Infinity Edge | Vô Cực Kiếm Ánh Sáng | tft.json |
-| 476 | outcome-item | Radiant Morellonomicon | Quỷ Thư Morello Ánh Sáng | tft.json |
-| 477 | outcome-item | Radiant Red Buff | Bùa Đỏ Ánh Sáng | tft.json |
-| 478 | outcome-item | Radiant Titan's Resolve | Quyền Năng Khổng Lồ Ánh Sáng | tft.json |
-| 479 | outcome-item | Radiant Kraken's Fury | Thịnh Nộ Thủy Quái Ánh Sáng | tft.json |
-| 480 | outcome-item | Radiant Spirit Visage | Giáp Tâm Linh Ánh Sáng | tft.json |
-| 481 | outcome-item | Radiant Guinsoo's Rageblade | Cuồng Đao Guinsoo Ánh Sáng | tft.json |
-| 482 | outcome-item | Radiant Bramble Vest | Áo Choàng Gai Ánh Sáng | tft.json |
-| 483 | outcome-item | Radiant Void Staff | Trượng Hư Vô Ánh Sáng | tft.json |
-| 484 | outcome-item | Radiant Rabadon's Deathcap | Mũ Phù Thủy Rabadon Ánh Sáng | tft.json |
-| 485 | outcome-item | Radiant Last Whisper | Cung Xanh Ánh Sáng | tft.json |
-| 486 | outcome-item | Radiant Evenshroud | Giáp Vai Nguyệt Thần Ánh Sáng | tft.json |
-| 487 | outcome-item | Radiant Hand of Justice | Bàn Tay Công Lý Ánh Sáng | tft.json |
-| 488 | outcome-item | Radiant Crownguard | Vương Miện Hoàng Gia Ánh Sáng | tft.json |
-| 489 | outcome-item | Radiant Steadfast Heart | Trái Tim Kiên Định Ánh Sáng | tft.json |
-| 490 | outcome-item | Radiant Dragon's Claw | Vuốt Rồng Ánh Sáng | tft.json |
-| 491 | outcome-item | Radiant Ionic Spark | Nỏ Sét Ánh Sáng | tft.json |
-| 492 | outcome-item | Radiant Quicksilver | Áo Choàng Thủy Ngân Ánh Sáng | tft.json |
-| 493 | outcome-item | Radiant Adaptive Helm | Mũ Thích Nghi Ánh Sáng | tft.json |
-| 494 | outcome-item | Radiant Jeweled Gauntlet | Găng Bảo Thạch Ánh Sáng | tft.json |
-| 495 | outcome-item | Radiant Warmog's Armor | Giáp Máu Warmog Ánh Sáng | tft.json |
-| 496 | page-title | Primal Table | Bảng Primal | worklist.json |
-| 497 | page-name | Primal | Nguyên Sinh | tft.json |
-| 498 | owner-name | Primal | Nguyên Sinh | tft.json |
-| 499 | owner-description | Choose one of four Primal Blessings.(2)(4) | Chọn một trong bốn Phước Lành Primal. (2)(4) | worklist.json |
-| 500 | table-title | Primal 18 Armory Data | Dữ liệu Kho Vũ Khí Primal 18 | worklist.json |
-| 501 | outcome-item | Blessing of the Turtle | Phước Lành Rùa | worklist.json |
-| 502 | outcome-item | Blessing of the Bear | Phước Lành Gấu | worklist.json |
-| 503 | outcome-item | Blessing of the Tiger | Phước Lành Hổ | worklist.json |
-| 504 | outcome-item | Blessing of the Phoenix | Phước Lành Phượng Hoàng | worklist.json |
-| 505 | page-title | Bounty Seeker Draven Tables | Bảng Bounty Seeker Draven | worklist.json |
-| 506 | page-name | Bounty Seeker | Săn Thưởng | tft.json |
-| 507 | owner-name | Bounty Seeker | Săn Thưởng | tft.json |
-| 508 | owner-description | Choose a bounty. Your strongest Draven can progress on the bounty to earn its reward. Upon completing a bounty, choose another. | Chọn một nhiệm vụ tiền thưởng. Draven mạnh nhất của bạn có thể hoàn thành nhiệm vụ trong giao tranh để nhận thưởng. Khi hoàn thành, hãy chọn nhiệm vụ khác. | worklist.json |
-| 509 | table-title | Easy Bounty | Tiền thưởng dễ | worklist.json |
-| 510 | outcome-item | Bounty: Draven deals the most damage on your team in combat. Reward: 2 shop rerolls | Tiền thưởng: Draven gây nhiều sát thương nhất đội trong giao tranh. Phần thưởng: 2 lượt đổi cửa hàng | worklist.json |
-| 511 | outcome-item | Bounty: Draven gets 14 takedowns. Reward: 10 XP | Tiền thưởng: Draven hạ gục 14 đơn vị. Phần thưởng: 10 XP | worklist.json |
-| 512 | outcome-item | Bounty: Draven deals at least 10000 damage in one player combat. Reward: 15 gold | Tiền thưởng: Draven gây ít nhất 10.000 sát thương trong một giao tranh người chơi. Phần thưởng: 15 vàng | worklist.json |
-| 513 | outcome-item | Bounty: Draven gets 8 kills. Reward: 12 gold | Tiền thưởng: Draven hạ gục 8 đơn vị. Phần thưởng: 12 vàng | worklist.json |
-| 514 | outcome-item | Bounty: Draven casts 6 times. Reward: 2 random 4-cost champions | Tiền thưởng: Draven tung chiêu 6 lần. Phần thưởng: 2 tướng 4 vàng ngẫu nhiên | worklist.json |
-| 515 | outcome-item | Bounty: Draven attacks 60 times. Reward: 1 random 5-cost champion | Tiền thưởng: Draven tấn công 60 lần. Phần thưởng: 1 tướng 5 vàng ngẫu nhiên | worklist.json |
-| 516 | outcome-item | Bounty: Draven deals 10000 damage. Reward: 7 gold | Tiền thưởng: Draven gây 10.000 sát thương. Phần thưởng: 7 vàng | worklist.json |
-| 517 | table-title | Hard Bounty | Tiền thưởng khó | worklist.json |
-| 518 | outcome-item | Bounty: Draven gets 15 kills. Reward: 1 random completed item | Tiền thưởng: Draven hạ gục 15 đơn vị. Phần thưởng: 1 trang bị hoàn chỉnh ngẫu nhiên | worklist.json |
-| 519 | outcome-item | Bounty: Draven casts 8 times. Reward: 6 shop rerolls | Tiền thưởng: Draven tung chiêu 8 lần. Phần thưởng: 6 lượt đổi cửa hàng | worklist.json |
-| 520 | outcome-item | Bounty: Draven survives 3 player combats. Reward: 2 random components | Tiền thưởng: Draven sống sót qua 3 giao tranh người chơi. Phần thưởng: 2 linh kiện ngẫu nhiên | worklist.json |
-| 521 | outcome-item | Bounty: Draven deals 35000 damage. Reward: 1 B.F. Sword | Tiền thưởng: Draven gây 35.000 sát thương. Phần thưởng: 1 Kiếm B.F. | worklist.json |
-| 522 | page-title | Cooking Pot Table | Bảng Nồi Nấu Ăn | worklist.json |
-| 523 | page-name | Cooking Pot | Nồi Nấu Ăn | tft.json |
-| 524 | owner-name | Cooking Pot | Nồi Nấu Ăn | tft.json |
-| 525 | owner-description | At the start of each turn, all allies holding a Frying Pan or Spatula item grant the nearest champion 60 permanent Health. Gain a Frying Pan. | Đầu mỗi lượt, tất cả đồng minh đang cầm Chảo hoặc Xẻng sẽ cho tướng gần nhất 60 máu vĩnh viễn. Nhận một Chảo. | worklist.json |
-| 526 | table-title | Cooking Pot Loot | Chiến lợi phẩm Nồi Nấu Ăn | worklist.json |
-| 527 | page-title | Caretaker’s Favor Table | Bảng Ưu Ái của Người Chăm Sóc | worklist.json |
-| 528 | page-name | Caretaker's Favor | Chúc Phúc Của Bụt | tft.json |
-| 529 | owner-name | Caretaker's Favor | Chúc Phúc Của Bụt | tft.json |
-| 530 | owner-description | Gain a component anvil when you reach level 5, 6, 7, and 8.Component anvils offer 4 choices. | Nhận một đe linh kiện khi đạt cấp 5, 6, 7 và 8. Đe linh kiện cho phép chọn 1 trong 4 phương án. | worklist.json |
-| 531 | table-title | Caretakers Favor Loot | Chiến lợi phẩm Ưu Ái của Người Chăm Sóc | worklist.json |
-| 532 | card-name | Gold income | Thu nhập vàng | messages.ts |
-| 533 | category-heading | System | Hệ thống | messages.ts |
-| 534 | category-heading | Traits | Tộc hệ | messages.ts |
-| 535 | category-heading | Augments | Nâng cấp | messages.ts |
-| 536 | category-heading | Items | Trang bị | messages.ts |
-| 537 | category-heading | Champions | Tướng | messages.ts |
-| 538 | category-heading | Encounters | Gặp gỡ | messages.ts |
-| 539 | table-group | Stage 2 | Giai Đoạn 2 | worklist.json |
-| 540 | table-group | Stage 3 | Giai Đoạn 3 | worklist.json |
-| 541 | table-group | Stage 4 | Giai Đoạn 4 | worklist.json |
-| 542 | table-group | Stage 5 | Giai Đoạn 5 | worklist.json |
-| 543 | table-group | Stage 6 | Giai Đoạn 6 | worklist.json |
-| 544 | table-group | Stage 7 | Giai Đoạn 7 | worklist.json |
+| 1 | page-title | Shop Odds, Pool Size, & XP Table | Tỉ Lệ Cửa Hàng, Số Lượng Tướng Trong Bể & Bảng XP | worklist.json |
+| 2 | page-name | Shop Odds, Pool Size, & XP Table | Tỉ Lệ Cửa Hàng, Số Lượng Tướng Trong Bể & Bảng XP | worklist.json |
+| 3 | table-title | Shop Odds by Level | Tỷ lệ cửa hàng theo cấp | worklist.json |
+| 4 | table-note | Each shop slot has a chance of rolling a specific cost of unit depending on your level. This table shows the probability distribution at each level. | Mỗi ô cửa hàng có xác suất xuất hiện tướng thuộc một mức giá nhất định tùy theo cấp của bạn. Bảng này cho biết phân bố xác suất ở từng cấp. | worklist.json |
+| 5 | column-header | Level | Cấp | messages.ts |
+| 6 | table-title | Champion Pool Size | Số lượng tướng trong bể chung | worklist.json |
+| 7 | table-note | There are a fixed number of each unit cost in the shared champion pool. This table demonstrates why it is bad to be contested, especially when rolling for 3-stars. | Mỗi mức giá có số lượng tướng cố định trong bể chung. Bảng này cho thấy vì sao bị tranh bài là bất lợi, đặc biệt khi roll tìm tướng 3 sao. | worklist.json |
+| 8 | column-header | Rarity | Độ hiếm | messages.ts |
+| 9 | column-header | Bag Size | Kích thước bể tướng | worklist.json |
+| 10 | column-header | Unique Champions | Số tướng khác nhau | worklist.json |
+| 11 | column-header | Total in Pool | Tổng số trong bể tướng | worklist.json |
+| 12 | table-title | Leveling | Lên cấp | worklist.json |
+| 13 | column-header | XP Required | XP cần thiết | worklist.json |
+| 14 | cell | Level 1 to 2 | Từ cấp 1 lên 2 | worklist.json |
+| 15 | cell | 2 XP | 2 XP | worklist.json |
+| 16 | cell | Level 2 to 3 | Từ cấp 2 lên 3 | worklist.json |
+| 17 | cell | Level 3 to 4 | Từ cấp 3 lên 4 | worklist.json |
+| 18 | cell | 6 XP | 6 XP | worklist.json |
+| 19 | cell | Level 4 to 5 | Từ cấp 4 lên 5 | worklist.json |
+| 20 | cell | 10 XP | 10 XP | worklist.json |
+| 21 | cell | Level 5 to 6 | Từ cấp 5 lên 6 | worklist.json |
+| 22 | cell | 20 XP | 20 XP | worklist.json |
+| 23 | cell | Level 6 to 7 | Từ cấp 6 lên 7 | worklist.json |
+| 24 | cell | 36 XP | 36 XP | worklist.json |
+| 25 | cell | Level 7 to 8 | Từ cấp 7 lên 8 | worklist.json |
+| 26 | cell | Level 8 to 9 | Từ cấp 8 lên 9 | worklist.json |
+| 27 | cell | 68 XP | 68 XP | worklist.json |
+| 28 | cell | Level 9 to 10 | Từ cấp 9 lên 10 | worklist.json |
+| 29 | page-title | Augment Odds | Tỉ Lệ Xuất Hiện Nâng Cấp | worklist.json |
+| 30 | page-name | Augment Odds | Tỉ Lệ Xuất Hiện Nâng Cấp | worklist.json |
+| 31 | augment-odds-title | Gold: 65.14% of games | Gold: 65.14% số ván | worklist.json |
+| 32 | augment-odds-title | Silver: 25.69% of games | Silver: 25.69% số ván | worklist.json |
+| 33 | augment-odds-title | Prismatic: 9.17% of games | Prismatic: 9.17% số ván | worklist.json |
+| 34 | page-title | Carousel Odds | Tỉ Lệ Vòng Đi Chợ | worklist.json |
+| 35 | page-name | Carousel Odds | Tỉ Lệ Vòng Đi Chợ | worklist.json |
+| 36 | table-title | Carousel Size | Kích thước vòng đi chợ | worklist.json |
+| 37 | column-header | Champions | Tướng | messages.ts |
+| 38 | column-header | Odds | Tỉ Lệ | worklist.json |
+| 39 | table-title | Champion Arrangements | Cách sắp xếp tướng | worklist.json |
+| 40 | column-header | Type | Loại | worklist.json |
+| 41 | column-header | Contents | Vật phẩm bên trong | worklist.json |
+| 42 | table-title | Item Arrangements | Cách sắp xếp trang bị | worklist.json |
+| 43 | page-title | Stage Loot & Orbs | Chiến Lợi Phẩm & Cầu Thưởng Theo Giai Đoạn | worklist.json |
+| 44 | page-name | Stage Loot & Orbs | Chiến Lợi Phẩm & Cầu Thưởng Theo Giai Đoạn | worklist.json |
+| 45 | table-title | Upgraded Loot Roll | Tỉ Lệ Rơi Chiến Lợi Phẩm Nâng Cấp | worklist.json |
+| 46 | table-note | Secretly rolled once at the start of the game to determine how many stages have "Upgraded" loot. The stage loot tables below already factor these odds in. | Đầu trận, trò chơi bí mật tung một lần để xác định có bao nhiêu giai đoạn nhận chiến lợi phẩm “Nâng Cấp”. Các bảng chiến lợi phẩm theo giai đoạn bên dưới đã tính sẵn xác suất này. | worklist.json |
+| 47 | column-header | Roll | Lượt roll | worklist.json |
+| 48 | cell | No High | Không có kết quả cao | worklist.json |
+| 49 | cell | One High | Một kết quả cao | worklist.json |
+| 50 | cell | Two High | Hai kết quả cao | worklist.json |
+| 51 | cell | Three High | Ba kết quả cao | worklist.json |
+| 52 | cell | All High | Tất cả đều cao | worklist.json |
+| 53 | table-title | Loot | Chiến Lợi Phẩm | worklist.json |
+| 54 | column-header | Loot | Chiến Lợi Phẩm | worklist.json |
+| 55 | table-title | Silver Orb (Stages 1-2) | Cầu Bạc (Giai đoạn 1–2) | worklist.json |
+| 56 | table-title | Blue Orb (Stages 1-3) | Cầu Xanh (Giai đoạn 1–3) | worklist.json |
+| 57 | table-title | Gold Orb (Stages 2-3) | Cầu Vàng (Giai đoạn 2–3) | worklist.json |
+| 58 | table-title | Silver Orb (Stage 3+) | Cầu Bạc (Giai đoạn 3 trở đi) | worklist.json |
+| 59 | table-title | Prismatic Orb (Stage 3+) | Cầu Kim Cương (Giai đoạn 3 trở đi) | worklist.json |
+| 60 | cell | Upgraded | Nâng cấp | messages.ts |
+| 61 | table-title | Blue Orb (Stage 4+) | Cầu Xanh (Giai đoạn 4 trở đi) | worklist.json |
+| 62 | table-title | Gold Orb (Stage 4+) | Cầu Vàng (Giai đoạn 4 trở đi) | worklist.json |
+| 63 | column-header | Drop | Rơi ra | worklist.json |
+| 64 | column-header | Monster Health | Máu quái | worklist.json |
+| 65 | page-title | Player Damage Calculator | Công Cụ Tính Sát Thương Người Chơi | worklist.json |
+| 66 | page-name | Player Damage Calculator | Công Cụ Tính Sát Thương Người Chơi | worklist.json |
+| 67 | table-title | Player Damage Formula | Công Thức Sát Thương Lên Người Chơi | worklist.json |
+| 68 | table-note | Player Damage is equal to the base stage damage + the number of surviving units on the enemy's board. For example, if you lose a player combat on Stage 2 and the opponent has 3 surviving units, you will take 2 + 3 = 5 damage. | Sát thương người chơi phải nhận bằng sát thương cơ bản của giai đoạn + số đơn vị còn sống trên bàn đối thủ. Ví dụ, nếu thua giao tranh người chơi ở Giai đoạn 2 và đối thủ còn 3 đơn vị sống sót, bạn sẽ nhận 2 + 3 = 5 sát thương. | worklist.json |
+| 69 | column-header | Stage | Giai đoạn | messages.ts |
+| 70 | column-header | Base Damage | Sát thương cơ bản | worklist.json |
+| 71 | cell | Stage 2 | Giai Đoạn 2 | worklist.json |
+| 72 | cell | Stage 3 | Giai Đoạn 3 | worklist.json |
+| 73 | cell | Stage 4 | Giai Đoạn 4 | worklist.json |
+| 74 | cell | Stage 5 | Giai Đoạn 5 | worklist.json |
+| 75 | cell | Stage 6 | Giai Đoạn 6 | worklist.json |
+| 76 | cell | Stage 7 | Giai Đoạn 7 | worklist.json |
+| 77 | cell | Stage 8+ | Giai đoạn 8 trở đi | worklist.json |
+| 78 | table-title | Damage Calculator | Máy Tính Sát Thương | worklist.json |
+| 79 | column-header | Units You Can Survive | Số tướng có thể sống sót | worklist.json |
+| 80 | page-title | Encounter Odds | Tỉ Lệ Xuất Hiện Cuộc Gặp | worklist.json |
+| 81 | page-name | Encounter Odds | Tỉ Lệ Xuất Hiện Cuộc Gặp | worklist.json |
+| 82 | table-title | Encounter Odds | Tỉ Lệ Xuất Hiện Cuộc Gặp | worklist.json |
+| 83 | column-header | Encounter | Cuộc Gặp | worklist.json |
+| 84 | column-header | Description | Mô Tả | worklist.json |
+| 85 | cell | Cheaper Levels | Lên Cấp Rẻ Hơn | worklist.json |
+| 86 | cell | Golden Gala | Dạ Tiệc Hoàng Kim | worklist.json |
+| 87 | cell | Scouting Party | Đội Do Thám | worklist.json |
+| 88 | cell | Gain +1 Augment rerolls this game. | Nhận thêm 1 lượt đổi Nâng Cấp trong ván này. | worklist.json |
+| 89 | cell | Completed Item Anvil | Đe Trang Bị Hoàn Chỉnh | worklist.json |
+| 90 | cell | Component Anvils | Đe Linh Kiện | worklist.json |
+| 91 | cell | Gold Subscription | Đăng Ký Vàng | worklist.json |
+| 92 | cell | Golden Finale | Màn Kết Hoàng Kim | worklist.json |
+| 93 | cell | Golden Prelude | Mở Màn Hoàng Kim | worklist.json |
+| 94 | cell | Item Forge | Lò Rèn Trang Bị | worklist.json |
+| 95 | cell | Reroll Subscription | Gói Roll Miễn Phí | worklist.json |
+| 96 | cell | 2 Cost Start | Khởi Đầu Với Tướng 2 Vàng | worklist.json |
+| 97 | cell | Start with a random 2-cost champion this game. | Bắt đầu trận này với một tướng 2 vàng ngẫu nhiên. | worklist.json |
+| 98 | cell | 3 Cost Start | Khởi Đầu Với Tướng 3 Vàng | worklist.json |
+| 99 | cell | Start with a random 3-cost champion this game. | Bắt đầu trận này với một tướng 3 vàng ngẫu nhiên. | worklist.json |
+| 100 | cell | Upgraded Start | Khởi Đầu Nâng Cấp | worklist.json |
+| 101 | cell | Emblem Ensemble | Bộ Ấn | worklist.json |
+| 102 | cell | Prismatic Opener | Khởi Đầu Bậc Kim Cương | worklist.json |
+| 103 | cell | Prismatic Party | Hội Kim Cương | worklist.json |
+| 104 | cell | Superstar | Siêu Sao | tft.json |
+| 105 | page-name | 8-Bit | 8-Bit | tft.json |
+| 106 | owner-name | 8-Bit | 8-Bit | tft.json |
+| 107 | cell | Thief's Gloves | Găng Đạo Tặc | tft.json |
+| 108 | page-name | Collab | Collab | tft.json |
+| 109 | owner-name | Collab | Collab | tft.json |
+| 110 | outcome-item | Taric | Taric | tft.json |
+| 111 | outcome-item | Gnar | Gnar | tft.json |
+| 112 | outcome-item | Kennen | Kennen | tft.json |
+| 113 | outcome-item | Lillia | Lillia | tft.json |
+| 114 | outcome-item | Kayn | Kayn | tft.json |
+| 115 | outcome-item | Elise | Elise | tft.json |
+| 116 | outcome-item | Sett | Sett | tft.json |
+| 117 | outcome-item | Varus | Varus | tft.json |
+| 118 | outcome-item | Katarina | Katarina | tft.json |
+| 119 | outcome-item | Yunara | Yunara | tft.json |
+| 120 | outcome-item | Zoe | Zoe | tft.json |
+| 121 | column-header | Stage 2 | Giai Đoạn 2 | worklist.json |
+| 122 | column-header | Stage 3 | Giai Đoạn 3 | worklist.json |
+| 123 | column-header | Stage 4 | Giai Đoạn 4 | worklist.json |
+| 124 | page-name | Gu Feng | Cổ Phong | tft.json |
+| 125 | owner-name | Gu Feng | Cổ Phong | tft.json |
+| 126 | page-name | Hyperpop | Hyperpop | tft.json |
+| 127 | owner-name | Hyperpop | Hyperpop | tft.json |
+| 128 | page-name | Illbeats | Illbeats | tft.json |
+| 129 | owner-name | Illbeats | Illbeats | tft.json |
+| 130 | cell | Gold | Vàng | messages.ts |
+| 131 | page-name | Ionic Spark | Ionic Spark | tft.json |
+| 132 | owner-name | Ionic Spark | Ionic Spark | tft.json |
+| 133 | outcome-item | Gold Coin | Đồng Vàng | worklist.json |
+| 134 | page-name | True Damage | True Damage | tft.json |
+| 135 | owner-name | True Damage | True Damage | tft.json |
+| 136 | outcome-item | Item Remover | Dụng Cụ Gỡ Trang Bị | worklist.json |
+| 137 | outcome-item | Reforger | Búa Rèn Lại | worklist.json |
+| 138 | outcome-item | Random 2-cost | Tướng 2 vàng ngẫu nhiên | worklist.json |
+| 139 | outcome-item | Qiyana | Qiyana | tft.json |
+| 140 | outcome-item | Random 3-cost | Tướng 3 vàng ngẫu nhiên | worklist.json |
+| 141 | outcome-item | Lesser Champion Duplicator | Máy Nhân Bản Tướng Cấp Thấp | worklist.json |
+| 142 | outcome-item | Unique Component | Linh kiện độc nhất | worklist.json |
+| 143 | outcome-item | Ekko | Ekko | tft.json |
+| 144 | outcome-item | Random Component | Mảnh trang bị ngẫu nhiên | worklist.json |
+| 145 | outcome-item | Random 4-cost | Tướng 4 vàng ngẫu nhiên | worklist.json |
+| 146 | outcome-item | Random Components | Linh Kiện Ngẫu Nhiên | worklist.json |
+| 147 | outcome-item | Unique Components | Các mảnh trang bị khác nhau | worklist.json |
+| 148 | outcome-item | True Damage Emblem | Ấn True Damage | tft.json |
+| 149 | outcome-item | Lucky Item Chest | Rương Trang Bị May Mắn | worklist.json |
+| 150 | outcome-item | Random Completed Item | Trang Bị Hoàn Chỉnh Ngẫu Nhiên | worklist.json |
+| 151 | outcome-item | Spatula | Siêu Xẻng | worklist.json |
+| 152 | outcome-item | Frying Pan | Chảo Vàng | tft.json |
+| 153 | outcome-item | Unique 5-cost | Tướng 5 vàng độc nhất | worklist.json |
+| 154 | outcome-item | Artifact Item Anvil | Đe Trang Bị Tạo Tác | worklist.json |
+| 155 | outcome-item | Radiant Lucky Item Chest | Rương trang bị may mắn Ánh Sáng | worklist.json |
+| 156 | outcome-item | Tacticians Crown | Vương Miện Chiến Thuật | tft.json |
+| 157 | outcome-item | Random 5-cost | Tướng 5 vàng ngẫu nhiên | worklist.json |
+| 158 | outcome-item | Completed Item Anvil | Đe Trang Bị Hoàn Chỉnh | worklist.json |
+| 159 | outcome-item | Random 5-cost 2-star | Tướng 5 vàng ngẫu nhiên, 2 sao | worklist.json |
+| 160 | outcome-item | Unique Completed Items | Các trang bị hoàn chỉnh độc nhất | worklist.json |
+| 161 | outcome-item | Hand Of Justice | Bàn Tay Công Lý | tft.json |
+| 162 | outcome-item | Radiant Sterak's Gage | Móng Vuốt Sterak Ánh Sáng | tft.json |
+| 163 | outcome-item | Yasuo | Yasuo | tft.json |
+| 164 | outcome-item | Yone | Yone | tft.json |
+| 165 | outcome-item | Quicksilver | Áo Choàng Thủy Ngân | tft.json |
+| 166 | outcome-item | Radiant Infinity Edge | Vô Cực Kiếm Ánh Sáng | tft.json |
+| 167 | outcome-item | Nunu & Willump | Nunu & Willump | tft.json |
+| 168 | outcome-item | Mittens | Găng Đấu Sĩ | tft.json |
+| 169 | outcome-item | Talisman of Ascension | Bùa Thăng Hoa | tft.json |
+| 170 | outcome-item | Unique Radiant Items | Các trang bị Ánh Sáng độc nhất | worklist.json |
+| 171 | outcome-item | Golden Item Remover | Máy Gỡ Trang Bị Vàng | worklist.json |
+| 172 | outcome-item | Vi | Vi | tft.json |
+| 173 | outcome-item | Radiant Hand of Justice | Bàn Tay Công Lý Ánh Sáng | tft.json |
+| 174 | outcome-item | Radiant Edge of Night | Áo Choàng Bóng Tối Ánh Sáng | tft.json |
+| 175 | outcome-item | Champion Duplicator | Máy Nhân Bản Tướng | worklist.json |
+| 176 | outcome-item | Radiant Blue Buff | Bùa Xanh Ánh Sáng | tft.json |
+| 177 | page-name | Seraphine | Seraphine | tft.json |
+| 178 | owner-name | Seraphine | Seraphine | tft.json |
+| 179 | column-header | Cost | Giá | messages.ts |
+| 180 | cell | Rising Star | Tân Binh | tft.json |
+| 181 | page-name | Twisted Fate | Twisted Fate | tft.json |
+| 182 | owner-name | Twisted Fate | Twisted Fate | tft.json |
+| 183 | outcome-item | Hellfire Hatchet | Rìu Hỏa Ngục | tft.json |
+| 184 | outcome-item | B.F. Sword | Kiếm B.F. | tft.json |
+| 185 | outcome-item | Shop Reroll | Lượt đổi cửa hàng | worklist.json |
+| 186 | outcome-item | Graves | Graves | tft.json |
+| 187 | outcome-item | Beach Pop Emblem | Ấn Beach Pop | tft.json |
+| 188 | outcome-item | Eternal Pact | Khế Ước Vĩnh Hằng | tft.json |
+| 189 | outcome-item | Component Anvil | Đe Linh Kiện | worklist.json |
+| 190 | outcome-item | Twisted Fate | Twisted Fate | tft.json |
+| 191 | outcome-item | Random 1-cost | Tướng 1 vàng ngẫu nhiên | worklist.json |
+| 192 | cell | Twisted Fate | Twisted Fate | tft.json |
+| 193 | cell | Tacticians Crown | Vương Miện Chiến Thuật | tft.json |
+| 194 | page-name | Baron's Lair | Hang Ổ Baron | tft.json |
+| 195 | owner-name | Baron's Lair | Hang Ổ Baron | tft.json |
+| 196 | table-title | Barons Lair Tank Items | Trang bị chống chịu trong Hang Ổ Baron | worklist.json |
+| 197 | outcome-item | Warmog's Armor | Giáp Máu Warmog | tft.json |
+| 198 | outcome-item | Gargoyle Stoneplate | Thú Tượng Thạch Giáp | tft.json |
+| 199 | outcome-item | Spirit Visage | Giáp Tâm Linh | tft.json |
+| 200 | outcome-item | Dragon's Claw | Vuốt Rồng | tft.json |
+| 201 | outcome-item | Bramble Vest | Áo Choàng Gai | tft.json |
+| 202 | outcome-item | Sunfire Cape | Áo Choàng Lửa | tft.json |
+| 203 | outcome-item | Protector's Vow | Lời Thề Hộ Vệ | tft.json |
+| 204 | outcome-item | Evenshroud | Giáp Vai Nguyệt Thần | tft.json |
+| 205 | outcome-item | Steadfast Heart | Trái Tim Kiên Định | tft.json |
+| 206 | outcome-item | Ionic Spark | Nỏ Sét | worklist.json |
+| 207 | page-name | Big Grab Bag | Túi Đồ Cỡ Đại | tft.json |
+| 208 | owner-name | Big Grab Bag | Túi Đồ Cỡ Đại | tft.json |
+| 209 | page-name | Booster Box | Hộp Tăng Cường | tft.json |
+| 210 | owner-name | Booster Box | Hộp Tăng Cường | tft.json |
+| 211 | outcome-item | Random 1-cost 2-star | Tướng 1 vàng 2 sao ngẫu nhiên | worklist.json |
+| 212 | outcome-item | Random 2-cost 2-star | Tướng 2 vàng 2 sao ngẫu nhiên | worklist.json |
+| 213 | outcome-item | Random 3-cost 2-star | Tướng 3 vàng 2 sao ngẫu nhiên | worklist.json |
+| 214 | outcome-item | Random 1-cost 3-star | Tướng 1 vàng ngẫu nhiên, 3 sao | worklist.json |
+| 215 | outcome-item | Random 2-cost 3-star | Tướng 2 vàng ngẫu nhiên, 3 sao | worklist.json |
+| 216 | outcome-item | Random 4-cost 2-star | Tướng 4 vàng 2 sao ngẫu nhiên | worklist.json |
+| 217 | page-title | Booster Pack Table | Bảng Gói Tăng Cường | worklist.json |
+| 218 | page-name | Booster Pack | Gói Tăng Cường | tft.json |
+| 219 | owner-name | Booster Pack | Gói Tăng Cường | tft.json |
+| 220 | table-title | Booster Pack Loot Distribution | Phân phối chiến lợi phẩm Booster Pack | worklist.json |
+| 221 | page-title | Booster Pack+ Table | Bảng Gói Tăng Cường+ | worklist.json |
+| 222 | page-name | Booster Pack+ | Gói Tăng Cường+ | tft.json |
+| 223 | owner-name | Booster Pack+ | Gói Tăng Cường+ | tft.json |
+| 224 | table-title | Booster Pack Plus Loot Distribution | Phân phối chiến lợi phẩm Booster Pack Plus | worklist.json |
+| 225 | page-title | Booster Pack++ Table | Bảng Gói Tăng Cường++ | worklist.json |
+| 226 | page-name | Booster Pack++ | Gói Tăng Cường++ | tft.json |
+| 227 | owner-name | Booster Pack++ | Gói Tăng Cường++ | tft.json |
+| 228 | table-title | Booster Pack Plus Plus Loot Distribution | Phân phối chiến lợi phẩm Booster Pack Plus Plus | worklist.json |
+| 229 | page-name | Call To Chaos | Triệu Gọi Hỗn Mang | tft.json |
+| 230 | owner-name | Call To Chaos | Triệu Gọi Hỗn Mang | tft.json |
+| 231 | owner-description | Gain a powerful and random reward. | Nhận một phần thưởng ngẫu nhiên mạnh mẽ. | worklist.json |
+| 232 | table-title | Outcomes | Kết quả | worklist.json |
+| 233 | outcome-item | Gold | Vàng | messages.ts |
+| 234 | outcome-item | XP | XP | worklist.json |
+| 235 | outcome-item | Shop Rerolls | Lượt đổi cửa hàng | worklist.json |
+| 236 | outcome-item | Thief's Gloves | Găng Đạo Tặc | tft.json |
+| 237 | outcome-item | The Golden Egg | Rồng Đẻ Trứng Vàng | tft.json |
+| 238 | page-name | Cheat Code | Mã Gian Lận | tft.json |
+| 239 | owner-name | Cheat Code | Mã Gian Lận | tft.json |
+| 240 | page-name | Cheat Code II | Mã Gian Lận II | tft.json |
+| 241 | owner-name | Cheat Code II | Mã Gian Lận II | tft.json |
+| 242 | page-name | Cheat Code III | Mã Gian Lận III | tft.json |
+| 243 | owner-name | Cheat Code III | Mã Gian Lận III | tft.json |
+| 244 | page-name | Cloning | Nhân Bản | tft.json |
+| 245 | owner-name | Cloning | Nhân Bản | tft.json |
+| 246 | page-title | Expected Unexpectedness Tables | Bảng Kỳ Vọng Bất Ngờ | worklist.json |
+| 247 | page-name | Expected Unexpectedness | Kỳ Vọng Bất Ngờ | tft.json |
+| 248 | owner-name | Expected Unexpectedness | Kỳ Vọng Bất Ngờ | tft.json |
+| 249 | owner-description | Now and at the start of the next 2 stages, roll 3 dice. Gain various rewards based on their total. | Tung 3 xúc xắc ngay bây giờ và vào đầu 2 giai đoạn tiếp theo. Nhận các phần thưởng khác nhau tùy theo tổng điểm xúc xắc. | worklist.json |
+| 250 | outcome-item | Random Emblems | Ấn Ngẫu Nhiên | worklist.json |
+| 251 | page-title | Expedition Table | Bảng Thám Hiểm | worklist.json |
+| 252 | page-name | Expedition | Cuộc Viễn Chinh | tft.json |
+| 253 | owner-name | Expedition | Cuộc Viễn Chinh | tft.json |
+| 254 | table-title | Expedition | Cuộc Viễn Chinh | tft.json |
+| 255 | outcome-item | Masterwork Upgrade | Nâng Cấp Tuyệt Phẩm | worklist.json |
+| 256 | page-name | Heartsteel Prismatic Tour | Heartsteel Nhạc Hội Muôn Màu | tft.json |
+| 257 | owner-name | Heartsteel Prismatic Tour | Heartsteel Nhạc Hội Muôn Màu | tft.json |
+| 258 | table-title | Heartsteel Prismatic Tour | Heartsteel Nhạc Hội Muôn Màu | tft.json |
+| 259 | outcome-item | Ezreal | Ezreal | tft.json |
+| 260 | page-name | Heartsteel Prismatic Tour+ | Heartsteel Nhạc Hội Muôn Màu+ | tft.json |
+| 261 | owner-name | Heartsteel Prismatic Tour+ | Heartsteel Nhạc Hội Muôn Màu+ | tft.json |
+| 262 | outcome-item | K'Sante | K'Sante | tft.json |
+| 263 | outcome-item | Needlessly Large Rod | Gậy Quá Khổ | tft.json |
+| 264 | outcome-item | Recurve Bow | Cung Gỗ | tft.json |
+| 265 | outcome-item | Chain Vest | Giáp Lưới | tft.json |
+| 266 | page-name | High Rolling | Đặt Cược Rủi Ro | tft.json |
+| 267 | owner-name | High Rolling | Đặt Cược Rủi Ro | tft.json |
+| 268 | outcome-item | Unique 2-cost | Tướng 2 vàng độc nhất | worklist.json |
+| 269 | page-name | Ionic Spark Prismatic Tour | Nhạc Hội Muôn Màu Ionic Spark | tft.json |
+| 270 | owner-name | Ionic Spark Prismatic Tour | Nhạc Hội Muôn Màu Ionic Spark | tft.json |
+| 271 | table-title | Ionic Spark Prismatic Tour | Nhạc Hội Muôn Màu Ionic Spark | tft.json |
+| 272 | outcome-item | Annie | Annie | tft.json |
+| 273 | page-name | Ionic Spark Prismatic Tour+ | Ionic Spark Nhạc Hội Muôn Màu+ | tft.json |
+| 274 | owner-name | Ionic Spark Prismatic Tour+ | Ionic Spark Nhạc Hội Muôn Màu+ | tft.json |
+| 275 | outcome-item | Lux | Lux | tft.json |
+| 276 | outcome-item | Briar | Briar | tft.json |
+| 277 | outcome-item | Negatron Cloak | Áo Choàng Bạc | tft.json |
+| 278 | page-name | K/DA Prismatic Tour | Nhạc Hội Muôn Màu K/DA | tft.json |
+| 279 | owner-name | K/DA Prismatic Tour | Nhạc Hội Muôn Màu K/DA | tft.json |
+| 280 | outcome-item | Neeko | Neeko | tft.json |
+| 281 | outcome-item | Gragas | Gragas | tft.json |
+| 282 | page-name | K/DA Prismatic Tour+ | K/DA Nhạc Hội Muôn Màu+ | tft.json |
+| 283 | owner-name | K/DA Prismatic Tour+ | K/DA Nhạc Hội Muôn Màu+ | tft.json |
+| 284 | page-title | Magic Roll Tables | Bảng Roll Phép Thuật | worklist.json |
+| 285 | page-name | Magic Roll | Xúc Xắc Ma Pháp | tft.json |
+| 286 | owner-name | Magic Roll | Xúc Xắc Ma Pháp | tft.json |
+| 287 | owner-description | Roll 3 dice. Gain rewards based on their total. | Tung 3 xúc xắc và nhận phần thưởng dựa trên tổng điểm. | worklist.json |
+| 288 | outcome-item | Same Component | Mảnh trang bị cùng loại | worklist.json |
+| 289 | outcome-item | Tactician's Cape | Áo Choàng Chiến Thuật | tft.json |
+| 290 | table-title | Magic Roll Secret Reward | Phần thưởng bí mật của Magic Roll | worklist.json |
+| 291 | page-name | Pentakill Prismatic Tour | Nhạc Hội Muôn Màu Pentakill | tft.json |
+| 292 | owner-name | Pentakill Prismatic Tour | Nhạc Hội Muôn Màu Pentakill | tft.json |
+| 293 | table-title | Pentakill Prismatic Tour | Nhạc Hội Muôn Màu Pentakill | tft.json |
+| 294 | outcome-item | Olaf | Olaf | tft.json |
+| 295 | outcome-item | Karthus | Karthus | tft.json |
+| 296 | page-name | Pentakill Prismatic Tour+ | Pentakill Nhạc Hội Muôn Màu+ | tft.json |
+| 297 | owner-name | Pentakill Prismatic Tour+ | Pentakill Nhạc Hội Muôn Màu+ | tft.json |
+| 298 | outcome-item | Viego | Viego | tft.json |
+| 299 | page-name | Reunion Show | Chương Trình Đoàn Tụ | tft.json |
+| 300 | owner-name | Reunion Show | Chương Trình Đoàn Tụ | tft.json |
+| 301 | page-name | Reunion Show II | Chương Trình Đoàn Tụ II | tft.json |
+| 302 | owner-name | Reunion Show II | Chương Trình Đoàn Tụ II | tft.json |
+| 303 | page-title | Slightly Magic Roll Table | Bảng Roll Hơi Kỳ Diệu | worklist.json |
+| 304 | page-name | Slightly Magic Roll | Quay Trúng Thưởng | tft.json |
+| 305 | owner-name | Slightly Magic Roll | Quay Trúng Thưởng | tft.json |
+| 306 | owner-description | Roll a die. Gain rewards based on the number rolled. | Tung một xúc xắc và nhận phần thưởng tùy theo số điểm xuất hiện. | worklist.json |
+| 307 | outcome-item | Random Emblem | Ấn ngẫu nhiên | worklist.json |
+| 308 | page-title | The Golden Egg Table | Bảng Trứng Vàng | worklist.json |
+| 309 | page-name | The Golden Egg | Rồng Đẻ Trứng Vàng | tft.json |
+| 310 | owner-name | The Golden Egg | Rồng Đẻ Trứng Vàng | tft.json |
+| 311 | table-title | Egg Reward | Phần thưởng Trứng | worklist.json |
+| 312 | outcome-item | Radiant Thief's Gloves | Găng Đạo Tặc Ánh Sáng | tft.json |
+| 313 | outcome-item | Random Radiant Item | Trang bị Ánh Sáng ngẫu nhiên | worklist.json |
+| 314 | outcome-item | Infinity Force | Tam Luyện Kiếm | tft.json |
+| 315 | outcome-item | Zhonya's Paradox | Lưỡng Cực Zhonya | tft.json |
+| 316 | outcome-item | The Indomitable | Bất Khuất | tft.json |
+| 317 | outcome-item | Random Artifact | Trang Bị Tạo Tác ngẫu nhiên | worklist.json |
+| 318 | outcome-item | Infinity Edge | Vô Cực Kiếm | tft.json |
+| 319 | outcome-item | Jeweled Gauntlet | Găng Bảo Thạch | tft.json |
+| 320 | outcome-item | Striker's Flail | Chùy Đoản Côn | tft.json |
+| 321 | page-title | Trait Ladder Tables | Bảng Bậc Tộc/Hệ | worklist.json |
+| 322 | page-name | Trait Ladder | Thứ Hạng Tộc Hệ | tft.json |
+| 323 | owner-name | Trait Ladder | Thứ Hạng Tộc Hệ | tft.json |
+| 324 | page-name | True Damage Prismatic Tour | True Damage Nhạc Hội Muôn Màu | tft.json |
+| 325 | owner-name | True Damage Prismatic Tour | True Damage Nhạc Hội Muôn Màu | tft.json |
+| 326 | table-title | True Damage Prismatic Tour | True Damage Nhạc Hội Muôn Màu | tft.json |
+| 327 | outcome-item | Sparring Gloves | Găng Đấu Tập | tft.json |
+| 328 | page-name | Unearthed Treasure | Kho Báu Được Khai Quật | tft.json |
+| 329 | owner-name | Unearthed Treasure | Kho Báu Được Khai Quật | tft.json |
+| 330 | outcome-item | Ashe | Ashe | tft.json |
+| 331 | outcome-item | Renekton | Renekton | tft.json |
+| 332 | outcome-item | Syndra | Syndra | tft.json |
+| 333 | page-title | Warpath Tables | Bảng Warpath | worklist.json |
+| 334 | page-name | Warpath | Đường Ra Trận | tft.json |
+| 335 | owner-name | Warpath | Đường Ra Trận | tft.json |
+| 336 | table-title | Warpath Final Loot | Chiến lợi phẩm cuối cùng của Warpath | worklist.json |
+| 337 | table-title | Warpath Initial Loot | Chiến lợi phẩm ban đầu của Warpath | worklist.json |
+| 338 | page-name | Radiant Thief's Gloves | Găng Đạo Tặc Ánh Sáng | tft.json |
+| 339 | owner-name | Radiant Thief's Gloves | Găng Đạo Tặc Ánh Sáng | tft.json |
+| 340 | table-title | Radiant Thiefs Gloves Data | Dữ liệu Găng Đạo Tặc Ánh Sáng | worklist.json |
+| 341 | outcome-item | Radiant Deathblade | Kiếm Tử Thần Ánh Sáng | tft.json |
+| 342 | outcome-item | Radiant Giant Slayer | Diệt Khổng Lồ Ánh Sáng | tft.json |
+| 343 | outcome-item | Radiant Gargoyle Stoneplate | Thú Tượng Thạch Giáp Ánh Sáng | tft.json |
+| 344 | outcome-item | Radiant Nashor's Tooth | Nanh Nashor Ánh Sáng | tft.json |
+| 345 | outcome-item | Radiant Bloodthirster | Huyết Kiếm Ánh Sáng | tft.json |
+| 346 | outcome-item | Radiant Archangel's Staff | Quyền Trượng Thiên Thần Ánh Sáng | tft.json |
+| 347 | outcome-item | Radiant Hextech Gunblade | Kiếm Súng Hextech Ánh Sáng | tft.json |
+| 348 | outcome-item | Radiant Protector's Vow | Lời Thề Hộ Vệ Ánh Sáng | tft.json |
+| 349 | outcome-item | Radiant Spear of Shojin | Ngọn Giáo Shojin Ánh Sáng | tft.json |
+| 350 | outcome-item | Radiant Striker's Flail | Chùy Đoản Côn Ánh Sáng | tft.json |
+| 351 | outcome-item | Radiant Sunfire Cape | Áo Choàng Lửa Ánh Sáng | tft.json |
+| 352 | outcome-item | Radiant Morellonomicon | Quỷ Thư Morello Ánh Sáng | tft.json |
+| 353 | outcome-item | Radiant Red Buff | Bùa Đỏ Ánh Sáng | tft.json |
+| 354 | outcome-item | Radiant Titan's Resolve | Quyền Năng Khổng Lồ Ánh Sáng | tft.json |
+| 355 | outcome-item | Radiant Kraken's Fury | Thịnh Nộ Thủy Quái Ánh Sáng | tft.json |
+| 356 | outcome-item | Radiant Spirit Visage | Giáp Tâm Linh Ánh Sáng | tft.json |
+| 357 | outcome-item | Radiant Guinsoo's Rageblade | Cuồng Đao Guinsoo Ánh Sáng | tft.json |
+| 358 | outcome-item | Radiant Bramble Vest | Áo Choàng Gai Ánh Sáng | tft.json |
+| 359 | outcome-item | Radiant Void Staff | Trượng Hư Vô Ánh Sáng | tft.json |
+| 360 | outcome-item | Radiant Rabadon's Deathcap | Mũ Phù Thủy Rabadon Ánh Sáng | tft.json |
+| 361 | outcome-item | Radiant Last Whisper | Cung Xanh Ánh Sáng | tft.json |
+| 362 | outcome-item | Radiant Evenshroud | Giáp Vai Nguyệt Thần Ánh Sáng | tft.json |
+| 363 | outcome-item | Prismatic Crownguard | Vương Miện Hoàng Gia Kim Cương | tft.json |
+| 364 | outcome-item | Radiant Steadfast Heart | Trái Tim Kiên Định Ánh Sáng | tft.json |
+| 365 | outcome-item | Radiant Dragon's Claw | Vuốt Rồng Ánh Sáng | tft.json |
+| 366 | outcome-item | Radiant Ionic Spark | Nỏ Sét Ánh Sáng | tft.json |
+| 367 | outcome-item | Radiant Quicksilver | Áo Choàng Thủy Ngân Ánh Sáng | tft.json |
+| 368 | outcome-item | Radiant Adaptive Helm | Mũ Thích Nghi Ánh Sáng | tft.json |
+| 369 | outcome-item | Radiant Jeweled Gauntlet | Găng Bảo Thạch Ánh Sáng | tft.json |
+| 370 | outcome-item | Radiant Warmog's Armor | Giáp Máu Warmog Ánh Sáng | tft.json |
+| 371 | page-title | Gold Subscription Table | Bảng Đăng Ký Vàng | worklist.json |
+| 372 | page-name | Gold Subscription | Đăng Ký Vàng | worklist.json |
+| 373 | table-title | Gold by Stage | Vàng Theo Giai Đoạn | worklist.json |
+| 374 | column-header | Stage 1 | Giai Đoạn 1 | worklist.json |
+| 375 | column-header | Stage 5 | Giai Đoạn 5 | worklist.json |
+| 376 | column-header | Stage 6 | Giai Đoạn 6 | worklist.json |
+| 377 | column-header | Stage 7 | Giai Đoạn 7 | worklist.json |
+| 378 | column-header | Stage 8 | Giai Đoạn 8 | worklist.json |
+| 379 | card-name | Gold income | Thu nhập vàng | messages.ts |
+| 380 | category-heading | System | Hệ thống | messages.ts |
+| 381 | category-heading | Traits | Tộc hệ | messages.ts |
+| 382 | category-heading | Champions | Tướng | messages.ts |
+| 383 | category-heading | Augments | Nâng cấp | messages.ts |
+| 384 | category-heading | Items | Trang bị | messages.ts |
+| 385 | category-heading | Encounters | Gặp gỡ | worklist.json |
 
-## economy (297)
+## economy (229)
 
-### Đã có sẵn — cần kiểm tra lại (297)
+### Cần dịch (153)
+
+| # | Loại | EN | VI | Xuất hiện |
+|---|---|---|---|---|
+| 1 | comp-name | Sona Max Cap | |  |
+| 2 | comp-tip | This is not a line you can angle in most games. It requires you to win streak early, it requires econ augments / econ encounters, and it requires a good Collab setup. Sometimes you'll high roll and be in a spot for this line, but understand this is a high roll comp to angle. | |  |
+| 3 | comp-tip | In an ideal world, you'd also unlock Rakan by winstreaking to Stage 4 then leveling to 8 and lose streaking in Stage 4 while building econ, then going fast 9 in Stage 5 and spiking hard enough to winstreak Stage 5 to unlock him but again this is rare so expect to play Ahri otherwise. | |  |
+| 4 | comp-tip | There are 4 main Collabs that can angle with this line. They all include either K'Sante or Galio. Check the variations on this line (dropdown and number boxes above the board) to see examples of some level 6 boards that play around Collab. | |  |
+| 5 | comp-tip | The Collab example boards are not set in stone. They are just to demonstrate some of the possible Collabs you can play this from. Note the importance of the 3-cost tanks in these early game boards for angling this line: K'Sante, Swain, and Galio. | |  |
+| 6 | comp-tip | If forced to play around an AD unit like Ezreal, try to build items like Shojin, Blue Buff, and Giant Slayer which are flexible for both AD and AP units. Striker's + JG can be fine too, but hard to win streak with JG on an AD unit unless your board is much stronger | |  |
+| 7 | comp-tip | Sona wants 2 mana items + an AP item if possible. Adaptive is especially good due to her passive. Can play K/DA or Heartsteel Sona. K/DA is better if you are itemizing her since it reduces her mana cost. Otherwise can play Heartsteel for the bonus. | |  |
+| 8 | comp-tip | Items are shown on all the different units just to show how you can build them especially since you will be playing around Mel or Ahri on Level 9. You won't be able to itemize everyone since you will be prioritizing econ augments with this line. | |  |
+| 9 | comp-name | Karthus Reroll | |  |
+| 10 | comp-tip | Make sure to unlock Seraphine before Stage 2 carousel. Augments and encounters that make her easier to unlock are good. | |  |
+| 11 | comp-tip | Giant Slayer is one of Karthus's best items. Without it, he can struggle to kill tanks especially in the late game. Ideal Karthus build is Mana Item + JG + Giant Slayer, but you can build him with Mana Item + JG + Flex slot if you can't build GS. | |  |
+| 12 | comp-tip | Combat augments are strong in this line as there are no good units to itemize after Annie, Karthus, and Seraphine. Combat augments are preferable over itemizing Gragas, Yorick, or Zac. It's fine to take item augments still if you are missing key items, but aim for combat augments when possible. | |  |
+| 13 | comp-name | Jax Seraphine Reroll | |  |
+| 14 | comp-tip | Make sure to unlock Seraphine before the Stage 2 carousel (requires rolling). Having an augment or encounter that helps offset the cost of this by providing free rolls or having enough gold helps greatly | |  |
+| 15 | comp-tip | This is almost an identical comp to the Renata comp. The only difference is playing Seraphine instead of Renata. There is also a variation in the Reneta comp that plays Seraphine, but it's hard to fit and also get 6 Bodyguard as soon as possible. | |  |
+| 16 | comp-tip | If you get Manager Emblem or have a Bodyguard Emblem and decide to play Dr. Mundo, make sure to position to use the spotlight hex. | |  |
+| 17 | comp-name | Renegade Reroll | |  |
+| 18 | comp-tip | The split positioning helps with focus targeting and can also split enemy team. | |  |
+| 19 | comp-tip | In an ideal world, this line is able to get Gragas 3, Qiyana 3, and Evelynn 3. But sometimes Evelynn 3 is not possible. In these cases you can push to level 8 and try to upgrade Graves. | |  |
+| 20 | comp-tip | If you are far ahead, try to unlock Pyke AFTER you hit Gragas 3 and Qiyana 3. This is rare, but if you have high enough HP, you can go level 7 and stockpile gold instead of slow rolling until you unlock Pyke and play him over Aurora (or Graves if you don't have Graves 2). | |  |
+| 21 | comp-tip | If you are low HP, you cannot afford to unlock Pyke and instead must hit your 3-stars at normal cadence. Do not let yourself die while stockpiling gold for Pyke. | |  |
+| 22 | comp-name | Juggernaut Ashe | |  |
+| 23 | comp-tip | Do not build Rageblade on Ashe. She gets plenty of attack speed from Swiftstriker, Beach Pop, and Lulu. | |  |
+| 24 | comp-tip | Remember this line requires unlocking Lulu which requires Ziggs into Kobuko unlock into enough casts to unlock Lulu. Make sure to unlock her before 3-2. | |  |
+| 25 | comp-tip | The line is much better with Beach Pop Emblem or Juggernaut Emblem since it allows for 5 Beach Pop 4 Juggernaut on Level 8. If you can't unlock Taliyah, Yorick for 4 Juggernaut is fine over 5 Beach Pop (or can play any Beach Pop unit like Graves). | |  |
+| 26 | comp-tip | Consider playing Graves over Taliyah with Juggernaut Emblem so the emblem has actual value. Beach Pop Emblem is good on Lulu. | |  |
+| 27 | comp-tip | Lulu itemization is simple: 2 Mana items + One source of AP (Archangel or Rabadon's). Rageblade counts as a mana item for Lulu only if you pair it with Shojin | |  |
+| 28 | comp-tip | Annie wants Gargoyle + Crownguard ideally. Last tank item is flexible | |  |
+| 29 | comp-name | Juggernaut Trickshots | |  |
+| 30 | comp-tip | There are two ways to play this line: 3 Trickshot with Graves or 4 Trickshot. Graves board fits much better, but 4 Trickshot is a huge spike so it comes down to your items and augments likely. | |  |
+| 31 | comp-tip | If you have items for Graves or Renegade Emblem, consider the Graves version with higher priority. If you have strong combat augments and fewer items, consider playing around 4 Trickshot. | |  |
+| 32 | comp-tip | Swap Twisted Fate and Vayne in the 4 Trickshot version (or if you need to position Graves closer) if you have another carry with 3 items that can take Twisted Fate's "Tango" from Vayne. | |  |
+| 33 | comp-tip | Several combat augments prefer the 4 Trickshot positioning like Hold the Line, Boxing Lessons, and Glass Cannon. Aim to play around the 4 Trickshot version instead of Graves with these augments (or position properly with the Graves version, but that loses value on Beach Pop). | |  |
+| 34 | comp-tip | Can play Rell over Gnar in the Graves version on the final board as 3 Trickshot is not much stronger than 2 and Pentakill isn't that important. | |  |
+| 35 | comp-name | Senna Reroll | |  |
+| 36 | comp-tip | Generally avoid playing this line unless you have Silvermere Dawn. If you have Silvermere Dawn, you MUST build Blue Buff to pair with it or Senna will struggle to cast. | |  |
+| 37 | comp-tip | There are two ways to play Senna: Illbeats or Heartsteel. While Heartsteel is the most played line, it can't easily play True Damage on Level 7 while the Illbeats version can so it comes down to the balance of units and how good True Damage bonus damage / cashouts are. | |  |
+| 38 | comp-tip | By default, the guide recommends the Illbeats version even though it is less popular because it looks decent in stats and fits better on 7. | |  |
+| 39 | comp-tip | 60 cashout has a chance of a lesser duplicator. 100 cashout has a chance of providing Senna / Ekko. To see full cashouts, hover the True Damage trait (or tap it) and click "View Tables". | |  |
+| 40 | comp-name | Alistar Aurora | |  |
+| 41 | comp-tip | Make sure to remember to unlock Alistar. You can do it easily on the 3-7 PvE round, but always make sure you unlock him before your level 8 rolldown. | |  |
+| 42 | comp-tip | Make sure that Alistar has enough bonus HP for his Country trait effect to be active. This is not too difficult due to both Frontman and Jazz providing bonus HP. | |  |
+| 43 | comp-tip | Smeech is the best level 9, but requires you to hold the appropriate units and unlock him on neutrals. Bench Alistar for any Heartsteel Unit + unit that has a trait that matches the Heartsteel Unit's trait. This will get you the required traits. Otherwise just play one of the flex 5-costs. | |  |
+| 44 | comp-tip | Stats imply that it's good to prio TG on Locke and focus on itemizing Alistar + Aurora + Mel. This might just be because the best Locke builds haven't been discovered yet, but it also could be because TG Locke 2 is strong enough and doesn't require more investment. | |  |
+| 45 | comp-tip | Can put Void Staff and Morello on Aurora if you don't have full damage items yet, but long-term goal is to have proper damage items on Aurora so she can help Locke and Pyke execute the backline. | |  |
+| 46 | comp-tip | The positioning shown in the variations is designed for hard focusing a specific corner. The reason the frontline is staggered is to make sure Aurora's largest line of enemies hits same corner Locke is targeting. | |  |
+| 47 | comp-tip | The reason the corner focus positioning is not recommended by default is there are a few flaws with it: 1) It puts Aurora on opposite side of Alistar; and 2) It heavily commits one side. The default positioning is simpler for swapping sides and less punishing for being wrong | |  |
+| 48 | comp-tip | Also, even without the staggered frontline, it's still possible for Aurora to target the same corner as Locke if the opponent has any units in the corner by their carry. | |  |
+| 49 | comp-name | Zeri Fast 9 | |  |
+| 50 | comp-tip | Managers are the most popular way to play Zeri Fast 9, but there is also a Rell Vlad board. The main issue with the Rell Vlad board is it requires you to go way out of your way to unlock Smeech whereas the Manager board has an easier time (see the "Smeech Unlock" board). | |  |
+| 51 | comp-tip | Consider the Rell Vlad board if you can solve unlocking Smeech on 9. There's also a chance it's worth playing the Rell Vlad board even without Smeech, but not enough data yet to tell. | |  |
+| 52 | comp-tip | For unlocking Smeech with the Managers board, look to play around Sett over Nunu or Lucian + Ezreal over Bard + Nunu. | |  |
+| 53 | comp-tip | Opener is flexible - just looking to play any Zeri item holder with strongest board and try to win rounds. | |  |
+| 54 | comp-tip | It's very rarely correct to take the Scroll of the Beast. You should almost always take Heavenly Scroll. But obviously feel free to take Beast for the fun factor (at your own risk) | |  |
+| 55 | comp-tip | Generally aim to play this line only if you can find Xayah early (by 3-2 ideally) and are winning early rounds so you can get closer to Lee Sin requirement. You shouldn't greed 50g for Janna in Stage 3 if leveling will get you wins. Lee Sin is harder to unlock than Janna. | |  |
+| 56 | comp-tip | Opener is highly flexible - whatever is your strongest board ideally. | |  |
+| 57 | comp-tip | Even though the comp is listed as Fast 9 (since it is ideal if you can go 9), you are going to have to stay Level 8 in some games and roll for Wukong + Xayah to stabilize before going 9. | |  |
+| 58 | comp-name | Malzahar Reroll | |  |
+| 59 | comp-tip | Amumu is strong in this line, but makes the level 7 board slightly more awkward since the line wants to play Leona which doesn't fit until Level 8 if you play Amumu. | |  |
+| 60 | comp-tip | Therefore, the best times to play Amumu are where you have Prodigy Emblem (drop Lux and play Amumu on Level 7) or where you have many more copies of Amumu than Ekko (accept that you can't play Leona on Level 7 in these circumstances). | |  |
+| 61 | comp-tip | 5 Prodigy gives more than enough mana regen. You do not need any mana items on Malzahar. Build him with either 2 damage items + Gunblade or 3 damage items. | |  |
+| 62 | comp-tip | Malzahar has built-in Shred so you do not need Void Staff or Ionic in this line | |  |
+| 63 | comp-tip | Always play Baron if you can unlock him, dropping Leona on Level 8 to make space for him (he takes up 2 unit slots) | |  |
+| 64 | comp-name | Trickshot Draven | |  |
+| 65 | comp-tip | Can play K'Sante over Lillia once you 3-star Kai'Sa and 2-star Leona + Gragas. Otherwise keep Lillia. | |  |
+| 66 | comp-tip | Can slam Red Buff on Kai'Sa if you are unable to find Twisted Fate, but prioritize other good bow items first. | |  |
+| 67 | comp-tip | The reason Draven is not in the corner is so you can buff him with Twisted Fate instead of Kai'Sa. Corner Draven if you don't have Twisted Fate yet. | |  |
+| 68 | comp-tip | For Illbeats Mix, HP is more valuable than AD since this comp crumbles the moment Braum dies. Can invest a slight amount into AD due to diminishing returns on full HP investment though. | |  |
+| 69 | comp-name | Choreographer Ahri | |  |
+| 70 | comp-tip | There are two main versions of Choreographer Ahri: Heartsteel or Jazz. The Heartsteel version with Alune is currently performing better than the Jazz version with Mel. The Heartsteel version also gets to play Malzahar which provides shred and can use AD items on level 8 if you have them (on Yone). | |  |
+| 71 | comp-tip | For the Jazz version: To unlock Smeech on Level 9, play the level 8 Board and then add any of the missing traits. You can then switch to Smeech + Viego instead of the missing trait unit + Lucian. | |  |
+| 72 | comp-tip | Emblem augments are good for this line because it is difficult to get any traits active since Rock units have zero units that share traits outside of Rock | |  |
+| 73 | comp-tip | For augments, you want augments that help you with econ (want Pyke unlock, Level 9, and upgrades for Infernal Idol scaling), Emblems, OR Combat power for the Infernal Idol. | |  |
+| 74 | comp-tip | Rock unit upgrades are very important because they scale the Infernal Idol. That's why you should generally only aim to play this line if you have Rock units in the early game and are playing around a Rock opener. | |  |
+| 75 | comp-tip | There are a few approaches for the 2 non-Rock units on Level 9. All of them involve 1 Trickshot and 1 Frontman or Juggernaut. Your Trickshot options are Twisted Fate, Samira, and Gnar. TF is highest unit quality, Samira provides 2 traits, and Gnar can provide Pentakill when paired with Yorick | |  |
+| 76 | comp-tip | For the other slot, your options are Yorick, Shyvana, and Nunu. Shyvana is the best tank and also buffs Swain which is a better unit to buff than Olaf (Juggernaut). Nunu buffs your team, including the Idol, so you can consider him if you can't 2-star Shyvana and instead play Swain tank | |  |
+| 77 | comp-tip | Best board on level 8 is 7 Rock + Twisted Fate (provides anti heal and gold to help get to Level 9). Best board without Twisted Fate is 7 Rock + Shyvana. Before Pyke unlock, you can play 5 Rock + Shyvana + Yorick + Gnar. | |  |
+| 78 | comp-tip | Shojin and Nashor's are better than Blue Buff on Taliyah thanks to the Attack Speed from Beach Pop | |  |
+| 79 | comp-tip | This line struggles to play 7 Beach Pop without Beach Pop Emblem as the unit quality and traits are lower. There are a few ways to play 5 Beach Pop: Illbeats (Illaoi + Yuumi), Jazz (Galio + Lucian), Ionic (Annie + Shyvana + Aurora). Can also play 7 Beach Pop with 2 high quality flex units. | |  |
+| 80 | comp-tip | Jazz version is nice on Level 8 because you can play Ashe + Bard instead of Taliyah + Lucian before you can unlock Taliyah. | |  |
+| 81 | comp-tip | Rell is an excellent +1 in all versions of the comp if you can find her | |  |
+| 82 | comp-name | Emo Slayers | |  |
+| 83 | comp-tip | Best to play this line from Viego opener with ideally an item augment, item encounter, or item slam so you can farm takedowns on him to scale his ability early | |  |
+| 84 | comp-tip | While Evenshroud on Garen with 3 real tank items on Amumu is ideal, it is almost impossible to itemize your champions if you do this. Instead, you can build Last Whisper and itemize Viego or Briar with it and aim to move to Yone late game. | |  |
+| 85 | comp-tip | While you can do the same transition from Amumu to Garen (put Evenshroud on Amumu, move to Garen once you have 3 real tank items), the issue with this is the line requires Amumu to be as tanky as possible so it is likely better to accept a suboptimal utility item on a carry rather than Amumu. | |  |
+| 86 | comp-tip | Sunder is more important than Antiheal in most games if you can only build 1 | |  |
+| 87 | comp-tip | Due to how many units you want items on by Stage 5 and the fact you want items on Viego early to farm takedowns, item augments and encounters are quite good for this line | |  |
+| 88 | comp-name | Ionic Jazz | |  |
+| 89 | comp-tip | This comp is heavily reliant on the strength of the Jazz trait. It doesn't heavily invest into either its tanks or carries, but rather focuses on getting as many traits active as possible with Jazz active and a good frontline / backline split. | |  |
+| 90 | comp-tip | Jinx and Mel are the primary units this line tends to play around as its carries over Yuumi. Yuumi is mainly an option if you have excess AP items | |  |
+| 91 | comp-name | Draven Viego | |  |
+| 92 | comp-tip | Viego's ability scales over the course of the game so ideally play this line when you get Viego from orb with items for him. Item encounters can also be good if it allows you to get more items on Viego stage 2 and 3. | |  |
+| 93 | comp-tip | If you are lucky and are able to get an early Twisted Fate, you should ideally roll each turn until ideally you get 4 of a kind or better. Can settle for worse hands if you are low on gold. | |  |
+| 94 | comp-tip | For the Illbeats mix, HP is better than AD because even though both carries are AD, Braum is the most important unit in your comp because the moment he dies, your team falls apart. There are diminishing returns though, so you can add some points in AD. | |  |
+| 95 | comp-name | Illbeats Draven | |  |
+| 96 | comp-tip | 4 Illbeats is a major spike for this line and thus the line is MUCH better with Illbeats Emblem as it allows you to play 4 Illbeats while Level 7 and also allows you to play 4 Trickshot on Level 8. 4 Illbeats is a larger spike than 4 Trickshot. | |  |
+| 97 | comp-tip | One awkward aspect about this line is that K/DA is not active until Kai'Sa is 3 starred which means you should prioritize items on Braum and Draven first ideally | |  |
+| 98 | comp-tip | For the Illbeats mix, HP is the best stat because Braum is the most important unit on your team. Generally want to max or close to max HP and then can consider AD or splitting between AD and gold chance. Remember there are diminishing returns on higher dBs | |  |
+| 99 | comp-tip | If you are lucky and find Twisted Fate, you can play him over Kai'Sa while you don't have items for her so he can farm gold and resources for you. | |  |
+| 100 | comp-tip | You can drop out of the Rock trait by replacing Vayne and Olaf with Twisted Fate and Yorick. This increases unit quality at the cost of 1 trait | |  |
+| 101 | comp-tip | Pentakill Emblem is a massive improvement to this line because it allows for fitting Swain + Locke on Level 8 or allows for otherwise much stronger boards by dropping out of Gnar. | |  |
+| 102 | comp-name | Jazz Kayle | |  |
+| 103 | comp-tip | In Stage 4, you can allow Yorick to solo frontline if he's 2-starred with items. If he's not, move up your other frontline units. In Stage 5+, regardless of whether he is 2 starred or has 3 items, move up your frontline to at least the 2nd row to split aggro as otherwise he'll die too soon. | |  |
+| 104 | comp-tip | To unlock Smeech on Level 9, play any Heartsteel unit for 1 round and you'll have 9 traits. You can then replace that Heartsteel unit with Smeech after he is unlocked | |  |
+| 105 | comp-tip | On Level 9, you have 3 options after unlocking Smeech: 1) Continue playing the board as-is. 2) Drop Bard for Yone; or 3) Drop Bard for Rell. Rell is probably the best option if you can 2-star her and play her as your tank over Yorick | |  |
+| 106 | comp-name | Classical Jhin | |  |
+| 107 | comp-tip | In order to unlock Thresh, you need to play Classical units to captivate enemies. Renata is the best at farming Captivate seconds for Thresh, but Katarina is quite good too. | |  |
+| 108 | comp-tip | Make sure to solo position your tank in the frontline on level 8 with no other units in the front 2 rows to ensure you unlock Vladimir. | |  |
+| 109 | comp-tip | The opener "Classical K/DA" is a theorycrafted opener that might be impractical. It requires a Kai'Sa orb which you can then use to unlock Samira which then makes unlocking Evelynn easy. Otherwise just play your best board with 2 Classical as soon as possible | |  |
+| 110 | comp-tip | Rageblade is not ideal on Jhin, but it is playable which means you can consider making it early game if it provides you enough tempo | |  |
+| 111 | comp-tip | To unlock Smeech on Level 9, play any Hitmaker for 1 turn. You can then replace the Hitmaker unit with Smeech after you unlocked him. | |  |
+| 112 | comp-name | Encore Ezreal | |  |
+| 113 | comp-tip | You can achieve 3 Collab with one of the groupings if you swap Galio for Illaoi. May not be worth to lose Jazz, but with Illbeats Emblem it becomes much more of a consideration. | |  |
+| 114 | comp-tip | The optimal way to play this line is not solved. Theorycrafted idea is to play 7 Ionic Spark as long as you can, getting 5 gold + charm cashouts and getting as many fan cheers as possible to help unlock Gwen. Then eventually move down to 5 Ionic Spark for better unit quality and traits. | |  |
+| 115 | comp-tip | Avoid solo frontlining Tibbers. You want him to survive so Annie can safely cast. In an ideal world, you could get a secondary tank with Shyvana. It might even be worth moving Tibbers back if you have Shyvana 2 and letting her take most aggro first. | |  |
+| 116 | comp-tip | It might be correct to not go for 3-star Tibbers and instead push levels to play around 2-star Shyvana tank (moving Tibbers back to keep him safer). Might depend on how many copies you have. | |  |
+| 117 | comp-name | Lifeguard on Duty Renekton | |  |
+| 118 | comp-tip | There are a few ways to play this line: 6 Frontman, 4 Frontman, 7 Beach Pop, and the Jax reroll version. The best version is not solved yet. | |  |
+| 119 | comp-tip | Frontman versions theorized to be best because they can play around solo frontline Illaoi which delays the time it takes for Renekton to join the battle, allowing him to gain even more AD. Stats imply other versions are good too though | |  |
+| 120 | comp-tip | Because this comp solo frontlines Illaoi and wants to delay how long it takes for the first unit to drop below 60% HP, Crownguard is very good on her and you should building utility tank items on her if possible. | |  |
+| 121 | comp-name | Punch Line Sett | |  |
+| 122 | comp-tip | Duo carry in this line is awkward before Aphelios. Can try itemizing Yone with Aphelios items, but he likely won't do much at 1-star and if you 2-star him, then you'll have Aphelios. Try to avoid having a surplus of items before Aphelios unlock | |  |
+| 123 | comp-tip | While normally Leona is more important than Frontman in vertical Heartsteel, prioritize Frontman with the Sett hero augment. | |  |
+| 124 | comp-tip | For your tank, play around Leona, Shyvana, or K'Sante. 2-star Leona or Shyvana are both better than K'Sante, but 2-star K'Sante is better than 1-star 4-cost tank. | |  |
+| 125 | comp-name | K/DA Reroll | |  |
+| 126 | comp-tip | Make sure not to forget to unlock Seraphine before the Stage 2 Carousel (she requires rolling before the carousel to unlock) | |  |
+| 127 | comp-tip | Seraphine is quite good in this line since she can provide you units that are tailored to your board which helps with hitting 3-stars | |  |
+| 128 | comp-tip | Can play 1-star Akali over one of the 3-costs until you are able to hit 15 K/DA with all the 3-stars and 2-star Evelynn + Kai'Sa + Leona. If you ever 2-star Akali, can play her over Kai'Sa. | |  |
+| 129 | comp-tip | The line can be played slightly differently with Prismatic Ticket. Can roll some on level 5, but most gold should be rolled on 6 for Gragas + Seraphine + Evelynn 3 when you have ticket. You should still be able to hit Lillia + Neeko. | |  |
+| 130 | comp-name | Dancin' n' Prancin' Lillia | |  |
+| 131 | comp-tip | Lillia item build stats currently suggest that building her similar to Singed with Morello in prior sets seems to perform best. The sample on these builds is small, but try it out | |  |
+| 132 | comp-tip | If you are able to two-star Akali somehow, you can drop Kai'Sa for a unit like Dr. Mundo | |  |
+| 133 | comp-name | Renata Bodyguards | |  |
+| 134 | comp-tip | This comp requires highly specific items so augments and encounters that help with item selection are good | |  |
+| 135 | comp-tip | There is one Collab grouping that is effectively free if you play Vi over Garen (see the 3 Collab variation). | |  |
+| 136 | comp-name | He's Electric Kennen | |  |
+| 137 | comp-tip | Since Kennen's hero ability scales with kills, you generally should only aim to take this augment from spots where you have Kennen 2 with an item slam. | |  |
+| 138 | comp-tip | There are a few ways you can play this augment. Right now the two best lines appear to avoid True Damage altogether. Can either unlock Seraphine or ignore her and play around Renata. Seraphine probably worth unlocking if rich or have reroll augment. | |  |
+| 139 | comp-tip | With Seraphine, you will spend more time on level 5 and 6 so you can hit four 3-stars and Superstar her. She also helps with hitting your 3-stars. | |  |
+| 140 | comp-tip | For itemization, prioritize Kennen items, tank items, and utility. Utility can go on Kennen until you have 3 proper Kennen items at which point you can move the utility to Seraphine or Renata. | |  |
+| 141 | comp-tip | Item Encounters are excellent for this line because they help itemize Kennen early to farm kills to empower his ability AND they make it possible for you to take either an econ augment or combat augment. Combat augments are almost always strong for comps with vertical frontlines | |  |
+| 142 | comp-name | Bite Marks Elise | |  |
+| 143 | comp-tip | Edge of Night is not great on Elise because her hero ability causes her to become untargetable so she just wants damage and Omnivamp. | |  |
+| 144 | comp-tip | If playing one of the Collab versions, make sure to play Sona if you are able to unlock her | |  |
+| 145 | comp-name | Axe Crescendo Olaf | |  |
+| 146 | comp-tip | Can play around 3-star Taric tank until you 2-star one of your 4-cost Juggernauts, at which point you should move over items (Zac is probably a better tank than Yorick if same star level). | |  |
+| 147 | comp-tip | If you get an augment like Hold the Line or Boxing Lessons, you'll have to sacrifice some Beach Pop value in exchange for getting value out of your augment. | |  |
+| 148 | comp-tip | Jinx might be good with both Red Buff + Last Whisper with no Rageblade. Sample is small, but since utility looks good on Jinx instead of tanks, this might be the best option | |  |
+| 149 | comp-tip | There is one specific Collab grouping that has both Elise and Jinx which makes 3 Collab possible. It requires playing either Gragas (pairs with Annie) or Qiyana (pairs with Aurora). Can play Ionic Spark Sona if you unlock her (requires a minimum 5 combats to get enough Inspirations with 3 Collab in) | |  |
+| 150 | comp-name | Hyperpop Reroll | |  |
+| 151 | comp-tip | 4 Hyperpop is a big increase in Hype multiplier so you should generally aim to play this line when you have Kobuko unlock almost immediately and have a strong enough opener to get Tristana and Lulu early too. | |  |
+| 152 | comp-tip | Unlock Seraphine by rolling 4 times before Stage 2 Carousel (check the Unlock tooltip on Seraphine in case this number changes and this tip doesn't get updated). | |  |
+| 153 | comp-tip | With Seraphine, you should generally avoid holding 1-costs other than Kobuko or Ziggs because she can tailor to your bench once Kobuko and Ziggs aren't eligible (e.g: you have 7+ copies or got one in last 2 rounds). You generally only want Seraphine to give you tailored units you need | |  |
+
+### Đã có sẵn — cần kiểm tra lại (76)
 
 | # | Loại | EN | VI (từ nguồn sẵn có) | Nguồn |
 |---|---|---|---|---|
@@ -651,233 +1102,12 @@ Chạy lại `node scripts/extract-translation-tasks.mjs` để cập nhật dan
 | 68 | round-plan | Level to 7 if you didn't on 4-2 and continue to slow roll above 50g. | Nếu chưa lên cấp 7 ở vòng 4-2, hãy lên cấp 7 và tiếp tục slow roll, giữ trên 50 vàng. | worklist.json |
 | 69 | round-plan | Roll to 0g, trying to hit your key 2 and 3-cost 3 stars. You'll want your carry and tank upgraded at a minimum. | Roll hết về 0 vàng để tìm các tướng 2 vàng và 3 vàng chủ chốt lên 3 sao. Ít nhất, bạn cần nâng cấp chủ lực và tướng chống chịu. | worklist.json |
 | 70 | round-plan | From this point onward, attempt to level to 8 and add any key remaining units to your board. | Từ thời điểm này, hãy cố gắng lên cấp 8 và bổ sung những tướng chủ chốt còn thiếu vào đội hình. | worklist.json |
-| 71 | comp-name | Ahri Zyra | Ahri – Zyra | worklist.json |
-| 72 | comp-tip | There are two main versions: The Shen Amumu version and the Lillia Rakan version. Shen Amumu looks better, although Lillia Rakan gets 1 more trait if you have Bronze for Life | Có hai biến thể chính: Shen + Amumu và Lillia + Rakan. Bản Shen + Amumu có vẻ mạnh hơn, dù bản Lillia + Rakan kích hoạt thêm 1 tộc/hệ nếu bạn có Nâng Cấp Đồng Hành Trọn Đời (Bronze for Life). | worklist.json |
-| 73 | comp-tip | One strength of this line is you can easily hit the full board on level 8 since it doesn't require any 5-costs and can be quite strong with combat augments | Điểm mạnh của lối chơi này là bạn dễ hoàn thiện đội hình ở cấp 8 vì không cần tướng 5 vàng; đội hình cũng khá mạnh khi kết hợp với Nâng Cấp giao tranh. | worklist.json |
-| 74 | comp-tip | The main reasoning behind the unit to left of Sett is to prevent Kha'Zix from walking up and immediately killing your corner carry. The main objective for positioning against Kha'Zix is to make sure he can't walk into your frontline at the start of the fight. | Mục đích chính của tướng đứng bên trái Sett là ngăn Kha'Zix áp sát và hạ gục chủ lực ở góc ngay lập tức. Khi xếp đội hình để đối phó Kha'Zix, hãy đảm bảo hắn không thể lao vào hàng trước của bạn ngay đầu giao tranh. | worklist.json |
-| 75 | comp-tip | This means you don't need the unit to the left of Sett if there are no Kha'Zix players in your pool. | Vì vậy, nếu không có người chơi Kha'Zix trong sảnh, bạn không cần đặt tướng bên trái Sett. | worklist.json |
-| 76 | comp-name | Akali Reroll | Akali reroll | worklist.json |
-| 77 | comp-tip | While some have played this line with Yorick or Rakan instead of Ornn, Ornn seems much better and has a better level 4 and 5 board. | Một số người chơi dùng Yorick hoặc Rakan thay Ornn, nhưng Ornn có vẻ tốt hơn và giúp đội hình ở cấp 4–5 mạnh hơn. | worklist.json |
-| 78 | comp-tip | This is more of a 1-cost reroll line than 1 and 2 cost reroll. The goal is to 3 star all 5 1-costs to unlock the Solar trait breakpoint. | Lối chơi này thiên về reroll tướng 1 vàng hơn là reroll tướng 1–2 vàng. Mục tiêu là nâng cả 5 tướng 1 vàng lên 3 sao để mở mốc kích hoạt tộc/hệ Mặt Trời. | worklist.json |
-| 79 | comp-tip | When rolling in Stage 3, try to only buy Starfall, Starting Town, an econ wisp, or item wisp (permanent items, not temporary). Field of Mice was disabled in 18.2. | Khi roll ở Giai đoạn 3, cố gắng chỉ mua Starfall, Starting Town, Wisp kinh tế hoặc Wisp trang bị (trang bị vĩnh viễn, không phải trang bị tạm thời). Field of Mice đã bị vô hiệu hóa ở bản 18.2. | worklist.json |
-| 80 | comp-tip | Can also stop rolling for wisp on an item wisp such as the item shop or the one that gives a component after a certain number of champions die. This comp can itemize up to 5 units easily which means items are highly valuable and it isn't that expensive to hit the final board compared to other comps. | Bạn cũng có thể ngừng roll để tìm Wisp khi gặp Wisp trang bị, chẳng hạn cửa hàng trang bị hoặc Wisp cho linh kiện sau khi một số tướng bị hạ gục. Đội hình này dễ trang bị cho tới 5 tướng, nên trang bị rất có giá trị; đồng thời, hoàn thiện đội hình cuối cũng rẻ hơn nhiều đội hình khác. | worklist.json |
-| 81 | comp-tip | Akali can be played as AD or AP. Both are fine. AD is slightly easier to play around since you'll want to build Sunder for Camille anyway, but if you have AP items it's fine to play around AP Akali. You can see both builds by clicking "AD" or "AP" under Akali in the Builds section. | Akali có thể chơi theo hướng sát thương vật lý (AD) hoặc sức mạnh phép thuật (AP); cả hai đều ổn. Hướng AD dễ triển khai hơn đôi chút vì bạn vốn muốn ghép Sunder cho Camille. Tuy nhiên, nếu có trang bị AP thì chơi Akali AP cũng hoàn toàn ổn. Bạn có thể xem cả hai cách lên đồ bằng cách chọn “AD” hoặc “AP” dưới tên Akali trong mục Builds. | worklist.json |
-| 82 | comp-tip | Part of what makes this line situationally better than the Kayle reroll line is the fact it can win early rounds much easier and is less expensive to stabilize on since it doesn't require any 2-cost 3 stars. | Một lý do khiến lối chơi này đôi khi tốt hơn reroll Kayle là nó dễ thắng các vòng đầu hơn và tốn ít vàng hơn để ổn định đội hình, vì không cần nâng bất kỳ tướng 2 vàng nào lên 3 sao. | worklist.json |
-| 83 | comp-name | Alune Fast 9 | Alune Fast 9 | worklist.json |
-| 84 | comp-tip | Late-game, there are a few ways to play the endgame board. The main flex slots are Lillia, Fiddlesticks, Morgana, and Ivern. A few examples are provided of how you can flex the endgame board. Lunar, Primal, or Coven Lux should always go on the final board (Turtle Blessing). | Ở cuối trận, có vài cách triển khai đội hình hoàn chỉnh. Các vị trí linh hoạt chính là Lillia, Fiddlesticks, Morgana và Ivern. Có một vài ví dụ về cách thay đổi đội hình cuối trận. Lux hệ Lunar, Primal hoặc Coven nên luôn có mặt trong đội hình cuối (Turtle Blessing). | worklist.json |
-| 85 | comp-tip | To fit Lux, you can either drop Morgana or Ivern. Ivern is better long-term, but Morgana 2 can be hard to drop at some points in the game so you'll have to make a judgment call on what's best for your spot. | Để đưa Lux vào đội hình, bạn có thể bỏ Morgana hoặc Ivern. Ivern có giá trị về lâu dài hơn, nhưng đôi lúc rất khó bỏ Morgana 2 sao, nên hãy cân nhắc lựa chọn phù hợp với thế trận của mình. | worklist.json |
-| 86 | comp-tip | Alune is highly flexible with her items. Just make sure she has at least 1 mana item (Shojin, Blue Buff, Adaptive, Nashor with JG) and 1 AP item. | Alune rất linh hoạt về trang bị. Chỉ cần đảm bảo cô có ít nhất 1 trang bị hồi năng lượng (Shojin, Bùa Xanh, Adaptive hoặc Nashor kết hợp JG) và 1 trang bị AP. | worklist.json |
-| 87 | comp-tip | The champions on the edge positioning is useful against Kha'Zix (you want to prevent him from walking up to your frontline row), but otherwise is generally unnecessary. | Xếp tướng ở rìa đội hình hữu ích khi đối đầu Kha'Zix (nhằm ngăn hắn áp sát hàng trước), nhưng nhìn chung không cần thiết trong các trường hợp khác. | worklist.json |
-| 88 | comp-tip | AD items in the item priority matrix are if you are dropped many swords, in which case you should play the Elder Dragon variation. | Các trang bị AD trong bảng ưu tiên chỉ áp dụng khi bạn nhận được nhiều Kiếm, khi đó nên chơi biến thể Elder Dragon. | worklist.json |
-| 89 | comp-tip | It's not mandatory to play Rakan + Lillia. Can play Hecarim instead of Rakan and drop Lillia for a 5 cost (no Defender). | Không bắt buộc phải chơi Rakan + Lillia. Bạn có thể dùng Hecarim thay Rakan và bỏ Lillia để thêm một tướng 5 vàng (không có Defender). | worklist.json |
-| 90 | comp-name | Ashe Sivir | Ashe – Sivir | worklist.json |
-| 91 | comp-tip | This comp was previously listed as Fast 8, but generally it is played as Fast 9 since Ashe is important for the board to work. Pivot to a Sivir + Nidalee comp if forced to stay level 8 long-term. | Đội hình này trước đây được xếp vào lối Fast 8, nhưng thường được chơi theo hướng Fast 9 vì Ashe rất quan trọng để đội hình vận hành. Nếu buộc phải ở cấp 8 trong thời gian dài, hãy chuyển sang đội hình Sivir + Nidalee. | worklist.json |
-| 92 | comp-tip | For the Level 8 board, play around 4 Juggernaut + Sivir + Hunter + 2 flex slots. The choice of what slots to play depends on what units you already have and what your boards needs (extra tankiness or damage). Transition to the final board as you hit the relevant 5-costs. | Ở cấp 8, hãy xây dựng quanh 4 Juggernaut + Sivir + Hunter + 2 vị trí linh hoạt. Chọn tướng nào cho các vị trí này tùy vào những tướng bạn đang có và nhu cầu của đội hình (cần chống chịu hay sát thương). Chuyển sang đội hình cuối khi tìm được các tướng 5 vàng phù hợp. | worklist.json |
-| 93 | comp-tip | If playing around the Lillia version, Amumu is a better tank than Lillia. | Nếu chơi biến thể Lillia, Amumu là tướng chống chịu tốt hơn Lillia. | worklist.json |
-| 94 | comp-tip | Default to Blessing of the Turtle. Can take Bear if fully itemized Sivir 2 with no Ashe items yet. Can take Tiger if forced to pivot to Nidalee + Sivir duo carry on Level 8 (ideally with both having Shojin). When in doubt, take Turtle. | Mặc định hãy chọn Turtle Blessing. Có thể chọn Bear nếu Sivir 2 sao đã đủ trang bị còn Ashe chưa có trang bị. Chọn Tiger nếu buộc phải chuyển sang đội hình đôi chủ lực Nidalee + Sivir ở cấp 8 (lý tưởng nhất là cả hai đều có Shojin). Nếu phân vân, chọn Turtle. | worklist.json |
-| 95 | comp-name | Azir Reroll | Azir reroll | worklist.json |
-| 96 | comp-tip | Kha'Zix only needs to get Executioner in this line before you start sacrificing him to the Blackthorn hex. That is part of what makes this line unique: Because it plays around Azir carry with a non-Blackthorn tank, you can sacrifice an AP unit instead of tank unit. | Kha'Zix chỉ cần kích hoạt Executioner trong lối chơi này trước khi bạn bắt đầu hiến tế hắn cho ô Blackthorn. Đây là điểm độc đáo của đội hình: vì Azir là chủ lực còn tướng chống chịu không dùng Blackthorn, bạn có thể hiến tế một tướng AP thay vì tướng chống chịu. | worklist.json |
-| 97 | comp-tip | This means you can play this line even if you do not have early Kha'Zix copies. Most people do not reroll Kha'Zix unless they have him in Stage 2, so make sure to scout early to ensure you are uncontested. | Điều này có nghĩa bạn vẫn có thể chơi đội hình ngay cả khi đầu trận chưa có bản sao Kha'Zix. Phần lớn người chơi chỉ reroll Kha'Zix khi đã có hắn từ Giai đoạn 2, vì vậy hãy do thám sớm để chắc chắn không bị tranh bài. | worklist.json |
-| 98 | comp-tip | At 3 stars, sacrificing Kha'Zix provides Azir over 40% damage amp and 6 mana per second so focus on giving Azir Gunblade, AP items, and Attack Speed. Striker's is an acceptable damage amp item because it gives crit. | Khi Kha'Zix đạt 3 sao, hiến tế hắn giúp Azir nhận hơn 40% khuếch đại sát thương và 6 năng lượng mỗi giây. Vì vậy, hãy ưu tiên Huyết Kiếm Công Nghệ, trang bị AP và tốc độ đánh cho Azir. Striker's cũng là lựa chọn tăng sát thương chấp nhận được nhờ có chí mạng. | worklist.json |
-| 99 | comp-tip | Sacrificing Kha'Zix also means you don't technically need Rageblade. It's still a good item when paired with Rabadon's or Archangel, but because Azir has an additional 6 mana per second he will still cast often and his cast gives him 150% Attack Speed. | Hiến tế Kha'Zix cũng đồng nghĩa bạn không nhất thiết phải dùng Cuồng Đao Guinsoo. Đây vẫn là trang bị tốt khi kết hợp với Mũ Phù Thủy hoặc Quyền Trượng Thiên Thần, nhưng nhờ có thêm 6 năng lượng mỗi giây, Azir vẫn tung chiêu thường xuyên; chiêu của hắn còn tăng 150% tốc độ đánh. | worklist.json |
-| 100 | comp-tip | This means ideally every Azir build has Gunblade + Rabadon's or Archangel, but the 3rd item is relatively flexible. | Lý tưởng nhất là mọi cách lên đồ Azir đều có Huyết Kiếm Công Nghệ + Mũ Phù Thủy hoặc Quyền Trượng Thiên Thần; trang bị thứ ba khá linh hoạt. | worklist.json |
-| 101 | comp-tip | Void Staff is ideal because it is a great Azir item before you can get 3 full proper items on him. If you have to build Ionic Spark instead, try to get into a place where it goes onto Sett instead of Vi (always aim to have 3 "real" tank items on Vi). It's better to play Void on Azir than Spark on Vi | Trượng Hư Vô là lựa chọn lý tưởng vì rất hữu dụng cho Azir trước khi bạn ghép đủ 3 trang bị hoàn chỉnh. Nếu phải ghép Tia Sét Ionic, hãy cố gắng để trang bị này lên Sett thay vì Vi (mục tiêu là Vi luôn có 3 trang bị chống chịu thực thụ). Cho Azir cầm Trượng Hư Vô tốt hơn là cho Vi cầm Tia Sét. | worklist.json |
-| 102 | comp-tip | Since Zyra is the best holder of utility and secondary carry items, it's possible that it's better to play Zyra over Sett on level 7. Be flexible based on your items and frontline needs. | Zyra là tướng cầm trang bị hỗ trợ và trang bị chủ lực phụ tốt nhất, nên đôi khi dùng Zyra thay Sett ở cấp 7 sẽ tốt hơn. Hãy linh hoạt dựa trên trang bị và nhu cầu hàng trước. | worklist.json |
-| 103 | comp-name | Blackthorn Kha'Zix | Blackthorn Kha'Zix | worklist.json |
-| 104 | comp-tip | This line has had terrible performance on a whole, but looks decent if you are able to get Kha'Zix to 3 traits. The bigger issue with the line might just be Azir not doing enough. | Nhìn chung, lối chơi này có thành tích khá tệ, nhưng có vẻ ổn nếu bạn kích hoạt được 3 tộc/hệ cho Kha'Zix. Vấn đề lớn hơn có thể là Azir chưa gây đủ sát thương. | worklist.json |
-| 105 | comp-name | Blossom | Hoa Linh | tft.json |
-| 106 | comp-tip | The main board is 5 Blossom + Juggernaut + Brawler + 2 Flex Slots. Vi + Sivir + Zyra is common, but can also play Maokai over Vi and Zyra can be replaced with Ivern or Lux. Sivir is not as important if not playing around Vi. | Đội hình chính gồm 5 Blossom + Juggernaut + Brawler + 2 vị trí linh hoạt. Vi + Sivir + Zyra là lựa chọn phổ biến, nhưng cũng có thể dùng Maokai thay Vi; Zyra có thể được thay bằng Ivern hoặc Lux. Sivir không quá quan trọng nếu bạn không chơi xoay quanh Vi. | worklist.json |
-| 107 | comp-tip | This comp is flexible on Emblems thanks to the flexible unit slots. | Đội hình này linh hoạt trong việc dùng Ấn nhờ các vị trí tướng có thể thay đổi. | worklist.json |
-| 108 | comp-tip | Blossom Emblem is strong because it allows you to play 7 Blossom on 8 consistently even without Ahri. The extra gold from 7 Blossom helps you hit the full board and go 9. | Ấn Blossom rất mạnh vì giúp bạn ổn định chơi 7 Blossom ở cấp 8 ngay cả khi chưa có Ahri. Lượng vàng cộng thêm từ 7 Blossom giúp bạn hoàn thiện đội hình và lên cấp 9. | worklist.json |
-| 109 | comp-tip | 5 Blossom boards tend to cap higher than 7 Blossom boards since the primary benefit of 7 Blossom is the extra gold. Play 7 Blossom as long as possible, then look to move out of 7 Blossom late game once you need to stabilize. | Đội hình 5 Blossom thường có trần sức mạnh cao hơn 7 Blossom vì lợi ích chính của 7 Blossom là lượng vàng thêm. Hãy chơi 7 Blossom lâu nhất có thể, rồi chuyển khỏi mốc này ở cuối trận khi cần ổn định đội hình. | worklist.json |
-| 110 | comp-tip | Position Ahri on the same side as the opponent's carry. Much of the strength of this comp comes from the fact that Ahri can kill the opponent's backline before their tank. | Xếp Ahri cùng phía với chủ lực đối thủ. Sức mạnh của đội hình phần lớn đến từ việc Ahri có thể hạ hàng sau của đối thủ trước khi hạ tướng chống chịu. | worklist.json |
-| 111 | comp-tip | Ahri's ability to kill the backline is part of why having perfect items on her and 2 starring her as soon as possible are important. It helps give her enough damage to ensure she can kill the backline rather than leave them barely alive. | Khả năng hạ hàng sau của Ahri là lý do cần cho cô trang bị chuẩn và nâng lên 2 sao càng sớm càng tốt. Nhờ vậy, cô có đủ sát thương để kết liễu hàng sau thay vì để đối thủ còn một lượng máu rất thấp. | worklist.json |
-| 112 | comp-tip | Part of why Executioner Emblem is so good for this line is because it helps Ahri meet the threshold killing backline by giving her an execute AND it enables playing Kennen which also helps kill the backline. | Một lý do khiến Ấn Executioner mạnh với đội hình này là nó giúp Ahri đạt ngưỡng sát thương để hạ hàng sau nhờ hiệu ứng kết liễu, đồng thời cho phép dùng Kennen, người cũng hỗ trợ hạ hàng sau. | worklist.json |
-| 113 | comp-name | Blossom Executioners | Blossom Executioners | worklist.json |
-| 114 | comp-tip | Item augments are strong in this line since the comp can itemize 3 carries easily on Level 8 (Ezreal + Soraka + Ahri) | Nâng Cấp trang bị rất mạnh với lối chơi này vì ở cấp 8, đội hình dễ dàng trang bị cho 3 chủ lực (Ezreal + Soraka + Ahri). | worklist.json |
-| 115 | comp-tip | Executioner Emblem is especially strong on Ahri in this line as it allows you to play 4 Executioner with all of your itemized carries being Executioners. | Ấn Executioner đặc biệt mạnh trên Ahri trong đội hình này vì cho phép bạn chơi 4 Executioner, đồng thời tất cả chủ lực đã được trang bị đều thuộc hệ Executioner. | worklist.json |
-| 116 | comp-tip | Can build AD or AP items first, but try to always itemize Ezreal + one of the AP carries ideally. For your secondary carry, prioritize Ahri over Soraka usually so that Ezreal + Ahri can kill backline together. | Bạn có thể ghép trang bị AD hoặc AP trước, nhưng cố gắng trang bị cho Ezreal và ít nhất một chủ lực AP. Thông thường, hãy ưu tiên Ahri hơn Soraka làm chủ lực phụ để Ezreal + Ahri cùng hạ hàng sau. | worklist.json |
-| 117 | comp-name | Blossom Fast 9 | Blossom Fast 9 | worklist.json |
-| 118 | comp-tip | The main concept behind this Fast 9 line is to play around Ahri + Sett + Ashe. This leads to almost always playing around Alune and Gnar. From there you need to fill out the frontline. | Ý tưởng chính của lối Fast 9 này là xoay quanh Ahri + Sett + Ashe. Vì vậy, bạn gần như luôn chơi Alune và Gnar, rồi bổ sung các tướng hàng trước phù hợp. | worklist.json |
-| 119 | comp-tip | There are four Jug options: Vi + Sivir, Amumu + Kennen, Rakan, and Maokai. Rakan makes it possible to crossover with a Vanguard such as Taric, Sentinel, or Diana. Maokai is good if found early enough as he's the best tank in the game if he farms enough HP from his trait. | Có bốn lựa chọn Juggernaut: Vi + Sivir, Amumu + Kennen, Rakan và Maokai. Rakan giúp kết hợp với một tướng Vanguard như Taric, Sentinel hoặc Diana. Maokai rất tốt nếu tìm được sớm, vì có thể trở thành tướng chống chịu mạnh nhất trận khi tích lũy đủ máu từ tộc/hệ. | worklist.json |
-| 120 | comp-tip | In general the goal for the frontline is to play around upgraded units, not the perfect optimal board. Flex the appropriate packages based on what frontline units you hit. | Nhìn chung, mục tiêu của hàng trước là sử dụng những tướng đã nâng cấp, không nhất thiết phải có đội hình tối ưu tuyệt đối. Hãy linh hoạt chọn nhóm tướng phù hợp dựa trên các tướng hàng trước bạn tìm được. | worklist.json |
-| 121 | comp-name | Caitlyn Reroll | Caitlyn reroll | worklist.json |
-| 122 | comp-tip | Itemize Scuttlecrab first and then any additional tank items can go onto Sejuani | Hãy ưu tiên trang bị cho Scuttlecrab trước; các trang bị chống chịu còn lại có thể đưa cho Sejuani. | worklist.json |
-| 123 | comp-tip | Last Whisper and Red Buff are better than Evenshroud and Sunfire usually, but in this comp it's difficult to make those items since Caitlyn wants 3 Bow items. Build whatever utility option is available for you with your items. | Thông thường, Cung Xanh và Bùa Đỏ tốt hơn Evenshroud và Sunfire, nhưng trong đội hình này khá khó ghép chúng vì Caitlyn cần 3 trang bị Cung. Hãy ghép trang bị hỗ trợ phù hợp nhất từ những linh kiện bạn có. | worklist.json |
-| 124 | comp-tip | 6 Juggernaut might be better than 4 Juggernaut on Level 8, especially if you don't have Ashe | Ở cấp 8, 6 Juggernaut có thể tốt hơn 4 Juggernaut, đặc biệt nếu bạn chưa có Ashe. | worklist.json |
-| 125 | comp-tip | The best primal is Turtle usually. Only exception is if you have strong frontline and 3 items for Sivir, then you can take Bear (very rare because it requires many items and high econ board). | Primal tốt nhất thường là Turtle. Ngoại lệ là khi bạn có hàng trước mạnh và Sivir đã đủ 3 trang bị; lúc đó có thể chọn Bear (rất hiếm vì cần nhiều trang bị và đội hình kinh tế cao). | worklist.json |
-| 126 | comp-name | Dark Ritual Coven | Dark Ritual Coven | worklist.json |
-| 127 | comp-tip | The nerfs to Dark Ritual in Patch 18.4 have made this comp weaker than it was before. The comp is more conditional now - aim to play if you have good components / can play good losses or need direction. | Những đợt giảm sức mạnh của Dark Ritual ở bản 18.4 khiến đội hình này yếu hơn trước. Lối chơi hiện phụ thuộc tình huống nhiều hơn: hãy cân nhắc khi có linh kiện tốt, có thể chấp nhận những trận thua có lợi hoặc cần một hướng triển khai rõ ràng. | worklist.json |
-| 128 | comp-tip | Prioritize taking Cassiopeia on first carousel regardless of the component most of the time - It's more important to make sure you get 4 Coven as early as possible than perfect items. | Trong đa số trường hợp, hãy ưu tiên lấy Cassiopeia ở vòng đi chợ đầu tiên bất kể linh kiện nhận được. Kích hoạt 4 Coven sớm quan trọng hơn việc có trang bị hoàn hảo. | worklist.json |
-| 129 | comp-tip | Two ways to play this comp: Reroll or Fast 8. Reroll version of comp should roll on level 6 and 7 and go for Elise 3 + ideally Cassio 3. For Fast 8, hold extra copies of Cassio on Level 8 and try to 3 star her while playing 6 Vanguard or 4 Vanguard + Legendaries. | Có hai cách chơi đội hình này: reroll hoặc Fast 8. Với bản reroll, hãy roll ở cấp 6–7 để tìm Elise 3 sao và lý tưởng nhất là Cassio 3 sao. Với Fast 8, giữ các bản sao Cassio dư ở cấp 8 và cố nâng cô lên 3 sao khi chơi 6 Vanguard hoặc 4 Vanguard + tướng Huyền Thoại. | worklist.json |
-| 130 | comp-tip | When playing reroll, itemize Elise 3 as she can go infinite with the AP from augment. When pushing levels, play around Elise 2 as your tank until you 2-star Sentinel or Taric, then switch tanks. Previously Fast 8 was more common, but now reroll is looking more common. | Khi chơi reroll, hãy trang bị cho Elise 3 sao vì cô có thể gần như bất tử nhờ lượng AP từ Nâng Cấp. Khi đẩy cấp, dùng Elise 2 sao làm chống chịu cho đến khi nâng Sentinel hoặc Taric lên 2 sao rồi đổi tướng chống chịu. Trước đây Fast 8 phổ biến hơn, nhưng hiện reroll đang được chơi nhiều hơn. | worklist.json |
-| 131 | comp-tip | Aim for 250 cashout if possible. Prior to patch 18.4, there was a strategy to cashout 130 twice so you could win rounds in Stage 3, but post-nerf this strategy is weaker than it was before. | Nếu có thể, hãy nhắm mốc thu hoạch 250. Trước bản 18.4, có chiến thuật thu hoạch 130 hai lần để thắng các vòng ở Giai đoạn 3, nhưng sau khi bị giảm sức mạnh, cách chơi này kém hiệu quả hơn. | worklist.json |
-| 132 | comp-tip | The reason for Titan's Resolve on Elise in the reroll version is because with the AP from Dark Ritual, she often is unkillable as she heals back up with each auto attack. Often the only way for her to die is crowd control ("CC") or her walking up toward the end of a fight. | Lý do dùng Quyền Năng Khổng Lồ cho Elise trong bản reroll là lượng AP từ Dark Ritual khiến cô gần như không thể bị hạ gục: mỗi đòn đánh thường giúp cô hồi máu. Cô thường chỉ chết vì hiệu ứng khống chế (CC) hoặc tự bước lên phía trước khi giao tranh gần kết thúc. | worklist.json |
-| 133 | comp-tip | Rageblade is a good item on Elise 3, but not necessary. Two tank items + Titan's or even 3 tank items are fine builds too, but it becomes more important to have good Cassio / Morgana items in these cases. | Cuồng Đao Guinsoo là trang bị tốt cho Elise 3 sao nhưng không bắt buộc. Hai trang bị chống chịu + Quyền Năng Khổng Lồ, thậm chí ba trang bị chống chịu, đều ổn; tuy nhiên, trong trường hợp đó, trang bị tốt cho Cassio/Morgana càng quan trọng. | worklist.json |
-| 134 | comp-tip | For positioning Elise 3, try to avoid solo frontline in Stage 5 onward. In an ideal world, she doesn't take all aggro because it is possible for opponents to burst her down late game. The goal is split aggro enough that she drain tanks and sustains, but not so much that she dies. | Khi xếp Elise 3 sao, từ Giai đoạn 5 trở đi hãy tránh để cô đứng một mình ở hàng trước. Lý tưởng nhất là cô không phải hứng toàn bộ sát thương vì đối thủ có thể dồn sát thương hạ cô ở cuối trận. Hãy chia sát thương nhận vào vừa đủ để cô hút máu và trụ lại, nhưng không quá nhiều đến mức bị hạ gục. | worklist.json |
-| 135 | comp-tip | Do not pass by Coven Lux if you hit her. She is a massive spike - her passive and ability help all your Coven units, plus she does a ton of damage with the AP from augment. | Nếu tìm được Lux Coven, đừng bỏ qua cô. Đây là bước tăng sức mạnh rất lớn: nội tại và kỹ năng của cô hỗ trợ tất cả tướng Coven, đồng thời lượng AP từ Nâng Cấp giúp cô gây sát thương cực cao. | worklist.json |
-| 136 | comp-name | Defender Cassiopeia | Cassiopeia chống chịu – Defender | worklist.json |
-| 137 | comp-tip | Archangel is better than Rabadon's. As part of the Unreal Engine transition, damage over time (DoT) champions now have their DoTs update their damage as the caster's AP increases rather than snapshotting on cast. | Mũ Phù Thủy tốt hơn Quyền Trượng Thiên Thần. Sau quá trình chuyển sang Unreal Engine, sát thương theo thời gian (DoT) của tướng sẽ được cập nhật theo AP hiện tại của người tung chiêu, thay vì cố định theo AP tại thời điểm dùng chiêu. | worklist.json |
-| 138 | comp-tip | The idea behind the Fiddle build is to have him cast as much as possible to help Cassiopeia take enemies down and heal himself. Adaptive Helm increases his mana gain from Flora Fatalis and he gets plenty of tankiness from 6 Defender and Gunblade. Titan's gives him CC immunity. | Ý tưởng lên đồ cho Fiddlesticks là giúp hắn tung chiêu thường xuyên nhất có thể để hỗ trợ Cassiopeia hạ đối thủ và tự hồi máu. Mũ Thích Nghi tăng năng lượng nhận được từ Flora Fatalis; hắn cũng có nhiều chống chịu nhờ 6 Defender và Huyết Kiếm Công Nghệ. Quyền Năng Khổng Lồ giúp hắn miễn nhiễm khống chế. | worklist.json |
-| 139 | comp-tip | You do not have to play the Adaptive Fiddle build. A typical build on him works too. | Bạn không bắt buộc phải dùng cách lên đồ Mũ Thích Nghi cho Fiddlesticks; cách lên đồ thông thường cũng hiệu quả. | worklist.json |
-| 140 | comp-tip | Since this is primarily a 2 unit comp with Cassiopeia and Fiddle, combat augments that empower them are high priority. | Vì đội hình này chủ yếu xoay quanh hai tướng Cassiopeia và Fiddlesticks, hãy ưu tiên Nâng Cấp giao tranh tăng sức mạnh cho họ. | worklist.json |
-| 141 | comp-tip | Blue Buff and Shojin are both good on Cassiopeia, but usually Blue Buff is hard to build if going for the Adaptive build. | Bùa Xanh và Ngọn Giáo Shojin đều tốt cho Cassiopeia, nhưng Bùa Xanh thường khó ghép nếu bạn định lên Mũ Thích Nghi. | worklist.json |
-| 142 | comp-tip | While technically this comp can be played from Coven, it struggles to use items from Coven compared to standard fast 8 comps. Keep that in mind if playing around Coven opener. | Về lý thuyết, đội hình này có thể triển khai từ Coven, nhưng khó tận dụng trang bị từ đội hình Coven hơn các đội hình Fast 8 tiêu chuẩn. Hãy lưu ý điều này nếu bạn khởi đầu bằng Coven. | worklist.json |
-| 143 | comp-tip | Item augments are acceptable if they are guaranteed to provide tank items or perfect Cassio items. | Nâng Cấp trang bị có thể chấp nhận được nếu chắc chắn đem lại trang bị chống chịu hoặc trang bị hoàn hảo cho Cassiopeia. | worklist.json |
-| 144 | comp-name | Double Trouble Cassiopeia | Cassiopeia Double Trouble | worklist.json |
-| 145 | comp-tip | Double Trouble was disabled during PBE, before set release. This comp no longer exists without the augment. | Double Trouble đã bị vô hiệu hóa trong giai đoạn PBE trước khi mùa ra mắt. Đội hình này không còn tồn tại nếu không có Nâng Cấp đó. | worklist.json |
-| 146 | comp-tip | Make sure to solo frontline if you get one of the solo frontline augments like Solo Plate, Find Your Center, or Healing Orbs. The goal is to make your tank as immortal as possible through Flora Fatalis procs. | Nếu có Nâng Cấp dành cho tướng đứng hàng trước một mình như Solo Plate, Find Your Center hoặc Healing Orbs, hãy để tướng chống chịu đứng đơn độc ở hàng trước. Mục tiêu là khiến tướng này gần như bất tử nhờ các lần kích hoạt Flora Fatalis. | worklist.json |
-| 147 | comp-name | Draven Fast 9 | Draven Fast 9 | worklist.json |
-| 148 | comp-tip | Can play around Elderwood or Elder Dragon version. In Patch 18.4, the buff to Ezreal is making the Elderwood version increase in popularity. | Có thể chơi theo biến thể Elderwood hoặc Elder Dragon. Ở bản 18.4, việc Ezreal được tăng sức mạnh đang khiến biến thể Elderwood phổ biến hơn. | worklist.json |
-| 149 | comp-tip | This comp has multiple scaling champions with Maokai, Draven, and sometimes Ivern. This makes hitting the board early exceptionally important compared to historical Fast 9 boards. Keep that in mind when angling the line. | Đội hình này có nhiều tướng mạnh dần theo thời gian như Maokai, Draven và đôi khi cả Ivern. Vì vậy, việc hoàn thiện đội hình sớm quan trọng hơn đáng kể so với các đội hình Fast 9 trước đây. Hãy ghi nhớ điều này khi chọn hướng triển khai. | worklist.json |
-| 150 | comp-tip | All of the Emblems this comp can use do not require heavy substitutions. Elderwood and Brawler Emblem replace Alistar with Sett or Hecarim respectively. Outside of that, all other Emblems are as simple as just putting it on a unit to get full value out of them. | Các Ấn mà đội hình này có thể dùng đều không đòi hỏi thay đổi đội hình lớn. Ấn Elderwood và Brawler lần lượt cho phép thay Alistar bằng Sett hoặc Hecarim. Với các Ấn còn lại, chỉ cần gắn lên một tướng là có thể tận dụng đầy đủ hiệu quả. | worklist.json |
-| 151 | comp-tip | This does not mean you should go out of your way to get Emblems since gold is more important for reaching the final board. The only one actively worth making currently is Executioner since it buffs both carries and is useable on Draven. | Điều đó không có nghĩa bạn nên cố lấy Ấn bằng mọi giá, vì vàng quan trọng hơn để đạt đội hình cuối. Hiện tại, Ấn đáng chủ động ghép nhất là Executioner vì tăng sức mạnh cho cả hai chủ lực và dùng được trên Draven. | worklist.json |
-| 152 | comp-tip | Do not make Ivern 2 before you have your key 5-cost upgrades. He costs too much gold relative to the value he provides prior to hitting the other 5-costs. | Đừng nâng Ivern lên 2 sao trước khi có các tướng 5 vàng chủ chốt đã nâng cấp. Trước khi tìm được những tướng 5 vàng còn lại, lượng vàng bỏ ra cho Ivern không tương xứng với giá trị mang lại. | worklist.json |
-| 153 | comp-name | Eclipse | Thiên Thực | tft.json |
-| 154 | comp-tip | New line in Patch 18.4. Primarily played as reroll, although theoretically pushing levels might be possible in some games. | Đây là lối chơi mới ở bản 18.4. Chủ yếu được triển khai theo hướng reroll, dù về lý thuyết có thể đẩy cấp trong một số trận. | worklist.json |
-| 155 | comp-tip | Lunar Emblem is key for making this line consistent with reroll. Without it, you can't activate 3 Lunar without hitting Alune or Lunar Lux. | Ấn Lunar là yếu tố then chốt để lối reroll này ổn định. Nếu không có Ấn, bạn không thể kích hoạt 3 Lunar nếu chưa tìm được Alune hoặc Lux Lunar. | worklist.json |
-| 156 | comp-tip | Stats imply that playing around 5 3-stars is not necessary like most Solar comps do. While you can roll for 3-star Varus (and Lunar Emblem him since he uses Mana Regen unlike Kayle), Alune looks better on the end game board if you can find her (which you might if playing 3 Inferno before) | Số liệu cho thấy không nhất thiết phải chơi quanh 5 tướng 3 sao như phần lớn đội hình Solar. Bạn có thể roll Varus 3 sao (và gắn Ấn Lunar cho Varus vì hắn dùng hồi năng lượng, không như Kayle), nhưng Alune có vẻ phù hợp hơn với đội hình cuối nếu tìm được cô — điều có thể xảy ra nếu trước đó bạn chơi 3 Inferno. | worklist.json |
-| 157 | comp-tip | For fast 8 Eclipse, just push levels for higher Lux or Alune odds (play 3 Inferno until you hit). In this case, you'd play around Aphelios solo carry with as many tanks as possible. Generally not very popular. | Với biến thể Eclipse Fast 8, hãy đẩy cấp để tăng cơ hội tìm Lux hoặc Alune chất lượng cao hơn (chơi 3 Inferno cho đến khi tìm được). Khi đó, xoay quanh Aphelios làm chủ lực đơn và đưa vào càng nhiều tướng chống chịu càng tốt. Nhìn chung, lối chơi này không phổ biến. | worklist.json |
-| 158 | comp-name | Elderwood Aphelios | Aphelios Elderwood | worklist.json |
-| 159 | comp-tip | This comp can play around almost every class Emblem in the game and several origin emblems. Out of the 20 Unique emblems in the set, this comp can use 10 of them easily and several more with some adjustment so augments that give random Emblems are good. | Đội hình này có thể tận dụng gần như mọi Ấn hệ trong game cùng nhiều Ấn tộc. Trong số 20 Ấn độc nhất của mùa, đội hình dễ dùng được 10 Ấn và còn nhiều Ấn khác nếu điều chỉnh một chút; vì vậy, Nâng Cấp cho Ấn ngẫu nhiên rất đáng chọn. | worklist.json |
-| 160 | comp-tip | The basic rule of thumb for this comp is that Ivern and LeBlanc spots are flexible. LeBlanc always has to be replaced by an Elderwood unit or Emblem. Ivern can be replaced by anything that helps an Emblem or other upgraded unit fit. | Quy tắc cơ bản là vị trí của Ivern và LeBlanc có thể thay đổi. LeBlanc luôn phải được thay bằng một tướng Elderwood hoặc Ấn Elderwood. Ivern có thể được thay bằng bất kỳ tướng nào giúp tận dụng Ấn hoặc đưa một tướng đã nâng cấp vào đội hình. | worklist.json |
-| 161 | comp-tip | Note that replacing Ivern requires the replacement to be "worth it". Often getting another trait is not worth losing Ivern's unique buffs. Ivern 2 is almost never worth replacing. | Lưu ý, thay Ivern phải thực sự đáng giá. Có thêm một tộc/hệ thường không bù được các hiệu ứng tăng sức mạnh độc đáo của Ivern. Ivern 2 sao gần như không bao giờ nên bị thay. | worklist.json |
-| 162 | comp-tip | Can easily play around Taric by playing Hecarim instead of LeBlanc. This might even be stronger, but it's much lower sample. | Bạn có thể dễ dàng chơi xoay quanh Taric bằng cách dùng Hecarim thay LeBlanc. Cách này thậm chí có thể mạnh hơn, nhưng số mẫu dữ liệu thấp hơn nhiều. | worklist.json |
-| 163 | comp-name | Elderwood Executioners | Elderwood Executioners | worklist.json |
-| 164 | comp-tip | Elderwood Emblem can go onto Soraka before you have 3 items for her, Ezreal, and Hecarim. Later it wants to go onto Kennen or Taric ideally as it provides some tankiness. | Bạn có thể gắn Ấn Elderwood lên Soraka trước khi cô, Ezreal và Hecarim có đủ 3 trang bị. Về sau, lý tưởng nhất là chuyển Ấn sang Kennen hoặc Taric vì nó cũng tăng chống chịu. | worklist.json |
-| 165 | comp-tip | Elderwood Lux always makes it onto the board. Can either play 9 Elderwood (drop Taric) or play 7 Elderwood (drop LeBlanc + Ornn or Alistar for Taric + Kennen). | Lux Elderwood luôn nên có mặt trong đội hình. Bạn có thể chơi 9 Elderwood (bỏ Taric) hoặc 7 Elderwood (bỏ LeBlanc + Ornn hoặc Alistar để thêm Taric + Kennen). | worklist.json |
-| 166 | comp-name | Elderwood Kayle Reroll | Kayle Elderwood reroll | worklist.json |
-| 167 | comp-tip | Xayah does not need Rageblade, so prioritize Rageblade on Kayle over Xayah. | Xayah không cần Cuồng Đao Guinsoo, vì vậy hãy ưu tiên trang bị này cho Kayle hơn Xayah. | worklist.json |
-| 168 | comp-tip | The comp is inflexible up to Level 7 so Emblems do not change the way you play the comp. The Level 8 slot is flexible though so any Emblem you can flex the Level 8 slot around it. Example: Fae Emblem = Lillia on 8. | Đội hình không linh hoạt cho đến cấp 7, nên Ấn không làm thay đổi cách triển khai. Tuy nhiên, vị trí ở cấp 8 có thể linh hoạt; hãy điều chỉnh tướng cấp 8 theo Ấn nhận được. Ví dụ: có Ấn Fae thì đưa Lillia vào ở cấp 8. | worklist.json |
-| 169 | comp-tip | The Cursed Crown board is a level 6 board, not Level 8. Roll on Level 5 and 6 and try to hit 8 different 3-stars to activate the final trait breakpoint for Solar which upgrades your units to 4 star throughout combat. | Đội hình Cursed Crown là đội hình cấp 6, không phải cấp 8. Hãy roll ở cấp 5 và 6 để tìm 8 tướng 3 sao khác nhau, kích hoạt mốc Solar cuối cùng giúp nâng cấp các đơn vị lên 4 sao trong giao tranh. | worklist.json |
-| 170 | comp-name | Elderwood Veigar | Elderwood Veigar | worklist.json |
-| 171 | comp-tip | This is just as much an Ornn comp as it is a Veigar comp. While Blue Buff + JG are important on Veigar, make sure you are also prioritizing getting 3 items on Ornn as soon as possible so he can stack to Artifact faster. | Đây cũng là đội hình xoay quanh Ornn chứ không chỉ Veigar. Bùa Xanh + Găng Bảo Thạch rất quan trọng với Veigar, nhưng hãy ưu tiên ghép đủ 3 trang bị cho Ornn càng sớm càng tốt để hắn tích lũy và tạo ra Trang Bị Ánh Sáng nhanh hơn. | worklist.json |
-| 172 | comp-tip | Since getting items on Veigar and Ornn early is important, often item augments on 2-1 are best for this line. Item encounters are also good for a similar reason. | Vì cần sớm có trang bị cho Veigar và Ornn, Nâng Cấp trang bị ở vòng 2-1 thường là lựa chọn tốt nhất cho lối chơi này. Các cuộc chạm trán đem lại trang bị cũng hữu ích vì lý do tương tự. | worklist.json |
-| 173 | comp-tip | Since we're playing around Ornn as primary tank instead of Rek'Sai, your level 5 board can drop either Rek'Sai or Alistar (hold on bench until you can level). Losing Blackthorn on Level 5 is fine as you don't want to sac LeBlanc early game and Elderwood doesn't fit with Fiddle + Blackthorn. | Vì dùng Ornn làm chống chịu chính thay Rek'Sai, ở cấp 5 bạn có thể bỏ Rek'Sai hoặc Alistar (giữ trên hàng chờ cho đến khi lên cấp). Mất Blackthorn ở cấp 5 không sao, vì bạn không muốn hiến tế LeBlanc quá sớm và Elderwood không phù hợp khi kết hợp Fiddlesticks + Blackthorn. | worklist.json |
-| 174 | comp-tip | While low level, sac the Lifebloom. Late game you can sac any Spellweaver to Blackthorn. If you don't have strong items for LeBlanc, you can just sac 3-star LeBlanc. Otherwise sac whoever gives the highest Mana Regen and Damage amp to Veigar. | Khi còn ở cấp thấp, hãy hiến tế Lifebloom. Cuối trận, bạn có thể hiến tế bất kỳ Spellweaver nào cho Blackthorn. Nếu LeBlanc không có trang bị tốt, có thể hiến tế LeBlanc 3 sao; nếu không, hãy hiến tế tướng đem lại nhiều hồi năng lượng và khuếch đại sát thương nhất cho Veigar. | worklist.json |
-| 175 | comp-tip | Swap tank items to Alistar after printing your first Artifact. | Chuyển trang bị chống chịu sang Alistar sau khi tạo được Trang Bị Ánh Sáng đầu tiên. | worklist.json |
-| 176 | comp-tip | If you are 50g and have 7+ copies of Ornn, roll to around 30g (can go even deeper with 8th copy) as 3-starring Ornn earlier prints the Artifact much faster. Don't dig below 30g if you have only 1 item on him as 1 item Ornn 3 still doesn't gather Forge Power that quickly. | Nếu đang có 50 vàng và ít nhất 7 bản sao Ornn, hãy roll xuống khoảng 30 vàng (có thể roll sâu hơn nếu tìm được bản sao thứ 8), vì nâng Ornn lên 3 sao sớm sẽ tạo Trang Bị Ánh Sáng nhanh hơn nhiều. Đừng roll xuống dưới 30 vàng nếu Ornn mới có 1 trang bị, vì Ornn 3 sao với chỉ 1 trang bị vẫn tích lũy Sức Mạnh Lò Rèn khá chậm. | worklist.json |
-| 177 | comp-name | Inferno Kayle Reroll | Kayle Inferno reroll | worklist.json |
-| 178 | comp-tip | This comp can use a lot of items and econ so generally speaking you will want to take augments that provide one of those two resources. | Đội hình này dùng được nhiều loại trang bị và cần nhiều vàng, vì vậy nhìn chung hãy chọn Nâng Cấp cung cấp một trong hai nguồn lực đó. | worklist.json |
-| 179 | comp-tip | The only utility this comp needs to build is Sunder if itemizing Varus or Aphelios. Kayle 20% shreds so you can also build Shred, but it's less important than proper tank items and proper Kayle items. The Inferno units handle Wound. | Trang bị hỗ trợ duy nhất đội hình này cần ghép là Sunder nếu bạn trang bị cho Varus hoặc Aphelios. Kayle có hiệu ứng giảm kháng 20% nên bạn cũng có thể ghép trang bị Shred, nhưng ưu tiên thấp hơn trang bị chống chịu chuẩn và trang bị phù hợp cho Kayle. Các tướng Inferno đảm nhiệm hiệu ứng Wound. | worklist.json |
-| 180 | comp-tip | Kayle wants Rageblade + some collection of the following items: Jeweled Gauntlet (JG), Rabadon's, Giant Slayer, Striker's (only with JG), Gunblade, Second Rageblade, or Archangel's. | Kayle cần Cuồng Đao Guinsoo cùng một số trang bị trong nhóm sau: Găng Bảo Thạch (JG), Mũ Phù Thủy, Diệt Khổng Lồ, Striker's (chỉ khi có JG), Huyết Kiếm Công Nghệ, Cuồng Đao thứ hai hoặc Quyền Trượng Thiên Thần. | worklist.json |
-| 181 | comp-name | Invoker Ahri | Ahri Invoker | worklist.json |
-| 182 | comp-tip | Void Staff is ideal because often you do not want to play Kog'Maw on either Level 8 or Level 9 as he is hard to fit on level 8 and several 5-costs are better on 9. | Trượng Hư Vô là lựa chọn lý tưởng vì thường bạn không muốn dùng Kog'Maw ở cấp 8 hoặc 9: hắn khó xếp vào đội hình cấp 8 và ở cấp 9 có nhiều tướng 5 vàng tốt hơn. | worklist.json |
-| 183 | comp-tip | Always itemize whoever is upgraded. If both Sett and Sentinel are upgraded, Sett is generally a stronger tank. However, Sentinel is strong against people who clump and let their carries get CC'd. | Luôn ưu tiên trang bị cho tướng đã được nâng cấp. Nếu cả Sett và Sentinel đều đã nâng cấp, Sett thường là tướng chống chịu mạnh hơn. Tuy nhiên, Sentinel rất mạnh khi đối đầu với đội hình dồn cụm khiến chủ lực bị khống chế. | worklist.json |
-| 184 | comp-tip | This board is much easier to hit than the Blossom board which requires Ashe to perform well. This line can also use more AP items than the traditional Blossom line | Đội hình này dễ hoàn thiện hơn đội hình Blossom, vốn cần Ashe để phát huy hiệu quả. Lối chơi này cũng tận dụng được nhiều trang bị AP hơn biến thể Blossom truyền thống. | worklist.json |
-| 185 | comp-tip | In the mirror match, make sure to position differently. This positioning is good for clumping enemies to the center of the board so Morgana and Ahri can kill them quickly, but is weak against other large AoE boards (such as the mirror match) | Khi đối đầu đội hình giống hệt mình, hãy đổi vị trí. Cách xếp này gom đối thủ về giữa bàn để Morgana và Ahri nhanh chóng hạ gục họ, nhưng yếu trước các đội hình có sát thương diện rộng lớn khác (chẳng hạn trận mirror). | worklist.json |
-| 186 | comp-tip | In late game, look to drop Kog'Maw and Karma. Standard swap is Alune + Ashe, but can also play around Ivern and Blossom / Lunar Lux in these flex slots. | Ở cuối trận, hãy cân nhắc bỏ Kog'Maw và Karma. Cách thay phổ biến là Alune + Ashe, nhưng bạn cũng có thể dùng Ivern và Lux Blossom/Lunar ở các vị trí linh hoạt này. | worklist.json |
-| 187 | comp-tip | Before hitting Taric, play around whatever upgraded Vanguard unit you can hit to pair with Sentinel or a random 5-cost if you have items on Sett 2 and don't need Vanguard as much. | Trước khi tìm được Taric, hãy dùng bất kỳ tướng Vanguard nào đã nâng cấp cùng Sentinel, hoặc một tướng 5 vàng bất kỳ nếu Sett 2 sao đã có trang bị và bạn không quá cần Vanguard. | worklist.json |
-| 188 | comp-name | Invoker Brambleback | Invoker Brambleback | worklist.json |
-| 189 | comp-tip | Void Staff is good on Morgana even with Kog'Maw, but it is lower priority than other tear items. | Trượng Hư Vô tốt cho Morgana ngay cả khi có Kog'Maw, nhưng ưu tiên thấp hơn các trang bị Nước Mắt khác. | worklist.json |
-| 190 | comp-tip | You can check Coven cashouts by hovering the "Coven" trait in the "Traits" container and then clicking "View Tables". They also exist on this website under Info > Set 18 Tables > Coven. | Bạn có thể xem các mốc thu hoạch của Coven bằng cách rê chuột lên tộc/hệ “Coven” trong mục “Traits”, rồi chọn “View Tables”. Các bảng này cũng có trên trang web tại Info > Set 18 Tables > Coven. | worklist.json |
-| 191 | comp-name | Invoker Nidalee | Invoker Nidalee | worklist.json |
-| 192 | comp-tip | Take Blessing of the Bear for Primal Blessing | Chọn Blessing of the Bear cho Primal Blessing. | worklist.json |
-| 193 | comp-tip | Void Staff is still good on Morgana even with Kog'Maw, but you do not need to prioritize it since Rageblade is a more important item and Tear can make several other good items. | Trượng Hư Vô vẫn tốt cho Morgana ngay cả khi có Kog'Maw, nhưng không cần ưu tiên vì Cuồng Đao quan trọng hơn và Nước Mắt có thể ghép thành nhiều trang bị tốt khác. | worklist.json |
-| 194 | comp-name | Juggernaut Zyra | Zyra Juggernaut | worklist.json |
-| 195 | comp-tip | Move items from Amumu to Maokai once you have him 2 starred. | Khi đã nâng Maokai lên 2 sao, chuyển trang bị từ Amumu sang Maokai. | worklist.json |
-| 196 | comp-tip | Archangel scaling is important to have enough damage since this is more of a stall comp. Gunblade is good on Zyra in this line for similar reasons. | Khả năng tăng sức mạnh theo thời gian của Quyền Trượng Thiên Thần rất quan trọng để có đủ sát thương vì đây là đội hình thiên về câu giờ. Huyết Kiếm Công Nghệ cũng tốt cho Zyra vì lý do tương tự. | worklist.json |
-| 197 | comp-tip | This comp used to play around Morgana, but now often plays around Sivir, Nidalee, or Ivern on 8 and then adds either Ashe or Ivern (if didn't play on 8) on 9. | Đội hình này trước đây xoay quanh Morgana, nhưng hiện thường dùng Sivir, Nidalee hoặc Ivern ở cấp 8, rồi thêm Ashe hoặc Ivern (nếu chưa dùng ở cấp 8) ở cấp 9. | worklist.json |
-| 198 | comp-tip | Rakan is played over Sejuani because he provides Attack Speed to carry, which is even better when you build Shojin on Zyra. | Dùng Rakan thay Sejuani vì Rakan tăng tốc độ đánh cho chủ lực; hiệu quả càng tốt khi Zyra được ghép Shojin. | worklist.json |
-| 199 | comp-tip | It's okay to take item augments if you need to build out your carry items still or are missing important utility. In an ideal world, the Encounter helps provide items and you prioritize taking combat augments. | Có thể chọn Nâng Cấp trang bị nếu vẫn cần ghép trang bị cho chủ lực hoặc thiếu hiệu ứng hỗ trợ quan trọng. Lý tưởng nhất là cuộc chạm trán cung cấp trang bị để bạn ưu tiên Nâng Cấp giao tranh. | worklist.json |
-| 200 | comp-tip | With Seraphim's Staff, best build is two Archangels and Gunblade (replace the Shojin with an Archangel). | Nếu có Nâng Cấp Seraphim's Staff, cách lên đồ tốt nhất là hai Quyền Trượng Thiên Thần và Huyết Kiếm Công Nghệ (đổi Shojin thành một Quyền Trượng Thiên Thần). | worklist.json |
-| 201 | comp-name | Kha'Zix Reroll | Kha'Zix reroll | worklist.json |
-| 202 | comp-tip | Diana is a real unit if you can 3-star her with leftover items. If you can afford to go for her (have gold / HP), then try to hit her | Nếu còn trang bị dư và có thể nâng Diana lên 3 sao, cô là một tướng đáng dùng. Nếu đủ vàng và máu để theo đuổi, hãy thử tìm Diana 3 sao. | worklist.json |
-| 203 | comp-tip | Upgrade order for Kha'Zix is Ravager > Executioner > Spellweaver / Rapidfire. Executioner is stronger than Ravager if you have Hand of Justice and an Executioner on your board, but usually this is not the case. | Thứ tự nâng cấp Kha'Zix: Ravager > Executioner > Spellweaver/Rapidfire. Executioner mạnh hơn Ravager nếu bạn có Bàn Tay Công Lý và một tướng Executioner trong đội hình, nhưng trường hợp này không thường xảy ra. | worklist.json |
-| 204 | comp-tip | There are a few different positionings, but standard is left or right side positioning (mirror the "Main variation" for right side positioning). There's also a solo frontline positioning which is a bit more common itemized Diana. Aim to position Kha'Zix on same side as opponent carry. | Có vài cách xếp đội hình, nhưng thông thường hãy xếp về bên trái hoặc phải (đối với bên phải, hãy lật đối xứng biến thể “Main variation”). Ngoài ra còn có cách để một tướng đứng đơn độc ở hàng trước, phổ biến hơn khi Diana có trang bị. Cố gắng đặt Kha'Zix cùng phía với chủ lực đối thủ. | worklist.json |
-| 205 | comp-name | Master Yi Reroll | Master Yi reroll | worklist.json |
-| 206 | comp-tip | With Rengar, Master Yi will typically become AD regardless of how you build him. Without Rengar, he will typically be AP due to Rageblade. Prioritize best-in-slot Master Yi items - no need to force what type he is. | Nếu có Rengar, Master Yi thường sẽ lên đồ AD bất kể bạn xây dựng thế nào. Nếu không có Rengar, hắn thường chơi AP nhờ Cuồng Đao. Hãy ưu tiên các trang bị tốt nhất cho Master Yi, đừng ép buộc một hướng lên đồ cố định. | worklist.json |
-| 207 | comp-tip | Vi is the better solo frontline tank, but you can play around Krug if you hit it first. Always try to play around Vi though. Krug can hold utility like Evenshroud late-game. | Vi là tướng chống chịu đứng đơn độc tốt hơn, nhưng có thể dùng Krug nếu tìm được hắn trước. Dù vậy, hãy cố gắng chơi xoay quanh Vi. Về cuối trận, Krug có thể cầm trang bị hỗ trợ như Evenshroud. | worklist.json |
-| 208 | comp-tip | Take Turtle for the Primal Blessing | Chọn Turtle cho Primal Blessing. | worklist.json |
-| 209 | comp-tip | Do NOT hold Zyra while rolling on Level 7. She's not even mandatory for the Level 8 board - you can play Kog'Maw instead (especially if missing Sunder). It is a waste of gold to hold onto the Level 8 unit until you hit your 3-stars on Level 7. | Đừng giữ Zyra khi đang roll ở cấp 7. Cô thậm chí không bắt buộc trong đội hình cấp 8 — bạn có thể dùng Kog'Maw thay thế (đặc biệt khi thiếu Sunder). Giữ tướng cấp 8 trên hàng chờ cho đến khi tìm đủ tướng 3 sao ở cấp 7 là lãng phí vàng. | worklist.json |
-| 210 | comp-tip | Nidalee can carry AP or AD items as a tertiary carry, but make sure you prioritize 3 items on Vi, Master Yi, and Rengar first. | Nidalee có thể cầm trang bị AP hoặc AD làm chủ lực thứ ba, nhưng hãy ưu tiên đủ 3 trang bị cho Vi, Master Yi và Rengar trước. | worklist.json |
-| 211 | comp-name | Nidalee Aphelios | Nidalee – Aphelios | worklist.json |
-| 212 | comp-tip | One of the greatest strengths of this comp is that it doesn't need to build utility. Kog'Maw provides Sunder / Shred and Inferno provides Wound (Anti-heal). This means you can slam more aggressively early game for tempo. | Một trong những ưu điểm lớn nhất của đội hình này là không cần tự ghép trang bị hỗ trợ: Kog'Maw cung cấp Sunder/Shred, còn Inferno gây Wound (chống hồi máu). Nhờ đó, bạn có thể ghép trang bị sớm và mạnh tay hơn để lấy lợi thế nhịp độ. | worklist.json |
-| 213 | comp-tip | For Primal Blessing, take either Phoenix if you get Primal early Stage 3 and can get takedowns. Take Turtle or Tiger otherwise. | Với Primal Blessing, chọn Phoenix nếu nhận được Primal từ đầu Giai đoạn 3 và có thể hạ gục đối thủ. Nếu không, chọn Turtle hoặc Tiger. | worklist.json |
-| 214 | comp-name | Pebbles Reroll | Pebbles reroll | worklist.json |
-| 215 | comp-tip | This is a comp that was played during PBE, but no longer played as Riftbeasts vertical is generally just better. Can consider playing from Worth the Wait Pebbles, otherwise play other lines. This is primary reason for D-tier ranking. | Đội hình này từng được chơi trong PBE, nhưng hiện không còn phổ biến vì chơi Riftbeasts theo chiều dọc thường tốt hơn. Có thể cân nhắc nếu nhận được Pebbles từ Nâng Cấp Worth the Wait; nếu không, hãy chọn hướng khác. Đây là lý do chính khiến đội hình bị xếp hạng D. | worklist.json |
-| 216 | comp-tip | While you can play around 5 Riftbeast for the shops before hitting Pebbles 3, the best endgame board appears to be 5 Invoker which helps Pebbles go infinite. | Bạn có thể chơi 5 Riftbeast để tận dụng cửa hàng trước khi nâng Pebbles lên 3 sao, nhưng đội hình cuối trận tốt nhất có vẻ là 5 Invoker, giúp Pebbles tung chiêu liên tục. | worklist.json |
-| 217 | comp-tip | This comp can use many tears, so always almost always prioritize them on Carousel. | Đội hình này dùng được nhiều Nước Mắt, vì vậy gần như luôn ưu tiên lấy Nước Mắt ở vòng đi chợ. | worklist.json |
-| 218 | comp-tip | Pebbles needs ~17.1 Mana Regen (round up to 18) + Alpha Mark to go infinite. Going infinite does not look mandatory, but it is worth noting. Double mana allows for Sentinel Alpha Mark and can still go infinite (need 2 Sentinel casts with 21 regen+). | Pebbles cần khoảng 17,1 hồi năng lượng (làm tròn lên 18) cùng Alpha Mark để tung chiêu liên tục. Không bắt buộc phải đạt trạng thái này, nhưng vẫn đáng lưu ý. Dùng hai trang bị hồi năng lượng cho phép Sentinel dùng Alpha Mark mà Pebbles vẫn có thể tung chiêu liên tục (cần 2 lần tung chiêu của Sentinel và hồi năng lượng từ 21 trở lên). | worklist.json |
-| 219 | comp-tip | If you build double mana on Pebbles (Blue + Blue or Blue + Adaptive), the last item really wants to be Rabadon's or Pebbles will not do enough damage. | Nếu ghép hai trang bị hồi năng lượng cho Pebbles (Bùa Xanh + Bùa Xanh hoặc Bùa Xanh + Adaptive), trang bị cuối nên là Mũ Phù Thủy; nếu không, sát thương của Pebbles sẽ không đủ. | worklist.json |
-| 220 | comp-tip | Alpha Mark is not solved for this line. Current theory I have is this: Below 17 mana regen use it on Sentinel or Scuttle. Between 17 and 20 use on Pebbles for infinite cast. From 21 to 23, use on Sentinel for infinite cast + teamwide regen. It's possible Scuttle is always better. | Alpha Mark cho đội hình này vẫn chưa có lời giải tối ưu. Giả thuyết hiện tại: dưới 17 hồi năng lượng thì dùng lên Sentinel hoặc Scuttle; từ 17–20 thì dùng lên Pebbles để tung chiêu liên tục; từ 21–23 thì dùng lên Sentinel để tung chiêu liên tục và hồi năng lượng cho cả đội. Cũng có khả năng Scuttle luôn là lựa chọn tốt hơn. | worklist.json |
-| 221 | comp-tip | All the mana values mentioned here are for 70 Max Mana and 35% Mana Drain per second, so verify against Pebble's tooltip in case these tips go out of date. | Tất cả các mốc hồi năng lượng nêu trên giả định năng lượng tối đa 70 và tiêu hao 35% năng lượng mỗi giây. Hãy kiểm tra mô tả của Pebbles vì các hướng dẫn này có thể lỗi thời. | worklist.json |
-| 222 | comp-name | Rammus Azir | Rammus – Azir | worklist.json |
-| 223 | comp-tip | Sacrifice either Teemo or Soraka to Blackthorn hex. 3-star Teemo is slightly more stats than 2-star Soraka, but is more expensive so often it is better to just go for 2-star Soraka on Level 7 rather than 3-star Teemo. Sacrifice 2-star Teemo over 1-star Soraka. | Hiến tế Teemo hoặc Soraka cho ô Blackthorn. Teemo 3 sao cho chỉ số nhỉnh hơn Soraka 2 sao, nhưng tốn kém hơn; vì vậy, thường nên nhắm Soraka 2 sao ở cấp 7 thay vì Teemo 3 sao. Ưu tiên hiến tế Teemo 2 sao hơn Soraka 1 sao. | worklist.json |
-| 224 | comp-tip | Can drop Teemo for Gnar since you can always sacrifice Soraka to the Blackthorn hex. Do not sacrifice Gnar. | Có thể bỏ Teemo để thêm Gnar vì bạn luôn có thể hiến tế Soraka cho ô Blackthorn. Đừng hiến tế Gnar. | worklist.json |
-| 225 | comp-tip | Late-game (Stage 5+) you will ideally want Fiddlesticks 3 in addition to Rammus to hold down the frontline. There isn't much to level for on 8, so staying Level 7 for hitting Fiddle is reasonable if you are close. | Về cuối trận (từ Giai đoạn 5 trở đi), lý tưởng nhất là có Fiddlesticks 3 sao bên cạnh Rammus để giữ vững hàng trước. Ở cấp 8 không có nhiều mục tiêu cần lên cấp, nên nếu đã gần đạt Fiddlesticks 3 sao, ở lại cấp 7 là hợp lý. | worklist.json |
-| 226 | comp-tip | Level 8 add an Executioner, Sentinel, Lillia, Yorick, or a random 5-cost like Ivern. | Ở cấp 8, thêm một tướng Executioner, Sentinel, Lillia, Yorick hoặc tướng 5 vàng bất kỳ như Ivern. | worklist.json |
-| 227 | comp-tip | Rageblade on Azir is a good item, but not necessary. Sacrificing an AP unit like Teemo to Blackthorn gives Mana Regen, meaning he will cast even without Rageblade, but often the item is still solid for a tempo slam. Prioritize other Rod items over it though. | Cuồng Đao Guinsoo là trang bị tốt cho Azir nhưng không bắt buộc. Hiến tế một tướng AP như Teemo cho Blackthorn sẽ tăng hồi năng lượng, giúp Azir tung chiêu ngay cả khi không có Cuồng Đao; tuy vậy, Cuồng Đao vẫn là trang bị tốt để ghép sớm lấy nhịp độ. Hãy ưu tiên các trang bị dùng Gậy Quá Khổ khác trước. | worklist.json |
-| 228 | comp-tip | One strong reason to play this over the Vi Blossom version is it fits better on Level 7. The other version struggles to play Zyra on Level 7, so if you have a surplus of items, generally consider this line over Vi + Azir | Một lý do khiến đội hình này mạnh hơn biến thể Vi Blossom là nó phù hợp hơn ở cấp 7. Biến thể kia khó dùng Zyra ở cấp 7; vì vậy, nếu dư trang bị, thường nên cân nhắc lối chơi này thay vì Vi + Azir. | worklist.json |
-| 229 | comp-name | Rapidfire Bramble | Rapidfire Bramble | worklist.json |
-| 230 | comp-tip | Rapidfire Emblem is mandatory for this line. The spike from 4 to 5 Rapidfire is huge and it is a strong item on Brambleback. | Ấn Rapidfire là bắt buộc với đội hình này. Bước nhảy sức mạnh từ 4 lên 5 Rapidfire rất lớn, và Ấn này cũng mạnh trên Brambleback. | worklist.json |
-| 231 | comp-tip | Do not build Rageblade on Aphelios. 5 Rapidfire provides more than enough attack speed. Aim for items that give AD, crit, or damage amp such as Kraken, Infinity Edge, Deathblade, Giant Slayer, or Striker's. Utility like Red Buff / Last Whisper or Gunblade are fine too. | Đừng ghép Cuồng Đao Guinsoo cho Aphelios. 5 Rapidfire đã cung cấp đủ tốc độ đánh. Hãy ưu tiên AD, chí mạng hoặc khuếch đại sát thương như Kraken, Vô Cực Kiếm, Kiếm Tử Thần, Diệt Khổng Lồ hoặc Striker's. Trang bị hỗ trợ như Bùa Đỏ/Cung Xanh hoặc Huyết Kiếm Công Nghệ cũng ổn. | worklist.json |
-| 232 | comp-tip | Note that this line plays Inferno, so Red Buff is not important on Aphelios like it is in the other Aphelios comps. Sunder is still important. | Lưu ý đội hình này chơi Inferno, vì vậy Bùa Đỏ không quan trọng với Aphelios như trong các đội hình Aphelios khác. Sunder vẫn rất quan trọng. | worklist.json |
-| 233 | comp-tip | Diana or Taric is played on Level 9. Can also drop Rakan for Maokai on 9 once you play either Diana or Taric. Taric is better than Diana if same star level. Diana 2 is probably slightly better than Taric 1. Do not drop 5 Rapidfire for 4 Vanguard. | Ở cấp 9, dùng Diana hoặc Taric. Bạn cũng có thể bỏ Rakan để thêm Maokai ở cấp 9 khi đã dùng Diana hoặc Taric. Nếu cùng số sao, Taric tốt hơn Diana; Diana 2 sao có lẽ nhỉnh hơn Taric 1 sao. Đừng bỏ 5 Rapidfire để chuyển thành 4 Vanguard. | worklist.json |
-| 234 | comp-tip | Prioritize itemizing whoever is upgraded first between Amumu and Sentinel. If both are upgraded or 1 star, prioritize itemizing Amumu. | Ưu tiên trang bị cho tướng được nâng cấp trước giữa Amumu và Sentinel. Nếu cả hai cùng được nâng cấp hoặc đều 1 sao, hãy ưu tiên Amumu. | worklist.json |
-| 235 | comp-name | Rengar Reroll | Rengar reroll | worklist.json |
-| 236 | comp-tip | For Sunder, Last Whisper on Mama Beak is strong as an alternative to Evenshroud on Hecarim. Evenshroud looks slightly better though and Bows are in high demand in this comp so most of the time you should build Evenshroud over Last Whisper. | Để có Sunder, Cung Xanh trên Mama Beak là lựa chọn thay thế tốt cho Evenshroud trên Hecarim. Tuy nhiên, Evenshroud có vẻ nhỉnh hơn và Cung rất được tranh trong đội hình này, nên phần lớn thời gian hãy ghép Evenshroud thay vì Cung Xanh. | worklist.json |
-| 237 | comp-name | Riftbeast Brambleback | Riftbeast Brambleback | worklist.json |
-| 238 | comp-tip | Play standard instead of reroll. Do not need 5 Riftbeast as early as reroll version because this line doesn't play around Pebbles or Cinderling 3. Still want it by 3-1 though to get 3-5 Riftbeast shop for ideally 7 Riftbeast on 3-5. | Hãy chơi theo cách thông thường thay vì reroll. Không cần 5 Riftbeast sớm như bản reroll vì lối chơi này không xoay quanh Pebbles hoặc Cinderling 3 sao. Tuy nhiên, vẫn nên đạt mốc đó trước 3-1 để có cửa hàng 3–5 Riftbeast, lý tưởng là 7 Riftbeast ở vòng 3-5. | worklist.json |
-| 239 | comp-tip | Brambleback wants Rageblade + Edge of Night + Flexible 3rd item such as HoJ, QSS, Bloodthirster, etc. | Brambleback cần Cuồng Đao Guinsoo + Áo Choàng Bóng Tối + một trang bị thứ ba linh hoạt như Bàn Tay Công Lý, Khăn Giải Thuật, Huyết Kiếm, v.v. | worklist.json |
-| 240 | comp-tip | Combat augments are good because this version of Riftbeasts aims to make Brambleback go infinite at the end of the fight and the comp can usually hit its 4-costs thanks to 5 Riftbeast. | Nâng Cấp giao tranh rất tốt vì biến thể Riftbeasts này hướng đến việc giúp Brambleback tung chiêu liên tục ở cuối giao tranh; đồng thời, nhờ 5 Riftbeast, đội hình thường tìm được các tướng 4 vàng. | worklist.json |
-| 241 | comp-tip | Can play around Sentinel 2 over Krug 2 before hitting Krug 3. | Trước khi nâng Krug lên 3 sao, có thể dùng Sentinel 2 sao thay Krug 2 sao. | worklist.json |
-| 242 | comp-tip | It is acceptable to slight roll on Level 7 for 7 Riftbeast if you are likely to hit it as it is a major spike. Ideally stay above 30g. Whether this is correct will vary by game and when your Riftbeast shop is. | Có thể roll nhẹ ở cấp 7 để đạt 7 Riftbeast nếu khả năng tìm đủ cao, vì đây là bước tăng sức mạnh lớn. Lý tưởng nhất là giữ trên 30 vàng. Việc này có đáng làm hay không tùy từng trận và thời điểm cửa hàng Riftbeast xuất hiện. | worklist.json |
-| 243 | comp-name | Riftbeast Tempo | Riftbeast Tempo | worklist.json |
-| 244 | comp-tip | Must have 5 Riftbeast by 3-1. Roll for it if need be (sometimes correct to roll for it in Stage 2). Ideally want to minimize rolls before level 7. This is why having at least 3 copies of Cinderling or Pebbles early is important so you can reasonably hit 3-star without rolling much before 7. | Bắt buộc phải có 5 Riftbeast trước 3-1. Nếu cần thì hãy roll để tìm đủ (đôi khi roll ngay ở Giai đoạn 2 cũng đúng). Lý tưởng nhất là hạn chế roll trước cấp 7. Vì vậy, việc có sớm ít nhất 3 bản sao Cinderling hoặc Pebbles rất quan trọng để có thể lên 3 sao mà không cần roll nhiều trước cấp 7. | worklist.json |
-| 245 | comp-tip | Once you reach Level 7 on 3-5 for tempo or 4-1 when you need gold but have HP, start rolling for 7 Riftbeast + 3-star Krug, Scuttle, Cinderling, and Pebbles. Sometimes you can play around Murkwolf or Gromp if you have many items. Thief's Gloves can be good for unitemized 3-stars. | Khi lên cấp 7 ở vòng 3-5 để giữ nhịp độ, hoặc ở vòng 4-1 khi cần giữ vàng nhưng còn nhiều máu, hãy roll để đạt 7 Riftbeast và nâng Krug, Scuttle, Cinderling, Pebbles lên 3 sao. Đôi khi có thể dùng Murkwolf hoặc Gromp nếu có nhiều trang bị. Găng Đạo Tặc tốt cho các tướng 3 sao chưa được trang bị. | worklist.json |
-| 246 | comp-tip | Once you hit 3-star Krug, focus on pushing levels so you can ideally play around Elder Dragon late game. | Khi đã nâng Krug lên 3 sao, hãy tập trung lên cấp để cuối trận có thể chơi xoay quanh Elder Dragon. | worklist.json |
-| 247 | comp-tip | The comp can be played as fast 9 in rare circumstances where you streak with nearly a natural Cinderling or Pebbles 3, but this is quite rare so the reroll variant is far more popular. | Trong trường hợp hiếm, đội hình có thể chơi Fast 9 nếu bạn giữ chuỗi thắng và gần như tự nhiên có Cinderling hoặc Pebbles 3 sao. Tuy nhiên, trường hợp này rất hiếm nên biến thể reroll phổ biến hơn nhiều. | worklist.json |
-| 248 | comp-tip | Most of the time Alpha Mark your carry (Cinderling or Pebbles) unless you need the frontline in which case you can mark Scuttle (if Krug usually dies later) or Krug (if he is dying quick enough). Tank Alpha Mark becomes better later in the game. | Phần lớn thời gian, hãy gắn Alpha Mark lên chủ lực (Cinderling hoặc Pebbles). Nếu cần tăng sức mạnh hàng trước, có thể gắn lên Scuttle (nếu Krug thường chết muộn) hoặc Krug (nếu hắn chết đủ sớm). Alpha Mark cho tướng chống chịu sẽ mạnh hơn về cuối trận. | worklist.json |
-| 249 | comp-tip | Item Priority matrix was changed in 18.4 to reflect the fact that Pebbles has become the better 1-cost to play around than Cinderling. Obviously the priority shifts depending on which of these 1-costs you are prioritizing items on. Right now AP items for Pebbles are better. | Bảng ưu tiên trang bị được đổi ở bản 18.4 vì Pebbles trở thành tướng 1 vàng đáng chơi hơn Cinderling. Ưu tiên cụ thể sẽ thay đổi tùy tướng 1 vàng bạn chọn làm chủ lực; hiện tại, trang bị AP tốt hơn cho Pebbles. | worklist.json |
-| 250 | comp-tip | If you are playing around itemized Pebbles, the late-game board can shift slightly. Cinderling + Scuttle can be dropped for Elder. Gromp + Kog'Maw is sometimes played late-game. There are more options now if you can put your AD items on Elder Dragon. | Nếu chơi xoay quanh Pebbles đã có trang bị, đội hình cuối trận có thể thay đổi đôi chút: bỏ Cinderling + Scuttle để thêm Elder. Gromp + Kog'Maw đôi khi cũng được dùng ở cuối trận. Giờ có thêm lựa chọn nếu bạn có thể dồn trang bị AD cho Elder Dragon. | worklist.json |
-| 251 | comp-name | Sivir Nidalee | Sivir – Nidalee | worklist.json |
-| 252 | comp-tip | Malphite and Rek'Sai are not mandatory, although it is the most common version of the board. Can also just play around upgraded frontline like Sett, Sentinel, or Taric | Malphite và Rek'Sai không bắt buộc, dù đây là biến thể đội hình phổ biến nhất. Bạn cũng có thể chơi xoay quanh hàng trước đã nâng cấp như Sett, Sentinel hoặc Taric. | worklist.json |
-| 253 | comp-tip | Pick Tiger for Primal Blessing. Previous consensus was that Bear is best, but now Tiger is becoming more popular | Chọn Tiger cho Primal Blessing. Trước đây đa số cho rằng Bear là tốt nhất, nhưng hiện Tiger ngày càng phổ biến. | worklist.json |
-| 254 | comp-name | Solar Karma Yunara | Karma – Yunara Solar | worklist.json |
-| 255 | comp-tip | Do not add Solar until either Level 7 or Level 8. 3 Solar is likely better on 7 if you have five 3-stars, but 3 Executioner is probably better if you have fewer than that. Not known though. Always play 3 Solar on 8. | Đừng thêm Solar trước cấp 7 hoặc 8. Ở cấp 7, 3 Solar có lẽ tốt hơn nếu bạn đã có năm tướng 3 sao; nếu chưa đạt điều đó, 3 Executioner có thể tốt hơn, dù chưa chắc chắn. Ở cấp 8, luôn chơi 3 Solar. | worklist.json |
-| 256 | comp-tip | Do not waste bench space / gold holding onto Leona and Kayle long before you are able to level. It is almost never worth losing a gold interval to hold these units unless you are close to leveling (done rerolling) and adding them. | Đừng lãng phí chỗ hàng chờ hoặc vàng để giữ Leona và Kayle quá lâu trước khi có thể lên cấp. Gần như không đáng mất một mốc lợi tức để giữ họ, trừ khi bạn sắp lên cấp (đã ngừng reroll) và có thể đưa họ vào ngay. | worklist.json |
-| 257 | comp-tip | Aim for five 3-stars for the Solar bonus. | Hãy nhắm mục tiêu có năm tướng 3 sao để nhận thêm hiệu ứng Solar. | worklist.json |
-| 258 | comp-tip | Roll deeper when you are close to LeBlanc 3 because she has a higher chance of printing units on your board when 3-starred | Hãy roll sâu hơn khi gần đạt LeBlanc 3 sao, vì LeBlanc 3 sao có xác suất tạo thêm bản sao của các tướng trên bàn cao hơn. | worklist.json |
-| 259 | comp-tip | If you have Kha'Zix in your pool, move Yorick or Leona in front of the Kha'Zix so he doesn't walk up to your frontline. Failure to do this can result in losing your backline very quickly. | Nếu đối thủ có Kha'Zix, đặt Yorick hoặc Leona phía trước hắn để ngăn hắn áp sát hàng trước của bạn. Nếu không làm vậy, hàng sau có thể bị hạ rất nhanh. | worklist.json |
-| 260 | comp-name | Soraka Flex | Soraka linh hoạt | worklist.json |
-| 261 | comp-tip | The "Main" board is the most common end board, but you can play around Ahri, Ezreal, or even Nidalee if you struggle to hit the standard board. 2 Flora Fatalis is always ideal so you can get healing procs on Malphite. | Đội hình “Main” là đội hình cuối trận phổ biến nhất, nhưng bạn có thể xoay quanh Ahri, Ezreal hoặc thậm chí Nidalee nếu khó hoàn thiện đội hình tiêu chuẩn. Lý tưởng nhất là luôn có 2 Flora Fatalis để Malphite kích hoạt hồi máu. | worklist.json |
-| 262 | comp-tip | Antiheal items are not necessary thanks to Inferno units | Không cần trang bị chống hồi máu nhờ các tướng Inferno. | worklist.json |
-| 263 | comp-tip | This comp has high winout potential, but requires itemized Kennen to winout. If you hit Kennen on Level 8, immediately replace Shen. The reason item augments are so good in this line is because in an ideal world, you itemize Malphite + Soraka + Zyra + Kennen in the end game. | Đội hình này có khả năng thắng liên tiếp rất cao, nhưng cần Kennen được trang bị để làm được điều đó. Nếu tìm được Kennen ở cấp 8, hãy thay Shen ngay. Nâng Cấp trang bị rất tốt cho đội hình này vì lý tưởng nhất là cuối trận bạn trang bị cho Malphite + Soraka + Zyra + Kennen. | worklist.json |
-| 264 | comp-tip | Zyra is a better carry than Soraka. Prioritize itemizing her over Soraka. In general, Soraka is the weakest of the AP item holders for this line. She's better at 2-star than 1-star carries, but otherwise generally itemize her last. | Zyra là chủ lực tốt hơn Soraka, nên hãy ưu tiên trang bị cho Zyra. Nhìn chung, Soraka là tướng cầm trang bị AP yếu nhất trong đội hình này. Cô tốt hơn các chủ lực 1 sao khi đạt 2 sao, nhưng nếu không thì thường nên trang bị cho cô sau cùng. | worklist.json |
-| 265 | comp-tip | Seraphim's Staff augment is very strong if you can get 2 Archangel's on Zyra. | Nâng Cấp Seraphim's Staff rất mạnh nếu bạn có thể ghép hai Quyền Trượng Thiên Thần cho Zyra. | worklist.json |
-| 266 | comp-name | Spellweaver Ahri | Ahri Spellweaver | worklist.json |
-| 267 | comp-tip | The main issues with this line are the fact it wants to hit Alune on Level 8 and the fact that it can't cap that high, but its main strength is that it is one of the cheaper boards and therefore can be played with more item and combat augments than other fast 8 lines. | Vấn đề chính của lối chơi này là cần tìm Alune ở cấp 8 và trần sức mạnh không quá cao. Bù lại, đây là một trong những đội hình rẻ hơn, nên có thể chọn nhiều Nâng Cấp trang bị và giao tranh hơn các đội hình Fast 8 khác. | worklist.json |
-| 268 | comp-tip | Emblems generally aren't that great for this line because the board is relatively inflexible. If you only have 1 Emblem, such as Spellweaver, it's typically better to just play the same board than try to make substitutions | Ấn thường không quá tốt cho đội hình này vì đội hình tương đối cố định. Nếu chỉ có một Ấn, chẳng hạn Spellweaver, thường tốt hơn là giữ nguyên đội hình thay vì cố thay tướng. | worklist.json |
-| 269 | comp-name | Teemo Reroll | Teemo reroll | worklist.json |
-| 270 | comp-tip | Utility items are best on Teemo over LeBlanc until you can eventually get to Morgana on Level 8. Even on Level 8, you would only move them to Morgana if Alistar, Teemo, and LeBlanc all have 3 items. | Trước khi có thể đưa Morgana vào ở cấp 8, trang bị hỗ trợ nên ưu tiên cho Teemo thay vì LeBlanc. Ngay cả ở cấp 8, chỉ chuyển trang bị sang Morgana nếu Alistar, Teemo và LeBlanc đều đã có đủ 3 trang bị. | worklist.json |
-| 271 | comp-tip | Dig below 50g for LeBlanc if you are close as 3-star LeBlanc has higher odds of cloning units on your board. How deep you should roll depends on your HP and how close you are to hitting the entire board, but going to 30g with 7 LeBlancs and 20g with 8 LeBlancs is reasonable | Nếu gần đạt LeBlanc 3 sao, hãy roll xuống dưới 50 vàng vì LeBlanc 3 sao có xác suất tạo bản sao của các tướng trên bàn cao hơn. Độ sâu khi roll tùy thuộc lượng máu và mức độ gần hoàn thiện đội hình; còn 30 vàng khi có 7 LeBlanc và 20 vàng khi có 8 LeBlanc là mức hợp lý. | worklist.json |
-| 272 | comp-name | Tristana Reroll | Tristana reroll | worklist.json |
-| 273 | comp-tip | This comp was practically unplayable before Patch 18.5, but now is viable after buffs to both Tristana and 4 Fae. The comp is much better with Fae Emblem still as it allows you to drop Xayah for Rengar which is a major spike. | Trước bản 18.5, đội hình này gần như không thể chơi, nhưng hiện đã khả thi sau khi Tristana và 4 Fae được tăng sức mạnh. Đội hình vẫn mạnh hơn nhiều nếu có Ấn Fae, vì bạn có thể bỏ Xayah để thêm Rengar — một bước tăng sức mạnh lớn. | worklist.json |
-| 274 | comp-tip | 4 Fae and Rengar provide a lot of gold over the course of the game so while econ augments are still important for hitting, it is perfectly acceptable to prioritize item augments to ensure all your carries can get itemized as soon as possible (especially Rengar for farming kills). | 4 Fae và Rengar đem lại rất nhiều vàng trong suốt trận. Vì vậy, dù Nâng Cấp kinh tế vẫn quan trọng để hoàn thiện đội hình, bạn hoàn toàn có thể ưu tiên Nâng Cấp trang bị để đảm bảo tất cả chủ lực được trang bị sớm nhất có thể (đặc biệt là Rengar để tích lũy hạ gục). | worklist.json |
-| 275 | comp-tip | For the opener, you can just play Rengar + Frontline. It doesn't matter what the frontline is, although it is ideal if you play around units that make the final board. | Ở đầu trận, chỉ cần chơi Rengar cùng hàng trước. Hàng trước gồm ai không quá quan trọng, dù lý tưởng nhất là dùng những tướng cũng xuất hiện trong đội hình cuối. | worklist.json |
-| 276 | comp-name | Unrivaled Kha'Zix & Rengar | Kha'Zix và Rengar Vô Song | worklist.json |
-| 277 | comp-tip | General Kha'Zix upgrade order is Ravager > Executioner or Spellweaver > Rapidfire. Executioner is better than Spellweaver if you have an Executioner. | Thứ tự nâng cấp Kha'Zix thường là Ravager > Executioner hoặc Spellweaver > Rapidfire. Executioner tốt hơn Spellweaver nếu bạn có một tướng Executioner. | worklist.json |
-| 278 | comp-tip | Avoid playing from spots where you can't itemize either Rengar or Kha'Zix early as the early takedowns help this comp stay on tempo. | Tránh bắt đầu từ thế trận khiến bạn không thể trang bị sớm cho Rengar hoặc Kha'Zix, vì các lần hạ gục đầu trận giúp đội hình duy trì nhịp độ. | worklist.json |
-| 279 | comp-tip | Gargoyle can be difficult to build in this line due to how important Edge of Night and Titan's are. It's fine if you can't build Gargoyle. Edge of Night on both carries and Titans on Rengar is more important | Khó ghép Giáp Vai Nguyệt Thần trong lối chơi này vì Áo Choàng Bóng Tối và Quyền Năng Khổng Lồ rất quan trọng. Không có Giáp Vai Nguyệt Thần cũng không sao. Áo Choàng Bóng Tối trên cả hai chủ lực và Quyền Năng Khổng Lồ trên Rengar quan trọng hơn. | worklist.json |
-| 280 | comp-tip | Last Whisper is better than Evenshroud, but the reality is it's much harder to build because the first two Bow's in this line almost always go to Rageblade + Titan's. Red Buff is also better than Last Whisper since Evenshroud is easier to build than Sunfire (due to how important Chains are). | Cung Xanh tốt hơn Evenshroud, nhưng rất khó ghép vì hai Cung đầu tiên thường phải dành cho Cuồng Đao + Quyền Năng Khổng Lồ. Bùa Đỏ cũng tốt hơn Cung Xanh vì Evenshroud dễ ghép hơn Sunfire (do Xích rất quan trọng). | worklist.json |
-| 281 | comp-tip | The end result is this: Sometimes it's hard to get Hecarim tanky enough to solo frontline because you can't afford to build Gargoyle on him or you have to put Evenshroud on him. In cases like these, consider a more traditional positioning like the one in "Weak Hecarim" variation. | Kết quả là đôi khi khó khiến Hecarim đủ chống chịu để đứng một mình ở hàng trước, vì bạn không thể ghép Giáp Vai Nguyệt Thần hoặc phải cho hắn cầm Evenshroud. Trong trường hợp này, hãy cân nhắc cách xếp đội hình truyền thống hơn như biến thể “Weak Hecarim”. | worklist.json |
-| 282 | comp-tip | Generally it is better to itemize Rengar before Kha'Zix as he farms gold which helps hit the board. | Nhìn chung, nên trang bị cho Rengar trước Kha'Zix vì Rengar tích lũy vàng, giúp bạn hoàn thiện đội hình. | worklist.json |
-| 283 | comp-name | Vanguard Aphelios | Aphelios Vanguard | worklist.json |
-| 284 | comp-tip | Backline utility items are better than frontline ones (as usual for this set) and Aphelios doesn't need Rageblade, so Red Buff is ideal. But frontline tank items are more useable in this line than others, so just prioritize having utility. | Trang bị hỗ trợ cho hàng sau tốt hơn trang bị hỗ trợ cho hàng trước (như thường thấy ở mùa này), và Aphelios không cần Cuồng Đao nên Bùa Đỏ là lựa chọn lý tưởng. Tuy nhiên, trang bị chống chịu cho hàng trước hữu dụng hơn trong đội hình này so với các đội hình khác, vì vậy hãy ưu tiên có trang bị hỗ trợ phù hợp. | worklist.json |
-| 285 | comp-tip | This comp appears to be a heavy roll on Level 8 comp as the Level 9 slot is not as impactful. Only go level 9 after hitting your itemized 4-costs. | Đội hình này có vẻ cần roll mạnh ở cấp 8 vì vị trí cấp 9 không tạo khác biệt lớn. Chỉ lên cấp 9 sau khi đã nâng cấp các tướng 4 vàng được trang bị. | worklist.json |
-| 286 | comp-tip | Brambleback is NOT mandatory. Can play around Morgana or Zyra as duo carry instead if you have AP items or do not have proper Bramble items. Play the "No Brambleback" variation and itemize either Morgana or Zyra as duo on 8 (Morgana better). | Brambleback KHÔNG bắt buộc. Nếu có trang bị AP hoặc thiếu trang bị phù hợp cho Brambleback, bạn có thể dùng Morgana hoặc Zyra làm chủ lực phụ. Chọn biến thể “No Brambleback” và trang bị cho Morgana hoặc Zyra cùng chủ lực chính ở cấp 8 (Morgana tốt hơn). | worklist.json |
-| 287 | comp-name | Veigar Reroll | Veigar reroll | worklist.json |
-| 288 | comp-tip | Veigar is a permanently stacking champion so try to avoid playing this line from weak openers. | Veigar là tướng tích lũy sức mạnh vĩnh viễn, vì vậy hãy tránh chơi đội hình này khi khởi đầu yếu. | worklist.json |
-| 289 | comp-tip | Since the comp revolves around Veigar, there are some important item conditions to be aware of that make the line much stronger. Check the Strong Conditions section and Builds for Veigar. | Vì đội hình xoay quanh Veigar, có một số điều kiện trang bị quan trọng giúp lối chơi mạnh hơn đáng kể. Hãy xem mục Strong Conditions và Builds dành cho Veigar. | worklist.json |
-| 290 | comp-tip | There are two Consuming Flora augments in the Strong Conditions section because one of them is offered on 2-1 and one is offered on 3-2. The one offered on 2-1 is stronger because it allows you to itemize and stack Veigar earlier. | Có hai Nâng Cấp Consuming Flora trong mục Strong Conditions: một xuất hiện ở vòng 2-1, một ở vòng 3-2. Nâng Cấp ở vòng 2-1 mạnh hơn vì cho phép trang bị và tích lũy sức mạnh cho Veigar sớm hơn. | worklist.json |
-| 291 | comp-tip | Malphite 2 is a stronger tank than Rek'Sai 3 if you randomly hit him. Can consider playing around 4 Blackthorn if you do hit a random Malphite 2 (see the Executioner board as an example). | Malphite 2 sao chống chịu tốt hơn Rek'Sai 3 sao nếu bạn tình cờ tìm được Malphite. Có thể cân nhắc chơi 4 Blackthorn nếu tìm được Malphite 2 sao ngẫu nhiên (xem ví dụ đội hình Executioner). | worklist.json |
-| 292 | comp-name | Warwick Reroll | Warwick reroll | worklist.json |
-| 293 | comp-tip | Warwick's ability gives him stacking attack speed each time he casts and his cast speed scales with attack speed. This means Shojin is one of his best items and generally his build is less flexible than most units. | Kỹ năng của Warwick tăng tốc độ đánh cộng dồn mỗi lần tung chiêu, và tốc độ tung chiêu của hắn cũng tăng theo tốc độ đánh. Vì vậy, Shojin là một trong những trang bị tốt nhất cho hắn và cách lên đồ thường ít linh hoạt hơn phần lớn tướng khác. | worklist.json |
-| 294 | comp-tip | Acceptable to play around Rek'Sai 3 as tank over Malphite 1 since hitting Malphite 2 can be difficult at times. Consider holding extra copies while going for Warwick / Murkwolf. | Có thể dùng Rek'Sai 3 sao làm tướng chống chịu thay Malphite 1 sao, vì đôi khi rất khó tìm Malphite 2 sao. Cân nhắc giữ các bản sao dư khi tìm Warwick/Murkwolf. | worklist.json |
-| 295 | comp-name | Yunara Executioner Reroll | Yunara Executioner reroll | worklist.json |
-| 296 | comp-tip | Most important Yunara items are Shojin and Deathblade. | Hai trang bị quan trọng nhất của Yunara là Shojin và Kiếm Tử Thần. | worklist.json |
-| 297 | comp-tip | Backline utility items are better than tank utility items. Can use Last Whisper on Yunara before eventually moving to Ezreal after getting a 3rd Yunara item. | Trang bị hỗ trợ cho hàng sau tốt hơn trang bị hỗ trợ chống chịu. Có thể dùng Cung Xanh trên Yunara trước, rồi chuyển sang Ezreal khi đã có trang bị thứ ba cho Yunara. | worklist.json |
+| 71 | comp-name | Gu Feng | Cổ Phong | tft.json |
+| 72 | comp-name | Rock | Rock | tft.json |
+| 73 | comp-name | Beach Pop | Beach Pop | tft.json |
+| 74 | comp-name | Pentakill | Pentakill | tft.json |
+| 75 | comp-name | Tibbers! I Can't See the Stage | Tibbers! Tôi Không Thể Nhìn Thấy Sân Khấu | tft.json |
+| 76 | comp-name | Ionic Spark | Ionic Spark | tft.json |
 
 ## tips (18)
 
@@ -904,22 +1134,13 @@ Chạy lại `node scripts/extract-translation-tasks.mjs` để cập nhật dan
 | 17 | article-paragraph | Wound does not stack. The second source is always the wrong item. | Hiệu ứng Vết Thương Sâu không cộng dồn. Ghép thêm nguồn Vết Thương Sâu thứ hai thường là lựa chọn trang bị sai. | worklist.json |
 | 18 | article-paragraph | Contesting is fine when ahead on gold, HP or augments, or when the line supports two or three players. Otherwise pivot free. | Tranh bài vẫn ổn nếu bạn đang dẫn trước về vàng, máu hoặc Nâng Cấp, hoặc đội hình đó đủ sức cho 2–3 người chơi cùng sử dụng. Nếu không, hãy xoay bài sang hướng ít bị tranh. | worklist.json |
 
-## wisps (8)
+## mechanics (28)
 
-### Đã có sẵn — cần kiểm tra lại (8)
+### Cần dịch (1)
 
-| # | Loại | EN | VI (từ nguồn sẵn có) | Nguồn |
+| # | Loại | EN | VI | Xuất hiện |
 |---|---|---|---|---|
-| 1 | wisp-category | Risky | Rủi ro | messages.ts |
-| 2 | wisp-category | Combat | Giao tranh | messages.ts |
-| 3 | wisp-category | Shop | Cửa hàng | messages.ts |
-| 4 | wisp-category | Champion | Tướng | messages.ts |
-| 5 | wisp-category | GoldXP | Vàng/XP | worklist.json |
-| 6 | wisp-category | Item | Trang bị | messages.ts |
-| 7 | wisp-category | Misc | Khác | messages.ts |
-| 8 | wisp-name | Crystal Ball | Quả Cầu Pha Lê | worklist.json |
-
-## mechanics (27)
+| 1 | topic-title | Meta statistics metrics | |  |
 
 ### Đã có sẵn — cần kiểm tra lại (27)
 
@@ -935,185 +1156,225 @@ Chạy lại `node scripts/extract-translation-tasks.mjs` để cập nhật dan
 | 8 | set-name | Enchanted Wilds | Hoang Dã Huyền Bí | worklist.json |
 | 9 | topic-title | Set 18 overview | Tổng Quan Mùa 18 | worklist.json |
 | 10 | topic-title | Wisps | Linh Hồn Lấp Lánh | worklist.json |
-| 11 | topic-title | Blossom | Hoa Linh | tft.json |
-| 12 | topic-title | Riftbeast | Quái Rừng | tft.json |
-| 13 | topic-title | Coven | Tiên Hắc Ám | tft.json |
-| 14 | topic-title | Elderwood | Thần Rừng | tft.json |
-| 15 | topic-title | Sprykin | Tinh Nghịch | tft.json |
-| 16 | topic-title | Fae | Tiên Linh | tft.json |
-| 17 | topic-title | Primal | Nguyên Sinh | tft.json |
-| 18 | topic-title | Avatar | Thế Thần | tft.json |
-| 19 | topic-title | Solar | Mặt Trời | tft.json |
-| 20 | topic-title | Eclipse | Thiên Thực | tft.json |
-| 21 | topic-title | Greenfather | Thụ Thần | tft.json |
-| 22 | topic-title | Blackthorn | Gai Đen | tft.json |
-| 23 | topic-title | Inferno | Hỏa Ngục | tft.json |
-| 24 | topic-title | Lunar | Mặt Trăng | tft.json |
+| 11 | topic-title | Blossom | Hoa Linh | worklist.json |
+| 12 | topic-title | Riftbeast | Quái Rừng | worklist.json |
+| 13 | topic-title | Coven | Tiên Hắc Ám | worklist.json |
+| 14 | topic-title | Elderwood | Thần Rừng | worklist.json |
+| 15 | topic-title | Sprykin | Tinh Nghịch | worklist.json |
+| 16 | topic-title | Fae | Tiên Linh | worklist.json |
+| 17 | topic-title | Primal | Nguyên Sinh | worklist.json |
+| 18 | topic-title | Avatar | Thế Thần | worklist.json |
+| 19 | topic-title | Solar | Mặt Trời | worklist.json |
+| 20 | topic-title | Eclipse | Thiên Thực | worklist.json |
+| 21 | topic-title | Greenfather | Thụ Thần | worklist.json |
+| 22 | topic-title | Blackthorn | Gai Đen | worklist.json |
+| 23 | topic-title | Inferno | Hỏa Ngục | worklist.json |
+| 24 | topic-title | Lunar | Mặt Trăng | worklist.json |
 | 25 | topic-title | Bounty Seeker and Apex Predator | Kẻ Săn Tiền Thưởng và Thú Săn Đỉnh Cao | worklist.json |
 | 26 | topic-title | Set 18 economy | Kinh Tế Mùa 18 | worklist.json |
 | 27 | topic-title | Set 18 leveling | Lên Cấp Trong Mùa 18 | worklist.json |
 
 ## tft (1)
 
-### Đã có sẵn — cần kiểm tra lại (1)
+### Cần dịch (1)
+
+| # | Loại | EN | VI | Xuất hiện |
+|---|---|---|---|---|
+| 1 | set-name | Set19 | |  |
+
+## comps (190)
+
+### Đã có sẵn — cần kiểm tra lại (190)
 
 | # | Loại | EN | VI (từ nguồn sẵn có) | Nguồn |
 |---|---|---|---|---|
-| 1 | set-name | Set10 | Mùa 10 | worklist.json |
-
-## ui (1)
-
-### Đã có sẵn — cần kiểm tra lại (1)
-
-| # | Loại | EN | VI (từ nguồn sẵn có) | Nguồn |
-|---|---|---|---|---|
-| 1 | message | Loot tables and drop rates from tftflow.com (Set 18). We mirror the numbers; the game stays the source of truth. | Bảng chiến lợi phẩm và tỉ lệ rơi được lấy từ tftflow.com (Mùa 18). Chúng tôi hiển thị lại các số liệu này; dữ liệu trong trò chơi vẫn là nguồn chính xác nhất. | worklist.json |
-
-## comps (142)
-
-### Đã có sẵn — cần kiểm tra lại (142)
-
-| # | Loại | EN | VI (từ nguồn sẵn có) | Nguồn |
-|---|---|---|---|---|
-| 1 | comp-tips | Morgana holds utility items. You can tank either Sentinel or Sett. Best emblem = Invoker on Ahri. Late game cap with Ashe + Alune over Karma. | Morgana cầm trang bị hỗ trợ. Có thể dùng Sentinel hoặc Sett làm chống chịu. Ấn tốt nhất: Invoker cho Ahri. Cuối trận, nâng trần đội hình bằng Ashe + Alune thay Karma. | worklist.json |
-| 2 | comp-stage | Look for 3 Blossom early and play for win streak. Karma can hold items for Ahri. Itemize Yorick or any other 2* tank. | Tìm 3 Blossom từ sớm và hướng đến chuỗi thắng. Karma có thể cầm trang bị hộ Ahri. Trang bị cho Yorick hoặc bất kỳ tướng chống chịu 2 sao nào. | worklist.json |
-| 3 | comp-stage | Flex in more Blossom or Spellweavers as you get them. You can tank all kinds of frontline: Juggernauts, Defenders, or Vanguards. | Bổ sung thêm Blossom hoặc Spellweaver khi tìm được. Có thể dùng nhiều kiểu hàng trước: Juggernaut, Defender hoặc Vanguard. | worklist.json |
-| 4 | comp-stage | Level and roll for Ahri, Morgana, and the frontline. Once stable, go level 9 for Lux. | Lên cấp và roll tìm Ahri, Morgana cùng các tướng hàng trước. Khi đội hình ổn định, lên cấp 9 để tìm Lux. | worklist.json |
-| 5 | comp-tips | Play when you hit Zyra 2 on your Ahri rolldown instead of Morgana. Play 5 blossom on level 8 with Karma+1 then try to go 9 for the 5 costs, itemize alune 2 lategame. | Chơi biến thể này nếu trong lúc roll tìm Ahri, bạn nâng Zyra lên 2 sao thay vì Morgana. Ở cấp 8, chơi 5 Blossom cùng Karma + 1 tướng; sau đó cố lên cấp 9 tìm tướng 5 vàng và trang bị cho Alune 2 sao ở cuối trận. | worklist.json |
-| 6 | comp-stage | Flex in more Spellweavers + frontline as you get them. You can tank all kinds of frontline: Juggernauts, Defenders, or Vanguards. | Bổ sung Spellweaver và tướng hàng trước khi tìm được. Có thể dùng nhiều kiểu hàng trước: Juggernaut, Defender hoặc Vanguard. | worklist.json |
-| 7 | comp-stage | Level and roll for Ahri, Zyra, and the 4 Spellweavers. Play Cassio or LeBlanc until you find Alune. | Lên cấp và roll tìm Ahri, Zyra cùng 4 Spellweaver. Dùng Cassio hoặc LeBlanc cho đến khi tìm được Alune. | worklist.json |
-| 8 | comp-tips | Cap the board with a Lux over Morgana for end game. Lunar Lux is best but play whatever Lux you are likely to 2* first. Carry / tank 4 cost units until you get to the end game. Always focus on unit quality over exact board units. | Cuối trận, thay Morgana bằng Lux để nâng trần đội hình. Lux Lunar là tốt nhất, nhưng hãy dùng Lux nào bạn có khả năng nâng lên 2 sao trước. Dùng tướng 4 vàng làm chủ lực/chống chịu cho đến cuối trận. Luôn ưu tiên chất lượng tướng hơn việc phải giữ chính xác từng tướng trong đội hình mẫu. | worklist.json |
-| 9 | comp-stage | Slam items aggressively and play for full win streak with AP items. Ideal opener will be Blossom featuring Karma / Spellweavers. | Ghép trang bị mạnh tay và hướng đến chuỗi thắng hoàn hảo với trang bị AP. Khởi đầu lý tưởng là Blossom, kết hợp Karma/Spellweaver. | worklist.json |
-| 10 | comp-stage | Continue prioritize win streaking. If you have an econ augment, you can go Fast 7 (before 3-3) to maintain win streak if needed. | Tiếp tục ưu tiên giữ chuỗi thắng. Nếu có Nâng Cấp kinh tế, có thể Fast 7 (trước 3-3) để duy trì chuỗi thắng khi cần. | worklist.json |
-| 11 | comp-stage | You can start losing rounds while focusing on econ. Fast 9 by the beginning of Stage 5 and look for your 5 costs. You want around 70g+ minimum for the rolldown. | Có thể chấp nhận thua vài vòng để tập trung tích lũy kinh tế. Fast 9 vào đầu Giai đoạn 5 và tìm các tướng 5 vàng. Khi roll xuống, nên có ít nhất khoảng 70 vàng. | worklist.json |
-| 12 | comp-tips | Comp to play with AD items and an elderwood emblem. If you hit elderwood lux with emblem you can drop Lillia for 9 Elderwood. | Đội hình phù hợp với trang bị AD và Ấn Elderwood. Nếu tìm được Lux Elderwood cùng Ấn, có thể bỏ Lillia để chơi 9 Elderwood. | worklist.json |
-| 13 | comp-stage | Open with a strong win streak AD tempo around Rapidfires. BIS is somewhat fake in this comp so slam aggressively to win. | Khởi đầu bằng đội hình AD mạnh, hướng đến chuỗi thắng với Rapidfire. Trang bị chuẩn đôi khi không quá quan trọng với đội hình này, vì vậy hãy ghép trang bị sớm để thắng. | worklist.json |
-| 14 | comp-stage | Comp can use many items so take item augment if you don't have one yet. Mama Beak can be a strong carry here if you have Riftbeasts online. | Đội hình dùng được nhiều loại trang bị, nên hãy chọn Nâng Cấp trang bị nếu chưa có. Mama Beak có thể làm chủ lực mạnh khi bạn kích hoạt Riftbeast. | worklist.json |
-| 15 | comp-stage | Level to 8 and roll for Aphelios and Ezreal, you should be stable with 7 elderwood and one of these 2 starred. Go 9 when stable for Gnar+Lux. | Lên cấp 8 và roll tìm Aphelios cùng Ezreal. Với 7 Elderwood và một trong hai tướng đạt 2 sao, đội hình sẽ ổn định. Khi ổn định, lên cấp 9 để thêm Gnar + Lux. | worklist.json |
-| 16 | comp-tips | Position Nidalee on weak side to get a quick kill then jump backline. Amumu or Sentinel 2 can be your main tank (you're often contested so prioritize whichever gets upgraded). Kogmaw Provides Free Shred + Sunder. | Đặt Nidalee ở phía yếu để nhanh chóng hạ một mục tiêu rồi nhảy vào hàng sau. Amumu hoặc Sentinel 2 sao có thể làm chống chịu chính; thường bị tranh bài nên ưu tiên tướng nào được nâng cấp trước. Kog'Maw cung cấp miễn phí Shred + Sunder. | worklist.json |
-| 17 | comp-stage | Level to 8 and roll heavily for Aphelios and the 4 costs. Only push for 9 once you have almost all your 4 costs upgraded. | Lên cấp 8 và roll mạnh để tìm Aphelios cùng các tướng 4 vàng. Chỉ lên cấp 9 khi gần như tất cả tướng 4 vàng đã được nâng cấp. | worklist.json |
-| 18 | comp-tips | Only strong with +1 Rapidfire, play another version if you have it. Don't need much attack speed with 5 rapidfire. | Đội hình chỉ mạnh khi có +1 Rapidfire; nếu có thì hãy chơi biến thể khác. Với 5 Rapidfire, bạn không cần quá nhiều tốc độ đánh. | worklist.json |
-| 19 | comp-stage | Open with a strong win streak AD tempo around Rapidfires. All ad items are good slams besides rageblade. | Khởi đầu bằng đội hình AD mạnh, hướng đến chuỗi thắng với Rapidfire. Hầu hết trang bị AD đều có thể ghép sớm, ngoại trừ Cuồng Đao Guinsoo. | worklist.json |
-| 20 | comp-tips | Core units are Aphelios + Diana + Sentinel + Mama Beak. Red Buff is BIS Aphelios but you can also play Rageblade build. Play Scuttlecrab + Rakan over Brambleback if no melee items. Can duo carry Zyra or Morgana if extra AP items. | Các tướng cốt lõi là Aphelios + Diana + Sentinel + Mama Beak. Bùa Đỏ là trang bị chuẩn nhất cho Aphelios, nhưng cũng có thể chơi Cuồng Đao. Nếu không có trang bị cận chiến, dùng Scuttlecrab + Rakan thay Brambleback. Nếu dư trang bị AP, Zyra hoặc Morgana có thể làm chủ lực phụ. | worklist.json |
-| 21 | comp-tips | Consider this as a flex option for a Sivir board if you were playing around Juggernauts in the midgame already. If you get Juggernaut emblem, you can play 6 Juggernauts. Can also play other 5 cost AD carries like Dragon and Draven. Take turtle primal buff. | Cân nhắc đội hình này như lựa chọn linh hoạt cho Sivir nếu bạn đã chơi xoay quanh Juggernaut ở giữa trận. Nếu có Ấn Juggernaut, có thể chơi 6 Juggernaut. Cũng có thể dùng chủ lực AD 5 vàng khác như Dragon hoặc Draven. Chọn hiệu ứng Primal Turtle. | worklist.json |
-| 22 | comp-stage | Open with a strong AD opener, preferably around Yunara. Slam generic AD items and Tank items for a win streak. | Khởi đầu bằng đội hình AD mạnh, tốt nhất xoay quanh Yunara. Ghép sớm các trang bị AD phổ thông và trang bị chống chịu để giữ chuỗi thắng. | worklist.json |
-| 23 | comp-stage | Level up for more juggernauts and executioners to pair with our blossom opener. | Lên cấp để bổ sung Juggernaut và Executioner, kết hợp với đội hình Blossom đầu trận. | worklist.json |
-| 24 | comp-stage | Level and roll for 6 juggernauts +Sivir. Once stable, go 9 and look for Ashe and transition your board to 5 costs. | Lên cấp và roll tìm 6 Juggernaut + Sivir. Khi đội hình ổn định, lên cấp 9 tìm Ashe và chuyển sang đội hình tướng 5 vàng. | worklist.json |
-| 25 | comp-tips | This comp requires lots of rods so take item augments early. Blackthorn sacrifice hex scales off gold value: 3* Teemo > 2* AP 4 cost that isn't holding items > 2* Teemo > 2* Veigar. Blackthorn Lux is a very strong win condition worth playing. | Đội hình này cần nhiều Gậy Quá Khổ, nên hãy chọn Nâng Cấp trang bị sớm. Giá trị ô hiến tế Blackthorn phụ thuộc giá trị vàng: Teemo 3 sao > tướng AP 4 vàng 2 sao chưa cầm trang bị > Teemo 2 sao > Veigar 2 sao. Lux Blackthorn là điều kiện thắng cuối trận rất mạnh. | worklist.json |
-| 26 | comp-stage | Try to angle this comp with early Azir ideally with Blossom opener for better charms. Take rods off carousel whenever possible. | Cố gắng triển khai đội hình này khi có Azir sớm, lý tưởng nhất là khởi đầu bằng Blossom để nhận bùa tốt hơn. Lấy Gậy Quá Khổ ở vòng đi chợ bất cứ khi nào có thể. | worklist.json |
-| 27 | comp-stage | If you have a few crucial pairs on level 6, you can consider rolling slightly on 6 to get charms / upgrade units. Econ up to 7 otherwise. | Nếu ở cấp 6 bạn có vài cặp tướng quan trọng, có thể roll nhẹ để tìm bùa hoặc nâng cấp tướng. Nếu không, tích lũy kinh tế để lên cấp 7. | worklist.json |
-| 28 | comp-stage | Make sure you have 2* Azir, Rammus 4-1, then slowroll above 50 for 3 stars. Once you finish, level for more Summoner / Executioner. | Đảm bảo có Azir 2 sao và Rammus trước vòng 4-1, sau đó slow roll trên 50 vàng để tìm tướng 3 sao. Khi hoàn thành, lên cấp để bổ sung Summoner/Executioner. | worklist.json |
-| 29 | comp-tips | Kha'Zix only needs to get Executioner in this line before you start sacrificing him to the Blackthorn hex. That is part of what makes this line unique: Because it plays around Azir carry with a non-Blackthorn tank, you can sacrifice an AP unit instead of tank unit. This means you can play this line even if you do not have early Kha'Zix copies. Most people do not reroll Kha'Zix unless they have him in Stage 2, so make sure to scout early to ensure you are uncontested. At 3 stars, sacrificing Kha'Zix provides Azir over 40% damage amp and 6 mana per second so focus on giving Azir Gunblade, AP items, and Attack Speed. Striker's is an acceptable damage amp item because it gives crit. Sacrificing Kha'Zix also means you don't technically need Rageblade. It's still a good item when paired with Rabadon's or Archangel, but because Azir has an additional 6 mana per second he will still cast often and his cast gives him 150% Attack Speed. This means ideally every Azir build has Gunblade + Rabadon's or Archangel, but the 3rd item is relatively flexible. Void Staff is ideal because it is a great Azir item before you can get 3 full proper items on him. If you have to build Ionic Spark instead, try to get into a place where it goes onto Sett instead of Vi (always aim to have 3 "real" tank items on Vi). It's better to play Void on Azir than Spark on Vi Since Zyra is the best holder of utility and secondary carry items, it's possible that it's better to play Zyra over Sett on level 7. Be flexible based on your items and frontline needs. | Kha'Zix chỉ cần kích hoạt Executioner trước khi hiến tế hắn cho ô Blackthorn. Điểm độc đáo là đội hình dùng Azir làm chủ lực và một tướng chống chịu không phải Blackthorn, nên có thể hiến tế tướng AP thay vì chống chịu. Vẫn chơi được khi đầu trận chưa có Kha'Zix; đa số người chơi chỉ reroll hắn nếu đã có từ Giai đoạn 2, vì vậy hãy do thám sớm để tránh bị tranh bài. Kha'Zix 3 sao khi hiến tế giúp Azir nhận hơn 40% khuếch đại sát thương và 6 năng lượng/giây; ưu tiên Huyết Kiếm Công Nghệ, trang bị AP và tốc độ đánh cho Azir. Striker's dùng được nhờ chí mạng. Khi hiến tế Kha'Zix, Azir không bắt buộc cần Cuồng Đao; trang bị này vẫn tốt cùng Mũ Phù Thủy hoặc Quyền Trượng Thiên Thần, vì Azir có thêm 6 năng lượng/giây và kỹ năng tăng 150% tốc độ đánh. Lý tưởng là Huyết Kiếm Công Nghệ + Mũ Phù Thủy hoặc Quyền Trượng Thiên Thần; món thứ ba linh hoạt. Trượng Hư Vô là lựa chọn tốt trước khi có đủ 3 trang bị hoàn chỉnh. Nếu phải ghép Tia Sét Ionic, cố gắng cho Sett cầm thay vì Vi; Vi nên có 3 trang bị chống chịu thực thụ. Tốt hơn là cho Azir cầm Trượng Hư Vô thay vì Vi cầm Tia Sét. Vì Zyra cầm trang bị hỗ trợ và trang bị chủ lực phụ tốt nhất, Zyra có thể tốt hơn Sett ở cấp 7. Hãy linh hoạt theo trang bị và nhu cầu hàng trước. | worklist.json |
-| 30 | comp-stage | Level to 4 if strong. | Lên cấp 4 nếu đội hình đang mạnh. | worklist.json |
-| 31 | comp-stage | Level to 5, unless on 3 loss streak. | Lên cấp 5, trừ khi bạn đang có chuỗi thua 3 vòng. | worklist.json |
-| 32 | comp-stage | Level to 6, unless it places you below 30g. | Lên cấp 6, trừ khi việc đó khiến bạn còn dưới 30 vàng. | worklist.json |
-| 33 | comp-tips | This line has had terrible performance on a whole, but looks decent if you are able to get Kha'Zix to 3 traits. The bigger issue with the line might just be Azir not doing enough. | Nhìn chung, lối chơi này có thành tích rất kém, nhưng có vẻ ổn nếu Kha'Zix kích hoạt được 3 tộc/hệ. Vấn đề lớn hơn có thể là Azir chưa gây đủ sát thương. | worklist.json |
-| 34 | comp-tips | The main board is 5 Blossom + Juggernaut + Brawler + 2 Flex Slots. Vi + Sivir + Zyra is common, but can also play Maokai over Vi and Zyra can be replaced with Ivern or Lux. Sivir is not as important if not playing around Vi. This comp is flexible on Emblems thanks to the flexible unit slots. Blossom Emblem is strong because it allows you to play 7 Blossom on 8 consistently even without Ahri. The extra gold from 7 Blossom helps you hit the full board and go 9. 5 Blossom boards tend to cap higher than 7 Blossom boards since the primary benefit of 7 Blossom is the extra gold. Play 7 Blossom as long as possible, then look to move out of 7 Blossom late game once you need to stabilize. Position Ahri on the same side as the opponent's carry. Much of the strength of this comp comes from the fact that Ahri can kill the opponent's backline before their tank. Ahri's ability to kill the backline is part of why having perfect items on her and 2 starring her as soon as possible are important. It helps give her enough damage to ensure she can kill the backline rather than leave them barely alive. Part of why Executioner Emblem is so good for this line is because it helps Ahri meet the threshold killing backline by giving her an execute AND it enables playing Kennen which also helps kill the backline. | Đội hình chính gồm 5 Blossom + Juggernaut + Brawler + 2 vị trí linh hoạt. Vi + Sivir + Zyra là lựa chọn phổ biến; cũng có thể dùng Maokai thay Vi và thay Zyra bằng Ivern hoặc Lux. Sivir ít quan trọng hơn nếu không xoay quanh Vi. Đội hình linh hoạt về Ấn nhờ các vị trí thay đổi được. Ấn Blossom mạnh vì cho phép chơi ổn định 7 Blossom ở cấp 8 ngay cả khi chưa có Ahri; vàng cộng thêm giúp hoàn thiện đội hình và lên cấp 9. Đội hình 5 Blossom thường có trần sức mạnh cao hơn 7 Blossom vì lợi ích chính của 7 Blossom là vàng. Hãy giữ 7 Blossom lâu nhất có thể, rồi chuyển khỏi mốc này khi cần ổn định cuối trận. Đặt Ahri cùng phía với chủ lực đối thủ để cô hạ hàng sau trước tướng chống chịu. Trang bị chuẩn và nâng Ahri lên 2 sao sớm giúp cô đủ sát thương kết liễu hàng sau. Ấn Executioner rất mạnh vì giúp Ahri đạt ngưỡng kết liễu và cho phép dùng Kennen, người cũng hỗ trợ hạ hàng sau. | worklist.json |
-| 35 | comp-stage | Level to 4 if you have upgrades and a good item to place on one of those upgrades. | Lên cấp 4 nếu bạn đã nâng cấp được tướng và có trang bị tốt để ghép cho một trong số đó. | worklist.json |
-| 36 | comp-stage | Level to 6 if on 4+ win streak (scout to see if necessary in high elo) or can stay above 40g. | Lên cấp 6 nếu đang có chuỗi thắng từ 4 vòng trở lên (ở rank cao, hãy do thám để xem có thực sự cần thiết không) hoặc nếu vẫn giữ được trên 40 vàng. | worklist.json |
-| 37 | comp-tips | Can also tank Sejuani 3. Tank whoever you can hit first. Can also play 4 Vanguard version with Elise. Sivir takes leftover utility / AD items (red buff highly impractical so oftentimes you play Morello). Take Turtle Primal buff. +1 or 2 tiers with radiant items (especially radiant Guinsoo). | Có thể dùng Sejuani 3 sao làm chống chịu. Hãy trang bị cho tướng nào bạn tìm được trước. Cũng có thể chơi biến thể 4 Vanguard với Elise. Sivir cầm trang bị hỗ trợ/AD dư (Bùa Đỏ khó ghép nên thường dùng Morello). Chọn Primal Turtle. Trang bị Ánh Sáng giúp đội hình mạnh hơn 1–2 bậc, đặc biệt là Cuồng Đao Guinsoo Ánh Sáng. | worklist.json |
-| 38 | comp-stage | Slam Rageblade and bow items on Caitlyn for a winstreak. BIS Caitlyn is often hard to get so you can also slam items like Gunblade or Giant Slayer. | Ghép Cuồng Đao và các trang bị Cung cho Caitlyn để giữ chuỗi thắng. Khó có đủ trang bị chuẩn cho Caitlyn, nên cũng có thể ghép sớm Huyết Kiếm Công Nghệ hoặc Diệt Khổng Lồ. | worklist.json |
-| 39 | comp-stage | Level to 6 and roll for 4 Juggernaut + 2 Hunter. Ideally upgrade Caitlyn 2 and 2 cost Juggernaut then econ up -> slow roll above 50g for 3* units. | Lên cấp 6 và roll tìm 4 Juggernaut + 2 Hunter. Lý tưởng là nâng Caitlyn 2 sao và tướng Juggernaut 2 vàng lên 2 sao, sau đó tích lũy và slow roll trên 50 vàng để tìm tướng 3 sao. | worklist.json |
-| 40 | comp-stage | Finish your 3* ideally by mid Stage 4. Level for more Hunters. Take Turtle Primal unless you are super high rolling and can take items. | Cố gắng hoàn thành các tướng 3 sao vào giữa Giai đoạn 4. Lên cấp để bổ sung Hunter. Chọn Primal Turtle, trừ khi bạn đang high roll mạnh và có thể chọn trang bị. | worklist.json |
-| 41 | comp-tips | Akali can be AD or AP (Flex IE/JG) Itemize Tank + 3star melee first -> 2nd melee -> Varus items. Only go for Kayle and Sej 3 with lots of money. Can  Swap out Ornn for Yorick/Rakan. | Akali có thể chơi AD hoặc AP (linh hoạt giữa Vô Cực Kiếm/Găng Bảo Thạch). Ưu tiên trang bị cho tướng chống chịu và tướng cận chiến 3 sao trước, rồi chủ lực cận chiến thứ hai, cuối cùng mới đến Varus. Chỉ nhắm Kayle và Sejuani 3 sao khi có nhiều vàng. Có thể thay Ornn bằng Yorick/Rakan. | worklist.json |
-| 42 | comp-stage | Look to play with lots of early copies of 1 cost + good reroll augment. | Cố gắng chơi khi đầu trận có nhiều bản sao tướng 1 vàng và Nâng Cấp reroll tốt. | worklist.json |
-| 43 | comp-stage | Roll to 30 on 3-1 level 4 for extra 1 cost copies. Then slow roll on 5 until you have 5 3 stars for solar bonus. | Ở cấp 4 vòng 3-1, roll xuống 30 vàng để tìm thêm bản sao tướng 1 vàng. Sau đó slow roll ở cấp 5 đến khi có 5 tướng 3 sao để nhận thưởng Solar. | worklist.json |
-| 44 | comp-stage | Make sure you keep your econ high because you need to be level 7 to fit solar on this board. Try to be Level to 7 somewhere on stage 4. | Giữ kinh tế cao vì cần lên cấp 7 để thêm Solar vào đội hình. Cố gắng lên cấp 7 trong Giai đoạn 4. | worklist.json |
-| 45 | comp-tips | Very BIS dependent. Can play from Coven Cashout. Can also play for Ornn 3 to potentially farm Artifacts. Always play 6 Defender. Duo carry on 8 is any 4 or 5 cost AP carry. Titans on fiddle because we have no other use for bow. | Đội hình phụ thuộc nhiều vào trang bị chuẩn. Có thể triển khai từ phần thưởng Coven. Cũng có thể nhắm Ornn 3 sao để tích lũy Trang Bị Ánh Sáng. Luôn chơi 6 Defender. Ở cấp 8, dùng bất kỳ chủ lực AP 4 hoặc 5 vàng làm chủ lực phụ. Cho Fiddlesticks cầm Quyền Năng Khổng Lồ vì không có tướng nào khác cần Cung. | worklist.json |
-| 46 | comp-stage | Open with a strong AP opener, preferably around Invokers. Karma is an example shown but you can also play Invokers or Coven lose streak. | Khởi đầu bằng đội hình AP mạnh, tốt nhất xoay quanh Invoker. Ví dụ minh họa dùng Karma, nhưng cũng có thể chơi Invoker hoặc chuỗi thua với Coven. | worklist.json |
-| 47 | comp-stage | If lose streaking with Coven, try to kill some units each fight to preserve HP. If win streaking, push standard winstreak tempo (6 @ 3-2, 7 @ 3-5) and save econ. | Nếu giữ chuỗi thua với Coven, hãy cố hạ vài đơn vị mỗi trận để giữ máu. Nếu giữ chuỗi thắng, đẩy cấp theo nhịp thông thường (cấp 6 ở 3-2, cấp 7 ở 3-5) rồi tích lũy kinh tế. | worklist.json |
-| 48 | comp-stage | Cash out / roll on level 7 for Cassio 2 / Fiddle 2. Then econ up and slow roll above 50g for 3* units. Then level to 8 for a duo carry. | Thu hoạch/roll ở cấp 7 để tìm Cassio 2 sao và Fiddlesticks 2 sao. Sau đó tích lũy và slow roll trên 50 vàng để tìm tướng 3 sao, rồi lên cấp 8 bổ sung chủ lực phụ. | worklist.json |
-| 49 | comp-tips | Alpha Mark the Elder Dragon. Strong with any augment that gives you +1 team size so you can fit in another carry. | Gắn Alpha Mark lên Elder Dragon. Đội hình mạnh với bất kỳ Nâng Cấp nào tăng quy mô đội hình thêm 1 tướng, giúp bạn thêm một chủ lực. | worklist.json |
-| 50 | comp-stage | Slam items aggressively and play for full win streak with Riftbeast items. Ideal opener will be Riftbeasts featuring Cinderling / Gromp / Mama Beak carry. | Ghép trang bị mạnh tay và hướng đến chuỗi thắng hoàn hảo với trang bị Riftbeast. Khởi đầu lý tưởng là Riftbeast, dùng Cinderling/Gromp/Mama Beak làm chủ lực. | worklist.json |
-| 51 | comp-tips | Only play from early win streak and lots of gold. Because you are aiming for scaling 5 costs, aim to level 9 around end of Stage 4 / beginning of Stage 5. Best Draven quests are dealing damage for gold, but avoid the 10k damage in 1 round because you can get trapped. | Chỉ chơi khi có chuỗi thắng đầu trận và nhiều vàng. Vì mục tiêu là các tướng 5 vàng tăng tiến sức mạnh, hãy nhắm cấp 9 vào cuối Giai đoạn 4 hoặc đầu Giai đoạn 5. Nhiệm vụ Draven tốt nhất là gây sát thương để kiếm vàng; tránh nhiệm vụ gây 10.000 sát thương trong một vòng vì có thể khiến bạn bị mắc kẹt. | worklist.json |
-| 52 | comp-stage | Slam items aggressively and play for full win streak with Draven items. Ideal opener will be some kind of resource engine like Rengar or Blossom. | Ghép trang bị mạnh tay và hướng đến chuỗi thắng hoàn hảo với trang bị Draven. Khởi đầu lý tưởng là một nguồn tạo tài nguyên như Rengar hoặc Blossom. | worklist.json |
-| 53 | comp-stage | You can start losing rounds while focusing on econ. Fast 9 end of Stage 4 and look for the scaling 5 costs like Draven, Maokai, and Ivern. | Có thể bắt đầu thua vài vòng để tập trung kinh tế. Fast 9 vào cuối Giai đoạn 4 và tìm các tướng 5 vàng tăng tiến sức mạnh như Draven, Maokai và Ivern. | worklist.json |
-| 54 | comp-tips | Alpha Mark the Elder Dragon. Your duo carry with Elder Dragon is ideally Draven but its highly flexible. Can replace for Lux, Alune, Soraka for AP options. | Gắn Alpha Mark lên Elder Dragon. Chủ lực phụ lý tưởng cùng Elder Dragon là Draven, nhưng rất linh hoạt; có thể thay bằng Lux, Alune hoặc Soraka nếu cần AP. | worklist.json |
-| 55 | comp-tips | New line in Patch 18.4. Primarily played as reroll, although theoretically pushing levels might be possible in some games. Lunar Emblem is key for making this line consistent with reroll. Without it, you can't activate 3 Lunar without hitting Alune or Lunar Lux. Stats imply that playing around 5 3-stars is not necessary like most Solar comps do. While you can roll for 3-star Varus (and Lunar Emblem him since he uses Mana Regen unlike Kayle), Alune looks better on the end game board if you can find her (which you might if playing 3 Inferno before) For fast 8 Eclipse, just push levels for higher Lux or Alune odds (play 3 Inferno until you hit). In this case, you'd play around Aphelios solo carry with as many tanks as possible. Generally not very popular. | Lối chơi mới ở bản 18.4. Chủ yếu là reroll, dù trong một số trận có thể đẩy cấp. Ấn Lunar rất quan trọng để reroll ổn định; nếu không có Ấn, bạn không thể kích hoạt 3 Lunar nếu chưa tìm được Alune hoặc Lux Lunar. Số liệu cho thấy không cần nhất thiết chơi quanh 5 tướng 3 sao như nhiều đội hình Solar. Có thể roll Varus 3 sao và gắn Ấn Lunar cho hắn vì hắn dùng hồi năng lượng, không như Kayle; tuy nhiên, Alune có vẻ tốt hơn ở cuối trận nếu tìm được, có thể sau khi chơi 3 Inferno. Với Eclipse Fast 8, hãy đẩy cấp để tăng cơ hội tìm Lux/Alune (chơi 3 Inferno cho đến khi tìm được), rồi xoay quanh Aphelios làm chủ lực đơn cùng càng nhiều tướng chống chịu càng tốt. Đội hình này nhìn chung không phổ biến. | worklist.json |
-| 56 | comp-stage | Level to 6. Roll until stable. "Stable" changes depending on rank, items, augments, composition, and patch, but generally it involves 2-starring your desired 2-cost carry and a tank with items. Major divergence between elos: The lower your elo, the less upgrades you need to be "stable" and thus lower elo players should generally roll less than high elo players on 3-2. | Lên cấp 6 rồi roll đến khi đội hình đủ ổn định. Khái niệm “ổn định” còn tùy bậc xếp hạng, trang bị, Nâng Cấp, đội hình và bản cập nhật; thông thường, bạn cần chủ lực 2 vàng dự định chơi lên 2 sao cùng một tướng chống chịu đã có trang bị. Điểm khác biệt lớn giữa các mức rank: rank càng thấp thì càng cần ít nâng cấp để ổn định, vì vậy người chơi rank thấp thường nên roll ít hơn người chơi rank cao ở vòng 3-2. | worklist.json |
-| 57 | comp-tips | Xayah does not need Rageblade, so prioritize Rageblade on Kayle over Xayah. The comp is inflexible up to Level 7 so Emblems do not change the way you play the comp. The Level 8 slot is flexible though so any Emblem you can flex the Level 8 slot around it. Example: Fae Emblem = Lillia on 8. The Cursed Crown board is a level 6 board, not Level 8. Roll on Level 5 and 6 and try to hit 8 different 3-stars to activate the final trait breakpoint for Solar which upgrades your units to 4 star throughout combat. | Xayah không cần Cuồng Đao Guinsoo, nên hãy ưu tiên trang bị này cho Kayle. Đội hình khá cố định đến cấp 7 nên Ấn không làm thay đổi cách chơi; vị trí cấp 8 linh hoạt theo Ấn (ví dụ có Ấn Fae thì dùng Lillia ở cấp 8). Đội hình Cursed Crown là đội hình cấp 6, không phải cấp 8. Roll ở cấp 5–6 để tìm 8 tướng 3 sao khác nhau, kích hoạt mốc Solar cuối cùng giúp các đơn vị đạt 4 sao trong giao tranh. | worklist.json |
-| 58 | comp-stage | Do not spend gold on leveling this stage. If you have 2-stars and a good item, you can consider playing to win some rounds. Otherwise lose streak is common for stage 2. | Đừng dùng vàng để lên cấp ở giai đoạn này. Nếu đã có tướng 2 sao và trang bị tốt, bạn có thể cân nhắc đánh để thắng vài vòng. Nếu không, chuỗi thua là điều thường gặp ở Giai đoạn 2. | worklist.json |
-| 59 | comp-stage | Unlike 1-cost reroll, stay above 50g for entirety of stage 3. Slow roll to ~52g for the remainder of the stage, buying all necessary 1-costs and 2-costs. | Khác với chiến thuật roll tướng 1 vàng, hãy giữ trên 50 vàng trong toàn bộ Giai đoạn 3. Slow roll quanh mốc 52 vàng trong phần còn lại của giai đoạn, đồng thời mua tất cả tướng 1 vàng và 2 vàng cần thiết. | worklist.json |
-| 60 | comp-stage | If you haven't hit your 3-stars yet, you must roll until you hit them. Level to 6 after hitting. You should be close to having a 2-cost 3-star unit as well. In some cases, you can level to 6 before hitting all 1-costs if you have many copies of your 1-costs, but not many of your 2-cost. | Nếu chưa có các tướng 3 sao, hãy tiếp tục roll cho đến khi đạt được rồi lên cấp 6. Lúc này bạn cũng nên tiến gần đến việc có một tướng 2 vàng 3 sao. Trong một số trường hợp, bạn có thể lên cấp 6 trước khi hoàn tất toàn bộ tướng 1 vàng nếu đã có nhiều bản sao tướng 1 vàng nhưng còn ít bản sao tướng 2 vàng. | worklist.json |
-| 61 | comp-tips | Play with Dark Ritual augment to convert cash out -> AP. Ideally ply for a 250+ cashout for AP first, then take 40s if you need for more stacking. 2x Morgana 2* with items on both is the best way to cap your board. | Chơi với Nâng Cấp Dark Ritual để chuyển phần thưởng thu hoạch thành AP. Lý tưởng nhất là nhắm mốc thu hoạch 250+ để lấy AP trước, sau đó mới lấy các mốc 40 nếu cần tích lũy thêm. Đội hình cuối mạnh nhất thường có hai Morgana 2 sao, cả hai đều được trang bị. | worklist.json |
-| 62 | comp-stage | Ideally open with Coven and start gathering Essence. It is actually better to win early than lose for stacks so don't overly force lose streak. | Lý tưởng là khởi đầu bằng Coven và bắt đầu tích lũy Tinh Túy. Thực tế, thắng sớm tốt hơn thua vì giúp tích lũy, nên đừng cố ép chuỗi thua. | worklist.json |
-| 63 | comp-stage | Level to 6 and roll for a Elise 2, Covens, and Vanguards. Give Cassio or Diana leftover AP. Cash out Coven and convert to AP with at least 2-3 lives (25-30 hp). | Lên cấp 6 và roll tìm Elise 2 sao, các tướng Coven và Vanguard. Cho Cassio hoặc Diana cầm trang bị AP dư. Thu hoạch Coven và chuyển thành AP khi còn ít nhất 2–3 mạng (25–30 máu). | worklist.json |
-| 64 | comp-stage | Finish Elise 3 / Cassio 3 then level for more Vanguards or Lunar. Play 2 Morganas with items if you have extra. | Hoàn thành Elise 3 sao/Cassio 3 sao, sau đó lên cấp để bổ sung Vanguard hoặc Lunar. Nếu dư trang bị, dùng hai Morgana. | worklist.json |
-| 65 | comp-tips | Mainly strong with Elderwood emblem. Look for Elderwood Lux. 3 Executioner is a big spike so always look to play around it if possible. Can also chase 9 Elderwood if you have Elderwood Lux. | Đội hình đặc biệt mạnh khi có Ấn Elderwood. Tìm Lux Elderwood. 3 Executioner là bước tăng sức mạnh lớn, vì vậy hãy tận dụng nếu có thể. Nếu tìm được Lux Elderwood, cũng có thể hướng đến 9 Elderwood. | worklist.json |
-| 66 | comp-stage | Open with upgraded Elderwood and slam items on LeBlanc or Xayah. LeBlanc can farm copies of units on your board so avoid fielding unwanted units. | Khởi đầu với các tướng Elderwood đã nâng cấp và ghép trang bị cho LeBlanc hoặc Xayah. LeBlanc có thể tạo bản sao các tướng trên bàn, nên tránh đưa vào sân những tướng không muốn nhân bản. | worklist.json |
-| 67 | comp-stage | Add more Elderwood as you level with Spellweavers. If you start getting AD items, play them on Xayah / Rapidfires. | Khi lên cấp, bổ sung Elderwood và Spellweaver. Nếu nhận được trang bị AD, dùng cho Xayah/Rapidfire. | worklist.json |
-| 68 | comp-stage | Level to 8 and look for Ezreal and Soraka with 7 Elderwood. Try not to roll to 0g because we need gold to get to level 9. | Lên cấp 8 và tìm Ezreal, Soraka cùng 7 Elderwood. Cố gắng đừng roll cạn vàng vì cần giữ vàng để lên cấp 9. | worklist.json |
-| 69 | comp-tips | Void Staff is good on Morgana even with Kog'Maw, but it is lower priority than other tear items. You can check Coven cashouts by hovering the "Coven" trait in the "Traits" container and then clicking "View Tables". They also exist on this website under Info > Set 18 Tables > Coven. | Trượng Hư Vô vẫn tốt cho Morgana ngay cả khi có Kog'Maw, nhưng ưu tiên thấp hơn các trang bị Nước Mắt khác. Có thể xem mốc thu hoạch Coven bằng cách rê chuột lên tộc/hệ Coven trong mục Traits rồi chọn View Tables; bảng cũng nằm ở Info > Set 18 Tables > Coven. | worklist.json |
-| 70 | comp-tips | Take Blessing of the Bear for Primal Blessing Void Staff is still good on Morgana even with Kog'Maw, but you do not need to prioritize it since Rageblade is a more important item and Tear can make several other good items. | Chọn Blessing of the Bear cho Primal Blessing. Trượng Hư Vô vẫn tốt cho Morgana dù có Kog'Maw, nhưng không cần ưu tiên vì Cuồng Đao quan trọng hơn và Nước Mắt ghép được nhiều trang bị tốt khác. | worklist.json |
-| 71 | comp-tips | Play when you have lots of copies of Yunara with Blackthorn emblem. Prioritize Yunara > Tank > Warwick items. Murkwolf can also hold items temporarily until you get Yunara online. | Chơi đội hình này khi có nhiều bản sao Yunara và Ấn Blackthorn. Ưu tiên trang bị Yunara > chống chịu > Warwick. Murkwolf có thể cầm trang bị tạm cho đến khi Yunara vào sân. | worklist.json |
-| 72 | comp-stage | Slam items for Yunara and play for win streak with Blossom in. Tank Yorick / Juggernaut until you find Alistar. | Ghép sớm trang bị cho Yunara và hướng đến chuỗi thắng với Blossom. Dùng Yorick/Juggernaut làm chống chịu cho đến khi tìm được Alistar. | worklist.json |
-| 73 | comp-stage | Level at 3-2 and roll for 2* upgrades then econ up. Skip Azir 2 because he's too expensive. Buy a charm every round if possible and win streak. | Lên cấp ở 3-2 và roll tìm các tướng 2 sao để ổn định đội hình, sau đó tích lũy kinh tế. Bỏ qua Azir 2 sao vì quá đắt. Nếu có thể, mua bùa mỗi vòng và giữ chuỗi thắng. | worklist.json |
-| 74 | comp-stage | Finish your 3* units then push levels. Look for 3 Executioner for Yunara. Kennen caps your board. Blackthorn Lux is a high roll top end finisher. | Hoàn thành các tướng 3 sao rồi lên cấp. Tìm 3 Executioner cho Yunara. Kennen giúp nâng trần đội hình; Lux Blackthorn là điều kiện thắng cuối trận khi high roll. | worklist.json |
-| 75 | comp-tips | Prioritize 3* Karma + 3 Blossom + LeBlanc early for clone copies. Add 3 Solar after you finish your 3* (Leona / Kayle not necessary). | Ưu tiên Karma 3 sao + 3 Blossom + LeBlanc đầu trận để nhân bản tướng. Chỉ thêm 3 Solar sau khi hoàn thành các tướng 3 sao (không bắt buộc có Leona/Kayle). | worklist.json |
-| 76 | comp-stage | Slam items for Karma and play for win streak with Blossom in. Tank Yorick / Juggernaut until you find Sejuani 2. | Ghép trang bị cho Karma và hướng đến chuỗi thắng với Blossom. Dùng Yorick/Juggernaut làm chống chịu cho đến khi tìm được Sejuani 2 sao. | worklist.json |
-| 77 | comp-stage | Try to look for an econ/exp wisp every round when rolling. Prioritize Karma 3 > Sejuani 3 > Yorick 3 > Leblanc / Yunara 3. Leona / Kayle not necessary. | Khi roll, mỗi vòng hãy tìm Wisp kinh tế/kinh nghiệm nếu có thể. Thứ tự ưu tiên nâng 3 sao: Karma > Sejuani > Yorick > LeBlanc/Yunara. Không bắt buộc có Leona/Kayle. | worklist.json |
-| 78 | comp-stage | Finish your 3* then level for 3 Solar over time. Leftover AP items on LeBlanc. Karma 3 can also hold items too. | Hoàn thành các tướng 3 sao rồi dần lên cấp để thêm 3 Solar. Trang bị AP dư cho LeBlanc; Karma 3 sao cũng có thể cầm trang bị. | worklist.json |
-| 79 | comp-tips | Roll on level 5 for 3* 1 costs, then level up to roll on 6 for 3*. Kayle has built in 20% Shred at 2*. When in doubt, add more tank and stall for Eclipse to kill units. | Roll ở cấp 5 để nâng các tướng 1 vàng lên 3 sao, sau đó lên cấp 6 và tiếp tục roll tìm tướng 3 sao. Kayle 2 sao có sẵn 20% Shred. Khi phân vân, hãy thêm chống chịu và câu giờ để Eclipse hạ gục đối thủ. | worklist.json |
-| 80 | comp-stage | Ideally open with Kayle and upgraded frontline. After Rageblade, prioritize tank items. Econ up as much as possible. Don't spend gold on leveling. | Lý tưởng là khởi đầu với Kayle và hàng trước đã nâng cấp. Sau khi ghép Cuồng Đao, ưu tiên trang bị chống chịu. Tích lũy vàng tối đa có thể; đừng tiêu vàng để lên cấp. | worklist.json |
-| 81 | comp-stage | Bench priority: Kayle 3 > Sejuani 3 > Leona 3 > Shen 3 / Varus 3. Once you finish Kayle 3, begin pushing levels for Lunar units. | Ưu tiên giữ trên hàng chờ: Kayle 3 sao > Sejuani 3 sao > Leona 3 sao > Shen 3 sao/Varus 3 sao. Khi Kayle đạt 3 sao, bắt đầu lên cấp để thêm các tướng Lunar. | worklist.json |
-| 82 | comp-stage | Finish your 3* and level for Lunar units to get Eclipse in. Lunar Lux or Solar Lux are both good. | Hoàn thành các tướng 3 sao rồi lên cấp để thêm Lunar và kích hoạt Eclipse. Lux Lunar hoặc Lux Solar đều tốt. | worklist.json |
-| 83 | comp-tips | If you have HOJ first, go Executioner > Ravager. If you have AP / Mana / tempo slams, go Ravager > Executioner. Then pick Spellweaver > Rapidfire with the last evolutions. Can play 3rd Executioner/Lux/Ivern as max cap. | Nếu có Bàn Tay Công Lý đầu tiên, chọn Executioner > Ravager. Nếu ghép được trang bị AP/năng lượng hoặc trang bị lấy nhịp độ, chọn Ravager > Executioner. Với các lần tiến hóa cuối, ưu tiên Spellweaver > Rapidfire. Đội hình cuối có thể thêm Executioner thứ ba, Lux hoặc Ivern. | worklist.json |
-| 84 | comp-stage | Slam items aggressively on Kha'zix and move them later. It's okay to have Spark, Shojin, etc on Khazix early for takedowns. | Ghép trang bị cho Kha'Zix thật sớm rồi chuyển sang tướng khác về sau. Không sao nếu Kha'Zix cầm tạm Tia Sét, Shojin, v.v. để lấy hạ gục đầu trận. | worklist.json |
-| 85 | comp-stage | Slow roll on 7 for 3* upgrades on whatever 3 costs you're chasing. In this example, give leftover AP items to Diana. | Slow roll ở cấp 7 để nâng 3 sao các tướng 3 vàng bạn đang nhắm tới. Trong ví dụ này, đưa trang bị AP dư cho Diana. | worklist.json |
-| 86 | comp-tips | Strong with artifacts. Rengar prefers to be paired with other carries that can use AD scaling. But he is a flexible unit with no traits so you can play him with whatever you hit. | Đội hình mạnh khi có Trang Bị Ánh Sáng. Rengar thích đi cùng các chủ lực khác tận dụng được chỉ số AD, nhưng vì hắn không có tộc/hệ nên rất linh hoạt, có thể ghép với bất kỳ tướng nào bạn tìm được. | worklist.json |
-| 87 | comp-stage | Only play this comp with an early Rengar with items so you can snowball Rival. Play any upgraded frontline tank to stall for Kha'zix. | Chỉ chơi đội hình này nếu có Rengar sớm cùng trang bị để lăn cầu tuyết với Rival. Dùng bất kỳ tướng chống chịu hàng trước nào đã nâng cấp để câu giờ cho Kha'Zix. | worklist.json |
-| 88 | comp-stage | Slow roll on 7 for 3* upgrades on whatever 3 costs you're chasing. In this example, if you can't hit Mama Beak 3, look for Aphelios duo instead. | Slow roll ở cấp 7 để nâng 3 sao các tướng 3 vàng bạn đang nhắm tới. Trong ví dụ này, nếu không tìm được Mama Beak 3 sao, hãy cân nhắc Aphelios làm chủ lực phụ. | worklist.json |
-| 89 | comp-tips | +1 tier in strength with Artifact.  VI 3 is stronger than Krug 3. Item priority: Master Yi/Rengar > Tank > Nidalee. Only take Phoenix Primal buff if ahead. Otherwise, Execute / Healing Primal. Rengar and Yi have the exact same BIS. Yi is stronger but itemize whoever is upgraded first. | Trang Bị Ánh Sáng giúp đội hình mạnh hơn một bậc. Vi 3 sao mạnh hơn Krug 3 sao. Ưu tiên trang bị: Master Yi/Rengar > chống chịu > Nidalee. Chỉ chọn Primal Phoenix nếu đang dẫn trước; nếu không, chọn Execute/Healing Primal. Rengar và Master Yi có cùng trang bị chuẩn. Master Yi mạnh hơn, nhưng hãy trang bị cho tướng nào được nâng cấp trước. | worklist.json |
-| 90 | comp-stage | Ideally play around a Rengar opener that can win streak. Blossom is very powerful to get early econ or item wisps. | Lý tưởng là khởi đầu xoay quanh Rengar và giữ chuỗi thắng. Blossom rất mạnh để sớm nhận Wisp kinh tế hoặc Wisp trang bị. | worklist.json |
-| 91 | comp-stage | Add more Adaptors and frontline as you go. Finish Yi/Rengar items by end of stage. You can even play 5 Blossom for maximum Wisp greed if you highroll the 4 costs. | Dần bổ sung Adaptors và hàng trước. Hoàn thành trang bị cho Master Yi/Rengar trước khi hết Giai đoạn. Nếu high roll các tướng 4 vàng, thậm chí có thể chơi 5 Blossom để tối đa hóa lợi ích từ Wisp. | worklist.json |
-| 92 | comp-stage | Level to 7 and roll for Master Yi 2, Rengar 2, and a Juggernaut Tank. Econ up and slow roll for 3*. Add Kog or a flex unit in at 8. | Lên cấp 7 và roll tìm Master Yi 2 sao, Rengar 2 sao cùng một tướng chống chịu Juggernaut. Sau đó tích lũy và slow roll để tìm 3 sao. Ở cấp 8, thêm Kog'Maw hoặc một tướng linh hoạt. | worklist.json |
-| 93 | comp-tips | This is a comp that was played during PBE, but no longer played as Riftbeasts vertical is generally just better. Can consider playing from Worth the Wait Pebbles, otherwise play other lines. This is primary reason for D-tier ranking. While you can play around 5 Riftbeast for the shops before hitting Pebbles 3, the best endgame board appears to be 5 Invoker which helps Pebbles go infinite. This comp can use many tears, so always almost always prioritize them on Carousel. Pebbles needs ~17.1 Mana Regen (round up to 18) + Alpha Mark to go infinite. Going infinite does not look mandatory, but it is worth noting. Double mana allows for Sentinel Alpha Mark and can still go infinite (need 2 Sentinel casts with 21 regen+). If you build double mana on Pebbles (Blue + Blue or Blue + Adaptive), the last item really wants to be Rabadon's or Pebbles will not do enough damage. Alpha Mark is not solved for this line. Current theory I have is this: Below 17 mana regen use it on Sentinel or Scuttle. Between 17 and 20 use on Pebbles for infinite cast. From 21 to 23, use on Sentinel for infinite cast + teamwide regen. It's possible Scuttle is always better. All the mana values mentioned here are for 70 Max Mana and 35% Mana Drain per second, so verify against Pebble's tooltip in case these tips go out of date. | Đội hình này từng được chơi trong PBE nhưng hiện không còn phổ biến vì Riftbeasts theo chiều dọc thường tốt hơn. Có thể cân nhắc nếu nhận Pebbles từ Worth the Wait; nếu không, chọn lối khác. Đây là lý do chính đội hình bị xếp hạng D. Có thể dùng 5 Riftbeast để tận dụng cửa hàng trước khi Pebbles 3 sao, nhưng đội hình cuối tốt nhất có vẻ là 5 Invoker để Pebbles tung chiêu liên tục. Đội hình dùng nhiều Nước Mắt nên gần như luôn ưu tiên lấy ở vòng đi chợ. Pebbles cần khoảng 17,1 hồi năng lượng (làm tròn lên 18) + Alpha Mark để tung chiêu liên tục, dù đây không phải điều kiện bắt buộc. Hai trang bị hồi năng lượng cho phép gắn Alpha Mark lên Sentinel mà vẫn có thể tung chiêu liên tục (cần Sentinel dùng chiêu hai lần và hồi năng lượng từ 21 trở lên). Nếu Pebbles dùng hai trang bị hồi năng lượng (Bùa Xanh + Bùa Xanh hoặc Bùa Xanh + Adaptive), món cuối nên là Mũ Phù Thủy để đủ sát thương. Cách dùng Alpha Mark chưa có lời giải chắc chắn: dưới 17 hồi năng lượng dùng cho Sentinel hoặc Scuttle; từ 17–20 dùng cho Pebbles; từ 21–23 dùng cho Sentinel để tung chiêu liên tục và hồi năng lượng toàn đội. Có thể Scuttle luôn tốt hơn. Các mốc này giả định 70 năng lượng tối đa và tiêu hao 35% mỗi giây; hãy kiểm tra mô tả Pebbles vì hướng dẫn có thể lỗi thời. | worklist.json |
-| 94 | comp-stage | Roll to 33 gold, buying any unit that will be part of the level 4 or 5 board. You can also buy units that will be part of the level 6+ board, but you can sell those if your bench fills and you need to buy other units. Rolling to 33 gold is advisable because it allows you to save back up to 50g by 3-5. | Roll xuống còn 33 vàng, mua các tướng sẽ được dùng trong đội hình cấp 4 hoặc 5. Bạn cũng có thể mua tướng dự kiến dùng ở cấp 6 trở lên, nhưng có thể bán chúng nếu hàng chờ đầy và bạn cần chỗ mua tướng khác. Mốc 33 vàng hợp lý vì bạn vẫn có thể tích lại 50 vàng trước vòng 3-5. | worklist.json |
-| 95 | comp-stage | Do not level if you haven't hit your 3-star 1-costs yet. If you have your 3-stars, you generally should still stay level 5 if you can win or if leveling to 6 would put you below 20g. Try to get above 40g this round. | Đừng lên cấp nếu bạn chưa nâng được các tướng 1 vàng lên 3 sao. Nếu đã có tướng 3 sao, thường vẫn nên giữ cấp 5 nếu còn có thể thắng hoặc nếu lên cấp 6 khiến bạn còn dưới 20 vàng. Cố gắng tích trên 40 vàng trong vòng này. | worklist.json |
-| 96 | comp-tips | Sacrifice either Teemo or Soraka to Blackthorn hex. 3-star Teemo is slightly more stats than 2-star Soraka, but is more expensive so often it is better to just go for 2-star Soraka on Level 7 rather than 3-star Teemo. Sacrifice 2-star Teemo over 1-star Soraka. Can drop Teemo for Gnar since you can always sacrifice Soraka to the Blackthorn hex. Do not sacrifice Gnar. Late-game (Stage 5+) you will ideally want Fiddlesticks 3 in addition to Rammus to hold down the frontline. There isn't much to level for on 8, so staying Level 7 for hitting Fiddle is reasonable if you are close. Level 8 add an Executioner, Sentinel, Lillia, Yorick, or a random 5-cost like Ivern. Rageblade on Azir is a good item, but not necessary. Sacrificing an AP unit like Teemo to Blackthorn gives Mana Regen, meaning he will cast even without Rageblade, but often the item is still solid for a tempo slam. Prioritize other Rod items over it though. One strong reason to play this over the Vi Blossom version is it fits better on Level 7. The other version struggles to play Zyra on Level 7, so if you have a surplus of items, generally consider this line over Vi + Azir | Hiến tế Teemo hoặc Soraka cho ô Blackthorn. Teemo 3 sao có chỉ số nhỉnh hơn Soraka 2 sao nhưng đắt hơn, nên thường nên tìm Soraka 2 sao ở cấp 7 thay vì Teemo 3 sao. Ưu tiên hiến tế Teemo 2 sao hơn Soraka 1 sao. Có thể bỏ Teemo để thêm Gnar vì vẫn hiến tế được Soraka; đừng hiến tế Gnar. Cuối trận (từ Giai đoạn 5), lý tưởng là có Fiddlesticks 3 sao cùng Rammus để giữ hàng trước. Nếu gần tìm được Fiddlesticks, ở lại cấp 7 cũng hợp lý vì cấp 8 không có nhiều mục tiêu lên cấp. Ở cấp 8, thêm Executioner, Sentinel, Lillia, Yorick hoặc tướng 5 vàng như Ivern. Cuồng Đao tốt cho Azir nhưng không bắt buộc; hiến tế tướng AP như Teemo cho Blackthorn giúp hồi năng lượng để Azir tung chiêu ngay cả khi không có Cuồng Đao. Tuy nhiên, đây vẫn là trang bị ghép sớm tốt để lấy nhịp độ; hãy ưu tiên các trang bị Gậy Quá Khổ khác. Đội hình này phù hợp ở cấp 7 hơn biến thể Vi Blossom, vốn khó dùng Zyra ở cấp 7; nếu dư trang bị, hãy cân nhắc hướng này thay Vi + Azir. | worklist.json |
-| 97 | comp-tips | Rapidfire Emblem is mandatory for this line. The spike from 4 to 5 Rapidfire is huge and it is a strong item on Brambleback. Do not build Rageblade on Aphelios. 5 Rapidfire provides more than enough attack speed. Aim for items that give AD, crit, or damage amp such as Kraken, Infinity Edge, Deathblade, Giant Slayer, or Striker's. Utility like Red Buff / Last Whisper or Gunblade are fine too. Note that this line plays Inferno, so Red Buff is not important on Aphelios like it is in the other Aphelios comps. Sunder is still important. Diana or Taric is played on Level 9. Can also drop Rakan for Maokai on 9 once you play either Diana or Taric. Taric is better than Diana if same star level. Diana 2 is probably slightly better than Taric 1. Do not drop 5 Rapidfire for 4 Vanguard. Prioritize itemizing whoever is upgraded first between Amumu and Sentinel. If both are upgraded or 1 star, prioritize itemizing Amumu. | Ấn Rapidfire là bắt buộc. Bước nhảy sức mạnh từ 4 lên 5 Rapidfire rất lớn và Ấn cũng mạnh trên Brambleback. Đừng ghép Cuồng Đao cho Aphelios vì 5 Rapidfire đã đủ tốc độ đánh; ưu tiên AD, chí mạng hoặc khuếch đại sát thương như Kraken, Vô Cực Kiếm, Kiếm Tử Thần, Diệt Khổng Lồ hoặc Striker's. Trang bị hỗ trợ như Bùa Đỏ/Cung Xanh hoặc Huyết Kiếm Công Nghệ cũng dùng được. Đội hình có Inferno nên Bùa Đỏ không quan trọng với Aphelios như các đội hình Aphelios khác, nhưng Sunder vẫn quan trọng. Ở cấp 9, dùng Diana hoặc Taric; có thể bỏ Rakan để thêm Maokai khi đã có Diana/Taric. Nếu cùng số sao, Taric tốt hơn Diana; Diana 2 sao có lẽ nhỉnh hơn Taric 1 sao. Đừng bỏ 5 Rapidfire để lấy 4 Vanguard. Ưu tiên trang bị cho tướng được nâng cấp trước giữa Amumu và Sentinel; nếu cả hai cùng nâng cấp hoặc đều 1 sao, ưu tiên Amumu. | worklist.json |
-| 98 | comp-tips | For Sunder, Last Whisper on Mama Beak is strong as an alternative to Evenshroud on Hecarim. Evenshroud looks slightly better though and Bows are in high demand in this comp so most of the time you should build Evenshroud over Last Whisper. | Để có Sunder, Cung Xanh trên Mama Beak là lựa chọn thay thế tốt cho Evenshroud trên Hecarim. Tuy nhiên, Evenshroud có vẻ nhỉnh hơn và Cung rất được tranh trong đội hình này, nên phần lớn thời gian hãy ghép Evenshroud thay vì Cung Xanh. | worklist.json |
-| 99 | comp-tips | Play standard instead of reroll. Do not need 5 Riftbeast as early as reroll version because this line doesn't play around Pebbles or Cinderling 3. Still want it by 3-1 though to get 3-5 Riftbeast shop for ideally 7 Riftbeast on 3-5. Brambleback wants Rageblade + Edge of Night + Flexible 3rd item such as HoJ, QSS, Bloodthirster, etc. Combat augments are good because this version of Riftbeasts aims to make Brambleback go infinite at the end of the fight and the comp can usually hit its 4-costs thanks to 5 Riftbeast. Can play around Sentinel 2 over Krug 2 before hitting Krug 3. It is acceptable to slight roll on Level 7 for 7 Riftbeast if you are likely to hit it as it is a major spike. Ideally stay above 30g. Whether this is correct will vary by game and when your Riftbeast shop is. | Hãy chơi theo cách thông thường thay vì reroll. Không cần 5 Riftbeast sớm như bản reroll vì đội hình không xoay quanh Pebbles/Cinderling 3 sao; tuy nhiên, vẫn nên đạt 5 Riftbeast trước 3-1 để có cửa hàng 3–5 Riftbeast và hướng tới 7 Riftbeast ở 3-5. Brambleback cần Cuồng Đao + Áo Choàng Bóng Tối + món thứ ba linh hoạt như Bàn Tay Công Lý, Khăn Giải Thuật hoặc Huyết Kiếm. Nâng Cấp giao tranh tốt vì mục tiêu là giúp Brambleback tung chiêu liên tục cuối giao tranh; 5 Riftbeast cũng giúp tìm tướng 4 vàng dễ hơn. Trước khi Krug đạt 3 sao, có thể dùng Sentinel 2 sao. Có thể roll nhẹ ở cấp 7 để đạt 7 Riftbeast nếu khả năng tìm đủ cao, vì đây là bước tăng sức mạnh lớn; lý tưởng là giữ trên 30 vàng. Quyết định tùy từng trận và thời điểm cửa hàng Riftbeast xuất hiện. | worklist.json |
-| 100 | comp-tips | Use 5 Riftbeast shops to finish your 3* because you want to rush 7 Riftbeast on Level 7 ASAP. You can carry ALL of the riftbeast carries besides Mama Beak if you have items. Krug 3 is the best tank but you can also tank Sentinel 2 > Scuttle Crab 3. Alpha Mark Cinderling early > Crab late. | Dùng cửa hàng 5 Riftbeast để hoàn thiện tướng 3 sao vì bạn muốn nhanh chóng đạt 7 Riftbeast ở cấp 7. Nếu có trang bị, có thể dùng bất kỳ chủ lực Riftbeast nào ngoại trừ Mama Beak. Krug 3 sao là chống chịu tốt nhất, nhưng cũng có thể dùng Sentinel 2 sao > Scuttle Crab 3 sao. Gắn Alpha Mark lên Cinderling đầu trận, chuyển sang Crab về cuối trận. | worklist.json |
-| 101 | comp-stage | Slam items aggressively and play for full win streak with Pebbles items. Alpha Mark Crab or Gromp. | Ghép trang bị mạnh tay và hướng đến chuỗi thắng hoàn hảo với trang bị Pebbles. Gắn Alpha Mark lên Crab hoặc Gromp. | worklist.json |
-| 102 | comp-stage | Save up econ and try to go level 7  for 7 riftbeast on 3-5, if you're poor wait until 4-1. | Tích lũy kinh tế và cố lên cấp 7 để đạt 7 Riftbeast ở vòng 3-5; nếu thiếu vàng, chờ đến 4-1. | worklist.json |
-| 103 | comp-stage | Once you have your 3*, level to 8 and field 7 Riftbeast. If you can get to 9, you can ditch 1* Ravagers for Elder Dragon. | Khi đã có các tướng 3 sao, lên cấp 8 và đưa 7 Riftbeast vào sân. Nếu lên được cấp 9, có thể bỏ Ravager 1 sao để thêm Elder Dragon. | worklist.json |
-| 104 | comp-tips | Can play from Coven Cashout. Aim for 250 + essence for chance at Morgana 2 + item cashout. Void staff still okay with Kog since he doesn't hit backline. | Có thể triển khai từ phần thưởng thu hoạch Coven. Nhắm mốc 250 + Tinh Túy để có cơ hội nhận Morgana 2 sao cùng phần thưởng trang bị. Trượng Hư Vô vẫn ổn khi có Kog vì hắn không đánh vào hàng sau. | worklist.json |
-| 105 | comp-stage | Open with a strong AP opener, preferably around Invokers. Teemo is an example shown but you can also play Pebbles, Spellweavers, or Coven. | Khởi đầu bằng đội hình AP mạnh, lý tưởng là xoay quanh Invoker. Ví dụ minh họa dùng Teemo, nhưng cũng có thể chơi Pebbles, Spellweaver hoặc chuỗi thua với Coven. | worklist.json |
-| 106 | comp-stage | Cash out / roll down on level 8 for Morgana 2, Sentinel, and 4 Invoker. If you don't have Bramble items, flex in another AP carry like Ahri / Nidalee. | Thu hoạch/roll ở cấp 8 để tìm Morgana 2 sao, Sentinel và 4 Invoker. Nếu thiếu trang bị cho Brambleback, thêm một chủ lực AP khác như Ahri/Nidalee. | worklist.json |
-| 107 | comp-tips | Malphite and Rek'Sai are not mandatory, although it is the most common version of the board. Can also just play around upgraded frontline like Sett, Sentinel, or Taric Pick Tiger for Primal Blessing. Previous consensus was that Bear is best, but now Tiger is becoming more popular | Malphite và Rek'Sai không bắt buộc dù là biến thể phổ biến nhất; có thể dùng hàng trước đã nâng cấp như Sett, Sentinel hoặc Taric. Chọn Tiger cho Primal Blessing; trước đây Bear được xem là tốt nhất nhưng Tiger đang phổ biến hơn. | worklist.json |
-| 108 | comp-tips | Krug on the Blackthorn hex. Prioritize Nidalee > Sivir items. Kogmaw provides free Shred and Sunder. Max cap is drop riftbeasts for Gnar + Ashe + Taric. Hunter emblem is incredible on Nidalee. Can also drop Malphite for Sett + Vanguard. Take tiger primal buff. | Đặt Krug vào ô Blackthorn. Ưu tiên trang bị Nidalee > Sivir. Kog'Maw cung cấp miễn phí Shred và Sunder. Đội hình tối đa có thể bỏ Riftbeast để thêm Gnar + Ashe + Taric. Ấn Hunter cực mạnh trên Nidalee. Cũng có thể bỏ Malphite để dùng Sett + Vanguard. Chọn Primal Tiger. | worklist.json |
-| 109 | comp-stage | Play around a strong AD opener around Cinderling 2 with Riftbeasts. Slam all your AD and tank items aggressively for win streak. | Khởi đầu bằng đội hình AD mạnh, xoay quanh Cinderling 2 sao cùng Riftbeast. Ghép sớm toàn bộ trang bị AD và chống chịu để giữ chuỗi thắng. | worklist.json |
-| 110 | comp-stage | Comp is very Sword hungry so keep taking them off augments / carousels when possible. You can flex in 5 Riftbeast for better shops or more generic frontline. | Đội hình cần rất nhiều Kiếm, nên hãy lấy chúng từ Nâng Cấp/vòng đi chợ khi có thể. Có thể thêm 5 Riftbeast để có cửa hàng tốt hơn hoặc bổ sung hàng trước phổ thông. | worklist.json |
-| 111 | comp-stage | Level to 8 and roll for Nidalee, Sivir, and Malphite / tank. If Malphite is too contested, consider Sentinel or Krug tank instead. | Lên cấp 8 và roll tìm Nidalee, Sivir cùng Malphite/tướng chống chịu. Nếu Malphite bị tranh quá nhiều, cân nhắc dùng Sentinel hoặc Krug làm chống chịu. | worklist.json |
-| 112 | comp-tips | Core is Malphite + Azir + 2 Flora Fatalis for healing. Play Ezreal or Zyra depending on items, it's not worth to play both usually compared to more frontline. If you hit blackthorn +1 or Blackthorn lux, drop the Kennen slot on 8 for Lux/Veigar, place blackthorn emblem on Zyra/Ezreal and then sacrifice Soraka instead of Fiddlesticks, and move her items to Azir 2. | Cốt lõi là Malphite + Azir + 2 Flora Fatalis để hồi máu. Chọn Ezreal hoặc Zyra tùy trang bị; thường không đáng dùng cả hai thay vì bổ sung hàng trước. Nếu có Blackthorn +1 hoặc Lux Blackthorn, ở cấp 8 bỏ vị trí Kennen để thêm Lux/Veigar, gắn Ấn Blackthorn lên Zyra/Ezreal, rồi hiến tế Soraka thay vì Fiddlesticks và chuyển trang bị của Soraka sang Azir 2 sao. | worklist.json |
-| 113 | comp-stage | Open with a strong AP opener, preferably around Blossom. Slam generic AP items and Malphite items for a win streak. | Khởi đầu bằng đội hình AP mạnh, tốt nhất là Blossom. Ghép sớm trang bị AP phổ thông và trang bị chống chịu cho Malphite để giữ chuỗi thắng. | worklist.json |
-| 114 | comp-stage | Add in useful 3 costs like Fiddlesticks, Cassio, Azir then flex around their traits. General rule: put items on upgraded units. | Thêm các tướng 3 vàng hữu dụng như Fiddlesticks, Cassio, Azir rồi linh hoạt theo tộc/hệ của họ. Quy tắc chung: trang bị cho tướng đã nâng cấp. | worklist.json |
-| 115 | comp-stage | Level and roll for Malphite. You will often have to itemize and work with whoever you hit so don't overly tunnel on your roll down. | Lên cấp và roll tìm Malphite. Bạn thường phải trang bị và chơi theo những tướng tìm được, nên đừng quá cố chấp với một mục tiêu khi roll. | worklist.json |
-| 116 | comp-tips | The "Main" board is the most common end board, but you can play around Ahri, Ezreal, or even Nidalee if you struggle to hit the standard board. 2 Flora Fatalis is always ideal so you can get healing procs on Malphite. Antiheal items are not necessary thanks to Inferno units This comp has high winout potential, but requires itemized Kennen to winout. If you hit Kennen on Level 8, immediately replace Shen. The reason item augments are so good in this line is because in an ideal world, you itemize Malphite + Soraka + Zyra + Kennen in the end game. Zyra is a better carry than Soraka. Prioritize itemizing her over Soraka. In general, Soraka is the weakest of the AP item holders for this line. She's better at 2-star than 1-star carries, but otherwise generally itemize her last. Seraphim's Staff augment is very strong if you can get 2 Archangel's on Zyra. | Đội hình “Main” là đội hình cuối trận phổ biến nhất, nhưng có thể xoay quanh Ahri, Ezreal hoặc Nidalee nếu khó hoàn thiện đội hình chuẩn. Lý tưởng là có 2 Flora Fatalis để Malphite kích hoạt hồi máu. Không cần trang bị chống hồi máu nhờ Inferno. Đội hình có tiềm năng thắng liên tiếp cao nhưng cần Kennen được trang bị; nếu tìm được Kennen ở cấp 8, thay Shen ngay. Nâng Cấp trang bị mạnh vì lý tưởng cuối trận sẽ trang bị cho Malphite + Soraka + Zyra + Kennen. Zyra là chủ lực tốt hơn Soraka, nên ưu tiên Zyra; Soraka thường là tướng cầm AP yếu nhất và chỉ nên được trang bị sau cùng, trừ khi cô lên 2 sao trong khi chủ lực khác còn 1 sao. Nâng Cấp Seraphim's Staff rất mạnh nếu ghép được hai Quyền Trượng Thiên Thần cho Zyra. | worklist.json |
-| 117 | comp-tips | The main issues with this line are the fact it wants to hit Alune on Level 8 and the fact that it can't cap that high, but its main strength is that it is one of the cheaper boards and therefore can be played with more item and combat augments than other fast 8 lines. Emblems generally aren't that great for this line because the board is relatively inflexible. If you only have 1 Emblem, such as Spellweaver, it's typically better to just play the same board than try to make substitutions | Vấn đề chính của lối chơi này là cần tìm Alune ở cấp 8 và trần sức mạnh không quá cao. Bù lại, đây là một trong các đội hình rẻ hơn, nên có thể chọn nhiều Nâng Cấp trang bị/giao tranh hơn các đội hình Fast 8 khác. Ấn thường không quá tốt vì đội hình ít linh hoạt; nếu chỉ có một Ấn như Spellweaver, thường nên giữ nguyên đội hình thay vì cố thay tướng. | worklist.json |
-| 118 | comp-tips | Best with winstreak opener around Leblanc or Teemo with Brawler frontline. | Khởi đầu tốt nhất là chuỗi thắng với LeBlanc hoặc Teemo cùng hàng trước Brawler. | worklist.json |
-| 119 | comp-stage | Open with a win streak Teemo start and itemize him ASAP. The more Teemo casts, the more likely you can collect value off his mushrooms. | Khởi đầu bằng Teemo và giữ chuỗi thắng, trang bị cho hắn càng sớm càng tốt. Teemo tung chiêu càng nhiều thì càng có cơ hội thu lợi từ nấm. | worklist.json |
-| 120 | comp-stage | Level to 6 and roll for your 2* upgrades to stabilize and win streak Stage 3. Econ up and slow roll above 50g for 3*. | Lên cấp 6 và roll tìm các tướng 2 sao để ổn định đội hình, giữ chuỗi thắng ở Giai đoạn 3. Sau đó tích lũy và slow roll trên 50 vàng để tìm 3 sao. | worklist.json |
-| 121 | comp-stage | Finish Teemo 3* and your tank then push levels for more Invokers. If you get more damage items late game Morgana can hold the utility. | Hoàn thành Teemo 3 sao và tướng chống chịu, rồi lên cấp để thêm Invoker. Nếu cuối trận có thêm trang bị sát thương, Morgana có thể cầm trang bị hỗ trợ. | worklist.json |
-| 122 | comp-tips | Only play when you have Fae emblem. Stacking 4 Fae ASAP is important so you can get a gold engine. Can also tank Vi primary if you can't find Rammus. Execute Primal > Item Primal unless very far ahead / win streaking. | Chỉ chơi khi có Ấn Fae. Kích hoạt 4 Fae càng sớm càng quan trọng để tạo nguồn vàng. Nếu không tìm được Rammus, Vi có thể làm chống chịu chính. Primal Execute tốt hơn Item Primal, trừ khi bạn đang dẫn trước rất xa/giữ chuỗi thắng. | worklist.json |
-| 123 | comp-stage | Play for win streak with upgraded Rageblade holder. Start stacking Fae since getting to 7 ASAP is crucial for success. | Giữ chuỗi thắng với tướng cầm Cuồng Đao đã nâng cấp. Bắt đầu tích lũy Fae vì đạt cấp 7 sớm là yếu tố then chốt. | worklist.json |
-| 124 | comp-stage | Itemize and play Tristana as soon as you find her. Sprykin is more important than Hunter. If you spike very early Primal from ahead, you can consider items. | Ngay khi tìm được Tristana, hãy trang bị và đưa cô vào sân. Sprykin quan trọng hơn Hunter. Nếu nhận Primal rất sớm khi đang dẫn trước, có thể cân nhắc chọn trang bị. | worklist.json |
-| 125 | comp-stage | Level to 7 and roll above 50g for 3* Tristana and Rammus. Use your 4 Fae cash outs to push levels. Give Sivir leftover AD items. | Lên cấp 7 và slow roll trên 50 vàng để tìm Tristana 3 sao và Rammus 3 sao. Dùng các mốc thu hoạch từ 4 Fae để đẩy cấp. Trang bị AD dư cho Sivir. | worklist.json |
-| 126 | comp-tips | General Kha'Zix upgrade order is Ravager > Executioner or Spellweaver > Rapidfire. Executioner is better than Spellweaver if you have an Executioner. Avoid playing from spots where you can't itemize either Rengar or Kha'Zix early as the early takedowns help this comp stay on tempo. Gargoyle can be difficult to build in this line due to how important Edge of Night and Titan's are. It's fine if you can't build Gargoyle. Edge of Night on both carries and Titans on Rengar is more important Last Whisper is better than Evenshroud, but the reality is it's much harder to build because the first two Bow's in this line almost always go to Rageblade + Titan's. Red Buff is also better than Last Whisper since Evenshroud is easier to build than Sunfire (due to how important Chains are). The end result is this: Sometimes it's hard to get Hecarim tanky enough to solo frontline because you can't afford to build Gargoyle on him or you have to put Evenshroud on him. In cases like these, consider a more traditional positioning like the one in "Weak Hecarim" variation. Generally it is better to itemize Rengar before Kha'Zix as he farms gold which helps hit the board. | Thứ tự nâng cấp Kha'Zix thường là Ravager > Executioner hoặc Spellweaver > Rapidfire; Executioner tốt hơn Spellweaver nếu có tướng Executioner. Tránh bắt đầu từ thế trận không thể trang bị sớm cho Rengar hoặc Kha'Zix vì hạ gục sớm giúp giữ nhịp độ. Khó ghép Giáp Vai Nguyệt Thần do Áo Choàng Bóng Tối và Quyền Năng Khổng Lồ rất quan trọng; không có món này cũng không sao. Áo Choàng Bóng Tối cho cả hai chủ lực và Quyền Năng Khổng Lồ cho Rengar quan trọng hơn. Cung Xanh tốt hơn Evenshroud nhưng khó ghép vì hai Cung đầu thường dành cho Cuồng Đao + Quyền Năng Khổng Lồ. Bùa Đỏ cũng tốt hơn Cung Xanh vì Evenshroud dễ ghép hơn Sunfire do Xích rất quan trọng. Đôi khi Hecarim không đủ chống chịu để đứng đơn độc vì không thể ghép Giáp Vai Nguyệt Thần hoặc phải cầm Evenshroud; hãy cân nhắc cách xếp truyền thống như biến thể “Weak Hecarim”. Nhìn chung, nên trang bị Rengar trước Kha'Zix vì Rengar tích lũy vàng giúp hoàn thiện đội hình. | worklist.json |
-| 127 | comp-tips | Play with lots of copies of Ornn and Veigar, we need to hit fast to start scaling. Sacrifice Lifebloom plant to Blackthorn early. Late game you can sacrifice Leblanc 3 for big stats -> move her items to another spellweaver. After you hit rush 9 for Kobuko + Gnar. After you cash out first Ornn artifact, move items to Alistar. | Chơi khi có nhiều bản sao Ornn và Veigar để sớm đạt 3 sao và bắt đầu tăng tiến sức mạnh. Hiến tế cây Lifebloom cho Blackthorn từ sớm. Cuối trận có thể hiến tế LeBlanc 3 sao để lấy chỉ số lớn, rồi chuyển trang bị của cô sang Spellweaver khác. Khi hoàn thành, nhanh chóng lên cấp 9 để thêm Kobuko + Gnar. Sau khi nhận Trang Bị Ánh Sáng đầu tiên từ Ornn, chuyển trang bị sang Alistar. | worklist.json |
-| 128 | comp-stage | Only play around this opener with early upgrades so Veigar can snowball and gain stacks. Prioritize Veigar items. | Chỉ chơi từ khởi đầu này nếu có tướng nâng cấp sớm để Veigar lăn cầu tuyết và tích lũy cộng dồn. Ưu tiên trang bị Veigar. | worklist.json |
-| 129 | comp-stage | If you are close to Veigar and Ornn 3 (7+ copies), consider rolling until you hit 3*. If far (3-4 copies), slow roll above 50g for 3*. | Nếu gần đạt Veigar và Ornn 3 sao (7 bản sao trở lên), cân nhắc roll đến khi đạt 3 sao. Nếu còn xa (3–4 bản sao), slow roll trên 50 vàng. | worklist.json |
-| 130 | comp-stage | Once you finish Ornn 3 and Veigar 3, you can slowroll on 6 for Leblanc + Alistar 3, if you are too far push levels.. | Sau khi Ornn và Veigar đều đạt 3 sao, có thể slow roll ở cấp 6 để tìm LeBlanc + Alistar 3 sao; nếu còn xa mục tiêu, hãy lên cấp. | worklist.json |
-| 131 | comp-tips | Very strong with Dawncore and Ludens as well. Sacrifice a 3* unit for maximum Blackthorn stats. | Đội hình cũng rất mạnh với Dawncore và Luden. Hiến tế một tướng 3 sao để Blackthorn nhận chỉ số tối đa. | worklist.json |
-| 132 | comp-stage | If you are close to Veigar 3 (7+ copies), consider rolling until you hit 3*. If far (3-4 copies), slow roll above 50g for 3*. | Nếu gần đạt Veigar 3 sao (7 bản sao trở lên), cân nhắc roll đến khi tìm được. Nếu còn xa (3–4 bản sao), slow roll trên 50 vàng. | worklist.json |
-| 133 | comp-stage | Once you finish your 3*, push levels for more Spyrkin, Blackthorn, or Brawlers. | Khi hoàn thành các tướng 3 sao, hãy lên cấp để thêm Spyrkin, Blackthorn hoặc Brawler. | worklist.json |
-| 134 | comp-tips | Aim to play a 3* unit in the Blackthorn center hex for max stats, preferably Krug 3. Leftover AD items on Murkwolf. Can also tank Rek'sai 3 if you can't find Malphite 2. | Cố gắng đặt một tướng 3 sao vào ô trung tâm Blackthorn để nhận chỉ số tối đa, lý tưởng là Krug 3 sao. Trang bị AD dư cho Murkwolf. Nếu không tìm được Malphite 2 sao, có thể dùng Rek'Sai 3 sao làm chống chịu. | worklist.json |
-| 135 | comp-stage | If you don't have Shojin, consider lose streak to guarantee it on carousel. If you have Shojin + good component, play for win streak instead. | Nếu chưa có Shojin, cân nhắc giữ chuỗi thua để đảm bảo lấy được Shojin ở vòng đi chợ. Nếu đã có Shojin cùng linh kiện tốt, hãy hướng đến chuỗi thắng. | worklist.json |
-| 136 | comp-stage | Level to 6 and roll for Warwick 2 with 4 Blackthorn + 2 Ravager. Econ up and slow roll for 3*. You can also play 4 Ravager temporarily if needed. | Lên cấp 6 và roll tìm Warwick 2 sao với 4 Blackthorn + 2 Ravager. Sau đó tích lũy và slow roll để tìm 3 sao. Nếu cần, có thể tạm thời chơi 4 Ravager. | worklist.json |
-| 137 | comp-stage | Finish Warwick 3 and push levels. If you don't have Murkwolf 3, look for Brambleback as your duo carry. | Hoàn thành Warwick 3 sao rồi lên cấp. Nếu chưa có Murkwolf 3 sao, tìm Brambleback làm chủ lực phụ. | worklist.json |
-| 138 | comp-tips | Most important Yunara items are Shojin and Deathblade. Backline utility items are better than tank utility items. Can use Last Whisper on Yunara before eventually moving to Ezreal after getting a 3rd Yunara item. | Hai trang bị quan trọng nhất của Yunara là Shojin và Kiếm Tử Thần. Trang bị hỗ trợ hàng sau tốt hơn trang bị hỗ trợ chống chịu. Có thể dùng Cung Xanh trên Yunara, rồi chuyển sang Ezreal khi Yunara có trang bị thứ ba. | worklist.json |
-| 139 | comp-tips | Turtle Primal buff. Composition is flexible as long as you get to the upgraded Juggernaut frontline. Best with Juggernaut emblem on Kennen. Prio Zyra Items > secondary carries. Sivir + Ashe is strong, but AP Nidalee or 5 costs like Ivern/Lux/Draven are also good. | Chọn Primal Turtle. Đội hình linh hoạt miễn là bạn có hàng trước Juggernaut đã nâng cấp. Mạnh nhất khi Kennen có Ấn Juggernaut. Ưu tiên trang bị Zyra rồi đến chủ lực phụ. Sivir + Ashe mạnh, nhưng Nidalee AP hoặc tướng 5 vàng như Ivern/Lux/Draven cũng là lựa chọn tốt. | worklist.json |
-| 140 | comp-stage | Open with a strong AP opener, preferably around Blossom. Slam generic AP items and Tank items for a win streak. | Khởi đầu bằng đội hình AP mạnh, lý tưởng là Blossom. Ghép sớm trang bị AP phổ thông và chống chịu để giữ chuỗi thắng. | worklist.json |
-| 141 | comp-stage | Ideally start holding more juggernauts to pair with the Yorick blossom opener, consider moving karma items to LB or Cassio 2. | Lý tưởng là bắt đầu giữ thêm Juggernaut để kết hợp với Yorick Blossom đầu trận. Cân nhắc chuyển trang bị Karma sang LeBlanc hoặc Cassio 2 sao. | worklist.json |
-| 142 | comp-stage | Level and roll for 6 Juggernauts + Zyra and a duo-carry. You can push 9 when you hit Zyra 2. Tank Vi 2 over Amumu 1. End game move items to Maokai. | Lên cấp và roll tìm 6 Juggernaut + Zyra cùng một chủ lực phụ. Có thể lên cấp 9 khi tìm được Zyra 2 sao. Dùng Vi 2 sao làm chống chịu thay Amumu 1 sao. Cuối trận chuyển trang bị sang Maokai. | worklist.json |
+| 1 | comp-tips | Annie provides free anti-heal but you can still build it if needed. Annie 3 and Karthus 3 are luxury chase units only if you're ahead / high rolling + can itemize them. | Annie có sẵn hiệu ứng giảm hồi máu, nhưng bạn vẫn có thể ghép trang bị này nếu cần. Annie 3 sao và Karthus 3 sao chỉ là những mục tiêu nâng cấp thêm khi bạn đang có lợi thế, ra bài tốt và có thể ghép đồ cho họ. | worklist.json |
+| 2 | comp-playstyle | Reroll · Olaf carry | Reroll · Olaf chủ lực | worklist.json |
+| 3 | comp-stage | Play around Pentakill opener and slam your Olaf items. Avoid spending any gold to level up. Econ up and hold only relevant cheap units. | Xoay quanh khung Pentakill đầu game và ghép sớm trang bị cho Olaf. Không dùng vàng để mua EXP. Tập trung tích vàng và chỉ giữ những tướng giá rẻ thực sự cần thiết. | worklist.json |
+| 4 | comp-stage | Slow roll above 50g for Olaf and Taric 3. If you're rich and hitting lots of copies of Annie and Karthus, you can consider chasing those units + itemizing them. | Slow roll trên 50 vàng ở cấp 5 để tìm Olaf 3 sao và Taric 3 sao. Nếu dư dả và ra nhiều Annie/Karthus, bạn có thể cân nhắc nâng cấp thêm hai tướng này và ghép trang bị cho họ. | worklist.json |
+| 5 | comp-stage | Finish your 3* then push levels for 6 Juggernauts. Cap with Graves 2 + Renegade with items. | Sau khi hoàn thành các tướng 3 sao, tiếp tục lên cấp để bổ sung 6 Juggernaut. Hoàn thiện đội hình bằng Graves 2 sao và một tướng Renegade có trang bị. | worklist.json |
+| 6 | comp-tips | Best with Beach Pop emblem so you can fit in more traits on level 8. Can also flex in Jazz package if you don't have items for Yuumi. If you highroll a 5 cost early, it may be worth holding to unlock Taliyah (can do on PvE round). | Đội hình mạnh nhất khi có Ấn Beach Pop để dễ dàng bổ sung thêm tộc/hệ ở cấp 8. Nếu không có trang bị cho Yuumi, bạn cũng có thể linh hoạt chuyển sang bộ khung Jazz. Nếu ra tướng 5 vàng sớm, có thể giữ lại để mở khóa Taliyah (có thể thực hiện trong vòng PvE). | worklist.json |
+| 7 | comp-playstyle | Fast 8 · Graves carry | Fast 8 · Graves chủ lực | worklist.json |
+| 8 | comp-stage | Play around a Beach Pop opener that can win streak. Slam all relevant items: AP on Zoe, Tank on Taric, and leftover AD on a flex unit. | Khởi đầu bằng khung Beach Pop có khả năng giữ chuỗi thắng. Ghép sớm các trang bị phù hợp: đồ SMPT cho Zoe, đồ chống chịu cho Taric và đồ STVL còn dư cho một tướng linh hoạt. | worklist.json |
+| 9 | comp-stage | Level for more Beach Pop and relevant frontline. If ahead, you can push 7 early to unlock Zac. Unlock Taliyah if you high roll a 5 cost. | Lên cấp để bổ sung thêm Beach Pop và các tướng chống chịu phù hợp. Nếu đang có lợi thế, bạn có thể lên cấp 7 sớm để mở khóa Zac. Nếu ra tướng 5 vàng sớm, hãy tận dụng để mở khóa Taliyah. | worklist.json |
+| 10 | comp-stage | Level to 8 and roll down for 7 Beach Pop and Yuumi. Upgrade all your 4 cost item holders before pushing levels. Save up for Pyke on your way to 9. | Lên cấp 8 và xả vàng để tìm 7 Beach Pop cùng Yuumi. Nâng cấp các tướng 4 vàng đang giữ trang bị trước khi tiếp tục lên cấp. Trên đường lên cấp 9, hãy tích vàng để mở khóa Pyke. | worklist.json |
+| 11 | comp-tips | Yunara 3 is often bait in this line even though you want 7 Ionic Spark. Gwen's Shroud gets max value if you clump, but greed it less if facing big AOE spells. Annie provides free anti-heal, but its not very reliable late game. | Yunara 3 sao thường là mục tiêu không đáng theo đuổi trong bài này, dù bạn cần 7 Ionic Spark. Gwen's Shroud đạt hiệu quả tối đa khi xếp đội hình cụm lại, nhưng đừng quá tham giữ vị trí này nếu gặp đối thủ có kỹ năng diện rộng mạnh. Annie có sẵn hiệu ứng giảm hồi máu, nhưng về cuối trận hiệu quả không ổn định. | worklist.json |
+| 12 | comp-playstyle | Reroll · Elise carry | Reroll · Elise chủ lực | worklist.json |
+| 13 | comp-stage | Slam items on Elise for win streak. Don't spend any gold into EXP. Add more Ionic Spark and Frontman as you level | Ghép sớm trang bị cho Elise để giữ chuỗi thắng. Không dùng vàng để mua EXP. Khi lên cấp, bổ sung thêm Ionic Spark và Frontman. | worklist.json |
+| 14 | comp-stage | Slow roll above 50g on level 5 for Elise 3 then push levels. Finish 3 items for Elise then work on tank items. | Slow roll trên 50 vàng ở cấp 5 để tìm Elise 3 sao, sau đó tiếp tục lên cấp. Hoàn thiện 3 món trang bị cho Elise trước rồi mới chuyển sang ghép đồ chống chịu. | worklist.json |
+| 15 | comp-stage | Rush 7 Ionic Spark + Swain as your default level 8 board. Transfer items to Gwen when you unlock her. Give leftover AD on Jinx, AP on Aurora. | Hướng đến 7 Ionic Spark + Swain làm khung mặc định ở cấp 8. Khi mở khóa Gwen, chuyển trang bị sang cho cô ấy. Đồ STVL còn dư cho Jinx, đồ SMPT còn dư cho Aurora. | worklist.json |
+| 16 | comp-tips | Play when you have good items for Jax or good econ augment. Also good with Star Attraction Vi guarantee on 4-6 for 2 EDM spike. Swiftstriker is not important so only play when you have open flex slot / Zeri. | Nên chơi khi có trang bị đẹp cho Jax hoặc lõi kinh tế tốt. Đội hình cũng rất hợp nếu có bảo chứng Vi từ Star Attraction ở vòng 4-6 để kích hoạt mốc sức mạnh 2 EDM. Swiftstriker không quan trọng, chỉ thêm khi còn ô linh hoạt hoặc có Zeri. | worklist.json |
+| 17 | comp-playstyle | Reroll · Jax carry | Reroll · Jax chủ lực | worklist.json |
+| 18 | comp-stage | Roll 4 times before carousel to unlock Seraphine. Prioritize BIS on Jax items. You can also play around early Annie to unlock Tibbers. | Roll 4 lần trước vòng đi chợ để mở khóa Seraphine và đưa cô ấy vào sân. Ưu tiên trang bị chuẩn BIS cho Jax. Bạn cũng có thể xoay quanh Annie xuất hiện sớm để mở khóa Tibbers. | worklist.json |
+| 19 | comp-stage | Level to 6 and roll for your 2* upgrades to stabilize and win streak Stage 3. Econ up and slow roll above 50g for 3*. | Lên cấp 6 và roll tìm các tướng 2 sao để ổn định đội hình, hướng đến chuỗi thắng ở Giai đoạn 3. Sau đó tích vàng và slow roll trên 50 vàng để tìm các tướng 3 sao. | worklist.json |
+| 20 | comp-stage | If Lillia or Kennen 3 is too hard to get, abandon Seraphine's 4th 3* and get to 6 Bodyguard ASAP. Look for Vi for 2 EDM. Cap with Zeri. | Nếu quá khó để lên Lillia hoặc Kennen 3 sao, hãy bỏ mục tiêu 3 sao thứ tư là Seraphine và nhanh chóng lên mốc 6 Bodyguard. Tìm Vi để kích hoạt 2 EDM. Hoàn thiện đội hình bằng Zeri. | worklist.json |
+| 21 | comp-tips | Play when you have high likelihood of hitting Renata BIS and can win streak. Jax takes whatever leftover items. Can also ditch Jax 3 and push for 5 cost duo carry instead. | Nên chơi khi có khả năng cao tìm được Renata cùng bộ BIS và có thể giữ chuỗi thắng. Jax sử dụng các trang bị còn dư. Bạn cũng có thể bỏ mục tiêu Jax 3 sao để lên cấp và hướng đến cặp đôi chủ lực 5 vàng. | worklist.json |
+| 22 | comp-playstyle | Reroll · Kennen carry | Reroll · Kennen chủ lực | worklist.json |
+| 23 | comp-stage | Try not to slam anything short of BIS items for Renata or tank. If needed, you can lose early to get items on carousel. Prioritize Jax items last. | Cố gắng không ghép trang bị nếu chưa phải BIS cho Renata hoặc tướng chống chịu. Nếu cần, bạn có thể chủ động thua đầu game để lấy mảnh đồ ở vòng đi chợ. Ưu tiên trang bị cho Jax sau cùng. | worklist.json |
+| 24 | comp-stage | Finish your 3* then level for 6 Bodyguard. If you have Jax 3 fully itemized, look for Vi for 2 EDM. Can also cap the board with Zeri. | Hoàn thành các tướng 3 sao rồi lên cấp để đạt 6 Bodyguard. Nếu Jax 3 sao đã có đủ trang bị, hãy tìm Vi để kích hoạt 2 EDM. Bạn cũng có thể dùng Zeri để nâng trần sức mạnh đội hình. | worklist.json |
+| 25 | comp-tips | Viego only goes in on 9 after you unlock Smeech. On level 8, play a different Jazz or another Choreographer. Rakan and Sona are the mega max cap of the board. | Chỉ đưa Viego vào sân ở cấp 9, sau khi đã mở khóa Smeech. Ở cấp 8, hãy dùng một tướng Jazz khác hoặc một Choreographer khác. Rakan và Sona là những lựa chọn giúp đẩy trần sức mạnh đội hình lên cao nhất. | worklist.json |
+| 26 | comp-playstyle | Fast 8 · Ahri carry | Fast 8 · Ahri chủ lực | worklist.json |
+| 27 | comp-stage | Open with any upgraded AP opener and slam items for Ahri / Mel. If good Ahri or Mel collab, it may be worth fielding for Sona later. | Khởi đầu bằng bất kỳ đội hình AP nào có tướng đã nâng cấp và ghép sớm trang bị cho Ahri/Mel. Nếu có Ahri hoặc Mel Collab phù hợp, bạn có thể cân nhắc đưa vào sân để hướng đến Sona ở giai đoạn sau. | worklist.json |
+| 28 | comp-stage | Add more Arcanists and frontline as you level up. This comp doesn't need any 1 or 2 costs end game so you can slam flexibly and sell them later. | Bổ sung thêm Arcanist và tướng chống chịu trong quá trình lên cấp. Đội hình này không cần tướng 1 hoặc 2 vàng ở cuối trận, vì vậy bạn có thể ghép đồ linh hoạt từ sớm rồi bán các tướng giữ đồ sau. | worklist.json |
+| 29 | comp-stage | Level to 8 and roll for Ahri 2, Leona 2, and Mel. Once stable, push 9 for Smeech. Save a Viego on bench for post-Smeech. | Lên cấp 8 và roll tìm Ahri 2 sao, Leona 2 sao cùng Mel. Khi đội hình đã ổn định, lên cấp 9 để mở khóa Smeech. Giữ sẵn một Viego trên hàng chờ để đưa vào sau khi mở khóa Smeech. | worklist.json |
+| 30 | comp-tips | Early Renata + Nasus is the best way to unlock early Thresh. If you itemize Vlad, make sure he has a mana item so he can cast the Chandelier. Positioning in this way will naturally unlock Vlad but you can move up units if needed. Play 6 Classical only with emblem. | Renata và Nasus xuất hiện sớm là cách tốt nhất để mở khóa Thresh từ sớm. Nếu ghép trang bị cho Vlad, hãy đảm bảo có một món hồi năng lượng để hắn tung kỹ năng Chandelier. Cách xếp đội hình trong ví dụ sẽ tự nhiên mở khóa Vlad, nhưng bạn có thể đẩy các tướng lên hàng trên nếu cần. Chỉ chơi 6 Classical khi có Ấn. | worklist.json |
+| 31 | comp-playstyle | Fast 8 · Jhin carry | Fast 8 · Jhin chủ lực | worklist.json |
+| 32 | comp-stage | Play Classical ASAP, preferably around Renata and Nasus. Samira can hold Jhin items, but she isn't great until 2* so prioritize playing stronger board. | Kích hoạt Classical càng sớm càng tốt, tốt nhất là xoay quanh Renata và Nasus. Samira có thể giữ trang bị cho Jhin, nhưng cô ấy không mạnh cho đến khi lên 2 sao, vì vậy hãy ưu tiên triển khai đội hình mạnh nhất hiện có. | worklist.json |
+| 33 | comp-stage | Level and add in frontline for more stall. Econ up heavily. If all goes well, unlock Thresh by mid Stage 3. Itemize him immediately. | Tiếp tục lên cấp và bổ sung tướng chống chịu để kéo dài giao tranh. Tập trung tích vàng. Nếu mọi thứ thuận lợi, bạn sẽ mở khóa Thresh vào khoảng giữa Giai đoạn 3. Hãy ghép trang bị cho Thresh ngay khi mở khóa. | worklist.json |
+| 34 | comp-stage | Level to 8 at 4-1/4-2 with Thresh unlocked. Position to unlock Vladimir. Look for Jhin 2, Thresh 2, and Mel then go 9 for Smeech / 5 costs. | Lên cấp 8 ở vòng 4-1/4-2 khi đã mở khóa Thresh. Xếp đội hình để mở khóa Vladimir. Tìm Jhin 2 sao, Thresh 2 sao và Mel, sau đó lên cấp 9 để bổ sung Smeech hoặc các tướng 5 vàng. | worklist.json |
+| 35 | comp-tips | Play on heavy resource encounters like Scuttle Party or Prismatic Party. K/DA Sona to unlock Smeech then convert to Heartsteel Sona. Manager spots are flexible. Use Heartsteel and R&B for easy Smeech unlocks on 10. | Chơi khi gặp các vòng đặc biệt tạo nhiều tài nguyên như Scuttle Party hoặc Prismatic Party. Dùng K/DA Sona để mở khóa Smeech, sau đó chuyển sang Heartsteel Sona. Các vị trí Manager có thể linh hoạt. Dùng Heartsteel và R&B để dễ mở khóa Smeech ở cấp 10. | worklist.json |
+| 36 | comp-playstyle | Fast 9 · Sona carry | Fast 9 · Sona chủ lực | worklist.json |
+| 37 | comp-stage | Open early Collab and play for a win streak. You will need lots of HP to try and get to 10. You can field even more than 4 Collab but make sure you win. | Kích hoạt Collab từ sớm và hướng đến chuỗi thắng. Bạn sẽ cần rất nhiều máu để cố gắng lên cấp 10. Có thể đưa vào sân hơn 4 Collab, nhưng hãy đảm bảo đội hình đủ mạnh để thắng. | worklist.json |
+| 38 | comp-stage | Continue win streaking and printing Collab. You can also go up to 5 Collab for even more resource generation as long as you have a strong board. | Tiếp tục giữ chuỗi thắng và tận dụng Collab để tạo thêm tài nguyên. Bạn cũng có thể nâng lên 5 Collab để tăng lượng tài nguyên nhận được, miễn là đội hình vẫn đủ mạnh. | worklist.json |
+| 39 | comp-stage | Begin to sac rounds and prepare for a fast 9. You likely will need to roll some on 9 first to stabilze before going to 10. | Bắt đầu chấp nhận thua một vài vòng và chuẩn bị Fast 9. Có thể bạn sẽ cần roll một chút sau khi lên cấp 9 để ổn định đội hình trước khi hướng đến cấp 10. | worklist.json |
+| 40 | comp-tips | Seraphine is optional carry but she can accelerate your econ heavily. Can also chase Evelynn 3* or Kai'Sa 3* as an alternative duo carry. | Seraphine là chủ lực phụ không bắt buộc, nhưng có thể giúp tăng tốc độ tích vàng đáng kể. Bạn cũng có thể nhắm đến Evelynn 3 sao hoặc Kai'Sa 3 sao làm cặp chủ lực thay thế. | worklist.json |
+| 41 | comp-playstyle | Reroll · Lillia carry | Reroll · Lillia chủ lực | worklist.json |
+| 42 | comp-stage | Roll 4 times before Stage 2 carousel to unlock Seraphine and field her. Slam items on Lillia for win streak. Don't spend any gold into EXP. | Roll 4 lần trước vòng đi chợ ở Giai đoạn 2 để mở khóa Seraphine và đưa cô ấy vào sân. Ghép sớm trang bị cho Lillia để giữ chuỗi thắng. Không dùng vàng để mua EXP. | worklist.json |
+| 43 | comp-stage | Slow roll above 50g on level 5 for your K/DA units and Seraphine. Once you finish 1 cost 3*, level to 6 and roll for the 2 costs. | Slow roll trên 50 vàng ở cấp 5 để tìm các tướng K/DA và Seraphine. Sau khi hoàn thành tướng 1 vàng 3 sao, lên cấp 6 và roll tìm các tướng 2 vàng. | worklist.json |
+| 44 | comp-stage | Finish your 4th 3* and start leveling for more frontline. Rush for 15 K/DA and frontline units. Akali 2 with items cap your board. | Hoàn thành tướng 3 sao thứ tư rồi bắt đầu lên cấp để bổ sung thêm chống chịu. Hướng đến 15 K/DA cùng các tướng tuyến trước. Akali 2 sao có trang bị sẽ giúp đội hình đạt ngưỡng sức mạnh tối đa. | worklist.json |
+| 45 | comp-tips | Tank Leona or Galio 2 until you scale Mundo 2 with max HP. Nunu holds utility / mana items. Use Gragas + any Heartsteel / R&B unit to unlock Smeech at 9. | Dùng Leona hoặc Galio 2 sao làm tank cho đến khi có thể nâng Mundo 2 sao với lượng Máu tối đa. Nunu giữ các trang bị hỗ trợ/hồi năng lượng. Dùng Gragas cùng bất kỳ tướng Heartsteel hoặc R&B nào để mở khóa Smeech ở cấp 9. | worklist.json |
+| 46 | comp-playstyle | Fast 9 · Zeri carry | Fast 9 · Zeri chủ lực | worklist.json |
+| 47 | comp-stage | Ideally play for win streak around 2* upgraded units. Slam anything usable with a heavy priority on Sword components. | Lý tưởng nhất là đánh chuỗi thắng với các tướng 2 sao đã nâng cấp. Ghép sớm mọi trang bị có thể sử dụng, đặc biệt ưu tiên các mảnh Kiếm B.F. | worklist.json |
+| 48 | comp-stage | Maintain your win streak. The goal will be to get to Stage 4 healthy and trade HP while skipping 8. Look for econ augments to early level or item augments. | Duy trì chuỗi thắng. Mục tiêu là bước vào Giai đoạn 4 với lượng máu cao, chấp nhận mất máu trong giai đoạn này và bỏ qua cấp 8. Tìm lõi kinh tế để lên cấp sớm hoặc lõi trang bị. | worklist.json |
+| 49 | comp-stage | If healthy, you can sac Stage 4 and push level 9 by 5-1 / 5-2. Aim for around 70+ gold for the rolldown. Look for 9 traits to unlock Smeech. | Nếu còn nhiều máu, bạn có thể chấp nhận thua ở Giai đoạn 4 và lên cấp 9 vào vòng 5-1/5-2. Cố gắng giữ khoảng 70 vàng trở lên để xả vàng. Tìm cách kích hoạt 9 tộc/hệ để mở khóa Smeech. | worklist.json |
+| 50 | comp-tips | Nasus is the default tank, but you can also play for Galio / Ksante 3 main tank. Ezreal 3 is the main carry but ideally you have both Ezreal / Lucian fully itemized end game. Always end the game on 4 Encore. | Nasus là lựa chọn tank mặc định, nhưng bạn cũng có thể dùng Galio/K'Sante 3 sao làm chống chịu chính. Ezreal 3 sao là chủ lực chính, nhưng lý tưởng nhất là cả Ezreal và Lucian đều có đủ trang bị ở cuối trận. Luôn kết thúc trận với 4 Encore. | worklist.json |
+| 51 | comp-playstyle | Reroll · Ezreal carry | Reroll · Ezreal chủ lực | worklist.json |
+| 52 | comp-stage | Open with a win streak Ezreal start and itemize him ASAP. If you play 3 Heartsteel, bias Ezreal. Tank Sett 2 early. | Khởi đầu bằng Ezreal có khả năng giữ chuỗi thắng và ghép trang bị cho cậu ấy càng sớm càng tốt. Nếu chơi 3 Heartsteel, hãy ưu tiên Ezreal. Dùng Sett 2 sao làm tank đầu game. | worklist.json |
+| 53 | comp-stage | Finish your 3* then push levels for more 4 Encore. Leftover utility / AD on Lucian. Any 4 Encore will do, but Jhin / Yuumi are best. | Hoàn thành các tướng 3 sao rồi lên cấp để bổ sung thêm 4 Encore. Trang bị hỗ trợ/STVL còn dư cho Lucian. Tướng 4 Encore nào cũng dùng được, nhưng Jhin/Yuumi là lựa chọn tốt nhất. | worklist.json |
+| 54 | comp-tips | Only play with early Xayah (before Stage 3 carousel) with reasonable AD items + can make interest gold to unlock Janna too. Only take Beast Scroll for Level 11 if very confident 1 or fewer people can out cap you on 9. Position Janna to tornado enemy carry on other side. | Chỉ chơi khi có Xayah từ sớm (trước vòng đi chợ Giai đoạn 3), kèm trang bị STVL tương đối phù hợp và có thể tích đủ vàng lợi tức để mở khóa Janna. Chỉ chọn Beast Scroll để lên cấp 11 nếu bạn rất tự tin rằng có không quá một người chơi khác có thể đẩy trần sức mạnh đội hình cao hơn bạn ở cấp 9. Xếp Janna để cô ấy hất lốc vào chủ lực địch ở phía đối diện. | worklist.json |
+| 55 | comp-playstyle | Fast 9 · Xayah carry | Fast 9 · Xayah chủ lực | worklist.json |
+| 56 | comp-stage | Do not angle for this composition unless you hit an early Xayah and are ahead / win streaking. If lose streaking, avoid this line. | Đừng định hướng đội hình này trừ khi bạn có Xayah từ sớm và đang có lợi thế/giữ chuỗi thắng. Nếu đang chuỗi thua, hãy tránh đi theo bài này. | worklist.json |
+| 57 | comp-stage | Field Xayah ASAP to start stacking damage for Wukong / interest for Janna. If very rich, you can unlock Alune early on 7. | Đưa Xayah vào sân càng sớm càng tốt để bắt đầu tích sát thương cho Wukong và tích vàng lợi tức để mở khóa Janna. Nếu rất dư dả, bạn có thể mở khóa Alune sớm ở cấp 7. | worklist.json |
+| 58 | comp-stage | Level to 8 and roll until you have Xayah 2 + Wukong 2 then push 9. If the lobby is very high cap, take Scroll of Prayer to be safe. | Lên cấp 8 và roll cho đến khi có Xayah 2 sao cùng Wukong 2 sao, sau đó lên cấp 9. Nếu lobby có trần sức mạnh rất cao, hãy chọn Scroll of Prayer để an toàn hơn. | worklist.json |
+| 59 | comp-tips | Best with True Damage start so you can begin getting extra resources. Position Kennen on same side as enemy carry. If you can't get a big True Damage cash out, look for 60 cashouts for duplicators. | Mạnh nhất khi khởi đầu bằng True Damage để bắt đầu nhận thêm tài nguyên. Xếp Kennen cùng phía với chủ lực địch. Nếu không thể đạt mốc cash out True Damage lớn, hãy nhắm các mốc cash out 60 để lấy Máy Nhân Bản. | worklist.json |
+| 60 | comp-stage | Slam items on Kennen for win streak on A-Side True Damage. Don't spend any gold into EXP. If you need to lose streak, play B-side True Damage instead. | Ghép sớm trang bị cho Kennen để giữ chuỗi thắng ở nhánh A-Side True Damage. Không dùng vàng để mua EXP. Nếu cần đánh chuỗi thua, hãy chơi nhánh B-Side True Damage. | worklist.json |
+| 61 | comp-stage | Slow roll above 50g on level 5 for Kennen 3 then push levels. You may want to do a smaller cash out for gold / dupes. | Slow roll trên 50 vàng ở cấp 5 để tìm Kennen 3 sao rồi tiếp tục lên cấp. Bạn có thể cân nhắc cash out nhỏ hơn để lấy vàng/Máy Nhân Bản. | worklist.json |
+| 62 | comp-stage | Rush 6 Bodyguards as your default level 8 board. Akali ideally caps your board. If you get to 9, look for Vi / EDM. | Hướng đến 6 Bodyguard làm khung mặc định ở cấp 8. Akali là lựa chọn lý tưởng để hoàn thiện đội hình. Nếu lên được cấp 9, hãy tìm Vi/EDM. | worklist.json |
+| 63 | comp-tips | Only Recommended with Hearthsteel Emblem. Bias Alune + Yone. Swap Yone Bias to Aphelios 2 lategame if you have items for him. | Chỉ khuyến nghị chơi khi có Ấn Heartsteel. Ưu tiên Alune và Yone. Về cuối trận, nếu có trang bị phù hợp cho Aphelios, hãy chuyển ưu tiên từ Yone sang Aphelios 2 sao. | worklist.json |
+| 64 | comp-playstyle | Fast 8 · Sett carry | Fast 8 · Sett chủ lực | worklist.json |
+| 65 | comp-stage | Play around a win streak Hearsteel opener with Kayn / Ezreal holding items. Slam all items -- this comp can pretty much use everything. | Xoay quanh khung Heartsteel đầu game có khả năng giữ chuỗi thắng, dùng Kayn/Ezreal làm tướng giữ trang bị. Ghép sớm mọi trang bị có thể dùng được — đội hình này tận dụng được gần như tất cả. | worklist.json |
+| 66 | comp-stage | Flex in other frontline traits such as Frontman and Bodyguards while pushing levels. If ahead, you can unlock Alune early on 7. | Trong quá trình lên cấp, linh hoạt bổ sung các tộc/hệ tuyến trước khác như Frontman và Bodyguard. Nếu đang có lợi thế, bạn có thể mở khóa Alune sớm ở cấp 7. | worklist.json |
+| 67 | comp-stage | Level to 8 and roll for Yone 2 / Alune 2 to unlock Aphelios. | Lên cấp 8 và roll tìm Yone 2 sao cùng Alune 2 sao để mở khóa Aphelios. | worklist.json |
+| 68 | comp-tips | Can also tank Ekko + Braum instead of Ksante + Kennen. If you can't get Akali, look for Yasuo + Yone instead. | Bạn cũng có thể dùng Ekko và Braum làm tank thay cho K'Sante và Kennen. Nếu không tìm được Akali, hãy tìm Yasuo và Yone thay thế. | worklist.json |
+| 69 | comp-playstyle | Reroll · Senna carry | Reroll · Senna chủ lực | worklist.json |
+| 70 | comp-stage | Get 3 True Damage online ASAP. It's better to A-side win streak but you can also play for B-side lose streak if you have no slams / upgrades. | Kích hoạt 3 True Damage càng sớm càng tốt. Tốt nhất nên đánh chuỗi thắng ở nhánh A-Side, nhưng bạn cũng có thể chọn chuỗi thua ở nhánh B-Side nếu chưa có trang bị ghép sớm hoặc tướng nâng cấp. | worklist.json |
+| 71 | comp-stage | If A-Side, maintain win streak and play standard. If you are lose streaking heavily, level to 7 at 3-5 and roll for upgrades. Then cash out and flip to A-side. | Nếu chơi A-Side, hãy duy trì chuỗi thắng và vận hành như bình thường. Nếu đang thua liên tục, lên cấp 7 ở vòng 3-5 và roll tìm nâng cấp. Sau đó cash out rồi chuyển sang A-Side. | worklist.json |
+| 72 | comp-stage | Aim to have Senna 2 with upgraded tank 2* latest by 4-1. Cash out ASAP, everyone wants to be strong now. You can chase more 3* or level for 5 costs. | Cố gắng có Senna 2 sao cùng một tướng chống chịu 2 sao đã nâng cấp chậm nhất vào vòng 4-1. Cash out càng sớm càng tốt vì đây là lúc mọi người chơi đều cần tăng sức mạnh. Sau đó có thể tiếp tục tìm thêm tướng 3 sao hoặc lên cấp để bổ sung tướng 5 vàng. | worklist.json |
+| 73 | comp-tips | Seraphine is optional carry but she can accelerate your econ heavily. Tristana 3 / Swain 3 is nice to have but luxury. End game, transfer utility items (Void Staff / Morello / Red Buff) to Teemo and carry Seraphine 3 with pure AP items. | Seraphine là chủ lực phụ không bắt buộc, nhưng có thể giúp tăng tốc độ tích vàng đáng kể. Tristana 3 sao/Swain 3 sao là những nâng cấp tốt nhưng không thiết yếu. Cuối trận, chuyển các trang bị hỗ trợ (Void Staff/Morello/Red Buff) sang Teemo và dồn trang bị SMPT thuần cho Seraphine 3 sao làm chủ lực. | worklist.json |
+| 74 | comp-playstyle | Reroll · Ziggs carry | Reroll · Ziggs chủ lực | worklist.json |
+| 75 | comp-stage | Roll 4 times before Stage 2 carousel to unlock Seraphine and field her. Always field max Hyperpop to generate hype. Slam Ziggs / Kobuko items. | Roll 4 lần trước vòng đi chợ ở Giai đoạn 2 để mở khóa Seraphine và đưa cô ấy vào sân. Luôn triển khai số lượng Hyperpop tối đa để tạo Hype. Ghép trang bị cho Ziggs/Kobuko. | worklist.json |
+| 76 | comp-stage | Slow roll above 50g on level 5 for Ziggs, Kobuko, Seraphine, and Lulu. Finish 3 items Ziggs and Kobuko. | Slow roll trên 50 vàng ở cấp 5 để tìm Ziggs, Kobuko, Seraphine và Lulu. Hoàn thiện 3 món trang bị cho cả Ziggs và Kobuko. | worklist.json |
+| 77 | comp-stage | Finish your 4th 3* and start leveling for more frontline. Level up for Choreographer or Arcanist. Teemo 2 with items caps your board. | Hoàn thành tướng 3 sao thứ tư rồi bắt đầu lên cấp để bổ sung thêm chống chịu. Lên cấp để thêm Choreographer hoặc Arcanist. Teemo 2 sao có trang bị sẽ giúp đội hình đạt ngưỡng sức mạnh tối đa. | worklist.json |
+| 78 | comp-tips | Leona is flex. Gwen's Shroud gets max value if you clump, but greed it less if facing big AOE spells. Annie provides free anti-heal, but its not very reliable late game. | Leona là vị trí linh hoạt. Gwen's Shroud đạt hiệu quả tối đa khi xếp đội hình cụm lại, nhưng đừng quá tham giữ vị trí này nếu gặp đối thủ có kỹ năng diện rộng mạnh. Annie có sẵn hiệu ứng giảm hồi máu, nhưng về cuối trận hiệu quả không ổn định. | worklist.json |
+| 79 | comp-playstyle | Fast 8 · Gwen carry | Fast 8 · Gwen chủ lực | worklist.json |
+| 80 | comp-stage | Open with upgraded Ionic Spark and slam items on Yunara for Jinx.  If you have Rageblade, prioritize 2 Frontman on 4 -> 2 Swiftstriker on 5. | Khởi đầu với các tướng Ionic Spark đã nâng cấp và ghép trang bị cho Yunara để giữ đồ cho Jinx. Nếu có Cuồng Đao Guinsoo, ưu tiên kích hoạt 2 Frontman ở cấp 4 rồi 2 Swiftstriker ở cấp 5. | worklist.json |
+| 81 | comp-stage | If you are far ahead, you can level to 7 early to unlock Jinx. You can also go for 7 Ionic Spark on level 7 to get consumables. | Nếu đang có lợi thế lớn, bạn có thể lên cấp 7 sớm để mở khóa Jinx. Ngoài ra, có thể hướng đến 7 Ionic Spark ở cấp 7 để nhận thêm vật phẩm tiêu hao. | worklist.json |
+| 82 | comp-stage | Level to 8 and look for Jinx 2 and Shyvana 2. Aurora holds items until you unlock Gwen. Cap the board with Miss Fortune on 9. | Lên cấp 8 và tìm Jinx 2 sao cùng Shyvana 2 sao. Aurora giữ trang bị cho đến khi bạn mở khóa Gwen. Hoàn thiện đội hình bằng Miss Fortune ở cấp 9. | worklist.json |
+| 83 | comp-tips | Jazz emblem not necessary, but it is quite strong. ILLBEATS should be even split of AP / HP. Main carries are Mel / Yuumi (AP) + Jinx (AD) > Leftover items on Smeech (AD). | Ấn Jazz không bắt buộc nhưng khá mạnh. Với ILLBEATS, hãy chia đều giữa SMPT và Máu. Các chủ lực chính là Mel/Yuumi (SMPT) và Jinx (STVL); trang bị STVL còn dư có thể đưa cho Smeech. | worklist.json |
+| 84 | comp-playstyle | Fast 8 · Jinx carry | Fast 8 · Jinx chủ lực | worklist.json |
+| 85 | comp-stage | Look for any upgraded AP opener and play for win streak. Example shown: Zoe can hold items. Outside of Blue Buff don't overgreed for BIS. | Tìm bất kỳ đội hình AP đầu game nào có tướng đã nâng cấp và hướng đến chuỗi thắng. Ví dụ trong hình: Zoe có thể giữ trang bị. Ngoài Bùa Xanh, đừng quá cố chấp chờ đủ bộ BIS. | worklist.json |
+| 86 | comp-stage | Flex in more Arcanists and frontline. Focus heavily on econ and items. Finish your Mel and tank items. | Linh hoạt bổ sung thêm Arcanist và tướng chống chịu tuyến trước. Tập trung cao độ vào việc tích vàng và ghép trang bị. Hoàn thiện trang bị cho Mel và dàn tank. | worklist.json |
+| 87 | comp-stage | Level and roll for Jinx 2 and upgraded frontline. Play around whoever you upgrade first between Yuumi / Mel. Once stable, go 9 for 5 costs. | Lên cấp và roll tìm Jinx 2 sao cùng dàn chống chịu đã nâng cấp. Xây dựng đội hình xoay quanh Yuumi hoặc Mel, tùy tướng nào được nâng cấp trước. Khi đội hình đã ổn định, lên cấp 9 để bổ sung các tướng 5 vàng. | worklist.json |
+| 88 | comp-tips | Play any Heartsteel to unlock Smeech. Items on Locke are important | Dùng bất kỳ tướng Heartsteel nào để mở khóa Smeech. Trang bị dành cho Locke rất quan trọng. | worklist.json |
+| 89 | comp-playstyle | Fast 8 · Kayle carry | Fast 8 · Kayle chủ lực | worklist.json |
+| 90 | comp-stage | Open with any win streak AP opener. You will need lots of gold and tempo because this is a psuedo fast 9 comp. Slam Kayle items. | Khởi đầu bằng bất kỳ đội hình AP nào có khả năng giữ chuỗi thắng. Bạn sẽ cần rất nhiều vàng và tempo vì đây là đội hình theo hướng Fast 9 nhưng không hoàn toàn theo lối Fast 9 truyền thống. Ghép sớm trang bị cho Kayle. | worklist.json |
+| 91 | comp-stage | Keep prioritizing win streak and fielding strongest board. Unlock Kayle early if you are ahead. Hold Jazz units on the bench as you push levels. | Tiếp tục ưu tiên giữ chuỗi thắng và triển khai đội hình mạnh nhất có thể. Nếu đang có lợi thế, hãy mở khóa Kayle sớm. Trong lúc lên cấp, giữ các tướng Jazz trên hàng chờ để chuẩn bị cho giai đoạn sau. | worklist.json |
+| 92 | comp-stage | Fast 8 and look for Kayle 2 with upgraded frontline. Once stable enough, start saving and pushing 9 to get to Smeech. | Fast 8 và roll tìm Kayle 2 sao cùng dàn chống chịu tuyến trước đã nâng cấp. Khi đội hình đủ ổn định, bắt đầu tích vàng và lên cấp 9 để hướng đến Smeech. | worklist.json |
+| 93 | comp-tips | Hold onto an Ezreal and Lucian to unlock Smeech. Yone only goes in after you unlock Smeech. Rell 2 is the end game tank but you may want to tank Swain 2 / Galio 2 until you get upgrades. If you are poor, consider an econ augment late to unlock Pyke. | Giữ lại Ezreal và Lucian để mở khóa Smeech. Chỉ đưa Yone vào sân sau khi đã mở khóa Smeech. Rell 2 sao là tank cuối trận, nhưng trong lúc chờ nâng cấp, bạn có thể dùng Swain 2 sao/Galio 2 sao làm chống chịu. Nếu đang thiếu vàng, cân nhắc chọn lõi kinh tế ở giai đoạn cuối để mở khóa Pyke. | worklist.json |
+| 94 | comp-playstyle | Fast 8 · Vayne carry | Fast 8 · Vayne chủ lực | worklist.json |
+| 95 | comp-stage | Open with a strong AD opener, preferably around Gnar Juggernauts. Slam generic AD items and Tank items for a win streak. | Khởi đầu bằng đội hình STVL mạnh, tốt nhất là xoay quanh Gnar và các Juggernaut. Ghép sớm các trang bị STVL đa dụng và trang bị chống chịu để giữ chuỗi thắng. | worklist.json |
+| 96 | comp-stage | Ideally start holding more Juggernauts to pair with the either Pentakill opener. If ahead, unlock level to 7 early to unlock Vayne. | Lý tưởng nhất là bắt đầu giữ thêm các Juggernaut để kết hợp với khung Pentakill đầu game. Nếu đang có lợi thế, hãy lên cấp 7 sớm để mở khóa Vayne. | worklist.json |
+| 97 | comp-stage | Unlock Pyke + Vlad + roll for Vayne 2 on level 8. You can push levels once you upgrade Vayne + frontline. Leftover AP on Vlad, AD on Pyke | Mở khóa Pyke và Vlad, đồng thời roll tìm Vayne 2 sao ở cấp 8. Bạn có thể tiếp tục lên cấp sau khi nâng cấp được Vayne và dàn chống chịu. Đồ SMPT còn dư cho Vlad, đồ STVL còn dư cho Pyke. | worklist.json |
+| 98 | comp-tips | Position open in the center for Zoe to snipe the enemy carry unit. Mel / Vlad can flex in if you have emblems or extra team spot. Can also flex in other emblems like Beach Pop or Arcanist. | Để trống vị trí ở giữa hàng sau để Zoe có thể nhắm vào chủ lực địch. Có thể linh hoạt thêm Mel/Vlad nếu có Ấn hoặc còn vị trí trong đội hình. Các Ấn khác như Beach Pop hoặc Arcanist cũng có thể sử dụng. | worklist.json |
+| 99 | comp-playstyle | Reroll · Karthus carry | Reroll · Karthus chủ lực | worklist.json |
+| 100 | comp-stage | Roll 4 times before Stage 2 carousel to unlock Seraphine and field her. You can temporarily carry other Arcanists like Zoe until you get Karthus 2. | Roll 4 lần trước vòng đi chợ ở Giai đoạn 2 để mở khóa Seraphine và đưa cô ấy vào sân. Tạm thời có thể dùng các Arcanist khác như Zoe làm chủ lực cho đến khi tìm được Karthus 2 sao. | worklist.json |
+| 101 | comp-stage | Finish your 4th 3* and start leveling for more frontline. Level up for 6 Juggernauts, Beach Pop, or more Arcanists as needed. | Hoàn thành tướng 3 sao thứ tư rồi bắt đầu lên cấp để bổ sung thêm chống chịu. Tùy tình hình, lên cấp để đạt 6 Juggernaut, thêm Beach Pop hoặc bổ sung Arcanist. | worklist.json |
+| 102 | comp-tips | Composition is flexible as long as you get to the upgraded Juggernaut frontline. If you have AP items but no Rageblade, can consider pivoting to Arcanists (Mel + Vlad). Juggernaut emblem is best on a carry. | Đội hình khá linh hoạt, miễn là bạn nâng cấp được dàn Juggernaut tuyến trước. Nếu có trang bị SMPT nhưng không có Cuồng Đao Guinsoo, có thể cân nhắc chuyển sang Arcanist (Mel + Vlad). Ấn Juggernaut tốt nhất nên đưa cho một tướng chủ lực. | worklist.json |
+| 103 | comp-playstyle | Fast 8 · Karthus carry | Fast 8 · Karthus chủ lực | worklist.json |
+| 104 | comp-stage | Open with a strong AP opener, preferably around Juggernauts. Slam generic AP items and Tank items for a win streak. | Khởi đầu bằng đội hình AP mạnh, tốt nhất là xoay quanh các Juggernaut. Ghép sớm trang bị SMPT đa dụng và trang bị chống chịu để giữ chuỗi thắng. | worklist.json |
+| 105 | comp-stage | Ideally start holding more Juggernauts to pair with the either Pentakill or Beach Pop opener. If ahead, unlock level to 7 early to unlock Kayle and Zac. | Lý tưởng nhất là bắt đầu giữ thêm các Juggernaut để kết hợp với khung Pentakill hoặc Beach Pop đầu game. Nếu đang có lợi thế, hãy lên cấp 7 sớm để mở khóa Kayle và Zac. | worklist.json |
+| 106 | comp-stage | Level and roll for 6 Juggernauts + Kayle and a duo-carry. You can push 9 when you hit upgraded item holders. Leftover AD items on Vi. | Lên cấp và roll để kích hoạt 6 Juggernaut, đồng thời tìm Kayle và một chủ lực phụ. Bạn có thể lên cấp 9 khi đã có các tướng giữ trang bị được nâng cấp. Đồ STVL còn dư cho Vi. | worklist.json |
+| 107 | comp-tips | Items are very flexible so slam anything that make sense. The composition isn't high cap so make sure to play for a strong Stage 3 + 4 to guarantee good placements. If you are poor, consider an econ augment late to unlock Pyke. | Trang bị của đội hình này rất linh hoạt, vì vậy hãy ghép sớm những món hợp lý. Đội hình không có trần sức mạnh quá cao, nên hãy đảm bảo có Giai đoạn 3 và 4 đủ mạnh để đạt thứ hạng tốt. Nếu thiếu vàng, cân nhắc chọn lõi kinh tế ở giai đoạn cuối để mở khóa Pyke. | worklist.json |
+| 108 | comp-stage | Level and roll for Vayne 2 and 4 Trickshot. You can push 9 when you hit upgraded item holders. Leftover AD items on Pyke / Draven. | Lên cấp và roll tìm Vayne 2 sao cùng 4 Trickshot. Bạn có thể lên cấp 9 khi đã có các tướng giữ trang bị được nâng cấp. Đồ STVL còn dư cho Pyke/Draven. | worklist.json |
+| 109 | comp-tips | Your choice of AP carry is flexible as long as you get to the upgraded Juggernaut frontline. In this example, Yuumi + Taliyah is core, but you can also play Mel + Vlad, TF + Vayne, etc. It may be worth holding an early 5 cost on Stage 3 to unlock Taliyah during PvE rounds. | Bạn có thể chọn chủ lực AP linh hoạt, miễn là nâng cấp được dàn Juggernaut tuyến trước. Trong ví dụ này, Yuumi + Taliyah là bộ đôi cốt lõi, nhưng cũng có thể chơi Mel + Vlad, TF + Vayne, v.v. Có thể giữ một tướng 5 vàng từ sớm ở Giai đoạn 3 để mở khóa Taliyah trong các vòng PvE. | worklist.json |
+| 110 | comp-playstyle | Fast 8 · Zac carry | Fast 8 · Zac chủ lực | worklist.json |
+| 111 | comp-stage | Open with a strong AP opener, preferably around Juggernauts and Beach Pop. Slam generic AP items and Tank items for a win streak. | Khởi đầu bằng đội hình AP mạnh, tốt nhất là xoay quanh Juggernaut và Beach Pop. Ghép sớm trang bị SMPT đa dụng và trang bị chống chịu để giữ chuỗi thắng. | worklist.json |
+| 112 | comp-stage | Ideally start holding more Juggernauts to pair with the Beach Pop opener. If ahead, unlock level to 7 early to unlock Zac. | Lý tưởng nhất là bắt đầu giữ thêm các Juggernaut để kết hợp với khung Beach Pop đầu game. Nếu đang có lợi thế, hãy lên cấp 7 sớm để mở khóa Zac. | worklist.json |
+| 113 | comp-stage | Level and roll for 6 Juggernauts + Yuumi. You can push 9 when you hit upgraded item holders. Leftover AD items on Vi. | Lên cấp và roll để kích hoạt 6 Juggernaut cùng Yuumi. Bạn có thể lên cấp 9 khi đã có các tướng giữ trang bị được nâng cấp. Đồ STVL còn dư cho Vi. | worklist.json |
+| 114 | comp-tips | Your duo carry is very flexible since it scales off star level and not unit count. For example, if Kai'Sa 3 -> look for TF / Trickshot. If Evelynn 3 -> add Aurora or Pyke. Rakan and Sona are the mega max cap of the board. | Chủ lực phụ có thể linh hoạt vì sức mạnh tăng theo cấp sao chứ không phụ thuộc số lượng tướng. Ví dụ, nếu Kai'Sa lên 3 sao, hãy bổ sung TF/Trickshot. Nếu Evelynn lên 3 sao, thêm Aurora hoặc Pyke. Rakan và Sona là những lựa chọn giúp đẩy trần sức mạnh đội hình lên cao nhất. | worklist.json |
+| 115 | comp-playstyle | Fast 8 · Akali (K/DA) carry | Fast 8 · Akali (K/DA) chủ lực | worklist.json |
+| 116 | comp-stage | You can unlock Evelynn on Stage 1 PvE. Open with upgraded K/DA and slam items on Neeko for Ahri. If good K/DA collab, it may be worth fielding for Sona later. | Bạn có thể mở khóa Evelynn trong vòng PvE ở Giai đoạn 1. Khởi đầu bằng K/DA đã nâng cấp và ghép trang bị lên Neeko để giữ đồ cho Ahri. Nếu có K/DA Collab phù hợp, có thể cân nhắc đưa vào sân để hướng đến Sona về sau. | worklist.json |
+| 117 | comp-stage | Add more K/DA and frontline as you level up. Only chase for a 3* 3 cost if you high roll many copies / have items for them. | Bổ sung thêm K/DA và tướng chống chịu trong quá trình lên cấp. Chỉ theo đuổi tướng 3 vàng 3 sao khi bạn ra được nhiều bản sao hoặc có sẵn trang bị phù hợp. | worklist.json |
+| 118 | comp-stage | Level to 8 and roll for Ahri 2, Leona 2, and unlock Akali. If you're not chasing a 3* 3 cost, push 9 for 5 costs. | Lên cấp 8 và roll tìm Ahri 2 sao, Leona 2 sao, đồng thời mở khóa Akali. Nếu không nhắm đến tướng 3 vàng 3 sao, hãy lên cấp 9 để bổ sung các tướng 5 vàng. | worklist.json |
+| 119 | comp-tips | Yone is often fake on this board, so it's okay to drop Viego for strong 5 costs. Make sure to hold Neekos early and unlock Alune before your rolldown. | Yone thường không đáng để giữ trong đội hình này, vì vậy bạn có thể bỏ Viego để thay bằng các tướng 5 vàng mạnh. Hãy nhớ giữ Neeko từ sớm và mở khóa Alune trước khi xả vàng roll. | worklist.json |
+| 120 | comp-stage | Add more Prodigies and frontline as you level up. This comp doesn't need any 1 or 2 costs end game so you can slam flexibly and sell them later. | Bổ sung thêm Prodigy và tướng chống chịu trong quá trình lên cấp. Đội hình này không cần tướng 1 hoặc 2 vàng ở cuối trận, vì vậy bạn có thể ghép đồ linh hoạt từ sớm rồi bán các tướng giữ đồ sau. | worklist.json |
+| 121 | comp-stage | Level to 8 and roll for Ahri 2, A 2 star frontliner, and Alune 2. Once stable, push 9 for Mundo. Late game drop viego for Nidalee/Rakan. | Lên cấp 8 và roll tìm Ahri 2 sao, một tướng chống chịu tuyến trước 2 sao và Alune 2 sao. Khi đội hình đã ổn định, lên cấp 9 để bổ sung Mundo. Về cuối trận, bỏ Viego để thay bằng Nidalee/Rakan. | worklist.json |
+| 122 | comp-tips | Play this board if you hit yuumi copies instead of Mel. Make sure to hold 1star Illaoi and Lucian. You can drop Smeech on 9 if you don't have good items for him after he farms his first emblem for Mundo or Nidalee/Rakan. | Chơi đội hình này nếu bạn tìm được nhiều bản sao Yuumi thay vì Mel. Nhớ giữ Illaoi 1 sao và Lucian trên hàng chờ. Ở cấp 9, bạn có thể bỏ Smeech nếu không có trang bị phù hợp sau khi hắn đã tích lũy được Ấn đầu tiên, rồi thay bằng Mundo hoặc Nidalee/Rakan. | worklist.json |
+| 123 | comp-stage | Level to 8 and roll for Ahri 2, A 2 star frontliner and Yuumi 2. Once stable, push 9 for Smeech. | Lên cấp 8 và roll tìm Ahri 2 sao, một tướng chống chịu tuyến trước 2 sao cùng Yuumi 2 sao. Khi đội hình đã ổn định, lên cấp 9 để bổ sung Smeech. | worklist.json |
+| 124 | comp-tips | Comp is very item and econ intensive so ideally play when you have early Kai'Sa orb to unlock Eve + slammable items to win streak. Akali with items caps your board. | Đội hình này đòi hỏi rất nhiều trang bị và vàng, vì vậy lý tưởng nhất là chơi khi có Bóng Kai'Sa từ sớm để mở khóa Evelynn, đồng thời có các trang bị có thể ghép sớm để giữ chuỗi thắng. Akali có trang bị sẽ giúp đội hình đạt ngưỡng sức mạnh tối đa. | worklist.json |
+| 125 | comp-playstyle | Reroll · Kai'Sa carry | Reroll · Kai'Sa chủ lực | worklist.json |
+| 126 | comp-stage | You can unlock Evelynn during Stage 1 PvE. Ideally play around a K/DA Kai'Sa win streak and slam your items. | Bạn có thể mở khóa Evelynn trong vòng PvE ở Giai đoạn 1. Lý tưởng nhất là xoay quanh Kai'Sa K/DA để giữ chuỗi thắng và ghép sớm trang bị. | worklist.json |
+| 127 | comp-stage | Add more K/DA and frontline as you go. You can tank whichever of Gragas or Ekko you upgrade first. Take an item augment if you haven't already. | Bổ sung thêm K/DA và tướng chống chịu trong quá trình vận hành. Có thể dùng Gragas hoặc Ekko làm tank chính, tùy tướng nào được nâng cấp trước. Hãy chọn lõi trang bị nếu trước đó bạn chưa có. | worklist.json |
+| 128 | comp-stage | Aim to have Kai'Sa 2 and Evelynn 2 with upgraded frontline tank 2* by 4-1. Then econ up and slow roll for 3*. Once you finish, push levels for 15 K/DA + Akali. | Cố gắng có Kai'Sa 2 sao, Evelynn 2 sao và một tướng chống chịu 2 sao đã nâng cấp chậm nhất ở vòng 4-1. Sau đó tích vàng và slow roll để tìm các tướng 3 sao. Khi hoàn thành, tiếp tục lên cấp để đạt 15 K/DA và bổ sung Akali. | worklist.json |
+| 129 | comp-tips | End game transfer Neeko items onto Evelynn 3. Seraphine is optional carry but she can accelerate your econ heavily. Akali can take leftover items / utility. | Về cuối trận, chuyển trang bị của Neeko sang Evelynn 3 sao. Seraphine là chủ lực phụ không bắt buộc nhưng có thể giúp tăng tốc độ tích vàng đáng kể. Akali có thể sử dụng trang bị còn dư hoặc trang bị hỗ trợ. | worklist.json |
+| 130 | comp-playstyle | Reroll · Neeko carry | Reroll · Neeko chủ lực | worklist.json |
+| 131 | comp-stage | Roll 4 times before Stage 2 carousel to unlock Seraphine and field her. Slam items on Neeko and Lillia for win streak. Don't spend any gold into EXP. | Roll 4 lần trước vòng đi chợ ở Giai đoạn 2 để mở khóa Seraphine và đưa cô ấy vào sân. Ghép sớm trang bị cho Neeko và Lillia để giữ chuỗi thắng. Không dùng vàng để mua EXP. | worklist.json |
+| 132 | comp-tips | Positioning shown is to jump on top left enemy carry and combo with Aurora's line ability + Pyke execute. Invert this position for the top right. Prioritize Aurora -> Tank -> Utility on Mel -> Locke takes leftover items. 3x Protector Vow is BIS on Alistar, but it's hard to get. | Cách xếp đội hình trong hình nhằm giúp Locke nhảy vào chủ lực địch ở góc trên bên trái và phối hợp với kỹ năng đường thẳng của Aurora cùng đòn kết liễu của Pyke. Đảo ngược vị trí này nếu chủ lực địch ở góc trên bên phải. Ưu tiên trang bị cho Aurora, sau đó đến tank, trang bị hỗ trợ cho Mel, còn Locke dùng đồ dư. 3 Ấn Hộ Vệ là BIS cho Alistar, nhưng rất khó ghép đủ. | worklist.json |
+| 133 | comp-playstyle | Fast 8 · Alistar carry | Fast 8 · Alistar chủ lực | worklist.json |
+| 134 | comp-stage | Slam all relevant AP items and play for win streak. Since no one or two cost units are relevant for end game, you can start from any upgraded opener. | Ghép sớm mọi trang bị SMPT phù hợp và đánh để giữ chuỗi thắng. Vì không có tướng 1 hoặc 2 vàng nào cần dùng ở cuối trận, bạn có thể khởi đầu bằng bất kỳ đội hình nào có tướng đã nâng cấp. | worklist.json |
+| 135 | comp-stage | Save up gold to unlock Pyke. You can also unlock Alistar on PvE rounds if you can't get an easy vest unlock during player combat. | Tích vàng để mở khóa Pyke. Nếu không thể dễ dàng mở khóa Alistar bằng áo choàng trong giao tranh với người chơi, bạn cũng có thể mở khóa hắn ở các vòng PvE. | worklist.json |
+| 136 | comp-stage | Unlock Pyke as the main priority before your Level 8 roll down. You should be stable on upgraded tank + Locke 2 + Aurora 2. Then go 9 for 5 costs. | Ưu tiên mở khóa Pyke trước đợt xả vàng ở cấp 8. Đội hình nên ổn định với tank đã nâng cấp, Locke 2 sao và Aurora 2 sao. Sau đó lên cấp 9 để bổ sung các tướng 5 vàng. | worklist.json |
+| 137 | comp-tips | Play when you have Ziggs 2 opener with AP items because you want to prioritize Lulu items > tank > Ashe items. Lulu buffs = more Ashe DPS. | Nên chơi khi khởi đầu có Ziggs 2 sao cùng trang bị SMPT, vì thứ tự ưu tiên trang bị là Lulu > tank > Ashe. Bùa lợi từ Lulu giúp Ashe gây nhiều sát thương hơn. | worklist.json |
+| 138 | comp-playstyle | Reroll · Ashe carry | Reroll · Ashe chủ lực | worklist.json |
+| 139 | comp-stage | You can unlock Kobuko / Ashe in Stage 1 PvE. Prioritize Lulu items > tank Ashe items. | Bạn có thể mở khóa Kobuko/Ashe trong vòng PvE ở Giai đoạn 1. Ưu tiên trang bị cho Lulu, sau đó đến tank rồi mới đến Ashe. | worklist.json |
+| 140 | comp-stage | Finish your 3* then push levels for more frontline / Beachpop. Leftover carry items on Taliyah. | Hoàn thành các tướng 3 sao rồi lên cấp để bổ sung thêm chống chịu/Beach Pop. Trang bị chủ lực còn dư cho Taliyah. | worklist.json |
+| 141 | comp-tips | Pentakill emblem very good to get star levels for Mordekaiser unlock. The Rock unit slots are flexible -> can replace them late game with Choreographers or upgraded 5 costs. | Ấn Pentakill rất hữu ích để đạt cấp sao cần thiết nhằm mở khóa Mordekaiser. Các vị trí Rock có thể linh hoạt, về cuối trận có thể thay bằng Choreographer hoặc các tướng 5 vàng đã nâng cấp. | worklist.json |
+| 142 | comp-stage | Open with upgraded Pentakill and slam items on for Kayle. Gnar or Karthus can hold Kayle items. Double Rageblade is not even bad because Mordekaiser wants one later. | Khởi đầu bằng Pentakill đã nâng cấp và ghép trang bị cho Kayle. Gnar hoặc Karthus có thể giữ trang bị hộ Kayle. Dùng hai Cuồng Đao Guinsoo cũng không tệ, vì về sau Mordekaiser cũng cần một món. | worklist.json |
+| 143 | comp-stage | Level for more Pentakill and frontline. If you are ahead, you can level to 7 early to unlock Kayle. | Lên cấp để bổ sung thêm Pentakill và tướng chống chịu. Nếu đang có lợi thế, bạn có thể lên cấp 7 sớm để mở khóa Kayle. | worklist.json |
+| 144 | comp-stage | Level to 8 and roll for 7 Pentakill to unlock Mordekaiser. Once stable, go 9 for 5 costs / Choreographers. | Lên cấp 8 và roll tìm 7 Pentakill để mở khóa Mordekaiser. Khi đội hình đã ổn định, lên cấp 9 để bổ sung tướng 5 vàng/Choreographer. | worklist.json |
+| 145 | comp-tips | Malzahar provides free Shred so Void Staff / Ionic Spark is lower priority. Prodigy emblem is +1 tier in strength. True max cap of the board is Baron Nashor but many games you will end on Managers. You can tank Ekko 3 if Amumu is contested. | Malzahar có sẵn hiệu ứng giảm kháng phép, vì vậy Void Staff/Ionic Spark không còn là ưu tiên cao. Ấn Prodigy giúp tăng một bậc sức mạnh đội hình. Trần sức mạnh tối đa thực sự là Baron Nashor, nhưng nhiều trận bạn sẽ kết thúc với các Manager. Có thể dùng Ekko 3 sao làm tank nếu Amumu bị tranh. | worklist.json |
+| 146 | comp-playstyle | Reroll · Malzahar carry | Reroll · Malzahar chủ lực | worklist.json |
+| 147 | comp-stage | Ideally play around a Malzahar opener that can win streak. This composition is very Rod hungry so take Rod augments / carousels. | Lý tưởng nhất là xoay quanh Malzahar đầu game có khả năng giữ chuỗi thắng. Đội hình này cần rất nhiều Gậy Quá Khổ, vì vậy hãy ưu tiên lõi hoặc vòng đi chợ có Gậy. | worklist.json |
+| 148 | comp-stage | Add more Prodigy and frontline as you go. Finish Malzahar items by end of stage. If you are very rich, you can level to 7 early on 3-5 and roll for upgrades. | Bổ sung thêm Prodigy và tướng chống chịu trong quá trình vận hành. Hoàn thiện trang bị cho Malzahar trước khi kết thúc giai đoạn. Nếu rất dư dả, bạn có thể lên cấp 7 sớm ở vòng 3-5 và roll tìm nâng cấp. | worklist.json |
+| 149 | comp-stage | Aim to have Malazahar 2 and upgraded frontline tank 2* by 4-1. Then econ up and slow roll for 3*. Once you finish, push levels for Managers or Baron Nashor. | Cố gắng có Malzahar 2 sao và một tướng chống chịu 2 sao đã nâng cấp chậm nhất ở vòng 4-1. Sau đó tích vàng và slow roll để tìm các tướng 3 sao. Khi hoàn thành, tiếp tục lên cấp để bổ sung Manager hoặc Baron Nashor. | worklist.json |
+| 150 | comp-tips | Always bias Sett. On 5 Heartsteel, bias Ksante > Aphelios. If you need more frontline, keep 2nd Bias on Ksante. Heartsteel emblem is strong for the whole team. | Luôn ưu tiên Sett. Khi đạt 5 Heartsteel, ưu tiên K'Sante hơn Aphelios. Nếu cần thêm chống chịu, đặt ưu tiên thứ hai vào K'Sante. Ấn Heartsteel rất mạnh khi dùng cho toàn đội. | worklist.json |
+| 151 | comp-playstyle | Reroll · Sett carry | Reroll · Sett chủ lực | worklist.json |
+| 152 | comp-stage | Slam items on Sett for win streak. Don't spend any gold into EXP. Add more Heartsteel and Frontman as you level | Ghép sớm trang bị cho Sett để giữ chuỗi thắng. Không dùng vàng để mua EXP. Khi lên cấp, bổ sung thêm Heartsteel và Frontman. | worklist.json |
+| 153 | comp-stage | Slow roll above 50g on level 5 for Sett 3 then push levels. Finish 3 items for Sett then work on tank items. Ezreal can duo carry Aphelios items. | Slow roll trên 50 vàng ở cấp 5 để tìm Sett 3 sao rồi tiếp tục lên cấp. Hoàn thiện 3 món trang bị cho Sett trước, sau đó chuyển sang ghép đồ chống chịu. Ezreal có thể làm chủ lực phụ và dùng trang bị của Aphelios. | worklist.json |
+| 154 | comp-stage | Rush 7 Heartsteel + Manager as your default level 8 board. Extra items go on Aphelios. Give leftover AP on Alune. | Hướng đến 7 Heartsteel + Manager làm khung mặc định ở cấp 8. Trang bị còn dư cho Aphelios. Đồ SMPT còn dư cho Alune. | worklist.json |
+| 155 | comp-tips | Ideally play win streak True Damage and flip to B-side lose streak when the lobby spikes. But you can also start lose streak if needed. Can also primary tank Illaoi 3. | Lý tưởng nhất là đánh chuỗi thắng với True Damage rồi chuyển sang chuỗi thua ở nhánh B-Side khi lobby tăng sức mạnh. Tuy nhiên, bạn cũng có thể bắt đầu bằng chuỗi thua nếu cần. Illaoi 3 sao cũng có thể làm tank chính. | worklist.json |
+| 156 | comp-playstyle | Reroll · Qiyana carry | Reroll · Qiyana chủ lực | worklist.json |
+| 157 | comp-stage | You can unlock Evelynn in Stage 1 PvE. If you have early slams and upgrades, play A-side win streak. Otherwise, lose streak on B-side. | Bạn có thể mở khóa Evelynn trong vòng PvE ở Giai đoạn 1. Nếu có trang bị ghép sớm và tướng nâng cấp, hãy đánh chuỗi thắng ở nhánh A-Side. Nếu không, chuyển sang chuỗi thua ở nhánh B-Side. | worklist.json |
+| 158 | comp-stage | Cash out a big True Damage reward (400+) and finish your 3*. Push levels for more frontline / Renegades. Akali caps your board. | Cash out phần thưởng True Damage lớn (400+) và hoàn thành các tướng 3 sao. Tiếp tục lên cấp để bổ sung chống chịu/Renegade. Akali sẽ giúp đội hình đạt ngưỡng sức mạnh tối đa. | worklist.json |
+| 159 | comp-tips | Early game you can use the Rock summon as a psuedo tank, but late game consider him a melee carry. Strongly consider taking an econ augment to unlock Pyke. Cut Varus > Camille if you have Rock Emblem(s). End game drop down to 3/5 Rock for 5 cost value. | Đầu game có thể dùng Rock triệu hồi làm tướng chống chịu tạm thời, nhưng về cuối trận hãy cân nhắc dùng hắn như một chủ lực cận chiến. Rất nên chọn lõi kinh tế để mở khóa Pyke. Nếu có Ấn Rock, hãy bỏ Varus trước Camille. Cuối trận giảm xuống 3/5 Rock để dành chỗ cho các tướng 5 vàng mạnh. | worklist.json |
+| 160 | comp-stage | Open with upgraded Rock and slam items on Varus for Jinx. You can prioritize Vayne items a little more because Infernal is a psuedo tank early. | Khởi đầu bằng Rock đã nâng cấp và ghép trang bị lên Varus để giữ đồ cho Jinx. Có thể ưu tiên trang bị cho Vayne hơn một chút vì Infernal đóng vai trò như một tướng chống chịu tạm thời ở đầu game. | worklist.json |
+| 161 | comp-stage | Level for more Rock and frontline. Don't be in a rush to unlock Vayne because you need heavy econ for Pyke. | Lên cấp để bổ sung thêm Rock và tướng chống chịu. Đừng vội mở khóa Vayne vì bạn cần tích lũy rất nhiều vàng để mở khóa Pyke. | worklist.json |
+| 162 | comp-stage | Unlock Vayne and Pyke. Roll hard on level 8 to upgrade Vayne and get 7 Rock online. Then go 9 for 5 costs. | Mở khóa Vayne và Pyke. Roll mạnh ở cấp 8 để nâng cấp Vayne và kích hoạt 7 Rock. Sau đó lên cấp 9 để bổ sung các tướng 5 vàng. | worklist.json |
+| 163 | comp-tips | Comp is good with lots of artifacts. Make sure Amumu has no adjacent allies for Emo. Consider Dropping 6 slayer on level 7 if you highroll an econ generating 5 cost like MF/TF. | Đội hình này mạnh khi có nhiều trang bị Tạo Tác. Đảm bảo Amumu không có đồng minh đứng cạnh để tận dụng Emo. Cân nhắc bỏ mốc 6 Slayer ở cấp 7 nếu bạn ra sớm tướng 5 vàng tạo vàng như MF/TF. | worklist.json |
+| 164 | comp-playstyle | Reroll · Amumu carry | Reroll · Amumu chủ lực | worklist.json |
+| 165 | comp-stage | Ideally play around a Viego opener that can win streak to scale his swords. This composition is very Sword hungry so take Sword augments / carousels. | Lý tưởng nhất là xoay quanh Viego đầu game có khả năng giữ chuỗi thắng để tích lũy sức mạnh cho kiếm của hắn. Đội hình này cần rất nhiều Kiếm B.F., vì vậy hãy ưu tiên lõi hoặc vòng đi chợ có Kiếm. | worklist.json |
+| 166 | comp-stage | Add more Slayer and frontline as you go. Try to focus on itemizing 1 of Viego / Briar first + tank before working on the other carry. | Bổ sung thêm Slayer và tướng chống chịu trong quá trình vận hành. Hãy tập trung ghép trang bị cho một trong hai chủ lực Viego/Briar trước, đồng thời hoàn thiện tank rồi mới chuyển sang chủ lực còn lại. | worklist.json |
+| 167 | comp-stage | Aim to have Viego 2, Briar 2, and Amumu 2* by 4-1. Then econ up and slow roll for 3*. | Cố gắng có Viego 2 sao, Briar 2 sao và Amumu 2 sao ở vòng 4-1. Sau đó tích vàng và slow roll để tìm các tướng 3 sao. | worklist.json |
+| 168 | comp-tips | Best with Swiftstriker emblem on Graves. Leftover AD on Pyke. Leftover AP on Aurora. Econ augment is helpful to reach Pyke unlock condition. | Mạnh nhất khi có Ấn Swiftstriker cho Graves. Đồ STVL còn dư cho Pyke, đồ SMPT còn dư cho Aurora. Lõi kinh tế sẽ giúp đạt điều kiện mở khóa Pyke dễ hơn. | worklist.json |
+| 169 | comp-stage | Play around any upgraded melee Fighter / Assassin opener that can win streak. Early Beach Pop is not important since no one holds Graves items. | Xoay quanh bất kỳ đội hình khởi đầu nào có tướng Đấu Sĩ/Sát Thủ cận chiến đã nâng cấp và có thể giữ chuỗi thắng. Beach Pop đầu game không quan trọng vì không có tướng nào giữ trang bị của Graves. | worklist.json |
+| 170 | comp-stage | Level for more Juggernauts and Renegades. If ahead, you can push 7 early to unlock Zac. However, be mindful of your econ for Pyke. | Lên cấp để bổ sung thêm Juggernaut và Renegade. Nếu đang có lợi thế, bạn có thể lên cấp 7 sớm để mở khóa Zac. Tuy nhiên, hãy chú ý giữ đủ vàng để mở khóa Pyke. | worklist.json |
+| 171 | comp-stage | Level to 8 and roll down for Graves 2 and a 4-cost Juggernaut tank upgrade. If you don't have Pyke unlocked, play any Renegade instead. | Lên cấp 8 và xả vàng tìm Graves 2 sao cùng một tướng tank Juggernaut 4 vàng đã nâng cấp. Nếu chưa mở khóa Pyke, hãy dùng bất kỳ Renegade nào thay thế. | worklist.json |
+| 172 | comp-tips | Annie loses her anti-heal properties when played as the carry. The longer Annie can ride Tibbers, the better. Gwen's Shroud gets max value if you clump, but greed it less if facing big AOE spells. | Annie mất hiệu ứng giảm hồi máu khi được chơi làm chủ lực. Annie có thể cưỡi Tibbers càng lâu thì càng tốt. Gwen's Shroud đạt hiệu quả tối đa khi xếp đội hình cụm lại, nhưng đừng quá tham giữ vị trí này nếu gặp đối thủ có kỹ năng diện rộng mạnh. | worklist.json |
+| 173 | comp-playstyle | Reroll · Annie carry | Reroll · Annie chủ lực | worklist.json |
+| 174 | comp-stage | Slam items on Annie for win streak. Don't spend any gold into EXP. Add more Ionic Spark and Annie traits as you level. | Ghép sớm trang bị cho Annie để giữ chuỗi thắng. Không dùng vàng để mua EXP. Khi lên cấp, bổ sung thêm Ionic Spark và các tộc/hệ của Annie. | worklist.json |
+| 175 | comp-stage | Level to 6 and roll for 2* Annie with 5 Ionic Spark. Econ back up to 50g and slow roll for 3*. | Lên cấp 6 và roll tìm Annie 2 sao cùng 5 Ionic Spark. Sau đó tích vàng trở lại mốc 50 và slow roll để tìm Annie 3 sao. | worklist.json |
+| 176 | comp-stage | Finish your 3* then push levels for 7 Ionic Spark to start scaling stats. If you can't get Tibbers 3, prioritize Shyvana tank instead. | Hoàn thành Annie 3 sao rồi tiếp tục lên cấp để đạt 7 Ionic Spark và bắt đầu gia tăng chỉ số. Nếu không thể lên Tibbers 3 sao, hãy ưu tiên Shyvana làm tank. | worklist.json |
+| 177 | comp-tips | Keep the Decibel levels balanced between AD / HP because there are diminishing returns maxing either stat. If you can't get 4 Trickshot, flex in Choreographers. Twisted Fate gives free anti-heal but if you can't reach him build your own anti-heal item. | Giữ cân bằng chỉ số Decibel giữa STVL và Máu vì hiệu quả tăng thêm sẽ giảm dần nếu dồn tối đa vào một chỉ số. Nếu không thể đạt 4 Trickshot, hãy linh hoạt bổ sung Choreographer. Twisted Fate có sẵn hiệu ứng giảm hồi máu, nhưng nếu không thể đưa hắn vào đội hình thì hãy tự ghép trang bị giảm hồi máu. | worklist.json |
+| 178 | comp-playstyle | Reroll · Viego carry | Reroll · Viego chủ lực | worklist.json |
+| 179 | comp-stage | Add more Trickshot and frontline as you go. Try to focus on itemizing 1 of Draven / Viego first + tank before working on the other carry. | Bổ sung thêm Trickshot và tướng chống chịu trong quá trình vận hành. Hãy tập trung ghép trang bị cho một trong hai chủ lực Draven/Viego trước, đồng thời hoàn thiện tank rồi mới chuyển sang chủ lực còn lại. | worklist.json |
+| 180 | comp-stage | Aim to have Viego 2 and Draven 2 with upgraded frontline tank 2* by 4-1. Then econ up and slow roll for 3*. Once you finish, push levels for 4 Trickshot and Choreographer. | Cố gắng có Viego 2 sao, Draven 2 sao và một tướng chống chịu 2 sao đã nâng cấp ở vòng 4-1. Sau đó tích vàng và slow roll để tìm các tướng 3 sao. Khi hoàn thành, tiếp tục lên cấp để đạt 4 Trickshot và Choreographer. | worklist.json |
+| 181 | comp-tips | Pyke slot is flexible. Always aim to play 4 Trickshot late game. The composition isn't high cap so make sure to play for a strong Stage 3 + 4 to guarantee good placements. If you are poor, consider an econ augment late to unlock Pyke. | Vị trí Pyke có thể linh hoạt. Luôn hướng đến 4 Trickshot ở cuối trận. Đội hình này không có trần sức mạnh quá cao, vì vậy hãy đảm bảo Giai đoạn 3 và 4 đủ mạnh để đạt thứ hạng tốt. Nếu thiếu vàng, cân nhắc chọn lõi kinh tế ở giai đoạn cuối để mở khóa Pyke. | worklist.json |
+| 182 | comp-tips | Keep the Decibel levels balanced between AD / HP because there are diminishing returns maxing either stat. K/DA unit slos are flexible -> Can flex in more Juggernauts or flexible tanks like Amumu + Alistar. Twisted Fate gives free anti-heal but if you can't reach him, build your own anti-heal item. | Giữ cân bằng chỉ số Decibel giữa STVL và Máu vì hiệu quả tăng thêm sẽ giảm dần nếu dồn tối đa vào một chỉ số. Các vị trí K/DA có thể linh hoạt — có thể thay bằng Juggernaut hoặc các tank linh hoạt như Amumu + Alistar. Twisted Fate có sẵn hiệu ứng giảm hồi máu, nhưng nếu không thể đưa hắn vào đội hình thì hãy tự ghép trang bị giảm hồi máu. | worklist.json |
+| 183 | comp-playstyle | Reroll · Draven carry | Reroll · Draven chủ lực | worklist.json |
+| 184 | comp-stage | Gnar 2 is a good opener with Rageblade + Trickshot. Slam every item for Draven / Kai'Sa and aim for a win streak. | Gnar 2 sao là khởi đầu tốt với Cuồng Đao Guinsoo và Trickshot. Ghép sớm mọi trang bị cho Draven/Kai'Sa và hướng đến chuỗi thắng. | worklist.json |
+| 185 | comp-stage | Add more Trickshot and Juggernaut frontline as you go. Try to focus on itemizing 1 of Draven / Viego first + tank before working on the other carry. | Bổ sung thêm Trickshot và dàn Juggernaut tuyến trước trong quá trình vận hành. Hãy tập trung ghép trang bị cho một trong hai chủ lực Draven/Viego trước, đồng thời hoàn thiện tank rồi mới chuyển sang chủ lực còn lại. | worklist.json |
+| 186 | comp-stage | Aim to have Kai'Sa 2 and Draven 2 with upgraded frontline tank 2* by 4-1. Then econ up and slow roll for 3*. Once you finish, push levels for 4 Trickshot. | Cố gắng có Kai'Sa 2 sao, Draven 2 sao và một tướng chống chịu 2 sao đã nâng cấp ở vòng 4-1. Sau đó tích vàng và slow roll để tìm các tướng 3 sao. Khi hoàn thành, tiếp tục lên cấp để đạt 4 Trickshot. | worklist.json |
+| 187 | comp-tips | Ideally aim for 500+ Cashout, but try to avoid being at true 1 life when doing so. True Damage emblem helps you get to 5 TD early without leveling for Yasuo. | Lý tưởng nhất là nhắm đến mốc Cashout 500+, nhưng tránh để máu tụt xuống đúng 1 khi thực hiện. Ấn True Damage giúp bạn đạt mốc 5 True Damage sớm mà không cần lên cấp để đưa Yasuo vào sân. | worklist.json |
+| 188 | comp-playstyle | Fast 8 · Akali (True Damage) carry | Fast 8 · Akali (True Damage) chủ lực | worklist.json |
+| 189 | comp-stage | Ideally play win streak True Damage and flip to B-side lose streak when the lobby spikes. But you can also start lose streak if needed. | Lý tưởng nhất là đánh chuỗi thắng với True Damage rồi chuyển sang chuỗi thua ở nhánh B-Side khi lobby tăng sức mạnh. Tuy nhiên, bạn cũng có thể bắt đầu bằng chuỗi thua nếu cần. | worklist.json |
+| 190 | comp-stage | If you're win streaking, you can level to 7 early to get Yasuo for 5 True Damage. When you start falling off, swich to B-side lose streak. | Nếu đang giữ chuỗi thắng, bạn có thể lên cấp 7 sớm để đưa Yasuo vào sân và kích hoạt 5 True Damage. Khi đội hình bắt đầu hụt sức mạnh, hãy chuyển sang nhánh B-Side để đánh chuỗi thua. | worklist.json |
