@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T05:56:29.809Z",
+  "generatedAt": "2026-12-12T15:18:48.414Z",
   "set": 19,
   "patch": "19.1",
   "sources": [
@@ -26,7 +26,7 @@
   "seedSimilar": 0.6,
   "measureSimilar": 0.5,
   "overlaySimilar": 0.6,
-  "total": 12,
+  "total": 11,
   "candidates": [
     {
       "title": "Beach Pop Graves Aurora",
@@ -45,6 +45,20 @@
       },
       "statsSource": "MetaTFT",
       "units": [
+        {
+          "name": "Maracas",
+          "row": 3,
+          "col": 5,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Ukelele",
+          "row": 1,
+          "col": 3,
+          "items": [],
+          "stars": null
+        },
         {
           "name": "Zoe",
           "row": 3,
@@ -112,16 +126,6 @@
             "Protector's Vow"
           ],
           "stars": null
-        },
-        {
-          "name": "Taliyah",
-          "row": 2,
-          "col": 4,
-          "items": [
-            "Void Staff",
-            "Morellonomicon"
-          ],
-          "stars": null
         }
       ],
       "early": [
@@ -171,7 +175,9 @@
         "tftacademy"
       ],
       "sourceCount": 1,
-      "variants": [],
+      "variants": [
+        "Taliyah"
+      ],
       "links": [
         {
           "source": "tftacademy",
@@ -186,9 +192,346 @@
       "rescued": null,
       "overlay": {
         "slug": "aurora-beach-pop",
-        "jaccard": 0.89,
+        "jaccard": 0.64,
         "tier": "C"
       },
+      "reason": "1 nguồn guide, số liệu chưa đủ cứu"
+    },
+    {
+      "title": "Renegade Juggernaut Graves",
+      "titleVi": null,
+      "tier": "B",
+      "situational": false,
+      "style": "Fast 8",
+      "difficulty": 2,
+      "trend": "down",
+      "playstyle": "Fast 8 · Graves carry",
+      "playstyleVi": null,
+      "stats": {
+        "avg": 4.73,
+        "games": 6894,
+        "level": 9
+      },
+      "statsSource": "MetaTFT",
+      "units": [
+        {
+          "name": "Maracas",
+          "row": 1,
+          "col": 1,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Taric",
+          "row": 3,
+          "col": 6,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Samira",
+          "row": 3,
+          "col": 0,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Evelynn",
+          "row": 3,
+          "col": 4,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Yorick",
+          "row": 0,
+          "col": 2,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Aurora",
+          "row": 2,
+          "col": 1,
+          "items": [
+            "Morellonomicon",
+            "Spear of Shojin"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Graves",
+          "row": 1,
+          "col": 0,
+          "items": [
+            "Hand Of Justice",
+            "Striker's Flail",
+            "Sterak's Gage"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Zac",
+          "row": 0,
+          "col": 1,
+          "items": [
+            "Protector's Vow",
+            "Warmog's Armor",
+            "Evenshroud"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Vi",
+          "row": 1,
+          "col": 2,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Pyke",
+          "row": 2,
+          "col": 2,
+          "items": [
+            "Thief's Gloves"
+          ],
+          "stars": null
+        }
+      ],
+      "early": [
+        "Katarina",
+        "Olaf",
+        "Taric",
+        "Kayn"
+      ],
+      "carry": "Graves",
+      "items": [
+        "Hand Of Justice",
+        "Striker's Flail",
+        "Sterak's Gage"
+      ],
+      "augments": [
+        "Slammin'",
+        "Patient Study",
+        "Advanced Loan",
+        "Swordsmith",
+        "Sword Overflow",
+        "Epic Rolldown",
+        "Renegade Crown"
+      ],
+      "augmentTypes": [
+        "ITEMS",
+        "ECON",
+        "COMBAT"
+      ],
+      "alt": [
+        {
+          "name": "Graves",
+          "stars": null,
+          "items": [
+            "Hellfire Hatchet",
+            "Titanic Hydra",
+            "Death's Defiance"
+          ]
+        }
+      ],
+      "tips": "BIS Graves is somewhat fake so just slam relevant AD Fighter items for win streak. Leftover AD on Pyke. Leftover AP on Aurora. Econ augment is helpful to reach Pyke unlock condition.",
+      "tipsVi": null,
+      "stages": [
+        {
+          "stage": "Stage 2",
+          "text": "Play around any upgraded melee Fighter / Assassin opener that can win streak. Early Beach Pop is not important since no one holds Graves items."
+        },
+        {
+          "stage": "Stage 3",
+          "text": "Level for more Juggernauts and Renegades. If ahead, you can push 7 early to unlock Zac. However, be mindful of your econ for Pyke."
+        },
+        {
+          "stage": "Stage 4",
+          "text": "Level to 8 and roll down for Graves 2 and a 4-cost Juggernaut tank upgrade. If you don't have Pyke unlocked, play any Renegade instead."
+        }
+      ],
+      "cover": null,
+      "sources": [
+        "tftacademy"
+      ],
+      "sourceCount": 1,
+      "variants": [],
+      "links": [
+        {
+          "source": "tftacademy",
+          "name": "Renegade Juggernaut Graves",
+          "url": null,
+          "tier": "B"
+        }
+      ],
+      "slug": "renegade-juggernaut-graves",
+      "gaps": [],
+      "score": 0.325,
+      "rescued": null,
+      "overlay": {
+        "slug": "graves-renegade",
+        "jaccard": 0.9,
+        "tier": "B"
+      },
+      "reason": "1 nguồn guide, số liệu chưa đủ cứu"
+    },
+    {
+      "title": "Jazz Xayah Flex",
+      "titleVi": null,
+      "tier": "B",
+      "situational": false,
+      "style": "Fast 8",
+      "difficulty": 3,
+      "trend": null,
+      "playstyle": "Fast 8 · Xayah carry",
+      "playstyleVi": null,
+      "stats": {
+        "avg": null,
+        "games": 0,
+        "level": null
+      },
+      "statsSource": null,
+      "units": [
+        {
+          "name": "Lucian",
+          "row": 3,
+          "col": 6,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Xayah",
+          "row": 3,
+          "col": 0,
+          "items": [
+            "Last Whisper",
+            "Spear of Shojin",
+            "Infinity Edge"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Wukong",
+          "row": 0,
+          "col": 2,
+          "items": [
+            "Warmog's Armor",
+            "Bramble Vest",
+            "Dragon's Claw"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Rell",
+          "row": 0,
+          "col": 5,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Yuumi",
+          "row": 3,
+          "col": 1,
+          "items": [
+            "Morellonomicon",
+            "Spear of Shojin",
+            "Void Staff"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Yone",
+          "row": 3,
+          "col": 3,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Smeech",
+          "row": 3,
+          "col": 2,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Illaoi",
+          "row": 0,
+          "col": 3,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Galio",
+          "row": 0,
+          "col": 4,
+          "items": [],
+          "stars": null
+        }
+      ],
+      "early": [
+        "Nasus",
+        "Samira",
+        "Gnar",
+        "Jax"
+      ],
+      "carry": "Xayah",
+      "items": [
+        "Last Whisper",
+        "Spear of Shojin",
+        "Infinity Edge"
+      ],
+      "augments": [
+        "All That Shimmers",
+        "Bodyguard Training",
+        "Epic Rolldown",
+        "Augmented Power",
+        "Booster Pack",
+        "Sword Overflow",
+        "Swordsmith",
+        "Carve a Path"
+      ],
+      "augmentTypes": [
+        "ITEMS",
+        "ECON",
+        "COMBAT"
+      ],
+      "alt": [],
+      "tips": "4 Gu Feng is not important but they can flex onto the board as needed. If you get extra swords and can unlock Thresh, play towards Classical package > Illbeats.",
+      "tipsVi": null,
+      "stages": [
+        {
+          "stage": "Stage 2",
+          "text": "Play around early AD win streak opener around Shojin and Sword items. Ideally start getting Thresh unlocked so you can flex Jhin + Thresh if needed."
+        },
+        {
+          "stage": "Stage 3",
+          "text": "Play standard leveling curve (6 @ 3-2, 7 @ 3-5). Field Xayah ASAP if you find her early to start stacking damage for Wukong."
+        },
+        {
+          "stage": "Stage 4",
+          "text": "Level to 8 and roll until you have Xayah 2 + Wukong 2. If you play 4 Gu Feng, take Scroll of Prayer to be safe. Go 9 for Smeech."
+        }
+      ],
+      "cover": null,
+      "sources": [
+        "tftacademy"
+      ],
+      "sourceCount": 1,
+      "variants": [],
+      "links": [
+        {
+          "source": "tftacademy",
+          "name": "Jazz Xayah Flex",
+          "url": null,
+          "tier": "B"
+        }
+      ],
+      "slug": "jazz-xayah-flex",
+      "gaps": [],
+      "score": 0.325,
+      "rescued": null,
+      "overlay": null,
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
     },
     {
@@ -356,12 +699,174 @@
       ],
       "slug": "jazz-zeri-vlad",
       "gaps": [],
-      "score": 0.46,
+      "score": 0.459,
       "rescued": null,
       "overlay": {
         "slug": "bard-swiftstriker",
         "jaccard": 1,
         "tier": "C"
+      },
+      "reason": "1 nguồn guide, số liệu chưa đủ cứu"
+    },
+    {
+      "title": "Lifeguard on Duty Renekton Reroll",
+      "titleVi": null,
+      "tier": "A",
+      "situational": true,
+      "style": "Reroll",
+      "difficulty": 1,
+      "trend": "down",
+      "playstyle": "Reroll · Renekton carry",
+      "playstyleVi": null,
+      "stats": {
+        "avg": 4.25,
+        "games": 7660,
+        "level": 8
+      },
+      "statsSource": "MetaTFT",
+      "units": [
+        {
+          "name": "Ashe",
+          "row": 3,
+          "col": 0,
+          "items": [
+            "Last Whisper",
+            "Red Buff",
+            "Guinsoo's Rageblade"
+          ],
+          "stars": 3
+        },
+        {
+          "name": "Jax",
+          "row": 3,
+          "col": 1,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Renekton",
+          "row": 2,
+          "col": 0,
+          "items": [
+            "Sterak's Gage",
+            "Infinity Edge",
+            "Hand Of Justice"
+          ],
+          "stars": 3
+        },
+        {
+          "name": "Bard",
+          "row": 3,
+          "col": 6,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Taric",
+          "row": 1,
+          "col": 1,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "K'Sante",
+          "row": 0,
+          "col": 3,
+          "items": [
+            "Crownguard",
+            "Warmog's Armor",
+            "Gargoyle Stoneplate"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Vi",
+          "row": 2,
+          "col": 2,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Galio",
+          "row": 1,
+          "col": 0,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Maracas",
+          "row": 2,
+          "col": 1,
+          "items": [],
+          "stars": null
+        }
+      ],
+      "early": [
+        "Sett",
+        "Taric",
+        "Ashe",
+        "Renekton"
+      ],
+      "carry": "Renekton",
+      "items": [
+        "Sterak's Gage",
+        "Infinity Edge",
+        "Hand Of Justice"
+      ],
+      "augments": [
+        "Swordsmith",
+        "Sword Overflow",
+        "Solo Plate",
+        "Heroic Grab Bag",
+        "Marksman Apprentice",
+        "Radiant Relics"
+      ],
+      "augmentTypes": [
+        "ITEMS",
+        "ECON"
+      ],
+      "alt": [],
+      "tips": "Renekton items > Tank items > Ashe items. Jax 3 is luxury so only chase if you have lots of resources / high rolling. Build true tank items (avoid Sunfire / Evenshroud if possible) because the longer your tank stalls, the more AD Renekton ramps.",
+      "tipsVi": null,
+      "stages": [
+        {
+          "stage": "Stage 2",
+          "text": "You can unlock Ashe on Stage 1 PvE. Slam items for Renekton and your tank and try to win streak if possible."
+        },
+        {
+          "stage": "Stage 3",
+          "text": "Level to 6 and roll for 2* Renekton with 3 Beach Pop + Frontman + Swiftstriker. Econ back up to 50g and slow roll for 3*."
+        },
+        {
+          "stage": "Stage 4",
+          "text": "Finish your 3* then push levels for more Jazz value. Make sure to unlock Zac on 7 with Beach Pop + Juggernauts. Cap with Vi / 5 costs."
+        }
+      ],
+      "cover": {
+        "kind": "augment",
+        "name": "Lifeguard on Duty"
+      },
+      "sources": [
+        "tftacademy"
+      ],
+      "sourceCount": 1,
+      "variants": [],
+      "links": [
+        {
+          "source": "tftacademy",
+          "name": "Lifeguard on Duty Renekton Reroll",
+          "url": null,
+          "tier": "X"
+        }
+      ],
+      "slug": "lifeguard-on-duty-renekton-reroll",
+      "gaps": [],
+      "score": 0.388,
+      "rescued": null,
+      "overlay": {
+        "slug": "renekton-flex",
+        "jaccard": 0.7,
+        "tier": "A"
       },
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
     },
@@ -522,186 +1027,14 @@
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
     },
     {
-      "title": "Renegade Juggernaut Graves",
+      "title": "Rock Classical Jhin Vayne",
       "titleVi": null,
       "tier": "B",
       "situational": false,
       "style": "Fast 8",
       "difficulty": 2,
-      "trend": "down",
-      "playstyle": "Fast 8 · Graves carry",
-      "playstyleVi": null,
-      "stats": {
-        "avg": 4.73,
-        "games": 6894,
-        "level": 9
-      },
-      "statsSource": "MetaTFT",
-      "units": [
-        {
-          "name": "Taric",
-          "row": 3,
-          "col": 6,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Samira",
-          "row": 3,
-          "col": 0,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Evelynn",
-          "row": 3,
-          "col": 4,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Yorick",
-          "row": 0,
-          "col": 2,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Aurora",
-          "row": 2,
-          "col": 1,
-          "items": [
-            "Morellonomicon",
-            "Spear of Shojin"
-          ],
-          "stars": null
-        },
-        {
-          "name": "Graves",
-          "row": 1,
-          "col": 0,
-          "items": [
-            "Hand Of Justice",
-            "Striker's Flail",
-            "Sterak's Gage"
-          ],
-          "stars": null
-        },
-        {
-          "name": "Zac",
-          "row": 0,
-          "col": 1,
-          "items": [
-            "Protector's Vow",
-            "Warmog's Armor",
-            "Evenshroud"
-          ],
-          "stars": null
-        },
-        {
-          "name": "Vi",
-          "row": 1,
-          "col": 2,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Pyke",
-          "row": 2,
-          "col": 2,
-          "items": [
-            "Thief's Gloves"
-          ],
-          "stars": null
-        }
-      ],
-      "early": [
-        "Katarina",
-        "Olaf",
-        "Taric",
-        "Kayn"
-      ],
-      "carry": "Graves",
-      "items": [
-        "Hand Of Justice",
-        "Striker's Flail",
-        "Sterak's Gage"
-      ],
-      "augments": [
-        "Slammin'",
-        "Patient Study",
-        "Advanced Loan",
-        "Swordsmith",
-        "Sword Overflow",
-        "Epic Rolldown",
-        "Renegade Crown"
-      ],
-      "augmentTypes": [
-        "ITEMS",
-        "ECON",
-        "COMBAT"
-      ],
-      "alt": [
-        {
-          "name": "Graves",
-          "stars": null,
-          "items": [
-            "Hellfire Hatchet",
-            "Titanic Hydra",
-            "Death's Defiance"
-          ]
-        }
-      ],
-      "tips": "BIS Graves is somewhat fake so just slam relevant AD Fighter items for win streak. Leftover AD on Pyke. Leftover AP on Aurora. Econ augment is helpful to reach Pyke unlock condition.",
-      "tipsVi": null,
-      "stages": [
-        {
-          "stage": "Stage 2",
-          "text": "Play around any upgraded melee Fighter / Assassin opener that can win streak. Early Beach Pop is not important since no one holds Graves items."
-        },
-        {
-          "stage": "Stage 3",
-          "text": "Level for more Juggernauts and Renegades. If ahead, you can push 7 early to unlock Zac. However, be mindful of your econ for Pyke."
-        },
-        {
-          "stage": "Stage 4",
-          "text": "Level to 8 and roll down for Graves 2 and a 4-cost Juggernaut tank upgrade. If you don't have Pyke unlocked, play any Renegade instead."
-        }
-      ],
-      "cover": null,
-      "sources": [
-        "tftacademy"
-      ],
-      "sourceCount": 1,
-      "variants": [],
-      "links": [
-        {
-          "source": "tftacademy",
-          "name": "Renegade Juggernaut Graves",
-          "url": null,
-          "tier": "B"
-        }
-      ],
-      "slug": "renegade-juggernaut-graves",
-      "gaps": [],
-      "score": 0.325,
-      "rescued": null,
-      "overlay": {
-        "slug": "graves-renegade",
-        "jaccard": 1,
-        "tier": "B"
-      },
-      "reason": "1 nguồn guide, số liệu chưa đủ cứu"
-    },
-    {
-      "title": "Illbeats Draven",
-      "titleVi": null,
-      "tier": "B",
-      "situational": false,
-      "style": "Reroll",
-      "difficulty": 1,
       "trend": null,
-      "playstyle": "Reroll · Draven carry",
+      "playstyle": "Fast 8 · Jhin carry",
       "playstyleVi": null,
       "stats": {
         "avg": null,
@@ -711,129 +1044,121 @@
       "statsSource": null,
       "units": [
         {
-          "name": "Braum",
-          "row": 0,
-          "col": 3,
-          "items": [
-            "Crownguard",
-            "Gargoyle Stoneplate",
-            "Warmog's Armor"
-          ],
-          "stars": null
-        },
-        {
-          "name": "Swain",
-          "row": 1,
-          "col": 1,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Olaf",
-          "row": 1,
-          "col": 5,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Illaoi",
-          "row": 1,
-          "col": 6,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Draven",
+          "name": "Varus",
           "row": 3,
           "col": 0,
-          "items": [
-            "Gold Collector",
-            "Infinity Edge",
-            "Blue Buff"
-          ],
-          "stars": null
-        },
-        {
-          "name": "Kai'Sa",
-          "row": 3,
-          "col": 1,
-          "items": [
-            "Guinsoo's Rageblade",
-            "Last Whisper",
-            "Red Buff"
-          ],
-          "stars": null
-        },
-        {
-          "name": "Yuumi",
-          "row": 3,
-          "col": 4,
           "items": [],
+          "stars": null
+        },
+        {
+          "name": "Samira",
+          "row": 3,
+          "col": 2,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Jhin",
+          "row": 3,
+          "col": 6,
+          "items": [
+            "Deathblade",
+            "Infinity Edge",
+            "Last Whisper"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Thresh",
+          "row": 0,
+          "col": 4,
+          "items": [
+            "Spirit Visage",
+            "Crownguard",
+            "Gargoyle Stoneplate"
+          ],
           "stars": null
         },
         {
           "name": "Vayne",
           "row": 3,
-          "col": 6,
+          "col": 5,
+          "items": [
+            "Guinsoo's Rageblade",
+            "Kraken's Fury"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Pyke",
+          "row": 3,
+          "col": 3,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Vladimir",
+          "row": 2,
+          "col": 4,
+          "items": [
+            "Void Staff",
+            "Morellonomicon",
+            "Adaptive Helm"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Infernal Idol",
+          "row": 2,
+          "col": 3,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Swain",
+          "row": 2,
+          "col": 2,
           "items": [],
           "stars": null
         }
       ],
-      "early": [
-        "Draven",
-        "Illaoi",
-        "Sett"
-      ],
-      "carry": "Draven",
+      "early": [],
+      "carry": "Jhin",
       "items": [
-        "Gold Collector",
+        "Deathblade",
         "Infinity Edge",
-        "Blue Buff"
+        "Last Whisper"
       ],
       "augments": [],
-      "augmentTypes": [
-        "ITEMS",
-        "ECON"
-      ],
+      "augmentTypes": [],
       "alt": [],
-      "tips": "Ideally play from Draven Orb or Illbeats Emblem with good Draven items. Roll until you hit 3-star carry and tank. Can go to 0g. Only greed gold if you are above ~60 HP. If you hit, you can level to 8. Otherwise stay 7. Holds true for every round for the rest of the game. 4 Illbeats is a major spike for this line and thus the line is MUCH better with Illbeats Emblem as it allows you to play 4 Illbeats while Level 7 and also allows you to play 4 Trickshot on Level 8. 4 Illbeats is a larger spike than 4 Trickshot. One awkward aspect about this line is that K/DA is not active until Kai'Sa is 3 starred which means you should prioritize items on Braum and Draven first ideally For the Illbeats mix,",
+      "tips": "",
       "tipsVi": null,
-      "stages": [
-        {
-          "stage": "Stage 2",
-          "text": "Level to 4 if strong."
-        },
-        {
-          "stage": "Stage 3",
-          "text": "Level to 6, unless it places you below 30g."
-        },
-        {
-          "stage": "Stage 4",
-          "text": "Level to 7, roll until board mostly upgraded. Never go below 10g even if missing tank or carry."
-        }
-      ],
+      "stages": [],
       "cover": null,
       "sources": [
-        "tftflow"
+        "tftacademy"
       ],
       "sourceCount": 1,
       "variants": [],
       "links": [
         {
-          "source": "tftflow",
-          "name": "Illbeats Draven",
-          "url": "https://tftflow.com/composition/set19/illbeats-draven",
+          "source": "tftacademy",
+          "name": "Rock Classical Jhin Vayne",
+          "url": null,
           "tier": "B"
         }
       ],
-      "slug": "illbeats-draven",
+      "slug": "rock-classical-jhin-vayne",
       "gaps": [
-        "augments"
+        "early",
+        "augments",
+        "tips"
       ],
       "score": 0.325,
       "rescued": null,
       "overlay": null,
-      "reason": "thiếu: augments"
+      "reason": "thiếu: early, augments, tips"
     },
     {
       "title": "Jazz Vayne",
@@ -943,593 +1268,6 @@
       "rescued": null,
       "overlay": null,
       "reason": "thiếu: tier, early, items, augments"
-    },
-    {
-      "title": "Lifeguard on Duty Renekton",
-      "titleVi": null,
-      "tier": "A",
-      "situational": false,
-      "style": "Reroll",
-      "difficulty": 1,
-      "trend": null,
-      "playstyle": "Reroll · Renekton carry",
-      "playstyleVi": null,
-      "stats": {
-        "avg": 4.4092,
-        "games": 2400,
-        "level": 7.71
-      },
-      "statsSource": "datatft",
-      "units": [
-        {
-          "name": "Illaoi",
-          "row": 0,
-          "col": 3,
-          "items": [
-            "Crownguard",
-            "Gargoyle Stoneplate"
-          ],
-          "stars": null
-        },
-        {
-          "name": "Renekton",
-          "row": 2,
-          "col": 1,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Shyvana",
-          "row": 2,
-          "col": 2,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Ashe",
-          "row": 3,
-          "col": 0,
-          "items": [
-            "Gold Collector",
-            "Last Whisper",
-            "Infinity Edge"
-          ],
-          "stars": null
-        },
-        {
-          "name": "Nunu & Willump",
-          "row": 3,
-          "col": 2,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Sett",
-          "row": 3,
-          "col": 4,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Swain",
-          "row": 3,
-          "col": 5,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Zoe",
-          "row": 3,
-          "col": 6,
-          "items": [],
-          "stars": null
-        }
-      ],
-      "early": [
-        "Renekton",
-        "Illaoi",
-        "Swain",
-        "Zoe"
-      ],
-      "carry": "Renekton",
-      "items": [
-        "Crownguard",
-        "Gargoyle Stoneplate",
-        "Sterak's Gage"
-      ],
-      "augments": [],
-      "augmentTypes": [
-        "ITEMS",
-        "COMBAT"
-      ],
-      "alt": [],
-      "tips": "Requires Lifeguard on Duty augment. Generally only play with Renekton copies and good components. Level to 7 if you haven't already. Level to 8 as soon as possible. This may not happen until 5-5 or in some games, stage 6. Level to 9 whenever possible. This is rare, but can happen in the games you have a chance of winning. There are a few ways to play this line: 6 Frontman, 4 Frontman, 7 Beach Pop, and the Jax reroll version. The best version is not solved yet. Frontman versions theorized to be best because they can play around solo frontline Illaoi which delays the time it takes for Renekton to join the battle, allowing him to gain even more AD. Stats imply other versions are good too though",
-      "tipsVi": null,
-      "stages": [
-        {
-          "stage": "Stage 2",
-          "text": "Level to 4 if you have upgrades and a good item to place on one of those upgrades."
-        },
-        {
-          "stage": "Stage 3",
-          "text": "Level to 6. Roll until stable. \"Stable\" changes depending on rank, items, augments, composition, and patch, but generally it involves 2-starring your desired 2-cost carry and a tank with items. Major divergence between elos: The lower your elo, the less upgrades you need to be \"stable\" and thus lower elo players should generally roll less than high elo players on 3-2."
-        },
-        {
-          "stage": "Stage 4",
-          "text": "If you are high HP relative to the lobby, continue slow rolling to 52g each turn. If you are lower HP, you should roll to hit your first 2-cost 3 star on 4-1 or 4-2. If you have to roll below 30g, your placement is usually capped at 3rd or 4th."
-        }
-      ],
-      "cover": null,
-      "sources": [
-        "tftflow"
-      ],
-      "sourceCount": 1,
-      "variants": [],
-      "links": [
-        {
-          "source": "tftflow",
-          "name": "Lifeguard on Duty Renekton",
-          "url": "https://tftflow.com/composition/set19/lifeguard-on-duty-renekton",
-          "tier": "B"
-        }
-      ],
-      "slug": "lifeguard-on-duty-renekton",
-      "gaps": [
-        "augments"
-      ],
-      "score": 0.378,
-      "rescued": null,
-      "overlay": null,
-      "reason": "thiếu: augments"
-    },
-    {
-      "title": "Lifeguard on Duty Renekton Reroll",
-      "titleVi": null,
-      "tier": "A",
-      "situational": true,
-      "style": "Reroll",
-      "difficulty": 1,
-      "trend": "down",
-      "playstyle": "Reroll · Renekton carry",
-      "playstyleVi": null,
-      "stats": {
-        "avg": 4.25,
-        "games": 7660,
-        "level": 8
-      },
-      "statsSource": "MetaTFT",
-      "units": [
-        {
-          "name": "Ashe",
-          "row": 3,
-          "col": 0,
-          "items": [
-            "Last Whisper",
-            "Red Buff",
-            "Guinsoo's Rageblade"
-          ],
-          "stars": 3
-        },
-        {
-          "name": "Renekton",
-          "row": 2,
-          "col": 0,
-          "items": [
-            "Sterak's Gage",
-            "Infinity Edge",
-            "Hand Of Justice"
-          ],
-          "stars": 3
-        },
-        {
-          "name": "Zac",
-          "row": 0,
-          "col": 3,
-          "items": [
-            "Gargoyle Stoneplate",
-            "Crownguard",
-            "Warmog's Armor"
-          ],
-          "stars": null
-        },
-        {
-          "name": "K'Sante",
-          "row": 1,
-          "col": 0,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Bard",
-          "row": 3,
-          "col": 6,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Jax",
-          "row": 3,
-          "col": 1,
-          "items": [
-            "Spear of Shojin",
-            "Titan's Resolve",
-            "Bloodthirster"
-          ],
-          "stars": 3
-        },
-        {
-          "name": "Vi",
-          "row": 2,
-          "col": 2,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Galio",
-          "row": 1,
-          "col": 1,
-          "items": [],
-          "stars": null
-        }
-      ],
-      "early": [
-        "Taric",
-        "Ashe",
-        "Renekton",
-        "Sett"
-      ],
-      "carry": "Renekton",
-      "items": [
-        "Sterak's Gage",
-        "Infinity Edge",
-        "Hand Of Justice"
-      ],
-      "augments": [
-        "Swordsmith",
-        "Sword Overflow",
-        "Solo Plate",
-        "Heroic Grab Bag",
-        "Marksman Apprentice",
-        "Radiant Relics"
-      ],
-      "augmentTypes": [
-        "ITEMS",
-        "ECON"
-      ],
-      "alt": [],
-      "tips": "Renekton items > Tank items > Ashe items. Jax 3 is luxury so only chase if you have lots of resources / high rolling. Build true tank items (avoid Sunfire / Evenshroud if possible) because the longer your tank stalls, the more AD Renekton ramps.",
-      "tipsVi": null,
-      "stages": [
-        {
-          "stage": "Stage 2",
-          "text": "You can unlock Ashe on Stage 1 PvE. Slam items for Renekton and your tank and try to win streak if possible."
-        },
-        {
-          "stage": "Stage 3",
-          "text": "Level to 6 and roll for 2* Renekton with 3 Beach Pop + Frontman + Swiftstriker. Econ back up to 50g and slow roll for 3*."
-        },
-        {
-          "stage": "Stage 4",
-          "text": "Finish your 3* then push levels for more Jazz value. Make sure to unlock Zac on 7 with Beach Pop + Juggernauts. Cap with Vi / 5 costs."
-        }
-      ],
-      "cover": {
-        "kind": "augment",
-        "name": "Lifeguard on Duty"
-      },
-      "sources": [
-        "tftacademy"
-      ],
-      "sourceCount": 1,
-      "variants": [],
-      "links": [
-        {
-          "source": "tftacademy",
-          "name": "Lifeguard on Duty Renekton Reroll",
-          "url": null,
-          "tier": "X"
-        }
-      ],
-      "slug": "lifeguard-on-duty-renekton-reroll",
-      "gaps": [],
-      "score": 0.388,
-      "rescued": null,
-      "overlay": {
-        "slug": "renekton-flex",
-        "jaccard": 1,
-        "tier": "A"
-      },
-      "reason": "1 nguồn guide, số liệu chưa đủ cứu"
-    },
-    {
-      "title": "Renekton Ashe Jax",
-      "titleVi": null,
-      "tier": "C",
-      "situational": false,
-      "style": "Reroll",
-      "difficulty": 2,
-      "trend": "down",
-      "playstyle": "Reroll · Ashe carry",
-      "playstyleVi": null,
-      "stats": {
-        "avg": 4.25,
-        "games": 7660,
-        "level": 8
-      },
-      "statsSource": "MetaTFT",
-      "units": [
-        {
-          "name": "Ashe",
-          "row": 3,
-          "col": 5,
-          "items": [
-            "Deathblade",
-            "Last Whisper",
-            "Infinity Edge"
-          ],
-          "stars": null
-        },
-        {
-          "name": "Jax",
-          "row": 2,
-          "col": 6,
-          "items": [
-            "Bloodthirster",
-            "Spear of Shojin",
-            "Titan's Resolve"
-          ],
-          "stars": 3
-        },
-        {
-          "name": "Renekton",
-          "row": 1,
-          "col": 5,
-          "items": [
-            "Spirit Visage",
-            "Warmog's Armor",
-            "Sunfire Cape"
-          ],
-          "stars": 3
-        },
-        {
-          "name": "Bard",
-          "row": 3,
-          "col": 0,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Galio",
-          "row": 1,
-          "col": 4,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "K'Sante",
-          "row": 2,
-          "col": 0,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Zac",
-          "row": 3,
-          "col": 4,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Vi",
-          "row": 2,
-          "col": 4,
-          "items": [],
-          "stars": null
-        }
-      ],
-      "early": [
-        "Taric",
-        "Yunara",
-        "Renekton",
-        "Ashe"
-      ],
-      "carry": "Ashe",
-      "items": [
-        "Deathblade",
-        "Last Whisper",
-        "Infinity Edge"
-      ],
-      "augments": [
-        "Carve a Path",
-        "Marksman Apprentice",
-        "Swordsmith",
-        "Sword Overflow",
-        "Stats On Stats II",
-        "Trade Sector"
-      ],
-      "augmentTypes": [
-        "ITEMS",
-        "ECON",
-        "COMBAT"
-      ],
-      "alt": [
-        {
-          "name": "Ashe",
-          "stars": null,
-          "items": [
-            "Gold Collector",
-            "Gambler's Blade",
-            "Flickerblades"
-          ]
-        }
-      ],
-      "tips": "Renekton is the default tank, but you can also play for Ksante 3 / Galio 3 / Zac 2 as an alternative. Ashe 3 is the main carry but ideally you have both Ashe + Jax fully itemized end game. Zeri caps the board.",
-      "tipsVi": null,
-      "stages": [
-        {
-          "stage": "Stage 2",
-          "text": "You can unlock Ashe in Stage 1 PvE. Prioritize Ashe items > Tank items > Jax items."
-        },
-        {
-          "stage": "Stage 3",
-          "text": "Level to 6 and roll for your 2* upgrades to stabilize and win streak Stage 3. Econ up and slow roll above 50g for 3*."
-        },
-        {
-          "stage": "Stage 4",
-          "text": "Finish your 3* then push levels for more frontline. Leftover carry items on Jax. Zeri and Vi cap your board."
-        }
-      ],
-      "cover": null,
-      "sources": [
-        "tftacademy"
-      ],
-      "sourceCount": 1,
-      "variants": [],
-      "links": [
-        {
-          "source": "tftacademy",
-          "name": "Renekton Ashe Jax",
-          "url": null,
-          "tier": "C"
-        }
-      ],
-      "slug": "renekton-ashe-jax",
-      "gaps": [],
-      "score": 0.294,
-      "rescued": null,
-      "overlay": {
-        "slug": "renekton-flex",
-        "jaccard": 1,
-        "tier": "A"
-      },
-      "reason": "1 nguồn guide, số liệu chưa đủ cứu"
-    },
-    {
-      "title": "Rock Classical Jhin Vayne",
-      "titleVi": null,
-      "tier": "B",
-      "situational": false,
-      "style": "Fast 8",
-      "difficulty": 2,
-      "trend": null,
-      "playstyle": "Fast 8 · Jhin carry",
-      "playstyleVi": null,
-      "stats": {
-        "avg": null,
-        "games": 0,
-        "level": null
-      },
-      "statsSource": null,
-      "units": [
-        {
-          "name": "Varus",
-          "row": 3,
-          "col": 0,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Samira",
-          "row": 3,
-          "col": 2,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Jhin",
-          "row": 3,
-          "col": 6,
-          "items": [
-            "Deathblade",
-            "Infinity Edge",
-            "Last Whisper"
-          ],
-          "stars": null
-        },
-        {
-          "name": "Thresh",
-          "row": 0,
-          "col": 4,
-          "items": [
-            "Spirit Visage",
-            "Crownguard",
-            "Gargoyle Stoneplate"
-          ],
-          "stars": null
-        },
-        {
-          "name": "Vayne",
-          "row": 3,
-          "col": 5,
-          "items": [
-            "Guinsoo's Rageblade",
-            "Kraken's Fury"
-          ],
-          "stars": null
-        },
-        {
-          "name": "Pyke",
-          "row": 3,
-          "col": 3,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Vladimir",
-          "row": 2,
-          "col": 4,
-          "items": [
-            "Void Staff",
-            "Morellonomicon",
-            "Adaptive Helm"
-          ],
-          "stars": null
-        },
-        {
-          "name": "Swain",
-          "row": 2,
-          "col": 2,
-          "items": [],
-          "stars": null
-        }
-      ],
-      "early": [],
-      "carry": "Jhin",
-      "items": [
-        "Deathblade",
-        "Infinity Edge",
-        "Last Whisper"
-      ],
-      "augments": [],
-      "augmentTypes": [],
-      "alt": [],
-      "tips": "",
-      "tipsVi": null,
-      "stages": [],
-      "cover": null,
-      "sources": [
-        "tftacademy"
-      ],
-      "sourceCount": 1,
-      "variants": [],
-      "links": [
-        {
-          "source": "tftacademy",
-          "name": "Rock Classical Jhin Vayne",
-          "url": null,
-          "tier": "B"
-        }
-      ],
-      "slug": "rock-classical-jhin-vayne",
-      "gaps": [
-        "early",
-        "augments",
-        "tips"
-      ],
-      "score": 0.325,
-      "rescued": null,
-      "overlay": null,
-      "reason": "thiếu: early, augments, tips"
     },
     {
       "title": "Slayer Kayn Katarina Reroll",
@@ -1705,6 +1443,150 @@
         "tier": "X"
       },
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
+    },
+    {
+      "title": "Trickshot Draven",
+      "titleVi": null,
+      "tier": "A",
+      "situational": false,
+      "style": "Reroll",
+      "difficulty": 1,
+      "trend": null,
+      "playstyle": "Reroll · Draven carry",
+      "playstyleVi": null,
+      "stats": {
+        "avg": 3.8771,
+        "games": 708,
+        "level": 7.75
+      },
+      "statsSource": "datatft",
+      "units": [
+        {
+          "name": "Braum",
+          "row": 0,
+          "col": 4,
+          "items": [
+            "Crownguard",
+            "Gargoyle Stoneplate",
+            "Warmog's Armor"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Leona",
+          "row": 1,
+          "col": 0,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Lillia",
+          "row": 1,
+          "col": 1,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Gragas",
+          "row": 1,
+          "col": 6,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Vayne",
+          "row": 3,
+          "col": 0,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Kai'Sa",
+          "row": 3,
+          "col": 4,
+          "items": [
+            "Titanic Hydra",
+            "Guinsoo's Rageblade",
+            "Kraken's Fury"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Draven",
+          "row": 3,
+          "col": 5,
+          "items": [
+            "Gold Collector",
+            "Infinity Edge",
+            "Blue Buff"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Twisted Fate",
+          "row": 3,
+          "col": 6,
+          "items": [],
+          "stars": null
+        }
+      ],
+      "early": [
+        "Lillia",
+        "Nasus",
+        "Samira",
+        "Kai'Sa",
+        "Evelynn"
+      ],
+      "carry": "Draven",
+      "items": [
+        "Gold Collector",
+        "Infinity Edge",
+        "Blue Buff"
+      ],
+      "augments": [],
+      "augmentTypes": [
+        "ITEMS",
+        "ECON"
+      ],
+      "alt": [],
+      "tips": "Play from early Kai'Sa, Draven, or Braum with Trickshot and good components. Roll until you hit 3-star carry and tank. Can go to 0g. Only greed gold if you are above ~60 HP. If you hit, you can level to 8. Otherwise stay 7. Holds true for every round for the rest of the game. Can play K'Sante over Lillia once you 3-star Kai'Sa and 2-star Leona + Gragas. Otherwise keep Lillia. Can slam Red Buff on Kai'Sa if you are unable to find Twisted Fate, but prioritize other good bow items first. The reason Draven is not in the corner is so you can buff him with Twisted Fate instead of Kai'Sa. Corner Draven if you don't have Twisted Fate yet. For Illbeats Mix, HP is more valuable than AD since this comp",
+      "tipsVi": null,
+      "stages": [
+        {
+          "stage": "Stage 2",
+          "text": "Level to 4 if strong."
+        },
+        {
+          "stage": "Stage 3",
+          "text": "Level to 6, unless it places you below 30g."
+        },
+        {
+          "stage": "Stage 4",
+          "text": "Level to 7, roll until board mostly upgraded. Never go below 10g even if missing tank or carry."
+        }
+      ],
+      "cover": null,
+      "sources": [
+        "tftflow"
+      ],
+      "sourceCount": 1,
+      "variants": [],
+      "links": [
+        {
+          "source": "tftflow",
+          "name": "Trickshot Draven",
+          "url": "https://tftflow.com/composition/set19/trickshot-draven",
+          "tier": "B"
+        }
+      ],
+      "slug": "trickshot-draven",
+      "gaps": [
+        "augments"
+      ],
+      "score": 0.394,
+      "rescued": null,
+      "overlay": null,
+      "reason": "thiếu: augments"
     },
     {
       "title": "Amumu Bard Reroll",

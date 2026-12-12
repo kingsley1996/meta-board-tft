@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { candidatePayload, readCandidateFile, type CompCandidate } from '../src/comp-candidates.ts';
+import { SUMMON_UNITS } from '../src/comps.ts';
 import { sharedDataPath } from '../src/shared-data.ts';
 
 const read = (path: string | URL) => JSON.parse(readFileSync(path, 'utf8'));
@@ -52,7 +53,7 @@ test('candidate boards resolve against the set catalog', () => {
     assert.ok(candidate.units.length >= 3 && candidate.units.length <= 12, `${candidate.slug} has ${candidate.units.length} units`);
     assert.equal(new Set(candidate.units.map((unit) => unit.name)).size, candidate.units.length, `${candidate.slug} repeats a unit`);
     for (const unit of candidate.units) {
-      assert.ok(champions.has(unit.name), `${candidate.slug} unit ${unit.name} is not a champion`);
+      assert.ok(champions.has(unit.name) || SUMMON_UNITS[unit.name], `${candidate.slug} unit ${unit.name} is not a champion or summon`);
       assert.equal(unit.row === null, unit.col === null, `${candidate.slug} ${unit.name} has a half placement`);
       for (const item of unit.items) assert.ok(items.has(item), `${candidate.slug} ${unit.name} item ${item} is unknown`);
     }
