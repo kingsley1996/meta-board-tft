@@ -39,6 +39,18 @@ const unlockByName = new Map<string, Unlock>(
   unlockSnapshot.champions.flatMap((champion) => (champion.unlock ? [[champion.name, champion.unlock] as const] : []))
 );
 
+// Set 19 board slots that occupy a hex without being champions: the placeable
+// Beach Pop instruments and the Rock trait's Infernal Idol. The catalog is a
+// CommunityDragon projection and has no row for them, so without this map the
+// seed's board fails validation (`unknown champion`) and, if it got through,
+// read back as cost 1 with a two-letter hex. Art is TFT Academy's champion
+// icons, the only public source that has them.
+export const SUMMON_UNITS: Record<string, { cost: number; icon: string }> = {
+  Maracas: { cost: 0, icon: '/tft/set19/champions/tft19_maracas.webp' },
+  Ukelele: { cost: 0, icon: '/tft/set19/champions/tft19_ukelele.webp' },
+  'Infernal Idol': { cost: 0, icon: '/tft/set19/champions/tft19_demonvision_infernalidol.webp' },
+};
+
 export type BoardUnit = {
   name: string;
   row: number | null;
@@ -264,7 +276,9 @@ export async function validateCompPayload(input: unknown, originalSlug?: string)
     .filter((stage) => stage.text);
 
   const known = await nameSets();
-  const unknownUnit = [...unitNames, ...early, ...alt.map((unit) => unit.name)].find((name) => !known.champions.has(name));
+  const unknownUnit = [...unitNames, ...early, ...alt.map((unit) => unit.name)].find(
+    (name) => !known.champions.has(name) && !SUMMON_UNITS[name]
+  );
   if (unknownUnit) return fail(`unknown champion: ${unknownUnit}`);
   const unknownItem = items.find((name) => !known.items.has(name));
   if (unknownItem) return fail(`unknown item: ${unknownItem}`);
@@ -506,10 +520,11 @@ async function listCompsUncached(slug?: string, lang: 'en' | 'vi' = 'en', sort?:
   // add it here if a quest alone turns out to read as the whole gate.
   const unit = (entry: any, unlockLabel: string | null = null) => {
     const found = championByName.get(entry.name);
+    const summon = SUMMON_UNITS[entry.name];
     return {
       name: entry.name,
-      cost: found?.cost ?? 1,
-      icon: found?.icon ?? null,
+      cost: summon?.cost ?? found?.cost ?? 1,
+      icon: summon?.icon ?? found?.icon ?? null,
       row: entry.row ?? null,
       col: entry.col ?? null,
       stars: entry.stars ?? null,

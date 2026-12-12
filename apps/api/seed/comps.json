@@ -387,6 +387,20 @@
           "Infinity Edge"
         ],
         "stars": null
+      },
+      {
+        "name": "Maracas",
+        "row": 1,
+        "col": 1,
+        "stars": 2,
+        "items": []
+      },
+      {
+        "name": "Infernal Idol",
+        "row": 0,
+        "col": 2,
+        "stars": 2,
+        "items": []
       }
     ],
     "early": [
@@ -541,6 +555,13 @@
         "col": 4,
         "items": [],
         "stars": null
+      },
+      {
+        "name": "Infernal Idol",
+        "row": 3,
+        "col": 2,
+        "stars": 2,
+        "items": []
       }
     ],
     "early": [
@@ -841,6 +862,13 @@
         "col": 3,
         "items": [],
         "stars": null
+      },
+      {
+        "name": "Infernal Idol",
+        "row": 0,
+        "col": 2,
+        "stars": 2,
+        "items": []
       }
     ],
     "early": [
@@ -2020,6 +2048,20 @@
         "col": null,
         "items": [],
         "stars": null
+      },
+      {
+        "name": "Maracas",
+        "row": 2,
+        "col": 1,
+        "stars": 1,
+        "items": []
+      },
+      {
+        "name": "Ukelele",
+        "row": 1,
+        "col": 3,
+        "stars": 2,
+        "items": []
       }
     ],
     "early": [
@@ -2511,6 +2553,13 @@
           "Crownguard"
         ],
         "stars": null
+      },
+      {
+        "name": "Infernal Idol",
+        "row": 2,
+        "col": 1,
+        "stars": 1,
+        "items": []
       }
     ],
     "early": [
@@ -4495,6 +4544,13 @@
         "col": 4,
         "items": [],
         "stars": null
+      },
+      {
+        "name": "Infernal Idol",
+        "row": 0,
+        "col": 3,
+        "stars": 2,
+        "items": []
       }
     ],
     "early": [
@@ -4634,6 +4690,20 @@
         "col": 3,
         "items": [],
         "stars": null
+      },
+      {
+        "name": "Maracas",
+        "row": 1,
+        "col": 4,
+        "stars": 2,
+        "items": []
+      },
+      {
+        "name": "Infernal Idol",
+        "row": 3,
+        "col": 1,
+        "stars": 2,
+        "items": []
       }
     ],
     "early": [
@@ -4791,6 +4861,13 @@
         "col": 6,
         "items": [],
         "stars": null
+      },
+      {
+        "name": "Infernal Idol",
+        "row": 0,
+        "col": 2,
+        "stars": 2,
+        "items": []
       }
     ],
     "early": [
@@ -5521,6 +5598,13 @@
         "col": 6,
         "items": [],
         "stars": null
+      },
+      {
+        "name": "Maracas",
+        "row": 2,
+        "col": 1,
+        "stars": 2,
+        "items": []
       }
     ],
     "early": [
@@ -5819,6 +5903,13 @@
         "col": 5,
         "items": [],
         "stars": null
+      },
+      {
+        "name": "Infernal Idol",
+        "row": 0,
+        "col": 1,
+        "stars": 2,
+        "items": []
       }
     ],
     "early": [
