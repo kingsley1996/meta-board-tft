@@ -554,7 +554,7 @@ function DetailToolbar({
           type="button"
           onClick={copy}
           aria-label={copied ? t.teamCodeCopied : t.teamCode}
-          title={`${t.teamCode} — ${t.teamCodeHint}`}
+          title={t.teamCode}
           className="smooth flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line bg-util text-fog hover:border-brand"
         >
           {copied ? (
