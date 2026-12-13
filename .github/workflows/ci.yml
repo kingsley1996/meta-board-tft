@@ -203,11 +203,22 @@ jobs:
         run: |
           umask 077
           mkdir -p "$RUNNER_TEMP/comps-backup"
-          PGDATABASE=$(node --input-type=module -e "const url = new URL(process.env.DATABASE_URL); url.searchParams.set('sslmode', 'require'); process.stdout.write(url.href)")
-          # Pass the URL explicitly: `--env PGDATABASE` relies on the CLI's own
-          # environment, and an empty value sends pg_dump at the default socket.
-          test -n "$PGDATABASE"
-          docker run --rm --env "PGDATABASE=$PGDATABASE" --env PGCONNECT_TIMEOUT=15 postgres:18 \
+          # pg_dump reads PGDATABASE as a database name, not a conninfo URI, so
+          # hand libpq the parts. The env file keeps the password out of argv.
+          node --input-type=module -e "
+            const url = new URL(process.env.DATABASE_URL);
+            const decode = (value) => decodeURIComponent(value);
+            const lines = {
+              PGHOST: url.hostname,
+              PGPORT: url.port || '5432',
+              PGUSER: decode(url.username),
+              PGPASSWORD: decode(url.password),
+              PGDATABASE: decode(url.pathname.replace(/^\//, '')),
+              PGSSLMODE: 'require',
+            };
+            process.stdout.write(Object.entries(lines).map(([key, value]) => key + '=' + value).join('\n') + '\n');
+          " > "$RUNNER_TEMP/pg.env"
+          docker run --rm --env-file "$RUNNER_TEMP/pg.env" --env PGCONNECT_TIMEOUT=15 postgres:18 \
             pg_dump --no-password --format=custom --data-only --no-owner --no-acl \
             --table=public.comps --table=public.comp_units --table=public.comp_items \
             --table=public.comp_augments --table=public.comp_stages \
