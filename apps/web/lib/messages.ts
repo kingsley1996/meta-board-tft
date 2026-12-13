@@ -675,7 +675,7 @@ const en = {
     conversationDeleteFailed: 'Could not delete the conversation. Try again.',
     emptyTitle: 'What do you want to check?',
     emptyBody: 'Try a champion, a comp you are considering, or the items you already have.',
-    samples: ['Which comp uses Ahri?', 'Compare Ahri & Morgana Blossom with Ahri & Zyra Blossom', 'What does Blue Buff do?', 'I have Ahri and Guinsoo\u2019s Rageblade — what comp fits?'],
+    samples: ['Which comp uses Aphelios?', 'Compare Juggernaut Vayne Graves with Trickshot Juggernaut Vayne', 'What does Beach Pop Emblem do?', 'I have Kennen and Blue Buff — what comp fits?'],
     disclaimer: `Set ${setNumber} data only. Patch notes are not available yet.`,
     quota: {
       chipDaily: (left: number, allowance: number) => `${left} / ${allowance} left today`,
@@ -1722,7 +1722,7 @@ const vi: typeof en = {
     conversationDeleteFailed: 'Không xóa được cuộc trò chuyện. Hãy thử lại.',
     emptyTitle: 'Bạn muốn kiểm tra gì?',
     emptyBody: 'Thử một tướng, một đội hình đang cân nhắc, hoặc trang bị bạn đang có.',
-    samples: ['Đội hình nào dùng Ahri?', 'So sánh Ahri & Morgana Blossom với Ahri & Zyra Blossom', 'Blue Buff có tác dụng gì?', 'Tôi có Ahri và Guinsoo\u2019s Rageblade — nên chơi đội nào?'],
+    samples: ['Đội hình nào dùng Aphelios?', 'So sánh Juggernaut Vayne Graves với Trickshot Juggernaut Vayne', 'Beach Pop Emblem có tác dụng gì?', 'Tôi có Kennen và Blue Buff — nên chơi đội nào?'],
     disclaimer: `Chỉ dữ liệu Mùa ${setNumber}. Chưa có patch notes.`,
     quota: {
       chipDaily: (left: number, allowance: number) => `Hôm nay còn ${left} / ${allowance}`,
