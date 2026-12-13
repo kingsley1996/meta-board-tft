@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T12:31:22.590Z",
+  "generatedAt": "2026-12-13T14:56:58.474Z",
   "set": 19,
   "patch": "19.1",
   "sources": [
@@ -35,12 +35,12 @@
       "situational": false,
       "style": "Fast 8",
       "difficulty": 2,
-      "trend": "up",
+      "trend": null,
       "playstyle": "Fast 8 · Graves carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 4.99,
-        "games": 3094,
+        "avg": 5.01,
+        "games": 2135,
         "level": 8
       },
       "statsSource": "MetaTFT",
@@ -193,7 +193,7 @@
       "overlay": {
         "slug": "aurora-beach-pop",
         "jaccard": 0.64,
-        "tier": "C"
+        "tier": "X"
       },
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
     },
@@ -204,13 +204,13 @@
       "situational": false,
       "style": "Fast 8",
       "difficulty": 2,
-      "trend": "down",
+      "trend": "up",
       "playstyle": "Fast 8 · Graves carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 4.73,
-        "games": 6894,
-        "level": 9
+        "avg": 4.64,
+        "games": 5808,
+        "level": 8
       },
       "statsSource": "MetaTFT",
       "units": [
@@ -371,7 +371,7 @@
       "rescued": null,
       "overlay": {
         "slug": "graves-renegade",
-        "jaccard": 0.9,
+        "jaccard": 0.8,
         "tier": "B"
       },
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
@@ -940,12 +940,12 @@
       "situational": false,
       "style": "Reroll",
       "difficulty": 1,
-      "trend": null,
+      "trend": "up",
       "playstyle": "Reroll · Kayn carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 5.33,
-        "games": 1198,
+        "avg": 5.72,
+        "games": 921,
         "level": 8
       },
       "statsSource": "MetaTFT",
@@ -1119,8 +1119,8 @@
       "playstyle": "Reroll · Draven carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 3.7354,
-        "games": 3545,
+        "avg": 3.7334,
+        "games": 3736,
         "level": 7.79
       },
       "statsSource": "datatft",
@@ -1247,7 +1247,7 @@
       "gaps": [
         "augments"
       ],
-      "score": 0.361,
+      "score": 0.363,
       "rescued": null,
       "overlay": null,
       "reason": "thiếu: augments"
@@ -1259,15 +1259,15 @@
       "situational": false,
       "style": "Reroll",
       "difficulty": 1,
-      "trend": null,
+      "trend": "down",
       "playstyle": "Reroll · Bard carry",
       "playstyleVi": null,
       "stats": {
-        "avg": null,
-        "games": 0,
-        "level": null
+        "avg": 4.76,
+        "games": 9278,
+        "level": 7
       },
-      "statsSource": null,
+      "statsSource": "MetaTFT",
       "units": [
         {
           "name": "Jax",
@@ -1391,7 +1391,11 @@
       "gaps": [],
       "score": 0.294,
       "rescued": null,
-      "overlay": null,
+      "overlay": {
+        "slug": "bard-swiftstriker",
+        "jaccard": 1,
+        "tier": "C"
+      },
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
     }
   ]

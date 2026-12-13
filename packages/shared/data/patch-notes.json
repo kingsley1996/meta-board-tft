@@ -1,20 +1,20 @@
 {
-  "generatedAt": "2026-12-07T05:11:08.599Z",
-  "latestPatch": "19.1b",
+  "generatedAt": "2026-12-13T14:54:32.326Z",
+  "latestPatch": "19.1",
   "livePatch": "19.1",
   "patches": [
     {
-      "patch": "19.1b",
-      "release": "mid_patch",
+      "patch": "19.1",
+      "release": "base",
       "base": "19.1",
-      "dayDate": "2026-12-02",
+      "dayDate": null,
       "set": 19,
-      "title": "Teamfight Tactics patch 19.1b",
-      "titleVi": "Đấu Trường Chân Lý - Bản Cập Nhật 19.1b",
-      "publishedAt": "2026-12-02",
+      "title": "Teamfight Tactics patch 19.1",
+      "titleVi": "Đấu Trường Chân Lý - Bản Cập Nhật 19.1",
+      "publishedAt": "2026-12-01T19:00:00.000Z",
       "updatedAt": "2026-12-01T19:00:00.000Z",
-      "version": "19.1b",
-      "revision": "OV5jT1e9dW2MthCL2a72r3",
+      "version": "19.1",
+      "revision": "2CXb0hOpMG144VLH8PIsdu",
       "sha256": {
         "en": "5ac6dcf1d53994ee9b1f19769f8daf7d7cbbc1d3913e026886aa32fc440f29ea",
         "vi": "086f541e283520c397e29d8b70f3b21982720aee8b66b0fd571b2e37d458f5c0"
@@ -32,13 +32,13 @@
       },
       "stats": {
         "articleArrows": 38,
-        "rows": 8,
-        "unmatched": 0
+        "rows": 33,
+        "unmatched": 3
       },
       "counts": {
-        "buff": 3,
-        "nerf": 2,
-        "adjust": 3
+        "buff": 10,
+        "nerf": 8,
+        "adjust": 15
       },
       "headings": [
         {
@@ -66,8 +66,8 @@
           },
           "icon": "/tft/set19/champions/da-seraphine19-indie.webp",
           "cost": 2,
-          "day": "DECEMBER 2ND",
-          "dayDate": "2026-12-02",
+          "day": null,
+          "dayDate": null,
           "heading": "BALANCE CHANGES",
           "field": {
             "en": "3-star Ability Damage"
@@ -87,8 +87,8 @@
           },
           "icon": "/tft/set19/champions/da-19-ahri.webp",
           "cost": 4,
-          "day": "DECEMBER 2ND",
-          "dayDate": "2026-12-02",
+          "day": null,
+          "dayDate": null,
           "heading": "BALANCE CHANGES",
           "field": {
             "en": "Foxfire Damage"
@@ -108,8 +108,8 @@
           },
           "icon": "/tft/set19/champions/da-kayle19.webp",
           "cost": 4,
-          "day": "DECEMBER 2ND",
-          "dayDate": "2026-12-02",
+          "day": null,
+          "dayDate": null,
           "heading": "BALANCE CHANGES",
           "field": {
             "en": "Bonus Ability Damage Per Sword"
@@ -129,8 +129,8 @@
           },
           "icon": "/tft/set19/champions/da-yone19.webp",
           "cost": 4,
-          "day": "DECEMBER 2ND",
-          "dayDate": "2026-12-02",
+          "day": null,
+          "dayDate": null,
           "heading": "BALANCE CHANGES",
           "field": {
             "en": "Strikes on Primary Target"
@@ -150,8 +150,8 @@
           },
           "icon": "/tft/set19/champions/da-yone19.webp",
           "cost": 4,
-          "day": "DECEMBER 2ND",
-          "dayDate": "2026-12-02",
+          "day": null,
+          "dayDate": null,
           "heading": "BALANCE CHANGES",
           "field": {
             "en": "Ability Damage Small Strikes"
@@ -171,8 +171,8 @@
           },
           "icon": "/tft/set19/champions/da-yone19.webp",
           "cost": 4,
-          "day": "DECEMBER 2ND",
-          "dayDate": "2026-12-02",
+          "day": null,
+          "dayDate": null,
           "heading": "BALANCE CHANGES",
           "field": {
             "en": "Primary Target Damage"
@@ -192,8 +192,8 @@
           },
           "icon": "/tft/set19/champions/da-sona19.webp",
           "cost": 7,
-          "day": "DECEMBER 2ND",
-          "dayDate": "2026-12-02",
+          "day": null,
+          "dayDate": null,
           "heading": "BALANCE CHANGES",
           "field": {
             "en": "KDA Mana Regen Per 3"
@@ -213,8 +213,8 @@
           },
           "icon": "/tft/set19/champions/da-sona19.webp",
           "cost": 7,
-          "day": "DECEMBER 2ND",
-          "dayDate": "2026-12-02",
+          "day": null,
+          "dayDate": null,
           "heading": "BALANCE CHANGES",
           "field": {
             "en": "Total Mana"
@@ -222,62 +222,7 @@
           "from": "220",
           "to": "240",
           "direction": "adjust"
-        }
-      ],
-      "unmatched": []
-    },
-    {
-      "patch": "19.1",
-      "release": "base",
-      "base": "19.1",
-      "dayDate": null,
-      "set": 19,
-      "title": "Teamfight Tactics patch 19.1",
-      "titleVi": "Đấu Trường Chân Lý - Bản Cập Nhật 19.1",
-      "publishedAt": "2026-12-01T19:00:00.000Z",
-      "updatedAt": "2026-12-01T19:00:00.000Z",
-      "version": "19.1",
-      "revision": "OV5jT1e9dW2MthCL2a72r3",
-      "sha256": {
-        "en": "5ac6dcf1d53994ee9b1f19769f8daf7d7cbbc1d3913e026886aa32fc440f29ea",
-        "vi": "086f541e283520c397e29d8b70f3b21982720aee8b66b0fd571b2e37d458f5c0"
-      },
-      "url": {
-        "en": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1",
-        "vi": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-19-1"
-      },
-      "source": {
-        "name": "Riot Games",
-        "label": {
-          "en": "Riot Games",
-          "vi": "Riot Games"
-        }
-      },
-      "stats": {
-        "articleArrows": 38,
-        "rows": 25,
-        "unmatched": 3
-      },
-      "counts": {
-        "buff": 7,
-        "nerf": 6,
-        "adjust": 12
-      },
-      "headings": [
-        {
-          "en": "AUGMENTS",
-          "vi": "NÂNG CẤP"
         },
-        {
-          "en": "ITEMS",
-          "vi": "TRANG BỊ"
-        },
-        {
-          "en": "RADIANT ITEMS",
-          "vi": "TRANG BỊ"
-        }
-      ],
-      "rows": [
         {
           "ref": "DA_AdvancedLoan",
           "slug": "da-advancedloan",
@@ -287,7 +232,7 @@
             "en": "Advanced Loan",
             "vi": "Vay Tạm Ứng"
           },
-          "icon": "/tft/set19/augments/da-advancedloan2.webp",
+          "icon": "/tft/set19/augments/da-advancedloan.webp",
           "cost": null,
           "day": null,
           "dayDate": null,
@@ -309,7 +254,7 @@
             "en": "Bonus Gifts",
             "vi": "Quà Tặng Thêm"
           },
-          "icon": "/tft/set19/augments/da-bonusgift2.webp",
+          "icon": "/tft/set19/augments/da-bonusgift.webp",
           "cost": null,
           "day": null,
           "dayDate": null,
@@ -334,7 +279,7 @@
             "en": "Double Trouble",
             "vi": "Cặp Đôi Hoàn Cảnh"
           },
-          "icon": "/tft/set19/augments/da-doubletrouble2.webp",
+          "icon": "/tft/set19/augments/da-doubletrouble.webp",
           "cost": null,
           "day": null,
           "dayDate": null,
@@ -356,7 +301,7 @@
             "en": "Flexible",
             "vi": "Linh Hoạt"
           },
-          "icon": "/tft/set19/augments/da-flexible3.webp",
+          "icon": "/tft/set19/augments/da-flexible.webp",
           "cost": null,
           "day": null,
           "dayDate": null,
@@ -378,7 +323,7 @@
             "en": "Good For Something",
             "vi": "Được Cái Này Mất Cái Kia"
           },
-          "icon": null,
+          "icon": "/tft/set19/augments/da-goodforsomethingi.webp",
           "cost": null,
           "day": null,
           "dayDate": null,
@@ -400,7 +345,7 @@
             "en": "Soul Awakening",
             "vi": "Thức Tỉnh Linh Hồn"
           },
-          "icon": "/tft/set19/augments/da-soulawakening3.webp",
+          "icon": "/tft/set19/augments/da-soulawakening.webp",
           "cost": null,
           "day": null,
           "dayDate": null,
@@ -422,7 +367,7 @@
             "en": "Spirit Of Redemption",
             "vi": "Linh Hồn Chuộc Tội"
           },
-          "icon": "/tft/set19/augments/da-spiritofredemption2.webp",
+          "icon": "/tft/set19/augments/da-spiritofredemption.webp",
           "cost": null,
           "day": null,
           "dayDate": null,
@@ -444,7 +389,7 @@
             "en": "Verticality",
             "vi": "Chỉ Một Con Đường"
           },
-          "icon": "/tft/set19/augments/da-verticalityi1.webp",
+          "icon": "/tft/set19/augments/da-verticalityi.webp",
           "cost": null,
           "day": null,
           "dayDate": null,
@@ -466,7 +411,7 @@
             "en": "Verticality",
             "vi": "Chỉ Một Con Đường"
           },
-          "icon": "/tft/set19/augments/da-verticalityi1.webp",
+          "icon": "/tft/set19/augments/da-verticalityi.webp",
           "cost": null,
           "day": null,
           "dayDate": null,
