@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T15:18:48.414Z",
+  "generatedAt": "2026-12-13T12:15:56.741Z",
   "set": 19,
   "patch": "19.1",
   "sources": [
@@ -26,7 +26,7 @@
   "seedSimilar": 0.6,
   "measureSimilar": 0.5,
   "overlaySimilar": 0.6,
-  "total": 11,
+  "total": 9,
   "candidates": [
     {
       "title": "Beach Pop Graves Aurora",
@@ -532,342 +532,6 @@
       "score": 0.325,
       "rescued": null,
       "overlay": null,
-      "reason": "1 nguồn guide, số liệu chưa đủ cứu"
-    },
-    {
-      "title": "Jazz Zeri Vlad",
-      "titleVi": null,
-      "tier": "A",
-      "situational": false,
-      "style": "Fast 9",
-      "difficulty": 3,
-      "trend": "down",
-      "playstyle": "Fast 9 · Zeri carry",
-      "playstyleVi": null,
-      "stats": {
-        "avg": 3.5098,
-        "games": 8198,
-        "level": 9.38
-      },
-      "statsSource": "datatft",
-      "units": [
-        {
-          "name": "Nasus",
-          "row": 0,
-          "col": 5,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Bard",
-          "row": 3,
-          "col": 6,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Galio",
-          "row": 0,
-          "col": 4,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "K'Sante",
-          "row": 0,
-          "col": 6,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Swain",
-          "row": 0,
-          "col": 3,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Rell",
-          "row": 0,
-          "col": 1,
-          "items": [
-            "Gargoyle Stoneplate",
-            "Crownguard",
-            "Protector's Vow"
-          ],
-          "stars": null
-        },
-        {
-          "name": "Vladimir",
-          "row": 2,
-          "col": 3,
-          "items": [
-            "Blue Buff",
-            "Morellonomicon",
-            "Jeweled Gauntlet"
-          ],
-          "stars": null
-        },
-        {
-          "name": "Zeri",
-          "row": 3,
-          "col": 0,
-          "items": [
-            "Spear of Shojin",
-            "Infinity Edge",
-            "Last Whisper"
-          ],
-          "stars": null
-        },
-        {
-          "name": "Smeech",
-          "row": 0,
-          "col": 2,
-          "items": [
-            "Bloodthirster",
-            "Sterak's Gage"
-          ],
-          "stars": null
-        }
-      ],
-      "early": [
-        "Taric",
-        "Zoe",
-        "Annie",
-        "Renekton"
-      ],
-      "carry": "Zeri",
-      "items": [
-        "Spear of Shojin",
-        "Infinity Edge",
-        "Last Whisper"
-      ],
-      "augments": [
-        "Carve a Path",
-        "Luxury Subscription",
-        "Birthday Reunion",
-        "Birthday Present",
-        "Late Game Specialist",
-        "Late Game Scaling",
-        "Duo Queue",
-        "Level Up!"
-      ],
-      "augmentTypes": [
-        "ITEMS",
-        "ECON",
-        "COMBAT"
-      ],
-      "alt": [
-        {
-          "name": "Zeri",
-          "stars": null,
-          "items": [
-            "Spear of Shojin",
-            "Infinity Edge"
-          ]
-        }
-      ],
-      "tips": "Before rolling on 9 for 5 costs, unlock Smeech with 9 traits (Ezreal + Lucian + Hitmaker can get this easily). Rell is good for +1 trait in R&B but your tank is flexible. Can also go for Thresh + Mel variation.",
-      "tipsVi": null,
-      "stages": [
-        {
-          "stage": "Stage 2",
-          "text": "Ideally play for win streak around 2* upgraded units. Slam anything usable with a heavy priority on Sword components."
-        },
-        {
-          "stage": "Stage 3",
-          "text": "Maintain your win streak. The goal will be to get to Stage 4 healthy and trade HP while skipping 8. Look for econ augments to early level or item augments."
-        },
-        {
-          "stage": "Stage 4",
-          "text": "Unlock Vlad on 8 and immediately transfer AP items. If healthy, you can sac Stage 4 and push level 9 by 5-1 / 5-2. Aim for around 70+ gold for the rolldown."
-        }
-      ],
-      "cover": null,
-      "sources": [
-        "tftacademy"
-      ],
-      "sourceCount": 1,
-      "variants": [],
-      "links": [
-        {
-          "source": "tftacademy",
-          "name": "Jazz Zeri Vlad",
-          "url": null,
-          "tier": "B"
-        }
-      ],
-      "slug": "jazz-zeri-vlad",
-      "gaps": [],
-      "score": 0.459,
-      "rescued": null,
-      "overlay": {
-        "slug": "bard-swiftstriker",
-        "jaccard": 1,
-        "tier": "C"
-      },
-      "reason": "1 nguồn guide, số liệu chưa đủ cứu"
-    },
-    {
-      "title": "Lifeguard on Duty Renekton Reroll",
-      "titleVi": null,
-      "tier": "A",
-      "situational": true,
-      "style": "Reroll",
-      "difficulty": 1,
-      "trend": "down",
-      "playstyle": "Reroll · Renekton carry",
-      "playstyleVi": null,
-      "stats": {
-        "avg": 4.25,
-        "games": 7660,
-        "level": 8
-      },
-      "statsSource": "MetaTFT",
-      "units": [
-        {
-          "name": "Ashe",
-          "row": 3,
-          "col": 0,
-          "items": [
-            "Last Whisper",
-            "Red Buff",
-            "Guinsoo's Rageblade"
-          ],
-          "stars": 3
-        },
-        {
-          "name": "Jax",
-          "row": 3,
-          "col": 1,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Renekton",
-          "row": 2,
-          "col": 0,
-          "items": [
-            "Sterak's Gage",
-            "Infinity Edge",
-            "Hand Of Justice"
-          ],
-          "stars": 3
-        },
-        {
-          "name": "Bard",
-          "row": 3,
-          "col": 6,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Taric",
-          "row": 1,
-          "col": 1,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "K'Sante",
-          "row": 0,
-          "col": 3,
-          "items": [
-            "Crownguard",
-            "Warmog's Armor",
-            "Gargoyle Stoneplate"
-          ],
-          "stars": null
-        },
-        {
-          "name": "Vi",
-          "row": 2,
-          "col": 2,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Galio",
-          "row": 1,
-          "col": 0,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Maracas",
-          "row": 2,
-          "col": 1,
-          "items": [],
-          "stars": null
-        }
-      ],
-      "early": [
-        "Sett",
-        "Taric",
-        "Ashe",
-        "Renekton"
-      ],
-      "carry": "Renekton",
-      "items": [
-        "Sterak's Gage",
-        "Infinity Edge",
-        "Hand Of Justice"
-      ],
-      "augments": [
-        "Swordsmith",
-        "Sword Overflow",
-        "Solo Plate",
-        "Heroic Grab Bag",
-        "Marksman Apprentice",
-        "Radiant Relics"
-      ],
-      "augmentTypes": [
-        "ITEMS",
-        "ECON"
-      ],
-      "alt": [],
-      "tips": "Renekton items > Tank items > Ashe items. Jax 3 is luxury so only chase if you have lots of resources / high rolling. Build true tank items (avoid Sunfire / Evenshroud if possible) because the longer your tank stalls, the more AD Renekton ramps.",
-      "tipsVi": null,
-      "stages": [
-        {
-          "stage": "Stage 2",
-          "text": "You can unlock Ashe on Stage 1 PvE. Slam items for Renekton and your tank and try to win streak if possible."
-        },
-        {
-          "stage": "Stage 3",
-          "text": "Level to 6 and roll for 2* Renekton with 3 Beach Pop + Frontman + Swiftstriker. Econ back up to 50g and slow roll for 3*."
-        },
-        {
-          "stage": "Stage 4",
-          "text": "Finish your 3* then push levels for more Jazz value. Make sure to unlock Zac on 7 with Beach Pop + Juggernauts. Cap with Vi / 5 costs."
-        }
-      ],
-      "cover": {
-        "kind": "augment",
-        "name": "Lifeguard on Duty"
-      },
-      "sources": [
-        "tftacademy"
-      ],
-      "sourceCount": 1,
-      "variants": [],
-      "links": [
-        {
-          "source": "tftacademy",
-          "name": "Lifeguard on Duty Renekton Reroll",
-          "url": null,
-          "tier": "X"
-        }
-      ],
-      "slug": "lifeguard-on-duty-renekton-reroll",
-      "gaps": [],
-      "score": 0.388,
-      "rescued": null,
-      "overlay": {
-        "slug": "renekton-flex",
-        "jaccard": 0.7,
-        "tier": "A"
-      },
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
     },
     {
@@ -1447,7 +1111,7 @@
     {
       "title": "Trickshot Draven",
       "titleVi": null,
-      "tier": "A",
+      "tier": "B",
       "situational": false,
       "style": "Reroll",
       "difficulty": 1,
@@ -1455,9 +1119,9 @@
       "playstyle": "Reroll · Draven carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 3.8771,
-        "games": 708,
-        "level": 7.75
+        "avg": 3.7354,
+        "games": 3545,
+        "level": 7.79
       },
       "statsSource": "datatft",
       "units": [
@@ -1583,7 +1247,7 @@
       "gaps": [
         "augments"
       ],
-      "score": 0.394,
+      "score": 0.361,
       "rescued": null,
       "overlay": null,
       "reason": "thiếu: augments"

@@ -1,121 +1,123 @@
 [
   {
-    "slug": "k-da-ahri-alune",
-    "title": "K/DA Ahri Alune",
+    "slug": "jazz-kayle",
+    "title": "Jazz Kayle",
     "titleVi": null,
-    "tier": "S",
+    "tier": "A",
     "situational": false,
     "rescued": false,
     "style": "Fast 8",
     "difficulty": 1,
-    "trend": "up",
-    "playstyle": "Fast 8 · Ahri carry",
+    "trend": null,
+    "playstyle": "Fast 8 · Kayle carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.0798,
-      "games": 17365,
-      "level": 8.64
+      "avg": 4.0568,
+      "games": 104331,
+      "level": 8.77
     },
     "statsSource": "datatft",
     "units": [
       {
-        "name": "K'Sante",
+        "name": "Infernal Idol",
         "row": 3,
-        "col": 1,
+        "col": 4,
         "items": [],
         "stars": null
       },
       {
-        "name": "Malzahar",
+        "name": "Olaf",
         "row": 3,
-        "col": 5,
+        "col": 6,
         "items": [],
         "stars": null
       },
       {
-        "name": "Viego",
+        "name": "Bard",
         "row": 3,
         "col": 2,
         "items": [],
         "stars": null
       },
       {
-        "name": "Leona",
+        "name": "Galio",
         "row": 2,
-        "col": 5,
-        "items": [
-          "Crownguard",
-          "Gargoyle Stoneplate",
-          "Warmog's Armor"
-        ],
+        "col": 6,
+        "items": [],
         "stars": null
       },
       {
-        "name": "Yone",
-        "row": 3,
+        "name": "Swain",
+        "row": 1,
         "col": 3,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Locke",
+        "row": 1,
+        "col": 2,
         "items": [
           "Thief's Gloves"
         ],
         "stars": null
       },
       {
-        "name": "Ahri",
+        "name": "Mel",
         "row": 3,
-        "col": 6,
+        "col": 1,
         "items": [
-          "Spear of Shojin",
-          "Rabadon's Deathcap",
-          "Jeweled Gauntlet"
+          "Blighting Jewel",
+          "Void Staff",
+          "Blue Buff"
         ],
         "stars": null
       },
       {
-        "name": "Alune",
+        "name": "Kayle",
         "row": 3,
-        "col": 4,
+        "col": 0,
         "items": [
-          "Morellonomicon",
-          "Spear of Shojin",
-          "Jeweled Gauntlet"
+          "Jeweled Gauntlet",
+          "Striker's Flail",
+          "Red Buff"
         ],
         "stars": null
       },
       {
-        "name": "Garen",
+        "name": "Yorick",
         "row": 0,
-        "col": 4,
+        "col": 3,
         "items": [
           "Gargoyle Stoneplate",
-          "Sterak's Gage",
-          "Crownguard"
+          "Warmog's Armor",
+          "Spirit Visage"
         ],
         "stars": null
       }
     ],
     "early": [
-      "Lux",
-      "Elise",
-      "Annie",
-      "Ekko",
-      "Lillia",
-      "Neeko"
+      "Kobuko",
+      "Zoe",
+      "Ziggs",
+      "Renekton",
+      "Gnar",
+      "Olaf"
     ],
-    "carry": "Ahri",
+    "carry": "Kayle",
     "items": [
-      "Spear of Shojin",
-      "Rabadon's Deathcap",
-      "Jeweled Gauntlet"
+      "Jeweled Gauntlet",
+      "Striker's Flail",
+      "Red Buff"
     ],
     "augments": [
-      "Glass Cannon II",
+      "Lucky Gloves",
+      "Band of Thieves II",
       "Staffsmith",
-      "Caster Apprentice",
-      "Cybernetic Uplink",
-      "Commerce Core",
-      "Wand Overflow",
-      "Cry Me A River",
-      "Hold the Line"
+      "Ascension",
+      "Speedy Double Kill",
+      "Shimmerscale Essence",
+      "Tactician's Kitchen"
     ],
     "augmentTypes": [
       "ITEMS",
@@ -124,47 +126,47 @@
       "EMBLEM"
     ],
     "alt": [],
-    "tips": "Yone is often fake on this board, so it's okay to drop Viego for strong 5 costs. Make sure to hold Neekos early and unlock Alune before your rolldown.",
+    "tips": "Play any Heartsteel to unlock Smeech. Can go Guinsoo or Red-Buff on Kayle.",
     "tipsVi": null,
     "stages": [
       {
         "stage": "Stage 2",
-        "text": "Open with any upgraded AP opener and slam items for Ahri / Mel. If good Ahri or Mel collab, it may be worth fielding for Sona later."
+        "text": "Open with any win streak AP opener. You will need lots of gold and tempo because this is a pseudo fast 9 comp. Slam Kayle items."
       },
       {
         "stage": "Stage 3",
-        "text": "Add more Prodigies and frontline as you level up. This comp doesn't need any 1 or 2 costs end game so you can slam flexibly and sell them later."
+        "text": "Keep prioritizing win streak and fielding strongest board. Unlock Kayle early if you are ahead. Hold Jazz units on the bench as you push levels."
       },
       {
         "stage": "Stage 4",
-        "text": "Level to 8 and roll for Ahri 2, A 2 star frontliner, and Alune 2. Once stable, push 9 for Mundo. Late game drop viego for Nidalee/Rakan."
+        "text": "Fast 8 and look for Kayle 2 with upgraded frontline. Once stable enough, start saving and pushing 9 to get to Smeech."
       }
     ],
     "cover": null
   },
   {
-    "slug": "edm-zeri-vi-jazz",
-    "title": "EDM Zeri Vi Jazz",
+    "slug": "locke-aurora",
+    "title": "Locke Aurora",
     "titleVi": null,
     "tier": "A",
     "situational": false,
     "rescued": false,
-    "style": "Fast 9",
-    "difficulty": 3,
-    "trend": "down",
-    "playstyle": "Fast 9 · Zeri carry",
+    "style": "Fast 8",
+    "difficulty": 2,
+    "trend": "up",
+    "playstyle": "Fast 8 · Alistar carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 3.5098,
-      "games": 8198,
-      "level": 9.38
+      "avg": 4.0801,
+      "games": 86182,
+      "level": 8.57
     },
     "statsSource": "datatft",
     "units": [
       {
-        "name": "Jax",
-        "row": 1,
-        "col": 0,
+        "name": "Infernal Idol",
+        "row": 3,
+        "col": 2,
         "items": [],
         "stars": null
       },
@@ -172,100 +174,99 @@
         "name": "Bard",
         "row": 3,
         "col": 0,
-        "items": [],
+        "items": [
+          "Void Staff",
+          "Morellonomicon"
+        ],
         "stars": null
       },
       {
         "name": "Galio",
-        "row": 0,
-        "col": 1,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Leona",
         "row": 0,
         "col": 3,
         "items": [],
         "stars": null
       },
       {
-        "name": "Vi",
+        "name": "Swain",
         "row": 0,
         "col": 4,
-        "items": [
-          "Sterak's Gage",
-          "Bloodthirster"
-        ],
+        "items": [],
         "stars": null
       },
       {
-        "name": "Dr. Mundo",
-        "row": 0,
-        "col": 5,
-        "items": [
-          "Warmog's Armor",
-          "Dragon's Claw",
-          "Bramble Vest"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Nunu & Willump",
-        "row": 1,
-        "col": 6,
-        "items": [
-          "Morellonomicon",
-          "Ionic Spark",
-          "Adaptive Helm"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Zeri",
-        "row": 3,
-        "col": 6,
-        "items": [
-          "Spear of Shojin",
-          "Infinity Edge",
-          "Last Whisper"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Smeech",
+        "name": "Locke",
         "row": 0,
         "col": 2,
         "items": [
-          "Silvermere Dawn",
-          "Sterak's Gage",
+          "Lich Bane",
+          "Jeweled Gauntlet",
+          "Edge of Night"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Mel",
+        "row": 3,
+        "col": 4,
+        "items": [
+          "Blighting Jewel",
+          "Void Staff",
+          "Blue Buff"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Alistar",
+        "row": 0,
+        "col": 1,
+        "items": [
+          "Protector's Vow",
+          "Spirit Visage"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Aurora",
+        "row": 3,
+        "col": 5,
+        "items": [
+          "Jeweled Gauntlet",
+          "Striker's Flail",
+          "Spear of Shojin"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Pyke",
+        "row": 3,
+        "col": 6,
+        "items": [
           "Edge of Night"
         ],
         "stars": null
       }
     ],
     "early": [
-      "Elise",
-      "Sett",
-      "Lucian",
-      "Ezreal",
-      "K'Sante"
+      "Taric",
+      "Zoe",
+      "Annie",
+      "Renekton",
+      "Swain"
     ],
-    "carry": "Zeri",
+    "carry": "Alistar",
     "items": [
-      "Spear of Shojin",
-      "Infinity Edge",
-      "Last Whisper"
+      "Protector's Vow",
+      "Spirit Visage"
     ],
     "augments": [
-      "Carve a Path",
-      "Luxury Subscription",
-      "Birthday Reunion",
-      "Birthday Present",
-      "Late Game Specialist",
-      "Late Game Scaling",
-      "Duo Queue",
-      "Level Up!"
+      "Promised Protection",
+      "Cybernetic Uplink",
+      "Glass Cannon II",
+      "Buried Treasures III",
+      "Commerce Core",
+      "Wand Overflow",
+      "Pandora's Items II"
     ],
     "augmentTypes": [
       "ITEMS",
@@ -274,28 +275,34 @@
     ],
     "alt": [
       {
-        "name": "Zeri",
+        "name": "Aurora",
         "stars": null,
         "items": [
-          "Spear of Shojin",
-          "Infinity Edge"
+          "Manazane"
+        ]
+      },
+      {
+        "name": "Alistar",
+        "stars": null,
+        "items": [
+          "Horizon Focus"
         ]
       }
     ],
-    "tips": "Tank Leona or Galio 2 until you scale Mundo 2 with max HP. Nunu holds utility / mana items. Use Gragas + any Heartsteel / R&B unit to unlock Smeech at 9.",
+    "tips": "Positioning shown is to jump on top left enemy carry and combo with Aurora's line ability + Pyke execute. Invert this position for the top right. Prioritize Aurora -> Tank -> Utility on Mel -> Locke takes leftover items. 3x Protector Vow is BIS on Alistar, but it's hard to get.",
     "tipsVi": null,
     "stages": [
       {
         "stage": "Stage 2",
-        "text": "Ideally play for win streak around 2* upgraded units. Slam anything usable with a heavy priority on Sword components."
+        "text": "Slam all relevant AP items and play for win streak. Since no one or two cost units are relevant for end game, you can start from any upgraded opener."
       },
       {
         "stage": "Stage 3",
-        "text": "Maintain your win streak. The goal will be to get to Stage 4 healthy and trade HP while skipping 8. Look for econ augments to early level or item augments."
+        "text": "Save up gold to unlock Pyke. You can also unlock Alistar on PvE rounds if you can't get an easy vest unlock during player combat."
       },
       {
         "stage": "Stage 4",
-        "text": "If healthy, you can sac Stage 4 and push level 9 by 5-1 / 5-2. Aim for around 70+ gold for the rolldown. Look for 9 traits to unlock Smeech."
+        "text": "Unlock Pyke as the main priority before your Level 8 roll down. You should be stable on upgraded tank + Locke 2 + Aurora 2. Then go 9 for 5 costs."
       }
     ],
     "cover": null
@@ -313,9 +320,9 @@
     "playstyle": "Fast 8 · Graves carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.0515,
-      "games": 22658,
-      "level": 8.82
+      "avg": 4.0966,
+      "games": 120401,
+      "level": 8.81
     },
     "statsSource": "datatft",
     "units": [
@@ -466,28 +473,28 @@
     }
   },
   {
-    "slug": "locke-aurora",
-    "title": "Locke Aurora",
+    "slug": "edm-zeri-vi-jazz",
+    "title": "EDM Zeri Vi Jazz",
     "titleVi": null,
-    "tier": "A",
+    "tier": "B",
     "situational": false,
     "rescued": false,
-    "style": "Fast 8",
-    "difficulty": 2,
-    "trend": "up",
-    "playstyle": "Fast 8 · Alistar carry",
+    "style": "Fast 9",
+    "difficulty": 3,
+    "trend": "down",
+    "playstyle": "Fast 9 · Zeri carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.0674,
-      "games": 14996,
-      "level": 8.57
+      "avg": 3.3942,
+      "games": 31559,
+      "level": 9.39
     },
     "statsSource": "datatft",
     "units": [
       {
-        "name": "Infernal Idol",
-        "row": 3,
-        "col": 2,
+        "name": "Jax",
+        "row": 1,
+        "col": 0,
         "items": [],
         "stars": null
       },
@@ -495,99 +502,100 @@
         "name": "Bard",
         "row": 3,
         "col": 0,
-        "items": [
-          "Void Staff",
-          "Morellonomicon"
-        ],
+        "items": [],
         "stars": null
       },
       {
         "name": "Galio",
+        "row": 0,
+        "col": 1,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Leona",
         "row": 0,
         "col": 3,
         "items": [],
         "stars": null
       },
       {
-        "name": "Swain",
+        "name": "Vi",
         "row": 0,
         "col": 4,
-        "items": [],
+        "items": [
+          "Sterak's Gage",
+          "Bloodthirster"
+        ],
         "stars": null
       },
       {
-        "name": "Locke",
+        "name": "Dr. Mundo",
         "row": 0,
-        "col": 2,
-        "items": [
-          "Lich Bane",
-          "Jeweled Gauntlet",
-          "Edge of Night"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Mel",
-        "row": 3,
-        "col": 4,
-        "items": [
-          "Blighting Jewel",
-          "Void Staff",
-          "Blue Buff"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Alistar",
-        "row": 0,
-        "col": 1,
-        "items": [
-          "Protector's Vow",
-          "Spirit Visage"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Aurora",
-        "row": 3,
         "col": 5,
         "items": [
-          "Jeweled Gauntlet",
-          "Striker's Flail",
-          "Spear of Shojin"
+          "Warmog's Armor",
+          "Dragon's Claw",
+          "Bramble Vest"
         ],
         "stars": null
       },
       {
-        "name": "Pyke",
+        "name": "Nunu & Willump",
+        "row": 1,
+        "col": 6,
+        "items": [
+          "Morellonomicon",
+          "Ionic Spark",
+          "Adaptive Helm"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Zeri",
         "row": 3,
         "col": 6,
         "items": [
+          "Spear of Shojin",
+          "Infinity Edge",
+          "Last Whisper"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Smeech",
+        "row": 0,
+        "col": 2,
+        "items": [
+          "Silvermere Dawn",
+          "Sterak's Gage",
           "Edge of Night"
         ],
         "stars": null
       }
     ],
     "early": [
-      "Taric",
-      "Zoe",
-      "Annie",
-      "Renekton",
-      "Swain"
+      "Elise",
+      "Sett",
+      "Lucian",
+      "Ezreal",
+      "K'Sante"
     ],
-    "carry": "Alistar",
+    "carry": "Zeri",
     "items": [
-      "Protector's Vow",
-      "Spirit Visage"
+      "Spear of Shojin",
+      "Infinity Edge",
+      "Last Whisper"
     ],
     "augments": [
-      "Promised Protection",
-      "Cybernetic Uplink",
-      "Glass Cannon II",
-      "Buried Treasures III",
-      "Commerce Core",
-      "Wand Overflow",
-      "Pandora's Items II"
+      "Carve a Path",
+      "Luxury Subscription",
+      "Birthday Reunion",
+      "Birthday Present",
+      "Late Game Specialist",
+      "Late Game Scaling",
+      "Duo Queue",
+      "Level Up!"
     ],
     "augmentTypes": [
       "ITEMS",
@@ -596,34 +604,317 @@
     ],
     "alt": [
       {
-        "name": "Aurora",
+        "name": "Zeri",
         "stars": null,
         "items": [
-          "Manazane"
-        ]
-      },
-      {
-        "name": "Alistar",
-        "stars": null,
-        "items": [
-          "Horizon Focus"
+          "Spear of Shojin",
+          "Infinity Edge"
         ]
       }
     ],
-    "tips": "Positioning shown is to jump on top left enemy carry and combo with Aurora's line ability + Pyke execute. Invert this position for the top right. Prioritize Aurora -> Tank -> Utility on Mel -> Locke takes leftover items. 3x Protector Vow is BIS on Alistar, but it's hard to get.",
+    "tips": "Tank Leona or Galio 2 until you scale Mundo 2 with max HP. Nunu holds utility / mana items. Use Gragas + any Heartsteel / R&B unit to unlock Smeech at 9.",
     "tipsVi": null,
     "stages": [
       {
         "stage": "Stage 2",
-        "text": "Slam all relevant AP items and play for win streak. Since no one or two cost units are relevant for end game, you can start from any upgraded opener."
+        "text": "Ideally play for win streak around 2* upgraded units. Slam anything usable with a heavy priority on Sword components."
       },
       {
         "stage": "Stage 3",
-        "text": "Save up gold to unlock Pyke. You can also unlock Alistar on PvE rounds if you can't get an easy vest unlock during player combat."
+        "text": "Maintain your win streak. The goal will be to get to Stage 4 healthy and trade HP while skipping 8. Look for econ augments to early level or item augments."
       },
       {
         "stage": "Stage 4",
-        "text": "Unlock Pyke as the main priority before your Level 8 roll down. You should be stable on upgraded tank + Locke 2 + Aurora 2. Then go 9 for 5 costs."
+        "text": "If healthy, you can sac Stage 4 and push level 9 by 5-1 / 5-2. Aim for around 70+ gold for the rolldown. Look for 9 traits to unlock Smeech."
+      }
+    ],
+    "cover": null
+  },
+  {
+    "slug": "k-da-ahri-alune",
+    "title": "K/DA Ahri Alune",
+    "titleVi": null,
+    "tier": "A",
+    "situational": false,
+    "rescued": false,
+    "style": "Fast 8",
+    "difficulty": 1,
+    "trend": "up",
+    "playstyle": "Fast 8 · Ahri carry",
+    "playstyleVi": null,
+    "stats": {
+      "avg": 4.1885,
+      "games": 115823,
+      "level": 8.62
+    },
+    "statsSource": "datatft",
+    "units": [
+      {
+        "name": "K'Sante",
+        "row": 3,
+        "col": 1,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Malzahar",
+        "row": 3,
+        "col": 5,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Viego",
+        "row": 3,
+        "col": 2,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Leona",
+        "row": 2,
+        "col": 5,
+        "items": [
+          "Crownguard",
+          "Gargoyle Stoneplate",
+          "Warmog's Armor"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Yone",
+        "row": 3,
+        "col": 3,
+        "items": [
+          "Thief's Gloves"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Ahri",
+        "row": 3,
+        "col": 6,
+        "items": [
+          "Spear of Shojin",
+          "Rabadon's Deathcap",
+          "Jeweled Gauntlet"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Alune",
+        "row": 3,
+        "col": 4,
+        "items": [
+          "Morellonomicon",
+          "Spear of Shojin",
+          "Jeweled Gauntlet"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Garen",
+        "row": 0,
+        "col": 4,
+        "items": [
+          "Gargoyle Stoneplate",
+          "Sterak's Gage",
+          "Crownguard"
+        ],
+        "stars": null
+      }
+    ],
+    "early": [
+      "Lux",
+      "Elise",
+      "Annie",
+      "Ekko",
+      "Lillia",
+      "Neeko"
+    ],
+    "carry": "Ahri",
+    "items": [
+      "Spear of Shojin",
+      "Rabadon's Deathcap",
+      "Jeweled Gauntlet"
+    ],
+    "augments": [
+      "Glass Cannon II",
+      "Staffsmith",
+      "Caster Apprentice",
+      "Cybernetic Uplink",
+      "Commerce Core",
+      "Wand Overflow",
+      "Cry Me A River",
+      "Hold the Line"
+    ],
+    "augmentTypes": [
+      "ITEMS",
+      "ECON",
+      "COMBAT",
+      "EMBLEM"
+    ],
+    "alt": [],
+    "tips": "Yone is often fake on this board, so it's okay to drop Viego for strong 5 costs. Make sure to hold Neekos early and unlock Alune before your rolldown.",
+    "tipsVi": null,
+    "stages": [
+      {
+        "stage": "Stage 2",
+        "text": "Open with any upgraded AP opener and slam items for Ahri / Mel. If good Ahri or Mel collab, it may be worth fielding for Sona later."
+      },
+      {
+        "stage": "Stage 3",
+        "text": "Add more Prodigies and frontline as you level up. This comp doesn't need any 1 or 2 costs end game so you can slam flexibly and sell them later."
+      },
+      {
+        "stage": "Stage 4",
+        "text": "Level to 8 and roll for Ahri 2, A 2 star frontliner, and Alune 2. Once stable, push 9 for Mundo. Late game drop viego for Nidalee/Rakan."
+      }
+    ],
+    "cover": null
+  },
+  {
+    "slug": "classical-jazz-jhin",
+    "title": "Classical Jazz Jhin",
+    "titleVi": null,
+    "tier": "A",
+    "situational": false,
+    "rescued": false,
+    "style": "Fast 8",
+    "difficulty": 2,
+    "trend": "up",
+    "playstyle": "Fast 8 · Jhin carry",
+    "playstyleVi": null,
+    "stats": {
+      "avg": 4.1705,
+      "games": 157132,
+      "level": 8.73
+    },
+    "statsSource": "datatft",
+    "units": [
+      {
+        "name": "Lucian",
+        "row": 3,
+        "col": 4,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Nasus",
+        "row": 2,
+        "col": 2,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Galio",
+        "row": 2,
+        "col": 4,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "K'Sante",
+        "row": 2,
+        "col": 1,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Mel",
+        "row": 3,
+        "col": 0,
+        "items": [
+          "Blighting Jewel",
+          "Void Staff",
+          "Blue Buff"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Jhin",
+        "row": 3,
+        "col": 6,
+        "items": [
+          "Deathblade",
+          "Infinity Edge",
+          "Last Whisper"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Thresh",
+        "row": 0,
+        "col": 4,
+        "items": [
+          "Spirit Visage",
+          "Crownguard",
+          "Gargoyle Stoneplate"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Vladimir",
+        "row": 2,
+        "col": 3,
+        "items": [
+          "Blue Buff",
+          "Morellonomicon"
+        ],
+        "stars": null
+      }
+    ],
+    "early": [
+      "Lillia",
+      "Renata Glasc",
+      "Nasus",
+      "Samira",
+      "Kayn",
+      "Katarina"
+    ],
+    "carry": "Jhin",
+    "items": [
+      "Deathblade",
+      "Infinity Edge",
+      "Last Whisper"
+    ],
+    "augments": [
+      "Swordsmith",
+      "Sword Overflow",
+      "Epic Rolldown",
+      "Deadlier Blades",
+      "Focused Fire"
+    ],
+    "augmentTypes": [
+      "ITEMS",
+      "ECON",
+      "COMBAT"
+    ],
+    "alt": [
+      {
+        "name": "Jhin",
+        "stars": null,
+        "items": [
+          "Gold Collector",
+          "Fishbones",
+          "Hitmaker Emblem"
+        ]
+      }
+    ],
+    "tips": "Early Renata + Nasus is the best way to unlock early Thresh. If you itemize Vlad, make sure he has a mana item so he can cast the Chandelier. Positioning in this way will naturally unlock Vlad but you can move up units if needed. Play 6 Classical only with emblem.",
+    "tipsVi": null,
+    "stages": [
+      {
+        "stage": "Stage 2",
+        "text": "Play Classical ASAP, preferably around Renata and Nasus. Samira can hold Jhin items, but she isn't great until 2* so prioritize playing stronger board."
+      },
+      {
+        "stage": "Stage 3",
+        "text": "Level and add in frontline for more stall. Econ up heavily. If all goes well, unlock Thresh by mid Stage 3. Itemize him immediately."
+      },
+      {
+        "stage": "Stage 4",
+        "text": "Level to 8 at 4-1/4-2 with Thresh unlocked. Position to unlock Vladimir. Look for Jhin 2, Thresh 2, and Mel then go 9 for Smeech / 5 costs."
       }
     ],
     "cover": null
@@ -641,9 +932,9 @@
     "playstyle": "Fast 8 · Jinx carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.2413,
-      "games": 13475,
-      "level": 8.75
+      "avg": 4.2903,
+      "games": 61219,
+      "level": 8.74
     },
     "statsSource": "datatft",
     "units": [
@@ -779,289 +1070,130 @@
     "cover": null
   },
   {
-    "slug": "jazz-kayle",
-    "title": "Jazz Kayle",
-    "titleVi": null,
-    "tier": "A",
-    "situational": false,
-    "rescued": false,
-    "style": "Fast 8",
-    "difficulty": 1,
-    "trend": null,
-    "playstyle": "Fast 8 · Kayle carry",
-    "playstyleVi": null,
-    "stats": {
-      "avg": 4.5039,
-      "games": 760,
-      "level": 8.66
-    },
-    "statsSource": "datatft",
-    "units": [
-      {
-        "name": "Infernal Idol",
-        "row": 3,
-        "col": 4,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Olaf",
-        "row": 3,
-        "col": 6,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Bard",
-        "row": 3,
-        "col": 2,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Galio",
-        "row": 2,
-        "col": 6,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Swain",
-        "row": 1,
-        "col": 3,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Locke",
-        "row": 1,
-        "col": 2,
-        "items": [
-          "Thief's Gloves"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Mel",
-        "row": 3,
-        "col": 1,
-        "items": [
-          "Blighting Jewel",
-          "Void Staff",
-          "Blue Buff"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Kayle",
-        "row": 3,
-        "col": 0,
-        "items": [
-          "Jeweled Gauntlet",
-          "Striker's Flail",
-          "Red Buff"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Yorick",
-        "row": 0,
-        "col": 3,
-        "items": [
-          "Gargoyle Stoneplate",
-          "Warmog's Armor",
-          "Spirit Visage"
-        ],
-        "stars": null
-      }
-    ],
-    "early": [
-      "Kobuko",
-      "Zoe",
-      "Ziggs",
-      "Renekton",
-      "Gnar",
-      "Olaf"
-    ],
-    "carry": "Kayle",
-    "items": [
-      "Jeweled Gauntlet",
-      "Striker's Flail",
-      "Red Buff"
-    ],
-    "augments": [
-      "Lucky Gloves",
-      "Band of Thieves II",
-      "Staffsmith",
-      "Ascension",
-      "Speedy Double Kill",
-      "Shimmerscale Essence",
-      "Tactician's Kitchen"
-    ],
-    "augmentTypes": [
-      "ITEMS",
-      "ECON",
-      "COMBAT",
-      "EMBLEM"
-    ],
-    "alt": [],
-    "tips": "Play any Heartsteel to unlock Smeech. Can go Guinsoo or Red-Buff on Kayle.",
-    "tipsVi": null,
-    "stages": [
-      {
-        "stage": "Stage 2",
-        "text": "Open with any win streak AP opener. You will need lots of gold and tempo because this is a pseudo fast 9 comp. Slam Kayle items."
-      },
-      {
-        "stage": "Stage 3",
-        "text": "Keep prioritizing win streak and fielding strongest board. Unlock Kayle early if you are ahead. Hold Jazz units on the bench as you push levels."
-      },
-      {
-        "stage": "Stage 4",
-        "text": "Fast 8 and look for Kayle 2 with upgraded frontline. Once stable enough, start saving and pushing 9 to get to Smeech."
-      }
-    ],
-    "cover": null
-  },
-  {
-    "slug": "prodigy-malzahar-reroll",
-    "title": "Prodigy Malzahar Reroll",
+    "slug": "hyperpop-ziggs-reroll",
+    "title": "Hyperpop Ziggs Reroll",
     "titleVi": null,
     "tier": "A",
     "situational": false,
     "rescued": false,
     "style": "Reroll",
-    "difficulty": 2,
-    "trend": null,
-    "playstyle": "Reroll · Malzahar carry",
+    "difficulty": 1,
+    "trend": "up",
+    "playstyle": "Reroll · Ziggs carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.46,
-      "games": 4115,
-      "level": 7.65
+      "avg": 4.3413,
+      "games": 44299,
+      "level": 8.03
     },
     "statsSource": "datatft",
     "units": [
       {
-        "name": "Neeko",
-        "row": 3,
-        "col": 3,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Lux",
-        "row": 3,
-        "col": 4,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Braum",
-        "row": 2,
-        "col": 3,
-        "items": [],
-        "stars": 3
-      },
-      {
-        "name": "Ekko",
+        "name": "Kobuko",
         "row": 0,
-        "col": 4,
+        "col": 3,
         "items": [
-          "Crownguard",
           "Gargoyle Stoneplate",
           "Spirit Visage"
         ],
         "stars": 3
       },
       {
-        "name": "Malzahar",
+        "name": "Ziggs",
         "row": 3,
-        "col": 6,
+        "col": 0,
         "items": [
-          "Rabadon's Deathcap",
+          "Guinsoo's Rageblade",
           "Jeweled Gauntlet",
           "Striker's Flail"
         ],
         "stars": 3
       },
       {
-        "name": "Alune",
+        "name": "Tristana",
         "row": 3,
-        "col": 5,
+        "col": 6,
+        "items": [],
+        "stars": 3
+      },
+      {
+        "name": "Seraphine",
+        "row": 3,
+        "col": 1,
         "items": [
-          "Adaptive Helm",
+          "Void Staff",
           "Morellonomicon",
+          "Spear of Shojin"
+        ],
+        "stars": 3
+      },
+      {
+        "name": "Teemo",
+        "row": 3,
+        "col": 2,
+        "items": [
+          "Spear of Shojin",
+          "Jeweled Gauntlet",
           "Rabadon's Deathcap"
         ],
         "stars": null
       },
       {
-        "name": "Leona",
-        "row": 2,
-        "col": 4,
+        "name": "Lulu",
+        "row": 3,
+        "col": 3,
+        "items": [],
+        "stars": 3
+      },
+      {
+        "name": "Swain",
+        "row": 1,
+        "col": 2,
         "items": [],
         "stars": null
       }
     ],
     "early": [
-      "Kennen",
-      "Neeko",
-      "Lillia",
-      "Malzahar",
-      "Gragas",
-      "Ekko"
+      "Ziggs",
+      "Kobuko",
+      "Lulu",
+      "Seraphine",
+      "Tristana"
     ],
-    "carry": "Malzahar",
+    "carry": "Ziggs",
     "items": [
-      "Rabadon's Deathcap",
+      "Guinsoo's Rageblade",
       "Jeweled Gauntlet",
       "Striker's Flail"
     ],
     "augments": [
+      "Caster Apprentice",
+      "Prismatic Ticket",
       "Staffsmith",
-      "Cooking Pot",
-      "Deadlier Caps",
-      "Wand Overflow",
-      "Chalice of Power",
       "Solo Plate",
-      "Heroic Grab Bag"
+      "Early Learnings",
+      "NO SCOUT NO PIVOT"
     ],
     "augmentTypes": [
       "ITEMS",
       "ECON",
       "COMBAT"
     ],
-    "alt": [
-      {
-        "name": "Amumu",
-        "stars": null,
-        "items": [
-          "TFT_Emblem_CHANGEME"
-        ]
-      },
-      {
-        "name": "Malzahar",
-        "stars": null,
-        "items": [
-          "Eternal Pact"
-        ]
-      }
-    ],
-    "tips": "Malzahar provides free Shred so Void Staff / Ionic Spark is lower priority. Prodigy emblem is +1 tier in strength. True max cap of the board is Baron Nashor but many games you will end on Managers. You can tank Ekko 3 if Amumu is contested.",
+    "alt": [],
+    "tips": "Seraphine is optional carry but she can accelerate your econ heavily. Tristana 3 / Swain 3 is nice to have but luxury. End game, transfer utility items (Void Staff / Morello / Red Buff) to Teemo and carry Seraphine 3 with pure AP items.",
     "tipsVi": null,
     "stages": [
       {
         "stage": "Stage 2",
-        "text": "Ideally play around a Malzahar opener that can win streak. This composition is very Rod hungry so take Rod augments / carousels."
+        "text": "Roll 4 times before Stage 2 carousel to unlock Seraphine and field her. Always field max Hyperpop to generate hype. Slam Ziggs / Kobuko items."
       },
       {
         "stage": "Stage 3",
-        "text": "Add more Prodigy and frontline as you go. Finish Malzahar items by end of stage. If you are very rich, you can level to 7 early on 3-5 and roll for upgrades."
+        "text": "Slow roll above 50g on level 5 for Ziggs, Kobuko, Seraphine, and Lulu. Finish 3 items Ziggs and Kobuko."
       },
       {
         "stage": "Stage 4",
-        "text": "Aim to have Malazahar 2 and upgraded frontline tank 2* by 4-1. Then econ up and slow roll for 3*. Once you finish, push levels for Managers or Baron Nashor."
+        "text": "Finish your 4th 3* and start leveling for more frontline. Level up for Choreographer or Arcanist. Teemo 2 with items caps your board."
       }
     ],
     "cover": null
@@ -1070,7 +1202,7 @@
     "slug": "trickshot-draven-viego-reroll",
     "title": "Trickshot Draven Viego Reroll",
     "titleVi": null,
-    "tier": "B",
+    "tier": "C",
     "situational": false,
     "rescued": false,
     "style": "Reroll",
@@ -1079,9 +1211,9 @@
     "playstyle": "Reroll · Viego carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 3.8771,
-      "games": 708,
-      "level": 7.75
+      "avg": 3.7354,
+      "games": 3545,
+      "level": 7.79
     },
     "statsSource": "datatft",
     "units": [
@@ -1219,432 +1351,6 @@
     "cover": null
   },
   {
-    "slug": "classical-jazz-jhin",
-    "title": "Classical Jazz Jhin",
-    "titleVi": null,
-    "tier": "B",
-    "situational": false,
-    "rescued": false,
-    "style": "Fast 8",
-    "difficulty": 2,
-    "trend": "up",
-    "playstyle": "Fast 8 · Jhin carry",
-    "playstyleVi": null,
-    "stats": {
-      "avg": 4.167,
-      "games": 30702,
-      "level": 8.73
-    },
-    "statsSource": "datatft",
-    "units": [
-      {
-        "name": "Lucian",
-        "row": 3,
-        "col": 4,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Nasus",
-        "row": 2,
-        "col": 2,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Galio",
-        "row": 2,
-        "col": 4,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "K'Sante",
-        "row": 2,
-        "col": 1,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Mel",
-        "row": 3,
-        "col": 0,
-        "items": [
-          "Blighting Jewel",
-          "Void Staff",
-          "Blue Buff"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Jhin",
-        "row": 3,
-        "col": 6,
-        "items": [
-          "Deathblade",
-          "Infinity Edge",
-          "Last Whisper"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Thresh",
-        "row": 0,
-        "col": 4,
-        "items": [
-          "Spirit Visage",
-          "Crownguard",
-          "Gargoyle Stoneplate"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Vladimir",
-        "row": 2,
-        "col": 3,
-        "items": [
-          "Blue Buff",
-          "Morellonomicon"
-        ],
-        "stars": null
-      }
-    ],
-    "early": [
-      "Lillia",
-      "Renata Glasc",
-      "Nasus",
-      "Samira",
-      "Kayn",
-      "Katarina"
-    ],
-    "carry": "Jhin",
-    "items": [
-      "Deathblade",
-      "Infinity Edge",
-      "Last Whisper"
-    ],
-    "augments": [
-      "Swordsmith",
-      "Sword Overflow",
-      "Epic Rolldown",
-      "Deadlier Blades",
-      "Focused Fire"
-    ],
-    "augmentTypes": [
-      "ITEMS",
-      "ECON",
-      "COMBAT"
-    ],
-    "alt": [
-      {
-        "name": "Jhin",
-        "stars": null,
-        "items": [
-          "Gold Collector",
-          "Fishbones",
-          "Hitmaker Emblem"
-        ]
-      }
-    ],
-    "tips": "Early Renata + Nasus is the best way to unlock early Thresh. If you itemize Vlad, make sure he has a mana item so he can cast the Chandelier. Positioning in this way will naturally unlock Vlad but you can move up units if needed. Play 6 Classical only with emblem.",
-    "tipsVi": null,
-    "stages": [
-      {
-        "stage": "Stage 2",
-        "text": "Play Classical ASAP, preferably around Renata and Nasus. Samira can hold Jhin items, but she isn't great until 2* so prioritize playing stronger board."
-      },
-      {
-        "stage": "Stage 3",
-        "text": "Level and add in frontline for more stall. Econ up heavily. If all goes well, unlock Thresh by mid Stage 3. Itemize him immediately."
-      },
-      {
-        "stage": "Stage 4",
-        "text": "Level to 8 at 4-1/4-2 with Thresh unlocked. Position to unlock Vladimir. Look for Jhin 2, Thresh 2, and Mel then go 9 for Smeech / 5 costs."
-      }
-    ],
-    "cover": null
-  },
-  {
-    "slug": "k-da-ahri-akali-kai-sa",
-    "title": "K/DA Ahri Akali Kai'sa",
-    "titleVi": null,
-    "tier": "D",
-    "situational": false,
-    "rescued": false,
-    "style": "Fast 8",
-    "difficulty": 1,
-    "trend": "down",
-    "playstyle": "Fast 8 · Akali (K/DA) carry",
-    "playstyleVi": null,
-    "stats": {
-      "avg": 3.9133,
-      "games": 5999,
-      "level": 7.74
-    },
-    "statsSource": "datatft",
-    "units": [
-      {
-        "name": "Lillia",
-        "row": 1,
-        "col": 1,
-        "items": [
-          "Blighting Jewel",
-          "Bloodthirster",
-          "Titan's Resolve"
-        ],
-        "stars": 3
-      },
-      {
-        "name": "Neeko",
-        "row": 3,
-        "col": 0,
-        "items": [
-          "Radiant Blue Buff",
-          "Jeweled Gauntlet",
-          "Striker's Flail"
-        ],
-        "stars": 3
-      },
-      {
-        "name": "Gragas",
-        "row": 0,
-        "col": 2,
-        "items": [
-          "Gargoyle Stoneplate",
-          "Warmog's Armor",
-          "Ionic Spark"
-        ],
-        "stars": 3
-      },
-      {
-        "name": "Evelynn",
-        "row": 0,
-        "col": 6,
-        "items": [
-          "Jeweled Gauntlet",
-          "Rabadon's Deathcap"
-        ],
-        "stars": 3
-      },
-      {
-        "name": "Kai'Sa",
-        "row": 3,
-        "col": 6,
-        "items": [
-          "Guinsoo's Rageblade",
-          "Kraken's Fury"
-        ],
-        "stars": 3
-      },
-      {
-        "name": "Leona",
-        "row": 0,
-        "col": 5,
-        "items": [
-          "Warmog's Armor",
-          "Protector's Vow",
-          "Gargoyle Stoneplate"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Akali (K/DA)",
-        "row": 0,
-        "col": 3,
-        "items": [
-          "Edge of Night",
-          "Red Buff",
-          "Infinity Edge"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Ekko",
-        "row": 0,
-        "col": 4,
-        "items": [],
-        "stars": null
-      }
-    ],
-    "early": [
-      "Lillia",
-      "Neeko",
-      "Gragas",
-      "Ekko"
-    ],
-    "carry": "Akali (K/DA)",
-    "items": [
-      "Edge of Night",
-      "Red Buff",
-      "Infinity Edge"
-    ],
-    "augments": [
-      "K/DA Crown",
-      "Glass Cannon II",
-      "Staffsmith",
-      "Caster Apprentice",
-      "Verticality III",
-      "Cybernetic Uplink",
-      "Trade Sector",
-      "Commerce Core"
-    ],
-    "augmentTypes": [
-      "ITEMS",
-      "ECON",
-      "EMBLEM"
-    ],
-    "alt": [],
-    "tips": "Your duo carry is very flexible since it scales off star level and not unit count. For example, if Kai'Sa 3 -> look for TF / Trickshot. If Evelynn 3 -> add Aurora or Pyke. Rakan and Sona are the mega max cap of the board.",
-    "tipsVi": null,
-    "stages": [
-      {
-        "stage": "Stage 2",
-        "text": "You can unlock Evelynn on Stage 1 PvE. Open with upgraded K/DA and slam items on Neeko for Ahri. If good K/DA collab, it may be worth fielding for Sona later."
-      },
-      {
-        "stage": "Stage 3",
-        "text": "Add more K/DA and frontline as you level up. Only chase for a 3* 3 cost if you high roll many copies / have items for them."
-      },
-      {
-        "stage": "Stage 4",
-        "text": "Level to 8 and roll for Ahri 2, Leona 2, and unlock Akali. If you're not chasing a 3* 3 cost, push 9 for 5 costs."
-      }
-    ],
-    "cover": {
-      "kind": "item",
-      "name": "K/DA Emblem"
-    }
-  },
-  {
-    "slug": "hyperpop-ziggs-reroll",
-    "title": "Hyperpop Ziggs Reroll",
-    "titleVi": null,
-    "tier": "B",
-    "situational": false,
-    "rescued": false,
-    "style": "Reroll",
-    "difficulty": 1,
-    "trend": "up",
-    "playstyle": "Reroll · Ziggs carry",
-    "playstyleVi": null,
-    "stats": {
-      "avg": 4.2841,
-      "games": 8920,
-      "level": 8.06
-    },
-    "statsSource": "datatft",
-    "units": [
-      {
-        "name": "Kobuko",
-        "row": 0,
-        "col": 3,
-        "items": [
-          "Gargoyle Stoneplate",
-          "Spirit Visage"
-        ],
-        "stars": 3
-      },
-      {
-        "name": "Ziggs",
-        "row": 3,
-        "col": 0,
-        "items": [
-          "Guinsoo's Rageblade",
-          "Jeweled Gauntlet",
-          "Striker's Flail"
-        ],
-        "stars": 3
-      },
-      {
-        "name": "Tristana",
-        "row": 3,
-        "col": 6,
-        "items": [],
-        "stars": 3
-      },
-      {
-        "name": "Seraphine",
-        "row": 3,
-        "col": 1,
-        "items": [
-          "Void Staff",
-          "Morellonomicon",
-          "Spear of Shojin"
-        ],
-        "stars": 3
-      },
-      {
-        "name": "Teemo",
-        "row": 3,
-        "col": 2,
-        "items": [
-          "Spear of Shojin",
-          "Jeweled Gauntlet",
-          "Rabadon's Deathcap"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Lulu",
-        "row": 3,
-        "col": 3,
-        "items": [],
-        "stars": 3
-      },
-      {
-        "name": "Swain",
-        "row": 1,
-        "col": 2,
-        "items": [],
-        "stars": null
-      }
-    ],
-    "early": [
-      "Ziggs",
-      "Kobuko",
-      "Lulu",
-      "Seraphine",
-      "Tristana"
-    ],
-    "carry": "Ziggs",
-    "items": [
-      "Guinsoo's Rageblade",
-      "Jeweled Gauntlet",
-      "Striker's Flail"
-    ],
-    "augments": [
-      "Caster Apprentice",
-      "Prismatic Ticket",
-      "Staffsmith",
-      "Solo Plate",
-      "Early Learnings",
-      "NO SCOUT NO PIVOT"
-    ],
-    "augmentTypes": [
-      "ITEMS",
-      "ECON",
-      "COMBAT"
-    ],
-    "alt": [],
-    "tips": "Seraphine is optional carry but she can accelerate your econ heavily. Tristana 3 / Swain 3 is nice to have but luxury. End game, transfer utility items (Void Staff / Morello / Red Buff) to Teemo and carry Seraphine 3 with pure AP items.",
-    "tipsVi": null,
-    "stages": [
-      {
-        "stage": "Stage 2",
-        "text": "Roll 4 times before Stage 2 carousel to unlock Seraphine and field her. Always field max Hyperpop to generate hype. Slam Ziggs / Kobuko items."
-      },
-      {
-        "stage": "Stage 3",
-        "text": "Slow roll above 50g on level 5 for Ziggs, Kobuko, Seraphine, and Lulu. Finish 3 items Ziggs and Kobuko."
-      },
-      {
-        "stage": "Stage 4",
-        "text": "Finish your 4th 3* and start leveling for more frontline. Level up for Choreographer or Arcanist. Teemo 2 with items caps your board."
-      }
-    ],
-    "cover": null
-  },
-  {
     "slug": "collab-sona",
     "title": "Collab Sona",
     "titleVi": null,
@@ -1657,8 +1363,8 @@
     "playstyle": "Fast 9 · Sona carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 2.9673,
-      "games": 3515,
+      "avg": 3.0068,
+      "games": 16768,
       "level": 10
     },
     "statsSource": "datatft",
@@ -1801,6 +1507,306 @@
     "cover": null
   },
   {
+    "slug": "prodigy-malzahar-reroll",
+    "title": "Prodigy Malzahar Reroll",
+    "titleVi": null,
+    "tier": "A",
+    "situational": false,
+    "rescued": false,
+    "style": "Reroll",
+    "difficulty": 2,
+    "trend": null,
+    "playstyle": "Reroll · Malzahar carry",
+    "playstyleVi": null,
+    "stats": {
+      "avg": 4.4289,
+      "games": 22006,
+      "level": 7.66
+    },
+    "statsSource": "datatft",
+    "units": [
+      {
+        "name": "Neeko",
+        "row": 3,
+        "col": 3,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Lux",
+        "row": 3,
+        "col": 4,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Braum",
+        "row": 2,
+        "col": 3,
+        "items": [],
+        "stars": 3
+      },
+      {
+        "name": "Ekko",
+        "row": 0,
+        "col": 4,
+        "items": [
+          "Crownguard",
+          "Gargoyle Stoneplate",
+          "Spirit Visage"
+        ],
+        "stars": 3
+      },
+      {
+        "name": "Malzahar",
+        "row": 3,
+        "col": 6,
+        "items": [
+          "Rabadon's Deathcap",
+          "Jeweled Gauntlet",
+          "Striker's Flail"
+        ],
+        "stars": 3
+      },
+      {
+        "name": "Alune",
+        "row": 3,
+        "col": 5,
+        "items": [
+          "Adaptive Helm",
+          "Morellonomicon",
+          "Rabadon's Deathcap"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Leona",
+        "row": 2,
+        "col": 4,
+        "items": [],
+        "stars": null
+      }
+    ],
+    "early": [
+      "Kennen",
+      "Neeko",
+      "Lillia",
+      "Malzahar",
+      "Gragas",
+      "Ekko"
+    ],
+    "carry": "Malzahar",
+    "items": [
+      "Rabadon's Deathcap",
+      "Jeweled Gauntlet",
+      "Striker's Flail"
+    ],
+    "augments": [
+      "Staffsmith",
+      "Cooking Pot",
+      "Deadlier Caps",
+      "Wand Overflow",
+      "Chalice of Power",
+      "Solo Plate",
+      "Heroic Grab Bag"
+    ],
+    "augmentTypes": [
+      "ITEMS",
+      "ECON",
+      "COMBAT"
+    ],
+    "alt": [
+      {
+        "name": "Amumu",
+        "stars": null,
+        "items": [
+          "TFT_Emblem_CHANGEME"
+        ]
+      },
+      {
+        "name": "Malzahar",
+        "stars": null,
+        "items": [
+          "Eternal Pact"
+        ]
+      }
+    ],
+    "tips": "Malzahar provides free Shred so Void Staff / Ionic Spark is lower priority. Prodigy emblem is +1 tier in strength. True max cap of the board is Baron Nashor but many games you will end on Managers. You can tank Ekko 3 if Amumu is contested.",
+    "tipsVi": null,
+    "stages": [
+      {
+        "stage": "Stage 2",
+        "text": "Ideally play around a Malzahar opener that can win streak. This composition is very Rod hungry so take Rod augments / carousels."
+      },
+      {
+        "stage": "Stage 3",
+        "text": "Add more Prodigy and frontline as you go. Finish Malzahar items by end of stage. If you are very rich, you can level to 7 early on 3-5 and roll for upgrades."
+      },
+      {
+        "stage": "Stage 4",
+        "text": "Aim to have Malazahar 2 and upgraded frontline tank 2* by 4-1. Then econ up and slow roll for 3*. Once you finish, push levels for Managers or Baron Nashor."
+      }
+    ],
+    "cover": null
+  },
+  {
+    "slug": "pentakill-kayle-yorick-mordekaiser",
+    "title": "Pentakill Kayle Yorick Mordekaiser",
+    "titleVi": null,
+    "tier": "S",
+    "situational": false,
+    "rescued": false,
+    "style": "Fast 8",
+    "difficulty": 1,
+    "trend": null,
+    "playstyle": "Fast 8 · Kayle carry",
+    "playstyleVi": null,
+    "stats": {
+      "avg": 4.001,
+      "games": 34423,
+      "level": 8.82
+    },
+    "statsSource": "datatft",
+    "units": [
+      {
+        "name": "Infernal Idol",
+        "row": 0,
+        "col": 3,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Olaf",
+        "row": 0,
+        "col": 6,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Karthus",
+        "row": 3,
+        "col": 6,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Swain",
+        "row": 0,
+        "col": 4,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Viego",
+        "row": 2,
+        "col": 5,
+        "items": [
+          "Thief's Gloves"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Locke",
+        "row": 2,
+        "col": 2,
+        "items": [
+          "Pentakill Emblem"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Kayle",
+        "row": 3,
+        "col": 0,
+        "items": [
+          "Jeweled Gauntlet",
+          "Void Staff",
+          "Red Buff"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Yorick",
+        "row": 0,
+        "col": 2,
+        "items": [
+          "Warmog's Armor",
+          "Dragon's Claw",
+          "Bramble Vest"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Mordekaiser",
+        "row": 2,
+        "col": 0,
+        "items": [
+          "Edge of Night",
+          "Guinsoo's Rageblade",
+          "Bloodthirster"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Gnar",
+        "row": 3,
+        "col": 4,
+        "items": [],
+        "stars": null
+      }
+    ],
+    "early": [
+      "Olaf",
+      "Gnar",
+      "Annie",
+      "Karthus",
+      "Gragas",
+      "Kai'Sa"
+    ],
+    "carry": "Kayle",
+    "items": [
+      "Jeweled Gauntlet",
+      "Void Staff",
+      "Red Buff"
+    ],
+    "augments": [
+      "Speedy Double Kill",
+      "Pentakill Crown",
+      "Verticality II",
+      "Cluttered Mind",
+      "Bodyguard Training",
+      "Comeback Story",
+      "Baron's Lair"
+    ],
+    "augmentTypes": [
+      "ITEMS",
+      "ECON",
+      "COMBAT",
+      "EMBLEM"
+    ],
+    "alt": [],
+    "tips": "Pentakill emblem very good to get star levels for Mordekaiser unlock. The Rock unit slots are flexible -> can replace them late game with Choreographers or upgraded 5 costs.",
+    "tipsVi": null,
+    "stages": [
+      {
+        "stage": "Stage 2",
+        "text": "Open with upgraded Pentakill and slam items on for Kayle. Gnar or Karthus can hold Kayle items. Double Rageblade is not even bad because Mordekaiser wants one later."
+      },
+      {
+        "stage": "Stage 3",
+        "text": "Level for more Pentakill and frontline. If you are ahead, you can level to 7 early to unlock Kayle."
+      },
+      {
+        "stage": "Stage 4",
+        "text": "Level to 8 and roll for 7 Pentakill to unlock Mordekaiser. Once stable, go 9 for 5 costs / Choreographers."
+      }
+    ],
+    "cover": {
+      "kind": "item",
+      "name": "Pentakill Emblem"
+    }
+  },
+  {
     "slug": "renegade-qiyana-reroll",
     "title": "Renegade Qiyana Reroll",
     "titleVi": null,
@@ -1813,8 +1819,8 @@
     "playstyle": "Reroll · Qiyana carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 3.9779,
-      "games": 13256,
+      "avg": 3.9916,
+      "games": 70150,
       "level": 7.82
     },
     "statsSource": "datatft",
@@ -1943,6 +1949,485 @@
       {
         "stage": "Stage 4",
         "text": "Cash out a big True Damage reward (400+) and finish your 3*. Push levels for more frontline / Renegades. Akali caps your board."
+      }
+    ],
+    "cover": null
+  },
+  {
+    "slug": "bodyguard-jax-edm-reroll",
+    "title": "Bodyguard Jax EDM Reroll",
+    "titleVi": null,
+    "tier": "S",
+    "situational": false,
+    "rescued": false,
+    "style": "Reroll",
+    "difficulty": 1,
+    "trend": "up",
+    "playstyle": "Reroll · Jax carry",
+    "playstyleVi": null,
+    "stats": {
+      "avg": 3.9391,
+      "games": 87204,
+      "level": 7.83
+    },
+    "statsSource": "datatft",
+    "units": [
+      {
+        "name": "Kennen",
+        "row": 0,
+        "col": 6,
+        "items": [
+          "Radiant Hand of Justice",
+          "Jeweled Gauntlet",
+          "Striker's Flail"
+        ],
+        "stars": 3
+      },
+      {
+        "name": "Lillia",
+        "row": 0,
+        "col": 5,
+        "items": [],
+        "stars": 3
+      },
+      {
+        "name": "Jax",
+        "row": 1,
+        "col": 0,
+        "items": [
+          "Titan's Resolve",
+          "Bloodthirster",
+          "Spear of Shojin"
+        ],
+        "stars": 3
+      },
+      {
+        "name": "Nasus",
+        "row": 0,
+        "col": 1,
+        "items": [
+          "Warmog's Armor",
+          "Spirit Visage",
+          "Crownguard"
+        ],
+        "stars": 3
+      },
+      {
+        "name": "Seraphine",
+        "row": 3,
+        "col": 0,
+        "items": [
+          "Morellonomicon",
+          "Void Staff",
+          "Spear of Shojin"
+        ],
+        "stars": 3
+      },
+      {
+        "name": "K'Sante",
+        "row": 0,
+        "col": 3,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Leona",
+        "row": 2,
+        "col": 1,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Vi",
+        "row": 0,
+        "col": 4,
+        "items": [
+          "Thief's Gloves"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Dr. Mundo",
+        "row": 0,
+        "col": 0,
+        "items": [],
+        "stars": null
+      }
+    ],
+    "early": [
+      "Kennen",
+      "Yunara",
+      "Annie",
+      "Jax",
+      "Lillia",
+      "Nasus"
+    ],
+    "carry": "Jax",
+    "items": [
+      "Titan's Resolve",
+      "Bloodthirster",
+      "Spear of Shojin"
+    ],
+    "augments": [
+      "Portable Forge",
+      "Living Forge",
+      "Forged In Strength",
+      "Heroic Grab Bag",
+      "Submit to the Pit",
+      "Stats On Stats",
+      "Stats On Stats II",
+      "Boxing Lessons"
+    ],
+    "augmentTypes": [
+      "ITEMS",
+      "ECON",
+      "COMBAT"
+    ],
+    "alt": [
+      {
+        "name": "Jax",
+        "stars": null,
+        "items": [
+          "Dawncore",
+          "Lich Bane"
+        ]
+      }
+    ],
+    "tips": "Play when you have good items for Jax or good econ augment. Also good with Star Attraction Vi guarantee on 4-6 for 2 EDM spike. Swiftstriker is not important. You only need one of Kennen or Lillia 3star for Superstar Seraphine.",
+    "tipsVi": null,
+    "stages": [
+      {
+        "stage": "Stage 2",
+        "text": "Roll 4 times before carousel to unlock Seraphine. Prioritize BIS on Jax items. You can also play around early Annie to unlock Tibbers."
+      },
+      {
+        "stage": "Stage 3",
+        "text": "Level to 6 and roll for your 2* upgrades to stabilize and win streak Stage 3. Econ up and slow roll above 50g for 3*."
+      },
+      {
+        "stage": "Stage 4",
+        "text": "If Lillia or Kennen 3 is too hard to get, abandon Seraphine's 4th 3* and get to 6 Bodyguard ASAP. Look for Vi for 2 EDM. Cap with Zeri."
+      }
+    ],
+    "cover": null
+  },
+  {
+    "slug": "bodyguard-renata-glasc-reroll",
+    "title": "Bodyguard Renata Glasc Reroll",
+    "titleVi": null,
+    "tier": "S",
+    "situational": false,
+    "rescued": false,
+    "style": "Reroll",
+    "difficulty": 1,
+    "trend": "up",
+    "playstyle": "Reroll · Jax carry",
+    "playstyleVi": null,
+    "stats": {
+      "avg": 3.9391,
+      "games": 87204,
+      "level": 7.83
+    },
+    "statsSource": "datatft",
+    "units": [
+      {
+        "name": "Lillia",
+        "row": 0,
+        "col": 3,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Jax",
+        "row": 2,
+        "col": 0,
+        "items": [
+          "Titan's Resolve",
+          "Bloodthirster",
+          "Spear of Shojin"
+        ],
+        "stars": 3
+      },
+      {
+        "name": "Nasus",
+        "row": 0,
+        "col": 1,
+        "items": [
+          "Sunfire Cape",
+          "Ionic Spark",
+          "Warmog's Armor"
+        ],
+        "stars": 3
+      },
+      {
+        "name": "Renata Glasc",
+        "row": null,
+        "col": null,
+        "items": [
+          "Archangel's Staff",
+          "Hextech Gunblade",
+          "Blue Buff"
+        ],
+        "stars": 3
+      },
+      {
+        "name": "Garen",
+        "row": null,
+        "col": null,
+        "items": [
+          "Bodyguard Emblem"
+        ],
+        "stars": null
+      },
+      {
+        "name": "K'Sante",
+        "row": 0,
+        "col": 5,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Leona",
+        "row": 0,
+        "col": 2,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Kennen",
+        "row": 0,
+        "col": 4,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Vi",
+        "row": 0,
+        "col": 6,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Seraphine",
+        "row": 3,
+        "col": 0,
+        "items": [],
+        "stars": null
+      }
+    ],
+    "early": [
+      "Lillia",
+      "Jax",
+      "Nasus",
+      "Renata Glasc",
+      "Kennen",
+      "Seraphine"
+    ],
+    "carry": "Jax",
+    "items": [
+      "Titan's Resolve",
+      "Bloodthirster",
+      "Spear of Shojin"
+    ],
+    "augments": [
+      "Expedition",
+      "Radiant Relics",
+      "Flowing Tears",
+      "Seraphim's Staff",
+      "Staffsmith",
+      "Armed and Generous",
+      "Boxing Lessons"
+    ],
+    "augmentTypes": [
+      "ITEMS",
+      "ECON",
+      "COMBAT"
+    ],
+    "alt": [
+      {
+        "name": "Jax",
+        "stars": null,
+        "items": [
+          "Radiant Spear of Shojin"
+        ]
+      },
+      {
+        "name": "Renata Glasc",
+        "stars": null,
+        "items": [
+          "Blighting Jewel",
+          "Eternal Pact",
+          "Talisman of Ascension"
+        ]
+      }
+    ],
+    "tips": "Play when you have high likelihood of hitting Renata BIS and can win streak. Jax takes whatever leftover items. Can also ditch Jax 3 and push for 5 cost duo carry instead.",
+    "tipsVi": null,
+    "stages": [
+      {
+        "stage": "Stage 2",
+        "text": "Try not to slam anything short of BIS items for Renata or tank. If needed, you can lose early to get items on carousel. Prioritize Jax items last."
+      },
+      {
+        "stage": "Stage 3",
+        "text": "Level to 6 and roll for your 2* upgrades to stabilize and win streak Stage 3. Econ up and slow roll above 50g for 3*."
+      },
+      {
+        "stage": "Stage 4",
+        "text": "Finish your 3* then level for 6 Bodyguard. If you have Jax 3 fully itemized, look for Vi for 2 EDM. Can also cap the board with Zeri."
+      }
+    ],
+    "cover": {
+      "kind": "item",
+      "name": "Bodyguard Emblem"
+    }
+  },
+  {
+    "slug": "lulu-ashe-reroll",
+    "title": "Lulu Ashe Reroll",
+    "titleVi": null,
+    "tier": "C",
+    "situational": false,
+    "rescued": false,
+    "style": "Reroll",
+    "difficulty": 2,
+    "trend": "up",
+    "playstyle": "Reroll · Ashe carry",
+    "playstyleVi": null,
+    "stats": {
+      "avg": 4.0673,
+      "games": 44374,
+      "level": 7.63
+    },
+    "statsSource": "datatft",
+    "units": [
+      {
+        "name": "Annie",
+        "row": 0,
+        "col": 3,
+        "items": [
+          "Gargoyle Stoneplate",
+          "Crownguard"
+        ],
+        "stars": 3
+      },
+      {
+        "name": "Ziggs",
+        "row": 3,
+        "col": 5,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Ashe",
+        "row": 3,
+        "col": 0,
+        "items": [
+          "Deathblade",
+          "Last Whisper",
+          "Infinity Edge"
+        ],
+        "stars": 3
+      },
+      {
+        "name": "Lulu",
+        "row": 3,
+        "col": 1,
+        "items": [
+          "Spear of Shojin",
+          "Archangel's Staff",
+          "Blue Buff"
+        ],
+        "stars": 3
+      },
+      {
+        "name": "Maracas",
+        "row": 2,
+        "col": 1,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Taric",
+        "row": 1,
+        "col": 1,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Syndra",
+        "row": 2,
+        "col": 2,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Zac",
+        "row": 1,
+        "col": 3,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Taliyah",
+        "row": 3,
+        "col": 6,
+        "items": [],
+        "stars": null
+      }
+    ],
+    "early": [
+      "Ashe",
+      "Ziggs",
+      "Kobuko",
+      "Renekton",
+      "Taric"
+    ],
+    "carry": "Ashe",
+    "items": [
+      "Deathblade",
+      "Last Whisper",
+      "Infinity Edge"
+    ],
+    "augments": [
+      "Trade Sector",
+      "Flowing Tears",
+      "Cybernetic Uplink",
+      "Seraphim's Staff",
+      "All That Shimmers",
+      "Prismatic Ticket",
+      "Solo Plate"
+    ],
+    "augmentTypes": [
+      "ITEMS",
+      "ECON",
+      "COMBAT"
+    ],
+    "alt": [
+      {
+        "name": "Ashe",
+        "stars": null,
+        "items": [
+          "Gold Collector",
+          "Gambler's Blade",
+          "Flickerblades"
+        ]
+      }
+    ],
+    "tips": "Play when you have Ziggs 2 opener with AP items because you want to prioritize Lulu items > tank > Ashe items. Lulu buffs = more Ashe DPS.",
+    "tipsVi": null,
+    "stages": [
+      {
+        "stage": "Stage 2",
+        "text": "You can unlock Kobuko / Ashe in Stage 1 PvE. Prioritize Lulu items > tank Ashe items."
+      },
+      {
+        "stage": "Stage 3",
+        "text": "Level to 6 and roll for your 2* upgrades to stabilize and win streak Stage 3. Econ up and slow roll above 50g for 3*."
+      },
+      {
+        "stage": "Stage 4",
+        "text": "Finish your 3* then push levels for more frontline / Beachpop. Leftover carry items on Taliyah."
       }
     ],
     "cover": null
@@ -2115,32 +2600,32 @@
     }
   },
   {
-    "slug": "dancin-n-prancin-lillia-reroll",
-    "title": "Dancin' n' Prancin' Lillia Reroll",
+    "slug": "k-da-ahri-akali-kai-sa",
+    "title": "K/DA Ahri Akali Kai'sa",
     "titleVi": null,
     "tier": "B",
-    "situational": true,
+    "situational": false,
     "rescued": false,
-    "style": "Reroll",
+    "style": "Fast 8",
     "difficulty": 1,
     "trend": "down",
-    "playstyle": "Reroll · Lillia carry",
+    "playstyle": "Fast 8 · Akali (K/DA) carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 3.9133,
-      "games": 5999,
-      "level": 7.74
+      "avg": 4.6799,
+      "games": 37198,
+      "level": 7.49
     },
     "statsSource": "datatft",
     "units": [
       {
         "name": "Lillia",
-        "row": 0,
-        "col": 0,
+        "row": 1,
+        "col": 1,
         "items": [
+          "Blighting Jewel",
           "Bloodthirster",
-          "Titan's Resolve",
-          "Archangel's Staff"
+          "Titan's Resolve"
         ],
         "stars": 3
       },
@@ -2158,61 +2643,60 @@
       {
         "name": "Gragas",
         "row": 0,
-        "col": 1,
+        "col": 2,
         "items": [
           "Gargoyle Stoneplate",
-          "Spirit Visage",
-          "Crownguard"
+          "Warmog's Armor",
+          "Ionic Spark"
         ],
         "stars": 3
-      },
-      {
-        "name": "Ekko",
-        "row": 0,
-        "col": 2,
-        "items": [],
-        "stars": null
       },
       {
         "name": "Evelynn",
         "row": 0,
         "col": 6,
         "items": [
-          "Radiant Nashor's Tooth",
-          "Striker's Flail",
-          "Hand Of Justice"
+          "Jeweled Gauntlet",
+          "Rabadon's Deathcap"
         ],
-        "stars": null
+        "stars": 3
       },
       {
-        "name": "Seraphine",
+        "name": "Kai'Sa",
         "row": 3,
-        "col": 1,
+        "col": 6,
         "items": [
-          "Void Staff",
-          "Morellonomicon",
-          "K/DA Emblem"
+          "Guinsoo's Rageblade",
+          "Kraken's Fury"
         ],
         "stars": 3
       },
       {
         "name": "Leona",
         "row": 0,
+        "col": 5,
+        "items": [
+          "Warmog's Armor",
+          "Protector's Vow",
+          "Gargoyle Stoneplate"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Akali (K/DA)",
+        "row": 0,
         "col": 3,
-        "items": [],
+        "items": [
+          "Edge of Night",
+          "Red Buff",
+          "Infinity Edge"
+        ],
         "stars": null
       },
       {
-        "name": "Ahri",
-        "row": 3,
-        "col": 2,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Kai'Sa",
-        "row": 3,
-        "col": 6,
+        "name": "Ekko",
+        "row": 0,
+        "col": 4,
         "items": [],
         "stars": null
       }
@@ -2220,51 +2704,220 @@
     "early": [
       "Lillia",
       "Neeko",
-      "Seraphine",
-      "Kennen",
       "Gragas",
       "Ekko"
     ],
-    "carry": "Lillia",
+    "carry": "Akali (K/DA)",
     "items": [
-      "Bloodthirster",
-      "Titan's Resolve",
-      "Archangel's Staff"
+      "Edge of Night",
+      "Red Buff",
+      "Infinity Edge"
+    ],
+    "augments": [
+      "K/DA Crown",
+      "Glass Cannon II",
+      "Staffsmith",
+      "Caster Apprentice",
+      "Verticality III",
+      "Cybernetic Uplink",
+      "Trade Sector",
+      "Commerce Core"
+    ],
+    "augmentTypes": [
+      "ITEMS",
+      "ECON",
+      "EMBLEM"
+    ],
+    "alt": [],
+    "tips": "Your duo carry is very flexible since it scales off star level and not unit count. For example, if Kai'Sa 3 -> look for TF / Trickshot. If Evelynn 3 -> add Aurora or Pyke. Rakan and Sona are the mega max cap of the board.",
+    "tipsVi": null,
+    "stages": [
+      {
+        "stage": "Stage 2",
+        "text": "You can unlock Evelynn on Stage 1 PvE. Open with upgraded K/DA and slam items on Neeko for Ahri. If good K/DA collab, it may be worth fielding for Sona later."
+      },
+      {
+        "stage": "Stage 3",
+        "text": "Add more K/DA and frontline as you level up. Only chase for a 3* 3 cost if you high roll many copies / have items for them."
+      },
+      {
+        "stage": "Stage 4",
+        "text": "Level to 8 and roll for Ahri 2, Leona 2, and unlock Akali. If you're not chasing a 3* 3 cost, push 9 for 5 costs."
+      }
+    ],
+    "cover": {
+      "kind": "item",
+      "name": "K/DA Emblem"
+    }
+  },
+  {
+    "slug": "he-s-electric-kennen-reroll",
+    "title": "He's Electric Kennen Reroll",
+    "titleVi": null,
+    "tier": "B",
+    "situational": true,
+    "rescued": false,
+    "style": "Reroll",
+    "difficulty": 1,
+    "trend": "down",
+    "playstyle": "Reroll · Kennen carry",
+    "playstyleVi": null,
+    "stats": {
+      "avg": 3.9391,
+      "games": 87204,
+      "level": 7.83
+    },
+    "statsSource": "datatft",
+    "units": [
+      {
+        "name": "Lillia",
+        "row": 2,
+        "col": 5,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Kennen",
+        "row": 0,
+        "col": 0,
+        "items": [
+          "Jeweled Gauntlet",
+          "Hand Of Justice",
+          "Striker's Flail"
+        ],
+        "stars": 3
+      },
+      {
+        "name": "Jax",
+        "row": 2,
+        "col": 3,
+        "items": [
+          "Dawncore",
+          "Bloodthirster",
+          "Titan's Resolve"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Nasus",
+        "row": 2,
+        "col": 6,
+        "items": [
+          "Crownguard",
+          "Gargoyle Stoneplate",
+          "Spirit Visage"
+        ],
+        "stars": null
+      },
+      {
+        "name": "K'Sante",
+        "row": 3,
+        "col": 6,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Leona",
+        "row": 0,
+        "col": 1,
+        "items": [
+          "Gargoyle Stoneplate",
+          "Protector's Vow",
+          "Warmog's Armor"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Akali (True Damage)",
+        "row": 1,
+        "col": 0,
+        "items": [
+          "Morellonomicon",
+          "Ionic Spark",
+          "Edge of Night"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Ekko",
+        "row": 2,
+        "col": 4,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Garen",
+        "row": 0,
+        "col": 6,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Renata Glasc",
+        "row": 3,
+        "col": 0,
+        "items": [],
+        "stars": null
+      }
+    ],
+    "early": [
+      "Kennen",
+      "Qiyana",
+      "Ekko",
+      "Lillia",
+      "Nasus",
+      "Renata Glasc"
+    ],
+    "carry": "Kennen",
+    "items": [
+      "Jeweled Gauntlet",
+      "Hand Of Justice",
+      "Striker's Flail"
     ],
     "augments": [
       "Missed Connections",
-      "Construct a Companion",
-      "Ascension",
-      "Chalice of Power",
+      "Boxing Lessons",
+      "Cybernetic Uplink",
       "Cry Me A River",
-      "Verticality III",
-      "Seraphim's Staff"
+      "Spirit Of Redemption",
+      "Pandora's Items II",
+      "Magic Roll"
     ],
     "augmentTypes": [
       "ITEMS",
       "ECON",
       "COMBAT"
     ],
-    "alt": [],
-    "tips": "Seraphine is optional carry but she can accelerate your econ heavily. Can also chase Evelynn 3* or Kai'Sa 3* as an alternative duo carry.",
+    "alt": [
+      {
+        "name": "Kennen",
+        "stars": null,
+        "items": [
+          "Dawncore",
+          "Luden's Tempest",
+          "Seeker's Armguard"
+        ]
+      }
+    ],
+    "tips": "Best with True Damage start so you can begin getting extra resources. Position Kennen on same side as enemy carry. If you can't get a big True Damage cash out, look for 60 cashouts for duplicators.",
     "tipsVi": null,
     "stages": [
       {
         "stage": "Stage 2",
-        "text": "Roll 4 times before Stage 2 carousel to unlock Seraphine and field her. Slam items on Lillia for win streak. Don't spend any gold into EXP."
+        "text": "Slam items on Kennen for win streak on A-Side True Damage. Don't spend any gold into EXP. If you need to lose streak, play B-side True Damage instead."
       },
       {
         "stage": "Stage 3",
-        "text": "Slow roll above 50g on level 5 for your K/DA units and Seraphine. Once you finish 1 cost 3*, level to 6 and roll for the 2 costs."
+        "text": "Slow roll above 50g on level 5 for Kennen 3 then push levels. You may want to do a smaller cash out for gold / dupes."
       },
       {
         "stage": "Stage 4",
-        "text": "Finish your 4th 3* and start leveling for more frontline. Rush for 15 K/DA and frontline units. Akali 2 with items cap your board."
+        "text": "Rush 6 Bodyguards as your default level 8 board. Akali ideally caps your board. If you get to 9, look for Vi / EDM."
       }
     ],
     "cover": {
       "kind": "augment",
-      "name": "Dancin' n' Prancin'"
+      "name": "He's Electric"
     }
   },
   {
@@ -3057,505 +3710,6 @@
     "cover": null
   },
   {
-    "slug": "bodyguard-jax-edm-reroll",
-    "title": "Bodyguard Jax EDM Reroll",
-    "titleVi": null,
-    "tier": "B",
-    "situational": false,
-    "rescued": false,
-    "style": "Reroll",
-    "difficulty": 1,
-    "trend": "up",
-    "playstyle": "Reroll · Jax carry",
-    "playstyleVi": null,
-    "stats": {
-      "avg": 4.3343,
-      "games": 1693,
-      "level": 7.63
-    },
-    "statsSource": "datatft",
-    "units": [
-      {
-        "name": "Kennen",
-        "row": 0,
-        "col": 6,
-        "items": [
-          "Radiant Hand of Justice",
-          "Jeweled Gauntlet",
-          "Striker's Flail"
-        ],
-        "stars": 3
-      },
-      {
-        "name": "Lillia",
-        "row": 0,
-        "col": 5,
-        "items": [],
-        "stars": 3
-      },
-      {
-        "name": "Jax",
-        "row": 1,
-        "col": 0,
-        "items": [
-          "Titan's Resolve",
-          "Bloodthirster",
-          "Spear of Shojin"
-        ],
-        "stars": 3
-      },
-      {
-        "name": "Nasus",
-        "row": 0,
-        "col": 1,
-        "items": [
-          "Warmog's Armor",
-          "Spirit Visage",
-          "Crownguard"
-        ],
-        "stars": 3
-      },
-      {
-        "name": "Seraphine",
-        "row": 3,
-        "col": 0,
-        "items": [
-          "Morellonomicon",
-          "Void Staff",
-          "Spear of Shojin"
-        ],
-        "stars": 3
-      },
-      {
-        "name": "K'Sante",
-        "row": 0,
-        "col": 3,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Leona",
-        "row": 2,
-        "col": 1,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Vi",
-        "row": 0,
-        "col": 4,
-        "items": [
-          "Thief's Gloves"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Dr. Mundo",
-        "row": 0,
-        "col": 0,
-        "items": [],
-        "stars": null
-      }
-    ],
-    "early": [
-      "Kennen",
-      "Yunara",
-      "Annie",
-      "Jax",
-      "Lillia",
-      "Nasus"
-    ],
-    "carry": "Jax",
-    "items": [
-      "Titan's Resolve",
-      "Bloodthirster",
-      "Spear of Shojin"
-    ],
-    "augments": [
-      "Portable Forge",
-      "Living Forge",
-      "Forged In Strength",
-      "Heroic Grab Bag",
-      "Submit to the Pit",
-      "Stats On Stats",
-      "Stats On Stats II",
-      "Boxing Lessons"
-    ],
-    "augmentTypes": [
-      "ITEMS",
-      "ECON",
-      "COMBAT"
-    ],
-    "alt": [
-      {
-        "name": "Jax",
-        "stars": null,
-        "items": [
-          "Dawncore",
-          "Lich Bane"
-        ]
-      }
-    ],
-    "tips": "Play when you have good items for Jax or good econ augment. Also good with Star Attraction Vi guarantee on 4-6 for 2 EDM spike. Swiftstriker is not important. You only need one of Kennen or Lillia 3star for Superstar Seraphine.",
-    "tipsVi": null,
-    "stages": [
-      {
-        "stage": "Stage 2",
-        "text": "Roll 4 times before carousel to unlock Seraphine. Prioritize BIS on Jax items. You can also play around early Annie to unlock Tibbers."
-      },
-      {
-        "stage": "Stage 3",
-        "text": "Level to 6 and roll for your 2* upgrades to stabilize and win streak Stage 3. Econ up and slow roll above 50g for 3*."
-      },
-      {
-        "stage": "Stage 4",
-        "text": "If Lillia or Kennen 3 is too hard to get, abandon Seraphine's 4th 3* and get to 6 Bodyguard ASAP. Look for Vi for 2 EDM. Cap with Zeri."
-      }
-    ],
-    "cover": null
-  },
-  {
-    "slug": "bodyguard-renata-glasc-reroll",
-    "title": "Bodyguard Renata Glasc Reroll",
-    "titleVi": null,
-    "tier": "B",
-    "situational": false,
-    "rescued": false,
-    "style": "Reroll",
-    "difficulty": 1,
-    "trend": "up",
-    "playstyle": "Reroll · Jax carry",
-    "playstyleVi": null,
-    "stats": {
-      "avg": 4.3343,
-      "games": 1693,
-      "level": 7.63
-    },
-    "statsSource": "datatft",
-    "units": [
-      {
-        "name": "Lillia",
-        "row": 0,
-        "col": 3,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Jax",
-        "row": 2,
-        "col": 0,
-        "items": [
-          "Titan's Resolve",
-          "Bloodthirster",
-          "Spear of Shojin"
-        ],
-        "stars": 3
-      },
-      {
-        "name": "Nasus",
-        "row": 0,
-        "col": 1,
-        "items": [
-          "Sunfire Cape",
-          "Ionic Spark",
-          "Warmog's Armor"
-        ],
-        "stars": 3
-      },
-      {
-        "name": "Renata Glasc",
-        "row": null,
-        "col": null,
-        "items": [
-          "Archangel's Staff",
-          "Hextech Gunblade",
-          "Blue Buff"
-        ],
-        "stars": 3
-      },
-      {
-        "name": "Garen",
-        "row": null,
-        "col": null,
-        "items": [
-          "Bodyguard Emblem"
-        ],
-        "stars": null
-      },
-      {
-        "name": "K'Sante",
-        "row": 0,
-        "col": 5,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Leona",
-        "row": 0,
-        "col": 2,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Kennen",
-        "row": 0,
-        "col": 4,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Vi",
-        "row": 0,
-        "col": 6,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Seraphine",
-        "row": 3,
-        "col": 0,
-        "items": [],
-        "stars": null
-      }
-    ],
-    "early": [
-      "Lillia",
-      "Jax",
-      "Nasus",
-      "Renata Glasc",
-      "Kennen",
-      "Seraphine"
-    ],
-    "carry": "Jax",
-    "items": [
-      "Titan's Resolve",
-      "Bloodthirster",
-      "Spear of Shojin"
-    ],
-    "augments": [
-      "Expedition",
-      "Radiant Relics",
-      "Flowing Tears",
-      "Seraphim's Staff",
-      "Staffsmith",
-      "Armed and Generous",
-      "Boxing Lessons"
-    ],
-    "augmentTypes": [
-      "ITEMS",
-      "ECON",
-      "COMBAT"
-    ],
-    "alt": [
-      {
-        "name": "Jax",
-        "stars": null,
-        "items": [
-          "Radiant Spear of Shojin"
-        ]
-      },
-      {
-        "name": "Renata Glasc",
-        "stars": null,
-        "items": [
-          "Blighting Jewel",
-          "Eternal Pact",
-          "Talisman of Ascension"
-        ]
-      }
-    ],
-    "tips": "Play when you have high likelihood of hitting Renata BIS and can win streak. Jax takes whatever leftover items. Can also ditch Jax 3 and push for 5 cost duo carry instead.",
-    "tipsVi": null,
-    "stages": [
-      {
-        "stage": "Stage 2",
-        "text": "Try not to slam anything short of BIS items for Renata or tank. If needed, you can lose early to get items on carousel. Prioritize Jax items last."
-      },
-      {
-        "stage": "Stage 3",
-        "text": "Level to 6 and roll for your 2* upgrades to stabilize and win streak Stage 3. Econ up and slow roll above 50g for 3*."
-      },
-      {
-        "stage": "Stage 4",
-        "text": "Finish your 3* then level for 6 Bodyguard. If you have Jax 3 fully itemized, look for Vi for 2 EDM. Can also cap the board with Zeri."
-      }
-    ],
-    "cover": {
-      "kind": "item",
-      "name": "Bodyguard Emblem"
-    }
-  },
-  {
-    "slug": "he-s-electric-kennen-reroll",
-    "title": "He's Electric Kennen Reroll",
-    "titleVi": null,
-    "tier": "B",
-    "situational": true,
-    "rescued": false,
-    "style": "Reroll",
-    "difficulty": 1,
-    "trend": "down",
-    "playstyle": "Reroll · Kennen carry",
-    "playstyleVi": null,
-    "stats": {
-      "avg": 4.3343,
-      "games": 1693,
-      "level": 7.63
-    },
-    "statsSource": "datatft",
-    "units": [
-      {
-        "name": "Lillia",
-        "row": 2,
-        "col": 5,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Kennen",
-        "row": 0,
-        "col": 0,
-        "items": [
-          "Jeweled Gauntlet",
-          "Hand Of Justice",
-          "Striker's Flail"
-        ],
-        "stars": 3
-      },
-      {
-        "name": "Jax",
-        "row": 2,
-        "col": 3,
-        "items": [
-          "Dawncore",
-          "Bloodthirster",
-          "Titan's Resolve"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Nasus",
-        "row": 2,
-        "col": 6,
-        "items": [
-          "Crownguard",
-          "Gargoyle Stoneplate",
-          "Spirit Visage"
-        ],
-        "stars": null
-      },
-      {
-        "name": "K'Sante",
-        "row": 3,
-        "col": 6,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Leona",
-        "row": 0,
-        "col": 1,
-        "items": [
-          "Gargoyle Stoneplate",
-          "Protector's Vow",
-          "Warmog's Armor"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Akali (True Damage)",
-        "row": 1,
-        "col": 0,
-        "items": [
-          "Morellonomicon",
-          "Ionic Spark",
-          "Edge of Night"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Ekko",
-        "row": 2,
-        "col": 4,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Garen",
-        "row": 0,
-        "col": 6,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Renata Glasc",
-        "row": 3,
-        "col": 0,
-        "items": [],
-        "stars": null
-      }
-    ],
-    "early": [
-      "Kennen",
-      "Qiyana",
-      "Ekko",
-      "Lillia",
-      "Nasus",
-      "Renata Glasc"
-    ],
-    "carry": "Kennen",
-    "items": [
-      "Jeweled Gauntlet",
-      "Hand Of Justice",
-      "Striker's Flail"
-    ],
-    "augments": [
-      "Missed Connections",
-      "Boxing Lessons",
-      "Cybernetic Uplink",
-      "Cry Me A River",
-      "Spirit Of Redemption",
-      "Pandora's Items II",
-      "Magic Roll"
-    ],
-    "augmentTypes": [
-      "ITEMS",
-      "ECON",
-      "COMBAT"
-    ],
-    "alt": [
-      {
-        "name": "Kennen",
-        "stars": null,
-        "items": [
-          "Dawncore",
-          "Luden's Tempest",
-          "Seeker's Armguard"
-        ]
-      }
-    ],
-    "tips": "Best with True Damage start so you can begin getting extra resources. Position Kennen on same side as enemy carry. If you can't get a big True Damage cash out, look for 60 cashouts for duplicators.",
-    "tipsVi": null,
-    "stages": [
-      {
-        "stage": "Stage 2",
-        "text": "Slam items on Kennen for win streak on A-Side True Damage. Don't spend any gold into EXP. If you need to lose streak, play B-side True Damage instead."
-      },
-      {
-        "stage": "Stage 3",
-        "text": "Slow roll above 50g on level 5 for Kennen 3 then push levels. You may want to do a smaller cash out for gold / dupes."
-      },
-      {
-        "stage": "Stage 4",
-        "text": "Rush 6 Bodyguards as your default level 8 board. Akali ideally caps your board. If you get to 9, look for Vi / EDM."
-      }
-    ],
-    "cover": {
-      "kind": "augment",
-      "name": "He's Electric"
-    }
-  },
-  {
     "slug": "slayer-viego-briar-reroll",
     "title": "Slayer Viego Briar Reroll",
     "titleVi": null,
@@ -3568,8 +3722,8 @@
     "playstyle": "Reroll · Amumu carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.2563,
-      "games": 4845,
+      "avg": 4.2787,
+      "games": 25210,
       "level": 7.57
     },
     "statsSource": "datatft",
@@ -3708,146 +3862,142 @@
     "cover": null
   },
   {
-    "slug": "encore-ezreal-reroll",
-    "title": "Encore Ezreal Reroll",
+    "slug": "ionic-spark-jinx-gwen",
+    "title": "Ionic Spark Jinx Gwen",
     "titleVi": null,
-    "tier": "B",
+    "tier": "A",
     "situational": false,
     "rescued": false,
-    "style": "Reroll",
+    "style": "Fast 8",
     "difficulty": 2,
-    "trend": null,
-    "playstyle": "Reroll · Ezreal carry",
+    "trend": "down",
+    "playstyle": "Fast 8 · Gwen carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.893,
-      "games": 813,
-      "level": 7.61
+      "avg": 4.4108,
+      "games": 31215,
+      "level": 8.86
     },
     "statsSource": "datatft",
     "units": [
       {
-        "name": "Sett",
-        "row": 2,
-        "col": 3,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Ezreal",
-        "row": 3,
-        "col": 0,
-        "items": [
-          "Infinity Edge",
-          "Blue Buff",
-          "Striker's Flail"
-        ],
-        "stars": 3
-      },
-      {
-        "name": "Lucian",
-        "row": 3,
-        "col": 1,
-        "items": [
-          "Spear of Shojin",
-          "Red Buff",
-          "Last Whisper"
-        ],
-        "stars": 3
-      },
-      {
-        "name": "Nasus",
-        "row": 0,
-        "col": 3,
-        "items": [
-          "Gargoyle Stoneplate",
-          "Crownguard",
-          "Warmog's Armor"
-        ],
-        "stars": 3
-      },
-      {
-        "name": "Galio",
+        "name": "Elise",
         "row": 2,
         "col": 2,
         "items": [],
         "stars": null
       },
       {
-        "name": "K'Sante",
+        "name": "Annie",
+        "row": 1,
+        "col": 0,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Tibbers",
+        "row": 0,
+        "col": 1,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Aurora",
         "row": 2,
-        "col": 4,
+        "col": 1,
         "items": [],
         "stars": null
       },
       {
-        "name": "Jhin",
-        "row": 3,
-        "col": 5,
+        "name": "Leona",
+        "row": 1,
+        "col": 2,
         "items": [],
         "stars": null
       },
       {
-        "name": "Yuumi",
+        "name": "Jinx",
         "row": 3,
-        "col": 6,
+        "col": 0,
+        "items": [
+          "Guinsoo's Rageblade",
+          "Last Whisper",
+          "Infinity Edge"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Shyvana",
+        "row": 0,
+        "col": 2,
+        "items": [
+          "Gargoyle Stoneplate",
+          "Spirit Visage",
+          "Crownguard"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Miss Fortune",
+        "row": 3,
+        "col": 2,
         "items": [],
+        "stars": null
+      },
+      {
+        "name": "Gwen",
+        "row": 1,
+        "col": 1,
+        "items": [
+          "Void Staff",
+          "Rabadon's Deathcap",
+          "Bloodthirster"
+        ],
         "stars": null
       }
     ],
     "early": [
-      "Elise",
-      "Kayn",
       "Sett",
-      "Ezreal",
-      "Lucian",
-      "K'Sante"
+      "Elise",
+      "Yunara",
+      "Annie",
+      "Kobuko",
+      "Ziggs"
     ],
-    "carry": "Ezreal",
+    "carry": "Gwen",
     "items": [
-      "Infinity Edge",
-      "Blue Buff",
-      "Striker's Flail"
+      "Void Staff",
+      "Rabadon's Deathcap",
+      "Bloodthirster"
     ],
     "augments": [
-      "Carve a Path",
-      "Deadlier Blades",
-      "Prismatic Ticket",
-      "Keeping Tempo",
+      "Verticality II",
       "All That Shimmers",
-      "Swordsmith",
-      "Sword Overflow"
+      "Buried Treasures III",
+      "Spreading Roots",
+      "Spirit Of Redemption",
+      "Ionic Spark Crown"
     ],
     "augmentTypes": [
       "ITEMS",
       "ECON",
       "COMBAT"
     ],
-    "alt": [
-      {
-        "name": "Ezreal",
-        "stars": null,
-        "items": [
-          "Gold Collector",
-          "Dawncore",
-          "Silvermere Dawn"
-        ]
-      }
-    ],
-    "tips": "Nasus is the default tank, but you can also play for Galio / Ksante 3 main tank. Ezreal 3 is the main carry but ideally you have both Ezreal / Lucian fully itemized end game. Always end the game on 4 Encore.",
+    "alt": [],
+    "tips": "Leona is flex. Gwen's Shroud gets max value if you clump, but greed it less if facing big AOE spells. Annie provides free anti-heal, but its not very reliable late game.",
     "tipsVi": null,
     "stages": [
       {
         "stage": "Stage 2",
-        "text": "Open with a win streak Ezreal start and itemize him ASAP. If you play 3 Heartsteel, bias Ezreal. Tank Sett 2 early."
+        "text": "Open with upgraded Ionic Spark and slam items on Yunara for Jinx.  If you have Rageblade, prioritize 2 Frontman on 4 -> 2 Swiftstriker on 5."
       },
       {
         "stage": "Stage 3",
-        "text": "Level to 6 and roll for your 2* upgrades to stabilize and win streak Stage 3. Econ up and slow roll above 50g for 3*."
+        "text": "If you are far ahead, you can level to 7 early to unlock Jinx. You can also go for 7 Ionic Spark on level 7 to get consumables."
       },
       {
         "stage": "Stage 4",
-        "text": "Finish your 3* then push levels for more 4 Encore. Leftover utility / AD on Lucian. Any 4 Encore will do, but Jhin / Yuumi are best."
+        "text": "Level to 8 and look for Jinx 2 and Shyvana 2. Aurora holds items until you unlock Gwen. Cap the board with Miss Fortune on 9."
       }
     ],
     "cover": null
@@ -4012,9 +4162,9 @@
     "playstyle": "Reroll · Annie carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.3346,
-      "games": 532,
-      "level": 7.82
+      "avg": 4.3677,
+      "games": 3008,
+      "level": 7.84
     },
     "statsSource": "datatft",
     "units": [
@@ -4166,742 +4316,6 @@
     }
   },
   {
-    "slug": "gu-feng-xayah-wukong-lee-sin-janna",
-    "title": "Gu Feng Xayah",
-    "titleVi": null,
-    "tier": "B",
-    "situational": true,
-    "rescued": false,
-    "style": "Fast 9",
-    "difficulty": 3,
-    "trend": "down",
-    "playstyle": "Fast 9 · Xayah carry",
-    "playstyleVi": null,
-    "stats": {
-      "avg": 4.3514,
-      "games": 6394,
-      "level": 8.87
-    },
-    "statsSource": "datatft",
-    "units": [
-      {
-        "name": "K'Sante",
-        "row": 0,
-        "col": 0,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Alune",
-        "row": 3,
-        "col": 4,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Leona",
-        "row": 0,
-        "col": 1,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Wukong",
-        "row": 0,
-        "col": 4,
-        "items": [
-          "Warmog's Armor",
-          "Bramble Vest",
-          "Dragon's Claw"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Xayah",
-        "row": 3,
-        "col": 6,
-        "items": [
-          "Last Whisper",
-          "Spear of Shojin",
-          "Infinity Edge"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Dr. Mundo",
-        "row": 0,
-        "col": 2,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Miss Fortune",
-        "row": 3,
-        "col": 0,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Janna",
-        "row": 3,
-        "col": 5,
-        "items": [
-          "Morellonomicon",
-          "Rabadon's Deathcap",
-          "Spear of Shojin"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Lee Sin",
-        "row": 0,
-        "col": 3,
-        "items": [
-          "Sterak's Gage",
-          "Edge of Night"
-        ],
-        "stars": null
-      }
-    ],
-    "early": [
-      "Elise",
-      "Sett",
-      "Lucian",
-      "Ezreal",
-      "Xayah",
-      "Galio"
-    ],
-    "carry": "Xayah",
-    "items": [
-      "Last Whisper",
-      "Spear of Shojin",
-      "Infinity Edge"
-    ],
-    "augments": [
-      "All That Shimmers",
-      "Bodyguard Training",
-      "Epic Rolldown",
-      "Advanced Loan",
-      "Augmented Power",
-      "Booster Pack",
-      "Sword Overflow"
-    ],
-    "augmentTypes": [
-      "ITEMS",
-      "ECON",
-      "COMBAT"
-    ],
-    "alt": [],
-    "tips": "Only play with early Xayah (before Stage 3 carousel) with reasonable AD items + can make interest gold to unlock Janna too. Only take Beast Scroll for Level 11 if very confident 1 or fewer people can out cap you on 9. Position Janna to tornado enemy carry on other side.",
-    "tipsVi": null,
-    "stages": [
-      {
-        "stage": "Stage 2",
-        "text": "Do not angle for this composition unless you hit an early Xayah and are ahead / win streaking. If lose streaking, avoid this line."
-      },
-      {
-        "stage": "Stage 3",
-        "text": "Field Xayah ASAP to start stacking damage for Wukong / interest for Janna. If very rich, you can unlock Alune early on 7."
-      },
-      {
-        "stage": "Stage 4",
-        "text": "Level to 8 and roll until you have Xayah 2 + Wukong 2 then push 9. If the lobby is very high cap, take Scroll of Prayer to be safe."
-      }
-    ],
-    "cover": null
-  },
-  {
-    "slug": "bite-marks-elise-reroll",
-    "title": "Bite Marks Elise Reroll",
-    "titleVi": null,
-    "tier": "B",
-    "situational": true,
-    "rescued": false,
-    "style": "Reroll",
-    "difficulty": 1,
-    "trend": "down",
-    "playstyle": "Reroll · Elise carry",
-    "playstyleVi": null,
-    "stats": {
-      "avg": 4.4343,
-      "games": 6148,
-      "level": 8.85
-    },
-    "statsSource": "datatft",
-    "units": [
-      {
-        "name": "Elise",
-        "row": 1,
-        "col": 0,
-        "items": [
-          "Jeweled Gauntlet",
-          "Hand Of Justice",
-          "Striker's Flail"
-        ],
-        "stars": 3
-      },
-      {
-        "name": "Annie",
-        "row": 0,
-        "col": 6,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Swain",
-        "row": 0,
-        "col": 2,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Tibbers",
-        "row": 2,
-        "col": 2,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Aurora",
-        "row": 3,
-        "col": 0,
-        "items": [
-          "Morellonomicon",
-          "Spear of Shojin"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Jinx",
-        "row": 3,
-        "col": 6,
-        "items": [
-          "Guinsoo's Rageblade",
-          "Infinity Edge"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Shyvana",
-        "row": 0,
-        "col": 1,
-        "items": [
-          "Crownguard",
-          "Gargoyle Stoneplate",
-          "Spirit Visage"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Gwen",
-        "row": 1,
-        "col": 1,
-        "items": [
-          "Jeweled Gauntlet",
-          "Striker's Flail",
-          "Void Staff"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Nunu & Willump",
-        "row": 2,
-        "col": 1,
-        "items": [],
-        "stars": null
-      }
-    ],
-    "early": [
-      "Sett",
-      "Yunara",
-      "Elise",
-      "Annie",
-      "Lux",
-      "Briar"
-    ],
-    "carry": "Elise",
-    "items": [
-      "Jeweled Gauntlet",
-      "Hand Of Justice",
-      "Striker's Flail"
-    ],
-    "augments": [
-      "Missed Connections",
-      "Verticality III",
-      "Ionic Spark Circlet",
-      "Group Hug II",
-      "Spirit Of Redemption"
-    ],
-    "augmentTypes": [
-      "ITEMS",
-      "ECON",
-      "COMBAT"
-    ],
-    "alt": [],
-    "tips": "Yunara 3 is often bait in this line even though you want 7 Ionic Spark. Gwen's Shroud gets max value if you clump, but greed it less if facing big AOE spells. Annie provides free anti-heal, but its not very reliable late game.",
-    "tipsVi": null,
-    "stages": [
-      {
-        "stage": "Stage 2",
-        "text": "Slam items on Elise for win streak. Don't spend any gold into EXP. Add more Ionic Spark and Frontman as you level"
-      },
-      {
-        "stage": "Stage 3",
-        "text": "Slow roll above 50g on level 5 for Elise 3 then push levels. Finish 3 items for Elise then work on tank items."
-      },
-      {
-        "stage": "Stage 4",
-        "text": "Rush 7 Ionic Spark + Swain as your default level 8 board. Transfer items to Gwen when you unlock her. Give leftover AD on Jinx, AP on Aurora."
-      }
-    ],
-    "cover": {
-      "kind": "augment",
-      "name": "Bite Marks"
-    }
-  },
-  {
-    "slug": "ionic-spark-jinx-gwen",
-    "title": "Ionic Spark Jinx Gwen",
-    "titleVi": null,
-    "tier": "B",
-    "situational": false,
-    "rescued": false,
-    "style": "Fast 8",
-    "difficulty": 2,
-    "trend": "down",
-    "playstyle": "Fast 8 · Gwen carry",
-    "playstyleVi": null,
-    "stats": {
-      "avg": 4.4343,
-      "games": 6148,
-      "level": 8.85
-    },
-    "statsSource": "datatft",
-    "units": [
-      {
-        "name": "Elise",
-        "row": 2,
-        "col": 2,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Annie",
-        "row": 1,
-        "col": 0,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Tibbers",
-        "row": 0,
-        "col": 1,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Aurora",
-        "row": 2,
-        "col": 1,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Leona",
-        "row": 1,
-        "col": 2,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Jinx",
-        "row": 3,
-        "col": 0,
-        "items": [
-          "Guinsoo's Rageblade",
-          "Last Whisper",
-          "Infinity Edge"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Shyvana",
-        "row": 0,
-        "col": 2,
-        "items": [
-          "Gargoyle Stoneplate",
-          "Spirit Visage",
-          "Crownguard"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Miss Fortune",
-        "row": 3,
-        "col": 2,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Gwen",
-        "row": 1,
-        "col": 1,
-        "items": [
-          "Void Staff",
-          "Rabadon's Deathcap",
-          "Bloodthirster"
-        ],
-        "stars": null
-      }
-    ],
-    "early": [
-      "Sett",
-      "Elise",
-      "Yunara",
-      "Annie",
-      "Kobuko",
-      "Ziggs"
-    ],
-    "carry": "Gwen",
-    "items": [
-      "Void Staff",
-      "Rabadon's Deathcap",
-      "Bloodthirster"
-    ],
-    "augments": [
-      "Verticality II",
-      "All That Shimmers",
-      "Buried Treasures III",
-      "Spreading Roots",
-      "Spirit Of Redemption",
-      "Ionic Spark Crown"
-    ],
-    "augmentTypes": [
-      "ITEMS",
-      "ECON",
-      "COMBAT"
-    ],
-    "alt": [],
-    "tips": "Leona is flex. Gwen's Shroud gets max value if you clump, but greed it less if facing big AOE spells. Annie provides free anti-heal, but its not very reliable late game.",
-    "tipsVi": null,
-    "stages": [
-      {
-        "stage": "Stage 2",
-        "text": "Open with upgraded Ionic Spark and slam items on Yunara for Jinx.  If you have Rageblade, prioritize 2 Frontman on 4 -> 2 Swiftstriker on 5."
-      },
-      {
-        "stage": "Stage 3",
-        "text": "If you are far ahead, you can level to 7 early to unlock Jinx. You can also go for 7 Ionic Spark on level 7 to get consumables."
-      },
-      {
-        "stage": "Stage 4",
-        "text": "Level to 8 and look for Jinx 2 and Shyvana 2. Aurora holds items until you unlock Gwen. Cap the board with Miss Fortune on 9."
-      }
-    ],
-    "cover": null
-  },
-  {
-    "slug": "choreographer-jazz-ahri",
-    "title": "Choreographer Jazz Ahri",
-    "titleVi": null,
-    "tier": "A",
-    "situational": false,
-    "rescued": null,
-    "style": "Fast 8",
-    "difficulty": 1,
-    "trend": null,
-    "playstyle": "Fast 8 · Ahri carry",
-    "playstyleVi": null,
-    "stats": {
-      "avg": 2.9673,
-      "games": 3515,
-      "level": 10
-    },
-    "statsSource": "datatft",
-    "units": [
-      {
-        "name": "Galio",
-        "row": 0,
-        "col": 4,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "K'Sante",
-        "row": 0,
-        "col": 6,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Swain",
-        "row": 0,
-        "col": 3,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Viego",
-        "row": 2,
-        "col": 0,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Garen",
-        "row": 0,
-        "col": 5,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Ahri",
-        "row": 3,
-        "col": 0,
-        "items": [
-          "Spear of Shojin",
-          "Rabadon's Deathcap",
-          "Jeweled Gauntlet"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Leona",
-        "row": 0,
-        "col": 1,
-        "items": [
-          "Warmog's Armor",
-          "Protector's Vow",
-          "Gargoyle Stoneplate"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Mel",
-        "row": 3,
-        "col": 2,
-        "items": [
-          "Void Staff",
-          "Morellonomicon",
-          "Spear of Shojin"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Smeech",
-        "row": 0,
-        "col": 2,
-        "items": [
-          "Sterak's Gage",
-          "Bloodthirster"
-        ],
-        "stars": null
-      }
-    ],
-    "early": [
-      "Taric",
-      "Zoe",
-      "Renekton",
-      "Annie"
-    ],
-    "carry": "Ahri",
-    "items": [
-      "Spear of Shojin",
-      "Rabadon's Deathcap",
-      "Jeweled Gauntlet"
-    ],
-    "augments": [
-      "Glass Cannon II",
-      "Staffsmith",
-      "Caster Apprentice",
-      "Cybernetic Uplink",
-      "Commerce Core",
-      "Wand Overflow",
-      "Cry Me A River",
-      "Hold the Line"
-    ],
-    "augmentTypes": [
-      "ITEMS",
-      "ECON",
-      "EMBLEM"
-    ],
-    "alt": [],
-    "tips": "Viego only goes in on 9 after you unlock Smeech. On level 8, play a different Jazz or another Choreographer. Rakan and Sona are the mega max cap of the board.",
-    "tipsVi": null,
-    "stages": [
-      {
-        "stage": "Stage 2",
-        "text": "Open with any upgraded AP opener and slam items for Ahri / Mel. If good Ahri or Mel collab, it may be worth fielding for Sona later."
-      },
-      {
-        "stage": "Stage 3",
-        "text": "Add more Arcanists and frontline as you level up. This comp doesn't need any 1 or 2 costs end game so you can slam flexibly and sell them later."
-      },
-      {
-        "stage": "Stage 4",
-        "text": "Level to 8 and roll for Ahri 2, Leona 2, and Mel. Once stable, push 9 for Smeech. Save a Viego on bench for post-Smeech."
-      }
-    ],
-    "cover": null
-  },
-  {
-    "slug": "pentakill-kayle-yorick-mordekaiser",
-    "title": "Pentakill Kayle Yorick Mordekaiser",
-    "titleVi": null,
-    "tier": "D",
-    "situational": false,
-    "rescued": false,
-    "style": "Fast 8",
-    "difficulty": 1,
-    "trend": null,
-    "playstyle": "Fast 8 · Kayle carry",
-    "playstyleVi": null,
-    "stats": {
-      "avg": 4.2436,
-      "games": 4918,
-      "level": 8.72
-    },
-    "statsSource": "datatft",
-    "units": [
-      {
-        "name": "Infernal Idol",
-        "row": 0,
-        "col": 3,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Olaf",
-        "row": 0,
-        "col": 6,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Karthus",
-        "row": 3,
-        "col": 6,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Swain",
-        "row": 0,
-        "col": 4,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Viego",
-        "row": 2,
-        "col": 5,
-        "items": [
-          "Thief's Gloves"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Locke",
-        "row": 2,
-        "col": 2,
-        "items": [
-          "Pentakill Emblem"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Kayle",
-        "row": 3,
-        "col": 0,
-        "items": [
-          "Jeweled Gauntlet",
-          "Void Staff",
-          "Red Buff"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Yorick",
-        "row": 0,
-        "col": 2,
-        "items": [
-          "Warmog's Armor",
-          "Dragon's Claw",
-          "Bramble Vest"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Mordekaiser",
-        "row": 2,
-        "col": 0,
-        "items": [
-          "Edge of Night",
-          "Guinsoo's Rageblade",
-          "Bloodthirster"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Gnar",
-        "row": 3,
-        "col": 4,
-        "items": [],
-        "stars": null
-      }
-    ],
-    "early": [
-      "Olaf",
-      "Gnar",
-      "Annie",
-      "Karthus",
-      "Gragas",
-      "Kai'Sa"
-    ],
-    "carry": "Kayle",
-    "items": [
-      "Jeweled Gauntlet",
-      "Void Staff",
-      "Red Buff"
-    ],
-    "augments": [
-      "Speedy Double Kill",
-      "Pentakill Crown",
-      "Verticality II",
-      "Cluttered Mind",
-      "Bodyguard Training",
-      "Comeback Story",
-      "Baron's Lair"
-    ],
-    "augmentTypes": [
-      "ITEMS",
-      "ECON",
-      "COMBAT",
-      "EMBLEM"
-    ],
-    "alt": [],
-    "tips": "Pentakill emblem very good to get star levels for Mordekaiser unlock. The Rock unit slots are flexible -> can replace them late game with Choreographers or upgraded 5 costs.",
-    "tipsVi": null,
-    "stages": [
-      {
-        "stage": "Stage 2",
-        "text": "Open with upgraded Pentakill and slam items on for Kayle. Gnar or Karthus can hold Kayle items. Double Rageblade is not even bad because Mordekaiser wants one later."
-      },
-      {
-        "stage": "Stage 3",
-        "text": "Level for more Pentakill and frontline. If you are ahead, you can level to 7 early to unlock Kayle."
-      },
-      {
-        "stage": "Stage 4",
-        "text": "Level to 8 and roll for 7 Pentakill to unlock Mordekaiser. Once stable, go 9 for 5 costs / Choreographers."
-      }
-    ],
-    "cover": {
-      "kind": "item",
-      "name": "Pentakill Emblem"
-    }
-  },
-  {
     "slug": "juggernaut-vayne-graves",
     "title": "Juggernaut Vayne Graves",
     "titleVi": null,
@@ -4914,9 +4328,9 @@
     "playstyle": "Fast 8 · Vayne carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.0515,
-      "games": 22658,
-      "level": 8.82
+      "avg": 4.0966,
+      "games": 120401,
+      "level": 8.81
     },
     "statsSource": "datatft",
     "units": [
@@ -5080,9 +4494,9 @@
     "playstyle": "Fast 8 · Vayne carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.0515,
-      "games": 22658,
-      "level": 8.82
+      "avg": 4.0966,
+      "games": 120401,
+      "level": 8.81
     },
     "statsSource": "datatft",
     "units": [
@@ -5223,111 +4637,269 @@
     "cover": null
   },
   {
-    "slug": "k-da-reroll",
-    "title": "K/DA Reroll",
+    "slug": "gu-feng-xayah-wukong-lee-sin-janna",
+    "title": "Gu Feng Xayah",
     "titleVi": null,
-    "tier": "A",
-    "situational": false,
-    "rescued": null,
-    "style": "Reroll",
-    "difficulty": 1,
+    "tier": "B",
+    "situational": true,
+    "rescued": false,
+    "style": "Fast 9",
+    "difficulty": 3,
     "trend": "down",
-    "playstyle": "Reroll · Neeko carry",
+    "playstyle": "Fast 9 · Xayah carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 3.9133,
-      "games": 5999,
-      "level": 7.74
+      "avg": 4.3719,
+      "games": 35595,
+      "level": 8.88
     },
     "statsSource": "datatft",
     "units": [
       {
-        "name": "Lillia",
+        "name": "K'Sante",
         "row": 0,
-        "col": 5,
-        "items": [],
-        "stars": 3
-      },
-      {
-        "name": "Neeko",
-        "row": 3,
         "col": 0,
-        "items": [
-          "Spear of Shojin",
-          "Jeweled Gauntlet",
-          "Striker's Flail"
-        ],
-        "stars": 3
-      },
-      {
-        "name": "Seraphine",
-        "row": 3,
-        "col": 1,
-        "items": [
-          "Void Staff",
-          "Morellonomicon"
-        ],
-        "stars": 3
-      },
-      {
-        "name": "Gragas",
-        "row": 0,
-        "col": 2,
-        "items": [
-          "Gargoyle Stoneplate",
-          "Spirit Visage",
-          "Crownguard"
-        ],
-        "stars": 3
-      },
-      {
-        "name": "Ekko",
-        "row": 0,
-        "col": 4,
         "items": [],
         "stars": null
       },
       {
-        "name": "Evelynn",
-        "row": 0,
-        "col": 0,
-        "items": [],
-        "stars": 3
-      },
-      {
-        "name": "Kai'Sa",
+        "name": "Alune",
         "row": 3,
-        "col": 2,
+        "col": 4,
         "items": [],
         "stars": null
       },
       {
         "name": "Leona",
         "row": 0,
-        "col": 3,
+        "col": 1,
         "items": [],
+        "stars": null
+      },
+      {
+        "name": "Wukong",
+        "row": 0,
+        "col": 4,
+        "items": [
+          "Warmog's Armor",
+          "Bramble Vest",
+          "Dragon's Claw"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Xayah",
+        "row": 3,
+        "col": 6,
+        "items": [
+          "Last Whisper",
+          "Spear of Shojin",
+          "Infinity Edge"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Dr. Mundo",
+        "row": 0,
+        "col": 2,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Miss Fortune",
+        "row": 3,
+        "col": 0,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Janna",
+        "row": 3,
+        "col": 5,
+        "items": [
+          "Morellonomicon",
+          "Rabadon's Deathcap",
+          "Spear of Shojin"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Lee Sin",
+        "row": 0,
+        "col": 3,
+        "items": [
+          "Sterak's Gage",
+          "Edge of Night"
+        ],
         "stars": null
       }
     ],
     "early": [
-      "Kennen",
-      "Lillia",
-      "Neeko",
-      "Seraphine"
+      "Elise",
+      "Sett",
+      "Lucian",
+      "Ezreal",
+      "Xayah",
+      "Galio"
     ],
-    "carry": "Neeko",
+    "carry": "Xayah",
     "items": [
+      "Last Whisper",
       "Spear of Shojin",
-      "Jeweled Gauntlet",
-      "Striker's Flail"
+      "Infinity Edge"
     ],
     "augments": [
-      "Deadlier Caps",
-      "Prismatic Ticket",
-      "Pandora's Bench",
-      "Chalice of Power",
-      "Staffsmith",
-      "NO SCOUT NO PIVOT"
+      "All That Shimmers",
+      "Bodyguard Training",
+      "Epic Rolldown",
+      "Advanced Loan",
+      "Augmented Power",
+      "Booster Pack",
+      "Sword Overflow"
+    ],
+    "augmentTypes": [
+      "ITEMS",
+      "ECON",
+      "COMBAT"
+    ],
+    "alt": [],
+    "tips": "Only play with early Xayah (before Stage 3 carousel) with reasonable AD items + can make interest gold to unlock Janna too. Only take Beast Scroll for Level 11 if very confident 1 or fewer people can out cap you on 9. Position Janna to tornado enemy carry on other side.",
+    "tipsVi": null,
+    "stages": [
+      {
+        "stage": "Stage 2",
+        "text": "Do not angle for this composition unless you hit an early Xayah and are ahead / win streaking. If lose streaking, avoid this line."
+      },
+      {
+        "stage": "Stage 3",
+        "text": "Field Xayah ASAP to start stacking damage for Wukong / interest for Janna. If very rich, you can unlock Alune early on 7."
+      },
+      {
+        "stage": "Stage 4",
+        "text": "Level to 8 and roll until you have Xayah 2 + Wukong 2 then push 9. If the lobby is very high cap, take Scroll of Prayer to be safe."
+      }
+    ],
+    "cover": null
+  },
+  {
+    "slug": "jazz-zeri-vlad",
+    "title": "Jazz Zeri Vlad",
+    "titleVi": null,
+    "tier": "B",
+    "situational": false,
+    "rescued": true,
+    "style": "Fast 9",
+    "difficulty": 3,
+    "trend": "down",
+    "playstyle": "Fast 9 · Zeri carry",
+    "playstyleVi": null,
+    "stats": {
+      "avg": 3.3942,
+      "games": 31559,
+      "level": 9.39
+    },
+    "statsSource": "datatft",
+    "units": [
+      {
+        "name": "Nasus",
+        "row": 0,
+        "col": 5,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Bard",
+        "row": 3,
+        "col": 6,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Galio",
+        "row": 0,
+        "col": 4,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "K'Sante",
+        "row": 0,
+        "col": 6,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Swain",
+        "row": 0,
+        "col": 3,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Rell",
+        "row": 0,
+        "col": 1,
+        "items": [
+          "Gargoyle Stoneplate",
+          "Crownguard",
+          "Protector's Vow"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Vladimir",
+        "row": 2,
+        "col": 3,
+        "items": [
+          "Blue Buff",
+          "Morellonomicon",
+          "Jeweled Gauntlet"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Zeri",
+        "row": 3,
+        "col": 0,
+        "items": [
+          "Spear of Shojin",
+          "Infinity Edge",
+          "Last Whisper"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Smeech",
+        "row": 0,
+        "col": 2,
+        "items": [
+          "Bloodthirster",
+          "Sterak's Gage"
+        ],
+        "stars": null
+      }
+    ],
+    "early": [
+      "Taric",
+      "Zoe",
+      "Annie",
+      "Renekton"
+    ],
+    "carry": "Zeri",
+    "items": [
+      "Spear of Shojin",
+      "Infinity Edge",
+      "Last Whisper"
+    ],
+    "augments": [
+      "Carve a Path",
+      "Luxury Subscription",
+      "Birthday Reunion",
+      "Birthday Present",
+      "Late Game Specialist",
+      "Late Game Scaling",
+      "Duo Queue",
+      "Level Up!"
     ],
     "augmentTypes": [
       "ITEMS",
@@ -5336,27 +4908,28 @@
     ],
     "alt": [
       {
-        "name": "Seraphine",
+        "name": "Zeri",
         "stars": null,
         "items": [
-          "K/DA Emblem"
+          "Spear of Shojin",
+          "Infinity Edge"
         ]
       }
     ],
-    "tips": "End game transfer Neeko items onto Evelynn 3. Seraphine is optional carry but she can accelerate your econ heavily. Akali can take leftover items / utility.",
+    "tips": "Before rolling on 9 for 5 costs, unlock Smeech with 9 traits (Ezreal + Lucian + Hitmaker can get this easily). Rell is good for +1 trait in R&B but your tank is flexible. Can also go for Thresh + Mel variation.",
     "tipsVi": null,
     "stages": [
       {
         "stage": "Stage 2",
-        "text": "Roll 4 times before Stage 2 carousel to unlock Seraphine and field her. Slam items on Neeko and Lillia for win streak. Don't spend any gold into EXP."
+        "text": "Ideally play for win streak around 2* upgraded units. Slam anything usable with a heavy priority on Sword components."
       },
       {
         "stage": "Stage 3",
-        "text": "Slow roll above 50g on level 5 for your K/DA units and Seraphine. Once you finish 1 cost 3*, level to 6 and roll for the 2 costs."
+        "text": "Maintain your win streak. The goal will be to get to Stage 4 healthy and trade HP while skipping 8. Look for econ augments to early level or item augments."
       },
       {
         "stage": "Stage 4",
-        "text": "Finish your 4th 3* and start leveling for more frontline. Rush for 15 K/DA and frontline units. Akali 2 with items cap your board."
+        "text": "Unlock Vlad on 8 and immediately transfer AP items. If healthy, you can sac Stage 4 and push level 9 by 5-1 / 5-2. Aim for around 70+ gold for the rolldown."
       }
     ],
     "cover": null
@@ -5365,7 +4938,7 @@
     "slug": "heartsteel-aphelios-alune",
     "title": "Heartsteel Aphelios Alune",
     "titleVi": null,
-    "tier": "D",
+    "tier": "B",
     "situational": false,
     "rescued": false,
     "style": "Fast 8",
@@ -5374,9 +4947,9 @@
     "playstyle": "Fast 8 · Sett carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.3646,
-      "games": 3278,
-      "level": 8.78
+      "avg": 4.4331,
+      "games": 18227,
+      "level": 8.79
     },
     "statsSource": "datatft",
     "units": [
@@ -5528,73 +5101,63 @@
     }
   },
   {
-    "slug": "k-da-ahri-yuumi",
-    "title": "K/DA Ahri Yuumi",
+    "slug": "choreographer-jazz-ahri",
+    "title": "Choreographer Jazz Ahri",
     "titleVi": null,
-    "tier": "A",
+    "tier": "B",
     "situational": false,
-    "rescued": null,
+    "rescued": true,
     "style": "Fast 8",
     "difficulty": 1,
     "trend": null,
     "playstyle": "Fast 8 · Ahri carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.016,
-      "games": 1690,
-      "level": 8.71
+      "avg": 3.0068,
+      "games": 16768,
+      "level": 10
     },
     "statsSource": "datatft",
     "units": [
       {
-        "name": "Illaoi",
-        "row": 3,
-        "col": 0,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Lucian",
-        "row": 3,
-        "col": 1,
-        "items": [],
-        "stars": null
-      },
-      {
         "name": "Galio",
-        "row": 3,
-        "col": 2,
+        "row": 0,
+        "col": 4,
         "items": [],
         "stars": null
       },
       {
         "name": "K'Sante",
-        "row": 3,
+        "row": 0,
+        "col": 6,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Swain",
+        "row": 0,
         "col": 3,
         "items": [],
         "stars": null
       },
       {
-        "name": "Leona",
+        "name": "Viego",
         "row": 2,
-        "col": 6,
+        "col": 0,
         "items": [],
         "stars": null
       },
       {
-        "name": "Yuumi",
-        "row": 3,
+        "name": "Garen",
+        "row": 0,
         "col": 5,
-        "items": [
-          "Void Staff",
-          "Morellonomicon"
-        ],
+        "items": [],
         "stars": null
       },
       {
         "name": "Ahri",
         "row": 3,
-        "col": 6,
+        "col": 0,
         "items": [
           "Spear of Shojin",
           "Rabadon's Deathcap",
@@ -5603,20 +5166,35 @@
         "stars": null
       },
       {
-        "name": "Garen",
+        "name": "Leona",
         "row": 0,
-        "col": 4,
+        "col": 1,
         "items": [
-          "Gargoyle Stoneplate",
-          "Sterak's Gage"
+          "Warmog's Armor",
+          "Protector's Vow",
+          "Gargoyle Stoneplate"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Mel",
+        "row": 3,
+        "col": 2,
+        "items": [
+          "Void Staff",
+          "Morellonomicon",
+          "Spear of Shojin"
         ],
         "stars": null
       },
       {
         "name": "Smeech",
-        "row": 3,
-        "col": 4,
-        "items": [],
+        "row": 0,
+        "col": 2,
+        "items": [
+          "Sterak's Gage",
+          "Bloodthirster"
+        ],
         "stars": null
       }
     ],
@@ -5648,7 +5226,7 @@
       "EMBLEM"
     ],
     "alt": [],
-    "tips": "Play this board if you hit yuumi copies instead of Mel. Make sure to hold 1star Illaoi and Lucian. You can drop Smeech on 9 if you don't have good items for him after he farms his first emblem for Mundo or Nidalee/Rakan.",
+    "tips": "Viego only goes in on 9 after you unlock Smeech. On level 8, play a different Jazz or another Choreographer. Rakan and Sona are the mega max cap of the board.",
     "tipsVi": null,
     "stages": [
       {
@@ -5661,73 +5239,357 @@
       },
       {
         "stage": "Stage 4",
-        "text": "Level to 8 and roll for Ahri 2, A 2 star frontliner and Yuumi 2. Once stable, push 9 for Smeech."
+        "text": "Level to 8 and roll for Ahri 2, Leona 2, and Mel. Once stable, push 9 for Smeech. Save a Viego on bench for post-Smeech."
       }
     ],
     "cover": null
   },
   {
-    "slug": "lulu-ashe-reroll",
-    "title": "Lulu Ashe Reroll",
+    "slug": "bite-marks-elise-reroll",
+    "title": "Bite Marks Elise Reroll",
     "titleVi": null,
-    "tier": "D",
-    "situational": false,
+    "tier": "B",
+    "situational": true,
     "rescued": false,
     "style": "Reroll",
-    "difficulty": 2,
-    "trend": "up",
-    "playstyle": "Reroll · Ashe carry",
+    "difficulty": 1,
+    "trend": "down",
+    "playstyle": "Reroll · Elise carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.9733,
-      "games": 3110,
-      "level": 7.09
+      "avg": 4.4108,
+      "games": 31215,
+      "level": 8.86
     },
     "statsSource": "datatft",
     "units": [
       {
-        "name": "Annie",
-        "row": 0,
-        "col": 3,
+        "name": "Elise",
+        "row": 1,
+        "col": 0,
         "items": [
-          "Gargoyle Stoneplate",
-          "Crownguard"
+          "Jeweled Gauntlet",
+          "Hand Of Justice",
+          "Striker's Flail"
         ],
         "stars": 3
       },
       {
-        "name": "Ziggs",
+        "name": "Annie",
+        "row": 0,
+        "col": 6,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Swain",
+        "row": 0,
+        "col": 2,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Tibbers",
+        "row": 2,
+        "col": 2,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Aurora",
+        "row": 3,
+        "col": 0,
+        "items": [
+          "Morellonomicon",
+          "Spear of Shojin"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Jinx",
+        "row": 3,
+        "col": 6,
+        "items": [
+          "Guinsoo's Rageblade",
+          "Infinity Edge"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Shyvana",
+        "row": 0,
+        "col": 1,
+        "items": [
+          "Crownguard",
+          "Gargoyle Stoneplate",
+          "Spirit Visage"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Gwen",
+        "row": 1,
+        "col": 1,
+        "items": [
+          "Jeweled Gauntlet",
+          "Striker's Flail",
+          "Void Staff"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Nunu & Willump",
+        "row": 2,
+        "col": 1,
+        "items": [],
+        "stars": null
+      }
+    ],
+    "early": [
+      "Sett",
+      "Yunara",
+      "Elise",
+      "Annie",
+      "Lux",
+      "Briar"
+    ],
+    "carry": "Elise",
+    "items": [
+      "Jeweled Gauntlet",
+      "Hand Of Justice",
+      "Striker's Flail"
+    ],
+    "augments": [
+      "Missed Connections",
+      "Verticality III",
+      "Ionic Spark Circlet",
+      "Group Hug II",
+      "Spirit Of Redemption"
+    ],
+    "augmentTypes": [
+      "ITEMS",
+      "ECON",
+      "COMBAT"
+    ],
+    "alt": [],
+    "tips": "Yunara 3 is often bait in this line even though you want 7 Ionic Spark. Gwen's Shroud gets max value if you clump, but greed it less if facing big AOE spells. Annie provides free anti-heal, but its not very reliable late game.",
+    "tipsVi": null,
+    "stages": [
+      {
+        "stage": "Stage 2",
+        "text": "Slam items on Elise for win streak. Don't spend any gold into EXP. Add more Ionic Spark and Frontman as you level"
+      },
+      {
+        "stage": "Stage 3",
+        "text": "Slow roll above 50g on level 5 for Elise 3 then push levels. Finish 3 items for Elise then work on tank items."
+      },
+      {
+        "stage": "Stage 4",
+        "text": "Rush 7 Ionic Spark + Swain as your default level 8 board. Transfer items to Gwen when you unlock her. Give leftover AD on Jinx, AP on Aurora."
+      }
+    ],
+    "cover": {
+      "kind": "augment",
+      "name": "Bite Marks"
+    }
+  },
+  {
+    "slug": "encore-ezreal-reroll",
+    "title": "Encore Ezreal Reroll",
+    "titleVi": null,
+    "tier": "C",
+    "situational": false,
+    "rescued": false,
+    "style": "Reroll",
+    "difficulty": 2,
+    "trend": null,
+    "playstyle": "Reroll · Ezreal carry",
+    "playstyleVi": null,
+    "stats": {
+      "avg": 4.9297,
+      "games": 4711,
+      "level": 7.6
+    },
+    "statsSource": "datatft",
+    "units": [
+      {
+        "name": "Sett",
+        "row": 2,
+        "col": 3,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Ezreal",
+        "row": 3,
+        "col": 0,
+        "items": [
+          "Infinity Edge",
+          "Blue Buff",
+          "Striker's Flail"
+        ],
+        "stars": 3
+      },
+      {
+        "name": "Lucian",
+        "row": 3,
+        "col": 1,
+        "items": [
+          "Spear of Shojin",
+          "Red Buff",
+          "Last Whisper"
+        ],
+        "stars": 3
+      },
+      {
+        "name": "Nasus",
+        "row": 0,
+        "col": 3,
+        "items": [
+          "Gargoyle Stoneplate",
+          "Crownguard",
+          "Warmog's Armor"
+        ],
+        "stars": 3
+      },
+      {
+        "name": "Galio",
+        "row": 2,
+        "col": 2,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "K'Sante",
+        "row": 2,
+        "col": 4,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Jhin",
         "row": 3,
         "col": 5,
         "items": [],
         "stars": null
       },
       {
+        "name": "Yuumi",
+        "row": 3,
+        "col": 6,
+        "items": [],
+        "stars": null
+      }
+    ],
+    "early": [
+      "Elise",
+      "Kayn",
+      "Sett",
+      "Ezreal",
+      "Lucian",
+      "K'Sante"
+    ],
+    "carry": "Ezreal",
+    "items": [
+      "Infinity Edge",
+      "Blue Buff",
+      "Striker's Flail"
+    ],
+    "augments": [
+      "Carve a Path",
+      "Deadlier Blades",
+      "Prismatic Ticket",
+      "Keeping Tempo",
+      "All That Shimmers",
+      "Swordsmith",
+      "Sword Overflow"
+    ],
+    "augmentTypes": [
+      "ITEMS",
+      "ECON",
+      "COMBAT"
+    ],
+    "alt": [
+      {
+        "name": "Ezreal",
+        "stars": null,
+        "items": [
+          "Gold Collector",
+          "Dawncore",
+          "Silvermere Dawn"
+        ]
+      }
+    ],
+    "tips": "Nasus is the default tank, but you can also play for Galio / Ksante 3 main tank. Ezreal 3 is the main carry but ideally you have both Ezreal / Lucian fully itemized end game. Always end the game on 4 Encore.",
+    "tipsVi": null,
+    "stages": [
+      {
+        "stage": "Stage 2",
+        "text": "Open with a win streak Ezreal start and itemize him ASAP. If you play 3 Heartsteel, bias Ezreal. Tank Sett 2 early."
+      },
+      {
+        "stage": "Stage 3",
+        "text": "Level to 6 and roll for your 2* upgrades to stabilize and win streak Stage 3. Econ up and slow roll above 50g for 3*."
+      },
+      {
+        "stage": "Stage 4",
+        "text": "Finish your 3* then push levels for more 4 Encore. Leftover utility / AD on Lucian. Any 4 Encore will do, but Jhin / Yuumi are best."
+      }
+    ],
+    "cover": null
+  },
+  {
+    "slug": "lifeguard-on-duty-renekton-reroll",
+    "title": "Lifeguard on Duty Renekton Reroll",
+    "titleVi": null,
+    "tier": "A",
+    "situational": true,
+    "rescued": null,
+    "style": "Reroll",
+    "difficulty": 1,
+    "trend": "down",
+    "playstyle": "Reroll · Renekton carry",
+    "playstyleVi": null,
+    "stats": {
+      "avg": 4.25,
+      "games": 7660,
+      "level": 8
+    },
+    "statsSource": "MetaTFT",
+    "units": [
+      {
         "name": "Ashe",
         "row": 3,
         "col": 0,
         "items": [
-          "Deathblade",
           "Last Whisper",
-          "Infinity Edge"
+          "Red Buff",
+          "Guinsoo's Rageblade"
         ],
         "stars": 3
       },
       {
-        "name": "Lulu",
+        "name": "Jax",
         "row": 3,
         "col": 1,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Renekton",
+        "row": 2,
+        "col": 0,
         "items": [
-          "Spear of Shojin",
-          "Archangel's Staff",
-          "Blue Buff"
+          "Sterak's Gage",
+          "Infinity Edge",
+          "Hand Of Justice"
         ],
         "stars": 3
       },
       {
-        "name": "Maracas",
-        "row": 2,
-        "col": 1,
+        "name": "Bard",
+        "row": 3,
+        "col": 6,
         "items": [],
         "stars": null
       },
@@ -5739,21 +5601,181 @@
         "stars": null
       },
       {
-        "name": "Syndra",
+        "name": "K'Sante",
+        "row": 0,
+        "col": 3,
+        "items": [
+          "Crownguard",
+          "Warmog's Armor",
+          "Gargoyle Stoneplate"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Vi",
         "row": 2,
         "col": 2,
         "items": [],
         "stars": null
       },
       {
-        "name": "Zac",
+        "name": "Galio",
         "row": 1,
+        "col": 0,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Maracas",
+        "row": 2,
+        "col": 1,
+        "items": [],
+        "stars": null
+      }
+    ],
+    "early": [
+      "Sett",
+      "Taric",
+      "Ashe",
+      "Renekton"
+    ],
+    "carry": "Renekton",
+    "items": [
+      "Sterak's Gage",
+      "Infinity Edge",
+      "Hand Of Justice"
+    ],
+    "augments": [
+      "Swordsmith",
+      "Sword Overflow",
+      "Solo Plate",
+      "Heroic Grab Bag",
+      "Marksman Apprentice",
+      "Radiant Relics"
+    ],
+    "augmentTypes": [
+      "ITEMS",
+      "ECON"
+    ],
+    "alt": [],
+    "tips": "Renekton items > Tank items > Ashe items. Jax 3 is luxury so only chase if you have lots of resources / high rolling. Build true tank items (avoid Sunfire / Evenshroud if possible) because the longer your tank stalls, the more AD Renekton ramps.",
+    "tipsVi": null,
+    "stages": [
+      {
+        "stage": "Stage 2",
+        "text": "You can unlock Ashe on Stage 1 PvE. Slam items for Renekton and your tank and try to win streak if possible."
+      },
+      {
+        "stage": "Stage 3",
+        "text": "Level to 6 and roll for 2* Renekton with 3 Beach Pop + Frontman + Swiftstriker. Econ back up to 50g and slow roll for 3*."
+      },
+      {
+        "stage": "Stage 4",
+        "text": "Finish your 3* then push levels for more Jazz value. Make sure to unlock Zac on 7 with Beach Pop + Juggernauts. Cap with Vi / 5 costs."
+      }
+    ],
+    "cover": {
+      "kind": "augment",
+      "name": "Lifeguard on Duty"
+    }
+  },
+  {
+    "slug": "dancin-n-prancin-lillia-reroll",
+    "title": "Dancin' n' Prancin' Lillia Reroll",
+    "titleVi": null,
+    "tier": "B",
+    "situational": true,
+    "rescued": false,
+    "style": "Reroll",
+    "difficulty": 1,
+    "trend": "down",
+    "playstyle": "Reroll · Lillia carry",
+    "playstyleVi": null,
+    "stats": {
+      "avg": 4.6799,
+      "games": 37198,
+      "level": 7.49
+    },
+    "statsSource": "datatft",
+    "units": [
+      {
+        "name": "Lillia",
+        "row": 0,
+        "col": 0,
+        "items": [
+          "Bloodthirster",
+          "Titan's Resolve",
+          "Archangel's Staff"
+        ],
+        "stars": 3
+      },
+      {
+        "name": "Neeko",
+        "row": 3,
+        "col": 0,
+        "items": [
+          "Radiant Blue Buff",
+          "Jeweled Gauntlet",
+          "Striker's Flail"
+        ],
+        "stars": 3
+      },
+      {
+        "name": "Gragas",
+        "row": 0,
+        "col": 1,
+        "items": [
+          "Gargoyle Stoneplate",
+          "Spirit Visage",
+          "Crownguard"
+        ],
+        "stars": 3
+      },
+      {
+        "name": "Ekko",
+        "row": 0,
+        "col": 2,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Evelynn",
+        "row": 0,
+        "col": 6,
+        "items": [
+          "Radiant Nashor's Tooth",
+          "Striker's Flail",
+          "Hand Of Justice"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Seraphine",
+        "row": 3,
+        "col": 1,
+        "items": [
+          "Void Staff",
+          "Morellonomicon",
+          "K/DA Emblem"
+        ],
+        "stars": 3
+      },
+      {
+        "name": "Leona",
+        "row": 0,
         "col": 3,
         "items": [],
         "stars": null
       },
       {
-        "name": "Taliyah",
+        "name": "Ahri",
+        "row": 3,
+        "col": 2,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Kai'Sa",
         "row": 3,
         "col": 6,
         "items": [],
@@ -5761,60 +5783,54 @@
       }
     ],
     "early": [
-      "Ashe",
-      "Ziggs",
-      "Kobuko",
-      "Renekton",
-      "Taric"
+      "Lillia",
+      "Neeko",
+      "Seraphine",
+      "Kennen",
+      "Gragas",
+      "Ekko"
     ],
-    "carry": "Ashe",
+    "carry": "Lillia",
     "items": [
-      "Deathblade",
-      "Last Whisper",
-      "Infinity Edge"
+      "Bloodthirster",
+      "Titan's Resolve",
+      "Archangel's Staff"
     ],
     "augments": [
-      "Trade Sector",
-      "Flowing Tears",
-      "Cybernetic Uplink",
-      "Seraphim's Staff",
-      "All That Shimmers",
-      "Prismatic Ticket",
-      "Solo Plate"
+      "Missed Connections",
+      "Construct a Companion",
+      "Ascension",
+      "Chalice of Power",
+      "Cry Me A River",
+      "Verticality III",
+      "Seraphim's Staff"
     ],
     "augmentTypes": [
       "ITEMS",
       "ECON",
       "COMBAT"
     ],
-    "alt": [
-      {
-        "name": "Ashe",
-        "stars": null,
-        "items": [
-          "Gold Collector",
-          "Gambler's Blade",
-          "Flickerblades"
-        ]
-      }
-    ],
-    "tips": "Play when you have Ziggs 2 opener with AP items because you want to prioritize Lulu items > tank > Ashe items. Lulu buffs = more Ashe DPS.",
+    "alt": [],
+    "tips": "Seraphine is optional carry but she can accelerate your econ heavily. Can also chase Evelynn 3* or Kai'Sa 3* as an alternative duo carry.",
     "tipsVi": null,
     "stages": [
       {
         "stage": "Stage 2",
-        "text": "You can unlock Kobuko / Ashe in Stage 1 PvE. Prioritize Lulu items > tank Ashe items."
+        "text": "Roll 4 times before Stage 2 carousel to unlock Seraphine and field her. Slam items on Lillia for win streak. Don't spend any gold into EXP."
       },
       {
         "stage": "Stage 3",
-        "text": "Level to 6 and roll for your 2* upgrades to stabilize and win streak Stage 3. Econ up and slow roll above 50g for 3*."
+        "text": "Slow roll above 50g on level 5 for your K/DA units and Seraphine. Once you finish 1 cost 3*, level to 6 and roll for the 2 costs."
       },
       {
         "stage": "Stage 4",
-        "text": "Finish your 3* then push levels for more frontline / Beachpop. Leftover carry items on Taliyah."
+        "text": "Finish your 4th 3* and start leveling for more frontline. Rush for 15 K/DA and frontline units. Akali 2 with items cap your board."
       }
     ],
-    "cover": null
+    "cover": {
+      "kind": "augment",
+      "name": "Dancin' n' Prancin'"
+    }
   },
   {
     "slug": "punch-line-sett-reroll",
@@ -5829,9 +5845,9 @@
     "playstyle": "Reroll · Sett carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.3646,
-      "games": 3278,
-      "level": 8.78
+      "avg": 4.4331,
+      "games": 18227,
+      "level": 8.79
     },
     "statsSource": "datatft",
     "units": [
@@ -6123,9 +6139,9 @@
     "playstyle": "Fast 8 · Vayne carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.1623,
-      "games": 1516,
-      "level": 9.13
+      "avg": 4.193,
+      "games": 4907,
+      "level": 9.1
     },
     "statsSource": "datatft",
     "units": [
@@ -6270,10 +6286,559 @@
     "cover": null
   },
   {
+    "slug": "juggernaut-kayle",
+    "title": "Juggernaut Kayle",
+    "titleVi": null,
+    "tier": "C",
+    "situational": false,
+    "rescued": null,
+    "style": "Fast 8",
+    "difficulty": 2,
+    "trend": null,
+    "playstyle": "Fast 8 · Zac carry",
+    "playstyleVi": null,
+    "stats": {
+      "avg": 4.476,
+      "games": 3063,
+      "level": 7.83
+    },
+    "statsSource": "datatft",
+    "units": [
+      {
+        "name": "Jax",
+        "row": 2,
+        "col": 6,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Braum",
+        "row": 0,
+        "col": 2,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Yorick",
+        "row": 0,
+        "col": 0,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Kayle",
+        "row": 3,
+        "col": 6,
+        "items": [
+          "Guinsoo's Rageblade",
+          "Hextech Gunblade",
+          "Archangel's Staff"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Zac",
+        "row": 0,
+        "col": 5,
+        "items": [
+          "Sunfire Cape",
+          "Ionic Spark",
+          "Protector's Vow"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Vi",
+        "row": 0,
+        "col": 4,
+        "items": [
+          "Thief's Gloves"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Annie",
+        "row": 0,
+        "col": 1,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Olaf",
+        "row": 0,
+        "col": 3,
+        "items": [],
+        "stars": null
+      }
+    ],
+    "early": [
+      "Olaf",
+      "Taric",
+      "Gnar",
+      "Karthus"
+    ],
+    "carry": "Zac",
+    "items": [
+      "Sunfire Cape",
+      "Ionic Spark",
+      "Protector's Vow"
+    ],
+    "augments": [
+      "Boxing Lessons",
+      "Gilded Steel",
+      "Bodyguard Training",
+      "Seraphim's Staff",
+      "Staffsmith",
+      "Armed and Generous",
+      "Ascension",
+      "Hold the Line"
+    ],
+    "augmentTypes": [
+      "ITEMS",
+      "ECON",
+      "COMBAT"
+    ],
+    "alt": [
+      {
+        "name": "Kayle",
+        "stars": null,
+        "items": [
+          "Statikk Shiv"
+        ]
+      }
+    ],
+    "tips": "Composition is flexible as long as you get to the upgraded Juggernaut frontline. If you have AP items but no Rageblade, can consider pivoting to Arcanists (Mel + Vlad). Juggernaut emblem is best on a carry.",
+    "tipsVi": null,
+    "stages": [
+      {
+        "stage": "Stage 2",
+        "text": "Open with a strong AP opener, preferably around Juggernauts. Slam generic AP items and Tank items for a win streak."
+      },
+      {
+        "stage": "Stage 3",
+        "text": "Ideally start holding more Juggernauts to pair with the either Pentakill or Beach Pop opener. If ahead, unlock level to 7 early to unlock Kayle and Zac."
+      },
+      {
+        "stage": "Stage 4",
+        "text": "Level and roll for 6 Juggernauts + Kayle and a duo-carry. You can push 9 when you hit upgraded item holders. Leftover AD items on Vi."
+      }
+    ],
+    "cover": null
+  },
+  {
+    "slug": "heartsteel-true-damage-senna-reroll",
+    "title": "Heartsteel True Damage Senna Reroll",
+    "titleVi": null,
+    "tier": "D",
+    "situational": false,
+    "rescued": null,
+    "style": "Reroll",
+    "difficulty": 3,
+    "trend": null,
+    "playstyle": "Reroll · Senna carry",
+    "playstyleVi": null,
+    "stats": {
+      "avg": 5.2316,
+      "games": 177,
+      "level": 7.61
+    },
+    "statsSource": "datatft",
+    "units": [
+      {
+        "name": "Kennen",
+        "row": 2,
+        "col": 3,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Sett",
+        "row": 2,
+        "col": 2,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Ezreal",
+        "row": 3,
+        "col": 4,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Lucian",
+        "row": 3,
+        "col": 5,
+        "items": [
+          "Last Whisper",
+          "Spear of Shojin",
+          "Infinity Edge"
+        ],
+        "stars": 3
+      },
+      {
+        "name": "Galio",
+        "row": 2,
+        "col": 1,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "K'Sante",
+        "row": 0,
+        "col": 4,
+        "items": [
+          "Crownguard",
+          "Gargoyle Stoneplate",
+          "Warmog's Armor"
+        ],
+        "stars": 3
+      },
+      {
+        "name": "Senna",
+        "row": 3,
+        "col": 6,
+        "items": [
+          "Spear of Shojin",
+          "Infinity Edge",
+          "Deathblade"
+        ],
+        "stars": 3
+      },
+      {
+        "name": "Akali (True Damage)",
+        "row": 2,
+        "col": 6,
+        "items": [
+          "Edge of Night",
+          "Morellonomicon"
+        ],
+        "stars": null
+      }
+    ],
+    "early": [
+      "Kennen",
+      "Lillia",
+      "Qiyana",
+      "Senna"
+    ],
+    "carry": "Senna",
+    "items": [
+      "Spear of Shojin",
+      "Infinity Edge",
+      "Deathblade"
+    ],
+    "augments": [
+      "Heroic Grab Bag",
+      "Swordsmith",
+      "Legion Of Threes",
+      "Focused Fire",
+      "Glass Cannon II",
+      "Carve a Path",
+      "True Damage Crown"
+    ],
+    "augmentTypes": [
+      "ITEMS",
+      "ECON",
+      "EMBLEM"
+    ],
+    "alt": [],
+    "tips": "Can also tank Ekko + Braum instead of Ksante + Kennen. If you can't get Akali, look for Yasuo + Yone instead.",
+    "tipsVi": null,
+    "stages": [
+      {
+        "stage": "Stage 2",
+        "text": "Get 3 True Damage online ASAP. It's better to A-side win streak but you can also play for B-side lose streak if you have no slams / upgrades."
+      },
+      {
+        "stage": "Stage 3",
+        "text": "If A-Side, maintain win streak and play standard. If you are lose streaking heavily, level to 7 at 3-5 and roll for upgrades. Then cash out and flip to A-side."
+      },
+      {
+        "stage": "Stage 4",
+        "text": "Aim to have Senna 2 with upgraded tank 2* latest by 4-1. Cash out ASAP, everyone wants to be strong now. You can chase more 3* or level for 5 costs."
+      }
+    ],
+    "cover": null
+  },
+  {
+    "slug": "true-damage-akali-yasuo",
+    "title": "True Damage Akali Yasuo",
+    "titleVi": null,
+    "tier": "C",
+    "situational": false,
+    "rescued": null,
+    "style": "Fast 8",
+    "difficulty": 3,
+    "trend": null,
+    "playstyle": "Fast 8 · Akali (True Damage) carry",
+    "playstyleVi": null,
+    "stats": {
+      "avg": 4.7431,
+      "games": 3024,
+      "level": 8.75
+    },
+    "statsSource": "datatft",
+    "units": [
+      {
+        "name": "Kennen",
+        "row": 0,
+        "col": 6,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Qiyana",
+        "row": 1,
+        "col": 6,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Ekko",
+        "row": 0,
+        "col": 5,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Yone",
+        "row": 0,
+        "col": 2,
+        "items": [
+          "Thief's Gloves"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Yasuo",
+        "row": 0,
+        "col": 0,
+        "items": [
+          "Infinity Edge",
+          "Sterak's Gage",
+          "Bloodthirster"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Yorick",
+        "row": 0,
+        "col": 1,
+        "items": [
+          "Evenshroud",
+          "Protector's Vow",
+          "Spirit Visage"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Akali (True Damage)",
+        "row": 0,
+        "col": 4,
+        "items": [
+          "Jeweled Gauntlet",
+          "Hand Of Justice"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Pyke",
+        "row": 0,
+        "col": 3,
+        "items": [
+          "Edge of Night",
+          "Hand Of Justice"
+        ],
+        "stars": null
+      }
+    ],
+    "early": [
+      "Kennen",
+      "Ekko",
+      "Qiyana",
+      "Lillia"
+    ],
+    "carry": "Akali (True Damage)",
+    "items": [
+      "Jeweled Gauntlet",
+      "Hand Of Justice"
+    ],
+    "augments": [
+      "Boxing Lessons",
+      "Upward Mobility",
+      "Hard Bargain",
+      "Zeke's Herald",
+      "Fighter Flight II"
+    ],
+    "augmentTypes": [
+      "ITEMS",
+      "ECON",
+      "EMBLEM"
+    ],
+    "alt": [],
+    "tips": "Ideally aim for 500+ Cashout, but try to avoid being at true 1 life when doing so. True Damage emblem helps you get to 5 TD early without leveling for Yasuo.",
+    "tipsVi": null,
+    "stages": [
+      {
+        "stage": "Stage 2",
+        "text": "Ideally play win streak True Damage and flip to B-side lose streak when the lobby spikes. But you can also start lose streak if needed."
+      },
+      {
+        "stage": "Stage 3",
+        "text": "If you're win streaking, you can level to 7 early to get Yasuo for 5 True Damage. When you start falling off, swich to B-side lose streak."
+      },
+      {
+        "stage": "Stage 4",
+        "text": "Cash out a big True Damage reward (400+) and finish your 3*. Push levels for more frontline / Renegades. Akali caps your board."
+      }
+    ],
+    "cover": null
+  },
+  {
+    "slug": "k-da-ahri-yuumi",
+    "title": "K/DA Ahri Yuumi",
+    "titleVi": null,
+    "tier": "B",
+    "situational": false,
+    "rescued": null,
+    "style": "Fast 8",
+    "difficulty": 1,
+    "trend": null,
+    "playstyle": "Fast 8 · Ahri carry",
+    "playstyleVi": null,
+    "stats": {
+      "avg": 4.4817,
+      "games": 16386,
+      "level": 8.71
+    },
+    "statsSource": "datatft",
+    "units": [
+      {
+        "name": "Illaoi",
+        "row": 3,
+        "col": 0,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Lucian",
+        "row": 3,
+        "col": 1,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Galio",
+        "row": 3,
+        "col": 2,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "K'Sante",
+        "row": 3,
+        "col": 3,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Leona",
+        "row": 2,
+        "col": 6,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Yuumi",
+        "row": 3,
+        "col": 5,
+        "items": [
+          "Void Staff",
+          "Morellonomicon"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Ahri",
+        "row": 3,
+        "col": 6,
+        "items": [
+          "Spear of Shojin",
+          "Rabadon's Deathcap",
+          "Jeweled Gauntlet"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Garen",
+        "row": 0,
+        "col": 4,
+        "items": [
+          "Gargoyle Stoneplate",
+          "Sterak's Gage"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Smeech",
+        "row": 3,
+        "col": 4,
+        "items": [],
+        "stars": null
+      }
+    ],
+    "early": [
+      "Taric",
+      "Zoe",
+      "Renekton",
+      "Annie"
+    ],
+    "carry": "Ahri",
+    "items": [
+      "Spear of Shojin",
+      "Rabadon's Deathcap",
+      "Jeweled Gauntlet"
+    ],
+    "augments": [
+      "Glass Cannon II",
+      "Staffsmith",
+      "Caster Apprentice",
+      "Cybernetic Uplink",
+      "Commerce Core",
+      "Wand Overflow",
+      "Cry Me A River",
+      "Hold the Line"
+    ],
+    "augmentTypes": [
+      "ITEMS",
+      "ECON",
+      "EMBLEM"
+    ],
+    "alt": [],
+    "tips": "Play this board if you hit yuumi copies instead of Mel. Make sure to hold 1star Illaoi and Lucian. You can drop Smeech on 9 if you don't have good items for him after he farms his first emblem for Mundo or Nidalee/Rakan.",
+    "tipsVi": null,
+    "stages": [
+      {
+        "stage": "Stage 2",
+        "text": "Open with any upgraded AP opener and slam items for Ahri / Mel. If good Ahri or Mel collab, it may be worth fielding for Sona later."
+      },
+      {
+        "stage": "Stage 3",
+        "text": "Add more Arcanists and frontline as you level up. This comp doesn't need any 1 or 2 costs end game so you can slam flexibly and sell them later."
+      },
+      {
+        "stage": "Stage 4",
+        "text": "Level to 8 and roll for Ahri 2, A 2 star frontliner and Yuumi 2. Once stable, push 9 for Smeech."
+      }
+    ],
+    "cover": null
+  },
+  {
     "slug": "k-da-kai-sa-reroll",
     "title": "K/DA Kai'Sa Reroll",
     "titleVi": null,
-    "tier": "D",
+    "tier": "B",
     "situational": false,
     "rescued": null,
     "style": "Reroll",
@@ -6282,9 +6847,9 @@
     "playstyle": "Reroll · Kai'Sa carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 3.9133,
-      "games": 5999,
-      "level": 7.74
+      "avg": 4.6799,
+      "games": 37198,
+      "level": 7.49
     },
     "statsSource": "datatft",
     "units": [
@@ -6423,85 +6988,86 @@
     "cover": null
   },
   {
-    "slug": "juggernaut-kayle",
-    "title": "Juggernaut Kayle",
+    "slug": "k-da-reroll",
+    "title": "K/DA Reroll",
     "titleVi": null,
-    "tier": "C",
+    "tier": "B",
     "situational": false,
     "rescued": null,
-    "style": "Fast 8",
-    "difficulty": 2,
-    "trend": null,
-    "playstyle": "Fast 8 · Zac carry",
+    "style": "Reroll",
+    "difficulty": 1,
+    "trend": "down",
+    "playstyle": "Reroll · Neeko carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.4344,
-      "games": 617,
-      "level": 7.87
+      "avg": 4.6799,
+      "games": 37198,
+      "level": 7.49
     },
     "statsSource": "datatft",
     "units": [
       {
-        "name": "Jax",
-        "row": 2,
-        "col": 6,
+        "name": "Lillia",
+        "row": 0,
+        "col": 5,
+        "items": [],
+        "stars": 3
+      },
+      {
+        "name": "Neeko",
+        "row": 3,
+        "col": 0,
+        "items": [
+          "Spear of Shojin",
+          "Jeweled Gauntlet",
+          "Striker's Flail"
+        ],
+        "stars": 3
+      },
+      {
+        "name": "Seraphine",
+        "row": 3,
+        "col": 1,
+        "items": [
+          "Void Staff",
+          "Morellonomicon"
+        ],
+        "stars": 3
+      },
+      {
+        "name": "Gragas",
+        "row": 0,
+        "col": 2,
+        "items": [
+          "Gargoyle Stoneplate",
+          "Spirit Visage",
+          "Crownguard"
+        ],
+        "stars": 3
+      },
+      {
+        "name": "Ekko",
+        "row": 0,
+        "col": 4,
         "items": [],
         "stars": null
       },
       {
-        "name": "Braum",
+        "name": "Evelynn",
         "row": 0,
+        "col": 0,
+        "items": [],
+        "stars": 3
+      },
+      {
+        "name": "Kai'Sa",
+        "row": 3,
         "col": 2,
         "items": [],
         "stars": null
       },
       {
-        "name": "Yorick",
-        "row": 0,
-        "col": 0,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Kayle",
-        "row": 3,
-        "col": 6,
-        "items": [
-          "Guinsoo's Rageblade",
-          "Hextech Gunblade",
-          "Archangel's Staff"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Zac",
-        "row": 0,
-        "col": 5,
-        "items": [
-          "Sunfire Cape",
-          "Ionic Spark",
-          "Protector's Vow"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Vi",
-        "row": 0,
-        "col": 4,
-        "items": [
-          "Thief's Gloves"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Annie",
-        "row": 0,
-        "col": 1,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Olaf",
+        "name": "Leona",
         "row": 0,
         "col": 3,
         "items": [],
@@ -6509,26 +7075,24 @@
       }
     ],
     "early": [
-      "Olaf",
-      "Taric",
-      "Gnar",
-      "Karthus"
+      "Kennen",
+      "Lillia",
+      "Neeko",
+      "Seraphine"
     ],
-    "carry": "Zac",
+    "carry": "Neeko",
     "items": [
-      "Sunfire Cape",
-      "Ionic Spark",
-      "Protector's Vow"
+      "Spear of Shojin",
+      "Jeweled Gauntlet",
+      "Striker's Flail"
     ],
     "augments": [
-      "Boxing Lessons",
-      "Gilded Steel",
-      "Bodyguard Training",
-      "Seraphim's Staff",
+      "Deadlier Caps",
+      "Prismatic Ticket",
+      "Pandora's Bench",
+      "Chalice of Power",
       "Staffsmith",
-      "Armed and Generous",
-      "Ascension",
-      "Hold the Line"
+      "NO SCOUT NO PIVOT"
     ],
     "augmentTypes": [
       "ITEMS",
@@ -6537,297 +7101,27 @@
     ],
     "alt": [
       {
-        "name": "Kayle",
+        "name": "Seraphine",
         "stars": null,
         "items": [
-          "Statikk Shiv"
+          "K/DA Emblem"
         ]
       }
     ],
-    "tips": "Composition is flexible as long as you get to the upgraded Juggernaut frontline. If you have AP items but no Rageblade, can consider pivoting to Arcanists (Mel + Vlad). Juggernaut emblem is best on a carry.",
+    "tips": "End game transfer Neeko items onto Evelynn 3. Seraphine is optional carry but she can accelerate your econ heavily. Akali can take leftover items / utility.",
     "tipsVi": null,
     "stages": [
       {
         "stage": "Stage 2",
-        "text": "Open with a strong AP opener, preferably around Juggernauts. Slam generic AP items and Tank items for a win streak."
+        "text": "Roll 4 times before Stage 2 carousel to unlock Seraphine and field her. Slam items on Neeko and Lillia for win streak. Don't spend any gold into EXP."
       },
       {
         "stage": "Stage 3",
-        "text": "Ideally start holding more Juggernauts to pair with the either Pentakill or Beach Pop opener. If ahead, unlock level to 7 early to unlock Kayle and Zac."
+        "text": "Slow roll above 50g on level 5 for your K/DA units and Seraphine. Once you finish 1 cost 3*, level to 6 and roll for the 2 costs."
       },
       {
         "stage": "Stage 4",
-        "text": "Level and roll for 6 Juggernauts + Kayle and a duo-carry. You can push 9 when you hit upgraded item holders. Leftover AD items on Vi."
-      }
-    ],
-    "cover": null
-  },
-  {
-    "slug": "heartsteel-true-damage-senna-reroll",
-    "title": "Heartsteel True Damage Senna Reroll",
-    "titleVi": null,
-    "tier": "D",
-    "situational": false,
-    "rescued": null,
-    "style": "Reroll",
-    "difficulty": 3,
-    "trend": null,
-    "playstyle": "Reroll · Senna carry",
-    "playstyleVi": null,
-    "stats": {
-      "avg": 5.25,
-      "games": 32,
-      "level": 7.5
-    },
-    "statsSource": "datatft",
-    "units": [
-      {
-        "name": "Kennen",
-        "row": 2,
-        "col": 3,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Sett",
-        "row": 2,
-        "col": 2,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Ezreal",
-        "row": 3,
-        "col": 4,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Lucian",
-        "row": 3,
-        "col": 5,
-        "items": [
-          "Last Whisper",
-          "Spear of Shojin",
-          "Infinity Edge"
-        ],
-        "stars": 3
-      },
-      {
-        "name": "Galio",
-        "row": 2,
-        "col": 1,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "K'Sante",
-        "row": 0,
-        "col": 4,
-        "items": [
-          "Crownguard",
-          "Gargoyle Stoneplate",
-          "Warmog's Armor"
-        ],
-        "stars": 3
-      },
-      {
-        "name": "Senna",
-        "row": 3,
-        "col": 6,
-        "items": [
-          "Spear of Shojin",
-          "Infinity Edge",
-          "Deathblade"
-        ],
-        "stars": 3
-      },
-      {
-        "name": "Akali (True Damage)",
-        "row": 2,
-        "col": 6,
-        "items": [
-          "Edge of Night",
-          "Morellonomicon"
-        ],
-        "stars": null
-      }
-    ],
-    "early": [
-      "Kennen",
-      "Lillia",
-      "Qiyana",
-      "Senna"
-    ],
-    "carry": "Senna",
-    "items": [
-      "Spear of Shojin",
-      "Infinity Edge",
-      "Deathblade"
-    ],
-    "augments": [
-      "Heroic Grab Bag",
-      "Swordsmith",
-      "Legion Of Threes",
-      "Focused Fire",
-      "Glass Cannon II",
-      "Carve a Path",
-      "True Damage Crown"
-    ],
-    "augmentTypes": [
-      "ITEMS",
-      "ECON",
-      "EMBLEM"
-    ],
-    "alt": [],
-    "tips": "Can also tank Ekko + Braum instead of Ksante + Kennen. If you can't get Akali, look for Yasuo + Yone instead.",
-    "tipsVi": null,
-    "stages": [
-      {
-        "stage": "Stage 2",
-        "text": "Get 3 True Damage online ASAP. It's better to A-side win streak but you can also play for B-side lose streak if you have no slams / upgrades."
-      },
-      {
-        "stage": "Stage 3",
-        "text": "If A-Side, maintain win streak and play standard. If you are lose streaking heavily, level to 7 at 3-5 and roll for upgrades. Then cash out and flip to A-side."
-      },
-      {
-        "stage": "Stage 4",
-        "text": "Aim to have Senna 2 with upgraded tank 2* latest by 4-1. Cash out ASAP, everyone wants to be strong now. You can chase more 3* or level for 5 costs."
-      }
-    ],
-    "cover": null
-  },
-  {
-    "slug": "true-damage-akali-yasuo",
-    "title": "True Damage Akali Yasuo",
-    "titleVi": null,
-    "tier": "D",
-    "situational": false,
-    "rescued": null,
-    "style": "Fast 8",
-    "difficulty": 3,
-    "trend": null,
-    "playstyle": "Fast 8 · Akali (True Damage) carry",
-    "playstyleVi": null,
-    "stats": {
-      "avg": 4.7306,
-      "games": 553,
-      "level": 8.78
-    },
-    "statsSource": "datatft",
-    "units": [
-      {
-        "name": "Kennen",
-        "row": 0,
-        "col": 6,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Qiyana",
-        "row": 1,
-        "col": 6,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Ekko",
-        "row": 0,
-        "col": 5,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Yone",
-        "row": 0,
-        "col": 2,
-        "items": [
-          "Thief's Gloves"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Yasuo",
-        "row": 0,
-        "col": 0,
-        "items": [
-          "Infinity Edge",
-          "Sterak's Gage",
-          "Bloodthirster"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Yorick",
-        "row": 0,
-        "col": 1,
-        "items": [
-          "Evenshroud",
-          "Protector's Vow",
-          "Spirit Visage"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Akali (True Damage)",
-        "row": 0,
-        "col": 4,
-        "items": [
-          "Jeweled Gauntlet",
-          "Hand Of Justice"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Pyke",
-        "row": 0,
-        "col": 3,
-        "items": [
-          "Edge of Night",
-          "Hand Of Justice"
-        ],
-        "stars": null
-      }
-    ],
-    "early": [
-      "Kennen",
-      "Ekko",
-      "Qiyana",
-      "Lillia"
-    ],
-    "carry": "Akali (True Damage)",
-    "items": [
-      "Jeweled Gauntlet",
-      "Hand Of Justice"
-    ],
-    "augments": [
-      "Boxing Lessons",
-      "Upward Mobility",
-      "Hard Bargain",
-      "Zeke's Herald",
-      "Fighter Flight II"
-    ],
-    "augmentTypes": [
-      "ITEMS",
-      "ECON",
-      "EMBLEM"
-    ],
-    "alt": [],
-    "tips": "Ideally aim for 500+ Cashout, but try to avoid being at true 1 life when doing so. True Damage emblem helps you get to 5 TD early without leveling for Yasuo.",
-    "tipsVi": null,
-    "stages": [
-      {
-        "stage": "Stage 2",
-        "text": "Ideally play win streak True Damage and flip to B-side lose streak when the lobby spikes. But you can also start lose streak if needed."
-      },
-      {
-        "stage": "Stage 3",
-        "text": "If you're win streaking, you can level to 7 early to get Yasuo for 5 True Damage. When you start falling off, swich to B-side lose streak."
-      },
-      {
-        "stage": "Stage 4",
-        "text": "Cash out a big True Damage reward (400+) and finish your 3*. Push levels for more frontline / Renegades. Akali caps your board."
+        "text": "Finish your 4th 3* and start leveling for more frontline. Rush for 15 K/DA and frontline units. Akali 2 with items cap your board."
       }
     ],
     "cover": null
