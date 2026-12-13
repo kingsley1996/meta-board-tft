@@ -8,6 +8,7 @@ import { tierRank, type Tier } from '@/lib/tiers';
 import type { Lang } from '@/lib/i18n';
 import { messages } from '@/lib/messages';
 import { compVariants, variantRows } from '@/lib/variants';
+import { teamCode } from '@/lib/team-code';
 import { CoverBadge, costOf, tierColor, TierChip, TierTabs, UnitHex } from './ui';
 import { CompPanel } from './comp-panel';
 
@@ -514,8 +515,10 @@ function DetailToolbar({
   const closeLabel = messages[lang].explorer.close;
   const tabs = pbe ? [] : compVariants(comps, comp.slug);
   const [copied, setCopied] = useState(false);
+  const code = teamCode(comp.units);
   const copy = () => {
-    void navigator.clipboard?.writeText(window.location.href).then(() => {
+    if (!code) return;
+    void navigator.clipboard?.writeText(code).then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 1600);
     });
@@ -546,22 +549,24 @@ function DetailToolbar({
           );
         })}
       </nav>
-      <button
-        type="button"
-        onClick={copy}
-        aria-label={copied ? t.linkCopied : t.copyLink}
-        title={t.copyLink}
-        className="smooth flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line bg-util text-fog hover:border-brand"
-      >
-        {copied ? (
-          <span aria-hidden className="text-sm font-bold text-brand">{'\u2713'}</span>
-        ) : (
-          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden>
-            <rect x="9" y="9" width="11" height="11" rx="2" />
-            <path d="M5 15V5a2 2 0 0 1 2-2h10" />
-          </svg>
-        )}
-      </button>
+      {code ? (
+        <button
+          type="button"
+          onClick={copy}
+          aria-label={copied ? t.teamCodeCopied : t.teamCode}
+          title={`${t.teamCode} — ${t.teamCodeHint}`}
+          className="smooth flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line bg-util text-fog hover:border-brand"
+        >
+          {copied ? (
+            <span aria-hidden className="text-sm font-bold text-brand">{'\u2713'}</span>
+          ) : (
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden>
+              <rect x="9" y="9" width="11" height="11" rx="2" />
+              <path d="M5 15V5a2 2 0 0 1 2-2h10" />
+            </svg>
+          )}
+        </button>
+      ) : null}
       <button
         type="button"
         onClick={onClose}
