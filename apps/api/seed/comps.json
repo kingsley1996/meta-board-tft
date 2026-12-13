@@ -154,7 +154,7 @@
     "style": "Fast 8",
     "difficulty": 2,
     "trend": "up",
-    "playstyle": "Fast 8 · Alistar carry",
+    "playstyle": "Fast 8 · Aurora carry",
     "playstyleVi": null,
     "stats": {
       "avg": 4.0801,
@@ -254,10 +254,11 @@
       "Renekton",
       "Swain"
     ],
-    "carry": "Alistar",
+    "carry": "Aurora",
     "items": [
-      "Protector's Vow",
-      "Spirit Visage"
+      "Jeweled Gauntlet",
+      "Striker's Flail",
+      "Spear of Shojin"
     ],
     "augments": [
       "Promised Protection",
@@ -2121,7 +2122,7 @@
     "style": "Reroll",
     "difficulty": 1,
     "trend": "up",
-    "playstyle": "Reroll · Jax carry",
+    "playstyle": "Reroll · Renata Glasc carry",
     "playstyleVi": null,
     "stats": {
       "avg": 3.9391,
@@ -2223,11 +2224,11 @@
       "Kennen",
       "Seraphine"
     ],
-    "carry": "Jax",
+    "carry": "Renata Glasc",
     "items": [
-      "Titan's Resolve",
-      "Bloodthirster",
-      "Spear of Shojin"
+      "Archangel's Staff",
+      "Hextech Gunblade",
+      "Blue Buff"
     ],
     "augments": [
       "Expedition",
@@ -3719,7 +3720,7 @@
     "style": "Reroll",
     "difficulty": 2,
     "trend": "down",
-    "playstyle": "Reroll · Amumu carry",
+    "playstyle": "Reroll · Viego carry",
     "playstyleVi": null,
     "stats": {
       "avg": 4.2787,
@@ -3811,11 +3812,11 @@
       "Viego",
       "Amumu"
     ],
-    "carry": "Amumu",
+    "carry": "Viego",
     "items": [
-      "Gargoyle Stoneplate",
-      "Crownguard",
-      "Warmog's Armor"
+      "Edge of Night",
+      "Infinity Edge",
+      "Hand Of Justice"
     ],
     "augments": [
       "Focused Fire",
@@ -4012,7 +4013,7 @@
     "style": "Reroll",
     "difficulty": 1,
     "trend": "up",
-    "playstyle": "Reroll · Karthus carry",
+    "playstyle": "Reroll · Olaf carry",
     "playstyleVi": null,
     "stats": {
       "avg": 4.83,
@@ -4108,11 +4109,11 @@
       "Karthus",
       "Seraphine"
     ],
-    "carry": "Karthus",
+    "carry": "Olaf",
     "items": [
-      "Luden's Tempest",
-      "Jeweled Gauntlet",
-      "Blue Buff"
+      "Guinsoo's Rageblade",
+      "Kraken's Fury",
+      "Infinity Edge"
     ],
     "augments": [
       "Missed Connections",
@@ -4944,7 +4945,7 @@
     "style": "Fast 8",
     "difficulty": 1,
     "trend": "down",
-    "playstyle": "Fast 8 · Sett carry",
+    "playstyle": "Fast 8 · Yone carry",
     "playstyleVi": null,
     "stats": {
       "avg": 4.4331,
@@ -5051,11 +5052,11 @@
       "Ezreal",
       "K'Sante"
     ],
-    "carry": "Sett",
+    "carry": "Yone",
     "items": [
-      "Silvermere Dawn",
-      "Blue Buff",
-      "Infinity Edge"
+      "Infinity Edge",
+      "Hand Of Justice",
+      "Edge of Night"
     ],
     "augments": [
       "Heartsteel Circlet",
