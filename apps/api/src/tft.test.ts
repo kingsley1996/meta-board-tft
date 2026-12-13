@@ -29,8 +29,9 @@ test('rows carry the columns the catalog tables insert', async () => {
   }
   for (const item of data.items.slice(0, 20)) {
     assert.ok(Array.isArray(item.composition));
-    // Set-19 emblems ship no upstream art; every other item still has its icon.
-    if (item.icon) assert.match(item.icon, /^\/tft\/(?:set\d+\/)?items\//);
+    // Set-19 emblems ship no upstream art and reuse their trait's icon; the
+    // database snapshot drops the item category, so both prefixes are allowed.
+    if (item.icon) assert.match(item.icon, /^\/tft\/(?:set\d+\/)?(?:items|traits)\//);
   }
   for (const augment of data.augments.slice(0, 20)) {
     assert.ok(augment.rarity === null || [1, 2, 3].includes(augment.rarity));

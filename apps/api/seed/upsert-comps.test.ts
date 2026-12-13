@@ -166,19 +166,23 @@ test('syncComps with disposable PostgreSQL', { skip: !hasPostgres && !process.en
   await t.test('detects and writes a cover-only change from extras', async (t) => {
     const source = fixture();
     await writeComp(source);
+    // A seed entry with no `cover` key defers to the hand-mapped extras; a
+    // `cover: null` in the seed would instead mean "clear the badge".
+    const { cover: _cover, ...seedless } = source;
     mockCover(t, 'Infinity Edge');
-    await assert.rejects(syncComps([source], { check: true }), /1 comps do not match the snapshot/);
-    assert.deepEqual(await syncComps([source]), { inserted: 0, rewritten: 1, unchanged: 0 });
+    await assert.rejects(syncComps([seedless], { check: true }), /1 comps do not match the snapshot/);
+    assert.deepEqual(await syncComps([seedless]), { inserted: 0, rewritten: 1, unchanged: 0 });
     assert.deepEqual((await database.query('SELECT cover FROM comps WHERE slug = $1', [source.slug])).rows[0].cover,
       { kind: 'item', name: 'Infinity Edge' });
     readsOnly(t);
-    assert.deepEqual(await syncComps([source], { check: true }), { inserted: 0, rewritten: 0, unchanged: 1 });
+    assert.deepEqual(await syncComps([seedless], { check: true }), { inserted: 0, rewritten: 0, unchanged: 1 });
   });
 
   await t.test('rejects an unknown extras cover before writing', async (t) => {
+    const { cover: _cover, ...seedless } = fixture();
     mockCover(t, 'Unknown item');
     readsOnly(t);
-    await assert.rejects(syncComps([fixture()]), /1 invalid comps; nothing written/);
+    await assert.rejects(syncComps([seedless]), /1 invalid comps; nothing written/);
   });
 
   for (const [mode, options] of [
@@ -210,7 +214,7 @@ test('syncComps with disposable PostgreSQL', { skip: !hasPostgres && !process.en
     const existing = fixture('sync-test-existing');
     const matching = fixture('sync-test-matching');
     await writeComp(existing);
-    await writeComp(matching);
+    await writeComp({ ...matching, rank: 2 });
     const before = await snapshot();
     readsOnly(t);
     assert.deepEqual(await syncComps([
@@ -238,7 +242,7 @@ test('syncComps with disposable PostgreSQL', { skip: !hasPostgres && !process.en
 
   await t.test('check accepts matching rows despite unrelated comps, counters and stage translations', async (t) => {
     const source = fixture();
-    await writeComp(source);
+    await writeComp({ ...source, rank: 0 });
     await writeComp(fixture('sync-test-outside'));
     await database.query('UPDATE comps SET votes = 17, views = 99');
     await database.query("UPDATE comp_stages SET text_vi = 'Editor translation'");
@@ -252,11 +256,13 @@ test('syncComps with disposable PostgreSQL', { skip: !hasPostgres && !process.en
     const existing = fixture('sync-test-existing');
     const matching = fixture('sync-test-matching');
     const outside = fixture('sync-test-outside');
-    for (const comp of [existing, matching, outside]) await writeComp(comp);
-    await database.query(`UPDATE comps SET votes = 17, views = 99, cover = '{"kind":"item","name":"Infinity Edge"}'`);
+    await writeComp(existing);
+    await writeComp({ ...matching, rank: 2 });
+    await writeComp(outside);
+    await database.query('UPDATE comps SET votes = 17, views = 99');
     const untouched = await snapshot(outside.slug);
     const alreadyMatching = await snapshot(matching.slug);
-    const preserved = (await database.query('SELECT votes, views, cover, created_at FROM comps WHERE slug = $1', [existing.slug])).rows[0];
+    const preserved = (await database.query('SELECT votes, views, created_at FROM comps WHERE slug = $1', [existing.slug])).rows[0];
     const changed = {
       ...existing,
       title: 'Updated snapshot',
@@ -268,9 +274,9 @@ test('syncComps with disposable PostgreSQL', { skip: !hasPostgres && !process.en
     assert.deepEqual(await syncComps(source), { inserted: 1, rewritten: 1, unchanged: 1 });
     assert.deepEqual(await snapshot(outside.slug), untouched);
     assert.deepEqual(await snapshot(matching.slug), alreadyMatching);
-    assert.deepEqual((await database.query('SELECT votes, views, cover, created_at FROM comps WHERE slug = $1', [existing.slug])).rows[0], preserved);
+    assert.deepEqual((await database.query('SELECT votes, views, created_at FROM comps WHERE slug = $1', [existing.slug])).rows[0], preserved);
     assert.deepEqual((await database.query('SELECT text, text_vi FROM comp_stages WHERE comp_slug = $1', [existing.slug])).rows, [
-      { text: 'Updated stage.', text_vi: 'Keep this translation.' },
+      { text: 'Updated stage.', text_vi: 'Do not replace the stored translation.' },
     ]);
     assert.deepEqual((await database.query('SELECT votes, views FROM comps WHERE slug = $1', [fixture().slug])).rows, [
       { votes: 0, views: 0 },

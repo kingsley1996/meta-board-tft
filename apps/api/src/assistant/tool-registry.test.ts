@@ -106,9 +106,9 @@ test('returns exact game mechanics tables with source metadata', async () => {
 });
 
 test('returns focused loot-table pages and supports a second query for table details', async () => {
-  // Small mechanic pages (the nine Coven cashout tables) inline every table so
-  // the model gets reward details in one call instead of stopping at a listing.
-  const page = await executeAssistantTool('get_game_mechanics', { table: 'loot_tables', slug: 'coven' }, 'en');
+  // Small mechanic pages (8-Bit's two tables) inline every table so the model
+  // gets the details in one call instead of stopping at a listing.
+  const page = await executeAssistantTool('get_game_mechanics', { table: 'loot_tables', slug: '8-bit' }, 'en');
   const pagePayload = page.payload as {
     tables: { title: string; facts: { label: string; value: string }[] }[];
     tableCount: number;
@@ -116,7 +116,7 @@ test('returns focused loot-table pages and supports a second query for table det
   };
   assert.ok(pagePayload.tables.length > 0);
   assert.equal(pagePayload.tableCount, pagePayload.tables.length);
-  assert.equal(pagePayload.source.url, '/en/tables/coven');
+  assert.equal(pagePayload.source.url, '/en/tables/8-bit');
 
   // Large pages still return an index to keep the payload bounded.
   const bigPage = await executeAssistantTool('get_game_mechanics', { table: 'loot_tables', slug: 'stage-loot-orbs' }, 'en');
