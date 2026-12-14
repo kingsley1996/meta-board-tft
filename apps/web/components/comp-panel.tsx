@@ -332,7 +332,7 @@ export function CompPanel({
             plate and item row all read it. 56px is the ceiling: past it the
             strip stops reading as a row of carries and turns into portraits. */}
         <Panel section="team-strip" pv="board" className="px-4 py-3 lg:py-4">
-          <div className="flex flex-wrap items-center justify-center gap-3 [--hex-w:48px] lg:gap-4 lg:[--hex-w:56px]">
+          <div className="flex flex-wrap items-center justify-center gap-2 [--hex-w:48px] lg:gap-2.5 lg:[--hex-w:56px]">
             {/* Summons (Infernal Idol, Maracas, Ukelele) arrive at cost 0 and
                 hold a board hex; they belong on the positioning board, not in
                 the row of champions. */}
@@ -359,7 +359,7 @@ export function CompPanel({
         <div className="grid gap-4 md:grid-cols-2">
           <Panel pv="early" className="p-4">
             <p className="mb-3 text-center text-xs font-semibold uppercase tracking-wide text-fog">{t.earlyUnits}</p>
-            <div className="flex flex-wrap items-center justify-center gap-2 [--hex-w:40px] lg:gap-3 lg:[--hex-w:48px]">
+            <div className="flex flex-wrap items-center justify-center gap-1.5 [--hex-w:40px] lg:gap-2 lg:[--hex-w:48px]">
               {comp.early.map((unit) => (
                 <UnitSlot key={unit.name} href={championHref(unit.name)} label={unit.name} className="smooth relative block aspect-[1/1.1547] w-[var(--hex-w)] shrink-0">
                   <UnitHex name={unit.name} cost={unit.cost} icon={unit.icon} fill tip={true} locked={unit.locked} unlockLabel={unit.unlockLabel} />
