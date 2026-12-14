@@ -154,6 +154,8 @@ export function CompPanel({
   // Prerender runs against whichever API is live, and Render boots on its own
   // clock after a push — a payload without `flex` is a real window (18.5c build died).
   const flex = comp.flex ?? [];
+  // A payload from an API that predates the field is a window, not a crash.
+  const levelNine = comp.levelNine ?? [];
   const showAugments = !pbe || comp.augments.length > 0;
   const showAugmentTypes = !pbe || comp.augmentTypes.length > 0;
   const economy = economyForComp({ style: comp.style, carry: comp.carry, units: comp.units });
@@ -336,6 +338,19 @@ export function CompPanel({
                 <UnitTile unit={unit} context={unitTipContext(comp, unit)} interactive={true} />
               </UnitSlot>
             ))}
+            {/* TFT Academy's Lv 9 row: a `+` after the board, then the units the
+                comp adds on the way to 9, each wearing the level as a badge. */}
+            {levelNine.length ? (
+              <>
+                <span aria-hidden="true" className="px-0.5 text-2xl font-light leading-none text-fog">+</span>
+                {levelNine.map((unit) => (
+                  <UnitSlot key={unit.name} href={championHref(unit.name)} label={`${unit.name} · ${t.levelNine}`} className="smooth relative block aspect-[1/1.1547] w-[var(--hex-w)] shrink-0">
+                    <UnitTile unit={unit} context={altTipContext(comp, unit)} interactive={true} />
+                    <span aria-hidden="true" className="absolute -right-1.5 -top-1.5 z-30 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 text-[10px] font-bold leading-none text-on-brand">9</span>
+                  </UnitSlot>
+                ))}
+              </>
+            ) : null}
           </div>
         </Panel>
         <div className="grid gap-4 md:grid-cols-2">

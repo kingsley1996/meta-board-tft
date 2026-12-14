@@ -37,6 +37,7 @@ function fixture(slug = 'sync-test-snapshot'): CompInput & Record<string, unknow
     tipsVi: null,
     stages: [{ stage: 'Stage 2', text: 'Play the strongest board.', textVi: 'Keep this translation.' }],
     alt: [{ name: 'Ashe', stars: 3, items: ['Infinity Edge'] }],
+    levelNine: [],
     augmentTypes: ['ECON', 'COMBAT'],
     matchups: [],
   };

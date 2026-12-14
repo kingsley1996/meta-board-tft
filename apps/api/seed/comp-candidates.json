@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T12:31:22.590Z",
+  "generatedAt": "2026-12-14T06:13:06.500Z",
   "set": 19,
   "patch": "19.1",
   "sources": [
@@ -154,6 +154,23 @@
         "COMBAT"
       ],
       "alt": [],
+      "levelNine": [
+        {
+          "name": "Elise",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Syndra",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Pyke",
+          "stars": null,
+          "items": []
+        }
+      ],
       "tips": "End game, if you have Taliyah 2 swap items with Aurora. If you highroll a 5 cost, it may be worth holding to unlock Taliyah (can do on PvE round).",
       "tipsVi": null,
       "stages": [
@@ -335,6 +352,28 @@
           ]
         }
       ],
+      "levelNine": [
+        {
+          "name": "Braum",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Kayle",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Locke",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Qiyana",
+          "stars": null,
+          "items": []
+        }
+      ],
       "tips": "BIS Graves is somewhat fake so just slam relevant AD Fighter items for win streak. Leftover AD on Pyke. Leftover AP on Aurora. Econ augment is helpful to reach Pyke unlock condition.",
       "tipsVi": null,
       "stages": [
@@ -497,6 +536,31 @@
         "COMBAT"
       ],
       "alt": [],
+      "levelNine": [
+        {
+          "name": "Janna",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Lee Sin",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Jhin",
+          "stars": null,
+          "items": [
+            "Infinity Edge",
+            "Deathblade"
+          ]
+        },
+        {
+          "name": "Thresh",
+          "stars": null,
+          "items": []
+        }
+      ],
       "tips": "4 Gu Feng is not important but they can flex onto the board as needed. If you get extra swords and can unlock Thresh, play towards Classical package > Illbeats.",
       "tipsVi": null,
       "stages": [
@@ -653,6 +717,23 @@
         "COMBAT"
       ],
       "alt": [],
+      "levelNine": [
+        {
+          "name": "Alistar",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Thresh",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Vi",
+          "stars": null,
+          "items": []
+        }
+      ],
       "tips": "Core of the comp is Mel + Rell + Vlad. Every other unit is a flex slot. Managers are the most common cap option but you can also play more Frontman, Classical, Choreographers, or even push for Sona if you can get to 10.",
       "tipsVi": null,
       "stages": [
@@ -796,6 +877,7 @@
       "augments": [],
       "augmentTypes": [],
       "alt": [],
+      "levelNine": [],
       "tips": "",
       "tipsVi": null,
       "stages": [],
@@ -904,6 +986,7 @@
       "augments": [],
       "augmentTypes": [],
       "alt": [],
+      "levelNine": [],
       "tips": "A 4-cost comp combining Jazz and Vayne . Since your main carry Vayne is an unlock unit, you are guaranteed to hit at least one copy. You can transfer items directly from Gnar to Vayne , so no difficult transitions are needed. At level 9, swap Smeech and Lucian and slot in Twisted Fate to complete the comp. When you have Guinsoo's Rageblade When playing around Gnar",
       "tipsVi": null,
       "stages": [],
@@ -1064,6 +1147,23 @@
           ]
         }
       ],
+      "levelNine": [
+        {
+          "name": "Shyvana",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Yone",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Aphelios",
+          "stars": null,
+          "items": []
+        }
+      ],
       "tips": "Prioritize Kayn > Tank > Katarina items. Kayn gets a strong MAGIC damage buff with his Heartsteel Bias so Shred is not bad in this comp. Elise 3 is optional - if you can't hit easily / have items, replace with Shyvana later.",
       "tipsVi": null,
       "stages": [
@@ -1213,6 +1313,7 @@
         "ECON"
       ],
       "alt": [],
+      "levelNine": [],
       "tips": "Play from early Kai'Sa, Draven, or Braum with Trickshot and good components. Roll until you hit 3-star carry and tank. Can go to 0g. Only greed gold if you are above ~60 HP. If you hit, you can level to 8. Otherwise stay 7. Holds true for every round for the rest of the game. Can play K'Sante over Lillia once you 3-star Kai'Sa and 2-star Leona + Gragas. Otherwise keep Lillia. Can slam Red Buff on Kai'Sa if you are unable to find Twisted Fate, but prioritize other good bow items first. The reason Draven is not in the corner is so you can buff him with Twisted Fate instead of Kai'Sa. Corner Draven if you don't have Twisted Fate yet. For Illbeats Mix, HP is more valuable than AD since this comp",
       "tipsVi": null,
       "stages": [
@@ -1357,6 +1458,23 @@
         "COMBAT"
       ],
       "alt": [],
+      "levelNine": [
+        {
+          "name": "Vi",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Zeri",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Rell",
+          "stars": null,
+          "items": []
+        }
+      ],
       "tips": "Do NOT equip Bard's horn because he will do no damage with his ability. If very rich with resources, you can also go for other 3 cost 3* tanks. If you have extra flex spots, go for more Swiftstrikers or add in 5 costs.",
       "tipsVi": null,
       "stages": [

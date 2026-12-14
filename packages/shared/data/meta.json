@@ -153,7 +153,28 @@
           "text": "Fast 8 and look for Kayle 2 with upgraded frontline. Once stable enough, start saving and pushing 9 to get to Smeech."
         }
       ],
-      "cover": null
+      "cover": null,
+      "levelNine": [
+        {
+          "name": "Rell",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Rakan",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Smeech",
+          "stars": null,
+          "items": [
+            "Sterak's Gage",
+            "Bloodthirster",
+            "Titan's Resolve"
+          ]
+        }
+      ]
     },
     {
       "slug": "locke-aurora",
@@ -317,7 +338,24 @@
           "text": "Unlock Pyke as the main priority before your Level 8 roll down. You should be stable on upgraded tank + Locke 2 + Aurora 2. Then go 9 for 5 costs."
         }
       ],
-      "cover": null
+      "cover": null,
+      "levelNine": [
+        {
+          "name": "Elise",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Shyvana",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Rell",
+          "stars": null,
+          "items": []
+        }
+      ]
     },
     {
       "slug": "swifstriker-graves",
@@ -482,7 +520,14 @@
       "cover": {
         "kind": "item",
         "name": "Swiftstriker Emblem"
-      }
+      },
+      "levelNine": [
+        {
+          "name": "Zeri",
+          "stars": null,
+          "items": []
+        }
+      ]
     },
     {
       "slug": "edm-zeri-vi-jazz",
@@ -640,7 +685,29 @@
           "text": "If healthy, you can sac Stage 4 and push level 9 by 5-1 / 5-2. Aim for around 70+ gold for the rolldown. Look for 9 traits to unlock Smeech."
         }
       ],
-      "cover": null
+      "cover": null,
+      "levelNine": [
+        {
+          "name": "Gragas",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Alistar",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Rakan",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Rell",
+          "stars": null,
+          "items": []
+        }
+      ]
     },
     {
       "slug": "k-da-ahri-alune",
@@ -783,7 +850,29 @@
           "text": "Level to 8 and roll for Ahri 2, A 2 star frontliner, and Alune 2. Once stable, push 9 for Mundo. Late game drop viego for Nidalee/Rakan."
         }
       ],
-      "cover": null
+      "cover": null,
+      "levelNine": [
+        {
+          "name": "Aphelios",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Dr. Mundo",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Nidalee",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Rakan",
+          "stars": null,
+          "items": []
+        }
+      ]
     },
     {
       "slug": "classical-jazz-jhin",
@@ -929,7 +1018,19 @@
           "text": "Level to 8 at 4-1/4-2 with Thresh unlocked. Position to unlock Vladimir. Look for Jhin 2, Thresh 2, and Mel then go 9 for Smeech / 5 costs."
         }
       ],
-      "cover": null
+      "cover": null,
+      "levelNine": [
+        {
+          "name": "Rell",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Smeech",
+          "stars": null,
+          "items": []
+        }
+      ]
     },
     {
       "slug": "jazz-jinx-yuumi-mel",
@@ -1079,7 +1180,24 @@
           "text": "Level and roll for Jinx 2 and upgraded frontline. Play around whoever you upgrade first between Yuumi / Mel. Once stable, go 9 for 5 costs."
         }
       ],
-      "cover": null
+      "cover": null,
+      "levelNine": [
+        {
+          "name": "Alistar",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Thresh",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Vi",
+          "stars": null,
+          "items": []
+        }
+      ]
     },
     {
       "slug": "hyperpop-ziggs-reroll",
@@ -1208,7 +1326,24 @@
           "text": "Finish your 4th 3* and start leveling for more frontline. Level up for Choreographer or Arcanist. Teemo 2 with items caps your board."
         }
       ],
-      "cover": null
+      "cover": null,
+      "levelNine": [
+        {
+          "name": "Garen",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Alistar",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Vladimir",
+          "stars": null,
+          "items": []
+        }
+      ]
     },
     {
       "slug": "trickshot-draven-viego-reroll",
@@ -1360,7 +1495,19 @@
           "text": "Aim to have Viego 2 and Draven 2 with upgraded frontline tank 2* by 4-1. Then econ up and slow roll for 3*. Once you finish, push levels for 4 Trickshot and Choreographer."
         }
       ],
-      "cover": null
+      "cover": null,
+      "levelNine": [
+        {
+          "name": "Ahri",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Garen",
+          "stars": null,
+          "items": []
+        }
+      ]
     },
     {
       "slug": "collab-sona",
@@ -1516,7 +1663,14 @@
           "text": "Begin to sac rounds and prepare for a fast 9. You likely will need to roll some on 9 first to stabilze before going to 10."
         }
       ],
-      "cover": null
+      "cover": null,
+      "levelNine": [
+        {
+          "name": "Nidalee",
+          "stars": null,
+          "items": []
+        }
+      ]
     },
     {
       "slug": "prodigy-malzahar-reroll",
@@ -1659,7 +1813,23 @@
           "text": "Aim to have Malazahar 2 and upgraded frontline tank 2* by 4-1. Then econ up and slow roll for 3*. Once you finish, push levels for Managers or Baron Nashor."
         }
       ],
-      "cover": null
+      "cover": null,
+      "levelNine": [
+        {
+          "name": "Baron Nashor",
+          "stars": null,
+          "items": [
+            "Infinity Edge",
+            "Sterak's Gage",
+            "Bloodthirster"
+          ]
+        },
+        {
+          "name": "Yuumi",
+          "stars": null,
+          "items": []
+        }
+      ]
     },
     {
       "slug": "pentakill-kayle-yorick-mordekaiser",
@@ -1816,7 +1986,24 @@
       "cover": {
         "kind": "item",
         "name": "Pentakill Emblem"
-      }
+      },
+      "levelNine": [
+        {
+          "name": "Zeri",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Garen",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Rakan",
+          "stars": null,
+          "items": []
+        }
+      ]
     },
     {
       "slug": "renegade-qiyana-reroll",
@@ -1963,7 +2150,19 @@
           "text": "Cash out a big True Damage reward (400+) and finish your 3*. Push levels for more frontline / Renegades. Akali caps your board."
         }
       ],
-      "cover": null
+      "cover": null,
+      "levelNine": [
+        {
+          "name": "Akali (True Damage)",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Pyke",
+          "stars": null,
+          "items": []
+        }
+      ]
     },
     {
       "slug": "bodyguard-jax-edm-reroll",
@@ -2121,7 +2320,17 @@
           "text": "If Lillia or Kennen 3 is too hard to get, abandon Seraphine's 4th 3* and get to 6 Bodyguard ASAP. Look for Vi for 2 EDM. Cap with Zeri."
         }
       ],
-      "cover": null
+      "cover": null,
+      "levelNine": [
+        {
+          "name": "Zeri",
+          "stars": null,
+          "items": [
+            "Infinity Edge",
+            "Spear of Shojin"
+          ]
+        }
+      ]
     },
     {
       "slug": "bodyguard-renata-glasc-reroll",
@@ -2292,7 +2501,14 @@
       "cover": {
         "kind": "item",
         "name": "Bodyguard Emblem"
-      }
+      },
+      "levelNine": [
+        {
+          "name": "Zeri",
+          "stars": null,
+          "items": []
+        }
+      ]
     },
     {
       "slug": "lulu-ashe-reroll",
@@ -2442,7 +2658,19 @@
           "text": "Finish your 3* then push levels for more frontline / Beachpop. Leftover carry items on Taliyah."
         }
       ],
-      "cover": null
+      "cover": null,
+      "levelNine": [
+        {
+          "name": "Braum",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Yorick",
+          "stars": null,
+          "items": []
+        }
+      ]
     },
     {
       "slug": "beach-pop-illbeats-encore-graves",
@@ -2609,7 +2837,19 @@
       "cover": {
         "kind": "item",
         "name": "Beach Pop Emblem"
-      }
+      },
+      "levelNine": [
+        {
+          "name": "Lucian",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Galio",
+          "stars": null,
+          "items": []
+        }
+      ]
     },
     {
       "slug": "k-da-ahri-akali-kai-sa",
@@ -2760,177 +3000,19 @@
       "cover": {
         "kind": "item",
         "name": "K/DA Emblem"
-      }
-    },
-    {
-      "slug": "he-s-electric-kennen-reroll",
-      "title": "He's Electric Kennen Reroll",
-      "titleVi": null,
-      "tier": "B",
-      "situational": true,
-      "rescued": false,
-      "style": "Reroll",
-      "difficulty": 1,
-      "trend": "down",
-      "playstyle": "Reroll · Kennen carry",
-      "playstyleVi": null,
-      "stats": {
-        "avg": 3.9391,
-        "games": 87204,
-        "level": 7.83
       },
-      "statsSource": "datatft",
-      "units": [
+      "levelNine": [
         {
-          "name": "Lillia",
-          "row": 2,
-          "col": 5,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Kennen",
-          "row": 0,
-          "col": 0,
-          "items": [
-            "Jeweled Gauntlet",
-            "Hand Of Justice",
-            "Striker's Flail"
-          ],
-          "stars": 3
-        },
-        {
-          "name": "Jax",
-          "row": 2,
-          "col": 3,
-          "items": [
-            "Dawncore",
-            "Bloodthirster",
-            "Titan's Resolve"
-          ],
-          "stars": null
-        },
-        {
-          "name": "Nasus",
-          "row": 2,
-          "col": 6,
-          "items": [
-            "Crownguard",
-            "Gargoyle Stoneplate",
-            "Spirit Visage"
-          ],
-          "stars": null
-        },
-        {
-          "name": "K'Sante",
-          "row": 3,
-          "col": 6,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Leona",
-          "row": 0,
-          "col": 1,
-          "items": [
-            "Gargoyle Stoneplate",
-            "Protector's Vow",
-            "Warmog's Armor"
-          ],
-          "stars": null
-        },
-        {
-          "name": "Akali (True Damage)",
-          "row": 1,
-          "col": 0,
-          "items": [
-            "Morellonomicon",
-            "Ionic Spark",
-            "Edge of Night"
-          ],
-          "stars": null
-        },
-        {
-          "name": "Ekko",
-          "row": 2,
-          "col": 4,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Garen",
-          "row": 0,
-          "col": 6,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Renata Glasc",
-          "row": 3,
-          "col": 0,
-          "items": [],
-          "stars": null
-        }
-      ],
-      "early": [
-        "Kennen",
-        "Qiyana",
-        "Ekko",
-        "Lillia",
-        "Nasus",
-        "Renata Glasc"
-      ],
-      "carry": "Kennen",
-      "items": [
-        "Jeweled Gauntlet",
-        "Hand Of Justice",
-        "Striker's Flail"
-      ],
-      "augments": [
-        "Missed Connections",
-        "Boxing Lessons",
-        "Cybernetic Uplink",
-        "Cry Me A River",
-        "Spirit Of Redemption",
-        "Pandora's Items II",
-        "Magic Roll"
-      ],
-      "augmentTypes": [
-        "ITEMS",
-        "ECON",
-        "COMBAT"
-      ],
-      "alt": [
-        {
-          "name": "Kennen",
+          "name": "Nidalee",
           "stars": null,
-          "items": [
-            "Dawncore",
-            "Luden's Tempest",
-            "Seeker's Armguard"
-          ]
-        }
-      ],
-      "tips": "Best with True Damage start so you can begin getting extra resources. Position Kennen on same side as enemy carry. If you can't get a big True Damage cash out, look for 60 cashouts for duplicators.",
-      "tipsVi": null,
-      "stages": [
-        {
-          "stage": "Stage 2",
-          "text": "Slam items on Kennen for win streak on A-Side True Damage. Don't spend any gold into EXP. If you need to lose streak, play B-side True Damage instead."
+          "items": []
         },
         {
-          "stage": "Stage 3",
-          "text": "Slow roll above 50g on level 5 for Kennen 3 then push levels. You may want to do a smaller cash out for gold / dupes."
-        },
-        {
-          "stage": "Stage 4",
-          "text": "Rush 6 Bodyguards as your default level 8 board. Akali ideally caps your board. If you get to 9, look for Vi / EDM."
+          "name": "Rakan",
+          "stars": null,
+          "items": []
         }
-      ],
-      "cover": {
-        "kind": "augment",
-        "name": "He's Electric"
-      }
+      ]
     },
     {
       "slug": "axe-crescendo-olaf-reroll",
@@ -3100,7 +3182,24 @@
           "text": "Finish your 4th 3* and start leveling for more frontline. Level up for 6 Juggernauts, Beach Pop, or more Arcanists as needed."
         }
       ],
-      "cover": null
+      "cover": null,
+      "levelNine": [
+        {
+          "name": "Mel",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Vladimir",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Graves",
+          "stars": null,
+          "items": []
+        }
+      ]
     },
     {
       "slug": "renekton-ashe-jax",
@@ -3255,7 +3354,24 @@
           "text": "Finish your 3* then push levels for more frontline. Leftover carry items on Jax. Zeri and Vi cap your board."
         }
       ],
-      "cover": null
+      "cover": null,
+      "levelNine": [
+        {
+          "name": "Braum",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Yorick",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Zeri",
+          "stars": null,
+          "items": []
+        }
+      ]
     },
     {
       "slug": "rock-vayne-locke",
@@ -3414,7 +3530,33 @@
           "text": "Unlock Vayne and Pyke. Roll hard on level 8 to upgrade Vayne and get 7 Rock online. Then go 9 for 5 costs."
         }
       ],
-      "cover": null
+      "cover": null,
+      "levelNine": [
+        {
+          "name": "Gnar",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Shyvana",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Kayle",
+          "stars": null,
+          "items": [
+            "DA_DemonVision19_Emblem"
+          ]
+        },
+        {
+          "name": "Nunu & Willump",
+          "stars": null,
+          "items": [
+            "DA_DemonVision19_Emblem"
+          ]
+        }
+      ]
     },
     {
       "slug": "trickshot-k-da-draven-kai-sa-reroll",
@@ -3572,7 +3714,24 @@
           "text": "Aim to have Kai'Sa 2 and Draven 2 with upgraded frontline tank 2* by 4-1. Then econ up and slow roll for 3*. Once you finish, push levels for 4 Trickshot."
         }
       ],
-      "cover": null
+      "cover": null,
+      "levelNine": [
+        {
+          "name": "Gragas",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Yorick",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Gnar",
+          "stars": null,
+          "items": []
+        }
+      ]
     },
     {
       "slug": "sad-senna",
@@ -3719,7 +3878,211 @@
           "text": "Aim to have Senna 2 with upgraded tank 2* latest by 4-1. Cash out ASAP, everyone wants to be strong now. You can chase more 3* or level for 5 costs."
         }
       ],
-      "cover": null
+      "cover": null,
+      "levelNine": [
+        {
+          "name": "Qiyana",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Miss Fortune",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "K'Sante",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Rell",
+          "stars": null,
+          "items": []
+        }
+      ]
+    },
+    {
+      "slug": "he-s-electric-kennen-reroll",
+      "title": "He's Electric Kennen Reroll",
+      "titleVi": null,
+      "tier": "C",
+      "situational": true,
+      "rescued": false,
+      "style": "Reroll",
+      "difficulty": 1,
+      "trend": "down",
+      "playstyle": "Reroll · Kennen carry",
+      "playstyleVi": null,
+      "stats": {
+        "avg": 3.9391,
+        "games": 87204,
+        "level": 7.83
+      },
+      "statsSource": "datatft",
+      "units": [
+        {
+          "name": "Lillia",
+          "row": 2,
+          "col": 5,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Kennen",
+          "row": 0,
+          "col": 0,
+          "items": [
+            "Jeweled Gauntlet",
+            "Hand Of Justice",
+            "Striker's Flail"
+          ],
+          "stars": 3
+        },
+        {
+          "name": "Jax",
+          "row": 2,
+          "col": 3,
+          "items": [
+            "Dawncore",
+            "Bloodthirster",
+            "Titan's Resolve"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Nasus",
+          "row": 2,
+          "col": 6,
+          "items": [
+            "Sunfire Cape",
+            "Ionic Spark",
+            "Warmog's Armor"
+          ],
+          "stars": null
+        },
+        {
+          "name": "K'Sante",
+          "row": 3,
+          "col": 6,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Leona",
+          "row": 0,
+          "col": 1,
+          "items": [
+            "Gargoyle Stoneplate",
+            "Protector's Vow",
+            "Warmog's Armor"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Akali (True Damage)",
+          "row": 1,
+          "col": 0,
+          "items": [
+            "Morellonomicon",
+            "Ionic Spark",
+            "Edge of Night"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Ekko",
+          "row": 2,
+          "col": 4,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Garen",
+          "row": 0,
+          "col": 6,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Renata Glasc",
+          "row": 3,
+          "col": 0,
+          "items": [],
+          "stars": null
+        }
+      ],
+      "early": [
+        "Kennen",
+        "Qiyana",
+        "Ekko",
+        "Lillia",
+        "Nasus",
+        "Renata Glasc"
+      ],
+      "carry": "Kennen",
+      "items": [
+        "Jeweled Gauntlet",
+        "Hand Of Justice",
+        "Striker's Flail"
+      ],
+      "augments": [
+        "Missed Connections",
+        "Boxing Lessons",
+        "Cybernetic Uplink",
+        "Cry Me A River",
+        "Spirit Of Redemption",
+        "Pandora's Items II",
+        "Magic Roll"
+      ],
+      "augmentTypes": [
+        "ITEMS",
+        "ECON",
+        "COMBAT"
+      ],
+      "alt": [
+        {
+          "name": "Kennen",
+          "stars": null,
+          "items": [
+            "Dawncore",
+            "Luden's Tempest",
+            "Seeker's Armguard"
+          ]
+        }
+      ],
+      "tips": "Best with True Damage start so you can begin getting extra resources. Position Kennen on same side as enemy carry. If you can't get a big True Damage cash out, look for 60 cashouts for duplicators.",
+      "tipsVi": null,
+      "stages": [
+        {
+          "stage": "Stage 2",
+          "text": "Slam items on Kennen for win streak on A-Side True Damage. Don't spend any gold into EXP. If you need to lose streak, play B-side True Damage instead."
+        },
+        {
+          "stage": "Stage 3",
+          "text": "Slow roll above 50g on level 5 for Kennen 3 then push levels. You may want to do a smaller cash out for gold / dupes."
+        },
+        {
+          "stage": "Stage 4",
+          "text": "Rush 6 Bodyguards as your default level 8 board. Akali ideally caps your board. If you get to 9, look for Vi / EDM."
+        }
+      ],
+      "cover": {
+        "kind": "augment",
+        "name": "He's Electric"
+      },
+      "levelNine": [
+        {
+          "name": "Vi",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Yasuo",
+          "stars": null,
+          "items": []
+        }
+      ]
     },
     {
       "slug": "slayer-viego-briar-reroll",
@@ -3871,7 +4234,31 @@
           "text": "Aim to have Viego 2, Briar 2, and Amumu 2* by 4-1. Then econ up and slow roll for 3*."
         }
       ],
-      "cover": null
+      "cover": null,
+      "levelNine": [
+        {
+          "name": "Nidalee",
+          "stars": null,
+          "items": [
+            "DA_Mosher19_Emblem"
+          ]
+        },
+        {
+          "name": "Olaf",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Yorick",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Rakan",
+          "stars": null,
+          "items": []
+        }
+      ]
     },
     {
       "slug": "ionic-spark-jinx-gwen",
@@ -4012,7 +4399,29 @@
           "text": "Level to 8 and look for Jinx 2 and Shyvana 2. Aurora holds items until you unlock Gwen. Cap the board with Miss Fortune on 9."
         }
       ],
-      "cover": null
+      "cover": null,
+      "levelNine": [
+        {
+          "name": "Rell",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Vi",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Mel",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Dr. Mundo",
+          "stars": null,
+          "items": []
+        }
+      ]
     },
     {
       "slug": "juggernaut-karthus-reroll",
@@ -4159,7 +4568,17 @@
       "cover": {
         "kind": "augment",
         "name": "Axe Crescendo"
-      }
+      },
+      "levelNine": [
+        {
+          "name": "Graves",
+          "stars": null,
+          "items": [
+            "Sterak's Gage",
+            "Infinity Edge"
+          ]
+        }
+      ]
     },
     {
       "slug": "tibbers-i-can-t-see-the-stage-annie-hero-augment",
@@ -4325,7 +4744,8 @@
       "cover": {
         "kind": "augment",
         "name": "Tibbers! I Can't See the Stage"
-      }
+      },
+      "levelNine": []
     },
     {
       "slug": "juggernaut-vayne-graves",
@@ -4491,7 +4911,24 @@
           "text": "Level and roll for Vayne 2 and 4 Trickshot. You can push 9 when you hit upgraded item holders. Leftover AD items on Pyke / Draven."
         }
       ],
-      "cover": null
+      "cover": null,
+      "levelNine": [
+        {
+          "name": "Braum",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Draven",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Twisted Fate",
+          "stars": null,
+          "items": []
+        }
+      ]
     },
     {
       "slug": "trickshot-juggernaut-vayne",
@@ -4646,7 +5083,19 @@
           "text": "Level and roll for Vayne 2 and 4 Trickshot. You can push 9 when you hit upgraded item holders. Leftover AD items on Pyke / Draven."
         }
       ],
-      "cover": null
+      "cover": null,
+      "levelNine": [
+        {
+          "name": "Samira",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Vi",
+          "stars": null,
+          "items": []
+        }
+      ]
     },
     {
       "slug": "gu-feng-xayah-wukong-lee-sin-janna",
@@ -4791,7 +5240,24 @@
           "text": "Level to 8 and roll until you have Xayah 2 + Wukong 2 then push 9. If the lobby is very high cap, take Scroll of Prayer to be safe."
         }
       ],
-      "cover": null
+      "cover": null,
+      "levelNine": [
+        {
+          "name": "Rell",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Malzahar",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Alistar",
+          "stars": null,
+          "items": []
+        }
+      ]
     },
     {
       "slug": "jazz-zeri-vlad",
@@ -4944,7 +5410,19 @@
           "text": "Unlock Vlad on 8 and immediately transfer AP items. If healthy, you can sac Stage 4 and push level 9 by 5-1 / 5-2. Aim for around 70+ gold for the rolldown."
         }
       ],
-      "cover": null
+      "cover": null,
+      "levelNine": [
+        {
+          "name": "Mel",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Thresh",
+          "stars": null,
+          "items": []
+        }
+      ]
     },
     {
       "slug": "heartsteel-aphelios-alune",
@@ -5110,7 +5588,14 @@
       "cover": {
         "kind": "item",
         "name": "Heartsteel Emblem"
-      }
+      },
+      "levelNine": [
+        {
+          "name": "Ezreal",
+          "stars": null,
+          "items": []
+        }
+      ]
     },
     {
       "slug": "choreographer-jazz-ahri",
@@ -5254,7 +5739,24 @@
           "text": "Level to 8 and roll for Ahri 2, Leona 2, and Mel. Once stable, push 9 for Smeech. Save a Viego on bench for post-Smeech."
         }
       ],
-      "cover": null
+      "cover": null,
+      "levelNine": [
+        {
+          "name": "Syndra",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Rakan",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Nidalee",
+          "stars": null,
+          "items": []
+        }
+      ]
     },
     {
       "slug": "bite-marks-elise-reroll",
@@ -5403,7 +5905,8 @@
       "cover": {
         "kind": "augment",
         "name": "Bite Marks"
-      }
+      },
+      "levelNine": []
     },
     {
       "slug": "encore-ezreal-reroll",
@@ -5548,7 +6051,34 @@
           "text": "Finish your 3* then push levels for more 4 Encore. Leftover utility / AD on Lucian. Any 4 Encore will do, but Jhin / Yuumi are best."
         }
       ],
-      "cover": null
+      "cover": null,
+      "levelNine": [
+        {
+          "name": "Neeko",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Varus",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Taliyah",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Miss Fortune",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Rell",
+          "stars": null,
+          "items": []
+        }
+      ]
     },
     {
       "slug": "lifeguard-on-duty-renekton-reroll",
@@ -5689,7 +6219,14 @@
       "cover": {
         "kind": "augment",
         "name": "Lifeguard on Duty"
-      }
+      },
+      "levelNine": [
+        {
+          "name": "Zac",
+          "stars": null,
+          "items": []
+        }
+      ]
     },
     {
       "slug": "dancin-n-prancin-lillia-reroll",
@@ -5842,7 +6379,17 @@
       "cover": {
         "kind": "augment",
         "name": "Dancin' n' Prancin'"
-      }
+      },
+      "levelNine": [
+        {
+          "name": "Akali (K/DA)",
+          "stars": null,
+          "items": [
+            "Infinity Edge",
+            "Edge of Night"
+          ]
+        }
+      ]
     },
     {
       "slug": "punch-line-sett-reroll",
@@ -5986,7 +6533,14 @@
       "cover": {
         "kind": "augment",
         "name": "Punch Line"
-      }
+      },
+      "levelNine": [
+        {
+          "name": "Dr. Mundo",
+          "stars": null,
+          "items": []
+        }
+      ]
     },
     {
       "slug": "juggernaut-yuumi",
@@ -6136,7 +6690,24 @@
           "text": "Level and roll for 6 Juggernauts + Yuumi. You can push 9 when you hit upgraded item holders. Leftover AD items on Vi."
         }
       ],
-      "cover": null
+      "cover": null,
+      "levelNine": [
+        {
+          "name": "Mel",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Vi",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Vladimir",
+          "stars": null,
+          "items": []
+        }
+      ]
     },
     {
       "slug": "jazz-vayne-smeech",
@@ -6295,7 +6866,24 @@
           "text": "Unlock Pyke + Vlad + roll for Vayne 2 on level 8. You can push levels once you upgrade Vayne + frontline. Leftover AP on Vlad, AD on Pyke"
         }
       ],
-      "cover": null
+      "cover": null,
+      "levelNine": [
+        {
+          "name": "Alistar",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Lucian",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Ezreal",
+          "stars": null,
+          "items": []
+        }
+      ]
     },
     {
       "slug": "juggernaut-kayle",
@@ -6435,7 +7023,28 @@
           "text": "Level and roll for 6 Juggernauts + Kayle and a duo-carry. You can push 9 when you hit upgraded item holders. Leftover AD items on Vi."
         }
       ],
-      "cover": null
+      "cover": null,
+      "levelNine": [
+        {
+          "name": "Mel",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Zeri",
+          "stars": null,
+          "items": [
+            "Spear of Shojin",
+            "Last Whisper",
+            "Infinity Edge"
+          ]
+        },
+        {
+          "name": "Vladimir",
+          "stars": null,
+          "items": []
+        }
+      ]
     },
     {
       "slug": "heartsteel-true-damage-senna-reroll",
@@ -6571,7 +7180,19 @@
           "text": "Aim to have Senna 2 with upgraded tank 2* latest by 4-1. Cash out ASAP, everyone wants to be strong now. You can chase more 3* or level for 5 costs."
         }
       ],
-      "cover": null
+      "cover": null,
+      "levelNine": [
+        {
+          "name": "Braum",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Ekko",
+          "stars": null,
+          "items": []
+        }
+      ]
     },
     {
       "slug": "true-damage-akali-yasuo",
@@ -6705,7 +7326,8 @@
           "text": "Cash out a big True Damage reward (400+) and finish your 3*. Push levels for more frontline / Renegades. Akali caps your board."
         }
       ],
-      "cover": null
+      "cover": null,
+      "levelNine": []
     },
     {
       "slug": "k-da-ahri-yuumi",
@@ -6844,7 +7466,24 @@
           "text": "Level to 8 and roll for Ahri 2, A 2 star frontliner and Yuumi 2. Once stable, push 9 for Smeech."
         }
       ],
-      "cover": null
+      "cover": null,
+      "levelNine": [
+        {
+          "name": "Dr. Mundo",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Nidalee",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Rakan",
+          "stars": null,
+          "items": []
+        }
+      ]
     },
     {
       "slug": "k-da-kai-sa-reroll",
@@ -6997,7 +7636,24 @@
           "text": "Aim to have Kai'Sa 2 and Evelynn 2 with upgraded frontline tank 2* by 4-1. Then econ up and slow roll for 3*. Once you finish, push levels for 15 K/DA + Akali."
         }
       ],
-      "cover": null
+      "cover": null,
+      "levelNine": [
+        {
+          "name": "Twisted Fate",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Alune",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Dr. Mundo",
+          "stars": null,
+          "items": []
+        }
+      ]
     },
     {
       "slug": "k-da-reroll",
@@ -7136,7 +7792,14 @@
           "text": "Finish your 4th 3* and start leveling for more frontline. Rush for 15 K/DA and frontline units. Akali 2 with items cap your board."
         }
       ],
-      "cover": null
+      "cover": null,
+      "levelNine": [
+        {
+          "name": "Akali (K/DA)",
+          "stars": null,
+          "items": []
+        }
+      ]
     }
   ],
   "items": [

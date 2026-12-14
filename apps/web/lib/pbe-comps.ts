@@ -100,6 +100,7 @@ export function pbeCompsResponse(lang: Lang): CompsResponse {
       tips: comp.tips,
       stages: comp.stages,
       alt: [],
+      levelNine: [],
       augmentTypes: comp.augmentTypes,
       pbeCurve: comp.curve,
     };

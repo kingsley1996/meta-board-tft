@@ -101,7 +101,9 @@ export function desiredSections(comp: CompInput): Sections {
   return sections(
     comp.units.map(hex),
     comp.early,
-    comp.alt.map((unit) => hex(unit)),
+    // The Lv 9 row rides in the alt section: both are the academy's extra units,
+    // and one slot still catches a change to either.
+    [...comp.alt.map((unit) => hex(unit)), ...comp.levelNine.map((unit) => `lv9:${hex(unit)}`)],
     comp.items,
     comp.augments,
     [...comp.augmentTypes].sort(),
@@ -117,7 +119,10 @@ export function storedSections(stored: StoredComp): Sections {
   return sections(
     units.filter((unit) => unit.role === 'board').map(hex),
     units.filter((unit) => unit.role === 'early').map((unit) => unit.name),
-    units.filter((unit) => unit.role === 'alt').map(hex),
+    [
+      ...units.filter((unit) => unit.role === 'alt').map(hex),
+      ...units.filter((unit) => unit.role === 'levelnine').map((unit) => `lv9:${hex(unit)}`),
+    ],
     stored.items,
     stored.augments,
     [...(row.augment_types ?? [])].sort(),

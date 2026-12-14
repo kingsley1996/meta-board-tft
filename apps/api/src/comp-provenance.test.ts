@@ -42,6 +42,7 @@ const comp: CompInput = {
     { stage: 'Stage 4', text: 'Roll at 7.', textVi: null },
   ],
   alt: [{ name: 'Ziggs', stars: 2, items: ['Janniton'] }],
+  levelNine: [{ name: 'Sona', stars: 1, items: [] }],
   augmentTypes: ['ITEMS', 'ECON'],
   matchups: [{ slug: 'garen-aura', kind: 'good' }],
 };
@@ -76,6 +77,7 @@ function asStored(input: CompInput): StoredComp {
       ...input.units.map((unit) => ({ role: 'board', ...unit })),
       ...input.early.map((name) => ({ role: 'early', name, row: null, col: null, stars: null, items: [] })),
       ...input.alt.map((unit) => ({ role: 'alt', name: unit.name, row: null, col: null, stars: unit.stars, items: unit.items })),
+      ...input.levelNine.map((unit) => ({ role: 'levelnine', name: unit.name, row: null, col: null, stars: unit.stars, items: unit.items })),
     ],
     items: input.items,
     augments: input.augments,
@@ -92,6 +94,12 @@ describe('comp provenance diff', () => {
     const stored = asStored(comp);
     stored.units[1].col = 5;
     assert.deepEqual(changedSections(desiredSections(comp), storedSections(stored)), ['board']);
+  });
+
+  it('reports a Lv 9 change as an alt change', () => {
+    const stored = asStored(comp);
+    stored.units = stored.units.filter((unit) => unit.role !== 'levelnine');
+    assert.deepEqual(changedSections(desiredSections(comp), storedSections(stored)), ['alt']);
   });
 
   it('reads a tier change as rating, not copy', () => {

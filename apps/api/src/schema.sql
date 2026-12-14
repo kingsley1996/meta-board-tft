@@ -145,6 +145,10 @@ EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 DO $$ BEGIN
   ALTER TABLE comp_units ADD CONSTRAINT comp_units_stars_range CHECK (stars BETWEEN 1 AND 3);
 EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+-- The Lv 9 row is a fourth role; widen the inline CHECK on a database created
+-- before it existed.
+ALTER TABLE comp_units DROP CONSTRAINT IF EXISTS comp_units_role_check;
+ALTER TABLE comp_units ADD CONSTRAINT comp_units_role_check CHECK (role IN ('board', 'early', 'alt', 'levelnine'));
 
 CREATE TABLE IF NOT EXISTS comp_items (
   comp_slug text NOT NULL REFERENCES comps (slug) ON DELETE CASCADE,

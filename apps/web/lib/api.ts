@@ -46,6 +46,8 @@ export type ApiComp = {
   tips: string;
   stages: { stage: string; text: string }[];
   alt: ApiUnit[];
+  // The academy's Lv 9 row: additions to the board, not swaps.
+  levelNine: ApiUnit[];
   augmentTypes: string[];
   // PBE-only: the measured level-by-stage curve. Live comps carry an editorial
   // economy plan instead and omit this.

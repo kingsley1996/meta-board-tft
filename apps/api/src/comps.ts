@@ -86,6 +86,8 @@ export type CompInput = {
   tipsVi: string | null;
   stages: { stage: string; text: string; textVi: string | null }[];
   alt: AltUnit[];
+  // The academy's Lv 9 row: additions to the board, not swaps.
+  levelNine: AltUnit[];
   augmentTypes: string[];
   matchups: { slug: string; kind: string }[];
   // Position in the published order (the seed snapshot's array). Null means the
@@ -245,6 +247,31 @@ export async function validateCompPayload(input: unknown, originalSlug?: string)
     alt.push({ name, stars, items: altItems });
   }
 
+  // The Lv 9 row shares the alt shape and the same tolerance for academy
+  // artifacts; it is additions only, so a bare name has nothing to keep. The
+  // admin form has no Lv 9 field, so a payload that omits the key keeps what the
+  // seed stored; an explicit array (even empty) replaces it.
+  const nineEntries = Array.isArray(raw.levelNine) ? raw.levelNine : null;
+  const storedNine = nineEntries
+    ? []
+    : (await pool.query("SELECT name, stars, items FROM comp_units WHERE comp_slug = $1 AND role = 'levelnine' ORDER BY position", [slug])).rows;
+  const levelNine: AltUnit[] = nineEntries
+    ? []
+    : storedNine.map((row: { name: string; stars: number | null; items: string[] }) => ({ name: row.name, stars: row.stars ?? null, items: row.items ?? [] }));
+  for (const entry of nineEntries ?? []) {
+    if (!entry || typeof entry !== 'object') continue;
+    const record = entry as Record<string, unknown>;
+    const name = str(record.name);
+    if (!name) continue;
+    const stars = cellNumber(record.stars);
+    const nineItems = list(record.items);
+    if (stars !== null && (!Number.isInteger(stars) || stars < 1 || stars > 3)) {
+      return fail(`level 9 unit ${name} has invalid stars (1-3)`);
+    }
+    if (nineItems.length > 3) return fail(`level 9 unit ${name} can hold at most 3 items`);
+    levelNine.push({ name, stars, items: nineItems });
+  }
+
   // Counters: [{ slug, kind: 'good' | 'bad' }], up to 6, other comps only.
   const matchupEntries = Array.isArray(raw.matchups) ? raw.matchups : [];
   if (matchupEntries.length > 6) return fail('at most 6 matchups');
@@ -276,7 +303,7 @@ export async function validateCompPayload(input: unknown, originalSlug?: string)
     .filter((stage) => stage.text);
 
   const known = await nameSets();
-  const unknownUnit = [...unitNames, ...early, ...alt.map((unit) => unit.name)].find(
+  const unknownUnit = [...unitNames, ...early, ...alt.map((unit) => unit.name), ...levelNine.map((unit) => unit.name)].find(
     (name) => !known.champions.has(name) && !SUMMON_UNITS[name]
   );
   if (unknownUnit) return fail(`unknown champion: ${unknownUnit}`);
@@ -315,6 +342,7 @@ export async function validateCompPayload(input: unknown, originalSlug?: string)
       tipsVi,
       stages,
       alt,
+      levelNine,
       augmentTypes,
       matchups,
     },
@@ -335,6 +363,15 @@ export function ensureCompsColumns(): Promise<void> {
     if (tierCheck.rows[0] && !tierCheck.rows[0].def.includes("'D'")) {
       await pool.query('ALTER TABLE comps DROP CONSTRAINT comps_tier_check');
       await pool.query(`ALTER TABLE comps ADD CONSTRAINT comps_tier_check CHECK (tier IN ('S', 'A', 'B', 'C', 'D', 'X'))`);
+    }
+    // The Lv 9 row is a fourth comp_units role, so a database created before it
+    // needs the wider CHECK — the inline one from CREATE TABLE stays.
+    const roleCheck = await pool.query<{ def: string }>(
+      "SELECT pg_get_constraintdef(oid) AS def FROM pg_constraint WHERE conrelid = 'comp_units'::regclass AND conname = 'comp_units_role_check'",
+    );
+    if (roleCheck.rows[0] && !roleCheck.rows[0].def.includes("'levelnine'")) {
+      await pool.query('ALTER TABLE comp_units DROP CONSTRAINT comp_units_role_check');
+      await pool.query(`ALTER TABLE comp_units ADD CONSTRAINT comp_units_role_check CHECK (role IN ('board', 'early', 'alt', 'levelnine'))`);
     }
     await pool.query(`
       UPDATE comps SET set_number = (SELECT value::int FROM meta WHERE key = 'set_number')
@@ -388,13 +425,17 @@ export async function writeComp(comp: CompInput): Promise<void> {
       }
     };
     await insertUnits(comp.early, 'early');
-    for (let position = 0; position < comp.alt.length; position++) {
-      const unit = comp.alt[position];
-      await client.query(
-        'INSERT INTO comp_units (comp_slug, role, position, name, stars, items) VALUES ($1, $2, $3, $4, $5, $6)',
-        [comp.slug, 'alt', position, unit.name, unit.stars, unit.items]
-      );
-    }
+    const insertBuilds = async (unitRole: string, builds: AltUnit[]) => {
+      for (let position = 0; position < builds.length; position++) {
+        const unit = builds[position];
+        await client.query(
+          'INSERT INTO comp_units (comp_slug, role, position, name, stars, items) VALUES ($1, $2, $3, $4, $5, $6)',
+          [comp.slug, unitRole, position, unit.name, unit.stars, unit.items]
+        );
+      }
+    };
+    await insertBuilds('alt', comp.alt);
+    await insertBuilds('levelnine', comp.levelNine);
     await insertNamed('comp_items', comp.items);
     await insertNamed('comp_augments', comp.augments);
     // Stages upsert instead of delete+insert so an admin save keeps the vi text.
@@ -604,6 +645,7 @@ async function listCompsUncached(slug?: string, lang: 'en' | 'vi' = 'en', sort?:
         text: vi ? translateText('vi', 'comps', 'comp-stage', entry.text, entry.text_vi) : entry.text,
       })),
       alt,
+      levelNine: role('levelnine'),
       augmentTypes: row.augment_types ?? [],
       matchups: (row.matchups ?? []).flatMap((entry: { slug: string; kind: string }) => {
         const info = matchupInfo.get(entry.slug);

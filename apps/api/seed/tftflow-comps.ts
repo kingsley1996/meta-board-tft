@@ -176,6 +176,7 @@ export function buildTftflowComps(
       tipsVi: null,
       stages: comp.levelCurve.slice(0, 3).map((entry) => ({ stage: `Stage ${entry.stage}`, text: entry.text, textVi: null })),
       alt: [],
+      levelNine: [],
       augmentTypes: comp.augmentPriority.length ? comp.augmentPriority : ['ECON', 'ITEMS', 'COMBAT'],
       matchups: [],
     });
