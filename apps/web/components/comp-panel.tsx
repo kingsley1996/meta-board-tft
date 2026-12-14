@@ -210,7 +210,7 @@ export function CompPanel({
           />
         </span>
         <div data-pv="carry" className="absolute -top-[52px] left-4" style={{ filter: `drop-shadow(0 10px 22px rgba(0,0,0,.55))` }}>
-          <UnitHex name={comp.carry.name} cost={comp.carry.cost} icon={comp.carry.icon} size={104} stars={comp.carry.stars && comp.carry.stars >= 3 ? comp.carry.stars : undefined} frame={tier} tip={true} locked={comp.carry.locked} unlockLabel={comp.carry.unlockLabel} />
+          <UnitHex name={comp.carry.name} cost={comp.carry.cost} icon={comp.carry.icon} size={104} stars={comp.carry.stars && comp.carry.stars >= 3 ? comp.carry.stars : undefined} frame={tier} tip={true} />
           {comp.cover ? (
             <span data-section="comp-cover" data-pv="cover" className="absolute -left-1 bottom-3 z-20">
               <CoverBadge cover={comp.cover} size={36} frame={tier} />
