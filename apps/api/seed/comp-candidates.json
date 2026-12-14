@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T09:32:46.396Z",
+  "generatedAt": "2026-12-14T16:17:24.756Z",
   "set": 19,
   "patch": "19.1",
   "sources": [
@@ -35,12 +35,12 @@
       "situational": false,
       "style": "Fast 8",
       "difficulty": 2,
-      "trend": "up",
+      "trend": null,
       "playstyle": "Fast 8 · Graves carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 4.99,
-        "games": 3094,
+        "avg": 5.03,
+        "games": 2194,
         "level": 8
       },
       "statsSource": "MetaTFT",
@@ -210,7 +210,7 @@
       "overlay": {
         "slug": "aurora-beach-pop",
         "jaccard": 0.64,
-        "tier": "C"
+        "tier": "X"
       },
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
     },
@@ -225,9 +225,9 @@
       "playstyle": "Fast 8 · Graves carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 4.73,
-        "games": 6894,
-        "level": 9
+        "avg": 4.63,
+        "games": 6406,
+        "level": 8
       },
       "statsSource": "MetaTFT",
       "units": [
@@ -410,7 +410,7 @@
       "rescued": null,
       "overlay": {
         "slug": "graves-renegade",
-        "jaccard": 0.9,
+        "jaccard": 0.8,
         "tier": "B"
       },
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
@@ -987,7 +987,7 @@
       "augmentTypes": [],
       "alt": [],
       "levelNine": [],
-      "tips": "A 4-cost comp combining Jazz and Vayne . Since your main carry Vayne is an unlock unit, you are guaranteed to hit at least one copy. You can transfer items directly from Gnar to Vayne , so no difficult transitions are needed. At level 9, swap Smeech and Lucian and slot in Twisted Fate to complete the comp. When you have Guinsoo's Rageblade When playing around Gnar",
+      "tips": "A 4-cost comp combining and . Since your main carry is an unlock unit, you are guaranteed to hit at least one copy. You can transfer items directly from to , so no difficult transitions are needed. At level 9, swap and and slot in to complete the comp. When you have When playing around Kraken's Fury Last Whisper Infinity Edge Gambler's Blade Deathblade Gold Collector Giant Slayer Red Buff Flickerblades Spirit Visage Warmog's Armor Protector's Vow Crownguard Sunfire Cape Dragon's Claw Evenshroud Bramble Vest Steadfast Heart Morellonomicon Spear of Shojin Red Buff Blighting Jewel Blue Buff Rabadon's Deathcap Adaptive Helm Hextech Gunblade Archangel's Staff Guinsoo's Rageblade Vayne Vayne Krake",
       "tipsVi": null,
       "stages": [],
       "cover": null,
@@ -1027,8 +1027,8 @@
       "playstyle": "Reroll · Kayn carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 5.33,
-        "games": 1198,
+        "avg": 5.69,
+        "games": 1018,
         "level": 8
       },
       "statsSource": "MetaTFT",
@@ -1219,9 +1219,9 @@
       "playstyle": "Reroll · Draven carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 3.7354,
-        "games": 3545,
-        "level": 7.79
+        "avg": 3.7616,
+        "games": 4833,
+        "level": 7.78
       },
       "statsSource": "datatft",
       "units": [
@@ -1348,7 +1348,7 @@
       "gaps": [
         "augments"
       ],
-      "score": 0.361,
+      "score": 0.37,
       "rescued": null,
       "overlay": null,
       "reason": "thiếu: augments"
@@ -1360,15 +1360,15 @@
       "situational": false,
       "style": "Reroll",
       "difficulty": 1,
-      "trend": null,
+      "trend": "down",
       "playstyle": "Reroll · Bard carry",
       "playstyleVi": null,
       "stats": {
-        "avg": null,
-        "games": 0,
-        "level": null
+        "avg": 4.78,
+        "games": 11364,
+        "level": 7
       },
-      "statsSource": null,
+      "statsSource": "MetaTFT",
       "units": [
         {
           "name": "Jax",
@@ -1509,7 +1509,11 @@
       "gaps": [],
       "score": 0.294,
       "rescued": null,
-      "overlay": null,
+      "overlay": {
+        "slug": "bard-swiftstriker",
+        "jaccard": 1,
+        "tier": "C"
+      },
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
     }
   ]
