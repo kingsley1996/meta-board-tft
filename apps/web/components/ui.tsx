@@ -205,7 +205,7 @@ export function UnitHex({ name, cost, size = 56, stars, icon = null, fill = fals
           aria-label={unlockLabel || 'Unlockable champion'}
           title={unlockLabel || 'Unlockable champion'}
           data-locked="true"
-          className="pointer-events-none absolute -right-1 -top-1 z-40 h-[46%] w-[46%] drop-shadow-[0_2px_3px_rgba(0,0,0,0.85)]"
+          className="pointer-events-none absolute -left-1 top-1/2 z-40 h-[46%] w-[46%] -translate-y-1/2 drop-shadow-[0_2px_3px_rgba(0,0,0,0.85)]"
         >
           <img src="/images/tft/set19-unlock.png" alt="" draggable={false} className="h-full w-full object-contain" />
         </span>
