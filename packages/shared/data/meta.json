@@ -2382,8 +2382,8 @@
         },
         {
           "name": "Renata Glasc",
-          "row": null,
-          "col": null,
+          "row": 3,
+          "col": 0,
           "items": [
             "Archangel's Staff",
             "Hextech Gunblade",
@@ -2393,8 +2393,8 @@
         },
         {
           "name": "Garen",
-          "row": null,
-          "col": null,
+          "row": 0,
+          "col": 2,
           "items": [
             "Bodyguard Emblem"
           ],
@@ -2403,21 +2403,21 @@
         {
           "name": "K'Sante",
           "row": 0,
-          "col": 5,
+          "col": 4,
           "items": [],
           "stars": null
         },
         {
           "name": "Leona",
           "row": 0,
-          "col": 2,
+          "col": 5,
           "items": [],
           "stars": null
         },
         {
           "name": "Kennen",
-          "row": 0,
-          "col": 4,
+          "row": null,
+          "col": null,
           "items": [],
           "stars": null
         },
@@ -2430,8 +2430,8 @@
         },
         {
           "name": "Seraphine",
-          "row": 3,
-          "col": 0,
+          "row": null,
+          "col": null,
           "items": [],
           "stars": null
         }

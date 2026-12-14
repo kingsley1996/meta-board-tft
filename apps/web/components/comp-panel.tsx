@@ -78,16 +78,22 @@ function UnitTile({ unit, context, interactive = true }: { unit: ApiUnit; contex
 
 function PositioningBoard({ comp, pbe = false }: { comp: ApiComp; pbe?: boolean }) {
   const cells = new Map<string, ApiUnit>();
-  comp.units.forEach((unit, index) => {
-    let row = unit.row;
-    let col = unit.col;
-    if (row === null || col === null) {
-      if (index >= fallbackCells.length) return;
-      row = Math.floor(fallbackCells[index] / 7);
-      col = fallbackCells[index] % 7;
+  // Units without a hex (saved before the board editor, or lost to a grid merge)
+  // take the next fallback hex that is still free. The cursor counts unplaced
+  // units, not board slots: indexing by the unit's own position skipped every
+  // unit whose index ran past the list and could evict a placed one.
+  let next = 0;
+  for (const unit of comp.units) {
+    // A unit keeps its stored hex; the rest scan for the next free fallback.
+    let seat = unit.row === null || unit.col === null ? null : { row: unit.row, col: unit.col };
+    while (!seat && next < fallbackCells.length) {
+      const row = Math.floor(fallbackCells[next] / 7);
+      const col = fallbackCells[next] % 7;
+      next += 1;
+      if (row <= 3 && !cells.has(`${row}:${col}`)) seat = { row, col };
     }
-    cells.set(`${row}:${col}`, unit);
-  });
+    if (seat) cells.set(`${seat.row}:${seat.col}`, unit);
+  }
 
   return (
     <HexBoard
