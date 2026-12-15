@@ -3,8 +3,8 @@
     "provider": "tftflow.com",
     "page": "https://tftflow.com/tables/set19",
     "set": "set19",
-    "generatedAt": "2026-12-08T06:02:52.896Z",
-    "fetchedAt": "2026-12-08T06:02:52.897Z"
+    "generatedAt": "2026-12-15T20:49:38.383Z",
+    "fetchedAt": "2026-12-15T20:49:38.383Z"
   },
   "categories": [
     {
@@ -5855,7 +5855,7 @@
           "kind": "trait",
           "name": "Illbeats",
           "icon": "/tft/loot/tftImages/traits/icon/t_traiticon_19_illbeats.png",
-          "description": "Open the Illbeats Mixer to allocate Decibels. Illbeats champions receive different stats based on your mix. Your team gains 50% of the mix. (2) 10 Decibels (3) 15 Decibels (4) 18 Decibels. The mix is 65% stronger. Health: Attack Damage: Ability Power: Gold Chance on Kill: (Total Gold: 0 )",
+          "description": "Open the Illbeats Mixer to allocate Decibels. Illbeats champions receive different stats based on your mix. Your team gains 50% of the mix. (2) 10 Decibels (3) 16 Decibels (4) 18 Decibels. The mix is 50% stronger. Health: Attack Damage: Ability Power: Gold Chance on Kill: (Total Gold: 0 )",
           "stages": [],
           "tables": []
         }
@@ -5878,19 +5878,19 @@
                 "icon": null
               },
               {
-                "value": "1.8% 2.97%",
+                "value": "1.8% 2.7%",
                 "icon": null
               },
               {
-                "value": "3.5% 5.775%",
+                "value": "3.5% 5.25%",
                 "icon": null
               },
               {
-                "value": "3.2% 5.28%",
+                "value": "3.2% 4.8%",
                 "icon": null
               },
               {
-                "value": "2% 3.3%",
+                "value": "2% 3%",
                 "icon": null
               }
             ],
@@ -5900,19 +5900,19 @@
                 "icon": null
               },
               {
-                "value": "3.6% 5.94%",
+                "value": "3.6% 5.4%",
                 "icon": null
               },
               {
-                "value": "7% 11.55%",
+                "value": "7% 10.5%",
                 "icon": null
               },
               {
-                "value": "6.4% 10.56%",
+                "value": "6.4% 9.6%",
                 "icon": null
               },
               {
-                "value": "4% 6.6%",
+                "value": "4% 6%",
                 "icon": null
               }
             ],
@@ -5922,19 +5922,19 @@
                 "icon": null
               },
               {
-                "value": "5.2% 8.58%",
+                "value": "5.2% 7.8%",
                 "icon": null
               },
               {
-                "value": "10.2% 16.83%",
+                "value": "10.2% 15.3%",
                 "icon": null
               },
               {
-                "value": "9.4% 15.51%",
+                "value": "9.4% 14.1%",
                 "icon": null
               },
               {
-                "value": "6% 9.9%",
+                "value": "6% 9%",
                 "icon": null
               }
             ],
@@ -5944,19 +5944,19 @@
                 "icon": null
               },
               {
-                "value": "6.8% 11.22%",
+                "value": "6.8% 10.2%",
                 "icon": null
               },
               {
-                "value": "13.4% 22.11%",
+                "value": "13.4% 20.1%",
                 "icon": null
               },
               {
-                "value": "12.4% 20.46%",
+                "value": "12.4% 18.6%",
                 "icon": null
               },
               {
-                "value": "8% 13.2%",
+                "value": "8% 12%",
                 "icon": null
               }
             ],
@@ -5966,19 +5966,19 @@
                 "icon": null
               },
               {
-                "value": "8.4% 13.86%",
+                "value": "8.4% 12.6%",
                 "icon": null
               },
               {
-                "value": "16.2% 26.73%",
+                "value": "16.2% 24.3%",
                 "icon": null
               },
               {
-                "value": "14.9% 24.585%",
+                "value": "14.9% 22.35%",
                 "icon": null
               },
               {
-                "value": "10% 16.5%",
+                "value": "10% 15%",
                 "icon": null
               }
             ],
@@ -5988,19 +5988,19 @@
                 "icon": null
               },
               {
-                "value": "10% 16.5%",
+                "value": "10% 15%",
                 "icon": null
               },
               {
-                "value": "19% 31.35%",
+                "value": "19% 28.5%",
                 "icon": null
               },
               {
-                "value": "17.4% 28.71%",
+                "value": "17.4% 26.1%",
                 "icon": null
               },
               {
-                "value": "12% 19.8%",
+                "value": "12% 18%",
                 "icon": null
               }
             ],
@@ -6010,19 +6010,19 @@
                 "icon": null
               },
               {
-                "value": "11.6% 19.14%",
+                "value": "11.6% 17.4%",
                 "icon": null
               },
               {
-                "value": "21.5% 35.475%",
+                "value": "21.5% 32.25%",
                 "icon": null
               },
               {
-                "value": "19.7% 32.505%",
+                "value": "19.7% 29.55%",
                 "icon": null
               },
               {
-                "value": "13.6% 22.44%",
+                "value": "13.6% 20.4%",
                 "icon": null
               }
             ],
@@ -6032,19 +6032,19 @@
                 "icon": null
               },
               {
-                "value": "13.2% 21.78%",
+                "value": "13.2% 19.8%",
                 "icon": null
               },
               {
-                "value": "24% 39.6%",
+                "value": "24% 36%",
                 "icon": null
               },
               {
-                "value": "22% 36.3%",
+                "value": "22% 33%",
                 "icon": null
               },
               {
-                "value": "15.2% 25.08%",
+                "value": "15.2% 22.8%",
                 "icon": null
               }
             ],
@@ -6054,19 +6054,19 @@
                 "icon": null
               },
               {
-                "value": "14.6% 24.09%",
+                "value": "14.6% 21.9%",
                 "icon": null
               },
               {
-                "value": "26% 42.9%",
+                "value": "26% 39%",
                 "icon": null
               },
               {
-                "value": "24% 39.6%",
+                "value": "24% 36%",
                 "icon": null
               },
               {
-                "value": "16.6% 27.39%",
+                "value": "16.6% 24.9%",
                 "icon": null
               }
             ],
@@ -6076,19 +6076,19 @@
                 "icon": null
               },
               {
-                "value": "16% 26.4%",
+                "value": "16% 24%",
                 "icon": null
               },
               {
-                "value": "28% 46.2%",
+                "value": "28% 42%",
                 "icon": null
               },
               {
-                "value": "26% 42.9%",
+                "value": "26% 39%",
                 "icon": null
               },
               {
-                "value": "18% 29.7%",
+                "value": "18% 27%",
                 "icon": null
               }
             ]
@@ -6173,7 +6173,7 @@
           "kind": "trait",
           "name": "Ionic Spark",
           "icon": "/tft/loot/tftImages/traits/icon/t_traiticon_19_ionicspark.png",
-          "description": "Fans cheer on Ionic Spark members with gifts every 4 seconds. Ionic Spark members gain Health. (3) 100 ; Letters that restore 2% Health and grant 7% (5) 225 ; Personalized gifts that grant 22% or 22% (7) 400 ; Every 2 player combats, gain gold and a consumable! (10) Fans rush the stage! Next Delivery: 0 player combats",
+          "description": "Fans cheer on Ionic Spark members with gifts every 4 seconds. Ionic Spark members gain Health. (3) 100 ; Letters that restore 2% Health and grant 7% (5) 225 ; Personalized gifts that grant 25% or 25% (7) 400 ; Every 2 player combats, gain gold and a consumable! (10) Fans rush the stage! Next Delivery: 0 player combats",
           "stages": [],
           "tables": [
             {
@@ -8585,7 +8585,7 @@
                 "icon": "/tft/loot/tooltip/icons/goldCoins.svg"
               },
               {
-                "value": "x2 Unique 4-cost 33.33% x8 Gold Coin 33.33% Unique Component 33.33%",
+                "value": "x2 Unique 4-cost 33.33% x6 Gold Coin 33.33% Unique Component 33.33%",
                 "icon": "/tft/loot/tftImages/items/icon/doubleup_assistarmory_champ_4c.png"
               }
             ],
