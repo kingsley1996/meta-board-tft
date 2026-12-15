@@ -2336,7 +2336,7 @@
       "slug": "bodyguard-renata-glasc-reroll",
       "title": "Bodyguard Renata Glasc Reroll",
       "titleVi": null,
-      "tier": "S",
+      "tier": "A",
       "situational": false,
       "rescued": false,
       "style": "Reroll",
@@ -6886,6 +6886,154 @@
       ]
     },
     {
+      "slug": "heartsteel-true-damage-senna-reroll",
+      "title": "Heartsteel True Damage Senna Reroll",
+      "titleVi": null,
+      "tier": "C",
+      "situational": false,
+      "rescued": null,
+      "style": "Reroll",
+      "difficulty": 3,
+      "trend": null,
+      "playstyle": "Reroll · Senna carry",
+      "playstyleVi": null,
+      "stats": {
+        "avg": 5.2316,
+        "games": 177,
+        "level": 7.61
+      },
+      "statsSource": "datatft",
+      "units": [
+        {
+          "name": "Kennen",
+          "row": 2,
+          "col": 3,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Sett",
+          "row": 2,
+          "col": 2,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Ezreal",
+          "row": 3,
+          "col": 4,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Lucian",
+          "row": 3,
+          "col": 5,
+          "items": [
+            "Last Whisper",
+            "Spear of Shojin",
+            "Infinity Edge"
+          ],
+          "stars": 3
+        },
+        {
+          "name": "Galio",
+          "row": 2,
+          "col": 1,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "K'Sante",
+          "row": 0,
+          "col": 4,
+          "items": [
+            "Crownguard",
+            "Gargoyle Stoneplate",
+            "Warmog's Armor"
+          ],
+          "stars": 3
+        },
+        {
+          "name": "Senna",
+          "row": 3,
+          "col": 6,
+          "items": [
+            "Spear of Shojin",
+            "Infinity Edge",
+            "Deathblade"
+          ],
+          "stars": 3
+        },
+        {
+          "name": "Akali (True Damage)",
+          "row": 2,
+          "col": 6,
+          "items": [
+            "Edge of Night",
+            "Morellonomicon"
+          ],
+          "stars": null
+        }
+      ],
+      "early": [
+        "Kennen",
+        "Lillia",
+        "Qiyana",
+        "Senna"
+      ],
+      "carry": "Senna",
+      "items": [
+        "Spear of Shojin",
+        "Infinity Edge",
+        "Deathblade"
+      ],
+      "augments": [
+        "Heroic Grab Bag",
+        "Swordsmith",
+        "Legion Of Threes",
+        "Focused Fire",
+        "Glass Cannon II",
+        "Carve a Path",
+        "True Damage Crown"
+      ],
+      "augmentTypes": [
+        "ITEMS",
+        "ECON",
+        "EMBLEM"
+      ],
+      "alt": [],
+      "tips": "Can also tank Ekko + Braum instead of Ksante + Kennen. If you can't get Akali, look for Yasuo + Yone instead.",
+      "tipsVi": null,
+      "stages": [
+        {
+          "stage": "Stage 2",
+          "text": "Get 3 True Damage online ASAP. It's better to A-side win streak but you can also play for B-side lose streak if you have no slams / upgrades."
+        },
+        {
+          "stage": "Stage 3",
+          "text": "If A-Side, maintain win streak and play standard. If you are lose streaking heavily, level to 7 at 3-5 and roll for upgrades. Then cash out and flip to A-side."
+        },
+        {
+          "stage": "Stage 4",
+          "text": "Aim to have Senna 2 with upgraded tank 2* latest by 4-1. Cash out ASAP, everyone wants to be strong now. You can chase more 3* or level for 5 costs."
+        }
+      ],
+      "cover": null,
+      "levelNine": [
+        {
+          "name": "Braum",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Ekko",
+          "stars": null,
+          "items": []
+        }
+      ]
+    },
+    {
       "slug": "juggernaut-kayle",
       "title": "Juggernaut Kayle",
       "titleVi": null,
@@ -7041,154 +7189,6 @@
         },
         {
           "name": "Vladimir",
-          "stars": null,
-          "items": []
-        }
-      ]
-    },
-    {
-      "slug": "heartsteel-true-damage-senna-reroll",
-      "title": "Heartsteel True Damage Senna Reroll",
-      "titleVi": null,
-      "tier": "D",
-      "situational": false,
-      "rescued": null,
-      "style": "Reroll",
-      "difficulty": 3,
-      "trend": null,
-      "playstyle": "Reroll · Senna carry",
-      "playstyleVi": null,
-      "stats": {
-        "avg": 5.2316,
-        "games": 177,
-        "level": 7.61
-      },
-      "statsSource": "datatft",
-      "units": [
-        {
-          "name": "Kennen",
-          "row": 2,
-          "col": 3,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Sett",
-          "row": 2,
-          "col": 2,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Ezreal",
-          "row": 3,
-          "col": 4,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Lucian",
-          "row": 3,
-          "col": 5,
-          "items": [
-            "Last Whisper",
-            "Spear of Shojin",
-            "Infinity Edge"
-          ],
-          "stars": 3
-        },
-        {
-          "name": "Galio",
-          "row": 2,
-          "col": 1,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "K'Sante",
-          "row": 0,
-          "col": 4,
-          "items": [
-            "Crownguard",
-            "Gargoyle Stoneplate",
-            "Warmog's Armor"
-          ],
-          "stars": 3
-        },
-        {
-          "name": "Senna",
-          "row": 3,
-          "col": 6,
-          "items": [
-            "Spear of Shojin",
-            "Infinity Edge",
-            "Deathblade"
-          ],
-          "stars": 3
-        },
-        {
-          "name": "Akali (True Damage)",
-          "row": 2,
-          "col": 6,
-          "items": [
-            "Edge of Night",
-            "Morellonomicon"
-          ],
-          "stars": null
-        }
-      ],
-      "early": [
-        "Kennen",
-        "Lillia",
-        "Qiyana",
-        "Senna"
-      ],
-      "carry": "Senna",
-      "items": [
-        "Spear of Shojin",
-        "Infinity Edge",
-        "Deathblade"
-      ],
-      "augments": [
-        "Heroic Grab Bag",
-        "Swordsmith",
-        "Legion Of Threes",
-        "Focused Fire",
-        "Glass Cannon II",
-        "Carve a Path",
-        "True Damage Crown"
-      ],
-      "augmentTypes": [
-        "ITEMS",
-        "ECON",
-        "EMBLEM"
-      ],
-      "alt": [],
-      "tips": "Can also tank Ekko + Braum instead of Ksante + Kennen. If you can't get Akali, look for Yasuo + Yone instead.",
-      "tipsVi": null,
-      "stages": [
-        {
-          "stage": "Stage 2",
-          "text": "Get 3 True Damage online ASAP. It's better to A-side win streak but you can also play for B-side lose streak if you have no slams / upgrades."
-        },
-        {
-          "stage": "Stage 3",
-          "text": "If A-Side, maintain win streak and play standard. If you are lose streaking heavily, level to 7 at 3-5 and roll for upgrades. Then cash out and flip to A-side."
-        },
-        {
-          "stage": "Stage 4",
-          "text": "Aim to have Senna 2 with upgraded tank 2* latest by 4-1. Cash out ASAP, everyone wants to be strong now. You can chase more 3* or level for 5 costs."
-        }
-      ],
-      "cover": null,
-      "levelNine": [
-        {
-          "name": "Braum",
-          "stars": null,
-          "items": []
-        },
-        {
-          "name": "Ekko",
           "stars": null,
           "items": []
         }
