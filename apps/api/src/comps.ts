@@ -63,6 +63,9 @@ export type AltUnit = {
   name: string;
   stars: number | null;
   items: string[];
+  // The level a level-up row adds the unit at (7-10). Only `levelNine` uses it;
+  // a source that does not say leaves it null.
+  level?: number | null;
 };
 
 export type CompInput = {
@@ -254,10 +257,10 @@ export async function validateCompPayload(input: unknown, originalSlug?: string)
   const nineEntries = Array.isArray(raw.levelNine) ? raw.levelNine : null;
   const storedNine = nineEntries
     ? []
-    : (await pool.query("SELECT name, stars, items FROM comp_units WHERE comp_slug = $1 AND role = 'levelnine' ORDER BY position", [slug])).rows;
+    : (await pool.query("SELECT name, stars, items, level FROM comp_units WHERE comp_slug = $1 AND role = 'levelnine' ORDER BY position", [slug])).rows;
   const levelNine: AltUnit[] = nineEntries
     ? []
-    : storedNine.map((row: { name: string; stars: number | null; items: string[] }) => ({ name: row.name, stars: row.stars ?? null, items: row.items ?? [] }));
+    : storedNine.map((row: { name: string; stars: number | null; items: string[]; level: number | null }) => ({ name: row.name, stars: row.stars ?? null, items: row.items ?? [], level: row.level ?? null }));
   for (const entry of nineEntries ?? []) {
     if (!entry || typeof entry !== 'object') continue;
     const record = entry as Record<string, unknown>;
@@ -265,11 +268,15 @@ export async function validateCompPayload(input: unknown, originalSlug?: string)
     if (!name) continue;
     const stars = cellNumber(record.stars);
     const nineItems = list(record.items);
+    const level = cellNumber(record.level);
     if (stars !== null && (!Number.isInteger(stars) || stars < 1 || stars > 3)) {
       return fail(`level 9 unit ${name} has invalid stars (1-3)`);
     }
+    if (level !== null && (!Number.isInteger(level) || level < 7 || level > 10)) {
+      return fail(`level-up unit ${name} has invalid level (7-10)`);
+    }
     if (nineItems.length > 3) return fail(`level 9 unit ${name} can hold at most 3 items`);
-    levelNine.push({ name, stars, items: nineItems });
+    levelNine.push({ name, stars, items: nineItems, level });
   }
 
   // Counters: [{ slug, kind: 'good' | 'bad' }], up to 6, other comps only.
@@ -373,6 +380,9 @@ export function ensureCompsColumns(): Promise<void> {
       await pool.query('ALTER TABLE comp_units DROP CONSTRAINT comp_units_role_check');
       await pool.query(`ALTER TABLE comp_units ADD CONSTRAINT comp_units_role_check CHECK (role IN ('board', 'early', 'alt', 'levelnine'))`);
     }
+    // The level a level-up row adds a unit at (7-10), so a 7-unit reroll board can
+    // show its Lv 8 additions apart from its Lv 9 ones.
+    await pool.query('ALTER TABLE comp_units ADD COLUMN IF NOT EXISTS level int');
     await pool.query(`
       UPDATE comps SET set_number = (SELECT value::int FROM meta WHERE key = 'set_number')
       WHERE set_number IS NULL AND (SELECT value FROM meta WHERE key = 'set_number') IS NOT NULL
@@ -429,8 +439,8 @@ export async function writeComp(comp: CompInput): Promise<void> {
       for (let position = 0; position < builds.length; position++) {
         const unit = builds[position];
         await client.query(
-          'INSERT INTO comp_units (comp_slug, role, position, name, stars, items) VALUES ($1, $2, $3, $4, $5, $6)',
-          [comp.slug, unitRole, position, unit.name, unit.stars, unit.items]
+          'INSERT INTO comp_units (comp_slug, role, position, name, stars, items, level) VALUES ($1, $2, $3, $4, $5, $6, $7)',
+          [comp.slug, unitRole, position, unit.name, unit.stars, unit.items, unit.level ?? null]
         );
       }
     };
@@ -513,7 +523,7 @@ async function listCompsUncached(slug?: string, lang: 'en' | 'vi' = 'en', sort?:
   const slugs = comps.rows.map((row) => row.slug);
 
   const [units, items, augments, stages, champions, traitRows, itemIcons, augmentIcons] = await Promise.all([
-    pool.query('SELECT comp_slug, role, name, row, col, stars, items FROM comp_units WHERE comp_slug = ANY($1) ORDER BY comp_slug, role, position', [slugs]),
+    pool.query('SELECT comp_slug, role, name, row, col, stars, items, level FROM comp_units WHERE comp_slug = ANY($1) ORDER BY comp_slug, role, position', [slugs]),
     pool.query('SELECT comp_slug, name FROM comp_items WHERE comp_slug = ANY($1) ORDER BY comp_slug, position', [slugs]),
     pool.query('SELECT comp_slug, name FROM comp_augments WHERE comp_slug = ANY($1) ORDER BY comp_slug, position', [slugs]),
     pool.query('SELECT comp_slug, stage, text, text_vi FROM comp_stages WHERE comp_slug = ANY($1) ORDER BY comp_slug, stage', [slugs]),
@@ -570,6 +580,7 @@ async function listCompsUncached(slug?: string, lang: 'en' | 'vi' = 'en', sort?:
       col: entry.col ?? null,
       stars: entry.stars ?? null,
       items: (entry.items ?? []).map((name: string) => icon(name, itemIconByName)),
+      ...(entry.level ? { level: entry.level } : {}),
       ...(unlockLabel ? { locked: true, unlockLabel } : {}),
     };
   };

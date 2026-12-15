@@ -10,6 +10,8 @@ export type ApiUnit = {
   col: number | null;
   stars: number | null;
   items: { name: string; icon: string | null }[];
+  // The level a level-up row adds the unit at; absent when the source is silent.
+  level?: number;
   locked?: boolean;
   unlockLabel?: string | null;
 };

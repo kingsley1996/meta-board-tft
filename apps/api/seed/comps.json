@@ -147,12 +147,14 @@
       {
         "name": "Rell",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 9
       },
       {
         "name": "Rakan",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 9
       },
       {
         "name": "Smeech",
@@ -161,7 +163,8 @@
           "Sterak's Gage",
           "Bloodthirster",
           "Titan's Resolve"
-        ]
+        ],
+        "level": 9
       }
     ]
   },
@@ -342,7 +345,8 @@
       {
         "name": "Rell",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 9
       }
     ]
   },
@@ -514,7 +518,8 @@
       {
         "name": "Zeri",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 9
       },
       {
         "name": "Locke",
@@ -709,7 +714,8 @@
       {
         "name": "Rell",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 10
       }
     ]
   },
@@ -864,17 +870,20 @@
       {
         "name": "Dr. Mundo",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 9
       },
       {
         "name": "Nidalee",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 9
       },
       {
         "name": "Rakan",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 9
       }
     ]
   },
@@ -1027,12 +1036,14 @@
       {
         "name": "Rell",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 9
       },
       {
         "name": "Smeech",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 9
       }
     ]
   },
@@ -1335,17 +1346,20 @@
       {
         "name": "Garen",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 8
       },
       {
         "name": "Alistar",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 8
       },
       {
         "name": "Vladimir",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 9
       },
       {
         "name": "Nidalee",
@@ -1509,7 +1523,8 @@
       {
         "name": "Ahri",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 9
       },
       {
         "name": "Garen",
@@ -1844,12 +1859,14 @@
       {
         "name": "Garen",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 9
       },
       {
         "name": "Rakan",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 9
       },
       {
         "name": "Gnar",
@@ -2013,7 +2030,8 @@
       {
         "name": "Yuumi",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 9
       },
       {
         "name": "Amumu",
@@ -2182,7 +2200,8 @@
       {
         "name": "Pyke",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 9
       }
     ]
   },
@@ -2505,12 +2524,14 @@
       {
         "name": "Vi",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 9
       },
       {
         "name": "Zeri",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 9
       },
       {
         "name": "Kennen",
@@ -2668,17 +2689,20 @@
       {
         "name": "Yorick",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 8
       },
       {
         "name": "Zac",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 7
       },
       {
         "name": "Taliyah",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 9
       }
     ]
   },
@@ -3025,12 +3049,14 @@
       {
         "name": "Nidalee",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 9
       },
       {
         "name": "Rakan",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 9
       },
       {
         "name": "Garen",
@@ -3217,7 +3243,8 @@
       {
         "name": "Zeri",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 9
       }
     ]
   },
@@ -3402,7 +3429,8 @@
         "stars": null,
         "items": [
           "DA_DemonVision19_Emblem"
-        ]
+        ],
+        "level": 9
       }
     ]
   },
@@ -3739,12 +3767,14 @@
       {
         "name": "K'Sante",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 9
       },
       {
         "name": "Rell",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 9
       }
     ]
   },
@@ -4083,7 +4113,8 @@
         "stars": null,
         "items": [
           "DA_Mosher19_Emblem"
-        ]
+        ],
+        "level": 9
       },
       {
         "name": "Olaf",
@@ -4098,7 +4129,8 @@
       {
         "name": "Rakan",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 9
       }
     ]
   },
@@ -4271,7 +4303,8 @@
       {
         "name": "Graves",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 9
       },
       {
         "name": "Vi",
@@ -4434,12 +4467,14 @@
       {
         "name": "Mel",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 10
       },
       {
         "name": "Dr. Mundo",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 10
       }
     ]
   },
@@ -4788,7 +4823,8 @@
       {
         "name": "Twisted Fate",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 9
       }
     ]
   },
@@ -5767,7 +5803,8 @@
       {
         "name": "Nidalee",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 10
       }
     ]
   },
@@ -6083,12 +6120,14 @@
       {
         "name": "Miss Fortune",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 9
       },
       {
         "name": "Rell",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 9
       }
     ]
   },
@@ -6715,7 +6754,8 @@
       {
         "name": "Vladimir",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 9
       }
     ]
   },
@@ -6886,12 +6926,14 @@
       {
         "name": "Lucian",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 8
       },
       {
         "name": "Ezreal",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 8
       }
     ]
   },
@@ -7195,12 +7237,14 @@
           "Spear of Shojin",
           "Last Whisper",
           "Infinity Edge"
-        ]
+        ],
+        "level": 9
       },
       {
         "name": "Vladimir",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 9
       }
     ]
   },
@@ -7481,17 +7525,20 @@
       {
         "name": "Dr. Mundo",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 10
       },
       {
         "name": "Nidalee",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 10
       },
       {
         "name": "Rakan",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 10
       }
     ]
   },
@@ -7656,12 +7703,14 @@
       {
         "name": "Alune",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 10
       },
       {
         "name": "Dr. Mundo",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 10
       }
     ]
   },
@@ -7807,7 +7856,8 @@
       {
         "name": "Akali (K/DA)",
         "stars": null,
-        "items": []
+        "items": [],
+        "level": 9
       }
     ]
   }

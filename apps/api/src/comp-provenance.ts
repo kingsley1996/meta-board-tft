@@ -41,6 +41,7 @@ export type UnitRow = {
   col: number | null;
   stars: number | null;
   items: string[];
+  level?: number | null;
 };
 
 export type StageRow = { stage: number; text: string; text_vi: string | null };
@@ -77,8 +78,8 @@ export type Sections = Record<SectionKey, string[]>;
 
 export { SECTION_KEYS };
 
-export const hex = (unit: { name: string; row?: number | null; col?: number | null; stars?: number | null; items?: string[] }) =>
-  `${unit.name}@${unit.row ?? '-'},${unit.col ?? '-'}:${unit.stars ?? '-'}[${(unit.items ?? []).join(',')}]`;
+export const hex = (unit: { name: string; row?: number | null; col?: number | null; stars?: number | null; items?: string[]; level?: number | null }) =>
+  `${unit.name}@${unit.row ?? '-'},${unit.col ?? '-'}:${unit.stars ?? '-'}[${(unit.items ?? []).join(',')}]${unit.level ? `+${unit.level}` : ''}`;
 
 // A section only counts as changed when the database holds something other than
 // what the snapshot says, so a re-run finds nothing to write. Stage `text_vi` is
@@ -103,7 +104,7 @@ export function desiredSections(comp: CompInput): Sections {
     comp.early,
     // The Lv 9 row rides in the alt section: both are the academy's extra units,
     // and one slot still catches a change to either.
-    [...comp.alt.map((unit) => hex(unit)), ...comp.levelNine.map((unit) => `lv9:${hex(unit)}`)],
+    [...comp.alt.map((unit) => hex(unit)), ...comp.levelNine.map((unit) => `lv:${hex(unit)}`)],
     comp.items,
     comp.augments,
     [...comp.augmentTypes].sort(),
@@ -121,7 +122,7 @@ export function storedSections(stored: StoredComp): Sections {
     units.filter((unit) => unit.role === 'early').map((unit) => unit.name),
     [
       ...units.filter((unit) => unit.role === 'alt').map(hex),
-      ...units.filter((unit) => unit.role === 'levelnine').map((unit) => `lv9:${hex(unit)}`),
+      ...units.filter((unit) => unit.role === 'levelnine').map((unit) => `lv:${hex(unit)}`),
     ],
     stored.items,
     stored.augments,
@@ -179,7 +180,7 @@ export async function compProvenance(slug: string): Promise<CompProvenance> {
   const unitRows = storedComp
     ? (
         await pool.query<UnitRow & { position: number }>(
-          'SELECT role, name, row, col, stars, items, position FROM comp_units WHERE comp_slug = $1 ORDER BY role, position',
+          'SELECT role, name, row, col, stars, items, level, position FROM comp_units WHERE comp_slug = $1 ORDER BY role, position',
           [slug]
         )
       ).rows
@@ -232,7 +233,7 @@ export async function loadStoredComps(slugs?: string[]): Promise<Map<string, Sto
   const args = only ? [only] : [];
   const [comps, units, items, augments, stages] = await Promise.all([
     pool.query<CompRow>(`SELECT * FROM comps${only ? ' WHERE slug = ANY($1)' : ''}`, args),
-    pool.query<UnitRow & { comp_slug: string }>(`SELECT comp_slug, role, name, row, col, stars, items FROM comp_units ${filter} ORDER BY position`, args),
+    pool.query<UnitRow & { comp_slug: string }>(`SELECT comp_slug, role, name, row, col, stars, items, level FROM comp_units ${filter} ORDER BY position`, args),
     pool.query<{ comp_slug: string; name: string }>(`SELECT comp_slug, name FROM comp_items ${filter} ORDER BY position`, args),
     pool.query<{ comp_slug: string; name: string }>(`SELECT comp_slug, name FROM comp_augments ${filter} ORDER BY position`, args),
     pool.query<StageRow & { comp_slug: string }>(`SELECT comp_slug, stage, text, text_vi FROM comp_stages ${filter} ORDER BY stage`, args),

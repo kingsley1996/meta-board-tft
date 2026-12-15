@@ -347,15 +347,16 @@ export function CompPanel({
                 <UnitTile unit={unit} context={unitTipContext(comp, unit)} interactive={true} />
               </UnitSlot>
             ))}
-            {/* TFT Academy's Lv 9 row: a `+` after the board, then the units the
-                comp adds on the way to 9, each wearing the level as a badge. */}
+            {/* TFT Academy's level-up row: a `+` after the board, then the units
+                the comp adds on the way up, each wearing the level it comes in
+                at — a 7-unit reroll board adds at 8 as well as at 9. */}
             {levelNine.length ? (
               <>
                 <span aria-hidden="true" className="px-0.5 text-2xl font-light leading-none text-fog">+</span>
-                {levelNine.map((unit) => (
-                  <UnitSlot key={unit.name} href={championHref(unit.name)} label={`${unit.name} · ${t.levelNine}`} className="smooth relative block aspect-[1/1.1547] w-[var(--hex-w)] shrink-0">
+                {[...levelNine].sort((a, b) => (a.level ?? 9) - (b.level ?? 9)).map((unit) => (
+                  <UnitSlot key={unit.name} href={championHref(unit.name)} label={`${unit.name} · ${t.level} ${unit.level ?? 9}`} className="smooth relative block aspect-[1/1.1547] w-[var(--hex-w)] shrink-0">
                     <UnitTile unit={unit} context={altTipContext(comp, unit)} interactive={true} />
-                    <span aria-hidden="true" className="absolute -right-1.5 -top-1.5 z-30 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 text-[10px] font-bold leading-none text-on-brand">9</span>
+                    <span aria-hidden="true" className="absolute -right-1.5 -top-1.5 z-30 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 text-[10px] font-bold leading-none text-on-brand">{unit.level ?? 9}</span>
                   </UnitSlot>
                 ))}
               </>

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T04:55:56.435Z",
+  "generatedAt": "2026-12-15T05:42:51.260Z",
   "set": 19,
   "patch": "19.1",
   "sources": [
@@ -376,7 +376,8 @@
         {
           "name": "Qiyana",
           "stars": null,
-          "items": []
+          "items": [],
+          "level": 9
         }
       ],
       "tips": "BIS Graves is somewhat fake so just slam relevant AD Fighter items for win streak. Leftover AD on Pyke. Leftover AP on Aurora. Econ augment is helpful to reach Pyke unlock condition.",
@@ -1166,7 +1167,8 @@
         {
           "name": "Aphelios",
           "stars": null,
-          "items": []
+          "items": [],
+          "level": 9
         }
       ],
       "tips": "Prioritize Kayn > Tank > Katarina items. Kayn gets a strong MAGIC damage buff with his Heartsteel Bias so Shred is not bad in this comp. Elise 3 is optional - if you can't hit easily / have items, replace with Shyvana later.",
@@ -1472,12 +1474,14 @@
         {
           "name": "Zeri",
           "stars": null,
-          "items": []
+          "items": [],
+          "level": 8
         },
         {
           "name": "Rell",
           "stars": null,
-          "items": []
+          "items": [],
+          "level": 9
         }
       ],
       "tips": "Do NOT equip Bard's horn because he will do no damage with his ability. If very rich with resources, you can also go for other 3 cost 3* tanks. If you have extra flex spots, go for more Swiftstrikers or add in 5 costs.",

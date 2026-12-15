@@ -130,12 +130,14 @@ CREATE TABLE IF NOT EXISTS comp_units (
   col int,
   stars int,
   items text[] NOT NULL DEFAULT '{}',
+  level int,
   PRIMARY KEY (comp_slug, role, position)
 );
 ALTER TABLE comp_units ADD COLUMN IF NOT EXISTS row int;
 ALTER TABLE comp_units ADD COLUMN IF NOT EXISTS col int;
 ALTER TABLE comp_units ADD COLUMN IF NOT EXISTS stars int;
 ALTER TABLE comp_units ADD COLUMN IF NOT EXISTS items text[] NOT NULL DEFAULT '{}';
+ALTER TABLE comp_units ADD COLUMN IF NOT EXISTS level int;
 DO $$ BEGIN
   ALTER TABLE comp_units ADD CONSTRAINT comp_units_row_range CHECK (row BETWEEN 0 AND 3);
 EXCEPTION WHEN duplicate_object THEN NULL; END $$;
