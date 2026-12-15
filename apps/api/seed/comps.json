@@ -515,6 +515,21 @@
         "name": "Zeri",
         "stars": null,
         "items": []
+      },
+      {
+        "name": "Locke",
+        "stars": null,
+        "items": []
+      },
+      {
+        "name": "Kayle",
+        "stars": null,
+        "items": []
+      },
+      {
+        "name": "Twisted Fate",
+        "stars": null,
+        "items": []
       }
     ]
   },
@@ -1331,6 +1346,11 @@
         "name": "Vladimir",
         "stars": null,
         "items": []
+      },
+      {
+        "name": "Nidalee",
+        "stars": null,
+        "items": []
       }
     ]
   },
@@ -1658,6 +1678,183 @@
         "name": "Nidalee",
         "stars": null,
         "items": []
+      },
+      {
+        "name": "Ahri",
+        "stars": null,
+        "items": []
+      }
+    ]
+  },
+  {
+    "slug": "pentakill-kayle-yorick-mordekaiser",
+    "title": "Pentakill Kayle Yorick Mordekaiser",
+    "titleVi": null,
+    "tier": "S",
+    "situational": false,
+    "rescued": false,
+    "style": "Fast 8",
+    "difficulty": 1,
+    "trend": null,
+    "playstyle": "Fast 8 · Kayle carry",
+    "playstyleVi": null,
+    "stats": {
+      "avg": 4.001,
+      "games": 34423,
+      "level": 8.82
+    },
+    "statsSource": "datatft",
+    "units": [
+      {
+        "name": "Infernal Idol",
+        "row": 0,
+        "col": 4,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Olaf",
+        "row": 0,
+        "col": 6,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Karthus",
+        "row": 3,
+        "col": 2,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Swain",
+        "row": 0,
+        "col": 5,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Viego",
+        "row": 2,
+        "col": 1,
+        "items": [
+          "Thief's Gloves"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Locke",
+        "row": 0,
+        "col": 3,
+        "items": [
+          "Pentakill Emblem"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Kayle",
+        "row": 3,
+        "col": 0,
+        "items": [
+          "Jeweled Gauntlet",
+          "Void Staff",
+          "Red Buff"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Yorick",
+        "row": 0,
+        "col": 2,
+        "items": [
+          "Warmog's Armor",
+          "Dragon's Claw",
+          "Bramble Vest"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Mordekaiser",
+        "row": 2,
+        "col": 0,
+        "items": [
+          "Edge of Night",
+          "Guinsoo's Rageblade",
+          "Bloodthirster"
+        ],
+        "stars": null
+      }
+    ],
+    "early": [
+      "Olaf",
+      "Gnar",
+      "Annie",
+      "Karthus",
+      "Gragas",
+      "Kai'Sa"
+    ],
+    "carry": "Kayle",
+    "items": [
+      "Jeweled Gauntlet",
+      "Void Staff",
+      "Red Buff"
+    ],
+    "augments": [
+      "Speedy Double Kill",
+      "Pentakill Crown",
+      "Verticality II",
+      "Cluttered Mind",
+      "Bodyguard Training",
+      "Comeback Story",
+      "Baron's Lair"
+    ],
+    "augmentTypes": [
+      "ITEMS",
+      "ECON",
+      "COMBAT",
+      "EMBLEM"
+    ],
+    "alt": [],
+    "tips": "Pentakill emblem very good to get star levels for Mordekaiser unlock. The Rock unit slots are flexible -> can replace them late game with Choreographers or upgraded 5 costs.",
+    "tipsVi": null,
+    "stages": [
+      {
+        "stage": "Stage 2",
+        "text": "Open with upgraded Pentakill and slam items on for Kayle. Gnar or Karthus can hold Kayle items. Double Rageblade is not even bad because Mordekaiser wants one later."
+      },
+      {
+        "stage": "Stage 3",
+        "text": "Level for more Pentakill and frontline. If you are ahead, you can level to 7 early to unlock Kayle."
+      },
+      {
+        "stage": "Stage 4",
+        "text": "Level to 8 and roll for 7 Pentakill to unlock Mordekaiser. Once stable, go 9 for 5 costs / Choreographers."
+      }
+    ],
+    "cover": {
+      "kind": "item",
+      "name": "Pentakill Emblem"
+    },
+    "levelNine": [
+      {
+        "name": "Zeri",
+        "stars": null,
+        "items": []
+      },
+      {
+        "name": "Garen",
+        "stars": null,
+        "items": []
+      },
+      {
+        "name": "Rakan",
+        "stars": null,
+        "items": []
+      },
+      {
+        "name": "Gnar",
+        "stars": null,
+        "items": []
       }
     ]
   },
@@ -1817,178 +2014,14 @@
         "name": "Yuumi",
         "stars": null,
         "items": []
-      }
-    ]
-  },
-  {
-    "slug": "pentakill-kayle-yorick-mordekaiser",
-    "title": "Pentakill Kayle Yorick Mordekaiser",
-    "titleVi": null,
-    "tier": "S",
-    "situational": false,
-    "rescued": false,
-    "style": "Fast 8",
-    "difficulty": 1,
-    "trend": null,
-    "playstyle": "Fast 8 · Kayle carry",
-    "playstyleVi": null,
-    "stats": {
-      "avg": 4.001,
-      "games": 34423,
-      "level": 8.82
-    },
-    "statsSource": "datatft",
-    "units": [
-      {
-        "name": "Infernal Idol",
-        "row": 0,
-        "col": 3,
-        "items": [],
-        "stars": null
       },
       {
-        "name": "Olaf",
-        "row": 0,
-        "col": 6,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Karthus",
-        "row": 3,
-        "col": 6,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Swain",
-        "row": 0,
-        "col": 4,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Viego",
-        "row": 2,
-        "col": 5,
-        "items": [
-          "Thief's Gloves"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Locke",
-        "row": 2,
-        "col": 2,
-        "items": [
-          "Pentakill Emblem"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Kayle",
-        "row": 3,
-        "col": 0,
-        "items": [
-          "Jeweled Gauntlet",
-          "Void Staff",
-          "Red Buff"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Yorick",
-        "row": 0,
-        "col": 2,
-        "items": [
-          "Warmog's Armor",
-          "Dragon's Claw",
-          "Bramble Vest"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Mordekaiser",
-        "row": 2,
-        "col": 0,
-        "items": [
-          "Edge of Night",
-          "Guinsoo's Rageblade",
-          "Bloodthirster"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Gnar",
-        "row": 3,
-        "col": 4,
-        "items": [],
-        "stars": null
-      }
-    ],
-    "early": [
-      "Olaf",
-      "Gnar",
-      "Annie",
-      "Karthus",
-      "Gragas",
-      "Kai'Sa"
-    ],
-    "carry": "Kayle",
-    "items": [
-      "Jeweled Gauntlet",
-      "Void Staff",
-      "Red Buff"
-    ],
-    "augments": [
-      "Speedy Double Kill",
-      "Pentakill Crown",
-      "Verticality II",
-      "Cluttered Mind",
-      "Bodyguard Training",
-      "Comeback Story",
-      "Baron's Lair"
-    ],
-    "augmentTypes": [
-      "ITEMS",
-      "ECON",
-      "COMBAT",
-      "EMBLEM"
-    ],
-    "alt": [],
-    "tips": "Pentakill emblem very good to get star levels for Mordekaiser unlock. The Rock unit slots are flexible -> can replace them late game with Choreographers or upgraded 5 costs.",
-    "tipsVi": null,
-    "stages": [
-      {
-        "stage": "Stage 2",
-        "text": "Open with upgraded Pentakill and slam items on for Kayle. Gnar or Karthus can hold Kayle items. Double Rageblade is not even bad because Mordekaiser wants one later."
-      },
-      {
-        "stage": "Stage 3",
-        "text": "Level for more Pentakill and frontline. If you are ahead, you can level to 7 early to unlock Kayle."
-      },
-      {
-        "stage": "Stage 4",
-        "text": "Level to 8 and roll for 7 Pentakill to unlock Mordekaiser. Once stable, go 9 for 5 costs / Choreographers."
-      }
-    ],
-    "cover": {
-      "kind": "item",
-      "name": "Pentakill Emblem"
-    },
-    "levelNine": [
-      {
-        "name": "Zeri",
+        "name": "Amumu",
         "stars": null,
         "items": []
       },
       {
-        "name": "Garen",
-        "stars": null,
-        "items": []
-      },
-      {
-        "name": "Rakan",
+        "name": "Dr. Mundo",
         "stars": null,
         "items": []
       }
@@ -2162,7 +2195,7 @@
     "rescued": false,
     "style": "Reroll",
     "difficulty": 1,
-    "trend": "up",
+    "trend": "down",
     "playstyle": "Reroll · Jax carry",
     "playstyleVi": null,
     "stats": {
@@ -2245,13 +2278,6 @@
           "Thief's Gloves"
         ],
         "stars": null
-      },
-      {
-        "name": "Dr. Mundo",
-        "row": 0,
-        "col": 0,
-        "items": [],
-        "stars": null
       }
     ],
     "early": [
@@ -2318,6 +2344,11 @@
           "Infinity Edge",
           "Spear of Shojin"
         ]
+      },
+      {
+        "name": "Dr. Mundo",
+        "stars": null,
+        "items": []
       }
     ]
   },
@@ -2402,27 +2433,6 @@
         "col": 5,
         "items": [],
         "stars": null
-      },
-      {
-        "name": "Kennen",
-        "row": null,
-        "col": null,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Vi",
-        "row": 0,
-        "col": 6,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Seraphine",
-        "row": null,
-        "col": null,
-        "items": [],
-        "stars": null
       }
     ],
     "early": [
@@ -2493,7 +2503,22 @@
     },
     "levelNine": [
       {
+        "name": "Vi",
+        "stars": null,
+        "items": []
+      },
+      {
         "name": "Zeri",
+        "stars": null,
+        "items": []
+      },
+      {
+        "name": "Kennen",
+        "stars": null,
+        "items": []
+      },
+      {
+        "name": "Seraphine",
         "stars": null,
         "items": []
       }
@@ -2531,7 +2556,7 @@
       {
         "name": "Ziggs",
         "row": 3,
-        "col": 5,
+        "col": 6,
         "items": [],
         "stars": null
       },
@@ -2574,21 +2599,7 @@
       {
         "name": "Syndra",
         "row": 2,
-        "col": 2,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Zac",
-        "row": 1,
-        "col": 3,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Taliyah",
-        "row": 3,
-        "col": 6,
+        "col": 0,
         "items": [],
         "stars": null
       }
@@ -2656,6 +2667,16 @@
       },
       {
         "name": "Yorick",
+        "stars": null,
+        "items": []
+      },
+      {
+        "name": "Zac",
+        "stars": null,
+        "items": []
+      },
+      {
+        "name": "Taliyah",
         "stars": null,
         "items": []
       }
@@ -2837,6 +2858,16 @@
         "name": "Galio",
         "stars": null,
         "items": []
+      },
+      {
+        "name": "Zoe",
+        "stars": null,
+        "items": []
+      },
+      {
+        "name": "Rell",
+        "stars": null,
+        "items": []
       }
     ]
   },
@@ -3000,191 +3031,19 @@
         "name": "Rakan",
         "stars": null,
         "items": []
-      }
-    ]
-  },
-  {
-    "slug": "axe-crescendo-olaf-reroll",
-    "title": "Juggernaut Karthus Reroll",
-    "titleVi": null,
-    "tier": "B",
-    "situational": false,
-    "rescued": false,
-    "style": "Reroll",
-    "difficulty": 1,
-    "trend": "up",
-    "playstyle": "Reroll · Karthus carry",
-    "playstyleVi": null,
-    "stats": {
-      "avg": 4.83,
-      "games": 1508,
-      "level": 8
-    },
-    "statsSource": "MetaTFT",
-    "units": [
-      {
-        "name": "Olaf",
-        "row": 0,
-        "col": 0,
-        "items": [
-          "Radiant Kraken's Fury",
-          "Guinsoo's Rageblade",
-          "Infinity Edge"
-        ],
-        "stars": null
       },
       {
-        "name": "Taric",
-        "row": 0,
-        "col": 4,
-        "items": [
-          "Crownguard",
-          "Protector's Vow",
-          "Evenshroud"
-        ],
-        "stars": 3
+        "name": "Garen",
+        "stars": null,
+        "items": []
       },
       {
-        "name": "Annie",
-        "row": 0,
-        "col": 5,
-        "items": [
-          "Gargoyle Stoneplate",
-          "Warmog's Armor",
-          "Protector's Vow"
-        ],
-        "stars": 3
-      },
-      {
-        "name": "Karthus",
-        "row": 3,
-        "col": 6,
-        "items": [
-          "Spear of Shojin",
-          "Striker's Flail",
-          "Jeweled Gauntlet"
-        ],
-        "stars": 3
+        "name": "Ahri",
+        "stars": null,
+        "items": []
       },
       {
         "name": "Seraphine",
-        "row": 3,
-        "col": 5,
-        "items": [
-          "Void Staff",
-          "Spear of Shojin",
-          "Morellonomicon"
-        ],
-        "stars": 3
-      },
-      {
-        "name": "Braum",
-        "row": 0,
-        "col": 1,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Yorick",
-        "row": 0,
-        "col": 3,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Zac",
-        "row": 0,
-        "col": 2,
-        "items": [
-          "Crownguard",
-          "Gargoyle Stoneplate",
-          "Warmog's Armor"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Maracas",
-        "row": 1,
-        "col": 2,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Vi",
-        "row": 2,
-        "col": 2,
-        "items": [],
-        "stars": null
-      }
-    ],
-    "early": [
-      "Gnar",
-      "Olaf",
-      "Karthus",
-      "Seraphine",
-      "Taric",
-      "Annie"
-    ],
-    "carry": "Karthus",
-    "items": [
-      "Spear of Shojin",
-      "Striker's Flail",
-      "Jeweled Gauntlet"
-    ],
-    "augments": [
-      "Staffsmith",
-      "Prismatic Ticket",
-      "Chalice of Power",
-      "Pandora's Bench",
-      "Cybernetic Uplink",
-      "Glass Cannon II"
-    ],
-    "augmentTypes": [
-      "ITEMS",
-      "ECON",
-      "COMBAT"
-    ],
-    "alt": [
-      {
-        "name": "Karthus",
-        "stars": null,
-        "items": [
-          "Luden's Tempest",
-          "Manazane",
-          "Eternal Pact"
-        ]
-      }
-    ],
-    "tips": "Position open in the center for Zoe to snipe the enemy carry unit. Mel / Vlad can flex in if you have emblems or extra team spot. Can also flex in other emblems like Beach Pop or Arcanist.",
-    "tipsVi": null,
-    "stages": [
-      {
-        "stage": "Stage 2",
-        "text": "Roll 4 times before Stage 2 carousel to unlock Seraphine and field her. You can temporarily carry other Arcanists like Zoe until you get Karthus 2."
-      },
-      {
-        "stage": "Stage 3",
-        "text": "Level to 6 and roll for your 2* upgrades to stabilize and win streak Stage 3. Econ up and slow roll above 50g for 3*."
-      },
-      {
-        "stage": "Stage 4",
-        "text": "Finish your 4th 3* and start leveling for more frontline. Level up for 6 Juggernauts, Beach Pop, or more Arcanists as needed."
-      }
-    ],
-    "cover": null,
-    "levelNine": [
-      {
-        "name": "Mel",
-        "stars": null,
-        "items": []
-      },
-      {
-        "name": "Vladimir",
-        "stars": null,
-        "items": []
-      },
-      {
-        "name": "Graves",
         "stars": null,
         "items": []
       }
@@ -3640,13 +3499,6 @@
         "col": 1,
         "items": [],
         "stars": null
-      },
-      {
-        "name": "Yuumi",
-        "row": null,
-        "col": null,
-        "items": [],
-        "stars": null
       }
     ],
     "early": [
@@ -3717,6 +3569,11 @@
       },
       {
         "name": "Gnar",
+        "stars": null,
+        "items": []
+      },
+      {
+        "name": "Yuumi",
         "stars": null,
         "items": []
       }
@@ -3985,20 +3842,6 @@
         "col": 4,
         "items": [],
         "stars": null
-      },
-      {
-        "name": "Garen",
-        "row": 0,
-        "col": 6,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Renata Glasc",
-        "row": 3,
-        "col": 0,
-        "items": [],
-        "stars": null
       }
     ],
     "early": [
@@ -4068,6 +3911,16 @@
       },
       {
         "name": "Yasuo",
+        "stars": null,
+        "items": []
+      },
+      {
+        "name": "Garen",
+        "stars": null,
+        "items": []
+      },
+      {
+        "name": "Renata Glasc",
         "stars": null,
         "items": []
       }
@@ -4250,6 +4103,184 @@
     ]
   },
   {
+    "slug": "juggernaut-karthus-reroll",
+    "title": "Juggernaut Karthus Reroll",
+    "titleVi": null,
+    "tier": "B",
+    "situational": false,
+    "rescued": false,
+    "style": "Reroll",
+    "difficulty": 1,
+    "trend": "up",
+    "playstyle": "Reroll · Karthus carry",
+    "playstyleVi": null,
+    "stats": {
+      "avg": 4.476,
+      "games": 3063,
+      "level": 7.83
+    },
+    "statsSource": "datatft",
+    "units": [
+      {
+        "name": "Olaf",
+        "row": 0,
+        "col": 0,
+        "items": [
+          "Radiant Kraken's Fury",
+          "Guinsoo's Rageblade",
+          "Infinity Edge"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Taric",
+        "row": 0,
+        "col": 4,
+        "items": [
+          "Crownguard",
+          "Protector's Vow",
+          "Evenshroud"
+        ],
+        "stars": 3
+      },
+      {
+        "name": "Annie",
+        "row": 0,
+        "col": 5,
+        "items": [
+          "Gargoyle Stoneplate",
+          "Warmog's Armor",
+          "Protector's Vow"
+        ],
+        "stars": 3
+      },
+      {
+        "name": "Karthus",
+        "row": 3,
+        "col": 6,
+        "items": [
+          "Spear of Shojin",
+          "Striker's Flail",
+          "Jeweled Gauntlet"
+        ],
+        "stars": 3
+      },
+      {
+        "name": "Seraphine",
+        "row": 3,
+        "col": 5,
+        "items": [
+          "Void Staff",
+          "Spear of Shojin",
+          "Morellonomicon"
+        ],
+        "stars": 3
+      },
+      {
+        "name": "Braum",
+        "row": 0,
+        "col": 1,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Yorick",
+        "row": 0,
+        "col": 3,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Zac",
+        "row": 0,
+        "col": 2,
+        "items": [
+          "Crownguard",
+          "Gargoyle Stoneplate",
+          "Warmog's Armor"
+        ],
+        "stars": null
+      }
+    ],
+    "early": [
+      "Gnar",
+      "Olaf",
+      "Karthus",
+      "Seraphine",
+      "Taric",
+      "Annie"
+    ],
+    "carry": "Karthus",
+    "items": [
+      "Spear of Shojin",
+      "Striker's Flail",
+      "Jeweled Gauntlet"
+    ],
+    "augments": [
+      "Staffsmith",
+      "Prismatic Ticket",
+      "Chalice of Power",
+      "Pandora's Bench",
+      "Cybernetic Uplink",
+      "Glass Cannon II"
+    ],
+    "augmentTypes": [
+      "ITEMS",
+      "ECON",
+      "COMBAT"
+    ],
+    "alt": [
+      {
+        "name": "Karthus",
+        "stars": null,
+        "items": [
+          "Luden's Tempest",
+          "Manazane",
+          "Eternal Pact"
+        ]
+      }
+    ],
+    "tips": "Position open in the center for Zoe to snipe the enemy carry unit. Mel / Vlad can flex in if you have emblems or extra team spot. Can also flex in other emblems like Beach Pop or Arcanist.",
+    "tipsVi": null,
+    "stages": [
+      {
+        "stage": "Stage 2",
+        "text": "Roll 4 times before Stage 2 carousel to unlock Seraphine and field her. You can temporarily carry other Arcanists like Zoe until you get Karthus 2."
+      },
+      {
+        "stage": "Stage 3",
+        "text": "Level to 6 and roll for your 2* upgrades to stabilize and win streak Stage 3. Econ up and slow roll above 50g for 3*."
+      },
+      {
+        "stage": "Stage 4",
+        "text": "Finish your 4th 3* and start leveling for more frontline. Level up for 6 Juggernauts, Beach Pop, or more Arcanists as needed."
+      }
+    ],
+    "cover": null,
+    "levelNine": [
+      {
+        "name": "Mel",
+        "stars": null,
+        "items": []
+      },
+      {
+        "name": "Vladimir",
+        "stars": null,
+        "items": []
+      },
+      {
+        "name": "Graves",
+        "stars": null,
+        "items": []
+      },
+      {
+        "name": "Vi",
+        "stars": null,
+        "items": []
+      }
+    ]
+  },
+  {
     "slug": "ionic-spark-jinx-gwen",
     "title": "Ionic Spark Jinx Gwen",
     "titleVi": null,
@@ -4413,163 +4444,6 @@
     ]
   },
   {
-    "slug": "juggernaut-karthus-reroll",
-    "title": "Axe Crescendo Olaf Reroll",
-    "titleVi": null,
-    "tier": "C",
-    "situational": true,
-    "rescued": false,
-    "style": "Reroll",
-    "difficulty": 1,
-    "trend": "up",
-    "playstyle": "Reroll · Olaf carry",
-    "playstyleVi": null,
-    "stats": {
-      "avg": 4.83,
-      "games": 1508,
-      "level": 8
-    },
-    "statsSource": "MetaTFT",
-    "units": [
-      {
-        "name": "Olaf",
-        "row": 0,
-        "col": 2,
-        "items": [
-          "Guinsoo's Rageblade",
-          "Kraken's Fury",
-          "Infinity Edge"
-        ],
-        "stars": 3
-      },
-      {
-        "name": "Taric",
-        "row": null,
-        "col": null,
-        "items": [
-          "Evenshroud",
-          "Crownguard",
-          "Protector's Vow"
-        ],
-        "stars": 3
-      },
-      {
-        "name": "Annie",
-        "row": 0,
-        "col": 5,
-        "items": [
-          "Crownguard",
-          "Gargoyle Stoneplate",
-          "Spirit Visage"
-        ],
-        "stars": 3
-      },
-      {
-        "name": "Karthus",
-        "row": 3,
-        "col": 6,
-        "items": [
-          "Luden's Tempest",
-          "Jeweled Gauntlet",
-          "Blue Buff"
-        ],
-        "stars": 3
-      },
-      {
-        "name": "Braum",
-        "row": 0,
-        "col": 0,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Yorick",
-        "row": 0,
-        "col": 4,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Zac",
-        "row": 0,
-        "col": 1,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Gragas",
-        "row": 0,
-        "col": 3,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Seraphine",
-        "row": 3,
-        "col": 5,
-        "items": [],
-        "stars": null
-      }
-    ],
-    "early": [
-      "Gnar",
-      "Olaf",
-      "Annie",
-      "Karthus",
-      "Seraphine"
-    ],
-    "carry": "Olaf",
-    "items": [
-      "Guinsoo's Rageblade",
-      "Kraken's Fury",
-      "Infinity Edge"
-    ],
-    "augments": [
-      "Missed Connections",
-      "Swordsmith",
-      "Boxing Lessons",
-      "Ascension",
-      "All That Shimmers",
-      "Portable Forge"
-    ],
-    "augmentTypes": [
-      "ITEMS",
-      "ECON",
-      "COMBAT"
-    ],
-    "alt": [],
-    "tips": "Annie provides free anti-heal but you can still build it if needed. Annie 3 and Karthus 3 are luxury chase units only if you're ahead / high rolling + can itemize them.",
-    "tipsVi": null,
-    "stages": [
-      {
-        "stage": "Stage 2",
-        "text": "Play around Pentakill opener and slam your Olaf items. Avoid spending any gold to level up. Econ up and hold only relevant cheap units."
-      },
-      {
-        "stage": "Stage 3",
-        "text": "Slow roll above 50g for Olaf and Taric 3. If you're rich and hitting lots of copies of Annie and Karthus, you can consider chasing those units + itemizing them."
-      },
-      {
-        "stage": "Stage 4",
-        "text": "Finish your 3* then push levels for 6 Juggernauts. Cap with Graves 2 + Renegade with items."
-      }
-    ],
-    "cover": {
-      "kind": "augment",
-      "name": "Axe Crescendo"
-    },
-    "levelNine": [
-      {
-        "name": "Graves",
-        "stars": null,
-        "items": [
-          "Sterak's Gage",
-          "Infinity Edge"
-        ]
-      }
-    ]
-  },
-  {
     "slug": "tibbers-i-can-t-see-the-stage-annie-hero-augment",
     "title": "Tibbers, I Can't See The Stage Annie Hero Augment",
     "titleVi": null,
@@ -4669,13 +4543,6 @@
         "col": 5,
         "items": [],
         "stars": null
-      },
-      {
-        "name": "Ekko",
-        "row": 2,
-        "col": 3,
-        "items": [],
-        "stars": null
       }
     ],
     "early": [
@@ -4734,7 +4601,13 @@
       "kind": "augment",
       "name": "Tibbers! I Can't See the Stage"
     },
-    "levelNine": []
+    "levelNine": [
+      {
+        "name": "Ekko",
+        "stars": null,
+        "items": []
+      }
+    ]
   },
   {
     "slug": "juggernaut-vayne-graves",
@@ -5087,125 +4960,110 @@
     ]
   },
   {
-    "slug": "gu-feng-xayah-wukong-lee-sin-janna",
-    "title": "Gu Feng Xayah",
+    "slug": "axe-crescendo-olaf-reroll",
+    "title": "Axe Crescendo Olaf Reroll",
     "titleVi": null,
-    "tier": "B",
+    "tier": "C",
     "situational": true,
     "rescued": false,
-    "style": "Fast 9",
-    "difficulty": 3,
-    "trend": "down",
-    "playstyle": "Fast 9 · Xayah carry",
+    "style": "Reroll",
+    "difficulty": 1,
+    "trend": null,
+    "playstyle": "Reroll · Olaf carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.3719,
-      "games": 35595,
-      "level": 8.88
+      "avg": 4.476,
+      "games": 3063,
+      "level": 7.83
     },
     "statsSource": "datatft",
     "units": [
       {
-        "name": "K'Sante",
-        "row": 0,
-        "col": 0,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Alune",
-        "row": 3,
-        "col": 4,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Leona",
-        "row": 0,
-        "col": 1,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Wukong",
-        "row": 0,
-        "col": 4,
-        "items": [
-          "Warmog's Armor",
-          "Bramble Vest",
-          "Dragon's Claw"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Xayah",
+        "name": "Olaf",
         "row": 3,
         "col": 6,
         "items": [
-          "Last Whisper",
-          "Spear of Shojin",
+          "Guinsoo's Rageblade",
+          "Kraken's Fury",
           "Infinity Edge"
         ],
+        "stars": 3
+      },
+      {
+        "name": "Taric",
+        "row": 0,
+        "col": 5,
+        "items": [
+          "Evenshroud",
+          "Crownguard",
+          "Protector's Vow"
+        ],
+        "stars": 3
+      },
+      {
+        "name": "Annie",
+        "row": 0,
+        "col": 4,
+        "items": [
+          "Crownguard",
+          "Gargoyle Stoneplate",
+          "Spirit Visage"
+        ],
+        "stars": 3
+      },
+      {
+        "name": "Karthus",
+        "row": 3,
+        "col": 0,
+        "items": [
+          "Luden's Tempest",
+          "Jeweled Gauntlet",
+          "Blue Buff"
+        ],
+        "stars": 3
+      },
+      {
+        "name": "Braum",
+        "row": 0,
+        "col": 3,
+        "items": [],
         "stars": null
       },
       {
-        "name": "Dr. Mundo",
+        "name": "Yorick",
         "row": 0,
         "col": 2,
         "items": [],
         "stars": null
       },
       {
-        "name": "Miss Fortune",
-        "row": 3,
-        "col": 0,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Janna",
-        "row": 3,
-        "col": 5,
-        "items": [
-          "Morellonomicon",
-          "Rabadon's Deathcap",
-          "Spear of Shojin"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Lee Sin",
+        "name": "Zac",
         "row": 0,
-        "col": 3,
-        "items": [
-          "Sterak's Gage",
-          "Edge of Night"
-        ],
+        "col": 1,
+        "items": [],
         "stars": null
       }
     ],
     "early": [
-      "Elise",
-      "Sett",
-      "Lucian",
-      "Ezreal",
-      "Xayah",
-      "Galio"
+      "Gnar",
+      "Olaf",
+      "Annie",
+      "Karthus",
+      "Seraphine"
     ],
-    "carry": "Xayah",
+    "carry": "Olaf",
     "items": [
-      "Last Whisper",
-      "Spear of Shojin",
+      "Guinsoo's Rageblade",
+      "Kraken's Fury",
       "Infinity Edge"
     ],
     "augments": [
+      "Missed Connections",
+      "Swordsmith",
+      "Boxing Lessons",
+      "Ascension",
       "All That Shimmers",
-      "Bodyguard Training",
-      "Epic Rolldown",
-      "Advanced Loan",
-      "Augmented Power",
-      "Booster Pack",
-      "Sword Overflow"
+      "Portable Forge"
     ],
     "augmentTypes": [
       "ITEMS",
@@ -5213,36 +5071,42 @@
       "COMBAT"
     ],
     "alt": [],
-    "tips": "Only play with early Xayah (before Stage 3 carousel) with reasonable AD items + can make interest gold to unlock Janna too. Only take Beast Scroll for Level 11 if very confident 1 or fewer people can out cap you on 9. Position Janna to tornado enemy carry on other side.",
+    "tips": "Annie provides free anti-heal but you can still build it if needed. Annie 3 and Karthus 3 are luxury chase units only if you're ahead / high rolling + can itemize them.",
     "tipsVi": null,
     "stages": [
       {
         "stage": "Stage 2",
-        "text": "Do not angle for this composition unless you hit an early Xayah and are ahead / win streaking. If lose streaking, avoid this line."
+        "text": "Play around Pentakill opener and slam your Olaf items. Avoid spending any gold to level up. Econ up and hold only relevant cheap units."
       },
       {
         "stage": "Stage 3",
-        "text": "Field Xayah ASAP to start stacking damage for Wukong / interest for Janna. If very rich, you can unlock Alune early on 7."
+        "text": "Slow roll above 50g for Olaf and Taric 3. If you're rich and hitting lots of copies of Annie and Karthus, you can consider chasing those units + itemizing them."
       },
       {
         "stage": "Stage 4",
-        "text": "Level to 8 and roll until you have Xayah 2 + Wukong 2 then push 9. If the lobby is very high cap, take Scroll of Prayer to be safe."
+        "text": "Finish your 3* then push levels for 6 Juggernauts. Cap with Graves 2 + Renegade with items."
       }
     ],
-    "cover": null,
+    "cover": {
+      "kind": "augment",
+      "name": "Axe Crescendo"
+    },
     "levelNine": [
       {
-        "name": "Rell",
+        "name": "Graves",
+        "stars": null,
+        "items": [
+          "Sterak's Gage",
+          "Infinity Edge"
+        ]
+      },
+      {
+        "name": "Gragas",
         "stars": null,
         "items": []
       },
       {
-        "name": "Malzahar",
-        "stars": null,
-        "items": []
-      },
-      {
-        "name": "Alistar",
+        "name": "Seraphine",
         "stars": null,
         "items": []
       }
@@ -5414,6 +5278,168 @@
     ]
   },
   {
+    "slug": "gu-feng-xayah-wukong-lee-sin-janna",
+    "title": "Gu Feng Xayah",
+    "titleVi": null,
+    "tier": "B",
+    "situational": true,
+    "rescued": false,
+    "style": "Fast 9",
+    "difficulty": 3,
+    "trend": "down",
+    "playstyle": "Fast 9 · Xayah carry",
+    "playstyleVi": null,
+    "stats": {
+      "avg": 4.3719,
+      "games": 35595,
+      "level": 8.88
+    },
+    "statsSource": "datatft",
+    "units": [
+      {
+        "name": "K'Sante",
+        "row": 0,
+        "col": 0,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Alune",
+        "row": 3,
+        "col": 4,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Leona",
+        "row": 0,
+        "col": 1,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Wukong",
+        "row": 0,
+        "col": 4,
+        "items": [
+          "Warmog's Armor",
+          "Bramble Vest",
+          "Dragon's Claw"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Xayah",
+        "row": 3,
+        "col": 6,
+        "items": [
+          "Last Whisper",
+          "Spear of Shojin",
+          "Infinity Edge"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Dr. Mundo",
+        "row": 0,
+        "col": 2,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Miss Fortune",
+        "row": 3,
+        "col": 0,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Janna",
+        "row": 3,
+        "col": 5,
+        "items": [
+          "Morellonomicon",
+          "Rabadon's Deathcap",
+          "Spear of Shojin"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Lee Sin",
+        "row": 0,
+        "col": 3,
+        "items": [
+          "Sterak's Gage",
+          "Edge of Night"
+        ],
+        "stars": null
+      }
+    ],
+    "early": [
+      "Elise",
+      "Sett",
+      "Lucian",
+      "Ezreal",
+      "Xayah",
+      "Galio"
+    ],
+    "carry": "Xayah",
+    "items": [
+      "Last Whisper",
+      "Spear of Shojin",
+      "Infinity Edge"
+    ],
+    "augments": [
+      "All That Shimmers",
+      "Bodyguard Training",
+      "Epic Rolldown",
+      "Advanced Loan",
+      "Augmented Power",
+      "Booster Pack",
+      "Sword Overflow"
+    ],
+    "augmentTypes": [
+      "ITEMS",
+      "ECON",
+      "COMBAT"
+    ],
+    "alt": [],
+    "tips": "Only play with early Xayah (before Stage 3 carousel) with reasonable AD items + can make interest gold to unlock Janna too. Only take Beast Scroll for Level 11 if very confident 1 or fewer people can out cap you on 9. Position Janna to tornado enemy carry on other side.",
+    "tipsVi": null,
+    "stages": [
+      {
+        "stage": "Stage 2",
+        "text": "Do not angle for this composition unless you hit an early Xayah and are ahead / win streaking. If lose streaking, avoid this line."
+      },
+      {
+        "stage": "Stage 3",
+        "text": "Field Xayah ASAP to start stacking damage for Wukong / interest for Janna. If very rich, you can unlock Alune early on 7."
+      },
+      {
+        "stage": "Stage 4",
+        "text": "Level to 8 and roll until you have Xayah 2 + Wukong 2 then push 9. If the lobby is very high cap, take Scroll of Prayer to be safe."
+      }
+    ],
+    "cover": null,
+    "levelNine": [
+      {
+        "name": "Rell",
+        "stars": null,
+        "items": []
+      },
+      {
+        "name": "Malzahar",
+        "stars": null,
+        "items": []
+      },
+      {
+        "name": "Alistar",
+        "stars": null,
+        "items": []
+      }
+    ]
+  },
+  {
     "slug": "heartsteel-aphelios-alune",
     "title": "Heartsteel Aphelios Alune",
     "titleVi": null,
@@ -5514,13 +5540,6 @@
           "Last Whisper"
         ],
         "stars": null
-      },
-      {
-        "name": "Nunu & Willump",
-        "row": 2,
-        "col": 4,
-        "items": [],
-        "stars": null
       }
     ],
     "early": [
@@ -5581,6 +5600,11 @@
     "levelNine": [
       {
         "name": "Ezreal",
+        "stars": null,
+        "items": []
+      },
+      {
+        "name": "Nunu & Willump",
         "stars": null,
         "items": []
       }
@@ -5768,8 +5792,8 @@
     "units": [
       {
         "name": "Elise",
-        "row": 1,
-        "col": 0,
+        "row": 0,
+        "col": 6,
         "items": [
           "Jeweled Gauntlet",
           "Hand Of Justice",
@@ -5779,29 +5803,29 @@
       },
       {
         "name": "Annie",
-        "row": 0,
-        "col": 6,
+        "row": 1,
+        "col": 4,
         "items": [],
         "stars": null
       },
       {
         "name": "Swain",
         "row": 0,
-        "col": 2,
+        "col": 0,
         "items": [],
         "stars": null
       },
       {
         "name": "Tibbers",
         "row": 2,
-        "col": 2,
+        "col": 5,
         "items": [],
         "stars": null
       },
       {
         "name": "Aurora",
-        "row": 3,
-        "col": 0,
+        "row": 1,
+        "col": 6,
         "items": [
           "Morellonomicon",
           "Spear of Shojin"
@@ -5810,7 +5834,7 @@
       },
       {
         "name": "Jinx",
-        "row": 3,
+        "row": 2,
         "col": 6,
         "items": [
           "Guinsoo's Rageblade",
@@ -5821,7 +5845,7 @@
       {
         "name": "Shyvana",
         "row": 0,
-        "col": 1,
+        "col": 5,
         "items": [
           "Crownguard",
           "Gargoyle Stoneplate",
@@ -5832,19 +5856,12 @@
       {
         "name": "Gwen",
         "row": 1,
-        "col": 1,
+        "col": 5,
         "items": [
           "Jeweled Gauntlet",
           "Striker's Flail",
           "Void Staff"
         ],
-        "stars": null
-      },
-      {
-        "name": "Nunu & Willump",
-        "row": 2,
-        "col": 1,
-        "items": [],
         "stars": null
       }
     ],
@@ -5895,7 +5912,13 @@
       "kind": "augment",
       "name": "Bite Marks"
     },
-    "levelNine": []
+    "levelNine": [
+      {
+        "name": "Nunu & Willump",
+        "stars": null,
+        "items": []
+      }
+    ]
   },
   {
     "slug": "encore-ezreal-reroll",
@@ -6311,13 +6334,6 @@
         "col": 2,
         "items": [],
         "stars": null
-      },
-      {
-        "name": "Kai'Sa",
-        "row": 3,
-        "col": 6,
-        "items": [],
-        "stars": null
       }
     ],
     "early": [
@@ -6377,6 +6393,11 @@
           "Infinity Edge",
           "Edge of Night"
         ]
+      },
+      {
+        "name": "Kai'Sa",
+        "stars": null,
+        "items": []
       }
     ]
   },

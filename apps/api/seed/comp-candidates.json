@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T03:45:34.923Z",
+  "generatedAt": "2026-12-15T04:55:56.435Z",
   "set": 19,
   "patch": "19.1",
   "sources": [
@@ -167,6 +167,11 @@
         },
         {
           "name": "Pyke",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Taliyah",
           "stars": null,
           "items": []
         }
@@ -1348,7 +1353,7 @@
       "gaps": [
         "augments"
       ],
-      "score": 0.361,
+      "score": 0.362,
       "rescued": null,
       "overlay": null,
       "reason": "thiếu: augments"
