@@ -809,8 +809,8 @@ function deterministicAnswer(
   return {
     status: 'unsupported',
     answer: isVi(lang)
-      ? 'Mình hỗ trợ tra cứu tướng, trang bị, tộc hệ, nâng cấp, tìm comp, so sánh comp, số liệu TFTIQ và patch notes trong Set 18.'
-      : 'I support champion, item, trait, augment lookup, comp search, comp comparison, TFTIQ stats and patch notes for Set 18.',
+      ? `Mình hỗ trợ tra cứu tướng, trang bị, tộc hệ, nâng cấp, tìm comp, so sánh comp, số liệu TFTIQ và patch notes trong Set ${meta.setId}.`
+      : `I support champion, item, trait, augment lookup, comp search, comp comparison, TFTIQ stats and patch notes for Set ${meta.setId}.`,
   };
 }
 
@@ -838,23 +838,23 @@ const PERSONA_WORD =
 const CAPABILITY_WORD =
   /\b(ban lam duoc gi|lam duoc gi|ban giup duoc gi|giup gi|ho tro gi|ban ho tro gi|what can you do|what do you do|how can you help)\b/;
 
-export function tomoPersonaReply(text: string, lang: Lang): string | null {
+export function tomoPersonaReply(text: string, lang: Lang, setId: string): string | null {
   const vi = lang === 'vi';
   const normalized = normalizeSpaced(text);
   if (GREETING_WORD.test(normalized) && normalized.split(' ').filter(Boolean).length <= 5) {
     return vi
-      ? 'Chào bạn! Mình là Tomo 🤖 — trợ lý AI của TFTIQ. Mình đọc dữ liệu Mùa 18 để gợi ý đội hình, cách lên đồ và nâng cấp; hỏi mình câu đầu tiên đi!'
-      : "Hi! I'm Tomo 🤖 — TFTIQ's AI assistant. I read live Set 18 data to suggest comps, builds and augments; fire away with your first question!";
+      ? `Chào bạn! Mình là Tomo 🤖 — trợ lý AI của TFTIQ. Mình đọc dữ liệu Mùa ${setId} để gợi ý đội hình, cách lên đồ và nâng cấp; hỏi mình câu đầu tiên đi!`
+      : `Hi! I'm Tomo 🤖 — TFTIQ's AI assistant. I read live Set ${setId} data to suggest comps, builds and augments; fire away with your first question!`;
   }
   if (PERSONA_WORD.test(normalized)) {
     return vi
-      ? 'Mình là Tomo — chú drone nhỏ đậu góc phải trên màn hình, và là trợ lý AI của TFTIQ. Mình trả lời dựa trên dữ liệu TFT Mùa 18: tướng, trang bị, nâng cấp, đội hình và kinh tế; chỗ nào chưa chắc mình sẽ nói rõ. Bấm vào mình cũng ra biểu cảm đấy!'
-      : "I'm Tomo — the little drone perched in the top-right corner, and TFTIQ's AI assistant. I answer from current Set 18 TFT data (champions, items, augments, comps, economy) and flag whatever I can't verify. Boop me for a reaction!";
+      ? `Mình là Tomo — chú drone nhỏ đậu góc phải trên màn hình, và là trợ lý AI của TFTIQ. Mình trả lời dựa trên dữ liệu TFT Mùa ${setId}: tướng, trang bị, nâng cấp, đội hình và kinh tế; chỗ nào chưa chắc mình sẽ nói rõ. Bấm vào mình cũng ra biểu cảm đấy!`
+      : `I'm Tomo — the little drone perched in the top-right corner, and TFTIQ's AI assistant. I answer from current Set ${setId} TFT data (champions, items, augments, comps, economy) and flag whatever I can't verify. Boop me for a reaction!`;
   }
   if (CAPABILITY_WORD.test(normalized)) {
     return vi
-      ? 'Mình giúp được: gợi ý đội hình theo tướng/trang bị/nâng cấp bạn đang có, tra cứu tướng & trang bị, so sánh hai comp, kế hoạch kinh tế và cơ chế Mùa 18. Hỏi thẳng luôn nhé!'
-      : 'I can suggest comps from the champions, items or augments you have, look up units and items, compare two comps, plan your economy and explain Set 18 mechanics. Just ask!';
+      ? `Mình giúp được: gợi ý đội hình theo tướng/trang bị/nâng cấp bạn đang có, tra cứu tướng & trang bị, so sánh hai comp, kế hoạch kinh tế và cơ chế Mùa ${setId}. Hỏi thẳng luôn nhé!`
+      : `I can suggest comps from the champions, items or augments you have, look up units and items, compare two comps, plan your economy and explain Set ${setId} mechanics. Just ask!`;
   }
   return null;
 }
@@ -1007,7 +1007,7 @@ async function answerAssistantImpl(
     };
   }
 
-  const personaReply = tomoPersonaReply(request.message, request.lang);
+  const personaReply = tomoPersonaReply(request.message, request.lang, meta.setId);
   if (personaReply) {
     logReasoningStep({
       step: 'intent_detection',

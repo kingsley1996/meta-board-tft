@@ -288,8 +288,8 @@ export function buildStrategyPlan(analysis: StrategyAnalysis, lang: Lang, patch:
         ? 'Khuyến nghị là heuristic từ bảng XP/shop odds, không phải tỉ lệ thắng hay mô phỏng.'
         : 'This is a heuristic from the XP and shop-odds tables, not a win-rate or simulation.',
       vi
-        ? `Số liệu hệ thống theo Set 18 patch ${patch}; giá trị có thể đổi khi game cập nhật.`
-        : `System numbers are Set 18 patch ${patch}; values can change with game updates.`,
+        ? `Số liệu hệ thống theo patch ${patch}; giá trị có thể đổi khi game cập nhật.`
+        : `System numbers are patch ${patch}; values can change with game updates.`,
     ],
     followUpQuestions: vi
       ? ['Board hiện tại gồm những tướng nào?', 'Bạn muốn top 4 hay top 1?', 'Nên roll ở cấp nào?']

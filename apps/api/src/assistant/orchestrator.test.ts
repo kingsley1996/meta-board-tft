@@ -34,14 +34,15 @@ test('detects prompt injection without flagging normal guide questions', () => {
 });
 
 test('tomo persona answers greetings and identity questions briefly', () => {
-  const greeting = tomoPersonaReply('xin chao', 'vi');
+  const greeting = tomoPersonaReply('xin chao', 'vi', '19');
   assert.ok(greeting?.includes('Tomo'));
+  assert.ok(greeting?.includes('Mùa 19'));
   assert.ok((greeting ?? '').length < 250);
-  assert.match(tomoPersonaReply('tomo la ai', 'vi') ?? '', /drone|TFTIQ/);
-  assert.match(tomoPersonaReply('who are you', 'en') ?? '', /Tomo/);
-  assert.match(tomoPersonaReply('ban lam duoc gi', 'vi') ?? '', /đội hình/);
+  assert.match(tomoPersonaReply('tomo la ai', 'vi', '19') ?? '', /drone|TFTIQ/);
+  assert.match(tomoPersonaReply('who are you', 'en', '19') ?? '', /Tomo/);
+  assert.match(tomoPersonaReply('ban lam duoc gi', 'vi', '19') ?? '', /đội hình/);
   // A greeting bundled with a real question must fall through to normal intent routing.
-  assert.equal(tomoPersonaReply('chao ban, doi hinh nao manh nhat patch nay', 'vi'), null);
+  assert.equal(tomoPersonaReply('chao ban, doi hinh nao manh nhat patch nay', 'vi', '19'), null);
 });
 
 test('intent routing distinguishes stats, patches, mechanics and live strategy', () => {
