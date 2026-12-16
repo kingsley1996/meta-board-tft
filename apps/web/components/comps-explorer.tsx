@@ -415,7 +415,25 @@ export function CompsExplorer({
                 shown.has(comp.slug) &&
                 (tier === 'X' ? comp.situational || comp.tier === 'X' : comp.tier === tier && !comp.situational)
             );
-            if (!tierComps.length) return null;
+            if (!tierComps.length) {
+              // A tier nobody earned keeps its row: an empty S row reads as a
+              // broken board, not as a patch without an S comp. A filter or an
+              // empty payload keeps the old behaviour, because "no match"
+              // already explains those.
+              if (tier === 'X' || !ordered.length || query || styleOn !== 'All') return null;
+              return (
+                <div key={tier} className="flex flex-col gap-3 sm:flex-row sm:items-stretch sm:gap-4">
+                  <TierChip tier={tier} label={`${tier} Tier`} />
+                  <div
+                    className="relative flex flex-1 flex-col justify-center gap-1 rounded-xl border p-4"
+                    style={{ borderColor: tierColor[tier] }}
+                  >
+                    <p className="font-display text-lg font-bold text-fog">{t.emptyTier(tier)}</p>
+                    <p className="text-sm text-mist">{t.emptyTierBody(tier)}</p>
+                  </div>
+                </div>
+              );
+            }
             // The detail belongs to the open comp but sits under the row that
             // holds the group's slot, which for a sibling is the lead's row.
             const openComp =
