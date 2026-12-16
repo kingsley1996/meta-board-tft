@@ -1,22 +1,25 @@
 import { expect, test } from 'playwright/test';
 
-test('tables page groups the loot tables like the tftflow hub', async ({ page }) => {
+test('tables page groups the table pages like the tftips hub', async ({ page }) => {
   await page.goto('/en/tables');
 
   for (const heading of ['System', 'Traits', 'Augments', 'Items', 'Champions', 'Encounters']) {
     await expect(page.getByRole('heading', { name: heading, exact: false })).toBeVisible();
   }
-  await expect(page.getByRole('link', { name: 'Coven', exact: true })).toHaveAttribute('href', '/en/tables/coven');
+  await expect(page.getByRole('link', { name: 'Warpath', exact: true })).toHaveAttribute('href', '/en/tables/warpath');
 });
 
-test('shop odds, pool size and xp live in their own table page, not on the index', async ({ page }) => {
+test('shop odds and the champion pool live in their own table pages, not on the index', async ({ page }) => {
   await page.goto('/en/tables');
-  await expect(page.getByText('Shop odds by level')).toHaveCount(0);
+  await expect(page.getByText('Shop appearance odds by level')).toHaveCount(0);
 
-  await page.goto('/en/tables/shop-odds-pool-size-xp-table');
-  await expect(page.getByText('Shop Odds by Level')).toBeVisible();
-  await expect(page.getByText('Champion Pool Size')).toBeVisible();
-  await expect(page.getByText('Leveling')).toBeVisible();
+  await page.goto('/en/tables/shop-odds');
+  await expect(page.getByRole('heading', { name: 'Shop Odds' })).toBeVisible();
+  await expect(page.getByRole('row', { name: /^7/ })).toContainText('43%');
+
+  await page.goto('/en/tables/tier-bag');
+  await expect(page.getByRole('heading', { name: 'Champion Pool' })).toBeVisible();
+  await expect(page.getByText('Pool / Type')).toBeVisible();
 });
 
 test('gold income has its own page with the income tables', async ({ page }) => {
@@ -29,8 +32,8 @@ test('gold income has its own page with the income tables', async ({ page }) => 
   await expect(page.getByText('Interest (per 10 held, max 5)')).toBeVisible();
 });
 
-test('loot assets are served locally, not hotlinked from tftflow', async ({ page }) => {
-  await page.goto('/en/tables/coven');
+test('loot assets are served locally, not hotlinked from tftips', async ({ page }) => {
+  await page.goto('/en/tables/warpath');
 
   const remote = await page.evaluate(() =>
     [...document.querySelectorAll('img')]
@@ -38,11 +41,11 @@ test('loot assets are served locally, not hotlinked from tftflow', async ({ page
       .filter((src) => src.startsWith('http'))
   );
   expect(remote).toEqual([]);
-  expect(await page.locator('img[src^="/tft/loot/"]').count()).toBeGreaterThan(0);
+  expect(await page.locator('img[src^="/tft/tables/"]').count()).toBeGreaterThan(0);
 });
 
 test('every loot table page renders without a broken image', async ({ page }) => {
-  for (const slug of ['blackthorn', 'carousel-odds', 'expected-unexpectedness', 'coven', 'stage-loot-orbs']) {
+  for (const slug of ['orb', 'loot-distribution', 'prismatic-tours', 'thiefs-gloves', 'shop-odds']) {
     await page.goto(`/en/tables/${slug}`);
     const broken = await page.evaluate(() =>
       [...document.querySelectorAll('img')]
@@ -54,29 +57,25 @@ test('every loot table page renders without a broken image', async ({ page }) =>
 });
 
 test('loot table page renders the weighted outcomes', async ({ page }) => {
-  await page.goto('/en/tables/coven');
+  await page.goto('/en/tables/magic-roll');
 
-  await expect(page.getByRole('heading', { name: 'Coven Cashout Tables' })).toBeVisible();
-  await expect(page.getByText('Gold Coin').first()).toBeVisible();
-  await expect(page.getByText('33.33%').first()).toBeVisible();
+  await expect(page.getByText('36%').first()).toBeVisible();
+  await expect(page.getByText('2-star 1 Cost').first()).toBeVisible();
+  await expect(page.getByText('25%').first()).toBeVisible();
 });
 
-test('augment odds calculator narrows the next column when a tier is picked', async ({ page }) => {
-  await page.goto('/en/tables/augment-odds');
+test('card lists render with their reward art', async ({ page }) => {
+  await page.goto('/en/tables/prismatic-tours');
 
-  await expect(page.getByRole('button', { name: 'Gold 65.1%' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Gold 47.9%' })).toBeVisible();
-
-  await page.getByRole('button', { name: 'Silver 25.7%' }).click();
-
-  await expect(page.getByRole('button', { name: 'Gold 60.7%' })).toBeVisible();
-  await expect(page.getByText(/11.01% of games/)).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Heartsteel' })).toBeVisible();
+  await expect(page.getByText('Heartsteel Prismatic Tour').first()).toBeVisible();
+  await expect(page.getByText('Ezreal').first()).toBeVisible();
 });
 
 test('loot table page has no horizontal overflow on mobile', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
 
-  for (const route of ['/vi/tables/carousel-odds', '/en/tables/augment-odds']) {
+  for (const route of ['/vi/tables/warpath', '/en/tables/thiefs-gloves']) {
     await page.goto(route);
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth

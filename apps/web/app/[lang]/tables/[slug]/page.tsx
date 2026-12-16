@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { AugmentOdds } from '@/components/augment-odds';
-import { LootOutcomes, LootPlainTableView, lootKindLabel } from '@/components/loot';
+import { LootCards, LootOutcomes, LootPlainTableView, lootKindLabel } from '@/components/loot';
 import { Chip, Panel } from '@/components/ui';
 import { PatchBar } from '@/components/patch-bar';
 import type { Lang } from '@/lib/i18n';
@@ -67,12 +67,14 @@ export default async function LootTablePage({ params }: { params: Promise<{ lang
 
       {page.owners.flatMap((owner) => owner.tables).map((table) => (
         <Panel key={table.apiName} className="flex flex-col gap-3 p-5">
-          <div className="flex flex-wrap items-center gap-2">
-            <p className="font-display text-lg font-semibold text-fog">
-              {translateText(lang, 'loot', 'table-title', table.title)}
-            </p>
-            {table.level !== null ? <Chip>{t.level} {table.level}</Chip> : null}
-          </div>
+          {table.title || table.level !== null ? (
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="font-display text-lg font-semibold text-fog">
+                {translateText(lang, 'loot', 'table-title', table.title)}
+              </p>
+              {table.level !== null ? <Chip>{t.level} {table.level}</Chip> : null}
+            </div>
+          ) : null}
           {table.facts.length ? (
             <div className="flex flex-wrap gap-1.5">
               {table.facts.map((fact) => (
@@ -114,6 +116,23 @@ export default async function LootTablePage({ params }: { params: Promise<{ lang
               <LootPlainTableView table={table} lang={lang} />
             </div>
           ))}
+        </Panel>
+      ))}
+
+      {page.cards.map((group, index) => (
+        <Panel key={`${group.heading ?? 'cards'}-${index}`} className="flex flex-col gap-3 p-5">
+          {group.heading ? (
+            <p className="font-display text-lg font-semibold text-fog">
+              {translateText(
+                lang,
+                'loot',
+                'table-group',
+                group.heading,
+                translateText(lang, 'loot', 'table-title', group.heading),
+              )}
+            </p>
+          ) : null}
+          <LootCards cards={group.cards} lang={lang} />
         </Panel>
       ))}
 

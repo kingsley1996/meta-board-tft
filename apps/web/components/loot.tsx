@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import type { LootItem, LootOutcome, LootPlainTable } from '@/lib/loot';
+import { Chip } from '@/components/ui';
+import type { LootCard, LootItem, LootOutcome, LootPlainTable } from '@/lib/loot';
 import { lootCategories, lootLocalCards } from '@/lib/loot';
 import type { Lang } from '@/lib/i18n';
 import { messages } from '@/lib/messages';
@@ -104,15 +105,17 @@ export function LootPlainTableView({ table, lang }: { table: LootPlainTable; lan
   return (
     <div className="overflow-x-auto">
       <table className="w-full border-collapse text-sm">
-        <thead>
-          <tr>
-            {table.headers.map((header) => (
-              <th key={header} className="border-b border-line px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-mist">
-                {translateText(lang, 'loot', 'column-header', header)}
-              </th>
-            ))}
-          </tr>
-        </thead>
+        {table.headers.length ? (
+          <thead>
+            <tr>
+              {table.headers.map((header, index) => (
+                <th key={`${header}-${index}`} className="border-b border-line px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-mist">
+                  {translateText(lang, 'loot', 'column-header', header)}
+                </th>
+              ))}
+            </tr>
+          </thead>
+        ) : null}
         <tbody>
           {table.rows.map((row, index) => (
             <tr key={index} className="odd:bg-util/40">
@@ -128,6 +131,41 @@ export function LootPlainTableView({ table, lang }: { table: LootPlainTable; lan
           ))}
         </tbody>
       </table>
+    </div>
+  );
+}
+
+export function LootCards({ cards, lang }: { cards: LootCard[]; lang: Lang }) {
+  return (
+    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      {cards.map((card, index) => (
+        <div key={`${card.name}-${index}`} className="flex flex-col gap-2 rounded-lg border border-line bg-util/40 p-3">
+          <div className="flex items-center gap-2">
+            {card.icon ? <img src={card.icon} alt="" loading="lazy" className="h-8 w-8 shrink-0 rounded" /> : null}
+            <span className="font-display text-sm font-semibold text-fog">{translateText(lang, 'loot', 'card-name', card.name)}</span>
+          </div>
+          {card.meta.length ? (
+            <div className="flex flex-wrap gap-1.5">
+              {card.meta.map((meta, metaIndex) => (
+                <Chip key={`${meta}-${metaIndex}`}>{translateText(lang, 'loot', 'owner-stage', meta)}</Chip>
+              ))}
+            </div>
+          ) : null}
+          {card.description ? (
+            <p className="text-xs leading-relaxed text-mist">{translateText(lang, 'loot', 'card-description', card.description)}</p>
+          ) : null}
+          {card.items.length ? (
+            <ul className="flex flex-wrap gap-1.5">
+              {card.items.map((item, itemIndex) => (
+                <li key={`${item.name}-${itemIndex}`} className="flex items-center gap-1 rounded bg-panel px-1.5 py-0.5">
+                  {item.icon ? <img src={item.icon} alt="" loading="lazy" className="h-4 w-4 object-contain" /> : null}
+                  <span className="text-xs text-mist">{translateText(lang, 'loot', 'outcome-item', item.name)}</span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
+      ))}
     </div>
   );
 }

@@ -146,6 +146,21 @@ for (const [pageIndex, page] of (loot.pages ?? []).entries()) {
     }
   }
 
+  for (const [groupIndex, group] of (page.cards ?? []).entries()) {
+    const groupBase = `${base}.cards[${groupIndex}]`;
+    if (group.heading) add('loot', `${groupBase}.heading`, group.heading, { kind: 'table-group' });
+
+    for (const [cardIndex, card] of (group.cards ?? []).entries()) {
+      const cardBase = `${groupBase}.cards[${cardIndex}]`;
+      add('loot', `${cardBase}.name`, card.name, { kind: 'card-name' });
+      add('loot', `${cardBase}.description`, card.description, { kind: 'card-description' });
+      addAll('loot', `${cardBase}.meta`, card.meta, { kind: 'owner-stage' });
+      for (const [itemIndex, item] of (card.items ?? []).entries()) {
+        add('loot', `${cardBase}.items[${itemIndex}].name`, item.name, { kind: 'outcome-item' });
+      }
+    }
+  }
+
   for (const [cellIndex, cell] of (page.augmentDistribution ?? []).entries()) {
     add('loot', `${base}.augmentDistribution[${cellIndex}].title`, cell.title, {
       kind: 'augment-odds-title',

@@ -41,6 +41,18 @@ export type LootPlainTable = {
 
 export type LootBoard = { title: string; image: string | null; features: string[] };
 
+// A card list (prismatic tours, champion/emblem rewards): one image, a name, the
+// stage badges, a description and the champions/components it hands out.
+export type LootCard = {
+  name: string;
+  icon: string | null;
+  meta: string[];
+  description: string | null;
+  items: { name: string; icon: string | null }[];
+};
+
+export type LootCardGroup = { heading: string | null; cards: LootCard[] };
+
 export type LootPage = {
   slug: string;
   title: string;
@@ -51,6 +63,7 @@ export type LootPage = {
   sourceUrl: string;
   owners: LootOwner[];
   tables: LootPlainTable[];
+  cards: LootCardGroup[];
   augmentDistribution: {
     path: string;
     tier: string;
@@ -85,22 +98,22 @@ const loot = snapshot as unknown as {
 
 export const lootSource = loot.source;
 
-// The snapshot comes from tftflow's table pages, which rotate separately from the game. A
+// The snapshot comes from tftips.app's table pages, which rotate separately from the game. A
 // snapshot from another set must not wear this set's label, so every loot-driven page checks
 // this flag instead of trusting the file's shape. `npm run fetch-loot` in the crawler
-// regenerates it from /tables/<set>.
+// regenerates it from /en/tables.
 export const lootIsCurrent = loot.source.set === `set${season.number}`;
 
 export const lootPages: LootPage[] = loot.pages;
 
-// Tables tftflow does not publish (our own gold income table).
+// Tables tftips does not publish (our own gold income table).
 export const lootLocalCards: LootLocalCard[] = loot.localCards;
 
 export const lootPageBySlug: Record<string, LootPage> = Object.fromEntries(
   loot.pages.map((page) => [page.slug, page])
 );
 
-// The hub groups the tables the way tftflow does: System, Traits, Augments,
+// The hub groups the tables the way tftips does: System, Traits, Augments,
 // Items, Champions, Encounters.
 export const lootCategories = loot.categories.map((category) => ({
   heading: category.heading,
