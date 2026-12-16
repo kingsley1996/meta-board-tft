@@ -193,7 +193,7 @@ export const ASSISTANT_TOOLS: ProviderTool[] = [
     function: {
       name: 'get_game_mechanics',
       description:
-        'Retrieve exact Set 18 system mechanics tables or a specific TFT loot/augment table. Use instead of recalling numbers from memory for income, interest, shop odds, leveling XP, champion pool, loot tables or augment odds. Mechanic milestone/cashout reward tables (Coven harvests, Golden Egg, Teemo, Kayle, Primal, Warpath, Expedition, Baron’s Lair, Booster Packs, Bounty Seeker, Cooking Pot, Greenfather, Blackthorn, Call to Chaos, Caretaker’s Favor) are loot_tables pages.',
+        'Retrieve exact current-set system mechanics tables or a specific TFT loot/augment table. Use instead of recalling numbers from memory for income, interest, shop odds, leveling XP, champion pool, loot tables or augment odds. Mechanic milestone/cashout reward tables (Warpath, Golden Egg, Expedition, Booster Packs, High Rolling, trait cashouts, Call to Chaos) are loot_tables pages.',
       parameters: {
         type: 'object',
         additionalProperties: false,
@@ -203,7 +203,7 @@ export const ASSISTANT_TOOLS: ProviderTool[] = [
             enum: ['income', 'shop_odds', 'leveling', 'champion_pool', 'loot_tables', 'augment_odds'],
             description: 'Which structured game table to retrieve.',
           },
-          slug: { type: 'string', maxLength: 80, description: 'Optional loot-table page slug, for example stage-loot-orbs or coven.' },
+          slug: { type: 'string', maxLength: 80, description: 'Optional loot-table page slug, for example loot-distribution or warpath.' },
           query: { type: 'string', maxLength: 80, description: 'Optional table title, outcome, item or rule to narrow a loot-table page.' },
         },
         required: ['table'],
@@ -462,7 +462,7 @@ function lootPagePayload(page: LootPageData, lang: Lang, query?: string) {
             ),
         }
       : allTables.length > 0 && allTables.length <= 12
-        ? // Small pages (mechanic cashout tables, e.g. the nine Coven harvests)
+        ? // Small pages (mechanic cashout tables, e.g. the nine loot-distribution tables)
           // return every table at once: a table-index round-trip made the model
           // stop at the listing instead of fetching the reward details.
           {

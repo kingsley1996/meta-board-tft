@@ -106,9 +106,9 @@ test('returns exact game mechanics tables with source metadata', async () => {
 });
 
 test('returns focused loot-table pages and supports a second query for table details', async () => {
-  // Small mechanic pages (8-Bit's two tables) inline every table so the model
-  // gets the details in one call instead of stopping at a listing.
-  const page = await executeAssistantTool('get_game_mechanics', { table: 'loot_tables', slug: '8-bit' }, 'en');
+  // Small mechanic pages (8-Bit's two reward tables) inline every table so the
+  // model gets the details in one call instead of stopping at a listing.
+  const page = await executeAssistantTool('get_game_mechanics', { table: 'loot_tables', slug: 'eight-bit-rewards' }, 'en');
   const pagePayload = page.payload as {
     tables: { title: string; facts: { label: string; value: string }[] }[];
     tableCount: number;
@@ -116,16 +116,16 @@ test('returns focused loot-table pages and supports a second query for table det
   };
   assert.ok(pagePayload.tables.length > 0);
   assert.equal(pagePayload.tableCount, pagePayload.tables.length);
-  assert.equal(pagePayload.source.url, '/en/tables/8-bit');
+  assert.equal(pagePayload.source.url, '/en/tables/eight-bit-rewards');
 
   // Large pages still return an index to keep the payload bounded.
-  const bigPage = await executeAssistantTool('get_game_mechanics', { table: 'loot_tables', slug: 'stage-loot-orbs' }, 'en');
+  const bigPage = await executeAssistantTool('get_game_mechanics', { table: 'loot_tables', slug: 'true-damage-cashouts' }, 'en');
   const bigPayload = bigPage.payload as { tableIndex: string[] };
   assert.ok(bigPayload.tableIndex.length > 0);
 
   const details = await executeAssistantTool(
     'get_game_mechanics',
-    { table: 'loot_tables', slug: 'stage-loot-orbs', query: 'gold' },
+    { table: 'loot_tables', slug: 'true-damage-cashouts', query: 'gold' },
     'en'
   );
   const detailsPayload = details.payload as {
@@ -135,7 +135,7 @@ test('returns focused loot-table pages and supports a second query for table det
   };
   assert.ok(detailsPayload.matchedCount > 0);
   assert.ok(detailsPayload.tables.length <= 3);
-  assert.equal(detailsPayload.source.url, '/en/tables/stage-loot-orbs');
+  assert.equal(detailsPayload.source.url, '/en/tables/true-damage-cashouts');
 
   const globalSearch = await executeAssistantTool(
     'get_game_mechanics',
