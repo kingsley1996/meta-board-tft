@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-12-07T05:14:47.750Z",
-  "patch": "19.2",
+  "generatedAt": "2026-12-16T07:40:30.160Z",
+  "patch": "19.3",
   "set": 19,
   "isPbe": true,
   "source": {
     "provider": "tftips-catalog",
-    "fetchedAt": "2026-12-07T05:02:48.404Z"
+    "fetchedAt": "2026-12-16T07:39:20.049Z"
   },
   "baseline": {
-    "patch": "19.1b",
+    "patch": "19.2",
     "provider": "tftips-catalog",
-    "fetchedAt": "2026-12-07T05:02:55.985Z"
+    "fetchedAt": "2026-12-16T07:39:24.572Z"
   },
   "coverage": {
     "champs": {
-      "released": 102,
-      "pbe": 102
+      "released": 104,
+      "pbe": 104
     },
     "traits": {
       "released": 50,
@@ -31,110 +31,14 @@
     }
   },
   "stats": {
-    "rows": 44,
+    "rows": 40,
     "added": 0,
-    "removed": 2,
-    "editorial": 16,
-    "unmatched": 3,
+    "removed": 0,
+    "editorial": 10,
+    "unmatched": 1,
     "skipped": 0
   },
   "rows": [
-    {
-      "ref": "DA_19_Braum",
-      "slug": "da-19-braum",
-      "kind": "champion",
-      "table": "champions",
-      "name": {
-        "en": "Braum",
-        "vi": "Braum"
-      },
-      "icon": "/tft/set19/champions/da-braum19.webp",
-      "cost": 3,
-      "day": null,
-      "dayDate": null,
-      "heading": "CHAMPION ABILITIES",
-      "field": {
-        "en": "seconds"
-      },
-      "from": "1.5",
-      "to": "1",
-      "direction": "adjust",
-      "note": {
-        "en": "Gain 385/523/731 Shield for 4 seconds. Then slam the ground, dealing 120/180/300 magic damage to adjacent enemies and Stunning them for 1 seconds."
-      }
-    },
-    {
-      "ref": "DA_19_Smeech",
-      "slug": "da-19-smeech",
-      "kind": "champion",
-      "table": "champions",
-      "name": {
-        "en": "Smeech",
-        "vi": "Smeech"
-      },
-      "icon": "/tft/set19/champions/da-smeech19.webp",
-      "cost": 7,
-      "day": null,
-      "dayDate": null,
-      "heading": "CHAMPION ABILITIES",
-      "field": {
-        "en": "physical damage to all enemies"
-      },
-      "from": "100/150/4000",
-      "to": "315/475/6600",
-      "direction": "buff",
-      "note": {
-        "en": "Passive: Gain between 1/1/4 and 4/4/10 Beats per attack. Every 4 seconds, cast. ; Active: Gain 200/300/40000 Shield for 3/3/10 seconds and deal 315/475/6600 physical damage to all enemies within 2 hexes. Then strike the current target 4 times, each dealing 215/325/2600 physical damage + 10/15/350 per Beat. ; After unleashing 30 Beats, gain an emblem of a trait you don't have active and increase the number of Beats required."
-      }
-    },
-    {
-      "ref": "DA_19_Jazz",
-      "slug": "da-19-jazz",
-      "kind": "trait",
-      "table": "traits",
-      "name": {
-        "en": "Jazz",
-        "vi": "Jazz"
-      },
-      "icon": "/tft/set19/traits/da_jazz19.svg",
-      "cost": null,
-      "day": null,
-      "dayDate": null,
-      "heading": "TRAITS",
-      "field": {
-        "en": "(4"
-      },
-      "from": "2%",
-      "to": "1.5%",
-      "direction": "adjust",
-      "note": {
-        "en": "For each active trait (except uniques), your team gains bonus Health and Damage Amp. ; Health: ; Damage Amp: ; (2) 1%, 1% ; (3) 1.5%, 1.5% ; (4) 1.5%, 1.5%"
-      }
-    },
-    {
-      "ref": "DA_19_Jazz",
-      "slug": "da-19-jazz",
-      "kind": "trait",
-      "table": "traits",
-      "name": {
-        "en": "Jazz",
-        "vi": "Jazz"
-      },
-      "icon": "/tft/set19/traits/da_jazz19.svg",
-      "cost": null,
-      "day": null,
-      "dayDate": null,
-      "heading": "TRAITS",
-      "field": {
-        "en": "5%"
-      },
-      "from": "1.75%",
-      "to": "1.5%",
-      "direction": "adjust",
-      "note": {
-        "en": "For each active trait (except uniques), your team gains bonus Health and Damage Amp. ; Health: ; Damage Amp: ; (2) 1%, 1% ; (3) 1.5%, 1.5% ; (4) 1.5%, 1.5%"
-      }
-    },
     {
       "ref": "DA_AdvancedLoan",
       "slug": "da-advancedloan",
@@ -144,7 +48,7 @@
         "en": "Advanced Loan",
         "vi": "Vay Tạm Ứng"
       },
-      "icon": "/tft/set19/augments/da-advancedloan2.webp",
+      "icon": "/tft/set19/augments/da-advancedloan.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -168,7 +72,7 @@
         "en": "Band of Thieves II",
         "vi": "Băng Trộm II"
       },
-      "icon": "/tft/set19/augments/da-bandofthievesii3.webp",
+      "icon": "/tft/set19/augments/da-bandofthievesii.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -192,7 +96,7 @@
         "en": "Band of Thieves II",
         "vi": "Băng Trộm II"
       },
-      "icon": "/tft/set19/augments/da-bandofthievesii3.webp",
+      "icon": "/tft/set19/augments/da-bandofthievesii.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -216,7 +120,7 @@
         "en": "Blind Box",
         "vi": "Hộp Mù"
       },
-      "icon": null,
+      "icon": "/tft/set19/augments/da-blindbox.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -240,7 +144,7 @@
         "en": "Blind Box II",
         "vi": "Túi Mù II"
       },
-      "icon": null,
+      "icon": "/tft/set19/augments/da-blindboxii.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -264,7 +168,7 @@
         "en": "Blind Box",
         "vi": "Hộp Mù"
       },
-      "icon": null,
+      "icon": "/tft/set19/augments/da-blindbox.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -280,6 +184,30 @@
       }
     },
     {
+      "ref": "DA_BonusGift",
+      "slug": "da-bonusgift",
+      "kind": "augment",
+      "table": "augments",
+      "name": {
+        "en": "Bonus Gifts",
+        "vi": "Quà Tặng Thêm"
+      },
+      "icon": "/tft/set19/augments/da-bonusgift.webp",
+      "cost": null,
+      "day": null,
+      "dayDate": null,
+      "heading": "AUGMENTS",
+      "field": {
+        "en": "gray loot orbs"
+      },
+      "from": "2",
+      "to": "1",
+      "direction": "adjust",
+      "note": {
+        "en": "Whenever you open a loot orb, you have a 35% chance to gain a gray loot orb. Gain 1 gray loot orbs. ; Loot orbs not dropped by monsters have reduced odds."
+      }
+    },
+    {
       "ref": "DA_BoosterPack",
       "slug": "da-boosterpack",
       "kind": "augment",
@@ -288,7 +216,7 @@
         "en": "Booster Pack",
         "vi": "Gói Tăng Cường"
       },
-      "icon": "/tft/set19/augments/da-boosterpack2.webp",
+      "icon": "/tft/set19/augments/da-boosterpack.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -312,7 +240,7 @@
         "en": "Booster Pack",
         "vi": "Gói Tăng Cường"
       },
-      "icon": "/tft/set19/augments/da-boosterpack2.webp",
+      "icon": "/tft/set19/augments/da-boosterpack.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -336,7 +264,7 @@
         "en": "Booster Pack",
         "vi": "Gói Tăng Cường"
       },
-      "icon": "/tft/set19/augments/da-boosterpack2.webp",
+      "icon": "/tft/set19/augments/da-boosterpack.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -360,7 +288,7 @@
         "en": "Booster Pack",
         "vi": "Gói Tăng Cường"
       },
-      "icon": "/tft/set19/augments/da-boosterpack2.webp",
+      "icon": "/tft/set19/augments/da-boosterpack.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -384,7 +312,7 @@
         "en": "Champ Delivery",
         "vi": "Phân Phối Tướng"
       },
-      "icon": "/tft/set19/augments/da-champdelivery1.webp",
+      "icon": "/tft/set19/augments/da-champdelivery.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -408,7 +336,7 @@
         "en": "Champ Delivery",
         "vi": "Phân Phối Tướng"
       },
-      "icon": "/tft/set19/augments/da-champdelivery1.webp",
+      "icon": "/tft/set19/augments/da-champdelivery.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -432,7 +360,7 @@
         "en": "Crit Rune",
         "vi": "Ngọc Chí Mạng"
       },
-      "icon": null,
+      "icon": "/tft/set19/augments/da-critquintessence.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -456,7 +384,7 @@
         "en": "Epoch",
         "vi": "Kỷ Nguyên"
       },
-      "icon": "/tft/set19/augments/da-epoch2.webp",
+      "icon": "/tft/set19/augments/da-epoch.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -468,7 +396,7 @@
       "to": "4",
       "direction": "adjust",
       "note": {
-        "en": "Now, and at the start of every stage, gain 4 XP and 2 free rerolls."
+        "en": "Now, and at the start of every stage, gain 4 XP and 3 free rerolls."
       }
     },
     {
@@ -480,7 +408,7 @@
         "en": "Feeling Lucky",
         "vi": "Cảm Thấy May Mắn"
       },
-      "icon": "/tft/set19/augments/da-feelinglucky1.webp",
+      "icon": "/tft/set19/augments/da-feelinglucky.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -504,7 +432,7 @@
         "en": "Feeling Lucky",
         "vi": "Cảm Thấy May Mắn"
       },
-      "icon": "/tft/set19/augments/da-feelinglucky1.webp",
+      "icon": "/tft/set19/augments/da-feelinglucky.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -528,7 +456,7 @@
         "en": "Gold Destiny",
         "vi": "Vận Mệnh Vàng"
       },
-      "icon": "/tft/set19/augments/da-golddestiny2.webp",
+      "icon": "/tft/set19/augments/da-golddestiny.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -552,7 +480,7 @@
         "en": "Golden Gamble",
         "vi": "Ván Cược Hoàng Kim"
       },
-      "icon": "/tft/set19/augments/da-goldengamble3.webp",
+      "icon": "/tft/set19/augments/da-goldengamble.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -576,7 +504,7 @@
         "en": "Golden Gamble",
         "vi": "Ván Cược Hoàng Kim"
       },
-      "icon": "/tft/set19/augments/da-goldengamble3.webp",
+      "icon": "/tft/set19/augments/da-goldengamble.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -600,7 +528,7 @@
         "en": "Heroic Grab Bag",
         "vi": "Túi Đồ Siêu Hùng"
       },
-      "icon": "/tft/set19/augments/da-heroicgrabbag2.webp",
+      "icon": "/tft/set19/augments/da-heroicgrabbag.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -624,7 +552,7 @@
         "en": "Heroic Grab Bag",
         "vi": "Túi Đồ Siêu Hùng"
       },
-      "icon": "/tft/set19/augments/da-heroicgrabbag2.webp",
+      "icon": "/tft/set19/augments/da-heroicgrabbag.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -648,7 +576,7 @@
         "en": "Invested+",
         "vi": "Đầu Tư+"
       },
-      "icon": "/tft/set19/augments/da-investedplus3.webp",
+      "icon": "/tft/set19/augments/da-investedplus.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -672,7 +600,7 @@
         "en": "Management Track",
         "vi": "Tiến Trình Quản Lý"
       },
-      "icon": null,
+      "icon": "/tft/set19/augments/da-augment19-manager-managementtrack.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -680,7 +608,7 @@
       "field": {
         "en": "gold from the Manager trait"
       },
-      "from": "25",
+      "from": "20",
       "to": "35",
       "direction": "adjust",
       "note": {
@@ -696,7 +624,7 @@
         "en": "Money Hungry",
         "vi": "Cơn Khát Vàng"
       },
-      "icon": "/tft/set19/augments/da-moneyhungry-notbroken2.webp",
+      "icon": "/tft/set19/augments/da-moneyhungry-notbroken.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -720,7 +648,7 @@
         "en": "Nesting Anvils",
         "vi": "Gói Trang Bị Bất Ngờ"
       },
-      "icon": "/tft/set19/augments/da-nestinganvils3.webp",
+      "icon": "/tft/set19/augments/da-nestinganvils.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -744,7 +672,7 @@
         "en": "Pandora's Items II",
         "vi": "Trang Bị Pandora II"
       },
-      "icon": "/tft/augments/tft9-augment-pandorasitems2.png",
+      "icon": "/tft/set19/augments/da-pandorasitemsiiminus.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -768,7 +696,7 @@
         "en": "Pandora's Items II",
         "vi": "Trang Bị Pandora II"
       },
-      "icon": "/tft/augments/tft9-augment-pandorasitems2.png",
+      "icon": "/tft/set19/augments/da-pandorasitemsiiminus.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -784,30 +712,6 @@
       }
     },
     {
-      "ref": "TFT19_Augment_Pentakill_Prismatic_Tour",
-      "slug": "tft19-augment-pentakill-prismatic-tour",
-      "kind": "augment",
-      "table": "augments",
-      "name": {
-        "en": "Pentakill Prismatic Tour",
-        "vi": "Nhạc Hội Muôn Màu Pentakill"
-      },
-      "icon": null,
-      "cost": null,
-      "day": null,
-      "dayDate": null,
-      "heading": "AUGMENTS",
-      "field": {
-        "en": "gold"
-      },
-      "from": "10",
-      "to": "6",
-      "direction": "nerf",
-      "note": {
-        "en": "Gain the Pentakill Prismatic Quest, 3 Pentakill champions, 2 components, and 6 gold. ; With 7 Pentakill active, have the Lightbringer get kills and reach level 10!"
-      }
-    },
-    {
       "ref": "DA_PrismaticDestiny",
       "slug": "da-prismaticdestiny",
       "kind": "augment",
@@ -816,7 +720,7 @@
         "en": "Prismatic Destiny",
         "vi": "Vận Mệnh Kim Cương"
       },
-      "icon": "/tft/set19/augments/da-prismaticdestiny3.webp",
+      "icon": "/tft/set19/augments/da-prismaticdestiny.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -840,7 +744,7 @@
         "en": "Salvage Bin",
         "vi": "Nhà Máy Tái Chế"
       },
-      "icon": "/tft/set19/augments/da-salvagebin2.webp",
+      "icon": "/tft/set19/augments/da-salvagebin.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -864,7 +768,7 @@
         "en": "Silver Destiny",
         "vi": "Vận Mệnh Bạc"
       },
-      "icon": "/tft/set19/augments/da-silverdestiny1.webp",
+      "icon": "/tft/set19/augments/da-silverdestiny.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -888,7 +792,7 @@
         "en": "Silver Destiny",
         "vi": "Vận Mệnh Bạc"
       },
-      "icon": "/tft/set19/augments/da-silverdestiny1.webp",
+      "icon": "/tft/set19/augments/da-silverdestiny.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -912,7 +816,7 @@
         "en": "Tons of Stats!",
         "vi": "Cộng Mệt Nghỉ!"
       },
-      "icon": "/tft/set19/augments/da-tonsofstatsi2.webp",
+      "icon": "/tft/set19/augments/da-tonsofstatsi.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -936,7 +840,7 @@
         "en": "Tons of Stats!",
         "vi": "Cộng Mệt Nghỉ!"
       },
-      "icon": "/tft/set19/augments/da-tonsofstatsi2.webp",
+      "icon": "/tft/set19/augments/da-tonsofstatsi.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -960,7 +864,7 @@
         "en": "Tons of Stats!",
         "vi": "Cộng Mệt Nghỉ!"
       },
-      "icon": "/tft/set19/augments/da-tonsofstatsi2.webp",
+      "icon": "/tft/set19/augments/da-tonsofstatsi.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -984,7 +888,7 @@
         "en": "Tons of Stats!",
         "vi": "Cộng Mệt Nghỉ!"
       },
-      "icon": "/tft/set19/augments/da-tonsofstatsi2.webp",
+      "icon": "/tft/set19/augments/da-tonsofstatsi.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -1008,7 +912,7 @@
         "en": "Tons of Stats!",
         "vi": "Cộng Mệt Nghỉ!"
       },
-      "icon": "/tft/set19/augments/da-tonsofstatsi2.webp",
+      "icon": "/tft/set19/augments/da-tonsofstatsi.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -1032,7 +936,7 @@
         "en": "Tons of Stats!",
         "vi": "Cộng Mệt Nghỉ!"
       },
-      "icon": "/tft/set19/augments/da-tonsofstatsi2.webp",
+      "icon": "/tft/set19/augments/da-tonsofstatsi.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -1056,7 +960,7 @@
         "en": "Tons of Stats!",
         "vi": "Cộng Mệt Nghỉ!"
       },
-      "icon": "/tft/set19/augments/da-tonsofstatsi2.webp",
+      "icon": "/tft/set19/augments/da-tonsofstatsi.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -1080,7 +984,7 @@
         "en": "Trade Sector",
         "vi": "Khu Giao Dịch"
       },
-      "icon": "/tft/set19/augments/da-tradesector2.webp",
+      "icon": "/tft/set19/augments/da-tradesector.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -1097,65 +1001,28 @@
     }
   ],
   "counts": {
-    "adjust": 18,
-    "buff": 2,
-    "nerf": 24
+    "nerf": 23,
+    "adjust": 16,
+    "buff": 1
   },
   "added": [],
-  "removed": [
-    {
-      "ref": "TFT19_Augment_Pandora_s_Box",
-      "slug": "tft19-augment-pandora-s-box",
-      "kind": "augment",
-      "table": "augments",
-      "name": {
-        "en": "Pandora's Box",
-        "vi": "Hộp Pandora"
-      },
-      "icon": null,
-      "cost": null,
-      "change": "removed",
-      "heading": "AUGMENTS"
-    },
-    {
-      "ref": "TFT_Item_Prismatic_Crownguard",
-      "slug": "tft-item-prismatic-crownguard",
-      "kind": "item",
-      "table": "items",
-      "name": {
-        "en": "Prismatic Crownguard",
-        "vi": "Vương Miện Hoàng Gia Kim Cương"
-      },
-      "icon": "/tft/set19/items/t_crownguard.png",
-      "cost": null,
-      "change": "removed",
-      "heading": "ITEMS"
-    }
-  ],
+  "removed": [],
   "editorial": [
     {
-      "name": "True Damage",
-      "kind": "trait",
-      "heading": "TRAITS",
-      "field": "desc",
-      "from": "While on the A-Side, earn Bling for winning player combat. On the B-Side, earn Bling for losing. ; Every 4 rounds, choose to convert Bling into rewards or Keep Rising. ; A-Side: Win ; 3) True Damage members deal 18%/30%/67% bonus true damage. Gain 2/4/10 Bling on kill + 15 if you win combat. ; 5) 30% true damage. 4 Bling on kill + 20 if you win combat. ; B-Side: Lose ; 3) After losing, gain 20 Bling + 4 per consecutive loss on the B-Side. If you win, lose 20% of your Bling. ; 5) Each round after combat, heal 2 player Health and gain 2 XP.",
-      "to": "While on the A-Side, earn Bling for winning player combat. On the B-Side, earn Bling for losing. ; Every 4 rounds, choose to convert Bling into rewards or Keep Rising. ; A-Side: Win ; 3) True Damage members deal 18%/30%/67% bonus true damage. Gain 2/4/10 Bling on kill + 15 if you win combat. ; 5) 30% true damage. 4 Bling on kill + 20 if you win combat. ; B-Side: Lose ; 3) After losing, gain 20 Bling + 4 per consecutive loss on the B-Side. If you win, lose 20%/20%/0% of your Bling. ; 5) Each round after combat, gain 2 XP."
+      "name": "Karthus",
+      "kind": "champion",
+      "heading": "CHAMPION ABILITIES",
+      "field": "ability.desc",
+      "from": "After a brief delay, deal 440/660/1000 magic damage to the current target. If they die, recast this ability at 70% effectiveness.",
+      "to": "After a brief delay, deal 440/660/1000 magic damage to the current target. If they die, recast this ability at 70% effectiveness (minimum 40%)."
     },
     {
-      "name": "Aim High",
-      "kind": "augment",
-      "heading": "AUGMENTS",
-      "field": "desc",
-      "from": "The first 2 times you purchase a unique unlockable 5-cost champion, gain a recommended item for them.",
-      "to": "The first 2 times you purchase a unique unlockable 5-cost champion, gain a recommended item for them and 7 gold."
-    },
-    {
-      "name": "Bonus Gifts",
-      "kind": "augment",
-      "heading": "AUGMENTS",
-      "field": "desc",
-      "from": "Whenever you open a loot orb, you have a 35% chance to gain a gray loot orb. Gain 2 gray loot orbs.",
-      "to": "Whenever you open a loot orb, you have a 35% chance to gain a gray loot orb. Gain 1 gray loot orbs. ; Loot orbs not dropped by monsters have reduced odds."
+      "name": "Locke",
+      "kind": "champion",
+      "heading": "CHAMPION ABILITIES",
+      "field": "ability.desc",
+      "from": "Passive: Attacks deal 50/75/500 bonus magic damage. All damage Locke deals to enemies is increased by 15% for each mark he has applied to them. ; Active: Hurl 3 Soul Nails at the furthest enemy within 4 hexes, each dealing 15/22/400 magic damage and marking all enemies hit. Then, teleport to the enemy and deal 125/185/2500 magic damage.",
+      "to": "Passive: Attacks deal 50/75/500 bonus magic damage. All damage Locke deals to enemies is increased by 15% for each mark he has applied to them. ; Active: Heal 100/100/600 Health and hurl 3 Soul Nails at the furthest enemy within 4 hexes, each dealing 15/22/400 magic damage and marking all enemies hit. Then, teleport to the enemy and deal 125/185/2500 magic damage."
     },
     {
       "name": "Heartsteel Prismatic Tour",
@@ -1174,44 +1041,20 @@
       "to": "Gain the Ionic Spark Prismatic Quest, 3 Ionic Spark champions, a Lucky Item Chest, and 7 gold. ; With 7 Ionic Spark active, collect album signatures over 10 rounds, then field 10 Ionic Spark!"
     },
     {
-      "name": "Jazz Circlet",
-      "kind": "augment",
-      "heading": "AUGMENTS",
-      "field": "desc",
-      "from": "Gain a Jazz Emblem, a Recurve Bow, and a Bard.",
-      "to": "Gain a Jazz Emblem, a Recurve Bow, a Bard, and a 2-star Lucian."
-    },
-    {
       "name": "K/DA Prismatic Tour",
       "kind": "augment",
       "heading": "AUGMENTS",
       "field": "desc",
-      "from": "Gain the K/DA Prismatic Quest, 3 K/DA champions, 1 Tiny Duplicators, 1 Lesser Champion Duplicators, and 6 free rerolls. ; Reach 21 star levels of K/DA champions!",
+      "from": "Gain the K/DA Prismatic Quest, 3 K/DA champions, a Lesser Champion Duplicator, and 8 free rerolls. ; Reach 21 star levels of K/DA champions!",
       "to": "Gain the K/DA Prismatic Quest, 3 K/DA champions, 2 Tiny Duplicators, a Lesser Champion Duplicator, and 10 gold. ; Reach 21 star levels of K/DA champions!"
-    },
-    {
-      "name": "K/DA Prismatic Tour+",
-      "kind": "augment",
-      "heading": "AUGMENTS",
-      "field": "desc",
-      "from": "Gain the K/DA Prismatic Quest, 3 K/DA champions, 1 Tiny Duplicators, 1 Lesser Champion Duplicators, and 6 free rerolls. ; Reach 21 star levels of K/DA champions!",
-      "to": "Gain the K/DA Prismatic Quest, 3 K/DA champions, a Lesser Champion Duplicator, and 8 free rerolls. ; Reach 21 star levels of K/DA champions!"
     },
     {
       "name": "Pentakill Prismatic Tour",
       "kind": "augment",
       "heading": "AUGMENTS",
       "field": "desc",
-      "from": "Gain the Pentakill Prismatic Quest, 3 Pentakill champions, 2 components, and 10 gold. ; With 7 Pentakill active, have the Lightbringer get kills and reach level 10!",
+      "from": "Gain the Pentakill Prismatic Quest, 3 Pentakill champions, 2 components, and 6 gold. ; With 7 Pentakill active, have the Lightbringer get kills and reach level 10!",
       "to": "Gain the Pentakill Prismatic Quest, 3 Pentakill champions, a Lucky Item Chest, and 7 gold. ; With 7 Pentakill active, have the Lightbringer get kills and reach level 10!"
-    },
-    {
-      "name": "Renegade Crown",
-      "kind": "augment",
-      "heading": "AUGMENTS",
-      "field": "desc",
-      "from": "Gain a Renegade Emblem, a Hand of Justice, and a Qiyana.",
-      "to": "Gain a Renegade Emblem, a Hand of Justice, and 2 Qiyanas."
     },
     {
       "name": "Slammin'",
@@ -1238,47 +1081,19 @@
       "to": "Gain 2 additional Manager hexes. Managers placed in Manager hexes gain 10% max Health and an additional 50% of hex bonuses. In 4 rounds gain a Leona and 2 Prodigy champions."
     },
     {
-      "name": "Swiftstriker Circlet",
-      "kind": "augment",
-      "heading": "AUGMENTS",
-      "field": "desc",
-      "from": "Gain a Swiftstriker Emblem, a Recurve Bow, and a Bard.",
-      "to": "Gain a Swiftstriker Emblem, a Recurve Bow, a Bard, and a 2-star Yunara."
-    },
-    {
       "name": "The Trait Tree",
       "kind": "augment",
       "heading": "AUGMENTS",
       "field": "desc",
       "from": "Gain 3 random Emblems, a Reforger, and 4 gold.",
       "to": "Gain 3 random Emblems and 2 gold."
-    },
-    {
-      "name": "The Indomitable",
-      "kind": "item",
-      "heading": "ITEMS",
-      "field": "desc",
-      "from": "The holder's Move Speed is drastically reduced. ; Gain 15% max Health, become unstoppable, and pull the current target into melee range.",
-      "to": "The holder's Move Speed is drastically reduced. ; Gain 15% max Health, become unstoppable, and pull the current target into melee range. ; Unique - only 1 per champion"
     }
   ],
   "unmatched": [
     {
-      "name": "100% Chance of Slay",
+      "name": "Star Power",
       "kind": "augment",
       "heading": "AUGMENTS",
-      "presence": true
-    },
-    {
-      "name": "Supercombobulator",
-      "kind": "augment",
-      "heading": "AUGMENTS",
-      "presence": true
-    },
-    {
-      "name": "Radiant Crownguard",
-      "kind": "item",
-      "heading": "ITEMS",
       "presence": true
     }
   ],

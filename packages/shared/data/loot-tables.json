@@ -3,8 +3,8 @@
     "provider": "tftips.app",
     "page": "https://tftips.app/en/tables",
     "set": "set19",
-    "generatedAt": "2026-12-15T06:14:21.995Z",
-    "fetchedAt": "2026-12-15T06:14:21.996Z"
+    "generatedAt": "2026-12-16T07:40:30.012Z",
+    "fetchedAt": "2026-12-16T07:40:30.012Z"
   },
   "categories": [
     {
@@ -42,7 +42,6 @@
         "backline-blueprint",
         "booster-pack",
         "high-rolling",
-        "star-power",
         "golden-egg",
         "expected-unexpectedness",
         "call-to-chaos",
@@ -1607,7 +1606,7 @@
                 "icon": null
               },
               {
-                "value": "24, 28, 32… (+4 per loss)",
+                "value": "26, 30, 34… (+4 per loss)",
                 "icon": null
               }
             ],
@@ -1617,7 +1616,7 @@
                 "icon": null
               },
               {
-                "value": "Lose 20% and reset the loss count",
+                "value": "Lose 10 / 10 / 0% and reset the loss count",
                 "icon": null
               }
             ]
@@ -2063,7 +2062,7 @@
                 "icon": null
               },
               {
-                "value": "2%",
+                "value": "3%",
                 "icon": null
               }
             ],
@@ -2085,7 +2084,7 @@
                 "icon": null
               },
               {
-                "value": "4%",
+                "value": "6%",
                 "icon": null
               }
             ],
@@ -2107,7 +2106,7 @@
                 "icon": null
               },
               {
-                "value": "6%",
+                "value": "8.6%",
                 "icon": null
               }
             ],
@@ -2129,7 +2128,7 @@
                 "icon": null
               },
               {
-                "value": "8%",
+                "value": "11.2%",
                 "icon": null
               }
             ],
@@ -2151,7 +2150,7 @@
                 "icon": null
               },
               {
-                "value": "10%",
+                "value": "13.6%",
                 "icon": null
               }
             ],
@@ -2173,7 +2172,7 @@
                 "icon": null
               },
               {
-                "value": "12%",
+                "value": "15.8%",
                 "icon": null
               }
             ],
@@ -2195,7 +2194,7 @@
                 "icon": null
               },
               {
-                "value": "13.6%",
+                "value": "18%",
                 "icon": null
               }
             ],
@@ -2217,7 +2216,7 @@
                 "icon": null
               },
               {
-                "value": "15.2%",
+                "value": "20.2%",
                 "icon": null
               }
             ],
@@ -2239,7 +2238,7 @@
                 "icon": null
               },
               {
-                "value": "16.6%",
+                "value": "22.2%",
                 "icon": null
               }
             ],
@@ -2261,7 +2260,7 @@
                 "icon": null
               },
               {
-                "value": "18%",
+                "value": "24.2%",
                 "icon": null
               }
             ]
@@ -2278,7 +2277,7 @@
           "rows": [
             [
               {
-                "value": "1–3",
+                "value": "1–4",
                 "icon": null
               },
               {
@@ -2288,41 +2287,11 @@
             ],
             [
               {
-                "value": "4–5",
+                "value": "5+",
                 "icon": null
               },
               {
                 "value": "2G",
-                "icon": null
-              }
-            ],
-            [
-              {
-                "value": "6",
-                "icon": null
-              },
-              {
-                "value": "3G",
-                "icon": null
-              }
-            ],
-            [
-              {
-                "value": "7",
-                "icon": null
-              },
-              {
-                "value": "4G",
-                "icon": null
-              }
-            ],
-            [
-              {
-                "value": "8+",
-                "icon": null
-              },
-              {
-                "value": "6G",
                 "icon": null
               }
             ]
@@ -3780,13 +3749,13 @@
                       "kind": "unknown",
                       "name": "Twisted Fate",
                       "icon": "/tft/tables/champ/sm/19_twistedfate.avif",
-                      "count": "×2",
+                      "count": null,
                       "cost": null,
                       "stars": null
                     },
                     {
                       "kind": "unknown",
-                      "name": "5 Gold",
+                      "name": "12 Gold",
                       "icon": "/tft/tables/misc/gold.avif",
                       "count": null,
                       "cost": null,
@@ -4786,7 +4755,7 @@
                 "icon": "/tft/tables/misc/component.avif"
               },
               {
-                "value": "Random Item Component + 6 Gold",
+                "value": "Random Item Component + 8 Gold",
                 "icon": "/tft/tables/misc/component.avif"
               }
             ],
@@ -4804,11 +4773,11 @@
                 "icon": "/tft/tables/misc/gold.avif"
               },
               {
-                "value": "3 Gold + ×3 3 Cost",
+                "value": "5 Gold + ×3 3 Cost",
                 "icon": "/tft/tables/misc/gold.avif"
               },
               {
-                "value": "×3 3 Cost + 6 Gold",
+                "value": "×3 3 Cost + 9 Gold",
                 "icon": "/tft/tables/misc/3cost.avif"
               }
             ],
@@ -4826,11 +4795,11 @@
                 "icon": "/tft/tables/misc/gold.avif"
               },
               {
-                "value": "4 Gold + ×3 4 Cost",
+                "value": "6 Gold + ×3 4 Cost",
                 "icon": "/tft/tables/misc/gold.avif"
               },
               {
-                "value": "×5 4 Cost",
+                "value": "×5 4 Cost + 4 Gold",
                 "icon": "/tft/tables/misc/4cost.avif"
               }
             ],
@@ -4840,7 +4809,7 @@
                 "icon": null
               },
               {
-                "value": "50% Buy XP Buy XP Roll the shop Roll the shop Buy a champion Sell a champion Buy a champion Sell a champion Buy XP Roll the shop 50% Buy a champion Buy XP Sell a champion Buy a champion Buy XP Roll the shop Buy a champion Buy XP Sell a champion Buy a champion Buy XP Roll the shop",
+                "value": "50% Buy XP Buy XP Roll the shop Roll the shop Buy a champion Sell a champion Buy a champion Sell a champion 50% Roll the shop Roll the shop Buy a champion Buy a champion Buy XP Buy XP Sell a champion Sell a champion",
                 "icon": null
               },
               {
@@ -4852,7 +4821,7 @@
                 "icon": "/tft/tables/misc/gold.avif"
               },
               {
-                "value": "10 Gold + ×4 5 Cost",
+                "value": "12 Gold + ×4 5 Cost",
                 "icon": "/tft/tables/misc/gold.avif"
               }
             ],
@@ -4862,19 +4831,19 @@
                 "icon": null
               },
               {
-                "value": "50% Roll the shop Sell a champion Sell a champion Sell a champion Sell a champion Buy a champion Buy a champion Buy a champion Buy a champion Buy XP 50% Buy a champion Sell a champion Buy a champion Sell a champion Buy XP Buy XP Buy XP Roll the shop Buy a champion Sell a champion",
+                "value": "50% Roll the shop Sell a champion Sell a champion Sell a champion Buy a champion Buy a champion Buy a champion Buy XP 50% Buy a champion Sell a champion Buy a champion Sell a champion Buy XP Buy XP Buy XP Roll the shop",
                 "icon": null
               },
               {
-                "value": "20 Gold",
+                "value": "10 Gold",
                 "icon": "/tft/tables/misc/gold.avif"
               },
               {
-                "value": "23 Gold",
+                "value": "12 Gold",
                 "icon": "/tft/tables/misc/gold.avif"
               },
               {
-                "value": "28 Gold",
+                "value": "14 Gold",
                 "icon": "/tft/tables/misc/gold.avif"
               }
             ]
@@ -7805,399 +7774,6 @@
       "boards": []
     },
     {
-      "slug": "star-power",
-      "title": "Star Power",
-      "name": "Star Power",
-      "category": "Augments",
-      "icon": "/tft/tables/aug/19_kda19_starpower.avif",
-      "splash": null,
-      "sourceUrl": "https://tftips.app/en/tables/star-power",
-      "owners": [
-        {
-          "kind": "augment",
-          "name": "Star Power",
-          "icon": "/tft/tables/aug/19_kda19_starpower.avif",
-          "description": "Champions you get when you 2-star a champion, and their chances",
-          "stages": [
-            "2-1",
-            "3-2",
-            "4-2"
-          ],
-          "tables": [
-            {
-              "apiName": null,
-              "title": "1-cost",
-              "level": null,
-              "facts": [],
-              "outcomes": [
-                {
-                  "chance": "50%",
-                  "items": [
-                    {
-                      "kind": "unknown",
-                      "name": "Lillia",
-                      "icon": "/tft/tables/champ/sm/19_lillia.avif",
-                      "count": null,
-                      "cost": null,
-                      "stars": null
-                    }
-                  ]
-                },
-                {
-                  "chance": "50%",
-                  "items": [
-                    {
-                      "kind": "unknown",
-                      "name": "Neeko",
-                      "icon": "/tft/tables/champ/sm/19_neeko.avif",
-                      "count": null,
-                      "cost": null,
-                      "stars": null
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "apiName": null,
-              "title": "2-cost",
-              "level": null,
-              "facts": [],
-              "outcomes": [
-                {
-                  "chance": "50%",
-                  "items": [
-                    {
-                      "kind": "unknown",
-                      "name": "Gragas",
-                      "icon": "/tft/tables/champ/sm/19_gragas.avif",
-                      "count": null,
-                      "cost": null,
-                      "stars": null
-                    }
-                  ]
-                },
-                {
-                  "chance": "25%",
-                  "items": [
-                    {
-                      "kind": "unknown",
-                      "name": "Lillia",
-                      "icon": "/tft/tables/champ/sm/19_lillia.avif",
-                      "count": null,
-                      "cost": null,
-                      "stars": null
-                    }
-                  ]
-                },
-                {
-                  "chance": "25%",
-                  "items": [
-                    {
-                      "kind": "unknown",
-                      "name": "Neeko",
-                      "icon": "/tft/tables/champ/sm/19_neeko.avif",
-                      "count": null,
-                      "cost": null,
-                      "stars": null
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "apiName": null,
-              "title": "3-cost",
-              "level": null,
-              "facts": [],
-              "outcomes": [
-                {
-                  "chance": "25%",
-                  "items": [
-                    {
-                      "kind": "unknown",
-                      "name": "Evelynn",
-                      "icon": "/tft/tables/champ/sm/19_evelynn.avif",
-                      "count": null,
-                      "cost": null,
-                      "stars": null
-                    }
-                  ]
-                },
-                {
-                  "chance": "25%",
-                  "items": [
-                    {
-                      "kind": "unknown",
-                      "name": "Kai'Sa",
-                      "icon": "/tft/tables/champ/sm/19_kaisa.avif",
-                      "count": null,
-                      "cost": null,
-                      "stars": null
-                    }
-                  ]
-                },
-                {
-                  "chance": "17%",
-                  "items": [
-                    {
-                      "kind": "unknown",
-                      "name": "Gragas",
-                      "icon": "/tft/tables/champ/sm/19_gragas.avif",
-                      "count": null,
-                      "cost": null,
-                      "stars": null
-                    }
-                  ]
-                },
-                {
-                  "chance": "17%",
-                  "items": [
-                    {
-                      "kind": "unknown",
-                      "name": "Lillia",
-                      "icon": "/tft/tables/champ/sm/19_lillia.avif",
-                      "count": null,
-                      "cost": null,
-                      "stars": null
-                    }
-                  ]
-                },
-                {
-                  "chance": "17%",
-                  "items": [
-                    {
-                      "kind": "unknown",
-                      "name": "Neeko",
-                      "icon": "/tft/tables/champ/sm/19_neeko.avif",
-                      "count": null,
-                      "cost": null,
-                      "stars": null
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "apiName": null,
-              "title": "4-cost",
-              "level": null,
-              "facts": [],
-              "outcomes": [
-                {
-                  "chance": "25%",
-                  "items": [
-                    {
-                      "kind": "unknown",
-                      "name": "Ahri",
-                      "icon": "/tft/tables/champ/sm/19_ahri.avif",
-                      "count": null,
-                      "cost": null,
-                      "stars": null
-                    }
-                  ]
-                },
-                {
-                  "chance": "25%",
-                  "items": [
-                    {
-                      "kind": "unknown",
-                      "name": "Leona",
-                      "icon": "/tft/tables/champ/sm/19_leona.avif",
-                      "count": null,
-                      "cost": null,
-                      "stars": null
-                    }
-                  ]
-                },
-                {
-                  "chance": "10%",
-                  "items": [
-                    {
-                      "kind": "unknown",
-                      "name": "Evelynn",
-                      "icon": "/tft/tables/champ/sm/19_evelynn.avif",
-                      "count": null,
-                      "cost": null,
-                      "stars": null
-                    }
-                  ]
-                },
-                {
-                  "chance": "10%",
-                  "items": [
-                    {
-                      "kind": "unknown",
-                      "name": "Gragas",
-                      "icon": "/tft/tables/champ/sm/19_gragas.avif",
-                      "count": null,
-                      "cost": null,
-                      "stars": null
-                    }
-                  ]
-                },
-                {
-                  "chance": "10%",
-                  "items": [
-                    {
-                      "kind": "unknown",
-                      "name": "Kai'Sa",
-                      "icon": "/tft/tables/champ/sm/19_kaisa.avif",
-                      "count": null,
-                      "cost": null,
-                      "stars": null
-                    }
-                  ]
-                },
-                {
-                  "chance": "10%",
-                  "items": [
-                    {
-                      "kind": "unknown",
-                      "name": "Lillia",
-                      "icon": "/tft/tables/champ/sm/19_lillia.avif",
-                      "count": null,
-                      "cost": null,
-                      "stars": null
-                    }
-                  ]
-                },
-                {
-                  "chance": "10%",
-                  "items": [
-                    {
-                      "kind": "unknown",
-                      "name": "Neeko",
-                      "icon": "/tft/tables/champ/sm/19_neeko.avif",
-                      "count": null,
-                      "cost": null,
-                      "stars": null
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "apiName": null,
-              "title": "5-cost",
-              "level": null,
-              "facts": [],
-              "outcomes": [
-                {
-                  "chance": "50%",
-                  "items": [
-                    {
-                      "kind": "unknown",
-                      "name": "Akali (K/DA)",
-                      "icon": "/tft/tables/champ/sm/19_akalikda.avif",
-                      "count": null,
-                      "cost": null,
-                      "stars": null
-                    }
-                  ]
-                },
-                {
-                  "chance": "7.1%",
-                  "items": [
-                    {
-                      "kind": "unknown",
-                      "name": "Ahri",
-                      "icon": "/tft/tables/champ/sm/19_ahri.avif",
-                      "count": null,
-                      "cost": null,
-                      "stars": null
-                    }
-                  ]
-                },
-                {
-                  "chance": "7.1%",
-                  "items": [
-                    {
-                      "kind": "unknown",
-                      "name": "Evelynn",
-                      "icon": "/tft/tables/champ/sm/19_evelynn.avif",
-                      "count": null,
-                      "cost": null,
-                      "stars": null
-                    }
-                  ]
-                },
-                {
-                  "chance": "7.1%",
-                  "items": [
-                    {
-                      "kind": "unknown",
-                      "name": "Gragas",
-                      "icon": "/tft/tables/champ/sm/19_gragas.avif",
-                      "count": null,
-                      "cost": null,
-                      "stars": null
-                    }
-                  ]
-                },
-                {
-                  "chance": "7.1%",
-                  "items": [
-                    {
-                      "kind": "unknown",
-                      "name": "Kai'Sa",
-                      "icon": "/tft/tables/champ/sm/19_kaisa.avif",
-                      "count": null,
-                      "cost": null,
-                      "stars": null
-                    }
-                  ]
-                },
-                {
-                  "chance": "7.1%",
-                  "items": [
-                    {
-                      "kind": "unknown",
-                      "name": "Leona",
-                      "icon": "/tft/tables/champ/sm/19_leona.avif",
-                      "count": null,
-                      "cost": null,
-                      "stars": null
-                    }
-                  ]
-                },
-                {
-                  "chance": "7.1%",
-                  "items": [
-                    {
-                      "kind": "unknown",
-                      "name": "Lillia",
-                      "icon": "/tft/tables/champ/sm/19_lillia.avif",
-                      "count": null,
-                      "cost": null,
-                      "stars": null
-                    }
-                  ]
-                },
-                {
-                  "chance": "7.1%",
-                  "items": [
-                    {
-                      "kind": "unknown",
-                      "name": "Neeko",
-                      "icon": "/tft/tables/champ/sm/19_neeko.avif",
-                      "count": null,
-                      "cost": null,
-                      "stars": null
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        }
-      ],
-      "tables": [],
-      "cards": [],
-      "augmentDistribution": [],
-      "boards": []
-    },
-    {
       "slug": "golden-egg",
       "title": "The Golden Egg",
       "name": "The Golden Egg",
@@ -10463,7 +10039,7 @@
                 "3-2",
                 "4-2"
               ],
-              "description": "Gain the K/DA Prismatic Quest, 3 K/DA champions, 1 Tiny Duplicators, 1 Lesser Champion Duplicators, and 6 free rerolls. Reach 21 star levels of K/DA champions!",
+              "description": "Gain the K/DA Prismatic Quest, 3 K/DA champions, a Lesser Champion Duplicator, and 8 free rerolls. Reach 21 star levels of K/DA champions!",
               "items": [
                 {
                   "name": "Gragas",
@@ -10516,7 +10092,7 @@
                 "3-2",
                 "4-2"
               ],
-              "description": "Gain the Pentakill Prismatic Quest, 3 Pentakill champions, 2 components, and 10 gold. With 7 Pentakill active, have the Lightbringer get kills and reach level 10!",
+              "description": "Gain the Pentakill Prismatic Quest, 3 Pentakill champions, 2 components, and 6 gold. With 7 Pentakill active, have the Lightbringer get kills and reach level 10!",
               "items": [
                 {
                   "name": "Gnar",
@@ -11363,8 +10939,11 @@
           "headers": [
             "Chance",
             "Stage 2",
+            "Stage 3",
             "Stage 4",
-            "Stage 6"
+            "Stage 5",
+            "Stage 6",
+            "Stage 7"
           ],
           "rows": [
             [
@@ -11377,7 +10956,19 @@
                 "icon": null
               },
               {
+                "value": "1G",
+                "icon": null
+              },
+              {
                 "value": "2G",
+                "icon": null
+              },
+              {
+                "value": "2G",
+                "icon": null
+              },
+              {
+                "value": "3G",
                 "icon": null
               },
               {
@@ -11395,11 +10986,23 @@
                 "icon": null
               },
               {
+                "value": "3G",
+                "icon": null
+              },
+              {
                 "value": "4G",
                 "icon": null
               },
               {
+                "value": "5G",
+                "icon": null
+              },
+              {
                 "value": "6G",
+                "icon": null
+              },
+              {
+                "value": "7G",
                 "icon": null
               }
             ],
@@ -11413,11 +11016,23 @@
                 "icon": null
               },
               {
+                "value": "6G",
+                "icon": null
+              },
+              {
                 "value": "8G",
                 "icon": null
               },
               {
+                "value": "10G",
+                "icon": null
+              },
+              {
                 "value": "12G",
+                "icon": null
+              },
+              {
+                "value": "14G",
                 "icon": null
               }
             ],
@@ -11431,11 +11046,23 @@
                 "icon": null
               },
               {
+                "value": "9G",
+                "icon": null
+              },
+              {
                 "value": "12G",
                 "icon": null
               },
               {
+                "value": "15G",
+                "icon": null
+              },
+              {
                 "value": "18G",
+                "icon": null
+              },
+              {
+                "value": "21G",
                 "icon": null
               }
             ],
@@ -11449,11 +11076,23 @@
                 "icon": null
               },
               {
+                "value": "24G",
+                "icon": null
+              },
+              {
                 "value": "32G",
                 "icon": null
               },
               {
+                "value": "40G",
+                "icon": null
+              },
+              {
                 "value": "48G",
+                "icon": null
+              },
+              {
+                "value": "56G",
                 "icon": null
               }
             ]
@@ -14346,6 +13985,16 @@
             ],
             [
               {
+                "value": "Cloning",
+                "icon": "/tft/tables/aug/19_cloning.avif"
+              },
+              {
+                "value": "Pandora's Bench",
+                "icon": "/tft/tables/aug/19_pandorasbench.avif"
+              }
+            ],
+            [
+              {
                 "value": "Deadlier Blades",
                 "icon": "/tft/tables/aug/19_deadlierblades.avif"
               },
@@ -14576,7 +14225,7 @@
             ],
             [
               {
-                "value": "Pandora's Box",
+                "value": "Supercombobulator",
                 "icon": "/tft/tables/aug/19_pandorasbox.avif"
               },
               {
@@ -14620,7 +14269,7 @@
                 "icon": "/tft/tables/aug/19_prismaticdestiny.avif"
               },
               {
-                "value": "Blind Box II+, Blind Box+, Blind Box++, Gold Destiny+, Pandora's Box, Prismatic Destiny+, Silver Destiny+, Silver Destiny++",
+                "value": "Blind Box II+, Blind Box+, Blind Box++, Gold Destiny+, Supercombobulator, Prismatic Destiny+, Silver Destiny+, Silver Destiny++",
                 "icon": null
               }
             ],
@@ -14826,6 +14475,16 @@
             ],
             [
               {
+                "value": "Double Trouble",
+                "icon": "/tft/tables/aug/19_doubletrouble.avif"
+              },
+              {
+                "value": "Weight The Worth",
+                "icon": "/tft/tables/aug/18_weighttheworth.avif"
+              }
+            ],
+            [
+              {
                 "value": "Electrocharge II",
                 "icon": "/tft/tables/aug/19_electrochargeii.avif"
               },
@@ -14850,7 +14509,7 @@
                 "icon": "/tft/tables/aug/19_golddestiny.avif"
               },
               {
-                "value": "Blind Box II+, Blind Box+, Blind Box++, Gold Destiny+, Pandora's Box, Prismatic Destiny+, Silver Destiny+, Silver Destiny++",
+                "value": "Blind Box II+, Blind Box+, Blind Box++, Gold Destiny+, Supercombobulator, Prismatic Destiny+, Silver Destiny+, Silver Destiny++",
                 "icon": null
               }
             ],
@@ -14920,7 +14579,7 @@
                 "icon": "/tft/tables/aug/19_noscoutnopivot.avif"
               },
               {
-                "value": "Dummify, Pandora's Box, Recombobulator",
+                "value": "Dummify, Supercombobulator, Recombobulator",
                 "icon": null
               }
             ],
@@ -15180,7 +14839,7 @@
                 "icon": "/tft/tables/aug/19_silverdestiny.avif"
               },
               {
-                "value": "Blind Box II+, Blind Box+, Blind Box++, Gold Destiny+, Pandora's Box, Prismatic Destiny+, Silver Destiny+, Silver Destiny++",
+                "value": "Blind Box II+, Blind Box+, Blind Box++, Gold Destiny+, Supercombobulator, Prismatic Destiny+, Silver Destiny+, Silver Destiny++",
                 "icon": null
               }
             ],
