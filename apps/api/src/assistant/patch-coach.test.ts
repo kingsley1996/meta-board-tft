@@ -17,9 +17,12 @@ assert.ok(live?.rows.length, 'The committed live patch must contain changes');
 // A rotation window carries only the live set's articles: the base is the live patch itself
 // until the next one ships, and 19.1b-style mid-patches sit beside it.
 const historical = snapshot.patches.find((entry) => entry.release === 'base' && entry.rows.length)!;
-const micro = snapshot.patches.find((entry) => entry.release === 'mid_patch' && entry.rows.length)!;
+// A mid-patch letter only exists after Riot ships one: on patch day the snapshot can
+// hold two bases, and the localized-provenance case below needs a second patch anyway.
+const micro = snapshot.patches.find((entry) => entry.release === 'mid_patch' && entry.rows.length)
+  ?? snapshot.patches.find((entry) => entry !== live && entry.rows.length)!;
 assert.ok(historical?.rows.length, 'The snapshot must contain base notes');
-assert.ok(micro?.rows.length, 'The snapshot must contain exact micro-patch notes');
+assert.ok(micro?.rows.length, 'The snapshot must contain a second patch to compare against');
 const pbe = JSON.parse(await readFile(new URL(import.meta.resolve('@tftiq/shared/data/pbe.json')), 'utf8')) as PatchNotesPbeFile;
 const stats = await loadMetaStats();
 // A launch patch can ship no trait balance change at all, so the synthetic board points at
@@ -249,7 +252,7 @@ test('previous-patch comparison fetches both patches across tool rounds', async 
 });
 
 for (const [label, patch, lang] of [
-  ['historical base', historical, 'en'], ['exact micro', micro, 'vi'],
+  ['historical base', historical, 'en'], ['second patch', micro, 'vi'],
 ] as const) {
   test(`${label} patch preserves exact row values, version and localized article provenance`, async (t) => {
     const row = patch.rows[0];
