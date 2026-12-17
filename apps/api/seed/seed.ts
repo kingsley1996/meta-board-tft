@@ -121,7 +121,7 @@ console.log(`seeded ${seededGuides}/${guideSeeds.length + tipsSeeds.length} guid
 // patch-notes.json through the same path the production sync uses. The prerender of
 // /patches/[patch] reads them out of this database, so a seed that skipped them 404s pages.
 const patches = await syncPatchNotes();
-console.log(`seeded ${patches.written.length} patch notes from patch-notes.json${patches.skipped.length ? ` (${patches.skipped.length} skipped)` : ''}`);
+console.log(`seeded ${patches.written.length} patch notes from patch-notes.json${patches.skipped.length ? ` (${patches.skipped.length} skipped)` : ''}${patches.removed.length ? ` (${patches.removed.length} old removed)` : ''}`);
 for (const line of patches.skipped) console.error(`skipped patch note: ${line}`);
 
 // Owner account for /admin, from the same two variables the API reads at boot —

@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
-  mergePatchArticle, patchArticle, readPatchNotes, summaryFor, type PatchArticle, type StoredArticle,
+  isStalePatchNote, mergePatchArticle, patchArticle, readPatchNotes, summaryFor, type PatchArticle, type StoredArticle,
 } from './patch-notes-article.ts';
 import { blocksOf, isDayHeading, patchSlug } from '@tftiq/shared/patch-notes';
 import type { PatchArticleRow, PatchNote } from '@tftiq/shared/patch-notes';
@@ -156,6 +156,13 @@ describe('patch note article', () => {
 
   it('names the slug the route will look a patch up under', () => {
     assert.equal(patchSlug('18.5'), 'patch-18-5');
+  });
+
+  it('marks patch notes from an older set as stale while keeping current ones', () => {
+    const current = new Set(['patch-19-2', 'patch-19-1']);
+    assert.equal(isStalePatchNote('patch-18-6', current, 19), true);
+    assert.equal(isStalePatchNote('patch-19-0', current, 19), false);
+    assert.equal(isStalePatchNote('patch-19-2', current, 19), false);
   });
 
   it('builds a block for every group of the committed file', async () => {

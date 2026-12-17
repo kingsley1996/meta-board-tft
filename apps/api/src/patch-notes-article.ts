@@ -166,7 +166,12 @@ export function mergePatchArticle(stored: StoredArticle | null, patch: PatchNote
   return { article, changed, prose: proseIndex.length };
 }
 
-export type SyncReport = { written: string[]; unchanged: string[]; skipped: string[]; hijacked: string[] };
+export type SyncReport = { written: string[]; unchanged: string[]; skipped: string[]; hijacked: string[]; removed: string[] };
+
+// A patch note for a season the site no longer runs is history, not a current page. The file
+// carries the live season's patches, so any stored patch note outside that set is pruned.
+export const isStalePatchNote = (slug: string, currentSlugs: Set<string>, currentSet: number): boolean =>
+  slug.startsWith('patch-') && !currentSlugs.has(slug) && !slug.startsWith(`patch-${currentSet}-`);
 
 // Reads the articles that already exist, merges every patch in the file onto them and writes
 // the ones that differ. A slug that is taken by a normal guide is reported, not overwritten:
@@ -208,6 +213,7 @@ export async function syncPatchNotes({ dryRun = false }: { dryRun?: boolean } = 
   const written: string[] = [];
   const unchanged: string[] = [];
   const skipped: string[] = [];
+  const removed: string[] = [];
   for (const patch of doc.patches) {
     const slug = patchSlug(patch.patch);
     if (taken.has(slug)) continue;
@@ -224,5 +230,15 @@ export async function syncPatchNotes({ dryRun = false }: { dryRun?: boolean } = 
     if (!dryRun) await writeGuide(result.guide, { sync: true });
     written.push(`${slug} (${article.sections.length} blocks, ${patch.rows.length} rows, ${prose} prose kept, ${patch.unmatched.length} unmatched)`);
   }
-  return { written, unchanged, skipped, hijacked };
+
+  const currentSet = doc.patches[0]?.set;
+  const currentSlugs = new Set(slugs);
+  if (typeof currentSet === 'number') {
+    const params = [slugs, `patch-${currentSet}-%`];
+    const stale = dryRun
+      ? await pool.query(`SELECT slug FROM guides WHERE kind = 'patch_notes' AND slug <> ALL($1) AND slug NOT LIKE $2`, params)
+      : await pool.query(`DELETE FROM guides WHERE kind = 'patch_notes' AND slug <> ALL($1) AND slug NOT LIKE $2 RETURNING slug`, params);
+    removed.push(...stale.rows.map((row: { slug: string }) => row.slug));
+  }
+  return { written, unchanged, skipped, hijacked, removed };
 }

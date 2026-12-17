@@ -15,6 +15,10 @@ on:
         description: Đồng bộ snapshot comps hiện tại vào production sau khi CI xanh
         type: boolean
         default: false
+      sync_patch_notes:
+        description: Đồng bộ patch notes hiện tại vào production sau khi CI xanh
+        type: boolean
+        default: false
 
 jobs:
   checks:
@@ -139,6 +143,122 @@ jobs:
               echo 'changed=false' >> "$GITHUB_OUTPUT"
             fi
           fi
+
+  patch-notes-changes:
+    needs: checks
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.snapshot.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: snapshot
+        name: Detect patch notes changes
+        env:
+          BEFORE: ${{ github.event.before }}
+          MANUAL_SYNC: ${{ inputs.sync_patch_notes }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            echo "changed=$MANUAL_SYNC" >> "$GITHUB_OUTPUT"
+          elif [ -z "${BEFORE//0/}" ]; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          else
+            files=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" -- packages/shared/data/patch-notes.json)
+            if [ -n "$files" ]; then
+              echo 'changed=true' >> "$GITHUB_OUTPUT"
+            else
+              echo 'changed=false' >> "$GITHUB_OUTPUT"
+            fi
+          fi
+
+  seed-production-patch-notes:
+    needs: patch-notes-changes
+    if: needs.patch-notes-changes.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    defaults:
+      run:
+        shell: bash
+    concurrency:
+      group: production-patch-notes
+      cancel-in-progress: false
+    permissions:
+      contents: read
+    env:
+      NODE_ENV: production
+      PG_POOL_MAX: '2'
+      PGOPTIONS: '-c statement_timeout=60000 -c lock_timeout=10000'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - name: Validate production configuration
+        env:
+          PROD_DATABASE_URL: ${{ secrets.PROD_DATABASE_URL }}
+          PROD_WEB_URL: ${{ vars.PROD_WEB_URL }}
+          WEB_REVALIDATE_TOKEN: ${{ secrets.WEB_REVALIDATE_TOKEN }}
+          VERCEL_DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          node --input-type=module <<'NODE'
+          for (const name of ['PROD_DATABASE_URL', 'PROD_WEB_URL', 'WEB_REVALIDATE_TOKEN', 'VERCEL_DEPLOY_HOOK']) {
+            if (!process.env[name]?.trim()) throw new Error(`Missing production setting: ${name}`);
+          }
+          const db = new URL(process.env.PROD_DATABASE_URL);
+          if (!['postgres:', 'postgresql:'].includes(db.protocol) || ['localhost', '127.0.0.1', '[::1]'].includes(db.hostname)) {
+            throw new Error('Unexpected production database target');
+          }
+          if (!['require', 'verify-ca', 'verify-full', 'no-verify'].includes(db.searchParams.get('sslmode'))) {
+            throw new Error('Production database URL must explicitly require TLS');
+          }
+          const web = new URL(process.env.PROD_WEB_URL);
+          if (web.protocol !== 'https:' || web.pathname !== '/') throw new Error('PROD_WEB_URL must be an HTTPS origin');
+          const hook = new URL(process.env.VERCEL_DEPLOY_HOOK);
+          if (hook.protocol !== 'https:' || hook.hostname !== 'api.vercel.com' || !hook.pathname.startsWith('/v1/integrations/deploy/')) {
+            throw new Error('Invalid Vercel deploy hook');
+          }
+          NODE
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+      - name: Validate and preview patch notes without writing
+        env:
+          DATABASE_URL: ${{ secrets.PROD_DATABASE_URL }}
+        run: npm run seed:patch-notes --workspace @tftiq/api -- --dry-run
+      - name: Reject a superseded snapshot before writing
+        run: |
+          git fetch origin main
+          if [ "$(git rev-parse 'HEAD:packages/shared/data/patch-notes.json')" != "$(git rev-parse 'FETCH_HEAD:packages/shared/data/patch-notes.json')" ]; then
+            echo 'Refusing to seed: main has newer patch notes'
+            exit 1
+          fi
+      - name: Sync patch notes
+        env:
+          DATABASE_URL: ${{ secrets.PROD_DATABASE_URL }}
+          AUTH_WEB_ORIGIN: ${{ vars.PROD_WEB_URL }}
+          WEB_REVALIDATE_TOKEN: ${{ secrets.WEB_REVALIDATE_TOKEN }}
+        run: npm run seed:patch-notes --workspace @tftiq/api
+      - name: Request a fresh production build
+        env:
+          VERCEL_DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          node --input-type=module <<'NODE'
+          const hook = new URL(process.env.VERCEL_DEPLOY_HOOK);
+          hook.searchParams.set('buildCache', 'false');
+          const build = await fetch(hook, { method: 'POST', redirect: 'error', signal: AbortSignal.timeout(30000) })
+            .catch(() => { throw new Error('Vercel deploy hook request failed'); });
+          if (!build.ok) throw new Error(`Vercel deploy hook HTTP ${build.status}`);
+          const result = await build.json();
+          if (!result.job?.id) throw new Error('Vercel did not confirm a build job');
+          NODE
 
   seed-production-comps:
     needs: comps-changes

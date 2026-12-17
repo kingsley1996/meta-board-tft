@@ -11,10 +11,11 @@ import { flushRevalidate, notifyRevalidate } from '../src/revalidate.ts';
 import { syncPatchNotes } from '../src/patch-notes-article.ts';
 
 const dryRun = process.argv.includes('--dry-run');
-const { written, unchanged, skipped, hijacked } = await syncPatchNotes({ dryRun });
+const { written, unchanged, skipped, hijacked, removed } = await syncPatchNotes({ dryRun });
 
-console.log(`${dryRun ? 'dry run:' : 'synced'} ${written.length} written, ${unchanged.length} already matching`);
+console.log(`${dryRun ? 'dry run:' : 'synced'} ${written.length} written, ${unchanged.length} already matching, ${removed.length} removed`);
 for (const line of written) console.log(`  ${line}`);
+for (const slug of removed) console.log(`  removed ${slug}`);
 if (hijacked.length) console.error(`refusing to overwrite: ${hijacked.join(', ')}`);
 for (const line of skipped) console.error(`skipped ${line}`);
 if (skipped.length) console.error('fix the payload and rerun — articles already written are left alone');
