@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T07:39:45.295Z",
+  "generatedAt": "2026-12-17T04:48:58.760Z",
   "latestPatch": "19.2",
   "livePatch": "19.2",
   "patches": [
@@ -286,12 +286,12 @@
       },
       "stats": {
         "articleArrows": 38,
-        "rows": 33,
-        "unmatched": 3
+        "rows": 36,
+        "unmatched": 2
       },
       "counts": {
         "buff": 10,
-        "nerf": 8,
+        "nerf": 11,
         "adjust": 15
       },
       "headings": [
@@ -998,6 +998,81 @@
           }
         },
         {
+          "ref": "TFT_Item_Radiant_Crownguard",
+          "slug": "tft-item-radiant-crownguard",
+          "kind": "item",
+          "table": "items",
+          "name": {
+            "en": "Radiant Crownguard",
+            "vi": "Vương Miện Hoàng Gia Ánh Sáng"
+          },
+          "icon": null,
+          "cost": null,
+          "day": null,
+          "dayDate": null,
+          "heading": "RADIANT ITEMS",
+          "field": {
+            "en": "AP",
+            "vi": "SMPT"
+          },
+          "from": "40",
+          "to": "10",
+          "direction": "nerf",
+          "note": {
+            "en": "No longer grants bonus AP upon shield expiration."
+          }
+        },
+        {
+          "ref": "TFT_Item_Radiant_Crownguard",
+          "slug": "tft-item-radiant-crownguard",
+          "kind": "item",
+          "table": "items",
+          "name": {
+            "en": "Radiant Crownguard",
+            "vi": "Vương Miện Hoàng Gia Ánh Sáng"
+          },
+          "icon": null,
+          "cost": null,
+          "day": null,
+          "dayDate": null,
+          "heading": "RADIANT ITEMS",
+          "field": {
+            "en": "Armor",
+            "vi": "Giáp"
+          },
+          "from": "40",
+          "to": "20",
+          "direction": "nerf",
+          "note": {
+            "en": "No longer grants bonus AP upon shield expiration."
+          }
+        },
+        {
+          "ref": "TFT_Item_Radiant_Crownguard",
+          "slug": "tft-item-radiant-crownguard",
+          "kind": "item",
+          "table": "items",
+          "name": {
+            "en": "Radiant Crownguard",
+            "vi": "Vương Miện Hoàng Gia Ánh Sáng"
+          },
+          "icon": null,
+          "cost": null,
+          "day": null,
+          "dayDate": null,
+          "heading": "RADIANT ITEMS",
+          "field": {
+            "en": "Shield HP Ratio",
+            "vi": "Tỉ Lệ Máu Của Lá Chắn"
+          },
+          "from": "50%",
+          "to": "30%",
+          "direction": "nerf",
+          "note": {
+            "en": "No longer grants bonus AP upon shield expiration."
+          }
+        },
+        {
           "ref": "TFT5_Item_IonicSparkRadiant",
           "slug": "tft5-item-ionicsparkradiant",
           "kind": "item",
@@ -1093,30 +1168,6 @@
               "label": "",
               "from": "8 gold remover, 4 components",
               "to": "Radiant TG"
-            }
-          ]
-        },
-        {
-          "name": "AP",
-          "kind": "item",
-          "heading": "RADIANT ITEMS",
-          "day": null,
-          "dayDate": null,
-          "lines": [
-            {
-              "label": "AP",
-              "from": "40",
-              "to": "10"
-            },
-            {
-              "label": "Armor",
-              "from": "40",
-              "to": "20"
-            },
-            {
-              "label": "Shield HP Ratio",
-              "from": "50%",
-              "to": "30%"
             }
           ]
         }
