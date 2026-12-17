@@ -13,7 +13,7 @@
     "playstyleVi": null,
     "stats": {
       "avg": 4.12,
-      "games": 114034,
+      "games": 117402,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -159,6 +159,11 @@
         ]
       },
       {
+        "name": "Tibbers",
+        "stars": null,
+        "items": []
+      },
+      {
         "name": "Dr. Mundo",
         "stars": null,
         "items": []
@@ -178,8 +183,8 @@
     "playstyle": "Fast 8 · Aurora carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.44,
-      "games": 80489,
+      "avg": 4.45,
+      "games": 81384,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -361,7 +366,7 @@
     "playstyleVi": null,
     "stats": {
       "avg": 4.18,
-      "games": 71372,
+      "games": 73985,
       "level": 7
     },
     "statsSource": "MetaTFT",
@@ -530,7 +535,7 @@
     "playstyleVi": null,
     "stats": {
       "avg": 4.34,
-      "games": 127170,
+      "games": 129994,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -718,7 +723,7 @@
     "playstyleVi": null,
     "stats": {
       "avg": 4.29,
-      "games": 114405,
+      "games": 116098,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -900,7 +905,7 @@
     "playstyleVi": null,
     "stats": {
       "avg": 4.39,
-      "games": 135190,
+      "games": 137226,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -1059,8 +1064,8 @@
     "playstyle": "Fast 9 · Zeri carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.88,
-      "games": 88859,
+      "avg": 4.89,
+      "games": 90683,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -1241,8 +1246,8 @@
     "playstyle": "Reroll · Ziggs carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.58,
-      "games": 53812,
+      "avg": 4.59,
+      "games": 54622,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -1395,8 +1400,8 @@
     "playstyle": "Fast 8 · Jinx carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.52,
-      "games": 61099,
+      "avg": 4.51,
+      "games": 63069,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -1558,15 +1563,15 @@
     "rescued": false,
     "style": "Fast 8",
     "difficulty": 1,
-    "trend": null,
+    "trend": "down",
     "playstyle": "Fast 8 · Akali (K/DA) carry",
     "playstyleVi": null,
     "stats": {
-      "avg": null,
-      "games": 0,
-      "level": null
+      "avg": 5.52,
+      "games": 4358,
+      "level": 8
     },
-    "statsSource": null,
+    "statsSource": "MetaTFT",
     "units": [
       {
         "name": "Lillia",
@@ -1743,7 +1748,7 @@
     "playstyleVi": null,
     "stats": {
       "avg": 4.48,
-      "games": 101153,
+      "games": 102080,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -1911,7 +1916,7 @@
     "playstyleVi": null,
     "stats": {
       "avg": 4.48,
-      "games": 25920,
+      "games": 26885,
       "level": 7
     },
     "statsSource": "MetaTFT",
@@ -2064,168 +2069,6 @@
         "name": "Dr. Mundo",
         "stars": null,
         "items": []
-      }
-    ]
-  },
-  {
-    "slug": "lulu-ashe-reroll",
-    "title": "Lulu Ashe Reroll",
-    "titleVi": null,
-    "tier": "S",
-    "situational": false,
-    "rescued": false,
-    "style": "Reroll",
-    "difficulty": 2,
-    "trend": null,
-    "playstyle": "Reroll · Ashe carry",
-    "playstyleVi": null,
-    "stats": {
-      "avg": 4.2,
-      "games": 54634,
-      "level": 8
-    },
-    "statsSource": "MetaTFT",
-    "units": [
-      {
-        "name": "Maracas",
-        "row": 2,
-        "col": 1,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Taric",
-        "row": 1,
-        "col": 1,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Ziggs",
-        "row": 3,
-        "col": 6,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Annie",
-        "row": 0,
-        "col": 3,
-        "items": [
-          "Gargoyle Stoneplate",
-          "Crownguard"
-        ],
-        "stars": 3
-      },
-      {
-        "name": "Ashe",
-        "row": 3,
-        "col": 0,
-        "items": [
-          "Deathblade",
-          "Last Whisper",
-          "Infinity Edge"
-        ],
-        "stars": 3
-      },
-      {
-        "name": "Lulu",
-        "row": 3,
-        "col": 1,
-        "items": [
-          "Spear of Shojin",
-          "Archangel's Staff",
-          "Blue Buff"
-        ],
-        "stars": 3
-      },
-      {
-        "name": "Syndra",
-        "row": 2,
-        "col": 0,
-        "items": [],
-        "stars": null
-      }
-    ],
-    "early": [
-      "Annie",
-      "Ashe",
-      "Lulu",
-      "Ziggs",
-      "Kobuko",
-      "Renekton"
-    ],
-    "carry": "Ashe",
-    "items": [
-      "Deathblade",
-      "Last Whisper",
-      "Infinity Edge"
-    ],
-    "augments": [
-      "Trade Sector",
-      "Cybernetic Uplink",
-      "Seraphim's Staff",
-      "All That Shimmers",
-      "Prismatic Ticket",
-      "Solo Plate",
-      "Carve a Path"
-    ],
-    "augmentTypes": [
-      "ITEMS",
-      "ECON",
-      "COMBAT"
-    ],
-    "alt": [
-      {
-        "name": "Ashe",
-        "stars": null,
-        "items": [
-          "Gold Collector",
-          "Gambler's Blade",
-          "Flickerblades"
-        ]
-      }
-    ],
-    "tips": "Play when you have Ziggs 2 opener with tank items because you want to prioritize Annie items. Ashe items are best with Crit and AD -- NOT rageblade / attack speed. Lulu takes all mana gain items because her buff = more Ashe DPS.",
-    "tipsVi": null,
-    "stages": [
-      {
-        "stage": "Stage 2",
-        "text": "You can unlock Kobuko / Ashe in Stage 1 PvE. Prioritize Tank items + Ashe items."
-      },
-      {
-        "stage": "Stage 3",
-        "text": "Level to 6 and roll for your 2* upgrades to stabilize and win streak Stage 3. Econ up and slow roll above 50g for 3*."
-      },
-      {
-        "stage": "Stage 4",
-        "text": "Finish your 3* units then push for more Juggernauts. Take an item augment so you can have 3x Ashe, 3x Annie, 3x Lulu items by end of stage."
-      }
-    ],
-    "cover": null,
-    "levelNine": [
-      {
-        "name": "Braum",
-        "stars": null,
-        "items": []
-      },
-      {
-        "name": "Yorick",
-        "stars": null,
-        "items": [],
-        "level": 8
-      },
-      {
-        "name": "Zac",
-        "stars": null,
-        "items": [],
-        "level": 7
-      },
-      {
-        "name": "Taliyah",
-        "stars": null,
-        "items": [],
-        "level": 9
       }
     ]
   },
@@ -2394,6 +2237,168 @@
         "name": "Ahri",
         "stars": null,
         "items": []
+      }
+    ]
+  },
+  {
+    "slug": "lulu-ashe-reroll",
+    "title": "Lulu Ashe Reroll",
+    "titleVi": null,
+    "tier": "A",
+    "situational": false,
+    "rescued": false,
+    "style": "Reroll",
+    "difficulty": 2,
+    "trend": null,
+    "playstyle": "Reroll · Ashe carry",
+    "playstyleVi": null,
+    "stats": {
+      "avg": 4.2,
+      "games": 56862,
+      "level": 8
+    },
+    "statsSource": "MetaTFT",
+    "units": [
+      {
+        "name": "Maracas",
+        "row": 2,
+        "col": 1,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Taric",
+        "row": 1,
+        "col": 1,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Ziggs",
+        "row": 3,
+        "col": 6,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Annie",
+        "row": 0,
+        "col": 3,
+        "items": [
+          "Gargoyle Stoneplate",
+          "Crownguard"
+        ],
+        "stars": 3
+      },
+      {
+        "name": "Ashe",
+        "row": 3,
+        "col": 0,
+        "items": [
+          "Deathblade",
+          "Last Whisper",
+          "Infinity Edge"
+        ],
+        "stars": 3
+      },
+      {
+        "name": "Lulu",
+        "row": 3,
+        "col": 1,
+        "items": [
+          "Spear of Shojin",
+          "Archangel's Staff",
+          "Blue Buff"
+        ],
+        "stars": 3
+      },
+      {
+        "name": "Syndra",
+        "row": 2,
+        "col": 0,
+        "items": [],
+        "stars": null
+      }
+    ],
+    "early": [
+      "Annie",
+      "Ashe",
+      "Lulu",
+      "Ziggs",
+      "Kobuko",
+      "Renekton"
+    ],
+    "carry": "Ashe",
+    "items": [
+      "Deathblade",
+      "Last Whisper",
+      "Infinity Edge"
+    ],
+    "augments": [
+      "Trade Sector",
+      "Cybernetic Uplink",
+      "Seraphim's Staff",
+      "All That Shimmers",
+      "Prismatic Ticket",
+      "Solo Plate",
+      "Carve a Path"
+    ],
+    "augmentTypes": [
+      "ITEMS",
+      "ECON",
+      "COMBAT"
+    ],
+    "alt": [
+      {
+        "name": "Ashe",
+        "stars": null,
+        "items": [
+          "Gold Collector",
+          "Gambler's Blade",
+          "Flickerblades"
+        ]
+      }
+    ],
+    "tips": "Play when you have Ziggs 2 opener with tank items because you want to prioritize Annie items. Ashe items are best with Crit and AD -- NOT rageblade / attack speed. Lulu takes all mana gain items because her buff = more Ashe DPS.",
+    "tipsVi": null,
+    "stages": [
+      {
+        "stage": "Stage 2",
+        "text": "You can unlock Kobuko / Ashe in Stage 1 PvE. Prioritize Tank items + Ashe items."
+      },
+      {
+        "stage": "Stage 3",
+        "text": "Level to 6 and roll for your 2* upgrades to stabilize and win streak Stage 3. Econ up and slow roll above 50g for 3*."
+      },
+      {
+        "stage": "Stage 4",
+        "text": "Finish your 3* units then push for more Juggernauts. Take an item augment so you can have 3x Ashe, 3x Annie, 3x Lulu items by end of stage."
+      }
+    ],
+    "cover": null,
+    "levelNine": [
+      {
+        "name": "Braum",
+        "stars": null,
+        "items": []
+      },
+      {
+        "name": "Yorick",
+        "stars": null,
+        "items": [],
+        "level": 8
+      },
+      {
+        "name": "Zac",
+        "stars": null,
+        "items": [],
+        "level": 7
+      },
+      {
+        "name": "Taliyah",
+        "stars": null,
+        "items": [],
+        "level": 9
       }
     ]
   },
@@ -2573,7 +2578,7 @@
     "playstyleVi": null,
     "stats": {
       "avg": 4.3,
-      "games": 48799,
+      "games": 51971,
       "level": 7
     },
     "statsSource": "MetaTFT",
@@ -2745,8 +2750,8 @@
     "playstyle": "Fast 8 · Graves carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.53,
-      "games": 21510,
+      "avg": 4.52,
+      "games": 22088,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -2935,7 +2940,7 @@
     "playstyleVi": null,
     "stats": {
       "avg": 4.54,
-      "games": 1802,
+      "games": 1855,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -3083,8 +3088,8 @@
     "playstyle": "Reroll · Lillia carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.74,
-      "games": 37156,
+      "avg": 4.75,
+      "games": 37154,
       "level": 7
     },
     "statsSource": "MetaTFT",
@@ -3244,8 +3249,8 @@
     "playstyle": "Fast 9 · Xayah carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.51,
-      "games": 39021,
+      "avg": 4.5,
+      "games": 40525,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -3407,7 +3412,7 @@
     "playstyleVi": null,
     "stats": {
       "avg": 5,
-      "games": 36854,
+      "games": 39372,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -3585,7 +3590,7 @@
     "playstyleVi": null,
     "stats": {
       "avg": 5,
-      "games": 36854,
+      "games": 39372,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -3756,7 +3761,7 @@
     "playstyleVi": null,
     "stats": {
       "avg": 4.47,
-      "games": 62848,
+      "games": 65692,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -3918,8 +3923,8 @@
     "playstyle": "Fast 8 · Kayle carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.54,
-      "games": 31916,
+      "avg": 4.56,
+      "games": 33057,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -4093,7 +4098,7 @@
     "playstyleVi": null,
     "stats": {
       "avg": 4.44,
-      "games": 24388,
+      "games": 24992,
       "level": 7
     },
     "statsSource": "MetaTFT",
@@ -4435,8 +4440,8 @@
     "playstyle": "Reroll · Senna carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.6,
-      "games": 27370,
+      "avg": 4.59,
+      "games": 28363,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -4606,8 +4611,8 @@
     "playstyle": "Reroll · Olaf carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.66,
-      "games": 3351,
+      "avg": 4.65,
+      "games": 3454,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -4929,12 +4934,12 @@
     "rescued": false,
     "style": "Reroll",
     "difficulty": 2,
-    "trend": "up",
+    "trend": null,
     "playstyle": "Reroll · Ezreal carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 5.32,
-      "games": 4932,
+      "avg": 5.34,
+      "games": 5026,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -5107,8 +5112,8 @@
     "playstyle": "Reroll · Kennen carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.81,
-      "games": 1287,
+      "avg": 4.79,
+      "games": 1328,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -5286,7 +5291,7 @@
     "playstyleVi": null,
     "stats": {
       "avg": 5,
-      "games": 3787,
+      "games": 3852,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -5464,8 +5469,8 @@
     "playstyle": "Reroll · Ashe carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.51,
-      "games": 5650,
+      "avg": 4.52,
+      "games": 5765,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -5637,8 +5642,8 @@
     "playstyle": "Fast 8 · Vayne carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.8,
-      "games": 6980,
+      "avg": 4.79,
+      "games": 7181,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -5824,7 +5829,7 @@
     "playstyleVi": null,
     "stats": {
       "avg": 4.71,
-      "games": 4513,
+      "games": 4634,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -5990,7 +5995,7 @@
     "playstyleVi": null,
     "stats": {
       "avg": 4.34,
-      "games": 127170,
+      "games": 129994,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -6316,6 +6321,157 @@
         "stars": null,
         "items": [],
         "level": 10
+      }
+    ]
+  },
+  {
+    "slug": "punch-line-sett-reroll",
+    "title": "Punch Line Sett Reroll",
+    "titleVi": null,
+    "tier": "A",
+    "situational": true,
+    "rescued": null,
+    "style": "Reroll",
+    "difficulty": 1,
+    "trend": "down",
+    "playstyle": "Reroll · Sett carry",
+    "playstyleVi": null,
+    "stats": {
+      "avg": 4.49,
+      "games": 3197,
+      "level": 8
+    },
+    "statsSource": "MetaTFT",
+    "units": [
+      {
+        "name": "Kayn",
+        "row": 0,
+        "col": 3,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Sett",
+        "row": 3,
+        "col": 6,
+        "items": [
+          "Infinity Edge",
+          "Hand Of Justice",
+          "Striker's Flail"
+        ],
+        "stars": 3
+      },
+      {
+        "name": "Ezreal",
+        "row": 3,
+        "col": 4,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "K'Sante",
+        "row": 0,
+        "col": 2,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Alune",
+        "row": 3,
+        "col": 0,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Yone",
+        "row": 0,
+        "col": 4,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Leona",
+        "row": 0,
+        "col": 5,
+        "items": [
+          "Protector's Vow",
+          "Crownguard",
+          "Gargoyle Stoneplate"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Aphelios",
+        "row": 3,
+        "col": 5,
+        "items": [
+          "Guinsoo's Rageblade",
+          "Last Whisper",
+          "Red Buff"
+        ],
+        "stars": null
+      }
+    ],
+    "early": [
+      "Kayn",
+      "Sett",
+      "Ezreal",
+      "Elise"
+    ],
+    "carry": "Sett",
+    "items": [
+      "Infinity Edge",
+      "Hand Of Justice",
+      "Striker's Flail"
+    ],
+    "augments": [
+      "Missed Connections",
+      "Verticality III",
+      "Heartsteel Circlet",
+      "Marksman Apprentice",
+      "Urf's Grab Bag",
+      "It's Me, Baby"
+    ],
+    "augmentTypes": [
+      "ITEMS",
+      "ECON"
+    ],
+    "alt": [
+      {
+        "name": "Sett",
+        "stars": null,
+        "items": [
+          "Infinity Edge",
+          "Silvermere Dawn",
+          "Blue Buff"
+        ]
+      }
+    ],
+    "tips": "Always bias Sett. On 5 Heartsteel, bias Ksante > Aphelios. If you need more frontline, keep 2nd Bias on Ksante. Heartsteel emblem is strong for the whole team.",
+    "tipsVi": null,
+    "stages": [
+      {
+        "stage": "Stage 2",
+        "text": "Slam items on Sett for win streak. Don't spend any gold into EXP. Add more Heartsteel and Frontman as you level"
+      },
+      {
+        "stage": "Stage 3",
+        "text": "Slow roll above 50g on level 5 for Sett 3 then push levels. Finish 3 items for Sett then work on tank items. Ezreal can duo carry Aphelios items."
+      },
+      {
+        "stage": "Stage 4",
+        "text": "Rush 7 Heartsteel + Manager as your default level 8 board. Extra items go on Aphelios. Give leftover AP on Alune."
+      }
+    ],
+    "cover": {
+      "kind": "augment",
+      "name": "Punch Line"
+    },
+    "levelNine": [
+      {
+        "name": "Dr. Mundo",
+        "stars": null,
+        "items": []
       }
     ]
   },
@@ -6841,7 +6997,7 @@
     "playstyleVi": null,
     "stats": {
       "avg": 6.01,
-      "games": 3983,
+      "games": 4171,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -7001,15 +7157,15 @@
     "rescued": null,
     "style": "Reroll",
     "difficulty": 1,
-    "trend": null,
+    "trend": "down",
     "playstyle": "Reroll · Kai'Sa carry",
     "playstyleVi": null,
     "stats": {
-      "avg": null,
-      "games": 0,
-      "level": null
+      "avg": 5.52,
+      "games": 4358,
+      "level": 8
     },
-    "statsSource": null,
+    "statsSource": "MetaTFT",
     "units": [
       {
         "name": "Lillia",
@@ -7177,8 +7333,8 @@
     "playstyle": "Reroll · Evelynn carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.74,
-      "games": 37156,
+      "avg": 4.75,
+      "games": 37154,
       "level": 7
     },
     "statsSource": "MetaTFT",
@@ -7325,8 +7481,8 @@
     "playstyle": "Reroll · Renekton carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.51,
-      "games": 5650,
+      "avg": 4.52,
+      "games": 5765,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -7455,157 +7611,6 @@
     "levelNine": [
       {
         "name": "Zac",
-        "stars": null,
-        "items": []
-      }
-    ]
-  },
-  {
-    "slug": "punch-line-sett-reroll",
-    "title": "Punch Line Sett Reroll",
-    "titleVi": null,
-    "tier": "B",
-    "situational": true,
-    "rescued": null,
-    "style": "Reroll",
-    "difficulty": 1,
-    "trend": "down",
-    "playstyle": "Reroll · Sett carry",
-    "playstyleVi": null,
-    "stats": {
-      "avg": 4.5,
-      "games": 3098,
-      "level": 8
-    },
-    "statsSource": "MetaTFT",
-    "units": [
-      {
-        "name": "Kayn",
-        "row": 0,
-        "col": 3,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Sett",
-        "row": 3,
-        "col": 6,
-        "items": [
-          "Infinity Edge",
-          "Hand Of Justice",
-          "Striker's Flail"
-        ],
-        "stars": 3
-      },
-      {
-        "name": "Ezreal",
-        "row": 3,
-        "col": 4,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "K'Sante",
-        "row": 0,
-        "col": 2,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Alune",
-        "row": 3,
-        "col": 0,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Yone",
-        "row": 0,
-        "col": 4,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Leona",
-        "row": 0,
-        "col": 5,
-        "items": [
-          "Protector's Vow",
-          "Crownguard",
-          "Gargoyle Stoneplate"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Aphelios",
-        "row": 3,
-        "col": 5,
-        "items": [
-          "Guinsoo's Rageblade",
-          "Last Whisper",
-          "Red Buff"
-        ],
-        "stars": null
-      }
-    ],
-    "early": [
-      "Kayn",
-      "Sett",
-      "Ezreal",
-      "Elise"
-    ],
-    "carry": "Sett",
-    "items": [
-      "Infinity Edge",
-      "Hand Of Justice",
-      "Striker's Flail"
-    ],
-    "augments": [
-      "Missed Connections",
-      "Verticality III",
-      "Heartsteel Circlet",
-      "Marksman Apprentice",
-      "Urf's Grab Bag",
-      "It's Me, Baby"
-    ],
-    "augmentTypes": [
-      "ITEMS",
-      "ECON"
-    ],
-    "alt": [
-      {
-        "name": "Sett",
-        "stars": null,
-        "items": [
-          "Infinity Edge",
-          "Silvermere Dawn",
-          "Blue Buff"
-        ]
-      }
-    ],
-    "tips": "Always bias Sett. On 5 Heartsteel, bias Ksante > Aphelios. If you need more frontline, keep 2nd Bias on Ksante. Heartsteel emblem is strong for the whole team.",
-    "tipsVi": null,
-    "stages": [
-      {
-        "stage": "Stage 2",
-        "text": "Slam items on Sett for win streak. Don't spend any gold into EXP. Add more Heartsteel and Frontman as you level"
-      },
-      {
-        "stage": "Stage 3",
-        "text": "Slow roll above 50g on level 5 for Sett 3 then push levels. Finish 3 items for Sett then work on tank items. Ezreal can duo carry Aphelios items."
-      },
-      {
-        "stage": "Stage 4",
-        "text": "Rush 7 Heartsteel + Manager as your default level 8 board. Extra items go on Aphelios. Give leftover AP on Alune."
-      }
-    ],
-    "cover": {
-      "kind": "augment",
-      "name": "Punch Line"
-    },
-    "levelNine": [
-      {
-        "name": "Dr. Mundo",
         "stars": null,
         "items": []
       }
@@ -7936,7 +7941,7 @@
     "playstyleVi": null,
     "stats": {
       "avg": 4.87,
-      "games": 2947,
+      "games": 3033,
       "level": 9
     },
     "statsSource": "MetaTFT",
