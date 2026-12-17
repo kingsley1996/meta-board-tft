@@ -13,6 +13,10 @@ test('table pages and tools come back under their own search kinds', () => {
   assert.equal(gold[0]?.kind, 'table');
   assert.equal(gold[0]?.href, '/vi/tables/gold-income');
 
+  // The Set 19 loot snapshot renamed this page; its translation must reach the catalog.
+  const rewards = search('vi', 'True Damage Rewards').find((result) => result.href === '/vi/tables/true-damage-cashouts');
+  assert.equal(rewards?.name, 'Phần Thưởng True Damage');
+
   // Table contents lead to their page, not to a synthetic row result.
   const card = search('en', 'Heartsteel Prismatic Tour').find((result) => result.href === '/en/tables/prismatic-tours');
   assert.equal(card?.kind, 'table');
