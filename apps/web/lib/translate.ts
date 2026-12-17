@@ -1,5 +1,5 @@
-import catalog from '@tftiq/shared/data/translation-catalog.json';
-import type { Lang } from './i18n';
+import catalog from '@tftiq/shared/data/translation-catalog.json' with { type: 'json' };
+import type { Lang } from './i18n.ts';
 import { translationId } from '@tftiq/shared/translation-id';
 
 const translations: Record<string, string> = catalog.translations;

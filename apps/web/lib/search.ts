@@ -1,10 +1,13 @@
-import tft from '@tftiq/shared/data/tft.json';
-import meta from '@tftiq/shared/data/meta.json';
-import { messages } from './messages';
-import type { Lang } from './i18n';
-import { augmentName, augmentRarity, championNameToSlug, itemName, traitName, unitName, unitTraitNames } from './tips';
+import tft from '@tftiq/shared/data/tft.json' with { type: 'json' };
+import meta from '@tftiq/shared/data/meta.json' with { type: 'json' };
+import { messages } from './messages.ts';
+import type { Lang } from './i18n.ts';
+import { lootCategories, lootLocalCards } from './loot.ts';
+import { augmentName, augmentRarity, championNameToSlug, itemName, traitName, unitName, unitTraitNames } from './tips.ts';
+import { tools } from './tools.ts';
+import { translateText } from './translate.ts';
 
-export type SearchKind = 'champion' | 'item' | 'augment' | 'trait' | 'comp';
+export type SearchKind = 'champion' | 'item' | 'augment' | 'trait' | 'comp' | 'table' | 'tool';
 
 export type SearchResult = {
   id: string;
@@ -17,7 +20,7 @@ export type SearchResult = {
 
 type Entry = SearchResult & { terms: string };
 
-const kindOrder: Record<SearchKind, number> = { champion: 0, item: 1, augment: 2, trait: 3, comp: 4 };
+const kindOrder: Record<SearchKind, number> = { champion: 0, item: 1, augment: 2, trait: 3, comp: 4, table: 5, tool: 6 };
 
 const normalize = (value: string) =>
   value
@@ -116,6 +119,52 @@ function buildIndex(lang: Lang): Entry[] {
       icon: championIcon(comp.carry),
       href: `/${lang}/tierlist/comps/${comp.slug}`,
       terms: normalize([title, comp.title, comp.playstyle, comp.playstyleVi ?? '', ...unitNames.flatMap((name) => [name, unitName(name, lang), ...unitTraitNames(name, lang)])].join(' ')),
+    });
+  }
+
+  // The tables hub, one entry per table page (plus the local gold-income card).
+  // Rows are search terms too, so an item or champion named inside a table still
+  // leads to the page that holds it; the result stays one page, not one row.
+  const heading = (name: string) => translateText(lang, 'loot', 'category-heading', name, t.tables.loot.categories[name]);
+  for (const category of lootCategories) {
+    for (const page of category.pages) {
+      const name = translateText(lang, 'loot', 'page-name', page.name);
+      const rowText = page.tables.flatMap((table) => [table.title, table.note ?? '', ...table.rows.flatMap((row) => row.map((cell) => cell.value))]);
+      const cardText = page.cards.flatMap((group) => [group.heading ?? '', ...group.cards.flatMap((card) => [card.name, card.description ?? '', ...card.items.map((item) => item.name)])]);
+      const boardText = page.boards.flatMap((board) => [board.title, ...board.features]);
+      entries.push({
+        id: `table:${page.slug}`,
+        kind: 'table',
+        name,
+        subtitle: heading(category.heading),
+        icon: page.icon,
+        href: `/${lang}/tables/${page.slug}`,
+        terms: normalize([name, page.name, page.title, page.category ?? '', heading(category.heading), messages.en.nav.tables, messages.vi.nav.tables, ...page.owners.flatMap((owner) => [owner.name, owner.description ?? '']), ...rowText, ...cardText, ...boardText].join(' ')),
+      });
+    }
+  }
+  for (const card of lootLocalCards) {
+    const name = translateText(lang, 'loot', 'card-name', card.name, t.tables.loot.cardNames[card.name]);
+    entries.push({
+      id: `table:${card.slug}`,
+      kind: 'table',
+      name,
+      subtitle: heading(card.category),
+      icon: card.icon,
+      href: `/${lang}/tables/${card.slug}`,
+      terms: normalize([name, card.name, card.category, heading(card.category), messages.en.nav.tables, messages.vi.nav.tables].join(' ')),
+    });
+  }
+
+  for (const tool of tools) {
+    entries.push({
+      id: `tool:${tool.id}`,
+      kind: 'tool',
+      name: t.nav[tool.label],
+      subtitle: t.nav.tools,
+      icon: null,
+      href: `/${lang}${tool.href}`,
+      terms: normalize([t.nav[tool.label], messages.en.nav[tool.label], tool.id, tool.href, messages.en.nav.tools, messages.vi.nav.tools].join(' ')),
     });
   }
 

@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Lang } from '@/lib/i18n';
 import season from '@tftiq/shared/data/set.json';
 import { messages } from '@/lib/messages';
+import { tools } from '@/lib/tools';
 import { previewPageActive } from '@/lib/season-window';
 import { AuthNav } from './auth/auth-nav';
 import { LangSwitch } from './lang-switch';
@@ -96,17 +97,9 @@ export function Nav({ lang, patch }: { lang: Lang; patch: string }) {
       ],
     },
     {
+      // One list in lib/tools.ts, shared with the global search.
       label: t.tools,
-      columns: [
-        [
-          { label: t.builder, href: `/${lang}/builder` },
-          { label: t.assistant, href: `/${lang}/assistant` },
-          { label: t.tierMaker, href: `/${lang}/tier-maker` },
-          { label: t.quiz, href: `/${lang}/quiz` },
-          { label: t.itemPriority, href: `/${lang}/item-priority` },
-          { label: t.temple, href: `/${lang}/temple` },
-        ],
-      ],
+      columns: [tools.map((tool) => ({ label: t[tool.label], href: `/${lang}${tool.href}` }))],
     },
   ];
   // Media is reachable but not advertised: the page is videos, which is not a

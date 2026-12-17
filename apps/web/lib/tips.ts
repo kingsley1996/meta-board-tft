@@ -1,6 +1,6 @@
 import tft from '@tftiq/shared/data/tft.json' with { type: 'json' };
 import set19 from '@tftiq/shared/data/set19.json' with { type: 'json' };
-import type { Lang } from './i18n';
+import type { Lang } from './i18n.ts';
 
 // Trait tier palette, values copied from TFTAcademy's stylesheet (`.bronze`,
 // `.silver`, `.gold`, `.prismatic`, `.special`). Their style enum is the same

@@ -1,7 +1,7 @@
-import type { Lang } from './i18n';
-import { translateText } from './translate';
+import type { Lang } from './i18n.ts';
+import { translateText } from './translate.ts';
 import { freePlan, plusPlan } from '@tftiq/shared/membership-plans';
-import setInfo from '@tftiq/shared/data/set.json';
+import setInfo from '@tftiq/shared/data/set.json' with { type: 'json' };
 
 // The set number is data (Riot's catalog carries it); the season name is not, so `set.json` is
 // the one place it is written. `lib/data.ts` fails the build when the two stop agreeing.
@@ -98,11 +98,11 @@ const en = {
     mainAria: 'Main',
     menuAria: 'Navigation menu',
     languageAria: 'Language',
-    searchPlaceholder: 'Search champions, items, augments…',
-    searchAria: 'Search champions, items, augments, traits or comps',
+    searchPlaceholder: 'Search champions, items, augments, tables, tools…',
+    searchAria: 'Search champions, items, augments, traits, comps, tables or tools',
     searchLoading: 'Searching…',
-    searchEmpty: 'No matching champions, items, augments, traits or comps.',
-    searchKinds: { champion: 'Champions', item: 'Items', augment: 'Augments', trait: 'Traits', comp: 'Comps' },
+    searchEmpty: 'No matching champions, items, augments, traits, comps, tables or tools.',
+    searchKinds: { champion: 'Champions', item: 'Items', augment: 'Augments', trait: 'Traits', comp: 'Comps', table: 'Tables', tool: 'Tools' },
     itemPriority: 'Item priority',
     compMap: 'Comp map',
     temple: 'Lucky Temple',
@@ -1174,11 +1174,11 @@ const vi: typeof en = {
     mainAria: 'Chính',
     menuAria: 'Menu điều hướng',
     languageAria: 'Ngôn ngữ',
-    searchPlaceholder: 'Tìm tướng, trang bị, nâng cấp…',
-    searchAria: 'Tìm tướng, trang bị, nâng cấp, tộc hệ hoặc đội hình',
+    searchPlaceholder: 'Tìm tướng, trang bị, nâng cấp, bảng, công cụ…',
+    searchAria: 'Tìm tướng, trang bị, nâng cấp, tộc hệ, đội hình, bảng hoặc công cụ',
     searchLoading: 'Đang tìm…',
-    searchEmpty: 'Không tìm thấy tướng, trang bị, nâng cấp, tộc hệ hoặc đội hình phù hợp.',
-    searchKinds: { champion: 'Tướng', item: 'Trang bị', augment: 'Nâng cấp', trait: 'Tộc hệ', comp: 'Đội hình' },
+    searchEmpty: 'Không tìm thấy tướng, trang bị, nâng cấp, tộc hệ, đội hình, bảng hoặc công cụ phù hợp.',
+    searchKinds: { champion: 'Tướng', item: 'Trang bị', augment: 'Nâng cấp', trait: 'Tộc hệ', comp: 'Đội hình', table: 'Bảng', tool: 'Công cụ' },
     itemPriority: 'Trang bị ưu tiên',
     compMap: 'Bản đồ comp',
     temple: 'Đền Cầu May',

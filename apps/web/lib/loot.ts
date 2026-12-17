@@ -1,5 +1,5 @@
-import snapshot from '@tftiq/shared/data/loot-tables.json';
-import season from '@tftiq/shared/data/set.json';
+import snapshot from '@tftiq/shared/data/loot-tables.json' with { type: 'json' };
+import season from '@tftiq/shared/data/set.json' with { type: 'json' };
 
 export type LootItem = {
   kind: string;

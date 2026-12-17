@@ -1,0 +1,41 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { search } from './search.ts';
+import { tools } from './tools.ts';
+import { messages } from './messages.ts';
+
+test('table pages and tools come back under their own search kinds', () => {
+  const shopOdds = search('en', 'shop odds');
+  assert.equal(shopOdds[0]?.kind, 'table');
+  assert.equal(shopOdds[0]?.href, '/en/tables/shop-odds');
+
+  const gold = search('vi', 'thu nhập vàng');
+  assert.equal(gold[0]?.kind, 'table');
+  assert.equal(gold[0]?.href, '/vi/tables/gold-income');
+
+  // Table contents lead to their page, not to a synthetic row result.
+  const card = search('en', 'Heartsteel Prismatic Tour').find((result) => result.href === '/en/tables/prismatic-tours');
+  assert.equal(card?.kind, 'table');
+
+  const builder = search('en', 'team builder');
+  assert.equal(builder[0]?.kind, 'tool');
+  assert.equal(builder[0]?.href, '/en/builder');
+
+  assert.ok(search('en', 'tools').some((result) => result.kind === 'tool'));
+  assert.ok(search('vi', 'bảng').some((result) => result.kind === 'table'));
+
+  assert.equal(messages.en.nav.searchKinds.table, 'Tables');
+  assert.equal(messages.en.nav.searchKinds.tool, 'Tools');
+  assert.equal(messages.vi.nav.searchKinds.table, 'Bảng');
+  assert.equal(messages.vi.nav.searchKinds.tool, 'Công cụ');
+});
+
+test('every tool in the nav registry is searchable', () => {
+  for (const tool of tools) {
+    for (const lang of ['en', 'vi'] as const) {
+      const label = messages[lang].nav[tool.label];
+      const hit = search(lang, label).find((result) => result.kind === 'tool' && result.href === `/${lang}${tool.href}`);
+      assert.ok(hit, `${lang} search should find tool ${tool.id} by "${label}"`);
+    }
+  }
+});
