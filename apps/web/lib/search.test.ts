@@ -24,6 +24,11 @@ test('table pages and tools come back under their own search kinds', () => {
   assert.ok(search('en', 'tools').some((result) => result.kind === 'tool'));
   assert.ok(search('vi', 'bảng').some((result) => result.kind === 'table'));
 
+  // On an equal name match, a table page sorts ahead of an augment with the same name.
+  const warpath = search('en', 'warpath');
+  assert.equal(warpath[0]?.kind, 'table');
+  assert.equal(warpath[0]?.href, '/en/tables/warpath');
+
   assert.equal(messages.en.nav.searchKinds.table, 'Tables');
   assert.equal(messages.en.nav.searchKinds.tool, 'Tools');
   assert.equal(messages.vi.nav.searchKinds.table, 'Bảng');

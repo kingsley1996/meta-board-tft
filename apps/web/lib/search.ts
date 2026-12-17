@@ -20,7 +20,9 @@ export type SearchResult = {
 
 type Entry = SearchResult & { terms: string };
 
-const kindOrder: Record<SearchKind, number> = { champion: 0, item: 1, augment: 2, trait: 3, comp: 4, table: 5, tool: 6 };
+// Tables and tools lead the equal-score ordering: they are destinations, not an
+// entity a reader is halfway through typing.
+const kindOrder: Record<SearchKind, number> = { table: 0, tool: 1, champion: 2, item: 3, augment: 4, trait: 5, comp: 6 };
 
 const normalize = (value: string) =>
   value
