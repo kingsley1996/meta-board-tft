@@ -93,7 +93,7 @@
       "title": "Hyperpop Rewards",
       "name": "Hyperpop Rewards",
       "category": "Traits",
-      "icon": null,
+      "icon": "/tft/set19/traits/da_glitterbomb19.svg",
       "splash": null,
       "sourceUrl": "https://tftips.app/en/tables/hyperpop-rewards",
       "owners": [],
@@ -1630,14 +1630,14 @@
       "title": "Ionic Spark Rewards",
       "name": "Ionic Spark Rewards",
       "category": "Traits",
-      "icon": null,
+      "icon": "/tft/set19/traits/da_ionicspark19.svg",
       "splash": null,
       "sourceUrl": "https://tftips.app/en/tables/ionic-spark-deliveries",
       "owners": [
         {
           "kind": "trait",
           "name": "Ionic Spark Rewards",
-          "icon": null,
+          "icon": "/tft/set19/traits/da_ionicspark19.svg",
           "description": null,
           "stages": [],
           "tables": [
@@ -1728,14 +1728,14 @@
       "title": "Seraphine's Gifts",
       "name": "Seraphine's Gifts",
       "category": "Traits",
-      "icon": null,
+      "icon": "/tft/set19/traits/da_seraphine19_indietrait.svg",
       "splash": null,
       "sourceUrl": "https://tftips.app/en/tables/seraphine-gifts",
       "owners": [
         {
           "kind": "trait",
           "name": "Seraphine's Gifts",
-          "icon": null,
+          "icon": "/tft/set19/traits/da_seraphine19_indietrait.svg",
           "description": null,
           "stages": [],
           "tables": [
@@ -2025,7 +2025,7 @@
       "title": "Illbeats Mixer",
       "name": "Illbeats Mixer",
       "category": "Traits",
-      "icon": null,
+      "icon": "/tft/set19/traits/da_illbeats19.svg",
       "splash": null,
       "sourceUrl": "https://tftips.app/en/tables/illbeats-mixer",
       "owners": [],
@@ -2305,14 +2305,14 @@
       "title": "Collab Groups and Rewards",
       "name": "Collab Groups and Rewards",
       "category": "Traits",
-      "icon": null,
+      "icon": "/tft/set19/traits/da_collab19.svg",
       "splash": null,
       "sourceUrl": "https://tftips.app/en/tables/collab-patterns",
       "owners": [
         {
           "kind": "trait",
           "name": "Collab Groups and Rewards",
-          "icon": null,
+          "icon": "/tft/set19/traits/da_collab19.svg",
           "description": null,
           "stages": [],
           "tables": [
@@ -3577,7 +3577,7 @@
       "title": "Miss Fortune Rewards",
       "name": "Miss Fortune Rewards",
       "category": "Traits",
-      "icon": null,
+      "icon": "/tft/set19/traits/da_missfortune19_uniquetrait.svg",
       "splash": null,
       "sourceUrl": "https://tftips.app/en/tables/eight-bit-rewards",
       "owners": [],
