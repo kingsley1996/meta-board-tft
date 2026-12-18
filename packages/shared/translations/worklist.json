@@ -4,16 +4,16 @@
   "source": "en",
   "counts": {
     "total": 1411,
-    "resolved": 741,
+    "resolved": 758,
     "resolvedBy": {
-      "worklist.json": 381,
+      "worklist.json": 398,
       "tft.json": 343,
       "messages.ts": 17
     },
     "bySurface": {
       "loot": {
         "tasks": 934,
-        "resolved": 439,
+        "resolved": 456,
         "kinds": [
           "card-description",
           "card-name",
@@ -84,7 +84,8 @@
         "pages[0].title"
       ],
       "en": "Hyperpop Rewards",
-      "vi": null
+      "vi": "Phần Thưởng Hyperpop",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-name::hyperpop rewards",
@@ -94,7 +95,8 @@
         "pages[0].name"
       ],
       "en": "Hyperpop Rewards",
-      "vi": null
+      "vi": "Phần Thưởng Hyperpop",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::hyperpop rewards",
@@ -105,7 +107,8 @@
         "pages[0].tables[1].title"
       ],
       "en": "Hyperpop Rewards",
-      "vi": null
+      "vi": "Phần Thưởng Hyperpop",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::total hype",
@@ -1801,7 +1804,8 @@
         "pages[2].title"
       ],
       "en": "Ionic Spark Rewards",
-      "vi": null
+      "vi": "Phần Thưởng Ionic Spark",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-name::ionic spark rewards",
@@ -1811,7 +1815,8 @@
         "pages[2].name"
       ],
       "en": "Ionic Spark Rewards",
-      "vi": null
+      "vi": "Phần Thưởng Ionic Spark",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::owner-name::ionic spark rewards",
@@ -1821,8 +1826,9 @@
         "pages[2].owners[0].name"
       ],
       "en": "Ionic Spark Rewards",
-      "vi": null,
-      "entity": "trait"
+      "vi": "Phần Thưởng Ionic Spark",
+      "entity": "trait",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::in every bundle",
@@ -1898,7 +1904,8 @@
         "pages[3].title"
       ],
       "en": "Seraphine's Gifts",
-      "vi": null
+      "vi": "Quà Tặng Seraphine",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-name::seraphine's gifts",
@@ -1908,7 +1915,8 @@
         "pages[3].name"
       ],
       "en": "Seraphine's Gifts",
-      "vi": null
+      "vi": "Quà Tặng Seraphine",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::owner-name::seraphine's gifts",
@@ -1918,8 +1926,9 @@
         "pages[3].owners[0].name"
       ],
       "en": "Seraphine's Gifts",
-      "vi": null,
-      "entity": "trait"
+      "vi": "Quà Tặng Seraphine",
+      "entity": "trait",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::rising star",
@@ -2177,7 +2186,8 @@
         "pages[4].title"
       ],
       "en": "Illbeats Mixer",
-      "vi": null
+      "vi": "Máy Trộn Illbeats",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-name::illbeats mixer",
@@ -2187,7 +2197,8 @@
         "pages[4].name"
       ],
       "en": "Illbeats Mixer",
-      "vi": null
+      "vi": "Máy Trộn Illbeats",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::total by decibels allocated",
@@ -2316,7 +2327,8 @@
         "pages[5].title"
       ],
       "en": "Collab Groups and Rewards",
-      "vi": null
+      "vi": "Nhóm Collab và Phần Thưởng",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-name::collab groups and rewards",
@@ -2326,7 +2338,8 @@
         "pages[5].name"
       ],
       "en": "Collab Groups and Rewards",
-      "vi": null
+      "vi": "Nhóm Collab và Phần Thưởng",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::owner-name::collab groups and rewards",
@@ -2336,8 +2349,9 @@
         "pages[5].owners[0].name"
       ],
       "en": "Collab Groups and Rewards",
-      "vi": null,
-      "entity": "trait"
+      "vi": "Nhóm Collab và Phần Thưởng",
+      "entity": "trait",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::up to stage 2",
@@ -3795,7 +3809,8 @@
         "pages[6].title"
       ],
       "en": "Miss Fortune Rewards",
-      "vi": null
+      "vi": "Phần Thưởng Miss Fortune",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-name::miss fortune rewards",
@@ -3805,7 +3820,8 @@
         "pages[6].name"
       ],
       "en": "Miss Fortune Rewards",
-      "vi": null
+      "vi": "Phần Thưởng Miss Fortune",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::miss fortune rewards",
@@ -3816,7 +3832,8 @@
         "pages[6].tables[1].title"
       ],
       "en": "Miss Fortune Rewards",
-      "vi": null
+      "vi": "Phần Thưởng Miss Fortune",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::high score",

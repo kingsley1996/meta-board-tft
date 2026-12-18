@@ -741,6 +741,23 @@
     "comps::comp-tips::ideally aim for 500+ cashout, but try to avoid being at true 1 life when doing so. true damage emblem helps you get to 5 td early without leveling for yasuo.": "Lý tưởng nhất là nhắm đến mốc Cashout 500+, nhưng tránh để máu tụt xuống đúng 1 khi thực hiện. Ấn True Damage giúp bạn đạt mốc 5 True Damage sớm mà không cần lên cấp để đưa Yasuo vào sân.",
     "comps::comp-playstyle::fast 8 · akali (true damage) carry": "Fast 8 · Akali (True Damage) chủ lực",
     "comps::comp-stage::ideally play win streak true damage and flip to b-side lose streak when the lobby spikes. but you can also start lose streak if needed.": "Lý tưởng nhất là đánh chuỗi thắng với True Damage rồi chuyển sang chuỗi thua ở nhánh B-Side khi lobby tăng sức mạnh. Tuy nhiên, bạn cũng có thể bắt đầu bằng chuỗi thua nếu cần.",
-    "comps::comp-stage::if you're win streaking, you can level to 7 early to get yasuo for 5 true damage. when you start falling off, swich to b-side lose streak.": "Nếu đang giữ chuỗi thắng, bạn có thể lên cấp 7 sớm để đưa Yasuo vào sân và kích hoạt 5 True Damage. Khi đội hình bắt đầu hụt sức mạnh, hãy chuyển sang nhánh B-Side để đánh chuỗi thua."
+    "comps::comp-stage::if you're win streaking, you can level to 7 early to get yasuo for 5 true damage. when you start falling off, swich to b-side lose streak.": "Nếu đang giữ chuỗi thắng, bạn có thể lên cấp 7 sớm để đưa Yasuo vào sân và kích hoạt 5 True Damage. Khi đội hình bắt đầu hụt sức mạnh, hãy chuyển sang nhánh B-Side để đánh chuỗi thua.",
+    "loot::page-title::hyperpop rewards": "Phần Thưởng Hyperpop",
+    "loot::page-name::hyperpop rewards": "Phần Thưởng Hyperpop",
+    "loot::table-title::hyperpop rewards": "Phần Thưởng Hyperpop",
+    "loot::page-title::ionic spark rewards": "Phần Thưởng Ionic Spark",
+    "loot::page-name::ionic spark rewards": "Phần Thưởng Ionic Spark",
+    "loot::owner-name::ionic spark rewards": "Phần Thưởng Ionic Spark",
+    "loot::page-title::seraphine's gifts": "Quà Tặng Seraphine",
+    "loot::page-name::seraphine's gifts": "Quà Tặng Seraphine",
+    "loot::owner-name::seraphine's gifts": "Quà Tặng Seraphine",
+    "loot::page-title::illbeats mixer": "Máy Trộn Illbeats",
+    "loot::page-name::illbeats mixer": "Máy Trộn Illbeats",
+    "loot::page-title::collab groups and rewards": "Nhóm Collab và Phần Thưởng",
+    "loot::page-name::collab groups and rewards": "Nhóm Collab và Phần Thưởng",
+    "loot::owner-name::collab groups and rewards": "Nhóm Collab và Phần Thưởng",
+    "loot::page-title::miss fortune rewards": "Phần Thưởng Miss Fortune",
+    "loot::page-name::miss fortune rewards": "Phần Thưởng Miss Fortune",
+    "loot::table-title::miss fortune rewards": "Phần Thưởng Miss Fortune"
   }
 }

@@ -3,13 +3,13 @@
 Sinh tự động bởi `scripts/extract-translation-tasks.mjs` — 2026-12-18T05:21:26.804Z
 
 Tổng cộng **1411** chuỗi.
-Trong đó **741** đã có bản tiếng Việt từ dữ liệu hiện có,
-còn **670** chuỗi hoặc đoạn nội dung chưa dịch.
+Trong đó **758** đã có bản tiếng Việt từ dữ liệu hiện có,
+còn **653** chuỗi hoặc đoạn nội dung chưa dịch.
 Sau khi điền `vi`, chạy lại script để tạo `packages/shared/data/translation-catalog.json`; các trang EN/VI sẽ đọc bản dịch này.
 
 | Nhóm | Tổng | Sẵn có | Cần dịch | Loại |
 |---|---|---|---|---|
-| `loot` | 934 | 439 | 495 | card-description, card-name, category-heading, cell, column-header, outcome-item, owner-description, owner-name, owner-stage, page-name, page-title, table-group, table-note, table-title |
+| `loot` | 934 | 456 | 478 | card-description, card-name, category-heading, cell, column-header, outcome-item, owner-description, owner-name, owner-stage, page-name, page-title, table-group, table-note, table-title |
 | `economy` | 229 | 76 | 153 | comp-name, comp-tip, round-plan, strategy-name |
 | `tips` | 18 | 18 | 0 | article-list-item, article-paragraph |
 | `mechanics` | 28 | 27 | 1 | set-name, topic-title |
@@ -24,949 +24,949 @@ Chạy lại `node scripts/extract-translation-tasks.mjs` để cập nhật dan
 
 ## loot (934)
 
-### Cần dịch (495)
+### Cần dịch (478)
 
 | # | Loại | EN | VI | Xuất hiện |
 |---|---|---|---|---|
-| 1 | page-title | Hyperpop Rewards | |  |
-| 2 | page-name | Hyperpop Rewards | |  |
-| 3 | table-title | Hyperpop Rewards | | ×2 |
-| 4 | column-header | Total Hype | | ×2 |
-| 5 | column-header | Reward | | ×4 |
-| 6 | cell | 1 Gold | |  |
-| 7 | cell | Tiny Champion Duplicator | |  |
-| 8 | cell | 2 Gold | |  |
-| 9 | cell | 3 Gold | |  |
-| 10 | cell | Tiny Champion Duplicator + 1 Gold | |  |
-| 11 | cell | 2–3 copies of 1 of 8 champions | |  |
-| 12 | cell | 2 Gold + ×2 Item Remover | |  |
-| 13 | cell | Lesser Champion Duplicator | |  |
-| 14 | cell | Random Item Component | | ×2 |
-| 15 | cell | 9 Gold | |  |
-| 16 | cell | 1 of 5 champions | |  |
-| 17 | cell | 3 Gold + Component Anvil | |  |
-| 18 | cell | 1 of 5 champions + 1 of 8 champions | |  |
-| 19 | cell | ×2 Random Item Component | |  |
-| 20 | cell | 1 of 5 | |  |
-| 21 | cell | ×2 1 of 8 champions | |  |
-| 22 | cell | Artifact Item Anvil | | ×2 |
-| 23 | cell | 50 Gold | |  |
-| 24 | cell | Convert All Items to Radiant + 80 Gold + ×2 Tacticians Crown | |  |
-| 25 | page-title | Ionic Spark Rewards | |  |
-| 26 | page-name | Ionic Spark Rewards | |  |
-| 27 | owner-name | Ionic Spark Rewards | |  |
-| 28 | outcome-item | In every bundle | |  |
-| 29 | outcome-item | One of these, by bundle | |  |
-| 30 | outcome-item | Energetic Charm | |  |
-| 31 | outcome-item | Passion Charm | |  |
-| 32 | outcome-item | Joyous Charm | |  |
-| 33 | outcome-item | Fearless Charm | |  |
-| 34 | page-title | Seraphine's Gifts | |  |
-| 35 | page-name | Seraphine's Gifts | |  |
-| 36 | owner-name | Seraphine's Gifts | |  |
-| 37 | table-title | Bank Gain and Chance by Stage | |  |
-| 38 | column-header | Gain | |  |
-| 39 | column-header | From Board | | ×2 |
-| 40 | table-title | Prices and Conditions by Cost | |  |
-| 41 | column-header | Random | |  |
-| 42 | column-header | Price | | ×2 |
-| 43 | column-header | Excluded At | |  |
-| 44 | column-header | Bank Needed | |  |
-| 45 | cell | 1-cost | |  |
-| 46 | cell | 7+ copies | | ×3 |
-| 47 | cell | Always | |  |
-| 48 | cell | 2-cost | |  |
-| 49 | cell | 3-cost | |  |
-| 50 | cell | 4-cost | |  |
-| 51 | cell | 2+ copies | | ×2 |
-| 52 | cell | 5-cost | |  |
-| 53 | page-title | Illbeats Mixer | |  |
-| 54 | page-name | Illbeats Mixer | |  |
-| 55 | table-title | Total by Decibels Allocated | |  |
-| 56 | table-note | At (4), values are 1.5×this table. | |  |
-| 57 | column-header | Decibels | |  |
-| 58 | column-header | Health | |  |
-| 59 | column-header | Attack Damage | |  |
-| 60 | column-header | Ability Power | |  |
-| 61 | column-header | Gold Chance on Kill | |  |
-| 62 | table-title | Gold Dropped on Kill | |  |
-| 63 | cell | 1G | | ×3 |
-| 64 | cell | 2G | | ×4 |
-| 65 | page-title | Collab Groups and Rewards | |  |
-| 66 | page-name | Collab Groups and Rewards | |  |
-| 67 | owner-name | Collab Groups and Rewards | |  |
-| 68 | table-title | Up to Stage 2 | |  |
-| 69 | outcome-item | 1 Cost ×2 (Collab) | | ×2 |
-| 70 | outcome-item | 2 Cost (Collab) | | ×5 |
-| 71 | outcome-item | 1 Cost (Collab) | | ×6 |
-| 72 | outcome-item | 3 Cost (Collab) | | ×6 |
-| 73 | table-title | Stage 3 | | ×5 |
-| 74 | outcome-item | 4 Cost (Collab) | | ×4 |
-| 75 | table-title | Stage 4 | | ×5 |
-| 76 | outcome-item | 2 Cost ×2 (Collab) | | ×2 |
-| 77 | outcome-item | 5 Cost (Collab) | | ×2 |
-| 78 | table-title | Stage 5+ | |  |
-| 79 | table-title | Groups | |  |
-| 80 | column-header | 1 Cost | | ×3 |
-| 81 | column-header | 2 Cost | | ×3 |
-| 82 | column-header | 3 Cost | | ×3 |
-| 83 | column-header | 4 Cost | | ×3 |
-| 84 | column-header | 5 Cost | | ×3 |
-| 85 | cell | Camille, Ezreal | |  |
-| 86 | cell | Senna, Tibbers | | ×3 |
-| 87 | cell | Camille, Nasus | |  |
-| 88 | cell | Shyvana, Yuumi | |  |
-| 89 | cell | Kennen, Sett | |  |
-| 90 | cell | Bard, Evelynn | |  |
-| 91 | cell | Camille, Karthus | |  |
-| 92 | cell | Kayn, Taric | |  |
-| 93 | cell | Gnar, Kennen | | ×2 |
-| 94 | cell | Kayn, Varus | |  |
-| 95 | cell | Illaoi, Karthus | |  |
-| 96 | cell | Elise, Kayn | |  |
-| 97 | cell | Sett, Yunara | |  |
-| 98 | cell | Ezreal, Renata Glasc | |  |
-| 99 | cell | Kayn, Yunara | |  |
-| 100 | cell | Evelynn, Senna | |  |
-| 101 | cell | Gnar, Yunara | |  |
-| 102 | cell | Gragas, Qiyana | |  |
-| 103 | cell | Varus, Zoe | |  |
-| 104 | cell | Bard, Draven | |  |
-| 105 | cell | Elise, Gnar | |  |
-| 106 | cell | Ezreal, Gragas, Qiyana | |  |
-| 107 | cell | Lux, Renekton | | ×2 |
-| 108 | cell | Evelynn, K'Sante | |  |
-| 109 | cell | Illaoi, Renata Glasc | |  |
-| 110 | cell | Katarina, Zoe | |  |
-| 111 | cell | Lillia, Sett | |  |
-| 112 | cell | Ezreal, Renekton | |  |
-| 113 | cell | Katarina, Yunara | |  |
-| 114 | cell | Katarina, Taric | |  |
-| 115 | cell | Sett, Zoe | |  |
-| 116 | cell | Yunara, Zoe | |  |
-| 117 | cell | Gragas, Karthus | |  |
-| 118 | cell | Lux, Qiyana | |  |
-| 119 | cell | Gragas, Renata Glasc | |  |
-| 120 | cell | Gnar, Taric | |  |
-| 121 | cell | Katarina, Varus | |  |
-| 122 | cell | Elise, Zoe | |  |
-| 123 | cell | Taric, Varus | |  |
-| 124 | cell | Lillia, Yunara | |  |
-| 125 | cell | Gragas, Renekton | |  |
-| 126 | cell | Karthus, Renekton | |  |
-| 127 | cell | Sett, Varus | |  |
-| 128 | cell | Kennen, Zoe | |  |
-| 129 | cell | Evelynn, Galio | |  |
-| 130 | cell | Katarina, Lillia | |  |
-| 131 | cell | Renata Glasc, Renekton | |  |
-| 132 | cell | Braum, Evelynn | |  |
-| 133 | cell | Camille, Illaoi | |  |
-| 134 | cell | Karthus, Qiyana | |  |
-| 135 | page-title | Miss Fortune Rewards | |  |
-| 136 | page-name | Miss Fortune Rewards | |  |
-| 137 | table-title | Miss Fortune Rewards | | ×2 |
-| 138 | column-header | High score | | ×2 |
-| 139 | cell | 4 Gold | |  |
-| 140 | cell | Lesser Champion Duplicator + 4 Gold | |  |
-| 141 | cell | 5 Cost + 4 Cost | |  |
-| 142 | cell | Random Completed Item + ×2 Reforger | |  |
-| 143 | cell | Radiant Spear of Shojin + Radiant Infinity Edge + Radiant Deathblade + Golden Item Remover | |  |
-| 144 | cell | ×9 Champion Duplicator | |  |
-| 145 | page-title | Twisted Fate's Hands and Rewards | |  |
-| 146 | page-name | Twisted Fate's Hands and Rewards | |  |
-| 147 | owner-name | Twisted Fate's Hands and Rewards | |  |
-| 148 | table-title | First Time | |  |
-| 149 | table-title | 2nd Time Onward | |  |
-| 150 | outcome-item | 1 Cost | | ×39 |
-| 151 | table-title | Four of a Kind! | |  |
-| 152 | table-title | 3 of a Kind! | |  |
-| 153 | table-title | Nothin' But a Bunch of Jokers | |  |
-| 154 | table-title | Perfect 5 of a Kind | |  |
-| 155 | table-title | Partner in Crime | |  |
-| 156 | table-title | FOUR! | |  |
-| 157 | outcome-item | 4 Shop Rerolls | |  |
-| 158 | table-title | Lucky 7s | |  |
-| 159 | outcome-item | 40 Gold | | ×2 |
-| 160 | table-title | Royal Flush | |  |
-| 161 | table-title | fire started | |  |
-| 162 | table-title | Odds | |  |
-| 163 | column-header | Five of a Kind! | |  |
-| 164 | column-header | Four of a Kind! | |  |
-| 165 | column-header | 3 of a Kind! | |  |
-| 166 | column-header | 2 or fewer | |  |
-| 167 | page-title | Smeech's Emblems | |  |
-| 168 | page-name | Smeech's Emblems | |  |
-| 169 | table-title | Beats Required per Emblem | |  |
-| 170 | column-header | Beats Required | |  |
-| 171 | column-header | Total | |  |
-| 172 | owner-description | Rewards for each die result | |  |
-| 173 | outcome-item | 2-star 2 Cost | | ×17 |
-| 174 | outcome-item | + 160 Health ( all units) | |  |
-| 175 | outcome-item | 6 Shop Rerolls | |  |
-| 176 | column-header | Code | |  |
-| 177 | cell | 2 Stage 2 | |  |
-| 178 | cell | Buy a champion Buy XP Roll the shop Sell a champion | |  |
-| 179 | cell | Random Item Component + 3 Gold | |  |
-| 180 | cell | Random Item Component + 8 Gold | |  |
-| 181 | cell | 3 Stage 3 | |  |
-| 182 | cell | 33% Roll the shop Buy a champion Roll the shop Buy a champion Roll the shop Roll the shop Sell a champion 33% Buy XP Buy a champion Roll the shop Sell a champion Buy XP Buy a champion Roll the shop 33% Buy XP Roll the shop Buy a champion Buy a champion Buy a champion Buy a champion Buy a champion | |  |
-| 183 | cell | 4 Gold + ×2 3 Cost | |  |
-| 184 | cell | 5 Gold + ×3 3 Cost | |  |
-| 185 | cell | ×3 3 Cost + 9 Gold | |  |
-| 186 | cell | 4 Stage 4 | |  |
-| 187 | cell | 50% Buy a champion Roll the shop Sell a champion Buy a champion Buy a champion Roll the shop Sell a champion 50% Buy a champion Buy a champion Buy XP Buy XP Sell a champion Sell a champion Roll the shop | |  |
-| 188 | cell | 5 Gold + ×2 4 Cost | |  |
-| 189 | cell | 6 Gold + ×3 4 Cost | |  |
-| 190 | cell | ×5 4 Cost + 4 Gold | |  |
-| 191 | cell | 5 Stage 5 | |  |
-| 192 | cell | 50% Buy XP Buy XP Roll the shop Roll the shop Buy a champion Sell a champion Buy a champion Sell a champion 50% Roll the shop Roll the shop Buy a champion Buy a champion Buy XP Buy XP Sell a champion Sell a champion | |  |
-| 193 | cell | 12 Gold + ×2 5 Cost | |  |
-| 194 | cell | 10 Gold + ×3 5 Cost | |  |
-| 195 | cell | 12 Gold + ×4 5 Cost | |  |
-| 196 | cell | 6–8 Stages 6–8 | |  |
-| 197 | cell | 50% Roll the shop Sell a champion Sell a champion Sell a champion Buy a champion Buy a champion Buy a champion Buy XP 50% Buy a champion Sell a champion Buy a champion Sell a champion Buy XP Buy XP Buy XP Roll the shop | |  |
-| 198 | cell | 10 Gold | |  |
-| 199 | cell | 12 Gold | |  |
-| 200 | cell | 14 Gold | |  |
-| 201 | column-header | Consumable | |  |
-| 202 | column-header | More likely with | |  |
-| 203 | cell | Health Booster | |  |
-| 204 | cell | Health +100 | |  |
-| 205 | cell | Tanks | | ×2 |
-| 206 | cell | Mana Regen Booster | |  |
-| 207 | cell | Mana Regen +1 | |  |
-| 208 | cell | Casters | |  |
-| 209 | cell | Armor and Magic Resist Booster | |  |
-| 210 | cell | Armor +10 Magic Resist +10 | |  |
-| 211 | cell | Ability Power Booster | |  |
-| 212 | cell | Ability Power +8% | |  |
-| 213 | cell | non-Tank Magic and Hybrid | |  |
-| 214 | cell | Attack Damage Booster | |  |
-| 215 | cell | Attack Damage +8% | |  |
-| 216 | cell | non-Tank Attack and Hybrid | |  |
-| 217 | cell | Attack Speed Booster | |  |
-| 218 | cell | Attack Speed +8% | |  |
-| 219 | cell | neither Tanks nor Casters | |  |
-| 220 | column-header | Mushroom | |  |
-| 221 | column-header | Normal | |  |
-| 222 | column-header | HUGE | |  |
-| 223 | cell | Reroll | |  |
-| 224 | cell | XP | |  |
-| 225 | cell | Tactician Health | |  |
-| 226 | cell | Mushrooms | |  |
-| 227 | cell | Guaranteed Non-Health | |  |
-| 228 | cell | Reroll Mushrooms (Avg.) | |  |
-| 229 | cell | XP Mushrooms (Avg.) | |  |
-| 230 | cell | Tactician Health Mushrooms (Avg.) | |  |
-| 231 | cell | HUGE Chance (Each) | |  |
-| 232 | cell | HUGE Cap | |  |
-| 233 | cell | 0 HUGE | |  |
-| 234 | cell | 1 HUGE | |  |
-| 235 | cell | 2 HUGE | |  |
-| 236 | outcome-item | 2-star 1 Cost | | ×16 |
-| 237 | outcome-item | 2-star 3 Cost | | ×15 |
-| 238 | outcome-item | 3-star 1 Cost | | ×7 |
-| 239 | owner-description | Reward earned after losing enough bench champions | |  |
-| 240 | owner-description | Contents of the chest earned by dealing player damage | |  |
-| 241 | outcome-item | 2-star 4 Cost | | ×4 |
-| 242 | owner-description | Rewards by dice total and special rolls | |  |
-| 243 | outcome-item | + 250 Health ( all units) | |  |
-| 244 | outcome-item | 4~6 Gold | |  |
-| 245 | outcome-item | 3-star 2 Cost | | ×2 |
-| 246 | owner-description | Kills needed for loot, and the value distribution and contents | |  |
-| 247 | table-title | Contents Without Crits | | ×4 |
-| 248 | table-title | Value Distribution | | ×4 |
-| 249 | column-header | Value | | ×4 |
-| 250 | column-header | Chance | | ×5 |
-| 251 | cell | Chance | | ×4 |
-| 252 | owner-description | Loot bundles and odds when the egg hatches | |  |
-| 253 | outcome-item | 88 Gold | |  |
-| 254 | outcome-item | Random Artifact Item | |  |
-| 255 | owner-description | Dice roll reward table | |  |
-| 256 | table-title | Stage 2 | | ×4 |
-| 257 | outcome-item | 18 Gold | | ×3 |
-| 258 | owner-description | The rewards one of which is chosen at random | |  |
-| 259 | outcome-item | 58 Gold | |  |
-| 260 | outcome-item | ×64 64 XP | |  |
-| 261 | outcome-item | 40 Shop Rerolls | |  |
-| 262 | owner-description | Rewards at each active trait milestone | |  |
-| 263 | table-title | 2 traits | |  |
-| 264 | table-title | 3 traits | |  |
-| 265 | table-title | 4 traits | |  |
-| 266 | table-title | 5 traits | |  |
-| 267 | table-title | 6 traits | |  |
-| 268 | outcome-item | 7 Gold | | ×2 |
-| 269 | table-title | 7 traits | |  |
-| 270 | table-title | 8 traits | |  |
-| 271 | table-title | 9 traits | |  |
-| 272 | table-title | 13 traits | |  |
-| 273 | table-title | 14+ traits | |  |
-| 274 | owner-description | Champion pack contents and odds for each stage | |  |
-| 275 | page-title | Prismatic Tour Rewards | |  |
-| 276 | page-name | Prismatic Tour Rewards | |  |
-| 277 | card-description | Gain the Heartsteel Prismatic Quest, 3 Heartsteel champions, a Lucky Item Chest, and 7 gold. Have Heartsteel allies deal damage, block damage, and heal health with 7 Heartsteel active! | |  |
-| 278 | card-description | Gain the Heartsteel Prismatic Quest, 3 Heartsteel champions, 3 components, and 2 gold. Have Heartsteel allies deal damage, block damage, and heal health with 7 Heartsteel active! | |  |
-| 279 | card-description | Gain the Ionic Spark Prismatic Quest, 3 Ionic Spark champions, a Lucky Item Chest, and 7 gold. With 7 Ionic Spark active, collect album signatures over 10 rounds, then field 10 Ionic Spark! | |  |
-| 280 | card-description | Gain the Ionic Spark Prismatic Quest, 3 Ionic Spark champions, 2 components, and 10 gold. With 7 Ionic Spark active, collect album signatures over 10 rounds, then field 10 Ionic Spark! | |  |
-| 281 | card-description | Gain the K/DA Prismatic Quest, 3 K/DA champions, 2 Tiny Duplicators, a Lesser Champion Duplicator, and 10 gold. Reach 21 star levels of K/DA champions! | |  |
-| 282 | card-description | Gain the K/DA Prismatic Quest, 3 K/DA champions, a Lesser Champion Duplicator, and 8 free rerolls. Reach 21 star levels of K/DA champions! | |  |
-| 283 | card-description | Gain the Pentakill Prismatic Quest, 3 Pentakill champions, a Lucky Item Chest, and 7 gold. With 7 Pentakill active, have the Lightbringer get kills and reach level 10! | |  |
-| 284 | card-description | Gain the Pentakill Prismatic Quest, 3 Pentakill champions, 2 components, and 6 gold. With 7 Pentakill active, have the Lightbringer get kills and reach level 10! | |  |
-| 285 | card-description | Gain the True Damage Prismatic Quest, 3 True Damage champions, 3 components, and 2 gold. Hit the right sequence of wins and losses with 5 True Damage active! | |  |
-| 286 | owner-description | Loot by stage, and the average drops per round | |  |
-| 287 | table-title | Normal | | ×5 |
-| 288 | outcome-item | Tiny Champion Duplicator | |  |
-| 289 | table-title | Special | | ×4 |
-| 290 | outcome-item | 2 Cost (excluding 2) | |  |
-| 291 | outcome-item | 3 Cost (excluding 1) | | ×2 |
-| 292 | outcome-item | 4 Cost (excluding 1) | | ×3 |
-| 293 | table-note | No special drops. | |  |
-| 294 | column-header | Empowered Champions | |  |
-| 295 | column-header | Avg. Drops per Round | |  |
-| 296 | cell | Avg. Drops per Round | |  |
-| 297 | page-title | What's in Thief's Gloves | |  |
-| 298 | page-name | What's in Thief's Gloves | |  |
-| 299 | table-title | What's in Thief's Gloves | |  |
-| 300 | column-header | Tier 2 | |  |
-| 301 | column-header | Tier 3 | |  |
-| 302 | column-header | Tier 4 | |  |
-| 303 | column-header | Tier 5 | |  |
-| 304 | cell | Stage 1 | |  |
-| 305 | cell | Stage 6+ | |  |
-| 306 | page-title | Gold Subscription | |  |
-| 307 | table-title | Gold Subscription | |  |
-| 308 | cell | 3G | | ×3 |
-| 309 | cell | 4G | | ×2 |
-| 310 | cell | 5G | |  |
-| 311 | cell | 6G | | ×3 |
-| 312 | cell | 7G | |  |
-| 313 | cell | 8G | |  |
-| 314 | cell | 10G | |  |
-| 315 | cell | 12G | | ×2 |
-| 316 | cell | 14G | |  |
-| 317 | cell | 9G | |  |
-| 318 | cell | 15G | |  |
-| 319 | cell | 18G | |  |
-| 320 | cell | 21G | |  |
-| 321 | cell | 16G | |  |
-| 322 | cell | 24G | |  |
-| 323 | cell | 32G | |  |
-| 324 | cell | 40G | |  |
-| 325 | cell | 48G | |  |
-| 326 | cell | 56G | |  |
-| 327 | page-title | Reroll Subscription | |  |
-| 328 | page-name | Reroll Subscription | |  |
-| 329 | table-title | Reroll Subscription | |  |
-| 330 | page-title | Beat Drop | |  |
-| 331 | page-name | Beat Drop | |  |
-| 332 | owner-name | Beat Drop | |  |
-| 333 | owner-description | Loot in the orb you get when your player health drops low. One bundle is rolled per game, and everyone who gets the orb gets the same one | |  |
-| 334 | table-title | High Quality | |  |
-| 335 | outcome-item | 14 Gold | |  |
-| 336 | outcome-item | 17 Gold | |  |
-| 337 | table-title | Standard | |  |
-| 338 | page-title | Scuttle Party | |  |
-| 339 | page-name | Scuttle Party | |  |
-| 340 | table-title | Scuttle Party | | ×2 |
-| 341 | column-header | Round | | ×2 |
-| 342 | column-header | Extra Loot | | ×2 |
-| 343 | page-title | Excluded Augments by Encounter | |  |
-| 344 | page-name | Excluded Augments by Encounter | |  |
-| 345 | table-title | Excluded Augments by Encounter | |  |
-| 346 | column-header | Augments That No Longer Appear | |  |
-| 347 | cell | Axe Crescendo, Bite Marks, Dancin' n' Prancin', He's Electric, Punch Line | |  |
-| 348 | cell | Gwen's Gifts | |  |
-| 349 | cell | Latent Forge, Portable Forge, Salvage Bin, Salvage Bin+, Spreading Roots, Spreading Roots+, Flexible, Forged In Strength, Living Forge, Nesting Anvils, Nesting Anvils+, Sweet Treats, The Trait Tree, The Trait Tree+ | |  |
-| 350 | cell | Patience Is A Virtue, Rolling For Days, Calculated Loss, Prismatic Ticket | |  |
-| 351 | cell | Scuttle Party | |  |
-| 352 | cell | Crafted Crafting, Heartsteel Prismatic Tour+, Ionic Spark Prismatic Tour+, K/DA Prismatic Tour+, Pentakill Prismatic Tour+, True Damage Prismatic Tour | |  |
-| 353 | cell | Beat Drop | |  |
-| 354 | cell | Branching Out, Branching Out+, Cooking Pot, Salvage Bin, Salvage Bin+, Spreading Roots, Spreading Roots+, Cursed Crown, The Trait Tree, The Trait Tree+ | |  |
-| 355 | cell | Branching Out, Branching Out+, Pandora's Items, Cooking Pot, Legion Of Threes, Pandora's Items II, Pandora's Items II+, Pandora's Items II++, Spreading Roots, Spreading Roots+, U.R.F, Arcanist Circlet, Beach Pop Circlet, Choreographer Circlet, Classical Circlet, Cursed Crown, Flexible, Heartsteel Circlet, Hitmaker Circlet, Illbeats Circlet, Ionic Spark Circlet, Jazz Circlet, K/DA Circlet, Pandora's Items III, Pentakill Circlet, Renegade Circlet, Rock Circlet, Slayer Circlet, Swiftstriker Circlet, The Trait Tree, The Trait Tree+, Trait Ladder, True Damage Circlet, Urf's Grab Bag, We Stick Together | |  |
-| 356 | cell | Lucky Treasure | |  |
-| 357 | cell | Latent Forge, Portable Forge, Forged In Strength, Living Forge, Nesting Anvils, Nesting Anvils+, Pandora's Items III, Radiant Relics, Sweet Treats | |  |
-| 358 | cell | Weight The Worth, Worth the Wait, Worth the Wait II | |  |
-| 359 | page-title | Loot Orbs | |  |
-| 360 | page-name | Loot Orbs | |  |
-| 361 | owner-name | Loot Orbs | |  |
-| 362 | owner-description | Loot orb rewards from PvE rounds | |  |
-| 363 | table-title | Gray Until Stage 2 | |  |
-| 364 | table-title | Gray Stage 3+ | |  |
-| 365 | table-title | Blue Until Stage 3 | |  |
-| 366 | table-title | Blue Stage 4+ | |  |
-| 367 | table-title | Gold Stages 2–3 | |  |
-| 368 | outcome-item | Spatula or Frying Pan | | ×2 |
-| 369 | table-title | Gold Stage 4+ | |  |
-| 370 | outcome-item | 13 Gold | |  |
-| 371 | table-title | Prismatic Stage 3+ | |  |
-| 372 | outcome-item | 24 Gold | |  |
-| 373 | page-title | Player Damage | |  |
-| 374 | page-name | Player Damage | |  |
-| 375 | table-title | Player Damage | |  |
-| 376 | cell | Damage | |  |
-| 377 | page-title | Shop Odds | |  |
-| 378 | page-name | Shop Odds | |  |
-| 379 | table-title | Shop Odds | |  |
-| 380 | page-title | PvE Round Loot | |  |
-| 381 | page-name | PvE Round Loot | |  |
-| 382 | table-title | Stage 1 | | ×2 |
-| 383 | column-header | Orbs | | ×4 |
-| 384 | cell | Component ×3 Gray ×3 | | ×4 |
-| 385 | cell | Component ×3 Blue ×1 | | ×2 |
-| 386 | cell | Component ×2 Gray ×3 Blue ×1 | |  |
-| 387 | cell | Component ×2 Blue ×2 | | ×4 |
-| 388 | cell | Component ×5 Gray ×3 | |  |
-| 389 | cell | Component ×5 Blue ×1 | |  |
-| 390 | cell | Component ×4 Blue ×1 | | ×2 |
-| 391 | cell | Component ×3 Blue ×2 | | ×2 |
-| 392 | cell | Component ×3 Gray ×5 | |  |
-| 393 | cell | Component ×3 Gray ×1 | |  |
-| 394 | cell | Component ×2 Gray ×1 | |  |
-| 395 | cell | Component ×2 Blue ×1 | |  |
-| 396 | cell | Component ×2 Gray ×2 | |  |
-| 397 | cell | Component ×2 Gray ×1 Gold ×1 | |  |
-| 398 | cell | Component ×2 Gray ×1 Blue ×1 | |  |
-| 399 | cell | Component ×2 Blue ×1 Gold ×1 | |  |
-| 400 | cell | Component ×4 Gray ×1 | | ×2 |
-| 401 | cell | Component ×4 Gray ×2 | |  |
-| 402 | cell | Component ×3 Gray ×1 Blue ×1 | | ×2 |
-| 403 | cell | Component ×5 Gray ×1 | | ×2 |
-| 404 | cell | Component ×3 Gray ×1 Gold ×1 | | ×2 |
-| 405 | cell | Component ×3 Gray ×1 Prismatic ×1 | |  |
-| 406 | cell | Component ×3 Blue ×1 Gold ×1 | |  |
-| 407 | cell | Component ×4 Gray ×1 Gold ×1 | |  |
-| 408 | cell | Component ×3 Gray ×2 | |  |
-| 409 | cell | Component ×3 Gray ×2 Blue ×1 | |  |
-| 410 | cell | Component ×4 Gray ×1 Blue ×1 | |  |
-| 411 | cell | Component ×2 Gray ×2 Prismatic ×1 | |  |
-| 412 | cell | Component ×3 Blue ×2 Gold ×1 | |  |
-| 413 | cell | Component ×2 Gold ×1 Prismatic ×1 | |  |
-| 414 | table-title | Components in the Whole Game (PvE Only) | |  |
-| 415 | cell | Odds | |  |
-| 416 | page-title | Mutually Exclusive Augments | |  |
-| 417 | page-name | Mutually Exclusive Augments | |  |
-| 418 | table-title | Mutually Exclusive Augments | |  |
-| 419 | column-header | Selected Augment | |  |
-| 420 | column-header | Excluded Augments | |  |
-| 421 | cell | Management Track+, Stakeholder Management | |  |
-| 422 | cell | Band of Thieves, Band of Thieves II+, Band of Thieves II++ | |  |
-| 423 | cell | Band of Thieves I I+ | |  |
-| 424 | cell | Band of Thieves, Band of Thieves II++ | |  |
-| 425 | cell | Celestial Blessing, Celestial Blessing II | |  |
-| 426 | cell | Salvage Bin+, Solo Plate, Spirit Of Redemption | | ×2 |
-| 427 | cell | Pandora's Items, Pandora's Items III, Pandora's Items II+, Pandora's Items II++, Salvage Bin+, The Trait Tree+, U.R.F | |  |
-| 428 | cell | Nesting Anvils, Nesting Anvils+, Portable Forge, Sweet Treats | | ×2 |
-| 429 | cell | Small Squad, Heartsteel Prismatic Tour+, Ionic Spark Prismatic Tour+, K/DA Prismatic Tour+, Pentakill Prismatic Tour+, True Damage Prismatic Tour | |  |
-| 430 | cell | Invested+, Invested++ | | ×2 |
-| 431 | cell | Investe d+ | |  |
-| 432 | cell | Investe d++ | |  |
-| 433 | cell | Heartsteel Prismatic Tour+, Ionic Spark Prismatic Tour+, K/DA Prismatic Tour+, Pentakill Prismatic Tour+, True Damage Prismatic Tour | | ×3 |
-| 434 | cell | K/ DA Crown | |  |
-| 435 | cell | K/ DA Circlet | |  |
-| 436 | cell | K/ DA Prismatic Tour | |  |
-| 437 | cell | Lucky Gloves+, Makeshift Armor, Makeshift Armor II | |  |
-| 438 | cell | Nesting Anvils+, Portable Forge, Sweet Treats | |  |
-| 439 | cell | Blind Box++, Silver Destiny++ | | ×4 |
-| 440 | cell | Pandora's Items, Pandora's Items II+, Pandora's Items II++, Slammin'+ | |  |
-| 441 | cell | Blind Box II+, Blind Box+, Blind Box++, Gold Destiny+, Supercombobulator, Prismatic Destiny+, Silver Destiny+, Silver Destiny++ | | ×3 |
-| 442 | cell | Prismatic Destin y+ | |  |
-| 443 | cell | Trade Secto r+ | | ×2 |
-| 444 | cell | Nesting Anvils+, Portable Forge | |  |
-| 445 | cell | The Trait Tre e+ | | ×2 |
-| 446 | cell | Cursed Crown, Spreading Roots+, The Trait Tree+, Verticality, Verticality II, Verticality III | |  |
-| 447 | cell | Construct a Companion, Forge A Friend, Missed Connections | |  |
-| 448 | cell | Bonus Gift s+ | |  |
-| 449 | cell | Forge A Friend, Missed Connections | |  |
-| 450 | cell | Booster Pac k+ | |  |
-| 451 | cell | Celestial Blessing, Celestial Blessing III | |  |
-| 452 | cell | Spreading Roots+, The Trait Tree+ | |  |
-| 453 | cell | Makeshift Armor, Makeshift Armor II | | ×2 |
-| 454 | cell | Epoc h+ | |  |
-| 455 | cell | Gold Destin y+ | |  |
-| 456 | cell | Salvage Bin+, Solo Plate | |  |
-| 457 | cell | Heroic Grab Bag+, Heroic Grab Bag++ | |  |
-| 458 | cell | Heroic Grab Ba g+ | |  |
-| 459 | cell | Heroic Grab Ba g++ | |  |
-| 460 | cell | Dummify, Supercombobulator, Recombobulator | |  |
-| 461 | cell | Pandora's Items, Pandora's Items III, Pandora's Items II+, Pandora's Items II++, Slammin'+ | |  |
-| 462 | cell | Pandora's Items I I+ | |  |
-| 463 | cell | Pandora's Items, Pandora's Items II++ | | ×2 |
-| 464 | cell | Nesting Anvils, Nesting Anvils+, Sweet Treats | |  |
-| 465 | cell | Solo Plate, Spirit Of Redemption | |  |
-| 466 | cell | Pandora's Items, Pandora's Items III, Pandora's Items II+, Pandora's Items II++ | |  |
-| 467 | cell | Slammin '+ | |  |
-| 468 | cell | Spirit Of Redemption, Twin Guardians | |  |
-| 469 | cell | Spreading Root s+ | |  |
-| 470 | cell | Commerce Core, Trade Sector+ | |  |
-| 471 | cell | Band of Thieves II+, Band of Thieves II++ | |  |
-| 472 | cell | Branching Ou t+ | |  |
-| 473 | cell | Celestial Blessing II, Celestial Blessing III | |  |
-| 474 | cell | Salvage Bi n+ | |  |
-| 475 | cell | Cybernetic Implants, Cybernetic Uplink | |  |
-| 476 | cell | Pandora's Items III, Pandora's Items II+, Pandora's Items II++, Slammin'+ | |  |
-| 477 | cell | Silver Destin y+ | |  |
-| 478 | page-title | Champion Pool | |  |
-| 479 | page-name | Champion Pool | |  |
-| 480 | table-title | Champion Pool | |  |
-| 481 | cell | Types | |  |
-| 482 | cell | Pool / Type | |  |
-| 483 | table-group | Bank Gain and Chance by Stage | |  |
-| 484 | table-group | Prices and Conditions by Cost | |  |
-| 485 | table-group | Total by Decibels Allocated | |  |
-| 486 | table-group | Gold Dropped on Kill | |  |
-| 487 | table-group | Groups | |  |
-| 488 | table-group | Odds | |  |
-| 489 | table-group | Beats Required per Emblem | |  |
-| 490 | table-group | Stage 2 | | ×3 |
-| 491 | table-group | Stage 3 | | ×3 |
-| 492 | table-group | Stage 4 | | ×3 |
-| 493 | table-group | Stage 5+ | |  |
-| 494 | table-group | Stage 1 | | ×2 |
-| 495 | table-group | Components in the Whole Game (PvE Only) | |  |
+| 1 | column-header | Total Hype | | ×2 |
+| 2 | column-header | Reward | | ×4 |
+| 3 | cell | 1 Gold | |  |
+| 4 | cell | Tiny Champion Duplicator | |  |
+| 5 | cell | 2 Gold | |  |
+| 6 | cell | 3 Gold | |  |
+| 7 | cell | Tiny Champion Duplicator + 1 Gold | |  |
+| 8 | cell | 2–3 copies of 1 of 8 champions | |  |
+| 9 | cell | 2 Gold + ×2 Item Remover | |  |
+| 10 | cell | Lesser Champion Duplicator | |  |
+| 11 | cell | Random Item Component | | ×2 |
+| 12 | cell | 9 Gold | |  |
+| 13 | cell | 1 of 5 champions | |  |
+| 14 | cell | 3 Gold + Component Anvil | |  |
+| 15 | cell | 1 of 5 champions + 1 of 8 champions | |  |
+| 16 | cell | ×2 Random Item Component | |  |
+| 17 | cell | 1 of 5 | |  |
+| 18 | cell | ×2 1 of 8 champions | |  |
+| 19 | cell | Artifact Item Anvil | | ×2 |
+| 20 | cell | 50 Gold | |  |
+| 21 | cell | Convert All Items to Radiant + 80 Gold + ×2 Tacticians Crown | |  |
+| 22 | outcome-item | In every bundle | |  |
+| 23 | outcome-item | One of these, by bundle | |  |
+| 24 | outcome-item | Energetic Charm | |  |
+| 25 | outcome-item | Passion Charm | |  |
+| 26 | outcome-item | Joyous Charm | |  |
+| 27 | outcome-item | Fearless Charm | |  |
+| 28 | table-title | Bank Gain and Chance by Stage | |  |
+| 29 | column-header | Gain | |  |
+| 30 | column-header | From Board | | ×2 |
+| 31 | table-title | Prices and Conditions by Cost | |  |
+| 32 | column-header | Random | |  |
+| 33 | column-header | Price | | ×2 |
+| 34 | column-header | Excluded At | |  |
+| 35 | column-header | Bank Needed | |  |
+| 36 | cell | 1-cost | |  |
+| 37 | cell | 7+ copies | | ×3 |
+| 38 | cell | Always | |  |
+| 39 | cell | 2-cost | |  |
+| 40 | cell | 3-cost | |  |
+| 41 | cell | 4-cost | |  |
+| 42 | cell | 2+ copies | | ×2 |
+| 43 | cell | 5-cost | |  |
+| 44 | table-title | Total by Decibels Allocated | |  |
+| 45 | table-note | At (4), values are 1.5×this table. | |  |
+| 46 | column-header | Decibels | |  |
+| 47 | column-header | Health | |  |
+| 48 | column-header | Attack Damage | |  |
+| 49 | column-header | Ability Power | |  |
+| 50 | column-header | Gold Chance on Kill | |  |
+| 51 | table-title | Gold Dropped on Kill | |  |
+| 52 | cell | 1G | | ×3 |
+| 53 | cell | 2G | | ×4 |
+| 54 | table-title | Up to Stage 2 | |  |
+| 55 | outcome-item | 1 Cost ×2 (Collab) | | ×2 |
+| 56 | outcome-item | 2 Cost (Collab) | | ×5 |
+| 57 | outcome-item | 1 Cost (Collab) | | ×6 |
+| 58 | outcome-item | 3 Cost (Collab) | | ×6 |
+| 59 | table-title | Stage 3 | | ×5 |
+| 60 | outcome-item | 4 Cost (Collab) | | ×4 |
+| 61 | table-title | Stage 4 | | ×5 |
+| 62 | outcome-item | 2 Cost ×2 (Collab) | | ×2 |
+| 63 | outcome-item | 5 Cost (Collab) | | ×2 |
+| 64 | table-title | Stage 5+ | |  |
+| 65 | table-title | Groups | |  |
+| 66 | column-header | 1 Cost | | ×3 |
+| 67 | column-header | 2 Cost | | ×3 |
+| 68 | column-header | 3 Cost | | ×3 |
+| 69 | column-header | 4 Cost | | ×3 |
+| 70 | column-header | 5 Cost | | ×3 |
+| 71 | cell | Camille, Ezreal | |  |
+| 72 | cell | Senna, Tibbers | | ×3 |
+| 73 | cell | Camille, Nasus | |  |
+| 74 | cell | Shyvana, Yuumi | |  |
+| 75 | cell | Kennen, Sett | |  |
+| 76 | cell | Bard, Evelynn | |  |
+| 77 | cell | Camille, Karthus | |  |
+| 78 | cell | Kayn, Taric | |  |
+| 79 | cell | Gnar, Kennen | | ×2 |
+| 80 | cell | Kayn, Varus | |  |
+| 81 | cell | Illaoi, Karthus | |  |
+| 82 | cell | Elise, Kayn | |  |
+| 83 | cell | Sett, Yunara | |  |
+| 84 | cell | Ezreal, Renata Glasc | |  |
+| 85 | cell | Kayn, Yunara | |  |
+| 86 | cell | Evelynn, Senna | |  |
+| 87 | cell | Gnar, Yunara | |  |
+| 88 | cell | Gragas, Qiyana | |  |
+| 89 | cell | Varus, Zoe | |  |
+| 90 | cell | Bard, Draven | |  |
+| 91 | cell | Elise, Gnar | |  |
+| 92 | cell | Ezreal, Gragas, Qiyana | |  |
+| 93 | cell | Lux, Renekton | | ×2 |
+| 94 | cell | Evelynn, K'Sante | |  |
+| 95 | cell | Illaoi, Renata Glasc | |  |
+| 96 | cell | Katarina, Zoe | |  |
+| 97 | cell | Lillia, Sett | |  |
+| 98 | cell | Ezreal, Renekton | |  |
+| 99 | cell | Katarina, Yunara | |  |
+| 100 | cell | Katarina, Taric | |  |
+| 101 | cell | Sett, Zoe | |  |
+| 102 | cell | Yunara, Zoe | |  |
+| 103 | cell | Gragas, Karthus | |  |
+| 104 | cell | Lux, Qiyana | |  |
+| 105 | cell | Gragas, Renata Glasc | |  |
+| 106 | cell | Gnar, Taric | |  |
+| 107 | cell | Katarina, Varus | |  |
+| 108 | cell | Elise, Zoe | |  |
+| 109 | cell | Taric, Varus | |  |
+| 110 | cell | Lillia, Yunara | |  |
+| 111 | cell | Gragas, Renekton | |  |
+| 112 | cell | Karthus, Renekton | |  |
+| 113 | cell | Sett, Varus | |  |
+| 114 | cell | Kennen, Zoe | |  |
+| 115 | cell | Evelynn, Galio | |  |
+| 116 | cell | Katarina, Lillia | |  |
+| 117 | cell | Renata Glasc, Renekton | |  |
+| 118 | cell | Braum, Evelynn | |  |
+| 119 | cell | Camille, Illaoi | |  |
+| 120 | cell | Karthus, Qiyana | |  |
+| 121 | column-header | High score | | ×2 |
+| 122 | cell | 4 Gold | |  |
+| 123 | cell | Lesser Champion Duplicator + 4 Gold | |  |
+| 124 | cell | 5 Cost + 4 Cost | |  |
+| 125 | cell | Random Completed Item + ×2 Reforger | |  |
+| 126 | cell | Radiant Spear of Shojin + Radiant Infinity Edge + Radiant Deathblade + Golden Item Remover | |  |
+| 127 | cell | ×9 Champion Duplicator | |  |
+| 128 | page-title | Twisted Fate's Hands and Rewards | |  |
+| 129 | page-name | Twisted Fate's Hands and Rewards | |  |
+| 130 | owner-name | Twisted Fate's Hands and Rewards | |  |
+| 131 | table-title | First Time | |  |
+| 132 | table-title | 2nd Time Onward | |  |
+| 133 | outcome-item | 1 Cost | | ×39 |
+| 134 | table-title | Four of a Kind! | |  |
+| 135 | table-title | 3 of a Kind! | |  |
+| 136 | table-title | Nothin' But a Bunch of Jokers | |  |
+| 137 | table-title | Perfect 5 of a Kind | |  |
+| 138 | table-title | Partner in Crime | |  |
+| 139 | table-title | FOUR! | |  |
+| 140 | outcome-item | 4 Shop Rerolls | |  |
+| 141 | table-title | Lucky 7s | |  |
+| 142 | outcome-item | 40 Gold | | ×2 |
+| 143 | table-title | Royal Flush | |  |
+| 144 | table-title | fire started | |  |
+| 145 | table-title | Odds | |  |
+| 146 | column-header | Five of a Kind! | |  |
+| 147 | column-header | Four of a Kind! | |  |
+| 148 | column-header | 3 of a Kind! | |  |
+| 149 | column-header | 2 or fewer | |  |
+| 150 | page-title | Smeech's Emblems | |  |
+| 151 | page-name | Smeech's Emblems | |  |
+| 152 | table-title | Beats Required per Emblem | |  |
+| 153 | column-header | Beats Required | |  |
+| 154 | column-header | Total | |  |
+| 155 | owner-description | Rewards for each die result | |  |
+| 156 | outcome-item | 2-star 2 Cost | | ×17 |
+| 157 | outcome-item | + 160 Health ( all units) | |  |
+| 158 | outcome-item | 6 Shop Rerolls | |  |
+| 159 | column-header | Code | |  |
+| 160 | cell | 2 Stage 2 | |  |
+| 161 | cell | Buy a champion Buy XP Roll the shop Sell a champion | |  |
+| 162 | cell | Random Item Component + 3 Gold | |  |
+| 163 | cell | Random Item Component + 8 Gold | |  |
+| 164 | cell | 3 Stage 3 | |  |
+| 165 | cell | 33% Roll the shop Buy a champion Roll the shop Buy a champion Roll the shop Roll the shop Sell a champion 33% Buy XP Buy a champion Roll the shop Sell a champion Buy XP Buy a champion Roll the shop 33% Buy XP Roll the shop Buy a champion Buy a champion Buy a champion Buy a champion Buy a champion | |  |
+| 166 | cell | 4 Gold + ×2 3 Cost | |  |
+| 167 | cell | 5 Gold + ×3 3 Cost | |  |
+| 168 | cell | ×3 3 Cost + 9 Gold | |  |
+| 169 | cell | 4 Stage 4 | |  |
+| 170 | cell | 50% Buy a champion Roll the shop Sell a champion Buy a champion Buy a champion Roll the shop Sell a champion 50% Buy a champion Buy a champion Buy XP Buy XP Sell a champion Sell a champion Roll the shop | |  |
+| 171 | cell | 5 Gold + ×2 4 Cost | |  |
+| 172 | cell | 6 Gold + ×3 4 Cost | |  |
+| 173 | cell | ×5 4 Cost + 4 Gold | |  |
+| 174 | cell | 5 Stage 5 | |  |
+| 175 | cell | 50% Buy XP Buy XP Roll the shop Roll the shop Buy a champion Sell a champion Buy a champion Sell a champion 50% Roll the shop Roll the shop Buy a champion Buy a champion Buy XP Buy XP Sell a champion Sell a champion | |  |
+| 176 | cell | 12 Gold + ×2 5 Cost | |  |
+| 177 | cell | 10 Gold + ×3 5 Cost | |  |
+| 178 | cell | 12 Gold + ×4 5 Cost | |  |
+| 179 | cell | 6–8 Stages 6–8 | |  |
+| 180 | cell | 50% Roll the shop Sell a champion Sell a champion Sell a champion Buy a champion Buy a champion Buy a champion Buy XP 50% Buy a champion Sell a champion Buy a champion Sell a champion Buy XP Buy XP Buy XP Roll the shop | |  |
+| 181 | cell | 10 Gold | |  |
+| 182 | cell | 12 Gold | |  |
+| 183 | cell | 14 Gold | |  |
+| 184 | column-header | Consumable | |  |
+| 185 | column-header | More likely with | |  |
+| 186 | cell | Health Booster | |  |
+| 187 | cell | Health +100 | |  |
+| 188 | cell | Tanks | | ×2 |
+| 189 | cell | Mana Regen Booster | |  |
+| 190 | cell | Mana Regen +1 | |  |
+| 191 | cell | Casters | |  |
+| 192 | cell | Armor and Magic Resist Booster | |  |
+| 193 | cell | Armor +10 Magic Resist +10 | |  |
+| 194 | cell | Ability Power Booster | |  |
+| 195 | cell | Ability Power +8% | |  |
+| 196 | cell | non-Tank Magic and Hybrid | |  |
+| 197 | cell | Attack Damage Booster | |  |
+| 198 | cell | Attack Damage +8% | |  |
+| 199 | cell | non-Tank Attack and Hybrid | |  |
+| 200 | cell | Attack Speed Booster | |  |
+| 201 | cell | Attack Speed +8% | |  |
+| 202 | cell | neither Tanks nor Casters | |  |
+| 203 | column-header | Mushroom | |  |
+| 204 | column-header | Normal | |  |
+| 205 | column-header | HUGE | |  |
+| 206 | cell | Reroll | |  |
+| 207 | cell | XP | |  |
+| 208 | cell | Tactician Health | |  |
+| 209 | cell | Mushrooms | |  |
+| 210 | cell | Guaranteed Non-Health | |  |
+| 211 | cell | Reroll Mushrooms (Avg.) | |  |
+| 212 | cell | XP Mushrooms (Avg.) | |  |
+| 213 | cell | Tactician Health Mushrooms (Avg.) | |  |
+| 214 | cell | HUGE Chance (Each) | |  |
+| 215 | cell | HUGE Cap | |  |
+| 216 | cell | 0 HUGE | |  |
+| 217 | cell | 1 HUGE | |  |
+| 218 | cell | 2 HUGE | |  |
+| 219 | outcome-item | 2-star 1 Cost | | ×16 |
+| 220 | outcome-item | 2-star 3 Cost | | ×15 |
+| 221 | outcome-item | 3-star 1 Cost | | ×7 |
+| 222 | owner-description | Reward earned after losing enough bench champions | |  |
+| 223 | owner-description | Contents of the chest earned by dealing player damage | |  |
+| 224 | outcome-item | 2-star 4 Cost | | ×4 |
+| 225 | owner-description | Rewards by dice total and special rolls | |  |
+| 226 | outcome-item | + 250 Health ( all units) | |  |
+| 227 | outcome-item | 4~6 Gold | |  |
+| 228 | outcome-item | 3-star 2 Cost | | ×2 |
+| 229 | owner-description | Kills needed for loot, and the value distribution and contents | |  |
+| 230 | table-title | Contents Without Crits | | ×4 |
+| 231 | table-title | Value Distribution | | ×4 |
+| 232 | column-header | Value | | ×4 |
+| 233 | column-header | Chance | | ×5 |
+| 234 | cell | Chance | | ×4 |
+| 235 | owner-description | Loot bundles and odds when the egg hatches | |  |
+| 236 | outcome-item | 88 Gold | |  |
+| 237 | outcome-item | Random Artifact Item | |  |
+| 238 | owner-description | Dice roll reward table | |  |
+| 239 | table-title | Stage 2 | | ×4 |
+| 240 | outcome-item | 18 Gold | | ×3 |
+| 241 | owner-description | The rewards one of which is chosen at random | |  |
+| 242 | outcome-item | 58 Gold | |  |
+| 243 | outcome-item | ×64 64 XP | |  |
+| 244 | outcome-item | 40 Shop Rerolls | |  |
+| 245 | owner-description | Rewards at each active trait milestone | |  |
+| 246 | table-title | 2 traits | |  |
+| 247 | table-title | 3 traits | |  |
+| 248 | table-title | 4 traits | |  |
+| 249 | table-title | 5 traits | |  |
+| 250 | table-title | 6 traits | |  |
+| 251 | outcome-item | 7 Gold | | ×2 |
+| 252 | table-title | 7 traits | |  |
+| 253 | table-title | 8 traits | |  |
+| 254 | table-title | 9 traits | |  |
+| 255 | table-title | 13 traits | |  |
+| 256 | table-title | 14+ traits | |  |
+| 257 | owner-description | Champion pack contents and odds for each stage | |  |
+| 258 | page-title | Prismatic Tour Rewards | |  |
+| 259 | page-name | Prismatic Tour Rewards | |  |
+| 260 | card-description | Gain the Heartsteel Prismatic Quest, 3 Heartsteel champions, a Lucky Item Chest, and 7 gold. Have Heartsteel allies deal damage, block damage, and heal health with 7 Heartsteel active! | |  |
+| 261 | card-description | Gain the Heartsteel Prismatic Quest, 3 Heartsteel champions, 3 components, and 2 gold. Have Heartsteel allies deal damage, block damage, and heal health with 7 Heartsteel active! | |  |
+| 262 | card-description | Gain the Ionic Spark Prismatic Quest, 3 Ionic Spark champions, a Lucky Item Chest, and 7 gold. With 7 Ionic Spark active, collect album signatures over 10 rounds, then field 10 Ionic Spark! | |  |
+| 263 | card-description | Gain the Ionic Spark Prismatic Quest, 3 Ionic Spark champions, 2 components, and 10 gold. With 7 Ionic Spark active, collect album signatures over 10 rounds, then field 10 Ionic Spark! | |  |
+| 264 | card-description | Gain the K/DA Prismatic Quest, 3 K/DA champions, 2 Tiny Duplicators, a Lesser Champion Duplicator, and 10 gold. Reach 21 star levels of K/DA champions! | |  |
+| 265 | card-description | Gain the K/DA Prismatic Quest, 3 K/DA champions, a Lesser Champion Duplicator, and 8 free rerolls. Reach 21 star levels of K/DA champions! | |  |
+| 266 | card-description | Gain the Pentakill Prismatic Quest, 3 Pentakill champions, a Lucky Item Chest, and 7 gold. With 7 Pentakill active, have the Lightbringer get kills and reach level 10! | |  |
+| 267 | card-description | Gain the Pentakill Prismatic Quest, 3 Pentakill champions, 2 components, and 6 gold. With 7 Pentakill active, have the Lightbringer get kills and reach level 10! | |  |
+| 268 | card-description | Gain the True Damage Prismatic Quest, 3 True Damage champions, 3 components, and 2 gold. Hit the right sequence of wins and losses with 5 True Damage active! | |  |
+| 269 | owner-description | Loot by stage, and the average drops per round | |  |
+| 270 | table-title | Normal | | ×5 |
+| 271 | outcome-item | Tiny Champion Duplicator | |  |
+| 272 | table-title | Special | | ×4 |
+| 273 | outcome-item | 2 Cost (excluding 2) | |  |
+| 274 | outcome-item | 3 Cost (excluding 1) | | ×2 |
+| 275 | outcome-item | 4 Cost (excluding 1) | | ×3 |
+| 276 | table-note | No special drops. | |  |
+| 277 | column-header | Empowered Champions | |  |
+| 278 | column-header | Avg. Drops per Round | |  |
+| 279 | cell | Avg. Drops per Round | |  |
+| 280 | page-title | What's in Thief's Gloves | |  |
+| 281 | page-name | What's in Thief's Gloves | |  |
+| 282 | table-title | What's in Thief's Gloves | |  |
+| 283 | column-header | Tier 2 | |  |
+| 284 | column-header | Tier 3 | |  |
+| 285 | column-header | Tier 4 | |  |
+| 286 | column-header | Tier 5 | |  |
+| 287 | cell | Stage 1 | |  |
+| 288 | cell | Stage 6+ | |  |
+| 289 | page-title | Gold Subscription | |  |
+| 290 | table-title | Gold Subscription | |  |
+| 291 | cell | 3G | | ×3 |
+| 292 | cell | 4G | | ×2 |
+| 293 | cell | 5G | |  |
+| 294 | cell | 6G | | ×3 |
+| 295 | cell | 7G | |  |
+| 296 | cell | 8G | |  |
+| 297 | cell | 10G | |  |
+| 298 | cell | 12G | | ×2 |
+| 299 | cell | 14G | |  |
+| 300 | cell | 9G | |  |
+| 301 | cell | 15G | |  |
+| 302 | cell | 18G | |  |
+| 303 | cell | 21G | |  |
+| 304 | cell | 16G | |  |
+| 305 | cell | 24G | |  |
+| 306 | cell | 32G | |  |
+| 307 | cell | 40G | |  |
+| 308 | cell | 48G | |  |
+| 309 | cell | 56G | |  |
+| 310 | page-title | Reroll Subscription | |  |
+| 311 | page-name | Reroll Subscription | |  |
+| 312 | table-title | Reroll Subscription | |  |
+| 313 | page-title | Beat Drop | |  |
+| 314 | page-name | Beat Drop | |  |
+| 315 | owner-name | Beat Drop | |  |
+| 316 | owner-description | Loot in the orb you get when your player health drops low. One bundle is rolled per game, and everyone who gets the orb gets the same one | |  |
+| 317 | table-title | High Quality | |  |
+| 318 | outcome-item | 14 Gold | |  |
+| 319 | outcome-item | 17 Gold | |  |
+| 320 | table-title | Standard | |  |
+| 321 | page-title | Scuttle Party | |  |
+| 322 | page-name | Scuttle Party | |  |
+| 323 | table-title | Scuttle Party | | ×2 |
+| 324 | column-header | Round | | ×2 |
+| 325 | column-header | Extra Loot | | ×2 |
+| 326 | page-title | Excluded Augments by Encounter | |  |
+| 327 | page-name | Excluded Augments by Encounter | |  |
+| 328 | table-title | Excluded Augments by Encounter | |  |
+| 329 | column-header | Augments That No Longer Appear | |  |
+| 330 | cell | Axe Crescendo, Bite Marks, Dancin' n' Prancin', He's Electric, Punch Line | |  |
+| 331 | cell | Gwen's Gifts | |  |
+| 332 | cell | Latent Forge, Portable Forge, Salvage Bin, Salvage Bin+, Spreading Roots, Spreading Roots+, Flexible, Forged In Strength, Living Forge, Nesting Anvils, Nesting Anvils+, Sweet Treats, The Trait Tree, The Trait Tree+ | |  |
+| 333 | cell | Patience Is A Virtue, Rolling For Days, Calculated Loss, Prismatic Ticket | |  |
+| 334 | cell | Scuttle Party | |  |
+| 335 | cell | Crafted Crafting, Heartsteel Prismatic Tour+, Ionic Spark Prismatic Tour+, K/DA Prismatic Tour+, Pentakill Prismatic Tour+, True Damage Prismatic Tour | |  |
+| 336 | cell | Beat Drop | |  |
+| 337 | cell | Branching Out, Branching Out+, Cooking Pot, Salvage Bin, Salvage Bin+, Spreading Roots, Spreading Roots+, Cursed Crown, The Trait Tree, The Trait Tree+ | |  |
+| 338 | cell | Branching Out, Branching Out+, Pandora's Items, Cooking Pot, Legion Of Threes, Pandora's Items II, Pandora's Items II+, Pandora's Items II++, Spreading Roots, Spreading Roots+, U.R.F, Arcanist Circlet, Beach Pop Circlet, Choreographer Circlet, Classical Circlet, Cursed Crown, Flexible, Heartsteel Circlet, Hitmaker Circlet, Illbeats Circlet, Ionic Spark Circlet, Jazz Circlet, K/DA Circlet, Pandora's Items III, Pentakill Circlet, Renegade Circlet, Rock Circlet, Slayer Circlet, Swiftstriker Circlet, The Trait Tree, The Trait Tree+, Trait Ladder, True Damage Circlet, Urf's Grab Bag, We Stick Together | |  |
+| 339 | cell | Lucky Treasure | |  |
+| 340 | cell | Latent Forge, Portable Forge, Forged In Strength, Living Forge, Nesting Anvils, Nesting Anvils+, Pandora's Items III, Radiant Relics, Sweet Treats | |  |
+| 341 | cell | Weight The Worth, Worth the Wait, Worth the Wait II | |  |
+| 342 | page-title | Loot Orbs | |  |
+| 343 | page-name | Loot Orbs | |  |
+| 344 | owner-name | Loot Orbs | |  |
+| 345 | owner-description | Loot orb rewards from PvE rounds | |  |
+| 346 | table-title | Gray Until Stage 2 | |  |
+| 347 | table-title | Gray Stage 3+ | |  |
+| 348 | table-title | Blue Until Stage 3 | |  |
+| 349 | table-title | Blue Stage 4+ | |  |
+| 350 | table-title | Gold Stages 2–3 | |  |
+| 351 | outcome-item | Spatula or Frying Pan | | ×2 |
+| 352 | table-title | Gold Stage 4+ | |  |
+| 353 | outcome-item | 13 Gold | |  |
+| 354 | table-title | Prismatic Stage 3+ | |  |
+| 355 | outcome-item | 24 Gold | |  |
+| 356 | page-title | Player Damage | |  |
+| 357 | page-name | Player Damage | |  |
+| 358 | table-title | Player Damage | |  |
+| 359 | cell | Damage | |  |
+| 360 | page-title | Shop Odds | |  |
+| 361 | page-name | Shop Odds | |  |
+| 362 | table-title | Shop Odds | |  |
+| 363 | page-title | PvE Round Loot | |  |
+| 364 | page-name | PvE Round Loot | |  |
+| 365 | table-title | Stage 1 | | ×2 |
+| 366 | column-header | Orbs | | ×4 |
+| 367 | cell | Component ×3 Gray ×3 | | ×4 |
+| 368 | cell | Component ×3 Blue ×1 | | ×2 |
+| 369 | cell | Component ×2 Gray ×3 Blue ×1 | |  |
+| 370 | cell | Component ×2 Blue ×2 | | ×4 |
+| 371 | cell | Component ×5 Gray ×3 | |  |
+| 372 | cell | Component ×5 Blue ×1 | |  |
+| 373 | cell | Component ×4 Blue ×1 | | ×2 |
+| 374 | cell | Component ×3 Blue ×2 | | ×2 |
+| 375 | cell | Component ×3 Gray ×5 | |  |
+| 376 | cell | Component ×3 Gray ×1 | |  |
+| 377 | cell | Component ×2 Gray ×1 | |  |
+| 378 | cell | Component ×2 Blue ×1 | |  |
+| 379 | cell | Component ×2 Gray ×2 | |  |
+| 380 | cell | Component ×2 Gray ×1 Gold ×1 | |  |
+| 381 | cell | Component ×2 Gray ×1 Blue ×1 | |  |
+| 382 | cell | Component ×2 Blue ×1 Gold ×1 | |  |
+| 383 | cell | Component ×4 Gray ×1 | | ×2 |
+| 384 | cell | Component ×4 Gray ×2 | |  |
+| 385 | cell | Component ×3 Gray ×1 Blue ×1 | | ×2 |
+| 386 | cell | Component ×5 Gray ×1 | | ×2 |
+| 387 | cell | Component ×3 Gray ×1 Gold ×1 | | ×2 |
+| 388 | cell | Component ×3 Gray ×1 Prismatic ×1 | |  |
+| 389 | cell | Component ×3 Blue ×1 Gold ×1 | |  |
+| 390 | cell | Component ×4 Gray ×1 Gold ×1 | |  |
+| 391 | cell | Component ×3 Gray ×2 | |  |
+| 392 | cell | Component ×3 Gray ×2 Blue ×1 | |  |
+| 393 | cell | Component ×4 Gray ×1 Blue ×1 | |  |
+| 394 | cell | Component ×2 Gray ×2 Prismatic ×1 | |  |
+| 395 | cell | Component ×3 Blue ×2 Gold ×1 | |  |
+| 396 | cell | Component ×2 Gold ×1 Prismatic ×1 | |  |
+| 397 | table-title | Components in the Whole Game (PvE Only) | |  |
+| 398 | cell | Odds | |  |
+| 399 | page-title | Mutually Exclusive Augments | |  |
+| 400 | page-name | Mutually Exclusive Augments | |  |
+| 401 | table-title | Mutually Exclusive Augments | |  |
+| 402 | column-header | Selected Augment | |  |
+| 403 | column-header | Excluded Augments | |  |
+| 404 | cell | Management Track+, Stakeholder Management | |  |
+| 405 | cell | Band of Thieves, Band of Thieves II+, Band of Thieves II++ | |  |
+| 406 | cell | Band of Thieves I I+ | |  |
+| 407 | cell | Band of Thieves, Band of Thieves II++ | |  |
+| 408 | cell | Celestial Blessing, Celestial Blessing II | |  |
+| 409 | cell | Salvage Bin+, Solo Plate, Spirit Of Redemption | | ×2 |
+| 410 | cell | Pandora's Items, Pandora's Items III, Pandora's Items II+, Pandora's Items II++, Salvage Bin+, The Trait Tree+, U.R.F | |  |
+| 411 | cell | Nesting Anvils, Nesting Anvils+, Portable Forge, Sweet Treats | | ×2 |
+| 412 | cell | Small Squad, Heartsteel Prismatic Tour+, Ionic Spark Prismatic Tour+, K/DA Prismatic Tour+, Pentakill Prismatic Tour+, True Damage Prismatic Tour | |  |
+| 413 | cell | Invested+, Invested++ | | ×2 |
+| 414 | cell | Investe d+ | |  |
+| 415 | cell | Investe d++ | |  |
+| 416 | cell | Heartsteel Prismatic Tour+, Ionic Spark Prismatic Tour+, K/DA Prismatic Tour+, Pentakill Prismatic Tour+, True Damage Prismatic Tour | | ×3 |
+| 417 | cell | K/ DA Crown | |  |
+| 418 | cell | K/ DA Circlet | |  |
+| 419 | cell | K/ DA Prismatic Tour | |  |
+| 420 | cell | Lucky Gloves+, Makeshift Armor, Makeshift Armor II | |  |
+| 421 | cell | Nesting Anvils+, Portable Forge, Sweet Treats | |  |
+| 422 | cell | Blind Box++, Silver Destiny++ | | ×4 |
+| 423 | cell | Pandora's Items, Pandora's Items II+, Pandora's Items II++, Slammin'+ | |  |
+| 424 | cell | Blind Box II+, Blind Box+, Blind Box++, Gold Destiny+, Supercombobulator, Prismatic Destiny+, Silver Destiny+, Silver Destiny++ | | ×3 |
+| 425 | cell | Prismatic Destin y+ | |  |
+| 426 | cell | Trade Secto r+ | | ×2 |
+| 427 | cell | Nesting Anvils+, Portable Forge | |  |
+| 428 | cell | The Trait Tre e+ | | ×2 |
+| 429 | cell | Cursed Crown, Spreading Roots+, The Trait Tree+, Verticality, Verticality II, Verticality III | |  |
+| 430 | cell | Construct a Companion, Forge A Friend, Missed Connections | |  |
+| 431 | cell | Bonus Gift s+ | |  |
+| 432 | cell | Forge A Friend, Missed Connections | |  |
+| 433 | cell | Booster Pac k+ | |  |
+| 434 | cell | Celestial Blessing, Celestial Blessing III | |  |
+| 435 | cell | Spreading Roots+, The Trait Tree+ | |  |
+| 436 | cell | Makeshift Armor, Makeshift Armor II | | ×2 |
+| 437 | cell | Epoc h+ | |  |
+| 438 | cell | Gold Destin y+ | |  |
+| 439 | cell | Salvage Bin+, Solo Plate | |  |
+| 440 | cell | Heroic Grab Bag+, Heroic Grab Bag++ | |  |
+| 441 | cell | Heroic Grab Ba g+ | |  |
+| 442 | cell | Heroic Grab Ba g++ | |  |
+| 443 | cell | Dummify, Supercombobulator, Recombobulator | |  |
+| 444 | cell | Pandora's Items, Pandora's Items III, Pandora's Items II+, Pandora's Items II++, Slammin'+ | |  |
+| 445 | cell | Pandora's Items I I+ | |  |
+| 446 | cell | Pandora's Items, Pandora's Items II++ | | ×2 |
+| 447 | cell | Nesting Anvils, Nesting Anvils+, Sweet Treats | |  |
+| 448 | cell | Solo Plate, Spirit Of Redemption | |  |
+| 449 | cell | Pandora's Items, Pandora's Items III, Pandora's Items II+, Pandora's Items II++ | |  |
+| 450 | cell | Slammin '+ | |  |
+| 451 | cell | Spirit Of Redemption, Twin Guardians | |  |
+| 452 | cell | Spreading Root s+ | |  |
+| 453 | cell | Commerce Core, Trade Sector+ | |  |
+| 454 | cell | Band of Thieves II+, Band of Thieves II++ | |  |
+| 455 | cell | Branching Ou t+ | |  |
+| 456 | cell | Celestial Blessing II, Celestial Blessing III | |  |
+| 457 | cell | Salvage Bi n+ | |  |
+| 458 | cell | Cybernetic Implants, Cybernetic Uplink | |  |
+| 459 | cell | Pandora's Items III, Pandora's Items II+, Pandora's Items II++, Slammin'+ | |  |
+| 460 | cell | Silver Destin y+ | |  |
+| 461 | page-title | Champion Pool | |  |
+| 462 | page-name | Champion Pool | |  |
+| 463 | table-title | Champion Pool | |  |
+| 464 | cell | Types | |  |
+| 465 | cell | Pool / Type | |  |
+| 466 | table-group | Bank Gain and Chance by Stage | |  |
+| 467 | table-group | Prices and Conditions by Cost | |  |
+| 468 | table-group | Total by Decibels Allocated | |  |
+| 469 | table-group | Gold Dropped on Kill | |  |
+| 470 | table-group | Groups | |  |
+| 471 | table-group | Odds | |  |
+| 472 | table-group | Beats Required per Emblem | |  |
+| 473 | table-group | Stage 2 | | ×3 |
+| 474 | table-group | Stage 3 | | ×3 |
+| 475 | table-group | Stage 4 | | ×3 |
+| 476 | table-group | Stage 5+ | |  |
+| 477 | table-group | Stage 1 | | ×2 |
+| 478 | table-group | Components in the Whole Game (PvE Only) | |  |
 
-### Đã có sẵn — cần kiểm tra lại (439)
+### Đã có sẵn — cần kiểm tra lại (456)
 
 | # | Loại | EN | VI (từ nguồn sẵn có) | Nguồn |
 |---|---|---|---|---|
-| 1 | page-title | True Damage Rewards | Phần Thưởng True Damage | worklist.json |
-| 2 | page-name | True Damage Rewards | Phần Thưởng True Damage | worklist.json |
-| 3 | owner-name | True Damage Rewards | Phần Thưởng True Damage | worklist.json |
-| 4 | table-title | 0–29 Bling | 0–29 Hào Nhoáng | worklist.json |
-| 5 | outcome-item | Item Remover | Dụng Cụ Gỡ Trang Bị | worklist.json |
-| 6 | outcome-item | Reforger | Búa Rèn Lại | worklist.json |
-| 7 | table-title | 30–59 Bling | 30–59 Hào Nhoáng | worklist.json |
-| 8 | outcome-item | 2 Gold | 2 Vàng | worklist.json |
-| 9 | outcome-item | 2 Cost | Tướng 2 Vàng | worklist.json |
-| 10 | outcome-item | Qiyana | Qiyana | tft.json |
-| 11 | table-title | 60–99 Bling | 60–99 Hào Nhoáng | worklist.json |
-| 12 | outcome-item | 3 Cost | Tướng 3 Vàng | worklist.json |
-| 13 | outcome-item | 5 Gold | 5 Vàng | worklist.json |
-| 14 | outcome-item | Lesser Champion Duplicator | Máy Nhân Bản Tướng Cấp Thấp | worklist.json |
-| 15 | table-title | 100–149 Bling | 100–149 Hào Nhoáng | worklist.json |
-| 16 | outcome-item | Random Item Component | Thành Phần Trang Bị Ngẫu Nhiên | worklist.json |
-| 17 | outcome-item | 9 Gold | 9 Vàng | worklist.json |
-| 18 | outcome-item | 3 Gold | 3 Vàng | worklist.json |
-| 19 | outcome-item | 3 Cost ×2 (True Damage) | Tướng 3 Vàng ×2 (True Damage) | worklist.json |
-| 20 | table-title | 150–224 Bling | 150–224 Hào Nhoáng | worklist.json |
-| 21 | outcome-item | 6 Gold | 6 Vàng | worklist.json |
-| 22 | outcome-item | 4 Gold | 4 Vàng | worklist.json |
-| 23 | outcome-item | Ekko | Ekko | tft.json |
-| 24 | table-title | 225–299 Bling | 225–299 Hào Nhoáng | worklist.json |
-| 25 | outcome-item | Random Emblem | Ấn ngẫu nhiên | worklist.json |
-| 26 | outcome-item | 4 Cost | Tướng 4 Vàng | worklist.json |
-| 27 | outcome-item | 12 Gold | 12 Vàng | worklist.json |
-| 28 | table-title | 300–399 Bling | 300–399 Hào Nhoáng | worklist.json |
-| 29 | outcome-item | 10 Gold | 10 Vàng | worklist.json |
-| 30 | outcome-item | 1 Gold | 1 Vàng | worklist.json |
-| 31 | outcome-item | Random Completed Item | Trang Bị Hoàn Chỉnh Ngẫu Nhiên | worklist.json |
-| 32 | outcome-item | True Damage Emblem | Ấn True Damage | tft.json |
-| 33 | table-title | 400–499 Bling | 400–499 Hào Nhoáng | worklist.json |
-| 34 | outcome-item | 8 Gold | 8 Vàng | worklist.json |
-| 35 | outcome-item | Lucky Item Chest | Rương Trang Bị May Mắn | worklist.json |
-| 36 | outcome-item | Random Completed Item (incl. Emblems) | Trang Bị Hoàn Chỉnh Ngẫu Nhiên (kể cả Ấn) | worklist.json |
-| 37 | outcome-item | Spatula | Siêu Xẻng | worklist.json |
-| 38 | outcome-item | Frying Pan | Chảo Vàng | tft.json |
-| 39 | outcome-item | 15 Gold | 15 Vàng | worklist.json |
-| 40 | outcome-item | 5 Cost | Tướng 5 Vàng | worklist.json |
-| 41 | outcome-item | Artifact Item Anvil | Đe Trang Bị Tạo Tác | worklist.json |
-| 42 | table-title | 500–599 Bling | 500–599 Hào Nhoáng | worklist.json |
-| 43 | outcome-item | 55 Gold | 55 Vàng | worklist.json |
-| 44 | outcome-item | Radiant Lucky Item Chest | Rương trang bị may mắn Ánh Sáng | worklist.json |
-| 45 | outcome-item | Tacticians Crown | Vương Miện Chiến Thuật | tft.json |
-| 46 | outcome-item | Random Radiant Item | Trang bị Ánh Sáng ngẫu nhiên | worklist.json |
-| 47 | outcome-item | Completed Item Anvil | Đe Trang Bị Hoàn Chỉnh | worklist.json |
-| 48 | table-title | 600–799 Bling | 600–799 Hào Nhoáng | worklist.json |
-| 49 | outcome-item | 25 Gold | 25 Vàng | worklist.json |
-| 50 | outcome-item | 2-star 5 Cost | Tướng 5 Vàng 2 Sao | worklist.json |
-| 51 | outcome-item | Hand Of Justice | Bàn Tay Công Lý | tft.json |
-| 52 | outcome-item | Radiant Sterak's Gage | Móng Vuốt Sterak Ánh Sáng | tft.json |
-| 53 | outcome-item | 20 Gold | 20 Vàng | worklist.json |
-| 54 | outcome-item | Yasuo | Yasuo | tft.json |
-| 55 | outcome-item | Yone | Yone | tft.json |
-| 56 | outcome-item | Quicksilver | Áo Choàng Thủy Ngân | tft.json |
-| 57 | outcome-item | 30 Gold | 30 Vàng | worklist.json |
-| 58 | outcome-item | Akali (True Damage) | Akali (True Damage) | tft.json |
-| 59 | outcome-item | Radiant Infinity Edge | Vô Cực Kiếm Ánh Sáng | tft.json |
-| 60 | table-title | 800–999 Bling | 800–999 Hào Nhoáng | worklist.json |
-| 61 | outcome-item | Nunu & Willump | Nunu & Willump | tft.json |
-| 62 | outcome-item | Mittens | Găng Đấu Sĩ | tft.json |
-| 63 | outcome-item | Talisman of Ascension | Bùa Thăng Hoa | tft.json |
-| 64 | outcome-item | 50 Gold | 50 Vàng | worklist.json |
-| 65 | outcome-item | Golden Item Remover | Máy Gỡ Trang Bị Vàng | worklist.json |
-| 66 | outcome-item | Vi | Vi | tft.json |
-| 67 | outcome-item | Radiant Hand of Justice | Bàn Tay Công Lý Ánh Sáng | tft.json |
-| 68 | outcome-item | Radiant Edge of Night | Áo Choàng Bóng Tối Ánh Sáng | tft.json |
-| 69 | outcome-item | 45 Gold | 45 Vàng | worklist.json |
-| 70 | table-title | 1000+ Bling | 1000+ Hào Nhoáng | worklist.json |
-| 71 | outcome-item | 100 Gold | 100 Vàng | worklist.json |
-| 72 | outcome-item | Champion Duplicator | Máy Nhân Bản Tướng | worklist.json |
-| 73 | outcome-item | Random Tactician's Item | Trang Bị Chiến Thuật Ngẫu Nhiên | worklist.json |
-| 74 | outcome-item | 1 of 19 champions | 1 trong 19 tướng | worklist.json |
-| 75 | outcome-item | Radiant Blue Buff | Bùa Xanh Ánh Sáng | tft.json |
-| 76 | table-title | How Bling Builds Up | Cách Tích Lũy Hào Nhoáng | worklist.json |
-| 77 | column-header | When | Khi | worklist.json |
-| 78 | column-header | Bling | Hào Nhoáng | worklist.json |
-| 79 | cell | A-Side | A-Side | worklist.json |
-| 80 | cell | Win a player combat | Thắng một trận đấu với người chơi | worklist.json |
-| 81 | cell | An enemy champion dies in player combat | Một tướng địch chết trong trận đấu với người chơi | worklist.json |
-| 82 | cell | B-Side | B-Side | worklist.json |
-| 83 | cell | Lose a player combat | Thua một trận đấu với người chơi | worklist.json |
-| 84 | cell | 26, 30, 34… (+4 per loss) | 26, 30, 34… (+4 mỗi lần thua) | worklist.json |
-| 85 | cell | Lose 10 / 10 / 0% and reset the loss count | Mất 10 / 10 / 0% và đặt lại số lần thua | worklist.json |
-| 86 | table-title | Rising Star | Tân Binh | tft.json |
-| 87 | table-title | Superstar | Siêu Sao | tft.json |
-| 88 | outcome-item | Component Anvil | Đe Linh Kiện | worklist.json |
-| 89 | column-header | Stage | Giai đoạn | messages.ts |
-| 90 | column-header | Cost | Giá | messages.ts |
-| 91 | column-header | Gold | Vàng | messages.ts |
-| 92 | cell | Taric | Taric | tft.json |
-| 93 | cell | Dr. Mundo | Dr. Mundo | tft.json |
-| 94 | cell | Gnar | Gnar | tft.json |
-| 95 | cell | Karthus | Karthus | tft.json |
-| 96 | cell | Twisted Fate | Twisted Fate | tft.json |
-| 97 | cell | Lillia | Lillia | tft.json |
-| 98 | cell | Braum | Braum | tft.json |
-| 99 | cell | Aurora | Aurora | tft.json |
-| 100 | cell | Renata Glasc | Renata Glasc | tft.json |
-| 101 | cell | Bard | Bard | tft.json |
-| 102 | cell | Shyvana | Shyvana | tft.json |
-| 103 | cell | Gragas | Gragas | tft.json |
-| 104 | cell | Amumu | Amumu | tft.json |
-| 105 | cell | Tibbers | Tibbers | tft.json |
-| 106 | cell | Graves | Graves | tft.json |
-| 107 | cell | Malzahar | Malzahar | tft.json |
-| 108 | cell | Jhin | Jhin | tft.json |
-| 109 | cell | Qiyana | Qiyana | tft.json |
-| 110 | cell | Xayah | Xayah | tft.json |
-| 111 | cell | Evelynn | Evelynn | tft.json |
-| 112 | cell | Locke | Locke | tft.json |
-| 113 | cell | Nasus | Nasus | tft.json |
-| 114 | cell | Nunu & Willump | Nunu & Willump | tft.json |
-| 115 | cell | Syndra | Syndra | tft.json |
-| 116 | cell | Vladimir | Vladimir | tft.json |
-| 117 | cell | Jinx | Jinx | tft.json |
-| 118 | cell | Katarina | Katarina | tft.json |
-| 119 | cell | Rell | Rell | tft.json |
-| 120 | cell | Briar | Briar | tft.json |
-| 121 | cell | Mel | Mel | tft.json |
-| 122 | cell | Garen | Garen | tft.json |
-| 123 | cell | Draven | Draven | tft.json |
-| 124 | cell | Vi | Vi | tft.json |
-| 125 | cell | Zeri | Zeri | tft.json |
-| 126 | cell | Renekton | Renekton | tft.json |
-| 127 | cell | Ahri | Ahri | tft.json |
-| 128 | cell | Galio | Galio | tft.json |
-| 129 | cell | Illaoi | Illaoi | tft.json |
-| 130 | cell | K'Sante | K'Sante | tft.json |
-| 131 | cell | Varus | Varus | tft.json |
-| 132 | cell | Sett | Sett | tft.json |
-| 133 | cell | Yuumi | Yuumi | tft.json |
-| 134 | cell | Yorick | Yorick | tft.json |
-| 135 | cell | Elise | Elise | tft.json |
-| 136 | cell | Yone | Yone | tft.json |
-| 137 | cell | Vayne | Vayne | tft.json |
-| 138 | cell | Miss Fortune | Miss Fortune | tft.json |
-| 139 | cell | Ezreal | Ezreal | tft.json |
-| 140 | cell | Kennen | Kennen | tft.json |
-| 141 | cell | Lux | Lux | tft.json |
-| 142 | cell | Kayn | Kayn | tft.json |
-| 143 | cell | Zoe | Zoe | tft.json |
-| 144 | cell | Thief's Gloves | Găng Đạo Tặc | tft.json |
-| 145 | outcome-item | Twisted Fate | Twisted Fate | tft.json |
-| 146 | outcome-item | Graves | Graves | tft.json |
-| 147 | outcome-item | Beach Pop Emblem | Ấn Beach Pop | tft.json |
-| 148 | outcome-item | Eternal Pact | Khế Ước Vĩnh Hằng | tft.json |
-| 149 | outcome-item | B.F. Sword | Kiếm B.F. | tft.json |
-| 150 | outcome-item | Hellfire Hatchet | Rìu Hỏa Ngục | tft.json |
-| 151 | column-header | Level | Cấp | messages.ts |
-| 152 | column-header | Emblem | Ấn | messages.ts |
-| 153 | page-title | Slightly Magic Roll | Quay Trúng Thưởng | tft.json |
-| 154 | page-name | Slightly Magic Roll | Quay Trúng Thưởng | tft.json |
-| 155 | owner-name | Slightly Magic Roll | Quay Trúng Thưởng | tft.json |
-| 156 | page-title | Missed Connections | Kết Nối Gián Đoạn | tft.json |
-| 157 | page-name | Missed Connections | Kết Nối Gián Đoạn | tft.json |
-| 158 | card-name | Elise | Elise | tft.json |
-| 159 | card-name | Zoe | Zoe | tft.json |
-| 160 | card-name | Ziggs | Ziggs | tft.json |
-| 161 | card-name | Yunara | Yunara | tft.json |
-| 162 | card-name | Varus | Varus | tft.json |
-| 163 | card-name | Taric | Taric | tft.json |
-| 164 | card-name | Sett | Sett | tft.json |
-| 165 | card-name | Olaf | Olaf | tft.json |
-| 166 | card-name | Neeko | Neeko | tft.json |
-| 167 | card-name | Lillia | Lillia | tft.json |
-| 168 | card-name | Kobuko | Kobuko | tft.json |
-| 169 | card-name | Kennen | Kennen | tft.json |
-| 170 | card-name | Kayn | Kayn | tft.json |
-| 171 | card-name | Katarina | Katarina | tft.json |
-| 172 | card-name | Gnar | Gnar | tft.json |
-| 173 | page-title | Cheat Code | Mã Gian Lận | tft.json |
-| 174 | page-name | Cheat Code | Mã Gian Lận | tft.json |
-| 175 | table-title | Cheat Code | Mã Gian Lận | tft.json |
-| 176 | column-header | Cheat Code | Mã Gian Lận | tft.json |
-| 177 | column-header | Cheat Code II | Mã Gian Lận II | tft.json |
-| 178 | column-header | Cheat Code III | Mã Gian Lận III | tft.json |
-| 179 | page-title | Stats On Stats | Bội Thu Chỉ Số | tft.json |
-| 180 | page-name | Stats On Stats | Bội Thu Chỉ Số | tft.json |
-| 181 | table-title | Stats On Stats | Bội Thu Chỉ Số | tft.json |
-| 182 | column-header | Stats | Số Liệu | messages.ts |
-| 183 | page-title | Bundle o' Shrooms | Bó Nấm | tft.json |
-| 184 | page-name | Bundle o' Shrooms | Bó Nấm | tft.json |
-| 185 | table-title | Bundle o' Shrooms | Bó Nấm | tft.json |
-| 186 | column-header | Silver | Bạc | messages.ts |
-| 187 | page-title | Reunion Show | Chương Trình Đoàn Tụ | tft.json |
-| 188 | page-name | Reunion Show | Chương Trình Đoàn Tụ | tft.json |
-| 189 | owner-name | Reunion Show | Chương Trình Đoàn Tụ | tft.json |
-| 190 | table-title | Reunion Show II | Chương Trình Đoàn Tụ II | tft.json |
-| 191 | page-title | Expedition | Cuộc Viễn Chinh | tft.json |
-| 192 | page-name | Expedition | Cuộc Viễn Chinh | tft.json |
-| 193 | owner-name | Expedition | Cuộc Viễn Chinh | tft.json |
-| 194 | outcome-item | Masterwork Upgrade | Nâng Cấp Tuyệt Phẩm | worklist.json |
-| 195 | page-title | Warpath | Đường Ra Trận | tft.json |
-| 196 | page-name | Warpath | Đường Ra Trận | tft.json |
-| 197 | owner-name | Warpath | Đường Ra Trận | tft.json |
-| 198 | page-title | Magic Roll | Xúc Xắc Ma Pháp | tft.json |
-| 199 | page-name | Magic Roll | Xúc Xắc Ma Pháp | tft.json |
-| 200 | owner-name | Magic Roll | Xúc Xắc Ma Pháp | tft.json |
-| 201 | outcome-item | Tactician's Cape | Áo Choàng Chiến Thuật | tft.json |
-| 202 | outcome-item | The Golden Egg | Rồng Đẻ Trứng Vàng | tft.json |
-| 203 | page-title | Frontline Foundation | Củng Cố Tuyến Trước | tft.json |
-| 204 | page-name | Frontline Foundation | Củng Cố Tuyến Trước | tft.json |
-| 205 | owner-stage | Frontman | Hát Chính | tft.json |
-| 206 | outcome-item | Frontman Emblem | Ấn Hát Chính | tft.json |
-| 207 | owner-stage | Bodyguard | Vệ Sĩ | tft.json |
-| 208 | outcome-item | Bodyguard Emblem | Ấn Vệ Sĩ | tft.json |
-| 209 | owner-stage | Juggernaut | Dũng Sĩ | tft.json |
-| 210 | outcome-item | Juggernaut Emblem | Ấn Dũng Sĩ | tft.json |
-| 211 | page-title | Backline Blueprint | Sơ Đồ Tuyến Sau | tft.json |
-| 212 | page-name | Backline Blueprint | Sơ Đồ Tuyến Sau | tft.json |
-| 213 | card-name | Bard | Bard | tft.json |
-| 214 | owner-stage | Swiftstriker | Tốc Kích | tft.json |
-| 215 | outcome-item | Swiftstriker Emblem | Ấn Tốc Kích | tft.json |
-| 216 | card-name | Briar | Briar | tft.json |
-| 217 | owner-stage | Slayer | Đồ Tể | tft.json |
-| 218 | outcome-item | Slayer Emblem | Ấn Đồ Tể | tft.json |
-| 219 | card-name | Evelynn | Evelynn | tft.json |
-| 220 | owner-stage | Renegade | Ngoại Đạo | tft.json |
-| 221 | outcome-item | Renegade Emblem | Ấn Ngoại Đạo | tft.json |
-| 222 | card-name | Malzahar | Malzahar | tft.json |
-| 223 | owner-stage | Prodigy | Phi Thường | tft.json |
-| 224 | outcome-item | Prodigy Emblem | Ấn Phi Thường | tft.json |
-| 225 | card-name | Senna | Senna | tft.json |
-| 226 | owner-stage | Hitmaker | Hitmaker | tft.json |
-| 227 | outcome-item | Hitmaker Emblem | Ấn Hitmaker | tft.json |
-| 228 | card-name | Syndra | Syndra | tft.json |
-| 229 | owner-stage | Choreographer | Biên Đạo | tft.json |
-| 230 | outcome-item | Choreographer Emblem | Ấn Biên Đạo | tft.json |
-| 231 | card-name | Viego | Viego | tft.json |
-| 232 | page-title | Booster Pack | Gói Tăng Cường | tft.json |
-| 233 | page-name | Booster Pack | Gói Tăng Cường | tft.json |
-| 234 | owner-name | Booster Pack | Gói Tăng Cường | tft.json |
-| 235 | table-title | Booster Pack+ | Gói Tăng Cường+ | tft.json |
-| 236 | table-title | Booster Pack++ | Gói Tăng Cường++ | tft.json |
-| 237 | page-title | High Rolling | Đặt Cược Rủi Ro | tft.json |
-| 238 | page-name | High Rolling | Đặt Cược Rủi Ro | tft.json |
-| 239 | owner-name | High Rolling | Đặt Cược Rủi Ro | tft.json |
-| 240 | page-title | The Golden Egg | Rồng Đẻ Trứng Vàng | tft.json |
-| 241 | page-name | The Golden Egg | Rồng Đẻ Trứng Vàng | tft.json |
-| 242 | owner-name | The Golden Egg | Rồng Đẻ Trứng Vàng | tft.json |
-| 243 | outcome-item | Thief's Gloves | Găng Đạo Tặc | tft.json |
-| 244 | outcome-item | Radiant Thief's Gloves | Găng Đạo Tặc Ánh Sáng | tft.json |
-| 245 | outcome-item | Infinity Force | Tam Luyện Kiếm | tft.json |
-| 246 | outcome-item | Zhonya's Paradox | Lưỡng Cực Zhonya | tft.json |
-| 247 | outcome-item | The Indomitable | Bất Khuất | tft.json |
-| 248 | outcome-item | Infinity Edge | Vô Cực Kiếm | tft.json |
-| 249 | outcome-item | Jeweled Gauntlet | Găng Bảo Thạch | tft.json |
-| 250 | outcome-item | Striker's Flail | Chùy Đoản Côn | tft.json |
-| 251 | page-title | Expected Unexpectedness | Kỳ Vọng Bất Ngờ | tft.json |
-| 252 | page-name | Expected Unexpectedness | Kỳ Vọng Bất Ngờ | tft.json |
-| 253 | owner-name | Expected Unexpectedness | Kỳ Vọng Bất Ngờ | tft.json |
-| 254 | page-title | Call To Chaos | Triệu Gọi Hỗn Mang | tft.json |
-| 255 | page-name | Call To Chaos | Triệu Gọi Hỗn Mang | tft.json |
-| 256 | owner-name | Call To Chaos | Triệu Gọi Hỗn Mang | tft.json |
-| 257 | page-title | Trait Ladder | Thứ Hạng Tộc Hệ | tft.json |
-| 258 | page-name | Trait Ladder | Thứ Hạng Tộc Hệ | tft.json |
-| 259 | owner-name | Trait Ladder | Thứ Hạng Tộc Hệ | tft.json |
-| 260 | page-title | Booster Box | Hộp Tăng Cường | tft.json |
-| 261 | page-name | Booster Box | Hộp Tăng Cường | tft.json |
-| 262 | owner-name | Booster Box | Hộp Tăng Cường | tft.json |
-| 263 | table-group | Heartsteel | Heartsteel | tft.json |
-| 264 | card-name | Heartsteel Prismatic Tour | Heartsteel Nhạc Hội Muôn Màu | tft.json |
-| 265 | outcome-item | Ezreal | Ezreal | tft.json |
-| 266 | outcome-item | Kayn | Kayn | tft.json |
-| 267 | outcome-item | Sett | Sett | tft.json |
-| 268 | card-name | Heartsteel Prismatic Tour+ | Heartsteel Nhạc Hội Muôn Màu+ | tft.json |
-| 269 | outcome-item | K'Sante | K'Sante | tft.json |
-| 270 | outcome-item | Chain Vest | Giáp Lưới | tft.json |
-| 271 | outcome-item | Needlessly Large Rod | Gậy Quá Khổ | tft.json |
-| 272 | outcome-item | Recurve Bow | Cung Gỗ | tft.json |
-| 273 | table-group | Ionic Spark | Ionic Spark | tft.json |
-| 274 | card-name | Ionic Spark Prismatic Tour | Ionic Spark Nhạc Hội Muôn Màu | tft.json |
-| 275 | outcome-item | Annie | Annie | tft.json |
-| 276 | outcome-item | Elise | Elise | tft.json |
-| 277 | outcome-item | Yunara | Yunara | tft.json |
-| 278 | card-name | Ionic Spark Prismatic Tour+ | Ionic Spark Nhạc Hội Muôn Màu+ | tft.json |
-| 279 | outcome-item | Briar | Briar | tft.json |
-| 280 | outcome-item | Lux | Lux | tft.json |
-| 281 | outcome-item | Negatron Cloak | Áo Choàng Bạc | tft.json |
-| 282 | table-group | K/DA | K/DA | tft.json |
-| 283 | card-name | K/DA Prismatic Tour | K/DA Nhạc Hội Muôn Màu | tft.json |
-| 284 | outcome-item | Gragas | Gragas | tft.json |
-| 285 | outcome-item | Lillia | Lillia | tft.json |
-| 286 | outcome-item | Neeko | Neeko | tft.json |
-| 287 | card-name | K/DA Prismatic Tour+ | K/DA Nhạc Hội Muôn Màu+ | tft.json |
-| 288 | table-group | Pentakill | Pentakill | tft.json |
-| 289 | card-name | Pentakill Prismatic Tour | Pentakill Nhạc Hội Muôn Màu | tft.json |
-| 290 | outcome-item | Gnar | Gnar | tft.json |
-| 291 | outcome-item | Karthus | Karthus | tft.json |
-| 292 | outcome-item | Olaf | Olaf | tft.json |
-| 293 | card-name | Pentakill Prismatic Tour+ | Pentakill Nhạc Hội Muôn Màu+ | tft.json |
-| 294 | outcome-item | Viego | Viego | tft.json |
-| 295 | table-group | True Damage | True Damage | tft.json |
-| 296 | card-name | True Damage Prismatic Tour | True Damage Nhạc Hội Muôn Màu | tft.json |
-| 297 | outcome-item | Kennen | Kennen | tft.json |
-| 298 | outcome-item | Sparring Gloves | Găng Đấu Tập | tft.json |
-| 299 | page-title | Unearthed Treasure | Kho Báu Được Khai Quật | tft.json |
-| 300 | page-name | Unearthed Treasure | Kho Báu Được Khai Quật | tft.json |
-| 301 | owner-name | Unearthed Treasure | Kho Báu Được Khai Quật | tft.json |
-| 302 | outcome-item | Taric | Taric | tft.json |
-| 303 | outcome-item | Zoe | Zoe | tft.json |
-| 304 | outcome-item | Ashe | Ashe | tft.json |
-| 305 | outcome-item | Renekton | Renekton | tft.json |
-| 306 | outcome-item | Syndra | Syndra | tft.json |
-| 307 | table-title | Unearthed Treasure | Kho Báu Được Khai Quật | tft.json |
-| 308 | cell | Stage 2 | Giai Đoạn 2 | worklist.json |
-| 309 | cell | Stage 3 | Giai Đoạn 3 | worklist.json |
-| 310 | cell | Stage 4 | Giai Đoạn 4 | worklist.json |
-| 311 | cell | Stage 5 | Giai Đoạn 5 | worklist.json |
-| 312 | page-name | Gold Subscription | Đăng Ký Vàng | worklist.json |
-| 313 | column-header | Stage 2 | Giai Đoạn 2 | worklist.json |
-| 314 | column-header | Stage 3 | Giai Đoạn 3 | worklist.json |
-| 315 | column-header | Stage 4 | Giai Đoạn 4 | worklist.json |
-| 316 | column-header | Stage 5 | Giai Đoạn 5 | worklist.json |
-| 317 | column-header | Stage 6 | Giai Đoạn 6 | worklist.json |
-| 318 | column-header | Stage 7 | Giai Đoạn 7 | worklist.json |
-| 319 | cell | Completed Item Anvil | Đe Trang Bị Hoàn Chỉnh | worklist.json |
-| 320 | column-header | Encounter | Cuộc Gặp | worklist.json |
-| 321 | cell | Cheaper Levels | Lên Cấp Rẻ Hơn | worklist.json |
-| 322 | cell | Crafted Crafting | Khéo Tay Hay Làm | tft.json |
-| 323 | cell | Item Forge | Lò Rèn Trang Bị | worklist.json |
-| 324 | cell | Reroll Subscription | Gói Roll Miễn Phí | worklist.json |
-| 325 | cell | Emblem Ensemble | Bộ Ấn | worklist.json |
-| 326 | cell | Superstar | Siêu Sao | tft.json |
-| 327 | column-header | Odds | Tỉ Lệ | worklist.json |
-| 328 | column-header | Components | Thành phần | messages.ts |
-| 329 | cell | Arcanist Crown | Vương Miện Pháp Sư | tft.json |
-| 330 | cell | Arcanist Circlet | Vòng Tròn Pháp Sư | tft.json |
-| 331 | cell | Management Track | Tiến Trình Quản Lý | tft.json |
-| 332 | cell | Band of Thieves II | Băng Trộm II | tft.json |
-| 333 | cell | Build A Bud | Tự Lập Đội | tft.json |
-| 334 | cell | Weight The Worth | Xứng Đáng Chờ Đợi | tft.json |
-| 335 | cell | Celestial Blessing III | Phước Lành Vũ Trụ III | tft.json |
-| 336 | cell | Choreographer Crown | Vương Miện Biên Đạo | tft.json |
-| 337 | cell | Choreographer Circlet | Vòng Tròn Biên Đạo | tft.json |
-| 338 | cell | Cloning | Nhân Bản | tft.json |
-| 339 | cell | Pandora's Bench | Hàng Chờ Pandora | tft.json |
-| 340 | cell | Deadlier Blades | Kiếm Tử Thần | tft.json |
-| 341 | cell | Deadlier Caps | Mũ Tử Thần | tft.json |
-| 342 | cell | Rock Crown | Vương Miện Rock | tft.json |
-| 343 | cell | Rock Circlet | Vòng Tròn Rock | tft.json |
-| 344 | cell | Flexible | Linh Hoạt | tft.json |
-| 345 | cell | Forged In Strength | Tôi Luyện Sức Mạnh | tft.json |
-| 346 | cell | Heartsteel Crown | Vương Miện Heartsteel | tft.json |
-| 347 | cell | Heartsteel Circlet | Vòng Tròn Heartsteel | tft.json |
-| 348 | cell | Heartsteel Prismatic Tour | Heartsteel Nhạc Hội Muôn Màu | tft.json |
-| 349 | cell | Hedge Fund | Quỹ Phòng Hộ | tft.json |
-| 350 | cell | Hitmaker Crown | Vương Miện Hitmaker | tft.json |
-| 351 | cell | Hitmaker Circlet | Vòng Tròn Hitmaker | tft.json |
-| 352 | cell | Illbeats Crown | Vương Miện Illbeats | tft.json |
-| 353 | cell | Illbeats Circlet | Vòng Tròn Illbeats | tft.json |
-| 354 | cell | Ionic Spark Crown | Vương Miện Ionic Spark | tft.json |
-| 355 | cell | Ionic Spark Circlet | Vòng Tròn Ionic Spark | tft.json |
-| 356 | cell | Ionic Spark Prismatic Tour | Ionic Spark Nhạc Hội Muôn Màu | tft.json |
-| 357 | cell | Jazz Crown | Vương Miện Jazz | tft.json |
-| 358 | cell | Jazz Circlet | Vòng Tròn Jazz | tft.json |
-| 359 | cell | Jeweled Lotus II | Khảm Bảo Thạch II | tft.json |
-| 360 | cell | Jeweled Lotus | Khảm Bảo Thạch | tft.json |
-| 361 | cell | Level Up! | Thăng Cấp! | tft.json |
-| 362 | cell | Late Game Specialist | Hướng Đến Hồi Kết | tft.json |
-| 363 | cell | Lucky Gloves | Đo Ni Đóng Giày | tft.json |
-| 364 | cell | Slayer Crown | Vương Miện Đồ Tể | tft.json |
-| 365 | cell | Slayer Circlet | Vòng Tròn Đồ Tể | tft.json |
-| 366 | cell | Nesting Anvils | Gói Trang Bị Bất Ngờ | tft.json |
-| 367 | cell | Beach Pop Crown | Vương Miện Beach Pop | tft.json |
-| 368 | cell | Beach Pop Circlet | Vòng Tròn Beach Pop | tft.json |
-| 369 | cell | One Buff Two Buff | Một Bùa, Hai Bùa | tft.json |
-| 370 | cell | Max Build | Đội Hình Tối Ưu | tft.json |
-| 371 | cell | Supercombobulator | Bất Ngờ Siêu Cấp | tft.json |
-| 372 | cell | Pandora's Items III | Trang Bị Pandora III | tft.json |
-| 373 | cell | Pentakill Crown | Vương Miện Pentakill | tft.json |
-| 374 | cell | Pentakill Circlet | Vòng Tròn Pentakill | tft.json |
-| 375 | cell | Pentakill Prismatic Tour | Pentakill Nhạc Hội Muôn Màu | tft.json |
-| 376 | cell | Prismatic Destiny | Vận Mệnh Kim Cương | tft.json |
-| 377 | cell | Renegade Crown | Vương Miện Ngoại Đạo | tft.json |
-| 378 | cell | Renegade Circlet | Vòng Tròn Ngoại Đạo | tft.json |
-| 379 | cell | Shopping Spree | Tín Đồ Mua Sắm | tft.json |
-| 380 | cell | Sweet Treats | Món Quà Ngọt Ngào | tft.json |
-| 381 | cell | Swiftstriker Crown | Vương Miện Tốc Kích | tft.json |
-| 382 | cell | Swiftstriker Circlet | Vòng Tròn Tốc Kích | tft.json |
-| 383 | cell | Tactician's Kitchen | Linh Thú Vào Bếp | tft.json |
-| 384 | cell | Royalties | Tiền Bản Quyền | tft.json |
-| 385 | cell | The Trait Tree | Cây Tộc/Hệ | tft.json |
-| 386 | cell | U.R.F | U.R.F | tft.json |
-| 387 | cell | Trait Ladder | Thứ Hạng Tộc Hệ | tft.json |
-| 388 | cell | True Damage Crown | Vương Miện True Damage | tft.json |
-| 389 | cell | True Damage Circlet | Vòng Tròn True Damage | tft.json |
-| 390 | cell | Classical Crown | Vương Miện Cổ Điển | tft.json |
-| 391 | cell | Classical Circlet | Vòng Tròn Cổ Điển | tft.json |
-| 392 | cell | Worth the Wait II | Chờ Đợi Xứng Đáng II | tft.json |
-| 393 | cell | Bonus Gifts | Quà Tặng Thêm | tft.json |
-| 394 | cell | Plot Armor | Hào Quang Nhân Vật Chính | tft.json |
-| 395 | cell | Celestial Blessing II | Phước Lành Vũ Trụ II | tft.json |
-| 396 | cell | Clear Mind | Thông Thoáng | tft.json |
-| 397 | cell | Cluttered Mind | Bừa Bộn | tft.json |
-| 398 | cell | Cooking Pot | Nồi Nấu Ăn | tft.json |
-| 399 | cell | Cry Me A River | Giọt Lệ Bi Ai | tft.json |
-| 400 | cell | Double Trouble | Cặp Đôi Hoàn Cảnh | tft.json |
-| 401 | cell | Electrocharge II | Tụ Điện II | tft.json |
-| 402 | cell | Electrocharge | Tụ Điện | tft.json |
-| 403 | cell | Epoch | Kỷ Nguyên | tft.json |
-| 404 | cell | Gold Destiny | Vận Mệnh Vàng | tft.json |
-| 405 | cell | Heart of Steel | Trái Tim Sắt Đá | tft.json |
-| 406 | cell | Heroic Grab Bag | Túi Đồ Siêu Hùng | tft.json |
-| 407 | cell | Hustler | Sống Vội | tft.json |
-| 408 | cell | NO SCOUT NO PIVOT | NHẮM MẮT CHƠI BỪA | tft.json |
-| 409 | cell | Pandora's Items II | Trang Bị Pandora II | tft.json |
-| 410 | cell | Piñata | Piñata | tft.json |
-| 411 | cell | Dummify | Hình Nhân Hóa | tft.json |
-| 412 | cell | Portable Forge | Lò Rèn Thần Thoại | tft.json |
-| 413 | cell | Promised Protection | Thệ Ước Bảo Hộ | tft.json |
-| 414 | cell | Seraphim's Staff | Trượng Đại Thiên Sứ | tft.json |
-| 415 | cell | Slammin' | Hạ Đo Ván | tft.json |
-| 416 | cell | Solo Plate | Khiên Đơn Đấu | tft.json |
-| 417 | cell | Spirit Of Redemption | Linh Hồn Chuộc Tội | tft.json |
-| 418 | cell | Spreading Roots | Cắm Rễ Phân Tán | tft.json |
-| 419 | cell | Trade Sector | Khu Giao Dịch | tft.json |
-| 420 | cell | Commerce Core | Trung Tâm Thương Mại | tft.json |
-| 421 | cell | Worth the Wait | Chờ Đợi Xứng Đáng | tft.json |
-| 422 | cell | Band of Thieves | Băng Trộm | tft.json |
-| 423 | cell | Branching Out | Phân Nhánh | tft.json |
-| 424 | cell | Celestial Blessing | Thiên Giới Ban Phước | tft.json |
-| 425 | cell | Expedition | Cuộc Viễn Chinh | tft.json |
-| 426 | cell | Good For Something | Được Cái Này Mất Cái Kia | tft.json |
-| 427 | cell | Latent Forge | Lò Rèn Tiềm Ẩn | tft.json |
-| 428 | cell | Pandora's Items | Trang Bị Pandora | tft.json |
-| 429 | cell | Silver Destiny | Vận Mệnh Bạc | tft.json |
-| 430 | cell | Twin Guardians | Song Vệ | tft.json |
-| 431 | cell | Hold the Line | Giữ Vững Hàng Ngũ | tft.json |
-| 432 | card-name | Gold income | Thu nhập vàng | messages.ts |
-| 433 | category-heading | Traits | Tộc hệ | messages.ts |
-| 434 | category-heading | Champions | Tướng | messages.ts |
-| 435 | category-heading | Augments | Nâng cấp | messages.ts |
-| 436 | category-heading | Items | Trang bị | messages.ts |
-| 437 | category-heading | Encounters | Gặp gỡ | worklist.json |
-| 438 | category-heading | System | Hệ thống | messages.ts |
-| 439 | table-group | How Bling Builds Up | Cách Tích Lũy Hào Nhoáng | worklist.json |
+| 1 | page-title | Hyperpop Rewards | Phần Thưởng Hyperpop | worklist.json |
+| 2 | page-name | Hyperpop Rewards | Phần Thưởng Hyperpop | worklist.json |
+| 3 | table-title | Hyperpop Rewards | Phần Thưởng Hyperpop | worklist.json |
+| 4 | page-title | True Damage Rewards | Phần Thưởng True Damage | worklist.json |
+| 5 | page-name | True Damage Rewards | Phần Thưởng True Damage | worklist.json |
+| 6 | owner-name | True Damage Rewards | Phần Thưởng True Damage | worklist.json |
+| 7 | table-title | 0–29 Bling | 0–29 Hào Nhoáng | worklist.json |
+| 8 | outcome-item | Item Remover | Dụng Cụ Gỡ Trang Bị | worklist.json |
+| 9 | outcome-item | Reforger | Búa Rèn Lại | worklist.json |
+| 10 | table-title | 30–59 Bling | 30–59 Hào Nhoáng | worklist.json |
+| 11 | outcome-item | 2 Gold | 2 Vàng | worklist.json |
+| 12 | outcome-item | 2 Cost | Tướng 2 Vàng | worklist.json |
+| 13 | outcome-item | Qiyana | Qiyana | tft.json |
+| 14 | table-title | 60–99 Bling | 60–99 Hào Nhoáng | worklist.json |
+| 15 | outcome-item | 3 Cost | Tướng 3 Vàng | worklist.json |
+| 16 | outcome-item | 5 Gold | 5 Vàng | worklist.json |
+| 17 | outcome-item | Lesser Champion Duplicator | Máy Nhân Bản Tướng Cấp Thấp | worklist.json |
+| 18 | table-title | 100–149 Bling | 100–149 Hào Nhoáng | worklist.json |
+| 19 | outcome-item | Random Item Component | Thành Phần Trang Bị Ngẫu Nhiên | worklist.json |
+| 20 | outcome-item | 9 Gold | 9 Vàng | worklist.json |
+| 21 | outcome-item | 3 Gold | 3 Vàng | worklist.json |
+| 22 | outcome-item | 3 Cost ×2 (True Damage) | Tướng 3 Vàng ×2 (True Damage) | worklist.json |
+| 23 | table-title | 150–224 Bling | 150–224 Hào Nhoáng | worklist.json |
+| 24 | outcome-item | 6 Gold | 6 Vàng | worklist.json |
+| 25 | outcome-item | 4 Gold | 4 Vàng | worklist.json |
+| 26 | outcome-item | Ekko | Ekko | tft.json |
+| 27 | table-title | 225–299 Bling | 225–299 Hào Nhoáng | worklist.json |
+| 28 | outcome-item | Random Emblem | Ấn ngẫu nhiên | worklist.json |
+| 29 | outcome-item | 4 Cost | Tướng 4 Vàng | worklist.json |
+| 30 | outcome-item | 12 Gold | 12 Vàng | worklist.json |
+| 31 | table-title | 300–399 Bling | 300–399 Hào Nhoáng | worklist.json |
+| 32 | outcome-item | 10 Gold | 10 Vàng | worklist.json |
+| 33 | outcome-item | 1 Gold | 1 Vàng | worklist.json |
+| 34 | outcome-item | Random Completed Item | Trang Bị Hoàn Chỉnh Ngẫu Nhiên | worklist.json |
+| 35 | outcome-item | True Damage Emblem | Ấn True Damage | tft.json |
+| 36 | table-title | 400–499 Bling | 400–499 Hào Nhoáng | worklist.json |
+| 37 | outcome-item | 8 Gold | 8 Vàng | worklist.json |
+| 38 | outcome-item | Lucky Item Chest | Rương Trang Bị May Mắn | worklist.json |
+| 39 | outcome-item | Random Completed Item (incl. Emblems) | Trang Bị Hoàn Chỉnh Ngẫu Nhiên (kể cả Ấn) | worklist.json |
+| 40 | outcome-item | Spatula | Siêu Xẻng | worklist.json |
+| 41 | outcome-item | Frying Pan | Chảo Vàng | tft.json |
+| 42 | outcome-item | 15 Gold | 15 Vàng | worklist.json |
+| 43 | outcome-item | 5 Cost | Tướng 5 Vàng | worklist.json |
+| 44 | outcome-item | Artifact Item Anvil | Đe Trang Bị Tạo Tác | worklist.json |
+| 45 | table-title | 500–599 Bling | 500–599 Hào Nhoáng | worklist.json |
+| 46 | outcome-item | 55 Gold | 55 Vàng | worklist.json |
+| 47 | outcome-item | Radiant Lucky Item Chest | Rương trang bị may mắn Ánh Sáng | worklist.json |
+| 48 | outcome-item | Tacticians Crown | Vương Miện Chiến Thuật | tft.json |
+| 49 | outcome-item | Random Radiant Item | Trang bị Ánh Sáng ngẫu nhiên | worklist.json |
+| 50 | outcome-item | Completed Item Anvil | Đe Trang Bị Hoàn Chỉnh | worklist.json |
+| 51 | table-title | 600–799 Bling | 600–799 Hào Nhoáng | worklist.json |
+| 52 | outcome-item | 25 Gold | 25 Vàng | worklist.json |
+| 53 | outcome-item | 2-star 5 Cost | Tướng 5 Vàng 2 Sao | worklist.json |
+| 54 | outcome-item | Hand Of Justice | Bàn Tay Công Lý | tft.json |
+| 55 | outcome-item | Radiant Sterak's Gage | Móng Vuốt Sterak Ánh Sáng | tft.json |
+| 56 | outcome-item | 20 Gold | 20 Vàng | worklist.json |
+| 57 | outcome-item | Yasuo | Yasuo | tft.json |
+| 58 | outcome-item | Yone | Yone | tft.json |
+| 59 | outcome-item | Quicksilver | Áo Choàng Thủy Ngân | tft.json |
+| 60 | outcome-item | 30 Gold | 30 Vàng | worklist.json |
+| 61 | outcome-item | Akali (True Damage) | Akali (True Damage) | tft.json |
+| 62 | outcome-item | Radiant Infinity Edge | Vô Cực Kiếm Ánh Sáng | tft.json |
+| 63 | table-title | 800–999 Bling | 800–999 Hào Nhoáng | worklist.json |
+| 64 | outcome-item | Nunu & Willump | Nunu & Willump | tft.json |
+| 65 | outcome-item | Mittens | Găng Đấu Sĩ | tft.json |
+| 66 | outcome-item | Talisman of Ascension | Bùa Thăng Hoa | tft.json |
+| 67 | outcome-item | 50 Gold | 50 Vàng | worklist.json |
+| 68 | outcome-item | Golden Item Remover | Máy Gỡ Trang Bị Vàng | worklist.json |
+| 69 | outcome-item | Vi | Vi | tft.json |
+| 70 | outcome-item | Radiant Hand of Justice | Bàn Tay Công Lý Ánh Sáng | tft.json |
+| 71 | outcome-item | Radiant Edge of Night | Áo Choàng Bóng Tối Ánh Sáng | tft.json |
+| 72 | outcome-item | 45 Gold | 45 Vàng | worklist.json |
+| 73 | table-title | 1000+ Bling | 1000+ Hào Nhoáng | worklist.json |
+| 74 | outcome-item | 100 Gold | 100 Vàng | worklist.json |
+| 75 | outcome-item | Champion Duplicator | Máy Nhân Bản Tướng | worklist.json |
+| 76 | outcome-item | Random Tactician's Item | Trang Bị Chiến Thuật Ngẫu Nhiên | worklist.json |
+| 77 | outcome-item | 1 of 19 champions | 1 trong 19 tướng | worklist.json |
+| 78 | outcome-item | Radiant Blue Buff | Bùa Xanh Ánh Sáng | tft.json |
+| 79 | table-title | How Bling Builds Up | Cách Tích Lũy Hào Nhoáng | worklist.json |
+| 80 | column-header | When | Khi | worklist.json |
+| 81 | column-header | Bling | Hào Nhoáng | worklist.json |
+| 82 | cell | A-Side | A-Side | worklist.json |
+| 83 | cell | Win a player combat | Thắng một trận đấu với người chơi | worklist.json |
+| 84 | cell | An enemy champion dies in player combat | Một tướng địch chết trong trận đấu với người chơi | worklist.json |
+| 85 | cell | B-Side | B-Side | worklist.json |
+| 86 | cell | Lose a player combat | Thua một trận đấu với người chơi | worklist.json |
+| 87 | cell | 26, 30, 34… (+4 per loss) | 26, 30, 34… (+4 mỗi lần thua) | worklist.json |
+| 88 | cell | Lose 10 / 10 / 0% and reset the loss count | Mất 10 / 10 / 0% và đặt lại số lần thua | worklist.json |
+| 89 | page-title | Ionic Spark Rewards | Phần Thưởng Ionic Spark | worklist.json |
+| 90 | page-name | Ionic Spark Rewards | Phần Thưởng Ionic Spark | worklist.json |
+| 91 | owner-name | Ionic Spark Rewards | Phần Thưởng Ionic Spark | worklist.json |
+| 92 | page-title | Seraphine's Gifts | Quà Tặng Seraphine | worklist.json |
+| 93 | page-name | Seraphine's Gifts | Quà Tặng Seraphine | worklist.json |
+| 94 | owner-name | Seraphine's Gifts | Quà Tặng Seraphine | worklist.json |
+| 95 | table-title | Rising Star | Tân Binh | tft.json |
+| 96 | table-title | Superstar | Siêu Sao | tft.json |
+| 97 | outcome-item | Component Anvil | Đe Linh Kiện | worklist.json |
+| 98 | column-header | Stage | Giai đoạn | messages.ts |
+| 99 | column-header | Cost | Giá | messages.ts |
+| 100 | page-title | Illbeats Mixer | Máy Trộn Illbeats | worklist.json |
+| 101 | page-name | Illbeats Mixer | Máy Trộn Illbeats | worklist.json |
+| 102 | column-header | Gold | Vàng | messages.ts |
+| 103 | page-title | Collab Groups and Rewards | Nhóm Collab và Phần Thưởng | worklist.json |
+| 104 | page-name | Collab Groups and Rewards | Nhóm Collab và Phần Thưởng | worklist.json |
+| 105 | owner-name | Collab Groups and Rewards | Nhóm Collab và Phần Thưởng | worklist.json |
+| 106 | cell | Taric | Taric | tft.json |
+| 107 | cell | Dr. Mundo | Dr. Mundo | tft.json |
+| 108 | cell | Gnar | Gnar | tft.json |
+| 109 | cell | Karthus | Karthus | tft.json |
+| 110 | cell | Twisted Fate | Twisted Fate | tft.json |
+| 111 | cell | Lillia | Lillia | tft.json |
+| 112 | cell | Braum | Braum | tft.json |
+| 113 | cell | Aurora | Aurora | tft.json |
+| 114 | cell | Renata Glasc | Renata Glasc | tft.json |
+| 115 | cell | Bard | Bard | tft.json |
+| 116 | cell | Shyvana | Shyvana | tft.json |
+| 117 | cell | Gragas | Gragas | tft.json |
+| 118 | cell | Amumu | Amumu | tft.json |
+| 119 | cell | Tibbers | Tibbers | tft.json |
+| 120 | cell | Graves | Graves | tft.json |
+| 121 | cell | Malzahar | Malzahar | tft.json |
+| 122 | cell | Jhin | Jhin | tft.json |
+| 123 | cell | Qiyana | Qiyana | tft.json |
+| 124 | cell | Xayah | Xayah | tft.json |
+| 125 | cell | Evelynn | Evelynn | tft.json |
+| 126 | cell | Locke | Locke | tft.json |
+| 127 | cell | Nasus | Nasus | tft.json |
+| 128 | cell | Nunu & Willump | Nunu & Willump | tft.json |
+| 129 | cell | Syndra | Syndra | tft.json |
+| 130 | cell | Vladimir | Vladimir | tft.json |
+| 131 | cell | Jinx | Jinx | tft.json |
+| 132 | cell | Katarina | Katarina | tft.json |
+| 133 | cell | Rell | Rell | tft.json |
+| 134 | cell | Briar | Briar | tft.json |
+| 135 | cell | Mel | Mel | tft.json |
+| 136 | cell | Garen | Garen | tft.json |
+| 137 | cell | Draven | Draven | tft.json |
+| 138 | cell | Vi | Vi | tft.json |
+| 139 | cell | Zeri | Zeri | tft.json |
+| 140 | cell | Renekton | Renekton | tft.json |
+| 141 | cell | Ahri | Ahri | tft.json |
+| 142 | cell | Galio | Galio | tft.json |
+| 143 | cell | Illaoi | Illaoi | tft.json |
+| 144 | cell | K'Sante | K'Sante | tft.json |
+| 145 | cell | Varus | Varus | tft.json |
+| 146 | cell | Sett | Sett | tft.json |
+| 147 | cell | Yuumi | Yuumi | tft.json |
+| 148 | cell | Yorick | Yorick | tft.json |
+| 149 | cell | Elise | Elise | tft.json |
+| 150 | cell | Yone | Yone | tft.json |
+| 151 | cell | Vayne | Vayne | tft.json |
+| 152 | cell | Miss Fortune | Miss Fortune | tft.json |
+| 153 | cell | Ezreal | Ezreal | tft.json |
+| 154 | cell | Kennen | Kennen | tft.json |
+| 155 | cell | Lux | Lux | tft.json |
+| 156 | cell | Kayn | Kayn | tft.json |
+| 157 | cell | Zoe | Zoe | tft.json |
+| 158 | page-title | Miss Fortune Rewards | Phần Thưởng Miss Fortune | worklist.json |
+| 159 | page-name | Miss Fortune Rewards | Phần Thưởng Miss Fortune | worklist.json |
+| 160 | table-title | Miss Fortune Rewards | Phần Thưởng Miss Fortune | worklist.json |
+| 161 | cell | Thief's Gloves | Găng Đạo Tặc | tft.json |
+| 162 | outcome-item | Twisted Fate | Twisted Fate | tft.json |
+| 163 | outcome-item | Graves | Graves | tft.json |
+| 164 | outcome-item | Beach Pop Emblem | Ấn Beach Pop | tft.json |
+| 165 | outcome-item | Eternal Pact | Khế Ước Vĩnh Hằng | tft.json |
+| 166 | outcome-item | B.F. Sword | Kiếm B.F. | tft.json |
+| 167 | outcome-item | Hellfire Hatchet | Rìu Hỏa Ngục | tft.json |
+| 168 | column-header | Level | Cấp | messages.ts |
+| 169 | column-header | Emblem | Ấn | messages.ts |
+| 170 | page-title | Slightly Magic Roll | Quay Trúng Thưởng | tft.json |
+| 171 | page-name | Slightly Magic Roll | Quay Trúng Thưởng | tft.json |
+| 172 | owner-name | Slightly Magic Roll | Quay Trúng Thưởng | tft.json |
+| 173 | page-title | Missed Connections | Kết Nối Gián Đoạn | tft.json |
+| 174 | page-name | Missed Connections | Kết Nối Gián Đoạn | tft.json |
+| 175 | card-name | Elise | Elise | tft.json |
+| 176 | card-name | Zoe | Zoe | tft.json |
+| 177 | card-name | Ziggs | Ziggs | tft.json |
+| 178 | card-name | Yunara | Yunara | tft.json |
+| 179 | card-name | Varus | Varus | tft.json |
+| 180 | card-name | Taric | Taric | tft.json |
+| 181 | card-name | Sett | Sett | tft.json |
+| 182 | card-name | Olaf | Olaf | tft.json |
+| 183 | card-name | Neeko | Neeko | tft.json |
+| 184 | card-name | Lillia | Lillia | tft.json |
+| 185 | card-name | Kobuko | Kobuko | tft.json |
+| 186 | card-name | Kennen | Kennen | tft.json |
+| 187 | card-name | Kayn | Kayn | tft.json |
+| 188 | card-name | Katarina | Katarina | tft.json |
+| 189 | card-name | Gnar | Gnar | tft.json |
+| 190 | page-title | Cheat Code | Mã Gian Lận | tft.json |
+| 191 | page-name | Cheat Code | Mã Gian Lận | tft.json |
+| 192 | table-title | Cheat Code | Mã Gian Lận | tft.json |
+| 193 | column-header | Cheat Code | Mã Gian Lận | tft.json |
+| 194 | column-header | Cheat Code II | Mã Gian Lận II | tft.json |
+| 195 | column-header | Cheat Code III | Mã Gian Lận III | tft.json |
+| 196 | page-title | Stats On Stats | Bội Thu Chỉ Số | tft.json |
+| 197 | page-name | Stats On Stats | Bội Thu Chỉ Số | tft.json |
+| 198 | table-title | Stats On Stats | Bội Thu Chỉ Số | tft.json |
+| 199 | column-header | Stats | Số Liệu | messages.ts |
+| 200 | page-title | Bundle o' Shrooms | Bó Nấm | tft.json |
+| 201 | page-name | Bundle o' Shrooms | Bó Nấm | tft.json |
+| 202 | table-title | Bundle o' Shrooms | Bó Nấm | tft.json |
+| 203 | column-header | Silver | Bạc | messages.ts |
+| 204 | page-title | Reunion Show | Chương Trình Đoàn Tụ | tft.json |
+| 205 | page-name | Reunion Show | Chương Trình Đoàn Tụ | tft.json |
+| 206 | owner-name | Reunion Show | Chương Trình Đoàn Tụ | tft.json |
+| 207 | table-title | Reunion Show II | Chương Trình Đoàn Tụ II | tft.json |
+| 208 | page-title | Expedition | Cuộc Viễn Chinh | tft.json |
+| 209 | page-name | Expedition | Cuộc Viễn Chinh | tft.json |
+| 210 | owner-name | Expedition | Cuộc Viễn Chinh | tft.json |
+| 211 | outcome-item | Masterwork Upgrade | Nâng Cấp Tuyệt Phẩm | worklist.json |
+| 212 | page-title | Warpath | Đường Ra Trận | tft.json |
+| 213 | page-name | Warpath | Đường Ra Trận | tft.json |
+| 214 | owner-name | Warpath | Đường Ra Trận | tft.json |
+| 215 | page-title | Magic Roll | Xúc Xắc Ma Pháp | tft.json |
+| 216 | page-name | Magic Roll | Xúc Xắc Ma Pháp | tft.json |
+| 217 | owner-name | Magic Roll | Xúc Xắc Ma Pháp | tft.json |
+| 218 | outcome-item | Tactician's Cape | Áo Choàng Chiến Thuật | tft.json |
+| 219 | outcome-item | The Golden Egg | Rồng Đẻ Trứng Vàng | tft.json |
+| 220 | page-title | Frontline Foundation | Củng Cố Tuyến Trước | tft.json |
+| 221 | page-name | Frontline Foundation | Củng Cố Tuyến Trước | tft.json |
+| 222 | owner-stage | Frontman | Hát Chính | tft.json |
+| 223 | outcome-item | Frontman Emblem | Ấn Hát Chính | tft.json |
+| 224 | owner-stage | Bodyguard | Vệ Sĩ | tft.json |
+| 225 | outcome-item | Bodyguard Emblem | Ấn Vệ Sĩ | tft.json |
+| 226 | owner-stage | Juggernaut | Dũng Sĩ | tft.json |
+| 227 | outcome-item | Juggernaut Emblem | Ấn Dũng Sĩ | tft.json |
+| 228 | page-title | Backline Blueprint | Sơ Đồ Tuyến Sau | tft.json |
+| 229 | page-name | Backline Blueprint | Sơ Đồ Tuyến Sau | tft.json |
+| 230 | card-name | Bard | Bard | tft.json |
+| 231 | owner-stage | Swiftstriker | Tốc Kích | tft.json |
+| 232 | outcome-item | Swiftstriker Emblem | Ấn Tốc Kích | tft.json |
+| 233 | card-name | Briar | Briar | tft.json |
+| 234 | owner-stage | Slayer | Đồ Tể | tft.json |
+| 235 | outcome-item | Slayer Emblem | Ấn Đồ Tể | tft.json |
+| 236 | card-name | Evelynn | Evelynn | tft.json |
+| 237 | owner-stage | Renegade | Ngoại Đạo | tft.json |
+| 238 | outcome-item | Renegade Emblem | Ấn Ngoại Đạo | tft.json |
+| 239 | card-name | Malzahar | Malzahar | tft.json |
+| 240 | owner-stage | Prodigy | Phi Thường | tft.json |
+| 241 | outcome-item | Prodigy Emblem | Ấn Phi Thường | tft.json |
+| 242 | card-name | Senna | Senna | tft.json |
+| 243 | owner-stage | Hitmaker | Hitmaker | tft.json |
+| 244 | outcome-item | Hitmaker Emblem | Ấn Hitmaker | tft.json |
+| 245 | card-name | Syndra | Syndra | tft.json |
+| 246 | owner-stage | Choreographer | Biên Đạo | tft.json |
+| 247 | outcome-item | Choreographer Emblem | Ấn Biên Đạo | tft.json |
+| 248 | card-name | Viego | Viego | tft.json |
+| 249 | page-title | Booster Pack | Gói Tăng Cường | tft.json |
+| 250 | page-name | Booster Pack | Gói Tăng Cường | tft.json |
+| 251 | owner-name | Booster Pack | Gói Tăng Cường | tft.json |
+| 252 | table-title | Booster Pack+ | Gói Tăng Cường+ | tft.json |
+| 253 | table-title | Booster Pack++ | Gói Tăng Cường++ | tft.json |
+| 254 | page-title | High Rolling | Đặt Cược Rủi Ro | tft.json |
+| 255 | page-name | High Rolling | Đặt Cược Rủi Ro | tft.json |
+| 256 | owner-name | High Rolling | Đặt Cược Rủi Ro | tft.json |
+| 257 | page-title | The Golden Egg | Rồng Đẻ Trứng Vàng | tft.json |
+| 258 | page-name | The Golden Egg | Rồng Đẻ Trứng Vàng | tft.json |
+| 259 | owner-name | The Golden Egg | Rồng Đẻ Trứng Vàng | tft.json |
+| 260 | outcome-item | Thief's Gloves | Găng Đạo Tặc | tft.json |
+| 261 | outcome-item | Radiant Thief's Gloves | Găng Đạo Tặc Ánh Sáng | tft.json |
+| 262 | outcome-item | Infinity Force | Tam Luyện Kiếm | tft.json |
+| 263 | outcome-item | Zhonya's Paradox | Lưỡng Cực Zhonya | tft.json |
+| 264 | outcome-item | The Indomitable | Bất Khuất | tft.json |
+| 265 | outcome-item | Infinity Edge | Vô Cực Kiếm | tft.json |
+| 266 | outcome-item | Jeweled Gauntlet | Găng Bảo Thạch | tft.json |
+| 267 | outcome-item | Striker's Flail | Chùy Đoản Côn | tft.json |
+| 268 | page-title | Expected Unexpectedness | Kỳ Vọng Bất Ngờ | tft.json |
+| 269 | page-name | Expected Unexpectedness | Kỳ Vọng Bất Ngờ | tft.json |
+| 270 | owner-name | Expected Unexpectedness | Kỳ Vọng Bất Ngờ | tft.json |
+| 271 | page-title | Call To Chaos | Triệu Gọi Hỗn Mang | tft.json |
+| 272 | page-name | Call To Chaos | Triệu Gọi Hỗn Mang | tft.json |
+| 273 | owner-name | Call To Chaos | Triệu Gọi Hỗn Mang | tft.json |
+| 274 | page-title | Trait Ladder | Thứ Hạng Tộc Hệ | tft.json |
+| 275 | page-name | Trait Ladder | Thứ Hạng Tộc Hệ | tft.json |
+| 276 | owner-name | Trait Ladder | Thứ Hạng Tộc Hệ | tft.json |
+| 277 | page-title | Booster Box | Hộp Tăng Cường | tft.json |
+| 278 | page-name | Booster Box | Hộp Tăng Cường | tft.json |
+| 279 | owner-name | Booster Box | Hộp Tăng Cường | tft.json |
+| 280 | table-group | Heartsteel | Heartsteel | tft.json |
+| 281 | card-name | Heartsteel Prismatic Tour | Heartsteel Nhạc Hội Muôn Màu | tft.json |
+| 282 | outcome-item | Ezreal | Ezreal | tft.json |
+| 283 | outcome-item | Kayn | Kayn | tft.json |
+| 284 | outcome-item | Sett | Sett | tft.json |
+| 285 | card-name | Heartsteel Prismatic Tour+ | Heartsteel Nhạc Hội Muôn Màu+ | tft.json |
+| 286 | outcome-item | K'Sante | K'Sante | tft.json |
+| 287 | outcome-item | Chain Vest | Giáp Lưới | tft.json |
+| 288 | outcome-item | Needlessly Large Rod | Gậy Quá Khổ | tft.json |
+| 289 | outcome-item | Recurve Bow | Cung Gỗ | tft.json |
+| 290 | table-group | Ionic Spark | Ionic Spark | tft.json |
+| 291 | card-name | Ionic Spark Prismatic Tour | Ionic Spark Nhạc Hội Muôn Màu | tft.json |
+| 292 | outcome-item | Annie | Annie | tft.json |
+| 293 | outcome-item | Elise | Elise | tft.json |
+| 294 | outcome-item | Yunara | Yunara | tft.json |
+| 295 | card-name | Ionic Spark Prismatic Tour+ | Ionic Spark Nhạc Hội Muôn Màu+ | tft.json |
+| 296 | outcome-item | Briar | Briar | tft.json |
+| 297 | outcome-item | Lux | Lux | tft.json |
+| 298 | outcome-item | Negatron Cloak | Áo Choàng Bạc | tft.json |
+| 299 | table-group | K/DA | K/DA | tft.json |
+| 300 | card-name | K/DA Prismatic Tour | K/DA Nhạc Hội Muôn Màu | tft.json |
+| 301 | outcome-item | Gragas | Gragas | tft.json |
+| 302 | outcome-item | Lillia | Lillia | tft.json |
+| 303 | outcome-item | Neeko | Neeko | tft.json |
+| 304 | card-name | K/DA Prismatic Tour+ | K/DA Nhạc Hội Muôn Màu+ | tft.json |
+| 305 | table-group | Pentakill | Pentakill | tft.json |
+| 306 | card-name | Pentakill Prismatic Tour | Pentakill Nhạc Hội Muôn Màu | tft.json |
+| 307 | outcome-item | Gnar | Gnar | tft.json |
+| 308 | outcome-item | Karthus | Karthus | tft.json |
+| 309 | outcome-item | Olaf | Olaf | tft.json |
+| 310 | card-name | Pentakill Prismatic Tour+ | Pentakill Nhạc Hội Muôn Màu+ | tft.json |
+| 311 | outcome-item | Viego | Viego | tft.json |
+| 312 | table-group | True Damage | True Damage | tft.json |
+| 313 | card-name | True Damage Prismatic Tour | True Damage Nhạc Hội Muôn Màu | tft.json |
+| 314 | outcome-item | Kennen | Kennen | tft.json |
+| 315 | outcome-item | Sparring Gloves | Găng Đấu Tập | tft.json |
+| 316 | page-title | Unearthed Treasure | Kho Báu Được Khai Quật | tft.json |
+| 317 | page-name | Unearthed Treasure | Kho Báu Được Khai Quật | tft.json |
+| 318 | owner-name | Unearthed Treasure | Kho Báu Được Khai Quật | tft.json |
+| 319 | outcome-item | Taric | Taric | tft.json |
+| 320 | outcome-item | Zoe | Zoe | tft.json |
+| 321 | outcome-item | Ashe | Ashe | tft.json |
+| 322 | outcome-item | Renekton | Renekton | tft.json |
+| 323 | outcome-item | Syndra | Syndra | tft.json |
+| 324 | table-title | Unearthed Treasure | Kho Báu Được Khai Quật | tft.json |
+| 325 | cell | Stage 2 | Giai Đoạn 2 | worklist.json |
+| 326 | cell | Stage 3 | Giai Đoạn 3 | worklist.json |
+| 327 | cell | Stage 4 | Giai Đoạn 4 | worklist.json |
+| 328 | cell | Stage 5 | Giai Đoạn 5 | worklist.json |
+| 329 | page-name | Gold Subscription | Đăng Ký Vàng | worklist.json |
+| 330 | column-header | Stage 2 | Giai Đoạn 2 | worklist.json |
+| 331 | column-header | Stage 3 | Giai Đoạn 3 | worklist.json |
+| 332 | column-header | Stage 4 | Giai Đoạn 4 | worklist.json |
+| 333 | column-header | Stage 5 | Giai Đoạn 5 | worklist.json |
+| 334 | column-header | Stage 6 | Giai Đoạn 6 | worklist.json |
+| 335 | column-header | Stage 7 | Giai Đoạn 7 | worklist.json |
+| 336 | cell | Completed Item Anvil | Đe Trang Bị Hoàn Chỉnh | worklist.json |
+| 337 | column-header | Encounter | Cuộc Gặp | worklist.json |
+| 338 | cell | Cheaper Levels | Lên Cấp Rẻ Hơn | worklist.json |
+| 339 | cell | Crafted Crafting | Khéo Tay Hay Làm | tft.json |
+| 340 | cell | Item Forge | Lò Rèn Trang Bị | worklist.json |
+| 341 | cell | Reroll Subscription | Gói Roll Miễn Phí | worklist.json |
+| 342 | cell | Emblem Ensemble | Bộ Ấn | worklist.json |
+| 343 | cell | Superstar | Siêu Sao | tft.json |
+| 344 | column-header | Odds | Tỉ Lệ | worklist.json |
+| 345 | column-header | Components | Thành phần | messages.ts |
+| 346 | cell | Arcanist Crown | Vương Miện Pháp Sư | tft.json |
+| 347 | cell | Arcanist Circlet | Vòng Tròn Pháp Sư | tft.json |
+| 348 | cell | Management Track | Tiến Trình Quản Lý | tft.json |
+| 349 | cell | Band of Thieves II | Băng Trộm II | tft.json |
+| 350 | cell | Build A Bud | Tự Lập Đội | tft.json |
+| 351 | cell | Weight The Worth | Xứng Đáng Chờ Đợi | tft.json |
+| 352 | cell | Celestial Blessing III | Phước Lành Vũ Trụ III | tft.json |
+| 353 | cell | Choreographer Crown | Vương Miện Biên Đạo | tft.json |
+| 354 | cell | Choreographer Circlet | Vòng Tròn Biên Đạo | tft.json |
+| 355 | cell | Cloning | Nhân Bản | tft.json |
+| 356 | cell | Pandora's Bench | Hàng Chờ Pandora | tft.json |
+| 357 | cell | Deadlier Blades | Kiếm Tử Thần | tft.json |
+| 358 | cell | Deadlier Caps | Mũ Tử Thần | tft.json |
+| 359 | cell | Rock Crown | Vương Miện Rock | tft.json |
+| 360 | cell | Rock Circlet | Vòng Tròn Rock | tft.json |
+| 361 | cell | Flexible | Linh Hoạt | tft.json |
+| 362 | cell | Forged In Strength | Tôi Luyện Sức Mạnh | tft.json |
+| 363 | cell | Heartsteel Crown | Vương Miện Heartsteel | tft.json |
+| 364 | cell | Heartsteel Circlet | Vòng Tròn Heartsteel | tft.json |
+| 365 | cell | Heartsteel Prismatic Tour | Heartsteel Nhạc Hội Muôn Màu | tft.json |
+| 366 | cell | Hedge Fund | Quỹ Phòng Hộ | tft.json |
+| 367 | cell | Hitmaker Crown | Vương Miện Hitmaker | tft.json |
+| 368 | cell | Hitmaker Circlet | Vòng Tròn Hitmaker | tft.json |
+| 369 | cell | Illbeats Crown | Vương Miện Illbeats | tft.json |
+| 370 | cell | Illbeats Circlet | Vòng Tròn Illbeats | tft.json |
+| 371 | cell | Ionic Spark Crown | Vương Miện Ionic Spark | tft.json |
+| 372 | cell | Ionic Spark Circlet | Vòng Tròn Ionic Spark | tft.json |
+| 373 | cell | Ionic Spark Prismatic Tour | Ionic Spark Nhạc Hội Muôn Màu | tft.json |
+| 374 | cell | Jazz Crown | Vương Miện Jazz | tft.json |
+| 375 | cell | Jazz Circlet | Vòng Tròn Jazz | tft.json |
+| 376 | cell | Jeweled Lotus II | Khảm Bảo Thạch II | tft.json |
+| 377 | cell | Jeweled Lotus | Khảm Bảo Thạch | tft.json |
+| 378 | cell | Level Up! | Thăng Cấp! | tft.json |
+| 379 | cell | Late Game Specialist | Hướng Đến Hồi Kết | tft.json |
+| 380 | cell | Lucky Gloves | Đo Ni Đóng Giày | tft.json |
+| 381 | cell | Slayer Crown | Vương Miện Đồ Tể | tft.json |
+| 382 | cell | Slayer Circlet | Vòng Tròn Đồ Tể | tft.json |
+| 383 | cell | Nesting Anvils | Gói Trang Bị Bất Ngờ | tft.json |
+| 384 | cell | Beach Pop Crown | Vương Miện Beach Pop | tft.json |
+| 385 | cell | Beach Pop Circlet | Vòng Tròn Beach Pop | tft.json |
+| 386 | cell | One Buff Two Buff | Một Bùa, Hai Bùa | tft.json |
+| 387 | cell | Max Build | Đội Hình Tối Ưu | tft.json |
+| 388 | cell | Supercombobulator | Bất Ngờ Siêu Cấp | tft.json |
+| 389 | cell | Pandora's Items III | Trang Bị Pandora III | tft.json |
+| 390 | cell | Pentakill Crown | Vương Miện Pentakill | tft.json |
+| 391 | cell | Pentakill Circlet | Vòng Tròn Pentakill | tft.json |
+| 392 | cell | Pentakill Prismatic Tour | Pentakill Nhạc Hội Muôn Màu | tft.json |
+| 393 | cell | Prismatic Destiny | Vận Mệnh Kim Cương | tft.json |
+| 394 | cell | Renegade Crown | Vương Miện Ngoại Đạo | tft.json |
+| 395 | cell | Renegade Circlet | Vòng Tròn Ngoại Đạo | tft.json |
+| 396 | cell | Shopping Spree | Tín Đồ Mua Sắm | tft.json |
+| 397 | cell | Sweet Treats | Món Quà Ngọt Ngào | tft.json |
+| 398 | cell | Swiftstriker Crown | Vương Miện Tốc Kích | tft.json |
+| 399 | cell | Swiftstriker Circlet | Vòng Tròn Tốc Kích | tft.json |
+| 400 | cell | Tactician's Kitchen | Linh Thú Vào Bếp | tft.json |
+| 401 | cell | Royalties | Tiền Bản Quyền | tft.json |
+| 402 | cell | The Trait Tree | Cây Tộc/Hệ | tft.json |
+| 403 | cell | U.R.F | U.R.F | tft.json |
+| 404 | cell | Trait Ladder | Thứ Hạng Tộc Hệ | tft.json |
+| 405 | cell | True Damage Crown | Vương Miện True Damage | tft.json |
+| 406 | cell | True Damage Circlet | Vòng Tròn True Damage | tft.json |
+| 407 | cell | Classical Crown | Vương Miện Cổ Điển | tft.json |
+| 408 | cell | Classical Circlet | Vòng Tròn Cổ Điển | tft.json |
+| 409 | cell | Worth the Wait II | Chờ Đợi Xứng Đáng II | tft.json |
+| 410 | cell | Bonus Gifts | Quà Tặng Thêm | tft.json |
+| 411 | cell | Plot Armor | Hào Quang Nhân Vật Chính | tft.json |
+| 412 | cell | Celestial Blessing II | Phước Lành Vũ Trụ II | tft.json |
+| 413 | cell | Clear Mind | Thông Thoáng | tft.json |
+| 414 | cell | Cluttered Mind | Bừa Bộn | tft.json |
+| 415 | cell | Cooking Pot | Nồi Nấu Ăn | tft.json |
+| 416 | cell | Cry Me A River | Giọt Lệ Bi Ai | tft.json |
+| 417 | cell | Double Trouble | Cặp Đôi Hoàn Cảnh | tft.json |
+| 418 | cell | Electrocharge II | Tụ Điện II | tft.json |
+| 419 | cell | Electrocharge | Tụ Điện | tft.json |
+| 420 | cell | Epoch | Kỷ Nguyên | tft.json |
+| 421 | cell | Gold Destiny | Vận Mệnh Vàng | tft.json |
+| 422 | cell | Heart of Steel | Trái Tim Sắt Đá | tft.json |
+| 423 | cell | Heroic Grab Bag | Túi Đồ Siêu Hùng | tft.json |
+| 424 | cell | Hustler | Sống Vội | tft.json |
+| 425 | cell | NO SCOUT NO PIVOT | NHẮM MẮT CHƠI BỪA | tft.json |
+| 426 | cell | Pandora's Items II | Trang Bị Pandora II | tft.json |
+| 427 | cell | Piñata | Piñata | tft.json |
+| 428 | cell | Dummify | Hình Nhân Hóa | tft.json |
+| 429 | cell | Portable Forge | Lò Rèn Thần Thoại | tft.json |
+| 430 | cell | Promised Protection | Thệ Ước Bảo Hộ | tft.json |
+| 431 | cell | Seraphim's Staff | Trượng Đại Thiên Sứ | tft.json |
+| 432 | cell | Slammin' | Hạ Đo Ván | tft.json |
+| 433 | cell | Solo Plate | Khiên Đơn Đấu | tft.json |
+| 434 | cell | Spirit Of Redemption | Linh Hồn Chuộc Tội | tft.json |
+| 435 | cell | Spreading Roots | Cắm Rễ Phân Tán | tft.json |
+| 436 | cell | Trade Sector | Khu Giao Dịch | tft.json |
+| 437 | cell | Commerce Core | Trung Tâm Thương Mại | tft.json |
+| 438 | cell | Worth the Wait | Chờ Đợi Xứng Đáng | tft.json |
+| 439 | cell | Band of Thieves | Băng Trộm | tft.json |
+| 440 | cell | Branching Out | Phân Nhánh | tft.json |
+| 441 | cell | Celestial Blessing | Thiên Giới Ban Phước | tft.json |
+| 442 | cell | Expedition | Cuộc Viễn Chinh | tft.json |
+| 443 | cell | Good For Something | Được Cái Này Mất Cái Kia | tft.json |
+| 444 | cell | Latent Forge | Lò Rèn Tiềm Ẩn | tft.json |
+| 445 | cell | Pandora's Items | Trang Bị Pandora | tft.json |
+| 446 | cell | Silver Destiny | Vận Mệnh Bạc | tft.json |
+| 447 | cell | Twin Guardians | Song Vệ | tft.json |
+| 448 | cell | Hold the Line | Giữ Vững Hàng Ngũ | tft.json |
+| 449 | card-name | Gold income | Thu nhập vàng | messages.ts |
+| 450 | category-heading | Traits | Tộc hệ | messages.ts |
+| 451 | category-heading | Champions | Tướng | messages.ts |
+| 452 | category-heading | Augments | Nâng cấp | messages.ts |
+| 453 | category-heading | Items | Trang bị | messages.ts |
+| 454 | category-heading | Encounters | Gặp gỡ | worklist.json |
+| 455 | category-heading | System | Hệ thống | messages.ts |
+| 456 | table-group | How Bling Builds Up | Cách Tích Lũy Hào Nhoáng | worklist.json |
 
 ## economy (229)
 
