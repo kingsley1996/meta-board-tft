@@ -320,14 +320,14 @@
       "title": "True Damage Rewards",
       "name": "True Damage Rewards",
       "category": "Traits",
-      "icon": null,
+      "icon": "/tft/set19/traits/da_truedamage19.svg",
       "splash": null,
       "sourceUrl": "https://tftips.app/en/tables/true-damage-cashouts",
       "owners": [
         {
           "kind": "trait",
           "name": "True Damage Rewards",
-          "icon": null,
+          "icon": "/tft/set19/traits/da_truedamage19.svg",
           "description": null,
           "stages": [],
           "tables": [
