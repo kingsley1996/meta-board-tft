@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T04:51:30.333Z",
+  "generatedAt": "2026-12-18T07:04:18.474Z",
   "set": 19,
   "patch": "19.2",
   "sources": [
@@ -226,8 +226,8 @@
       "playstyle": "Fast 8 · Graves carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 5.1,
-        "games": 4091,
+        "avg": 5.14,
+        "games": 4430,
         "level": 8
       },
       "statsSource": "MetaTFT",
@@ -442,23 +442,9 @@
           "stars": null
         },
         {
-          "name": "Lucian",
-          "row": 3,
-          "col": 6,
-          "items": [],
-          "stars": null
-        },
-        {
           "name": "Galio",
           "row": 0,
           "col": 4,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Yone",
-          "row": 3,
-          "col": 3,
           "items": [],
           "stars": null
         },
@@ -468,30 +454,17 @@
           "col": 2,
           "items": [
             "Warmog's Armor",
-            "Bramble Vest",
-            "Dragon's Claw"
+            "Protector's Vow",
+            "Gargoyle Stoneplate"
           ],
           "stars": null
         },
         {
-          "name": "Xayah",
-          "row": 3,
-          "col": 0,
-          "items": [
-            "Last Whisper",
-            "Spear of Shojin",
-            "Infinity Edge"
-          ],
-          "stars": null
-        },
-        {
-          "name": "Yuumi",
+          "name": "Lucian",
           "row": 3,
           "col": 1,
           "items": [
-            "Morellonomicon",
-            "Spear of Shojin",
-            "Void Staff"
+            "Last Whisper"
           ],
           "stars": null
         },
@@ -503,10 +476,39 @@
           "stars": null
         },
         {
+          "name": "Xayah",
+          "row": 3,
+          "col": 0,
+          "items": [
+            "Blue Buff",
+            "Infinity Edge",
+            "Striker's Flail"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Yone",
+          "row": 3,
+          "col": 6,
+          "items": [],
+          "stars": null
+        },
+        {
           "name": "Smeech",
           "row": 3,
-          "col": 2,
+          "col": 5,
           "items": [],
+          "stars": null
+        },
+        {
+          "name": "Yuumi",
+          "row": 3,
+          "col": 3,
+          "items": [
+            "Morellonomicon",
+            "Spear of Shojin",
+            "Void Staff"
+          ],
           "stars": null
         }
       ],
@@ -518,9 +520,9 @@
       ],
       "carry": "Xayah",
       "items": [
-        "Last Whisper",
-        "Spear of Shojin",
-        "Infinity Edge"
+        "Blue Buff",
+        "Infinity Edge",
+        "Striker's Flail"
       ],
       "augments": [
         "All That Shimmers",
@@ -923,12 +925,12 @@
       "situational": false,
       "style": "Reroll",
       "difficulty": 1,
-      "trend": null,
+      "trend": "down",
       "playstyle": "Reroll · Kayn carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 5.7,
-        "games": 1142,
+        "avg": 5.84,
+        "games": 1438,
         "level": 8
       },
       "statsSource": "MetaTFT",
@@ -1261,12 +1263,12 @@
       "situational": false,
       "style": "Reroll",
       "difficulty": 1,
-      "trend": null,
+      "trend": "up",
       "playstyle": "Reroll · Bard carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 4.78,
-        "games": 12532,
+        "avg": 4.71,
+        "games": 16152,
         "level": 7
       },
       "statsSource": "MetaTFT",
@@ -1415,7 +1417,7 @@
       "overlay": {
         "slug": "bard-swiftstriker",
         "jaccard": 1,
-        "tier": "C"
+        "tier": "B"
       },
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
     }

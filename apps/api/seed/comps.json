@@ -8,12 +8,12 @@
     "rescued": false,
     "style": "Reroll",
     "difficulty": 1,
-    "trend": null,
+    "trend": "down",
     "playstyle": "Reroll · Jax carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.12,
-      "games": 114034,
+      "avg": 4.15,
+      "games": 139959,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -159,6 +159,11 @@
         ]
       },
       {
+        "name": "Tibbers",
+        "stars": null,
+        "items": []
+      },
+      {
         "name": "Dr. Mundo",
         "stars": null,
         "items": []
@@ -178,8 +183,8 @@
     "playstyle": "Fast 8 · Aurora carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.44,
-      "games": 80489,
+      "avg": 4.48,
+      "games": 82769,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -272,8 +277,7 @@
       "Taric",
       "Zoe",
       "Annie",
-      "Renekton",
-      "Swain"
+      "Renekton"
     ],
     "carry": "Aurora",
     "items": [
@@ -356,12 +360,12 @@
     "rescued": false,
     "style": "Reroll",
     "difficulty": 2,
-    "trend": "up",
+    "trend": null,
     "playstyle": "Reroll · Qiyana carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.18,
-      "games": 71372,
+      "avg": 4.16,
+      "games": 93361,
       "level": 7
     },
     "statsSource": "MetaTFT",
@@ -529,8 +533,8 @@
     "playstyle": "Fast 8 · Graves carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.34,
-      "games": 127170,
+      "avg": 4.33,
+      "games": 145304,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -713,12 +717,12 @@
     "rescued": false,
     "style": "Fast 8",
     "difficulty": 1,
-    "trend": "down",
+    "trend": null,
     "playstyle": "Fast 8 · Kayle carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.29,
-      "games": 114405,
+      "avg": 4.28,
+      "games": 122016,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -895,12 +899,12 @@
     "rescued": false,
     "style": "Fast 8",
     "difficulty": 2,
-    "trend": null,
+    "trend": "up",
     "playstyle": "Fast 8 · Jhin carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.39,
-      "games": 135190,
+      "avg": 4.36,
+      "games": 148054,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -1059,8 +1063,8 @@
     "playstyle": "Fast 9 · Zeri carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.88,
-      "games": 88859,
+      "avg": 4.96,
+      "games": 99620,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -1241,8 +1245,8 @@
     "playstyle": "Reroll · Ziggs carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.58,
-      "games": 53812,
+      "avg": 4.67,
+      "games": 57568,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -1395,8 +1399,8 @@
     "playstyle": "Fast 8 · Jinx carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.52,
-      "games": 61099,
+      "avg": 4.44,
+      "games": 77333,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -1558,15 +1562,15 @@
     "rescued": false,
     "style": "Fast 8",
     "difficulty": 1,
-    "trend": null,
+    "trend": "down",
     "playstyle": "Fast 8 · Akali (K/DA) carry",
     "playstyleVi": null,
     "stats": {
-      "avg": null,
-      "games": 0,
-      "level": null
+      "avg": 5.57,
+      "games": 5201,
+      "level": 8
     },
-    "statsSource": null,
+    "statsSource": "MetaTFT",
     "units": [
       {
         "name": "Lillia",
@@ -1738,12 +1742,12 @@
     "rescued": false,
     "style": "Fast 8",
     "difficulty": 1,
-    "trend": null,
+    "trend": "down",
     "playstyle": "Fast 8 · Ahri carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.48,
-      "games": 101153,
+      "avg": 4.49,
+      "games": 103033,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -1910,8 +1914,8 @@
     "playstyle": "Reroll · Malzahar carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.48,
-      "games": 25920,
+      "avg": 4.43,
+      "games": 33575,
       "level": 7
     },
     "statsSource": "MetaTFT",
@@ -2068,10 +2072,178 @@
     ]
   },
   {
+    "slug": "collab-sona",
+    "title": "Collab Sona",
+    "titleVi": null,
+    "tier": "A",
+    "situational": true,
+    "rescued": false,
+    "style": "Fast 9",
+    "difficulty": 3,
+    "trend": null,
+    "playstyle": "Fast 9 · Sona carry",
+    "playstyleVi": null,
+    "stats": {
+      "avg": null,
+      "games": 0,
+      "level": null
+    },
+    "statsSource": null,
+    "units": [
+      {
+        "name": "Galio",
+        "row": 0,
+        "col": 2,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "K'Sante",
+        "row": 0,
+        "col": 0,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Swain",
+        "row": 0,
+        "col": 5,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Garen",
+        "row": 0,
+        "col": 1,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Mel",
+        "row": 3,
+        "col": 4,
+        "items": [
+          "Blighting Jewel",
+          "Void Staff",
+          "Blue Buff"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Leona",
+        "row": 0,
+        "col": 6,
+        "items": [
+          "Warmog's Armor",
+          "Crownguard",
+          "Steadfast Heart"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Dr. Mundo",
+        "row": 0,
+        "col": 3,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Smeech",
+        "row": 0,
+        "col": 4,
+        "items": [
+          "Thief's Gloves"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Rakan",
+        "row": 2,
+        "col": 1,
+        "items": [
+          "Morellonomicon",
+          "Void Staff",
+          "Protector's Vow"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Sona",
+        "row": 3,
+        "col": 6,
+        "items": [
+          "Adaptive Helm",
+          "Blue Buff",
+          "Archangel's Staff"
+        ],
+        "stars": null
+      }
+    ],
+    "early": [
+      "Kobuko",
+      "Ziggs",
+      "Zoe",
+      "Renekton",
+      "Taric",
+      "Annie"
+    ],
+    "carry": "Sona",
+    "items": [
+      "Adaptive Helm",
+      "Blue Buff",
+      "Archangel's Staff"
+    ],
+    "augments": [
+      "Max Build",
+      "One Buff Two Buff",
+      "Level Up!",
+      "Late Game Specialist",
+      "Upward Mobility",
+      "Late Game Scaling",
+      "Knowledge Download II",
+      "Pyramid Scheme"
+    ],
+    "augmentTypes": [
+      "ITEMS",
+      "ECON",
+      "COMBAT"
+    ],
+    "alt": [],
+    "tips": "Play on heavy resource encounters like Scuttle Party or Prismatic Party. K/DA Sona to unlock Smeech then convert to Heartsteel Sona. Manager spots are flexible. Use Heartsteel and R&B for easy Smeech unlocks on 10.",
+    "tipsVi": null,
+    "stages": [
+      {
+        "stage": "Stage 2",
+        "text": "Open early Collab and play for a win streak. You will need lots of HP to try and get to 10. You can field even more than 4 Collab but make sure you win."
+      },
+      {
+        "stage": "Stage 3",
+        "text": "Continue win streaking and printing Collab. You can also go up to 5 Collab for even more resource generation as long as you have a strong board."
+      },
+      {
+        "stage": "Stage 4",
+        "text": "Begin to sac rounds and prepare for a fast 9. You likely will need to roll some on 9 first to stabilze before going to 10."
+      }
+    ],
+    "cover": null,
+    "levelNine": [
+      {
+        "name": "Nidalee",
+        "stars": null,
+        "items": []
+      },
+      {
+        "name": "Ahri",
+        "stars": null,
+        "items": []
+      }
+    ]
+  },
+  {
     "slug": "lulu-ashe-reroll",
     "title": "Lulu Ashe Reroll",
     "titleVi": null,
-    "tier": "S",
+    "tier": "A",
     "situational": false,
     "rescued": false,
     "style": "Reroll",
@@ -2081,7 +2253,7 @@
     "playstyleVi": null,
     "stats": {
       "avg": 4.2,
-      "games": 54634,
+      "games": 70516,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -2230,336 +2402,6 @@
     ]
   },
   {
-    "slug": "collab-sona",
-    "title": "Collab Sona",
-    "titleVi": null,
-    "tier": "A",
-    "situational": true,
-    "rescued": false,
-    "style": "Fast 9",
-    "difficulty": 3,
-    "trend": null,
-    "playstyle": "Fast 9 · Sona carry",
-    "playstyleVi": null,
-    "stats": {
-      "avg": null,
-      "games": 0,
-      "level": null
-    },
-    "statsSource": null,
-    "units": [
-      {
-        "name": "Galio",
-        "row": 0,
-        "col": 2,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "K'Sante",
-        "row": 0,
-        "col": 0,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Swain",
-        "row": 0,
-        "col": 5,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Garen",
-        "row": 0,
-        "col": 1,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Mel",
-        "row": 3,
-        "col": 4,
-        "items": [
-          "Blighting Jewel",
-          "Void Staff",
-          "Blue Buff"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Leona",
-        "row": 0,
-        "col": 6,
-        "items": [
-          "Warmog's Armor",
-          "Crownguard",
-          "Steadfast Heart"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Dr. Mundo",
-        "row": 0,
-        "col": 3,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Smeech",
-        "row": 0,
-        "col": 4,
-        "items": [
-          "Thief's Gloves"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Rakan",
-        "row": 2,
-        "col": 1,
-        "items": [
-          "Morellonomicon",
-          "Void Staff",
-          "Protector's Vow"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Sona",
-        "row": 3,
-        "col": 6,
-        "items": [
-          "Adaptive Helm",
-          "Blue Buff",
-          "Archangel's Staff"
-        ],
-        "stars": null
-      }
-    ],
-    "early": [
-      "Kobuko",
-      "Ziggs",
-      "Zoe",
-      "Renekton",
-      "Taric",
-      "Swain"
-    ],
-    "carry": "Sona",
-    "items": [
-      "Adaptive Helm",
-      "Blue Buff",
-      "Archangel's Staff"
-    ],
-    "augments": [
-      "Max Build",
-      "One Buff Two Buff",
-      "Level Up!",
-      "Late Game Specialist",
-      "Upward Mobility",
-      "Late Game Scaling",
-      "Knowledge Download II",
-      "Pyramid Scheme"
-    ],
-    "augmentTypes": [
-      "ITEMS",
-      "ECON",
-      "COMBAT"
-    ],
-    "alt": [],
-    "tips": "Play on heavy resource encounters like Scuttle Party or Prismatic Party. K/DA Sona to unlock Smeech then convert to Heartsteel Sona. Manager spots are flexible. Use Heartsteel and R&B for easy Smeech unlocks on 10.",
-    "tipsVi": null,
-    "stages": [
-      {
-        "stage": "Stage 2",
-        "text": "Open early Collab and play for a win streak. You will need lots of HP to try and get to 10. You can field even more than 4 Collab but make sure you win."
-      },
-      {
-        "stage": "Stage 3",
-        "text": "Continue win streaking and printing Collab. You can also go up to 5 Collab for even more resource generation as long as you have a strong board."
-      },
-      {
-        "stage": "Stage 4",
-        "text": "Begin to sac rounds and prepare for a fast 9. You likely will need to roll some on 9 first to stabilze before going to 10."
-      }
-    ],
-    "cover": null,
-    "levelNine": [
-      {
-        "name": "Nidalee",
-        "stars": null,
-        "items": []
-      },
-      {
-        "name": "Ahri",
-        "stars": null,
-        "items": []
-      }
-    ]
-  },
-  {
-    "slug": "pentakill-mordekaiser-nidalee",
-    "title": "Pentakill Mordekaiser Nidalee",
-    "titleVi": null,
-    "tier": "A",
-    "situational": false,
-    "rescued": false,
-    "style": "Fast 8",
-    "difficulty": 3,
-    "trend": null,
-    "playstyle": "Fast 8 · Mordekaiser carry",
-    "playstyleVi": null,
-    "stats": {
-      "avg": null,
-      "games": 0,
-      "level": null
-    },
-    "statsSource": null,
-    "units": [
-      {
-        "name": "Olaf",
-        "row": 0,
-        "col": 6,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Garen",
-        "row": 0,
-        "col": 2,
-        "items": [
-          "Crownguard",
-          "Sterak's Gage",
-          "Protector's Vow"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Mordekaiser",
-        "row": 2,
-        "col": 0,
-        "items": [
-          "Edge of Night",
-          "Guinsoo's Rageblade",
-          "Bloodthirster"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Nidalee",
-        "row": 3,
-        "col": 0,
-        "items": [
-          "Morellonomicon",
-          "Void Staff",
-          "Jeweled Gauntlet"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Yorick",
-        "row": 0,
-        "col": 3,
-        "items": [
-          "Gargoyle Stoneplate",
-          "Warmog's Armor",
-          "Spirit Visage"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Karthus",
-        "row": 3,
-        "col": 3,
-        "items": [],
-        "stars": null
-      },
-      {
-        "name": "Viego",
-        "row": 0,
-        "col": 4,
-        "items": [
-          "Thief's Gloves"
-        ],
-        "stars": null
-      },
-      {
-        "name": "Mel",
-        "row": 3,
-        "col": 6,
-        "items": [
-          "Blighting Jewel",
-          "Void Staff",
-          "Blue Buff"
-        ],
-        "stars": null
-      }
-    ],
-    "early": [
-      "Olaf",
-      "Gnar",
-      "Annie",
-      "Karthus",
-      "Viego",
-      "Kayn"
-    ],
-    "carry": "Mordekaiser",
-    "items": [
-      "Edge of Night",
-      "Guinsoo's Rageblade",
-      "Bloodthirster"
-    ],
-    "augments": [
-      "Speedy Double Kill",
-      "Cluttered Mind",
-      "Bodyguard Training",
-      "Comeback Story",
-      "Baron's Lair",
-      "Choreographer Crown",
-      "Calculated Loss"
-    ],
-    "augmentTypes": [
-      "ITEMS",
-      "ECON",
-      "COMBAT"
-    ],
-    "alt": [],
-    "tips": "Shield tank items = Garen Maintank, Pure tank items = Yorick Tank. Hard prio rageblade +eon +healing as your morde build, best played from highroll to unlock rakan.",
-    "tipsVi": null,
-    "stages": [
-      {
-        "stage": "Stage 2",
-        "text": "Open with upgraded Pentakill and slam items on for Morde. Gnar  can hold rageblade and viego can hold melee items. Without rageblade opener you will be weak so consider losestreak without it."
-      },
-      {
-        "stage": "Stage 3",
-        "text": "Make sure you hold every copy up to 2star for the pentakill units, we need 9 star levels for Morde."
-      },
-      {
-        "stage": "Stage 4",
-        "text": "Level to 8 and roll for Mordekaiser unlock and 4 cost frontliners. Once stable, go 9 for 5 costs / Choreographers."
-      }
-    ],
-    "cover": null,
-    "levelNine": [
-      {
-        "name": "Rakan",
-        "stars": null,
-        "items": []
-      },
-      {
-        "name": "Yone",
-        "stars": null,
-        "items": []
-      },
-      {
-        "name": "Rell",
-        "stars": null,
-        "items": []
-      }
-    ]
-  },
-  {
     "slug": "trickshot-k-da-draven-kai-sa-reroll",
     "title": "Trickshot K/DA Draven Kai'Sa Reroll",
     "titleVi": null,
@@ -2572,8 +2414,8 @@
     "playstyle": "Reroll · Draven carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.3,
-      "games": 48799,
+      "avg": 4.31,
+      "games": 76725,
       "level": 7
     },
     "statsSource": "MetaTFT",
@@ -2656,8 +2498,8 @@
     ],
     "early": [
       "Gnar",
-      "Taric",
       "Olaf",
+      "Taric",
       "Draven",
       "Illaoi",
       "Sett"
@@ -2688,7 +2530,8 @@
         "stars": null,
         "items": [
           "Titanic Hydra",
-          "Gambler's Blade"
+          "Gambler's Blade",
+          "IllBeats Emblem"
         ]
       }
     ],
@@ -2745,8 +2588,8 @@
     "playstyle": "Fast 8 · Graves carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.53,
-      "games": 21510,
+      "avg": 4.49,
+      "games": 25273,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -2843,8 +2686,7 @@
       "Taric",
       "Zoe",
       "Annie",
-      "Renekton",
-      "Swain"
+      "Renekton"
     ],
     "carry": "Graves",
     "items": [
@@ -2930,12 +2772,12 @@
     "rescued": false,
     "style": "Reroll",
     "difficulty": 1,
-    "trend": null,
+    "trend": "down",
     "playstyle": "Reroll · Elise carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.54,
-      "games": 1802,
+      "avg": 4.49,
+      "games": 2309,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -3083,8 +2925,8 @@
     "playstyle": "Reroll · Lillia carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.74,
-      "games": 37156,
+      "avg": 4.85,
+      "games": 34911,
       "level": 7
     },
     "statsSource": "MetaTFT",
@@ -3244,8 +3086,8 @@
     "playstyle": "Fast 9 · Xayah carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.51,
-      "games": 39021,
+      "avg": 4.46,
+      "games": 50837,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -3288,8 +3130,8 @@
         "col": 6,
         "items": [
           "Last Whisper",
-          "Spear of Shojin",
-          "Infinity Edge"
+          "Infinity Edge",
+          "Blue Buff"
         ],
         "stars": null
       },
@@ -3340,8 +3182,8 @@
     "carry": "Xayah",
     "items": [
       "Last Whisper",
-      "Spear of Shojin",
-      "Infinity Edge"
+      "Infinity Edge",
+      "Blue Buff"
     ],
     "augments": [
       "All That Shimmers",
@@ -3377,17 +3219,17 @@
     "cover": null,
     "levelNine": [
       {
-        "name": "Rell",
-        "stars": null,
-        "items": []
-      },
-      {
         "name": "Malzahar",
         "stars": null,
         "items": []
       },
       {
         "name": "Alistar",
+        "stars": null,
+        "items": []
+      },
+      {
+        "name": "Rell",
         "stars": null,
         "items": []
       }
@@ -3406,8 +3248,8 @@
     "playstyle": "Fast 8 · Yone carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 5,
-      "games": 36854,
+      "avg": 4.98,
+      "games": 60365,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -3584,8 +3426,8 @@
     "playstyle": "Fast 8 · Yone carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 5,
-      "games": 36854,
+      "avg": 4.98,
+      "games": 60365,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -3755,8 +3597,8 @@
     "playstyle": "Fast 8 · Gwen carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.47,
-      "games": 62848,
+      "avg": 4.45,
+      "games": 86687,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -3914,15 +3756,15 @@
     "rescued": false,
     "style": "Fast 8",
     "difficulty": 1,
-    "trend": "down",
+    "trend": null,
     "playstyle": "Fast 8 · Kayle carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.54,
-      "games": 31916,
-      "level": 9
+      "avg": null,
+      "games": 0,
+      "level": null
     },
-    "statsSource": "MetaTFT",
+    "statsSource": null,
     "units": [
       {
         "name": "Infernal Idol",
@@ -4080,6 +3922,168 @@
     ]
   },
   {
+    "slug": "pentakill-mordekaiser-nidalee",
+    "title": "Pentakill Mordekaiser Nidalee",
+    "titleVi": null,
+    "tier": "B",
+    "situational": false,
+    "rescued": false,
+    "style": "Fast 8",
+    "difficulty": 3,
+    "trend": "down",
+    "playstyle": "Fast 8 · Mordekaiser carry",
+    "playstyleVi": null,
+    "stats": {
+      "avg": 4.4,
+      "games": 52848,
+      "level": 9
+    },
+    "statsSource": "MetaTFT",
+    "units": [
+      {
+        "name": "Olaf",
+        "row": 0,
+        "col": 6,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Garen",
+        "row": 0,
+        "col": 2,
+        "items": [
+          "Crownguard",
+          "Sterak's Gage",
+          "Protector's Vow"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Mordekaiser",
+        "row": 2,
+        "col": 0,
+        "items": [
+          "Edge of Night",
+          "Guinsoo's Rageblade",
+          "Bloodthirster"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Nidalee",
+        "row": 3,
+        "col": 0,
+        "items": [
+          "Morellonomicon",
+          "Void Staff",
+          "Jeweled Gauntlet"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Yorick",
+        "row": 0,
+        "col": 3,
+        "items": [
+          "Gargoyle Stoneplate",
+          "Warmog's Armor",
+          "Spirit Visage"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Karthus",
+        "row": 3,
+        "col": 3,
+        "items": [],
+        "stars": null
+      },
+      {
+        "name": "Viego",
+        "row": 0,
+        "col": 4,
+        "items": [
+          "Thief's Gloves"
+        ],
+        "stars": null
+      },
+      {
+        "name": "Mel",
+        "row": 3,
+        "col": 6,
+        "items": [
+          "Blighting Jewel",
+          "Void Staff",
+          "Blue Buff"
+        ],
+        "stars": null
+      }
+    ],
+    "early": [
+      "Olaf",
+      "Gnar",
+      "Annie",
+      "Karthus",
+      "Viego",
+      "Kayn"
+    ],
+    "carry": "Mordekaiser",
+    "items": [
+      "Edge of Night",
+      "Guinsoo's Rageblade",
+      "Bloodthirster"
+    ],
+    "augments": [
+      "Speedy Double Kill",
+      "Cluttered Mind",
+      "Bodyguard Training",
+      "Comeback Story",
+      "Baron's Lair",
+      "Choreographer Crown",
+      "Calculated Loss"
+    ],
+    "augmentTypes": [
+      "ITEMS",
+      "ECON",
+      "COMBAT"
+    ],
+    "alt": [],
+    "tips": "Shield tank items = Garen Maintank, Pure tank items = Yorick Tank. Hard prio rageblade +eon +healing as your morde build, best played from highroll to unlock rakan.",
+    "tipsVi": null,
+    "stages": [
+      {
+        "stage": "Stage 2",
+        "text": "Open with upgraded Pentakill and slam items on for Morde. Gnar  can hold rageblade and viego can hold melee items. Without rageblade opener you will be weak so consider losestreak without it."
+      },
+      {
+        "stage": "Stage 3",
+        "text": "Make sure you hold every copy up to 2star for the pentakill units, we need 9 star levels for Morde."
+      },
+      {
+        "stage": "Stage 4",
+        "text": "Level to 8 and roll for Mordekaiser unlock and 4 cost frontliners. Once stable, go 9 for 5 costs / Choreographers."
+      }
+    ],
+    "cover": null,
+    "levelNine": [
+      {
+        "name": "Rakan",
+        "stars": null,
+        "items": []
+      },
+      {
+        "name": "Yone",
+        "stars": null,
+        "items": []
+      },
+      {
+        "name": "Rell",
+        "stars": null,
+        "items": []
+      }
+    ]
+  },
+  {
     "slug": "slayer-viego-briar-reroll",
     "title": "Slayer Viego Briar Reroll",
     "titleVi": null,
@@ -4088,12 +4092,12 @@
     "rescued": false,
     "style": "Reroll",
     "difficulty": 2,
-    "trend": "up",
+    "trend": null,
     "playstyle": "Reroll · Viego carry",
     "playstyleVi": null,
     "stats": {
       "avg": 4.44,
-      "games": 24388,
+      "games": 28388,
       "level": 7
     },
     "statsSource": "MetaTFT",
@@ -4435,8 +4439,8 @@
     "playstyle": "Reroll · Senna carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.6,
-      "games": 27370,
+      "avg": 4.56,
+      "games": 34701,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -4606,8 +4610,8 @@
     "playstyle": "Reroll · Olaf carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.66,
-      "games": 3351,
+      "avg": 4.6,
+      "games": 4142,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -4929,12 +4933,12 @@
     "rescued": false,
     "style": "Reroll",
     "difficulty": 2,
-    "trend": "up",
+    "trend": null,
     "playstyle": "Reroll · Ezreal carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 5.32,
-      "games": 4932,
+      "avg": 5.31,
+      "games": 5659,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -5107,8 +5111,8 @@
     "playstyle": "Reroll · Kennen carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.81,
-      "games": 1287,
+      "avg": 4.79,
+      "games": 1559,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -5285,8 +5289,8 @@
     "playstyle": "Reroll · Karthus carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 5,
-      "games": 3787,
+      "avg": 5.02,
+      "games": 4430,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -5464,8 +5468,8 @@
     "playstyle": "Reroll · Ashe carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.51,
-      "games": 5650,
+      "avg": 4.55,
+      "games": 6400,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -5637,8 +5641,8 @@
     "playstyle": "Fast 8 · Vayne carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.8,
-      "games": 6980,
+      "avg": 4.74,
+      "games": 8466,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -5823,8 +5827,8 @@
     "playstyle": "Reroll · Annie carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.71,
-      "games": 4513,
+      "avg": 4.77,
+      "games": 5468,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -5989,8 +5993,8 @@
     "playstyle": "Fast 8 · Vayne carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.34,
-      "games": 127170,
+      "avg": 4.33,
+      "games": 145304,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -6840,8 +6844,8 @@
     "playstyle": "Fast 9 · Zeri carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 6.01,
-      "games": 3983,
+      "avg": 5.97,
+      "games": 5225,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -7001,15 +7005,15 @@
     "rescued": null,
     "style": "Reroll",
     "difficulty": 1,
-    "trend": null,
+    "trend": "down",
     "playstyle": "Reroll · Kai'Sa carry",
     "playstyleVi": null,
     "stats": {
-      "avg": null,
-      "games": 0,
-      "level": null
+      "avg": 5.57,
+      "games": 5201,
+      "level": 8
     },
-    "statsSource": null,
+    "statsSource": "MetaTFT",
     "units": [
       {
         "name": "Lillia",
@@ -7177,8 +7181,8 @@
     "playstyle": "Reroll · Evelynn carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.74,
-      "games": 37156,
+      "avg": 4.85,
+      "games": 34911,
       "level": 7
     },
     "statsSource": "MetaTFT",
@@ -7325,8 +7329,8 @@
     "playstyle": "Reroll · Renekton carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.51,
-      "games": 5650,
+      "avg": 4.55,
+      "games": 6400,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -7474,7 +7478,7 @@
     "playstyleVi": null,
     "stats": {
       "avg": 4.5,
-      "games": 3098,
+      "games": 3860,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -7935,8 +7939,8 @@
     "playstyle": "Fast 8 · Zac carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.87,
-      "games": 2947,
+      "avg": 4.86,
+      "games": 3777,
       "level": 9
     },
     "statsSource": "MetaTFT",
