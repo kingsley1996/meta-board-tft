@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { AugmentOdds } from '@/components/augment-odds';
-import { LootCards, LootOutcomes, LootPlainTableView, lootKindLabel } from '@/components/loot';
+import { LootCards, LootOutcomes, LootPlainTableView } from '@/components/loot';
 import { Chip, Panel } from '@/components/ui';
 import { PatchBar } from '@/components/patch-bar';
 import type { Lang } from '@/lib/i18n';
@@ -50,7 +50,6 @@ export default async function LootTablePage({ params }: { params: Promise<{ lang
                 <p className="font-display text-lg font-semibold text-fog">
                   {translateText(lang, 'loot', 'owner-name', owner.name)}
                 </p>
-                <Chip>{lootKindLabel(owner.kind, lang)}</Chip>
                 {owner.stages.length ? (
                   <Chip>{t.stages}: {owner.stages.map((stage) => translateText(lang, 'loot', 'owner-stage', stage)).join(', ')}</Chip>
                 ) : null}

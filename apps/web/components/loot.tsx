@@ -185,7 +185,3 @@ export function LootCards({ cards, lang }: { cards: LootCard[]; lang: Lang }) {
   );
 }
 
-export function lootKindLabel(kind: string, lang: Lang) {
-  const kinds = messages[lang].tables.loot.kinds;
-  return kinds[kind] ?? kind;
-}
