@@ -531,36 +531,36 @@ Chạy lại `node scripts/extract-translation-tasks.mjs` để cập nhật dan
 | 1 | page-title | True Damage Rewards | Phần Thưởng True Damage | worklist.json |
 | 2 | page-name | True Damage Rewards | Phần Thưởng True Damage | worklist.json |
 | 3 | owner-name | True Damage Rewards | Phần Thưởng True Damage | worklist.json |
-| 4 | table-title | 0–29 Bling | 0–29 Điểm Hào Nhoáng | worklist.json |
+| 4 | table-title | 0–29 Bling | 0–29 Hào Nhoáng | worklist.json |
 | 5 | outcome-item | Item Remover | Dụng Cụ Gỡ Trang Bị | worklist.json |
 | 6 | outcome-item | Reforger | Búa Rèn Lại | worklist.json |
-| 7 | table-title | 30–59 Bling | 30–59 Điểm Hào Nhoáng | worklist.json |
+| 7 | table-title | 30–59 Bling | 30–59 Hào Nhoáng | worklist.json |
 | 8 | outcome-item | 2 Gold | 2 Vàng | worklist.json |
 | 9 | outcome-item | 2 Cost | Tướng 2 Vàng | worklist.json |
 | 10 | outcome-item | Qiyana | Qiyana | tft.json |
-| 11 | table-title | 60–99 Bling | 60–99 Điểm Hào Nhoáng | worklist.json |
+| 11 | table-title | 60–99 Bling | 60–99 Hào Nhoáng | worklist.json |
 | 12 | outcome-item | 3 Cost | Tướng 3 Vàng | worklist.json |
 | 13 | outcome-item | 5 Gold | 5 Vàng | worklist.json |
 | 14 | outcome-item | Lesser Champion Duplicator | Máy Nhân Bản Tướng Cấp Thấp | worklist.json |
-| 15 | table-title | 100–149 Bling | 100–149 Điểm Hào Nhoáng | worklist.json |
+| 15 | table-title | 100–149 Bling | 100–149 Hào Nhoáng | worklist.json |
 | 16 | outcome-item | Random Item Component | Thành Phần Trang Bị Ngẫu Nhiên | worklist.json |
 | 17 | outcome-item | 9 Gold | 9 Vàng | worklist.json |
 | 18 | outcome-item | 3 Gold | 3 Vàng | worklist.json |
 | 19 | outcome-item | 3 Cost ×2 (True Damage) | Tướng 3 Vàng ×2 (True Damage) | worklist.json |
-| 20 | table-title | 150–224 Bling | 150–224 Điểm Hào Nhoáng | worklist.json |
+| 20 | table-title | 150–224 Bling | 150–224 Hào Nhoáng | worklist.json |
 | 21 | outcome-item | 6 Gold | 6 Vàng | worklist.json |
 | 22 | outcome-item | 4 Gold | 4 Vàng | worklist.json |
 | 23 | outcome-item | Ekko | Ekko | tft.json |
-| 24 | table-title | 225–299 Bling | 225–299 Điểm Hào Nhoáng | worklist.json |
+| 24 | table-title | 225–299 Bling | 225–299 Hào Nhoáng | worklist.json |
 | 25 | outcome-item | Random Emblem | Ấn ngẫu nhiên | worklist.json |
 | 26 | outcome-item | 4 Cost | Tướng 4 Vàng | worklist.json |
 | 27 | outcome-item | 12 Gold | 12 Vàng | worklist.json |
-| 28 | table-title | 300–399 Bling | 300–399 Điểm Hào Nhoáng | worklist.json |
+| 28 | table-title | 300–399 Bling | 300–399 Hào Nhoáng | worklist.json |
 | 29 | outcome-item | 10 Gold | 10 Vàng | worklist.json |
 | 30 | outcome-item | 1 Gold | 1 Vàng | worklist.json |
 | 31 | outcome-item | Random Completed Item | Trang Bị Hoàn Chỉnh Ngẫu Nhiên | worklist.json |
 | 32 | outcome-item | True Damage Emblem | Ấn True Damage | tft.json |
-| 33 | table-title | 400–499 Bling | 400–499 Điểm Hào Nhoáng | worklist.json |
+| 33 | table-title | 400–499 Bling | 400–499 Hào Nhoáng | worklist.json |
 | 34 | outcome-item | 8 Gold | 8 Vàng | worklist.json |
 | 35 | outcome-item | Lucky Item Chest | Rương Trang Bị May Mắn | worklist.json |
 | 36 | outcome-item | Random Completed Item (incl. Emblems) | Trang Bị Hoàn Chỉnh Ngẫu Nhiên (kể cả Ấn) | worklist.json |
@@ -569,13 +569,13 @@ Chạy lại `node scripts/extract-translation-tasks.mjs` để cập nhật dan
 | 39 | outcome-item | 15 Gold | 15 Vàng | worklist.json |
 | 40 | outcome-item | 5 Cost | Tướng 5 Vàng | worklist.json |
 | 41 | outcome-item | Artifact Item Anvil | Đe Trang Bị Tạo Tác | worklist.json |
-| 42 | table-title | 500–599 Bling | 500–599 Điểm Hào Nhoáng | worklist.json |
+| 42 | table-title | 500–599 Bling | 500–599 Hào Nhoáng | worklist.json |
 | 43 | outcome-item | 55 Gold | 55 Vàng | worklist.json |
 | 44 | outcome-item | Radiant Lucky Item Chest | Rương trang bị may mắn Ánh Sáng | worklist.json |
 | 45 | outcome-item | Tacticians Crown | Vương Miện Chiến Thuật | tft.json |
 | 46 | outcome-item | Random Radiant Item | Trang bị Ánh Sáng ngẫu nhiên | worklist.json |
 | 47 | outcome-item | Completed Item Anvil | Đe Trang Bị Hoàn Chỉnh | worklist.json |
-| 48 | table-title | 600–799 Bling | 600–799 Điểm Hào Nhoáng | worklist.json |
+| 48 | table-title | 600–799 Bling | 600–799 Hào Nhoáng | worklist.json |
 | 49 | outcome-item | 25 Gold | 25 Vàng | worklist.json |
 | 50 | outcome-item | 2-star 5 Cost | Tướng 5 Vàng 2 Sao | worklist.json |
 | 51 | outcome-item | Hand Of Justice | Bàn Tay Công Lý | tft.json |
@@ -587,7 +587,7 @@ Chạy lại `node scripts/extract-translation-tasks.mjs` để cập nhật dan
 | 57 | outcome-item | 30 Gold | 30 Vàng | worklist.json |
 | 58 | outcome-item | Akali (True Damage) | Akali (True Damage) | tft.json |
 | 59 | outcome-item | Radiant Infinity Edge | Vô Cực Kiếm Ánh Sáng | tft.json |
-| 60 | table-title | 800–999 Bling | 800–999 Điểm Hào Nhoáng | worklist.json |
+| 60 | table-title | 800–999 Bling | 800–999 Hào Nhoáng | worklist.json |
 | 61 | outcome-item | Nunu & Willump | Nunu & Willump | tft.json |
 | 62 | outcome-item | Mittens | Găng Đấu Sĩ | tft.json |
 | 63 | outcome-item | Talisman of Ascension | Bùa Thăng Hoa | tft.json |
@@ -597,15 +597,15 @@ Chạy lại `node scripts/extract-translation-tasks.mjs` để cập nhật dan
 | 67 | outcome-item | Radiant Hand of Justice | Bàn Tay Công Lý Ánh Sáng | tft.json |
 | 68 | outcome-item | Radiant Edge of Night | Áo Choàng Bóng Tối Ánh Sáng | tft.json |
 | 69 | outcome-item | 45 Gold | 45 Vàng | worklist.json |
-| 70 | table-title | 1000+ Bling | 1000+ Điểm Hào Nhoáng | worklist.json |
+| 70 | table-title | 1000+ Bling | 1000+ Hào Nhoáng | worklist.json |
 | 71 | outcome-item | 100 Gold | 100 Vàng | worklist.json |
 | 72 | outcome-item | Champion Duplicator | Máy Nhân Bản Tướng | worklist.json |
 | 73 | outcome-item | Random Tactician's Item | Trang Bị Chiến Thuật Ngẫu Nhiên | worklist.json |
 | 74 | outcome-item | 1 of 19 champions | 1 trong 19 tướng | worklist.json |
 | 75 | outcome-item | Radiant Blue Buff | Bùa Xanh Ánh Sáng | tft.json |
-| 76 | table-title | How Bling Builds Up | Cách Tích Lũy Điểm Hào Nhoáng | worklist.json |
+| 76 | table-title | How Bling Builds Up | Cách Tích Lũy Hào Nhoáng | worklist.json |
 | 77 | column-header | When | Khi | worklist.json |
-| 78 | column-header | Bling | Điểm Hào Nhoáng | worklist.json |
+| 78 | column-header | Bling | Hào Nhoáng | worklist.json |
 | 79 | cell | A-Side | A-Side | worklist.json |
 | 80 | cell | Win a player combat | Thắng một trận đấu với người chơi | worklist.json |
 | 81 | cell | An enemy champion dies in player combat | Một tướng địch chết trong trận đấu với người chơi | worklist.json |
@@ -966,7 +966,7 @@ Chạy lại `node scripts/extract-translation-tasks.mjs` để cập nhật dan
 | 436 | category-heading | Items | Trang bị | messages.ts |
 | 437 | category-heading | Encounters | Gặp gỡ | worklist.json |
 | 438 | category-heading | System | Hệ thống | messages.ts |
-| 439 | table-group | How Bling Builds Up | Cách Tích Lũy Điểm Hào Nhoáng | worklist.json |
+| 439 | table-group | How Bling Builds Up | Cách Tích Lũy Hào Nhoáng | worklist.json |
 
 ## economy (229)
 

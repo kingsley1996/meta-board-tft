@@ -694,7 +694,7 @@
       ],
       "icon": "/tft/set19/traits/da_truedamage19.svg",
       "nameVi": null,
-      "descVi": "Khi ở Mặt A, nhận Điểm Hào Nhoáng khi thắng giao tranh người chơi. Khi ở Mặt B, nhận Điểm Hào Nhoáng khi thua. Mỗi 4 vòng, hãy chọn chuyển Điểm Hào Nhoáng thành phần thưởng hoặc Tiếp Tục Vươn Lên.",
+      "descVi": "Khi ở Mặt A, nhận Hào Nhoáng khi thắng giao tranh người chơi. Khi ở Mặt B, nhận Hào Nhoáng khi thua. Mỗi 4 vòng, hãy chọn chuyển Hào Nhoáng thành phần thưởng hoặc Tiếp Tục Vươn Lên.",
       "apiName": "DA_TrueDamage19"
     },
     {
@@ -3157,7 +3157,7 @@
       "apiName": "DA_Akali_TrueDamage19",
       "unlock": {
         "en": "Earn 320 True Damage Bling without K/DA Akali unlocked.",
-        "vi": "Kiếm 320 Điểm Hào Nhoáng True Damage khi chưa mở khóa K/DA Akali.",
+        "vi": "Kiếm 320 Hào Nhoáng True Damage khi chưa mở khóa K/DA Akali.",
         "levelRequired": null
       }
     },
@@ -6535,7 +6535,7 @@
       "rarity": 3,
       "icon": "/tft/set19/augments/da-truedamage19-painintopassion.webp",
       "nameVi": "Đau Thương Hóa Đam Mê",
-      "descVi": "Ở Mặt A, tướng True Damage nhận 1% Tốc Độ Đánh và 10 Máu cho mỗi 30 Điểm Hào Nhoáng thu thập được. Ở Mặt B, nhận 3 Vàng sau khi thua giao tranh. Nhận 1 Kennen, 1 Qiyana và 1 Senna.",
+      "descVi": "Ở Mặt A, tướng True Damage nhận 1% Tốc Độ Đánh và 10 Máu cho mỗi 30 Hào Nhoáng thu thập được. Ở Mặt B, nhận 3 Vàng sau khi thua giao tranh. Nhận 1 Kennen, 1 Qiyana và 1 Senna.",
       "apiName": "DA_TrueDamage19_PainIntoPassion"
     },
     {
