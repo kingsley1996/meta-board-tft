@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-17T09:32:40.012Z",
+  "generatedAt": "2026-12-18T05:21:26.804Z",
   "locale": "vi",
   "source": "en",
   "counts": {
-    "total": 1415,
-    "resolved": 740,
+    "total": 1411,
+    "resolved": 741,
     "resolvedBy": {
-      "worklist.json": 383,
-      "tft.json": 340,
+      "worklist.json": 381,
+      "tft.json": 343,
       "messages.ts": 17
     },
     "bySurface": {
       "loot": {
-        "tasks": 938,
-        "resolved": 438,
+        "tasks": 934,
+        "resolved": 439,
         "kinds": [
           "card-description",
           "card-name",
@@ -1706,28 +1706,6 @@
       ],
       "en": "Bling",
       "vi": "Bling",
-      "resolvedBy": "worklist.json"
-    },
-    {
-      "id": "loot::column-header::a-side",
-      "surface": "loot",
-      "kind": "column-header",
-      "paths": [
-        "pages[1].tables[0].headers[2]"
-      ],
-      "en": "A-Side",
-      "vi": "A-Side",
-      "resolvedBy": "worklist.json"
-    },
-    {
-      "id": "loot::column-header::b-side",
-      "surface": "loot",
-      "kind": "column-header",
-      "paths": [
-        "pages[1].tables[0].headers[3]"
-      ],
-      "en": "B-Side",
-      "vi": "B-Side",
       "resolvedBy": "worklist.json"
     },
     {
@@ -4674,54 +4652,37 @@
       "vi": null
     },
     {
-      "id": "loot::column-header::2 stage 2",
+      "id": "loot::column-header::cheat code",
       "surface": "loot",
       "kind": "column-header",
       "paths": [
         "pages[11].tables[0].headers[2]"
       ],
-      "en": "2 Stage 2",
-      "vi": null
+      "en": "Cheat Code",
+      "vi": "Mã Gian Lận",
+      "resolvedBy": "tft.json"
     },
     {
-      "id": "loot::column-header::3 stage 3",
+      "id": "loot::column-header::cheat code ii",
       "surface": "loot",
       "kind": "column-header",
       "paths": [
         "pages[11].tables[0].headers[3]"
       ],
-      "en": "3 Stage 3",
-      "vi": null
+      "en": "Cheat Code II",
+      "vi": "Mã Gian Lận II",
+      "resolvedBy": "tft.json"
     },
     {
-      "id": "loot::column-header::4 stage 4",
+      "id": "loot::column-header::cheat code iii",
       "surface": "loot",
       "kind": "column-header",
       "paths": [
         "pages[11].tables[0].headers[4]"
       ],
-      "en": "4 Stage 4",
-      "vi": null
-    },
-    {
-      "id": "loot::column-header::5 stage 5",
-      "surface": "loot",
-      "kind": "column-header",
-      "paths": [
-        "pages[11].tables[0].headers[5]"
-      ],
-      "en": "5 Stage 5",
-      "vi": null
-    },
-    {
-      "id": "loot::column-header::6–8 stages 6–8",
-      "surface": "loot",
-      "kind": "column-header",
-      "paths": [
-        "pages[11].tables[0].headers[6]"
-      ],
-      "en": "6–8 Stages 6–8",
-      "vi": null
+      "en": "Cheat Code III",
+      "vi": "Mã Gian Lận III",
+      "resolvedBy": "tft.json"
     },
     {
       "id": "loot::cell::2 stage 2",

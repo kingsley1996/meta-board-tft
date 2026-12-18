@@ -3,8 +3,8 @@
     "provider": "tftips.app",
     "page": "https://tftips.app/en/tables",
     "set": "set19",
-    "generatedAt": "2026-12-16T07:40:30.012Z",
-    "fetchedAt": "2026-12-16T07:40:30.012Z"
+    "generatedAt": "2026-12-18T05:21:05.771Z",
+    "fetchedAt": "2026-12-18T05:21:05.773Z"
   },
   "categories": [
     {
@@ -1567,9 +1567,7 @@
           "group": "How Bling Builds Up",
           "headers": [
             "When",
-            "Bling",
-            "A-Side",
-            "B-Side"
+            "Bling"
           ],
           "rows": [
             [
@@ -4730,11 +4728,9 @@
           "headers": [
             "Stage",
             "Code",
-            "2 Stage 2",
-            "3 Stage 3",
-            "4 Stage 4",
-            "5 Stage 5",
-            "6–8 Stages 6–8"
+            "Cheat Code",
+            "Cheat Code II",
+            "Cheat Code III"
           ],
           "rows": [
             [
