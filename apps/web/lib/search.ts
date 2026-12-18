@@ -20,9 +20,10 @@ export type SearchResult = {
 
 type Entry = SearchResult & { terms: string };
 
-// Tables and tools lead the equal-score ordering: they are destinations, not an
-// entity a reader is halfway through typing.
+// Table pages are destinations and always lead the matching results; the rest
+// keep their score order, with tools ahead of entities on a tie.
 const kindOrder: Record<SearchKind, number> = { table: 0, tool: 1, champion: 2, item: 3, augment: 4, trait: 5, comp: 6 };
+const tableFirst = (kind: SearchKind) => (kind === 'table' ? 0 : 1);
 
 const normalize = (value: string) =>
   value
@@ -201,7 +202,13 @@ export function search(lang: Lang, rawQuery: string): SearchResult[] {
   return index
     .map((entry) => ({ entry, score: score(entry, query) }))
     .filter(({ score }) => score < 9)
-    .sort((a, b) => a.score - b.score || kindOrder[a.entry.kind] - kindOrder[b.entry.kind] || a.entry.name.localeCompare(b.entry.name, lang))
+    .sort(
+      (a, b) =>
+        tableFirst(a.entry.kind) - tableFirst(b.entry.kind) ||
+        a.score - b.score ||
+        kindOrder[a.entry.kind] - kindOrder[b.entry.kind] ||
+        a.entry.name.localeCompare(b.entry.name, lang)
+    )
     .slice(0, 18)
     .map(({ entry: { terms: _terms, ...result } }) => result);
 }
