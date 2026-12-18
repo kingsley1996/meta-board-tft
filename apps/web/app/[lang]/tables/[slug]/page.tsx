@@ -65,28 +65,28 @@ export default async function LootTablePage({ params }: { params: Promise<{ lang
         ))}
       </div>
 
-      {page.owners.flatMap((owner) => owner.tables).map((table) => (
-        <Panel key={table.apiName} className="flex flex-col gap-3 p-5">
-          {table.title || table.level !== null ? (
-            <div className="flex flex-wrap items-center gap-2">
-              <p className="font-display text-lg font-semibold text-fog">
-                {translateText(lang, 'loot', 'table-title', table.title)}
-              </p>
-              {table.level !== null ? <Chip>{t.level} {table.level}</Chip> : null}
-            </div>
-          ) : null}
-          {table.facts.length ? (
-            <div className="flex flex-wrap gap-1.5">
-              {table.facts.map((fact) => (
-              <Chip key={fact.label}>
-                {translateText(lang, 'loot', 'fact-label', fact.label)}: {translateText(lang, 'loot', 'fact-value', fact.value)}
-              </Chip>
-              ))}
-            </div>
-          ) : null}
-          <LootOutcomes outcomes={table.outcomes} lang={lang} />
-        </Panel>
-      ))}
+      <div className="grid items-start gap-3 md:grid-cols-2">
+        {page.owners.flatMap((owner) => owner.tables).map((table, index) => (
+          <Panel key={`${table.apiName ?? table.title}-${index}`} className="flex flex-col overflow-hidden">
+            {table.title || table.level !== null || table.facts.length ? (
+              <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 border-b border-line bg-util/40 px-3 py-2">
+                {table.title ? (
+                  <p className="font-display text-sm font-semibold text-fog">
+                    {translateText(lang, 'loot', 'table-title', table.title)}
+                  </p>
+                ) : null}
+                {table.level !== null ? <Chip>{t.level} {table.level}</Chip> : null}
+                {table.facts.map((fact) => (
+                  <span key={fact.label} className="text-xs text-mist">
+                    {translateText(lang, 'loot', 'fact-label', fact.label)}: {translateText(lang, 'loot', 'fact-value', fact.value)}
+                  </span>
+                ))}
+              </div>
+            ) : null}
+            <LootOutcomes outcomes={table.outcomes} lang={lang} />
+          </Panel>
+        ))}
+      </div>
 
       {lootTableGroups(page.tables).map((group) => (
         <Panel key={group.heading} className="flex flex-col gap-3 p-5">

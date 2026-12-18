@@ -78,22 +78,37 @@ export function LootHub({ lang }: { lang: Lang }) {
 
 export function LootItemRow({ item, lang }: { item: LootItem; lang: Lang }) {
   return (
-    <span className="flex items-center gap-2">
-      {item.icon ? <img src={item.icon} alt="" loading="lazy" className="h-6 w-6 shrink-0 rounded" /> : null}
-      <span className="text-sm text-fog">{translateText(lang, 'loot', 'outcome-item', item.name)}</span>
-      {item.count ? <span className="text-xs font-semibold text-mist">{item.count}</span> : null}
+    <span className="flex w-20 flex-col items-center gap-1 text-center">
+      <span className="relative flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-util/50">
+        {item.icon ? <img src={item.icon} alt="" loading="lazy" className="h-10 w-10 object-contain" /> : null}
+        {item.count ? (
+          <span className="absolute -right-1.5 -top-1.5 rounded bg-page px-1 text-[10px] font-bold leading-4 text-fog">
+            {item.count}
+          </span>
+        ) : null}
+      </span>
+      <span className="line-clamp-3 text-[11px] leading-tight text-mist">
+        {translateText(lang, 'loot', 'outcome-item', item.name)}
+      </span>
     </span>
   );
 }
 
 export function LootOutcomes({ outcomes, lang }: { outcomes: LootOutcome[]; lang: Lang }) {
   return (
-    <ul className="flex flex-col gap-1.5">
+    <ul className="flex flex-col">
       {outcomes.map((outcome, index) => (
-        <li key={`${outcome.chance ?? index}`} className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-line/50 pb-1.5 last:border-b-0">
-          <span className="w-16 shrink-0 text-xs font-semibold text-brand">{outcome.chance ?? '—'}</span>
-          <span className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            {outcome.items.map((item, itemIndex) => <LootItemRow key={`${item.name}-${itemIndex}`} item={item} lang={lang} />)}
+        <li
+          key={`${outcome.chance ?? index}`}
+          className="flex items-start gap-3 border-b border-line/50 px-3 py-2 last:border-b-0"
+        >
+          <span className="w-9 shrink-0 pt-2 text-right text-xs font-bold tabular-nums text-fog">
+            {outcome.chance ?? ''}
+          </span>
+          <span className="flex flex-1 flex-wrap gap-x-2 gap-y-2">
+            {outcome.items.map((item, itemIndex) => (
+              <LootItemRow key={`${item.name}-${itemIndex}`} item={item} lang={lang} />
+            ))}
           </span>
         </li>
       ))}
