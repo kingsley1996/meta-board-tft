@@ -20,10 +20,11 @@ export type SearchResult = {
 
 type Entry = SearchResult & { terms: string };
 
-// Table pages are destinations and always lead the matching results; the rest
-// keep their score order, with tools ahead of entities on a tie.
+// Table pages are destinations and lead when their own name matches (score 0-3);
+// a table that only mentions the query inside its rows stays behind named results.
+// Tools lead entities on a tie.
 const kindOrder: Record<SearchKind, number> = { table: 0, tool: 1, champion: 2, item: 3, augment: 4, trait: 5, comp: 6 };
-const tableFirst = (kind: SearchKind) => (kind === 'table' ? 0 : 1);
+const tableFirst = (kind: SearchKind, score: number) => (kind === 'table' && score < 4 ? 0 : 1);
 
 const normalize = (value: string) =>
   value
@@ -199,12 +200,17 @@ export function search(lang: Lang, rawQuery: string): SearchResult[] {
   if (!query) return [];
   const index = indexes.get(lang) ?? buildIndex(lang);
   indexes.set(lang, index);
-  return index
+  const matches = index
     .map((entry) => ({ entry, score: score(entry, query) }))
-    .filter(({ score }) => score < 9)
+    .filter(({ score }) => score < 9);
+  // If a table page is named for the query, do not also show unrelated tables that
+  // merely mention the same words in their rows (e.g. True Damage).
+  const namedTable = matches.some(({ entry, score }) => entry.kind === 'table' && score < 4);
+  return matches
+    .filter(({ entry, score }) => !namedTable || entry.kind !== 'table' || score < 4)
     .sort(
       (a, b) =>
-        tableFirst(a.entry.kind) - tableFirst(b.entry.kind) ||
+        tableFirst(a.entry.kind, a.score) - tableFirst(b.entry.kind, b.score) ||
         a.score - b.score ||
         kindOrder[a.entry.kind] - kindOrder[b.entry.kind] ||
         a.entry.name.localeCompare(b.entry.name, lang)

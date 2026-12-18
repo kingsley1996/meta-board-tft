@@ -30,9 +30,16 @@ test('table pages and tools come back under their own search kinds', () => {
   const card = search('en', 'Heartsteel Prismatic Tour').find((result) => result.href === '/en/tables/prismatic-tours');
   assert.equal(card?.kind, 'table');
 
-  // A matching table page sorts ahead of entities with the same words.
-  assert.equal(search('vi', 'true damage')[0]?.href, '/vi/tables/true-damage-cashouts');
-  assert.equal(search('en', 'true damage')[0]?.href, '/en/tables/true-damage-cashouts');
+  // A table named for the query sorts ahead of entities with the same words, and
+  // unrelated tables merely mentioning it in their rows stay out.
+  for (const lang of ['vi', 'en'] as const) {
+    const results = search(lang, 'true damage');
+    assert.equal(results[0]?.href, `/${lang}/tables/true-damage-cashouts`);
+    assert.deepEqual(
+      results.filter((result) => result.kind === 'table').map((result) => result.href),
+      [`/${lang}/tables/true-damage-cashouts`],
+    );
+  }
 
   const builder = search('en', 'team builder');
   assert.equal(builder[0]?.kind, 'tool');
