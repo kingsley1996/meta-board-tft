@@ -13,6 +13,15 @@ test('table pages and tools come back under their own search kinds', () => {
   assert.equal(gold[0]?.kind, 'table');
   assert.equal(gold[0]?.href, '/vi/tables/gold-income');
 
+  // The tables hub leads when the reader types its nav name, ahead of near matches
+  // (accent-folded "Bảng" also matches augments named "Băng …").
+  for (const query of ['bảng', 'bảng cơ chế']) {
+    const hub = search('vi', query)[0];
+    assert.equal(hub?.kind, 'table');
+    assert.equal(hub?.href, '/vi/tables');
+  }
+  assert.equal(search('en', 'tables')[0]?.href, '/en/tables');
+
   // The Set 19 loot snapshot renamed this page; its translation must reach the catalog.
   const rewards = search('vi', 'True Damage Rewards').find((result) => result.href === '/vi/tables/true-damage-cashouts');
   assert.equal(rewards?.name, 'Phần Thưởng True Damage');

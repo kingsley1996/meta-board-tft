@@ -128,6 +128,15 @@ function buildIndex(lang: Lang): Entry[] {
   // Rows are search terms too, so an item or champion named inside a table still
   // leads to the page that holds it; the result stays one page, not one row.
   const heading = (name: string) => translateText(lang, 'loot', 'category-heading', name, t.tables.loot.categories[name]);
+  entries.push({
+    id: 'table:hub',
+    kind: 'table',
+    name: t.nav.tables,
+    subtitle: '',
+    icon: null,
+    href: `/${lang}/tables`,
+    terms: normalize([t.nav.tables, messages.en.nav.tables, messages.vi.nav.tables, 'tables odds loot'].join(' ')),
+  });
   for (const category of lootCategories) {
     for (const page of category.pages) {
       const name = translateText(lang, 'loot', 'page-name', page.name);
