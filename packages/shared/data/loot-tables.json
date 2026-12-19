@@ -3,8 +3,8 @@
     "provider": "tftips.app",
     "page": "https://tftips.app/en/tables",
     "set": "set19",
-    "generatedAt": "2026-12-18T05:21:05.771Z",
-    "fetchedAt": "2026-12-18T05:21:05.773Z"
+    "generatedAt": "2026-12-19T17:09:12.626Z",
+    "fetchedAt": "2026-12-19T17:09:12.627Z"
   },
   "categories": [
     {
@@ -14938,6 +14938,383 @@
               },
               {
                 "value": "9",
+                "icon": null
+              }
+            ]
+          ]
+        }
+      ],
+      "cards": [],
+      "augmentDistribution": [],
+      "boards": []
+    },
+    {
+      "slug": "encounter-odds",
+      "title": "Encounter Odds",
+      "name": "Encounter Odds",
+      "category": "Encounters",
+      "icon": null,
+      "splash": null,
+      "sourceUrl": "https://tftips.app/en/encounters",
+      "owners": [],
+      "tables": [
+        {
+          "title": "Encounter Odds",
+          "note": null,
+          "group": null,
+          "headers": [
+            "Encounter",
+            "Odds",
+            "Description"
+          ],
+          "rows": [
+            [
+              {
+                "value": "Augment Crescendo",
+                "icon": "/tft/tables/champ/sm/19_malzahar.avif"
+              },
+              {
+                "value": "6%",
+                "icon": null
+              },
+              {
+                "value": "Augments this game will be silver, gold, then prismatic tier.",
+                "icon": null
+              }
+            ],
+            [
+              {
+                "value": "Cheaper Levels",
+                "icon": "/tft/tables/champ/sm/19_janna.avif"
+              },
+              {
+                "value": "6%",
+                "icon": null
+              },
+              {
+                "value": "Each level costs 2 XP less.",
+                "icon": null
+              }
+            ],
+            [
+              {
+                "value": "Golden Gala",
+                "icon": "/tft/tables/champ/sm/19_mel.avif"
+              },
+              {
+                "value": "6%",
+                "icon": null
+              },
+              {
+                "value": "All augments offered this game will be gold tier.",
+                "icon": null
+              }
+            ],
+            [
+              {
+                "value": "Scouting Party",
+                "icon": "/tft/tables/champ/sm/19_yuumi.avif"
+              },
+              {
+                "value": "6%",
+                "icon": null
+              },
+              {
+                "value": "Gain +1 Augment rerolls this game.",
+                "icon": null
+              }
+            ],
+            [
+              {
+                "value": "Completed Item Anvil",
+                "icon": "/tft/tables/champ/sm/19_ekko.avif"
+              },
+              {
+                "value": "4.5%",
+                "icon": null
+              },
+              {
+                "value": "Start with a completed item anvil.",
+                "icon": null
+              }
+            ],
+            [
+              {
+                "value": "Component Anvils",
+                "icon": "/tft/tables/champ/sm/19_jinx.avif"
+              },
+              {
+                "value": "4.5%",
+                "icon": null
+              },
+              {
+                "value": "Start with 2 component anvils.",
+                "icon": null
+              }
+            ],
+            [
+              {
+                "value": "Gold Subscription",
+                "icon": "/tft/tables/champ/sm/19_illaoi.avif"
+              },
+              {
+                "value": "4.5%",
+                "icon": null
+              },
+              {
+                "value": "Every stage, gain a random amount of gold. All players gain the same amount.",
+                "icon": null
+              }
+            ],
+            [
+              {
+                "value": "Golden Finale",
+                "icon": "/tft/tables/champ/sm/19_rell.avif"
+              },
+              {
+                "value": "4.5%",
+                "icon": null
+              },
+              {
+                "value": "The last augment offered this game will be gold tier.",
+                "icon": null
+              }
+            ],
+            [
+              {
+                "value": "Golden Prelude",
+                "icon": "/tft/tables/champ/sm/19_ahri.avif"
+              },
+              {
+                "value": "4.5%",
+                "icon": null
+              },
+              {
+                "value": "The first augment offered this game will be gold tier.",
+                "icon": null
+              }
+            ],
+            [
+              {
+                "value": "Gwen's Gifts",
+                "icon": "/tft/tables/champ/sm/19_gwen.avif"
+              },
+              {
+                "value": "4.5%",
+                "icon": null
+              },
+              {
+                "value": "After the first 2 carousels, get a component and a consumable that breaks apart items.",
+                "icon": null
+              }
+            ],
+            [
+              {
+                "value": "Item Forge",
+                "icon": "/tft/tables/champ/sm/19_alune.avif"
+              },
+              {
+                "value": "4.5%",
+                "icon": null
+              },
+              {
+                "value": "On Stage 3-3, all players gain 2 random completed items and 2 Reforgers.",
+                "icon": null
+              }
+            ],
+            [
+              {
+                "value": "Reroll Subscription",
+                "icon": "/tft/tables/champ/sm/19_teemo.avif"
+              },
+              {
+                "value": "4.5%",
+                "icon": null
+              },
+              {
+                "value": "At the start of every stage, gain free Shop rerolls.",
+                "icon": null
+              }
+            ],
+            [
+              {
+                "value": "Scuttle Party",
+                "icon": "/tft/tables/encounter/19_scuttleparty.avif"
+              },
+              {
+                "value": "4.5%",
+                "icon": null
+              },
+              {
+                "value": "Non-player combat rounds are replaced with crabs that drop bonus loot.",
+                "icon": null
+              }
+            ],
+            [
+              {
+                "value": "2 Cost Start",
+                "icon": "/tft/tables/champ/sm/19_qiyana.avif"
+              },
+              {
+                "value": "3.8%",
+                "icon": null
+              },
+              {
+                "value": "Start with a random 2-cost champion this game.",
+                "icon": null
+              }
+            ],
+            [
+              {
+                "value": "3 Cost Start",
+                "icon": "/tft/tables/champ/sm/19_seraphine.avif"
+              },
+              {
+                "value": "3.8%",
+                "icon": null
+              },
+              {
+                "value": "Start with a random 3-cost champion this game.",
+                "icon": null
+              }
+            ],
+            [
+              {
+                "value": "Upgraded Start",
+                "icon": "/tft/tables/champ/sm/19_kobuko.avif"
+              },
+              {
+                "value": "3.8%",
+                "icon": null
+              },
+              {
+                "value": "Start with a 2-star champion this game.",
+                "icon": null
+              }
+            ],
+            [
+              {
+                "value": "Beat Drop",
+                "icon": "/tft/tables/champ/sm/19_braum.avif"
+              },
+              {
+                "value": "3%",
+                "icon": null
+              },
+              {
+                "value": "Get an orb of powerful loot at 40 player health.",
+                "icon": null
+              }
+            ],
+            [
+              {
+                "value": "Emblem Ensemble",
+                "icon": "/tft/tables/champ/sm/19_smeech.avif"
+              },
+              {
+                "value": "3%",
+                "icon": null
+              },
+              {
+                "value": "Start with 3 random emblems.",
+                "icon": null
+              }
+            ],
+            [
+              {
+                "value": "Prismatic Finale",
+                "icon": "/tft/tables/champ/sm/19_nunu.avif"
+              },
+              {
+                "value": "3%",
+                "icon": null
+              },
+              {
+                "value": "The last augment round will be prismatic tier.",
+                "icon": null
+              }
+            ],
+            [
+              {
+                "value": "Prismatic Opener",
+                "icon": "/tft/tables/champ/sm/19_akalikda.avif"
+              },
+              {
+                "value": "3%",
+                "icon": null
+              },
+              {
+                "value": "The first augment offered this game will be prismatic tier.",
+                "icon": null
+              }
+            ],
+            [
+              {
+                "value": "Prismatic Party",
+                "icon": "/tft/tables/champ/sm/19_rakan.avif"
+              },
+              {
+                "value": "3%",
+                "icon": null
+              },
+              {
+                "value": "All augments offered this game will be prismatic tier.",
+                "icon": null
+              }
+            ],
+            [
+              {
+                "value": "Star Attraction",
+                "icon": "/tft/tables/champ/sm/19_leesin.avif"
+              },
+              {
+                "value": "3%",
+                "icon": null
+              },
+              {
+                "value": "Gain a 5-cost champion holding a recommended item that cannot be fielded until Stage 4-6.",
+                "icon": null
+              }
+            ],
+            [
+              {
+                "value": "Lucky Treasure",
+                "icon": "/tft/tables/champ/sm/19_drmundo.avif"
+              },
+              {
+                "value": "2.3%",
+                "icon": null
+              },
+              {
+                "value": "On Stage 3-5, all players gain a Radiant Lucky Item Chest.",
+                "icon": null
+              }
+            ],
+            [
+              {
+                "value": "Prismatic Tour",
+                "icon": "/tft/tables/champ/sm/19_sona.avif"
+              },
+              {
+                "value": "2.3%",
+                "icon": null
+              },
+              {
+                "value": "All augments offered this game will be prismatic tier. Start with 3 different 1-cost Prismatic Tour members.",
+                "icon": null
+              }
+            ],
+            [
+              {
+                "value": "Superstar",
+                "icon": "/tft/tables/champ/sm/19_xayah.avif"
+              },
+              {
+                "value": "1.5%",
+                "icon": null
+              },
+              {
+                "value": "Gain another copy of your starting champion every 3 combats.",
                 "icon": null
               }
             ]

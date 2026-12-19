@@ -34,22 +34,22 @@ test('the encounter board lists the pool with the odds of each one', async ({ pa
   await page.goto('/en/encounters');
 
   await expect(page.getByRole('heading', { name: 'Encounters', level: 1 })).toBeVisible();
-  await expect(page.getByText('20 of 20 encounters')).toBeVisible();
+  await expect(page.getByText('25 of 25 encounters')).toBeVisible();
 
   const cards = page.locator('[data-section="encounter-grid"] > div');
-  await expect(cards).toHaveCount(20);
+  await expect(cards).toHaveCount(25);
   // Sorted by odds, so the commonest roll leads and the rarest sits last.
-  await expect(cards.first()).toContainText('2 Cost Start');
-  await expect(cards.first()).toContainText('6.82%');
-  await expect(cards.last()).toContainText('Prismatic Party');
-  await expect(cards.last()).toContainText('2.27%');
+  await expect(cards.first()).toContainText('Augment Crescendo');
+  await expect(cards.first()).toContainText('6.00%');
+  await expect(cards.last()).toContainText('Superstar');
+  await expect(cards.last()).toContainText('1.50%');
 
   // The bar is a share of the biggest slot in the pool, not a raw percentage.
   const bar = cards.first().locator('.bg-brand');
   expect(((await bar.boundingBox())!.width / ((await cards.first().locator('.bg-util').boundingBox())!.width - 0.01))).toBeGreaterThan(0.95);
 
   // Only the encounters with a table of their own get the link.
-  await expect(page.getByRole('link', { name: /Loot table/ })).toHaveCount(1);
+  await expect(page.getByRole('link', { name: /Loot table/ })).toHaveCount(4);
   // The words are the game's, and the fetch source stays in the crawler.
   const body = await page.locator('body').innerText();
   expect(body).not.toMatch(/tftips|encounter-boards/i);
@@ -62,5 +62,5 @@ test('the encounter board lists the pool with the odds of each one', async ({ pa
 
   // The search reads the effect line too, so the forge shows up with the two anvil slots.
   await page.goto('/en/encounters?q=anvil');
-  await expect(cards).toHaveCount(3);
+  await expect(cards).toHaveCount(2);
 });

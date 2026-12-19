@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-19T16:53:50.522Z",
+  "generatedAt": "2026-12-19T17:10:40.058Z",
   "locale": "vi",
   "source": "en",
   "counts": {
-    "total": 1411,
-    "resolved": 1236,
+    "total": 1455,
+    "resolved": 1280,
     "resolvedBy": {
-      "worklist.json": 876,
+      "worklist.json": 920,
       "tft.json": 343,
       "messages.ts": 17
     },
     "bySurface": {
       "loot": {
-        "tasks": 934,
-        "resolved": 934,
+        "tasks": 978,
+        "resolved": 978,
         "kinds": [
           "card-description",
           "card-name",
@@ -8484,7 +8484,8 @@
         "pages[33].tables[1].rows[1][1]",
         "pages[33].tables[1].rows[2][1]",
         "pages[33].tables[1].rows[3][1]",
-        "pages[33].tables[1].rows[4][1]"
+        "pages[33].tables[1].rows[4][1]",
+        "pages[41].tables[0].rows[4][0]"
       ],
       "en": "Completed Item Anvil",
       "vi": "Đe Trang Bị Hoàn Chỉnh",
@@ -8529,7 +8530,8 @@
       "surface": "loot",
       "kind": "column-header",
       "paths": [
-        "pages[34].tables[0].headers[0]"
+        "pages[34].tables[0].headers[0]",
+        "pages[41].tables[0].headers[0]"
       ],
       "en": "Encounter",
       "vi": "Cuộc Gặp",
@@ -8551,7 +8553,8 @@
       "surface": "loot",
       "kind": "cell",
       "paths": [
-        "pages[34].tables[0].rows[0][0]"
+        "pages[34].tables[0].rows[0][0]",
+        "pages[41].tables[0].rows[1][0]"
       ],
       "en": "Cheaper Levels",
       "vi": "Lên Cấp Rẻ Hơn",
@@ -8575,7 +8578,8 @@
       "surface": "loot",
       "kind": "cell",
       "paths": [
-        "pages[34].tables[0].rows[1][0]"
+        "pages[34].tables[0].rows[1][0]",
+        "pages[41].tables[0].rows[9][0]"
       ],
       "en": "Gwen's Gifts",
       "vi": "Quà Của Gwen",
@@ -8600,7 +8604,8 @@
       "surface": "loot",
       "kind": "cell",
       "paths": [
-        "pages[34].tables[0].rows[2][0]"
+        "pages[34].tables[0].rows[2][0]",
+        "pages[41].tables[0].rows[10][0]"
       ],
       "en": "Item Forge",
       "vi": "Lò Rèn Trang Bị",
@@ -8624,7 +8629,8 @@
       "surface": "loot",
       "kind": "cell",
       "paths": [
-        "pages[34].tables[0].rows[3][0]"
+        "pages[34].tables[0].rows[3][0]",
+        "pages[41].tables[0].rows[11][0]"
       ],
       "en": "Reroll Subscription",
       "vi": "Gói Roll Miễn Phí",
@@ -8648,7 +8654,8 @@
       "surface": "loot",
       "kind": "cell",
       "paths": [
-        "pages[34].tables[0].rows[4][0]"
+        "pages[34].tables[0].rows[4][0]",
+        "pages[41].tables[0].rows[12][0]"
       ],
       "en": "Scuttle Party",
       "vi": "Tiệc Cua",
@@ -8672,7 +8679,8 @@
       "surface": "loot",
       "kind": "cell",
       "paths": [
-        "pages[34].tables[0].rows[5][0]"
+        "pages[34].tables[0].rows[5][0]",
+        "pages[41].tables[0].rows[16][0]"
       ],
       "en": "Beat Drop",
       "vi": "Nhịp Bùng Nổ",
@@ -8696,7 +8704,8 @@
       "surface": "loot",
       "kind": "cell",
       "paths": [
-        "pages[34].tables[0].rows[6][0]"
+        "pages[34].tables[0].rows[6][0]",
+        "pages[41].tables[0].rows[17][0]"
       ],
       "en": "Emblem Ensemble",
       "vi": "Bộ Ấn",
@@ -8720,7 +8729,8 @@
       "surface": "loot",
       "kind": "cell",
       "paths": [
-        "pages[34].tables[0].rows[7][0]"
+        "pages[34].tables[0].rows[7][0]",
+        "pages[41].tables[0].rows[22][0]"
       ],
       "en": "Lucky Treasure",
       "vi": "Kho Báu May Mắn",
@@ -8744,7 +8754,8 @@
       "surface": "loot",
       "kind": "cell",
       "paths": [
-        "pages[34].tables[0].rows[8][0]"
+        "pages[34].tables[0].rows[8][0]",
+        "pages[41].tables[0].rows[24][0]"
       ],
       "en": "Superstar",
       "vi": "Siêu Sao",
@@ -9047,7 +9058,8 @@
         "pages[38].tables[5].headers[1]",
         "pages[38].tables[6].headers[0]",
         "pages[38].tables[7].headers[1]",
-        "pages[38].tables[8].headers[6]"
+        "pages[38].tables[8].headers[6]",
+        "pages[41].tables[0].headers[1]"
       ],
       "en": "Odds",
       "vi": "Tỉ Lệ",
@@ -11536,6 +11548,530 @@
       ],
       "en": "Pool / Type",
       "vi": "Bể / Loại",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::page-title::encounter odds",
+      "surface": "loot",
+      "kind": "page-title",
+      "paths": [
+        "pages[41].title"
+      ],
+      "en": "Encounter Odds",
+      "vi": "Tỉ Lệ Kỳ Ngộ",
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::page-name::encounter odds",
+      "surface": "loot",
+      "kind": "page-name",
+      "paths": [
+        "pages[41].name"
+      ],
+      "en": "Encounter Odds",
+      "vi": "Tỉ Lệ Kỳ Ngộ",
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::table-title::encounter odds",
+      "surface": "loot",
+      "kind": "table-title",
+      "paths": [
+        "pages[41].tables[0].title"
+      ],
+      "en": "Encounter Odds",
+      "vi": "Tỉ Lệ Kỳ Ngộ",
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::column-header::description",
+      "surface": "loot",
+      "kind": "column-header",
+      "paths": [
+        "pages[41].tables[0].headers[2]"
+      ],
+      "en": "Description",
+      "vi": "Mô Tả",
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::cell::augment crescendo",
+      "surface": "loot",
+      "kind": "cell",
+      "paths": [
+        "pages[41].tables[0].rows[0][0]"
+      ],
+      "en": "Augment Crescendo",
+      "vi": "Khúc Cao Trào Nâng Cấp",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::cell::augments this game will be silver, gold, then prismatic tier.",
+      "surface": "loot",
+      "kind": "cell",
+      "paths": [
+        "pages[41].tables[0].rows[0][2]"
+      ],
+      "en": "Augments this game will be silver, gold, then prismatic tier.",
+      "vi": "Các Nâng Cấp trong trận này sẽ ở bậc Bạc, Vàng, rồi Kim Cương.",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::cell::each level costs 2 xp less.",
+      "surface": "loot",
+      "kind": "cell",
+      "paths": [
+        "pages[41].tables[0].rows[1][2]"
+      ],
+      "en": "Each level costs 2 XP less.",
+      "vi": "Mỗi lần lên cấp tốn ít hơn 2 XP.",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::cell::golden gala",
+      "surface": "loot",
+      "kind": "cell",
+      "paths": [
+        "pages[41].tables[0].rows[2][0]"
+      ],
+      "en": "Golden Gala",
+      "vi": "Gala Hoàng Kim",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::cell::all augments offered this game will be gold tier.",
+      "surface": "loot",
+      "kind": "cell",
+      "paths": [
+        "pages[41].tables[0].rows[2][2]"
+      ],
+      "en": "All augments offered this game will be gold tier.",
+      "vi": "Tất cả Nâng Cấp nhận được trong trận này sẽ ở bậc Vàng.",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::cell::scouting party",
+      "surface": "loot",
+      "kind": "cell",
+      "paths": [
+        "pages[41].tables[0].rows[3][0]"
+      ],
+      "en": "Scouting Party",
+      "vi": "Biệt Đội Trinh Sát",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::cell::gain +1 augment rerolls this game.",
+      "surface": "loot",
+      "kind": "cell",
+      "paths": [
+        "pages[41].tables[0].rows[3][2]"
+      ],
+      "en": "Gain +1 Augment rerolls this game.",
+      "vi": "Nhận +1 lượt đổi Nâng Cấp trong trận này.",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::cell::start with a completed item anvil.",
+      "surface": "loot",
+      "kind": "cell",
+      "paths": [
+        "pages[41].tables[0].rows[4][2]"
+      ],
+      "en": "Start with a completed item anvil.",
+      "vi": "Bắt đầu với 1 Đe Trang Bị Hoàn Chỉnh.",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::cell::component anvils",
+      "surface": "loot",
+      "kind": "cell",
+      "paths": [
+        "pages[41].tables[0].rows[5][0]"
+      ],
+      "en": "Component Anvils",
+      "vi": "Đe Linh Kiện",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::cell::start with 2 component anvils.",
+      "surface": "loot",
+      "kind": "cell",
+      "paths": [
+        "pages[41].tables[0].rows[5][2]"
+      ],
+      "en": "Start with 2 component anvils.",
+      "vi": "Bắt đầu với 2 Đe Linh Kiện.",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::cell::gold subscription",
+      "surface": "loot",
+      "kind": "cell",
+      "paths": [
+        "pages[41].tables[0].rows[6][0]"
+      ],
+      "en": "Gold Subscription",
+      "vi": "Gói Đăng Ký Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::cell::every stage, gain a random amount of gold. all players gain the same amount.",
+      "surface": "loot",
+      "kind": "cell",
+      "paths": [
+        "pages[41].tables[0].rows[6][2]"
+      ],
+      "en": "Every stage, gain a random amount of gold. All players gain the same amount.",
+      "vi": "Mỗi giai đoạn, nhận một lượng vàng ngẫu nhiên. Tất cả người chơi nhận lượng vàng bằng nhau.",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::cell::golden finale",
+      "surface": "loot",
+      "kind": "cell",
+      "paths": [
+        "pages[41].tables[0].rows[7][0]"
+      ],
+      "en": "Golden Finale",
+      "vi": "Kết Thúc Hoàng Kim",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::cell::the last augment offered this game will be gold tier.",
+      "surface": "loot",
+      "kind": "cell",
+      "paths": [
+        "pages[41].tables[0].rows[7][2]"
+      ],
+      "en": "The last augment offered this game will be gold tier.",
+      "vi": "Nâng Cấp cuối cùng nhận được trong trận này sẽ ở bậc Vàng.",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::cell::golden prelude",
+      "surface": "loot",
+      "kind": "cell",
+      "paths": [
+        "pages[41].tables[0].rows[8][0]"
+      ],
+      "en": "Golden Prelude",
+      "vi": "Khúc Dạo Hoàng Kim",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::cell::the first augment offered this game will be gold tier.",
+      "surface": "loot",
+      "kind": "cell",
+      "paths": [
+        "pages[41].tables[0].rows[8][2]"
+      ],
+      "en": "The first augment offered this game will be gold tier.",
+      "vi": "Nâng Cấp đầu tiên nhận được trong trận này sẽ ở bậc Vàng.",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::cell::after the first 2 carousels, get a component and a consumable that breaks apart items.",
+      "surface": "loot",
+      "kind": "cell",
+      "paths": [
+        "pages[41].tables[0].rows[9][2]"
+      ],
+      "en": "After the first 2 carousels, get a component and a consumable that breaks apart items.",
+      "vi": "Sau 2 vòng đi chợ đầu tiên, nhận 1 trang bị thành phần và 1 vật phẩm tiêu thụ có thể tháo rời trang bị.",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::cell::on stage 3-3, all players gain 2 random completed items and 2 reforgers.",
+      "surface": "loot",
+      "kind": "cell",
+      "paths": [
+        "pages[41].tables[0].rows[10][2]"
+      ],
+      "en": "On Stage 3-3, all players gain 2 random completed items and 2 Reforgers.",
+      "vi": "Ở Giai Đoạn 3-3, tất cả người chơi nhận 2 trang bị hoàn chỉnh ngẫu nhiên và 2 Búa Rèn Lại.",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::cell::at the start of every stage, gain free shop rerolls.",
+      "surface": "loot",
+      "kind": "cell",
+      "paths": [
+        "pages[41].tables[0].rows[11][2]"
+      ],
+      "en": "At the start of every stage, gain free Shop rerolls.",
+      "vi": "Vào đầu mỗi giai đoạn, nhận lượt Đổi Cửa Hàng miễn phí.",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::cell::non-player combat rounds are replaced with crabs that drop bonus loot.",
+      "surface": "loot",
+      "kind": "cell",
+      "paths": [
+        "pages[41].tables[0].rows[12][2]"
+      ],
+      "en": "Non-player combat rounds are replaced with crabs that drop bonus loot.",
+      "vi": "Các vòng giao tranh với quái được thay bằng những con cua cho thêm loot khi bị hạ.",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::cell::2 cost start",
+      "surface": "loot",
+      "kind": "cell",
+      "paths": [
+        "pages[41].tables[0].rows[13][0]"
+      ],
+      "en": "2 Cost Start",
+      "vi": "Khởi Đầu Với Tướng 2 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::cell::start with a random 2-cost champion this game.",
+      "surface": "loot",
+      "kind": "cell",
+      "paths": [
+        "pages[41].tables[0].rows[13][2]"
+      ],
+      "en": "Start with a random 2-cost champion this game.",
+      "vi": "Bắt đầu với 1 tướng 2 vàng ngẫu nhiên trong trận này.",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::cell::3 cost start",
+      "surface": "loot",
+      "kind": "cell",
+      "paths": [
+        "pages[41].tables[0].rows[14][0]"
+      ],
+      "en": "3 Cost Start",
+      "vi": "Khởi Đầu Với Tướng 3 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::cell::start with a random 3-cost champion this game.",
+      "surface": "loot",
+      "kind": "cell",
+      "paths": [
+        "pages[41].tables[0].rows[14][2]"
+      ],
+      "en": "Start with a random 3-cost champion this game.",
+      "vi": "Bắt đầu với 1 tướng 3 vàng ngẫu nhiên trong trận này.",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::cell::upgraded start",
+      "surface": "loot",
+      "kind": "cell",
+      "paths": [
+        "pages[41].tables[0].rows[15][0]"
+      ],
+      "en": "Upgraded Start",
+      "vi": "Nâng Cấp Khởi Điểm",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::cell::start with a 2-star champion this game.",
+      "surface": "loot",
+      "kind": "cell",
+      "paths": [
+        "pages[41].tables[0].rows[15][2]"
+      ],
+      "en": "Start with a 2-star champion this game.",
+      "vi": "Bắt đầu với 1 tướng 2 sao trong trận này.",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::cell::get an orb of powerful loot at 40 player health.",
+      "surface": "loot",
+      "kind": "cell",
+      "paths": [
+        "pages[41].tables[0].rows[16][2]"
+      ],
+      "en": "Get an orb of powerful loot at 40 player health.",
+      "vi": "Nhận một quả cầu chứa loot mạnh khi còn 40 máu người chơi.",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::cell::start with 3 random emblems.",
+      "surface": "loot",
+      "kind": "cell",
+      "paths": [
+        "pages[41].tables[0].rows[17][2]"
+      ],
+      "en": "Start with 3 random emblems.",
+      "vi": "Bắt đầu với 3 Ấn ngẫu nhiên.",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::cell::prismatic finale",
+      "surface": "loot",
+      "kind": "cell",
+      "paths": [
+        "pages[41].tables[0].rows[18][0]"
+      ],
+      "en": "Prismatic Finale",
+      "vi": "Kết Thúc Tối Thượng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::cell::the last augment round will be prismatic tier.",
+      "surface": "loot",
+      "kind": "cell",
+      "paths": [
+        "pages[41].tables[0].rows[18][2]"
+      ],
+      "en": "The last augment round will be prismatic tier.",
+      "vi": "Vòng nâng cấp cuối cùng sẽ ở bậc Kim Cương.",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::cell::prismatic opener",
+      "surface": "loot",
+      "kind": "cell",
+      "paths": [
+        "pages[41].tables[0].rows[19][0]"
+      ],
+      "en": "Prismatic Opener",
+      "vi": "Mở Đầu Với Nâng Cấp Kim Cương",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::cell::the first augment offered this game will be prismatic tier.",
+      "surface": "loot",
+      "kind": "cell",
+      "paths": [
+        "pages[41].tables[0].rows[19][2]"
+      ],
+      "en": "The first augment offered this game will be prismatic tier.",
+      "vi": "Nâng Cấp đầu tiên nhận được trong trận này sẽ ở bậc Kim Cương.",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::cell::prismatic party",
+      "surface": "loot",
+      "kind": "cell",
+      "paths": [
+        "pages[41].tables[0].rows[20][0]"
+      ],
+      "en": "Prismatic Party",
+      "vi": "Tiệc Kim Cương",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::cell::all augments offered this game will be prismatic tier.",
+      "surface": "loot",
+      "kind": "cell",
+      "paths": [
+        "pages[41].tables[0].rows[20][2]"
+      ],
+      "en": "All augments offered this game will be prismatic tier.",
+      "vi": "Tất cả Nâng Cấp nhận được trong trận này sẽ ở bậc Kim Cương.",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::cell::star attraction",
+      "surface": "loot",
+      "kind": "cell",
+      "paths": [
+        "pages[41].tables[0].rows[21][0]"
+      ],
+      "en": "Star Attraction",
+      "vi": "Sức Hút Tinh Tú",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::cell::gain a 5-cost champion holding a recommended item that cannot be fielded until stage 4-6.",
+      "surface": "loot",
+      "kind": "cell",
+      "paths": [
+        "pages[41].tables[0].rows[21][2]"
+      ],
+      "en": "Gain a 5-cost champion holding a recommended item that cannot be fielded until Stage 4-6.",
+      "vi": "Nhận 1 tướng 5 vàng mang trang bị đề xuất, nhưng không thể triển khai cho đến Giai Đoạn 4-6.",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::cell::on stage 3-5, all players gain a radiant lucky item chest.",
+      "surface": "loot",
+      "kind": "cell",
+      "paths": [
+        "pages[41].tables[0].rows[22][2]"
+      ],
+      "en": "On Stage 3-5, all players gain a Radiant Lucky Item Chest.",
+      "vi": "Ở Giai Đoạn 3-5, tất cả người chơi nhận 1 Rương Trang Bị May Mắn Ánh Sáng.",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::cell::prismatic tour",
+      "surface": "loot",
+      "kind": "cell",
+      "paths": [
+        "pages[41].tables[0].rows[23][0]"
+      ],
+      "en": "Prismatic Tour",
+      "vi": "Nhạc Hội Muôn Màu",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::cell::all augments offered this game will be prismatic tier. start with 3 different 1-cost prismatic tour members.",
+      "surface": "loot",
+      "kind": "cell",
+      "paths": [
+        "pages[41].tables[0].rows[23][2]"
+      ],
+      "en": "All augments offered this game will be prismatic tier. Start with 3 different 1-cost Prismatic Tour members.",
+      "vi": "Tất cả Nâng Cấp nhận được trong trận này sẽ ở bậc Kim Cương. Khởi đầu với 3 thành viên Nhạc Hội Muôn Màu 1 vàng khác nhau.",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
+    },
+    {
+      "id": "loot::cell::gain another copy of your starting champion every 3 combats.",
+      "surface": "loot",
+      "kind": "cell",
+      "paths": [
+        "pages[41].tables[0].rows[24][2]"
+      ],
+      "en": "Gain another copy of your starting champion every 3 combats.",
+      "vi": "Nhận thêm 1 bản sao của tướng khởi đầu sau mỗi 3 vòng giao tranh.",
       "mentionsEntity": true,
       "resolvedBy": "worklist.json"
     },

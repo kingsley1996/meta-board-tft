@@ -1,15 +1,15 @@
 # Bản dịch tiếng Việt — danh sách chuỗi cần dịch
 
-Sinh tự động bởi `scripts/extract-translation-tasks.mjs` — 2026-12-19T16:53:50.522Z
+Sinh tự động bởi `scripts/extract-translation-tasks.mjs` — 2026-12-19T17:10:40.058Z
 
-Tổng cộng **1411** chuỗi.
-Trong đó **1236** đã có bản tiếng Việt từ dữ liệu hiện có,
+Tổng cộng **1455** chuỗi.
+Trong đó **1280** đã có bản tiếng Việt từ dữ liệu hiện có,
 còn **175** chuỗi hoặc đoạn nội dung chưa dịch.
 Sau khi điền `vi`, chạy lại script để tạo `packages/shared/data/translation-catalog.json`; các trang EN/VI sẽ đọc bản dịch này.
 
 | Nhóm | Tổng | Sẵn có | Cần dịch | Loại |
 |---|---|---|---|---|
-| `loot` | 934 | 934 | 0 | card-description, card-name, category-heading, cell, column-header, outcome-item, owner-description, owner-name, owner-stage, page-name, page-title, table-group, table-note, table-title |
+| `loot` | 978 | 978 | 0 | card-description, card-name, category-heading, cell, column-header, outcome-item, owner-description, owner-name, owner-stage, page-name, page-title, table-group, table-note, table-title |
 | `economy` | 229 | 76 | 153 | comp-name, comp-tip, round-plan, strategy-name |
 | `tips` | 18 | 18 | 0 | article-list-item, article-paragraph |
 | `mechanics` | 28 | 27 | 1 | set-name, topic-title |
@@ -22,9 +22,9 @@ Chạy lại `node scripts/extract-translation-tasks.mjs` để cập nhật dan
 > Chỉ dịch văn bản tiếng Anh. Giữ nguyên tên tướng, tộc hệ, trang bị,
 > nâng cấp, con số và ký hiệu (`2-1`, `4-2`, `Lv.8`, `%`).
 
-## loot (934)
+## loot (978)
 
-### Đã có sẵn — cần kiểm tra lại (934)
+### Đã có sẵn — cần kiểm tra lại (978)
 
 | # | Loại | EN | VI (từ nguồn sẵn có) | Nguồn |
 |---|---|---|---|---|
@@ -941,27 +941,71 @@ Chạy lại `node scripts/extract-translation-tasks.mjs` để cập nhật dan
 | 911 | table-title | Champion Pool | Bể Tướng | worklist.json |
 | 912 | cell | Types | Loại | worklist.json |
 | 913 | cell | Pool / Type | Bể / Loại | worklist.json |
-| 914 | card-name | Gold income | Thu nhập vàng | messages.ts |
-| 915 | category-heading | Traits | Tộc hệ | messages.ts |
-| 916 | category-heading | Champions | Tướng | messages.ts |
-| 917 | category-heading | Augments | Nâng cấp | messages.ts |
-| 918 | category-heading | Items | Trang bị | messages.ts |
-| 919 | category-heading | Encounters | Gặp gỡ | worklist.json |
-| 920 | category-heading | System | Hệ thống | messages.ts |
-| 921 | table-group | How Bling Builds Up | Cách Tích Lũy Hào Nhoáng | worklist.json |
-| 922 | table-group | Bank Gain and Chance by Stage | Lãi Ngân Hàng Và Tỉ Lệ Theo Giai Đoạn | worklist.json |
-| 923 | table-group | Prices and Conditions by Cost | Giá Và Điều Kiện Theo Giá Tướng | worklist.json |
-| 924 | table-group | Total by Decibels Allocated | Tổng Theo Decibel Đã Phân Bổ | worklist.json |
-| 925 | table-group | Gold Dropped on Kill | Vàng Rơi Khi Hạ Gục | worklist.json |
-| 926 | table-group | Groups | Nhóm | worklist.json |
-| 927 | table-group | Odds | Tỉ Lệ | worklist.json |
-| 928 | table-group | Beats Required per Emblem | Số Nhịp Cần Mỗi Ấn | worklist.json |
-| 929 | table-group | Stage 2 | Giai Đoạn 2 | worklist.json |
-| 930 | table-group | Stage 3 | Giai Đoạn 3 | worklist.json |
-| 931 | table-group | Stage 4 | Giai Đoạn 4 | worklist.json |
-| 932 | table-group | Stage 5+ | Giai Đoạn 5+ | worklist.json |
-| 933 | table-group | Stage 1 | Giai Đoạn 1 | worklist.json |
-| 934 | table-group | Components in the Whole Game (PvE Only) | Thành Phần Trong Cả Trận (Chỉ PvE) | worklist.json |
+| 914 | page-title | Encounter Odds | Tỉ Lệ Kỳ Ngộ | worklist.json |
+| 915 | page-name | Encounter Odds | Tỉ Lệ Kỳ Ngộ | worklist.json |
+| 916 | table-title | Encounter Odds | Tỉ Lệ Kỳ Ngộ | worklist.json |
+| 917 | column-header | Description | Mô Tả | worklist.json |
+| 918 | cell | Augment Crescendo | Khúc Cao Trào Nâng Cấp | worklist.json |
+| 919 | cell | Augments this game will be silver, gold, then prismatic tier. | Các Nâng Cấp trong trận này sẽ ở bậc Bạc, Vàng, rồi Kim Cương. | worklist.json |
+| 920 | cell | Each level costs 2 XP less. | Mỗi lần lên cấp tốn ít hơn 2 XP. | worklist.json |
+| 921 | cell | Golden Gala | Gala Hoàng Kim | worklist.json |
+| 922 | cell | All augments offered this game will be gold tier. | Tất cả Nâng Cấp nhận được trong trận này sẽ ở bậc Vàng. | worklist.json |
+| 923 | cell | Scouting Party | Biệt Đội Trinh Sát | worklist.json |
+| 924 | cell | Gain +1 Augment rerolls this game. | Nhận +1 lượt đổi Nâng Cấp trong trận này. | worklist.json |
+| 925 | cell | Start with a completed item anvil. | Bắt đầu với 1 Đe Trang Bị Hoàn Chỉnh. | worklist.json |
+| 926 | cell | Component Anvils | Đe Linh Kiện | worklist.json |
+| 927 | cell | Start with 2 component anvils. | Bắt đầu với 2 Đe Linh Kiện. | worklist.json |
+| 928 | cell | Gold Subscription | Gói Đăng Ký Vàng | worklist.json |
+| 929 | cell | Every stage, gain a random amount of gold. All players gain the same amount. | Mỗi giai đoạn, nhận một lượng vàng ngẫu nhiên. Tất cả người chơi nhận lượng vàng bằng nhau. | worklist.json |
+| 930 | cell | Golden Finale | Kết Thúc Hoàng Kim | worklist.json |
+| 931 | cell | The last augment offered this game will be gold tier. | Nâng Cấp cuối cùng nhận được trong trận này sẽ ở bậc Vàng. | worklist.json |
+| 932 | cell | Golden Prelude | Khúc Dạo Hoàng Kim | worklist.json |
+| 933 | cell | The first augment offered this game will be gold tier. | Nâng Cấp đầu tiên nhận được trong trận này sẽ ở bậc Vàng. | worklist.json |
+| 934 | cell | After the first 2 carousels, get a component and a consumable that breaks apart items. | Sau 2 vòng đi chợ đầu tiên, nhận 1 trang bị thành phần và 1 vật phẩm tiêu thụ có thể tháo rời trang bị. | worklist.json |
+| 935 | cell | On Stage 3-3, all players gain 2 random completed items and 2 Reforgers. | Ở Giai Đoạn 3-3, tất cả người chơi nhận 2 trang bị hoàn chỉnh ngẫu nhiên và 2 Búa Rèn Lại. | worklist.json |
+| 936 | cell | At the start of every stage, gain free Shop rerolls. | Vào đầu mỗi giai đoạn, nhận lượt Đổi Cửa Hàng miễn phí. | worklist.json |
+| 937 | cell | Non-player combat rounds are replaced with crabs that drop bonus loot. | Các vòng giao tranh với quái được thay bằng những con cua cho thêm loot khi bị hạ. | worklist.json |
+| 938 | cell | 2 Cost Start | Khởi Đầu Với Tướng 2 Vàng | worklist.json |
+| 939 | cell | Start with a random 2-cost champion this game. | Bắt đầu với 1 tướng 2 vàng ngẫu nhiên trong trận này. | worklist.json |
+| 940 | cell | 3 Cost Start | Khởi Đầu Với Tướng 3 Vàng | worklist.json |
+| 941 | cell | Start with a random 3-cost champion this game. | Bắt đầu với 1 tướng 3 vàng ngẫu nhiên trong trận này. | worklist.json |
+| 942 | cell | Upgraded Start | Nâng Cấp Khởi Điểm | worklist.json |
+| 943 | cell | Start with a 2-star champion this game. | Bắt đầu với 1 tướng 2 sao trong trận này. | worklist.json |
+| 944 | cell | Get an orb of powerful loot at 40 player health. | Nhận một quả cầu chứa loot mạnh khi còn 40 máu người chơi. | worklist.json |
+| 945 | cell | Start with 3 random emblems. | Bắt đầu với 3 Ấn ngẫu nhiên. | worklist.json |
+| 946 | cell | Prismatic Finale | Kết Thúc Tối Thượng | worklist.json |
+| 947 | cell | The last augment round will be prismatic tier. | Vòng nâng cấp cuối cùng sẽ ở bậc Kim Cương. | worklist.json |
+| 948 | cell | Prismatic Opener | Mở Đầu Với Nâng Cấp Kim Cương | worklist.json |
+| 949 | cell | The first augment offered this game will be prismatic tier. | Nâng Cấp đầu tiên nhận được trong trận này sẽ ở bậc Kim Cương. | worklist.json |
+| 950 | cell | Prismatic Party | Tiệc Kim Cương | worklist.json |
+| 951 | cell | All augments offered this game will be prismatic tier. | Tất cả Nâng Cấp nhận được trong trận này sẽ ở bậc Kim Cương. | worklist.json |
+| 952 | cell | Star Attraction | Sức Hút Tinh Tú | worklist.json |
+| 953 | cell | Gain a 5-cost champion holding a recommended item that cannot be fielded until Stage 4-6. | Nhận 1 tướng 5 vàng mang trang bị đề xuất, nhưng không thể triển khai cho đến Giai Đoạn 4-6. | worklist.json |
+| 954 | cell | On Stage 3-5, all players gain a Radiant Lucky Item Chest. | Ở Giai Đoạn 3-5, tất cả người chơi nhận 1 Rương Trang Bị May Mắn Ánh Sáng. | worklist.json |
+| 955 | cell | Prismatic Tour | Nhạc Hội Muôn Màu | worklist.json |
+| 956 | cell | All augments offered this game will be prismatic tier. Start with 3 different 1-cost Prismatic Tour members. | Tất cả Nâng Cấp nhận được trong trận này sẽ ở bậc Kim Cương. Khởi đầu với 3 thành viên Nhạc Hội Muôn Màu 1 vàng khác nhau. | worklist.json |
+| 957 | cell | Gain another copy of your starting champion every 3 combats. | Nhận thêm 1 bản sao của tướng khởi đầu sau mỗi 3 vòng giao tranh. | worklist.json |
+| 958 | card-name | Gold income | Thu nhập vàng | messages.ts |
+| 959 | category-heading | Traits | Tộc hệ | messages.ts |
+| 960 | category-heading | Champions | Tướng | messages.ts |
+| 961 | category-heading | Augments | Nâng cấp | messages.ts |
+| 962 | category-heading | Items | Trang bị | messages.ts |
+| 963 | category-heading | Encounters | Gặp gỡ | worklist.json |
+| 964 | category-heading | System | Hệ thống | messages.ts |
+| 965 | table-group | How Bling Builds Up | Cách Tích Lũy Hào Nhoáng | worklist.json |
+| 966 | table-group | Bank Gain and Chance by Stage | Lãi Ngân Hàng Và Tỉ Lệ Theo Giai Đoạn | worklist.json |
+| 967 | table-group | Prices and Conditions by Cost | Giá Và Điều Kiện Theo Giá Tướng | worklist.json |
+| 968 | table-group | Total by Decibels Allocated | Tổng Theo Decibel Đã Phân Bổ | worklist.json |
+| 969 | table-group | Gold Dropped on Kill | Vàng Rơi Khi Hạ Gục | worklist.json |
+| 970 | table-group | Groups | Nhóm | worklist.json |
+| 971 | table-group | Odds | Tỉ Lệ | worklist.json |
+| 972 | table-group | Beats Required per Emblem | Số Nhịp Cần Mỗi Ấn | worklist.json |
+| 973 | table-group | Stage 2 | Giai Đoạn 2 | worklist.json |
+| 974 | table-group | Stage 3 | Giai Đoạn 3 | worklist.json |
+| 975 | table-group | Stage 4 | Giai Đoạn 4 | worklist.json |
+| 976 | table-group | Stage 5+ | Giai Đoạn 5+ | worklist.json |
+| 977 | table-group | Stage 1 | Giai Đoạn 1 | worklist.json |
+| 978 | table-group | Components in the Whole Game (PvE Only) | Thành Phần Trong Cả Trận (Chỉ PvE) | worklist.json |
 
 ## economy (229)
 
