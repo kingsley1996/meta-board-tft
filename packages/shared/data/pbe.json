@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-16T07:40:30.160Z",
+  "generatedAt": "2026-12-19T06:51:25.789Z",
   "patch": "19.3",
   "set": 19,
   "isPbe": true,
   "source": {
     "provider": "tftips-catalog",
-    "fetchedAt": "2026-12-16T07:39:20.049Z"
+    "fetchedAt": "2026-12-19T06:50:08.931Z"
   },
   "baseline": {
     "patch": "19.2",
     "provider": "tftips-catalog",
-    "fetchedAt": "2026-12-16T07:39:24.572Z"
+    "fetchedAt": "2026-12-19T06:50:13.786Z"
   },
   "coverage": {
     "champs": {
@@ -31,7 +31,7 @@
     }
   },
   "stats": {
-    "rows": 40,
+    "rows": 42,
     "added": 0,
     "removed": 0,
     "editorial": 10,
@@ -39,6 +39,54 @@
     "skipped": 0
   },
   "rows": [
+    {
+      "ref": "DA_19_Annie",
+      "slug": "da-19-annie",
+      "kind": "champion",
+      "table": "champions",
+      "name": {
+        "en": "Annie",
+        "vi": "Annie"
+      },
+      "icon": "/tft/set19/champions/da-annie19.webp",
+      "cost": 2,
+      "day": null,
+      "dayDate": null,
+      "heading": "CHAMPION ABILITIES",
+      "field": {
+        "en": "Shield"
+      },
+      "from": "325/375/525",
+      "to": "300/350/475",
+      "direction": "nerf",
+      "note": {
+        "en": "Gain 300/350/475 Shield for 4 seconds. Unleash a cone of fire, dealing 80/120/180 magic damage to enemies. 1% Burn and Wound them for 4 seconds."
+      }
+    },
+    {
+      "ref": "DA_19_Jax",
+      "slug": "da-19-jax",
+      "kind": "champion",
+      "table": "champions",
+      "name": {
+        "en": "Jax",
+        "vi": "Jax"
+      },
+      "icon": "/tft/set19/champions/da-jax19.webp",
+      "cost": 2,
+      "day": null,
+      "dayDate": null,
+      "heading": "CHAMPION ABILITIES",
+      "field": {
+        "en": "magic damage and healing"
+      },
+      "from": "200/300/480",
+      "to": "190/285/450",
+      "direction": "nerf",
+      "note": {
+        "en": "Bash the current target, dealing 190/285/450 magic damage and healing for 20% of damage dealt. Gain 15% Attack Speed for the rest of combat. ; EDM Upgrade: Fire beams at the 2 nearest enemies that deal 42/63/100 42/63/100 magic damage, reduced by 40% for each enemy they pass through."
+      }
+    },
     {
       "ref": "DA_AdvancedLoan",
       "slug": "da-advancedloan",
@@ -1001,7 +1049,7 @@
     }
   ],
   "counts": {
-    "nerf": 23,
+    "nerf": 25,
     "adjust": 16,
     "buff": 1
   },

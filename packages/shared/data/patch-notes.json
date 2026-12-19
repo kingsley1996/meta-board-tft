@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T04:48:58.760Z",
+  "generatedAt": "2026-12-19T06:50:39.323Z",
   "latestPatch": "19.2",
   "livePatch": "19.2",
   "patches": [
@@ -14,7 +14,7 @@
       "publishedAt": "2026-12-15T19:00:00.000Z",
       "updatedAt": "2026-12-15T19:00:00.000Z",
       "version": "19.2",
-      "revision": "ALJp3H0jgXC2DdrW6ewK0l",
+      "revision": "5kbBqLhfzyGqr99eMNRmFc",
       "sha256": {
         "en": "5e440c060d7b6c0109d502252d3580a9947bd123503e6369371156970cc0a32e",
         "vi": "5d138a3d3260a189b71e607b6cd266f48a19961af8853508ecc3ade02d208899"

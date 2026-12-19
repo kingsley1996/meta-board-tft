@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T04:51:30.333Z",
+  "generatedAt": "2026-12-19T06:52:57.084Z",
   "set": 19,
   "patch": "19.2",
   "sources": [
@@ -26,7 +26,7 @@
   "seedSimilar": 0.6,
   "measureSimilar": 0.5,
   "overlaySimilar": 0.6,
-  "total": 8,
+  "total": 9,
   "candidates": [
     {
       "title": "Beach Pop Graves Aurora",
@@ -226,8 +226,8 @@
       "playstyle": "Fast 8 · Graves carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 5.1,
-        "games": 4091,
+        "avg": 5.12,
+        "games": 4638,
         "level": 8
       },
       "statsSource": "MetaTFT",
@@ -442,23 +442,9 @@
           "stars": null
         },
         {
-          "name": "Lucian",
-          "row": 3,
-          "col": 6,
-          "items": [],
-          "stars": null
-        },
-        {
           "name": "Galio",
           "row": 0,
           "col": 4,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Yone",
-          "row": 3,
-          "col": 3,
           "items": [],
           "stars": null
         },
@@ -468,30 +454,17 @@
           "col": 2,
           "items": [
             "Warmog's Armor",
-            "Bramble Vest",
-            "Dragon's Claw"
+            "Protector's Vow",
+            "Gargoyle Stoneplate"
           ],
           "stars": null
         },
         {
-          "name": "Xayah",
-          "row": 3,
-          "col": 0,
-          "items": [
-            "Last Whisper",
-            "Spear of Shojin",
-            "Infinity Edge"
-          ],
-          "stars": null
-        },
-        {
-          "name": "Yuumi",
+          "name": "Lucian",
           "row": 3,
           "col": 1,
           "items": [
-            "Morellonomicon",
-            "Spear of Shojin",
-            "Void Staff"
+            "Last Whisper"
           ],
           "stars": null
         },
@@ -503,10 +476,39 @@
           "stars": null
         },
         {
+          "name": "Xayah",
+          "row": 3,
+          "col": 0,
+          "items": [
+            "Blue Buff",
+            "Infinity Edge",
+            "Striker's Flail"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Yone",
+          "row": 3,
+          "col": 6,
+          "items": [],
+          "stars": null
+        },
+        {
           "name": "Smeech",
           "row": 3,
-          "col": 2,
+          "col": 5,
           "items": [],
+          "stars": null
+        },
+        {
+          "name": "Yuumi",
+          "row": 3,
+          "col": 3,
+          "items": [
+            "Morellonomicon",
+            "Spear of Shojin",
+            "Void Staff"
+          ],
           "stars": null
         }
       ],
@@ -518,9 +520,9 @@
       ],
       "carry": "Xayah",
       "items": [
-        "Last Whisper",
-        "Spear of Shojin",
-        "Infinity Edge"
+        "Blue Buff",
+        "Infinity Edge",
+        "Striker's Flail"
       ],
       "augments": [
         "All That Shimmers",
@@ -923,12 +925,12 @@
       "situational": false,
       "style": "Reroll",
       "difficulty": 1,
-      "trend": null,
+      "trend": "down",
       "playstyle": "Reroll · Kayn carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 5.7,
-        "games": 1142,
+        "avg": 5.85,
+        "games": 1641,
         "level": 8
       },
       "statsSource": "MetaTFT",
@@ -1261,12 +1263,12 @@
       "situational": false,
       "style": "Reroll",
       "difficulty": 1,
-      "trend": null,
+      "trend": "up",
       "playstyle": "Reroll · Bard carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 4.78,
-        "games": 12532,
+        "avg": 4.67,
+        "games": 18656,
         "level": 7
       },
       "statsSource": "MetaTFT",
@@ -1415,8 +1417,175 @@
       "overlay": {
         "slug": "bard-swiftstriker",
         "jaccard": 1,
-        "tier": "C"
+        "tier": "B"
       },
+      "reason": "1 nguồn guide, số liệu chưa đủ cứu"
+    },
+    {
+      "title": "Dig on This Jazz Reroll",
+      "titleVi": null,
+      "tier": "X",
+      "situational": true,
+      "style": "Reroll",
+      "difficulty": 2,
+      "trend": null,
+      "playstyle": "Reroll · Galio carry",
+      "playstyleVi": null,
+      "stats": {
+        "avg": null,
+        "games": 0,
+        "level": null
+      },
+      "statsSource": null,
+      "units": [
+        {
+          "name": "Ziggs",
+          "row": 3,
+          "col": 4,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Ezreal",
+          "row": 3,
+          "col": 2,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Tristana",
+          "row": 3,
+          "col": 3,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Lucian",
+          "row": 3,
+          "col": 0,
+          "items": [
+            "Spear of Shojin",
+            "Last Whisper",
+            "Infinity Edge"
+          ],
+          "stars": 3
+        },
+        {
+          "name": "Swain",
+          "row": 1,
+          "col": 2,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Bard",
+          "row": 3,
+          "col": 1,
+          "items": [
+            "Jeweled Gauntlet",
+            "Spear of Shojin",
+            "Morellonomicon"
+          ],
+          "stars": 3
+        },
+        {
+          "name": "Galio",
+          "row": 0,
+          "col": 3,
+          "items": [
+            "Gargoyle Stoneplate",
+            "Spirit Visage",
+            "Warmog's Armor"
+          ],
+          "stars": 3
+        }
+      ],
+      "early": [
+        "Ziggs",
+        "Kobuko",
+        "Lucian",
+        "Galio"
+      ],
+      "carry": "Galio",
+      "items": [
+        "Gargoyle Stoneplate",
+        "Spirit Visage",
+        "Warmog's Armor"
+      ],
+      "augments": [
+        "Heroic Grab Bag",
+        "Jazz Circlet",
+        "Swordsmith",
+        "Staffsmith",
+        "Small Grab Bag",
+        "Radiant Relics",
+        "Commerce Core"
+      ],
+      "augmentTypes": [
+        "ITEMS",
+        "ECON",
+        "COMBAT"
+      ],
+      "alt": [
+        {
+          "name": "Lucian",
+          "stars": null,
+          "items": [
+            "Gold Collector"
+          ]
+        }
+      ],
+      "levelNine": [
+        {
+          "name": "Miss Fortune",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Smeech",
+          "stars": null,
+          "items": [],
+          "level": 9
+        }
+      ],
+      "tips": "Play with Dig on This augment only. Do NOT equip Bard's horn because he will do no damage with his ability. Any R&B can unlock Smeech on 9. Miss Fortune can cap the board over Tristana end game.",
+      "tipsVi": null,
+      "stages": [
+        {
+          "stage": "Stage 2",
+          "text": "Ideally play around a Ziggs 2 + Bard opener that can win streak. Unlock Kobuko + Tristana to farm early Hyperpop rewards."
+        },
+        {
+          "stage": "Stage 3",
+          "text": "Add Jazz and frontline as you go. You often need econ or item augment by now. If you are very rich, you can level to 7 early on 3-5 and roll for upgrades."
+        },
+        {
+          "stage": "Stage 4",
+          "text": "Level to 7 and roll until you have Bard, Galio, and Lucian all 2*. Then econ up and slow roll for 3*. Once you finish, push levels for Smeech."
+        }
+      ],
+      "cover": {
+        "kind": "augment",
+        "name": "Dig on This"
+      },
+      "sources": [
+        "tftacademy"
+      ],
+      "sourceCount": 1,
+      "variants": [],
+      "links": [
+        {
+          "source": "tftacademy",
+          "name": "Dig on This Jazz Reroll",
+          "url": null,
+          "tier": "X"
+        }
+      ],
+      "slug": "dig-on-this-jazz-reroll",
+      "gaps": [],
+      "score": 0.263,
+      "rescued": null,
+      "overlay": null,
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
     }
   ]
