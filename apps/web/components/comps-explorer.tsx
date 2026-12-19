@@ -7,6 +7,7 @@ import { fetchComps, type ApiComp, type CompSummary, type CompsInitial, type Com
 import { tierRank, type Tier } from '@/lib/tiers';
 import type { Lang } from '@/lib/i18n';
 import { messages } from '@/lib/messages';
+import { championOptions, compMatchesChampions, filterChampionOptions } from '@/lib/comp-search';
 import { compVariants, variantRows } from '@/lib/variants';
 import { teamCode } from '@/lib/team-code';
 import { CoverBadge, costOf, tierColor, TierChip, TierTabs, UnitHex } from './ui';
@@ -54,12 +55,11 @@ const rowKeyOf = (row: HTMLElement) => row.dataset.tierRow ?? '';
 // this is a sliver of border rather than the comp the reader clicked.
 const PANEL_HEAD = 180;
 
-// The reader's own filters on the board, held at module level like the names view:
-// /en and /vi are different routes, so a locale switch remounts the explorer and a
-// list narrowed from 54 comps to 4 would re-open at full length under them.
-// A comp detail does not inherit them — a query that no longer matches the open
-// comp filters out its row, and with no row the panel has nowhere to sit.
-let savedQuery = '';
+// The reader's filters on the board live at module level like the names view:
+// /en and /vi are different routes, so a locale switch remounts the explorer.
+// The picked champion chips carry into a comp detail too, so the comps the
+// reader was looking for stay lit while they read one (or pick a dimmed one).
+let savedChampions: string[] = [];
 let savedStyle = 'All';
 let savedSort: 'default' | 'popular' = 'default';
 
@@ -93,7 +93,11 @@ export function CompsExplorer({
   const hrefFor = hrefForProp ?? ((slug: string) => `/${lang}/tierlist/comps/${slug}`);
   const closeHref = closeHrefProp ?? `/${lang}/tierlist/comps`;
   const [sort, setSort] = useState<'default' | 'popular'>(openSlug ? 'default' : savedSort);
-  const [query, setQuery] = useState(openSlug ? '' : savedQuery);
+  const [champions, setChampions] = useState<string[]>(() => [...savedChampions]);
+  const [pickText, setPickText] = useState('');
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const [pickActive, setPickActive] = useState(0);
+  const pickerRef = useRef<HTMLDivElement | null>(null);
   const [style, setStyle] = useState(openSlug ? 'All' : savedStyle);
   const cacheKey = `${lang}:${sort}`;
   // `initial` is the payload the page already paid for while rendering, so the
@@ -128,6 +132,14 @@ export function CompsExplorer({
       namesView = !value;
       return !value;
     });
+
+  useEffect(() => {
+    const close = (event: PointerEvent) => {
+      if (!pickerRef.current?.contains(event.target as Node)) setPickerOpen(false);
+    };
+    document.addEventListener('pointerdown', close);
+    return () => document.removeEventListener('pointerdown', close);
+  }, []);
 
   useEffect(() => {
     if (pbe) return;
@@ -319,18 +331,67 @@ export function CompsExplorer({
     fetch(`/api/comps/${openSlug}/view`, { method: 'POST' }).catch(() => {});
   }, [openSlug, data, pbe]);
 
+  const options = championOptions(lang);
+  const optionByName = new Map(options.map((option) => [option.name, option]));
+  const suggestions = filterChampionOptions(options, pickText, champions);
+  const addChampion = (name: string) => {
+    if (champions.includes(name)) return;
+    const next = [...champions, name];
+    savedChampions = next;
+    setChampions(next);
+    setPickText('');
+    setPickActive(0);
+    setPickerOpen(false);
+  };
+  const removeChampion = (name: string) => {
+    const next = champions.filter((entry) => entry !== name);
+    savedChampions = next;
+    setChampions(next);
+  };
+  const onPickKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === 'Escape') {
+      setPickerOpen(false);
+      return;
+    }
+    if (event.key === 'Backspace' && !pickText && champions.length) {
+      removeChampion(champions[champions.length - 1]);
+      return;
+    }
+    if (!suggestions.length) return;
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      setPickerOpen(true);
+      setPickActive((index) => (index + 1) % suggestions.length);
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      setPickerOpen(true);
+      setPickActive((index) => (index - 1 + suggestions.length) % suggestions.length);
+    } else if (event.key === 'Enter') {
+      event.preventDefault();
+      const option = suggestions[pickActive] ?? suggestions[0];
+      if (option) addChampion(option.name);
+    }
+  };
+
   const comps = data?.comps ?? [];
   const styles = ['All', ...new Set(comps.map((comp) => comp.style))];
   // A carried-over filter only counts while the board in front of us still offers
   // it: a style the set dropped shows every tier row instead of an empty page.
   const styleOn = styles.includes(style) ? style : 'All';
-  const filtered = comps.filter(
-    (comp) => comp.title.toLowerCase().includes(query.toLowerCase()) && (styleOn === 'All' || comp.style === styleOn)
-  );
+  const styleComps = comps.filter((comp) => styleOn === 'All' || comp.style === styleOn);
   // PBE has no server to sort by popularity, so "most games" (views) is applied
   // here; and every cluster is its own comp, not a variant shell of a carry, so
   // the live carry-grouping is skipped and each keeps its own rail slot.
-  const ordered = pbe && sort === 'popular' ? [...filtered].sort((a, b) => ('views' in b ? b.views : 0) - ('views' in a ? a.views : 0)) : filtered;
+  const ordered = pbe && sort === 'popular' ? [...styleComps].sort((a, b) => ('views' in b ? b.views : 0) - ('views' in a ? a.views : 0)) : styleComps;
+  // Search lights up comps whose board holds every picked champion and dims the
+  // rest instead of dropping rows, the way the reference board keeps the whole
+  // tier list in view. A lead lights up when any variant behind it matches, so
+  // the tab strip stays reachable; the open comp always stays lit.
+  const matches = (comp: ApiComp | CompSummary) => compMatchesChampions(comp, champions);
+  const lit = new Set(
+    ordered.filter((comp) => matches(comp) || (!pbe && compVariants(ordered, comp.slug).some(matches))).map((comp) => comp.slug),
+  );
+  const anyMatch = !champions.length || ordered.some(matches);
   const rows = pbe ? ordered.map((comp) => ({ comp, lead: true, siblings: 0 })) : variantRows(ordered);
   const shown = new Set(rows.filter((row) => row.lead).map((row) => row.comp.slug));
   const siblings = new Map(rows.map((row) => [row.comp.slug, row.siblings]));
@@ -341,17 +402,65 @@ export function CompsExplorer({
       <div data-section="page-head" className="flex flex-wrap items-center justify-between gap-3">
         {pbe ? null : <TierTabs current="comps" lang={lang} />}
         <div className="flex flex-wrap items-center gap-2">
-          <input
-            type="search"
-            value={query}
-            onChange={(event) => {
-              savedQuery = event.target.value;
-              setQuery(event.target.value);
-            }}
-            placeholder={t.search}
-            aria-label={t.search}
-            className="smooth h-9 w-56 rounded-lg border border-line bg-panel px-4 text-sm text-fog placeholder:text-mist"
-          />
+          <div ref={pickerRef} className="relative">
+            <div className="smooth flex min-h-9 w-72 max-w-full flex-wrap items-center gap-1 rounded-lg border border-line bg-panel px-2 py-1">
+              {champions.map((name) => {
+                const option = optionByName.get(name);
+                const label = option?.label ?? name;
+                return (
+                  <span key={name} title={label} className="flex items-center gap-1 rounded-md border border-line bg-util py-0.5 pl-0.5 pr-1 text-xs font-semibold text-fog">
+                    {option?.icon ? <img src={option.icon} alt={label} draggable={false} className="h-5 w-5 rounded-sm object-cover" /> : label}
+                    <button
+                      type="button"
+                      aria-label={t.removeChampion(label)}
+                      onClick={() => removeChampion(name)}
+                      className="grid h-4 w-4 place-items-center rounded-full text-mist hover:bg-panel hover:text-fog"
+                    >
+                      ×
+                    </button>
+                  </span>
+                );
+              })}
+              <input
+                type="search"
+                value={pickText}
+                onChange={(event) => {
+                  setPickText(event.target.value);
+                  setPickActive(0);
+                  setPickerOpen(true);
+                }}
+                onFocus={() => setPickerOpen(true)}
+                onClick={() => setPickerOpen(true)}
+                onKeyDown={onPickKeyDown}
+                placeholder={champions.length ? '' : t.search}
+                aria-label={t.search}
+                className="h-7 min-w-24 flex-1 bg-transparent px-1 text-sm text-fog outline-none placeholder:text-mist"
+              />
+            </div>
+            {pickerOpen ? (
+              <ul role="listbox" aria-label={t.search} className="absolute top-full left-0 z-50 mt-1 max-h-64 w-full overflow-y-auto rounded-lg border border-line bg-panel p-1 shadow-xl">
+                {suggestions.length ? (
+                  suggestions.map((option, index) => (
+                    <li key={option.name}>
+                      <button
+                        type="button"
+                        role="option"
+                        aria-selected={index === pickActive}
+                        onMouseDown={(event) => event.preventDefault()}
+                        onClick={() => addChampion(option.name)}
+                        className={`flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm ${index === pickActive ? 'bg-util text-fog' : 'text-mist hover:bg-util hover:text-fog'}`}
+                      >
+                        {option.icon ? <img src={option.icon} alt="" draggable={false} loading="lazy" className="h-6 w-6 rounded object-cover" /> : null}
+                        <span>{option.label}</span>
+                      </button>
+                    </li>
+                  ))
+                ) : (
+                  <li className="px-2 py-1.5 text-sm text-mist">{t.noChampion}</li>
+                )}
+              </ul>
+            ) : null}
+          </div>
           <select
             value={styleOn}
             onChange={(event) => {
@@ -420,7 +529,7 @@ export function CompsExplorer({
               // broken board, not as a patch without an S comp. A filter or an
               // empty payload keeps the old behaviour, because "no match"
               // already explains those.
-              if (tier === 'X' || !ordered.length || query || styleOn !== 'All') return null;
+              if (tier === 'X' || !ordered.length || champions.length || styleOn !== 'All') return null;
               return (
                 <div key={tier} className="flex flex-col gap-3 sm:flex-row sm:items-stretch sm:gap-4">
                   <TierChip tier={tier} label={`${tier} Tier`} />
@@ -465,6 +574,7 @@ export function CompsExplorer({
                           lang={lang}
                           showNames={showNames}
                           siblings={siblings.get(comp.slug) ?? 0}
+                          dimmed={champions.length > 0 && !lit.has(comp.slug) && comp.slug !== slot}
                           hrefFor={hrefFor}
                           pbe={pbe}
                         />
@@ -498,7 +608,7 @@ export function CompsExplorer({
               </div>
             );
           })}
-          {!ordered.length ? (
+          {!ordered.length || !anyMatch ? (
             <p className="rounded-xl border border-line bg-panel p-8 text-center text-sm text-mist">{t.noMatch}</p>
           ) : null}
         </div>
@@ -655,6 +765,7 @@ function CompCluster({
   lang,
   showNames,
   siblings,
+  dimmed,
   hrefFor,
   pbe = false,
 }: {
@@ -663,6 +774,7 @@ function CompCluster({
   lang: Lang;
   showNames: boolean;
   siblings: number;
+  dimmed: boolean;
   hrefFor: (slug: string) => string;
   pbe?: boolean;
 }) {
@@ -688,7 +800,7 @@ function CompCluster({
         scroll={false}
         aria-label={aria}
         title={comp.title}
-        className={`smooth block rounded-lg p-1.5 ${active ? 'bg-util ring-1 ring-brand' : 'hover:bg-util'}`}
+        className={`smooth block rounded-lg p-1.5 ${active ? 'bg-util ring-1 ring-brand' : 'hover:bg-util'} ${dimmed ? 'opacity-30' : ''}`}
       >
         {/* Smaller on phones so a tier still fits four carries per row under
             the now-larger tier bar; 64px from sm up. */}
@@ -721,7 +833,7 @@ function CompCluster({
       scroll={false}
       aria-label={aria}
       title={comp.title}
-      className={`flex items-center gap-3 rounded-lg p-2 ${active ? 'bg-util ring-1 ring-brand' : 'smooth hover:bg-util'}`}
+      className={`flex items-center gap-3 rounded-lg p-2 ${active ? 'bg-util ring-1 ring-brand' : 'smooth hover:bg-util'} ${dimmed ? 'opacity-30' : ''}`}
     >
       <span className="relative shrink-0">
         <UnitHex name={comp.carry.name} cost={comp.carry.cost} icon={comp.carry.icon} size={52} tip={false} locked={comp.carry.locked} unlockLabel={comp.carry.unlockLabel} />

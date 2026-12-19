@@ -343,6 +343,8 @@ const en = {
   },
   explorer: {
     search: 'Search comps',
+    removeChampion: (name: string) => `Remove ${name}`,
+    noChampion: 'No champion matches that name.',
     close: 'Close comp details',
     showNames: 'Comp names',
     style: 'Comp style',
@@ -1392,6 +1394,8 @@ const vi: typeof en = {
   },
   explorer: {
     search: 'Tìm đội hình',
+    removeChampion: (name: string) => `Xoá ${name}`,
+    noChampion: 'Không có tướng nào khớp tên đó.',
     close: 'Đóng chi tiết đội hình',
     showNames: 'Tên đội hình',
     style: 'Lối chơi',

@@ -289,15 +289,75 @@ test('switching language holds the page still with a comp open', async ({ page }
   expect(Math.abs(gap)).toBeLessThanOrEqual(6);
 });
 
+// Typing only opens the champion list; the search applies once a champion is
+// clicked. Chips carry the icon and can be removed, several champions narrow to
+// comps holding all of them, and comps that do not match dim instead of vanish.
+test('the comps search picks champions from suggestions and dims the rest', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 950 });
+  await page.goto('/en/tierlist/comps');
+  const search = page.getByRole('searchbox', { name: 'Search comps' });
+  const cards = page.locator('[data-section="tierlist"] a[href^="/en/tierlist/comps/"]');
+  const dimmed = page.locator('[data-section="tierlist"] a.opacity-30');
+  const total = await cards.count();
+
+  await search.fill('wuk');
+  await expect(page.getByRole('option', { name: 'Wukong', exact: true })).toBeVisible();
+  await expect(cards).toHaveCount(total);
+  await expect(dimmed).toHaveCount(0);
+
+  await page.getByRole('option', { name: 'Wukong', exact: true }).click();
+  await expect(page.getByRole('listbox', { name: 'Search comps' })).toHaveCount(0);
+  const removeWukong = page.getByRole('button', { name: 'Remove Wukong' });
+  await expect(removeWukong).toBeVisible();
+  await expect(removeWukong.locator('..').locator('img')).toHaveAttribute('src', /\/champions\//);
+  await expect(search).toHaveValue('');
+  await expect(page.locator('[data-section="tierlist"] a[href$="/gu-feng-xayah-wukong-lee-sin-janna"]')).not.toHaveClass(/opacity-30/);
+  await expect.poll(() => dimmed.count(), { message: 'picking a champion has to dim the comps without them' }).toBeGreaterThan(0);
+  await expect(cards).toHaveCount(total);
+
+  await removeWukong.click();
+  await expect(dimmed).toHaveCount(0);
+
+  await search.fill('ahri');
+  await page.getByRole('option', { name: 'Ahri', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Remove Ahri' })).toBeVisible();
+  await expect.poll(() => dimmed.count()).toBeGreaterThan(0);
+  const ahriDimmed = await dimmed.count();
+  expect(ahriDimmed).toBeLessThan(total);
+  const aluneComp = page.locator('[data-section="tierlist"] a[href$="/k-da-ahri-alune"]');
+  const brightCards = page.locator('[data-section="tierlist"] a[href^="/en/tierlist/comps/"]:not(.opacity-30)');
+  await expect(aluneComp).not.toHaveClass(/opacity-30/);
+  const brightCells = await brightCards.count();
+  const otherDimmedHref = (await dimmed.first().getAttribute('href'))!;
+  const otherDimmed = page.locator(`[data-section="tierlist"] a[href="${otherDimmedHref}"]`).first();
+
+  await search.fill('alu');
+  await page.getByRole('option', { name: 'Alune', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Remove Alune' })).toBeVisible();
+  await expect.poll(() => dimmed.count(), { message: 'a second champion has to narrow the lit comps' }).toBeGreaterThan(ahriDimmed);
+  await expect.poll(() => brightCards.count(), { message: 'adding a second champion has to drop some lit comps' }).toBeLessThan(brightCells);
+  await expect(aluneComp).not.toHaveClass(/opacity-30/);
+  await expect(otherDimmed).toHaveClass(/opacity-30/);
+
+  await page.getByRole('button', { name: 'Remove Alune' }).click();
+  await expect.poll(() => dimmed.count()).toBe(ahriDimmed);
+  await expect.poll(() => brightCards.count()).toBe(brightCells);
+
+  await page.getByRole('button', { name: 'Remove Ahri' }).click();
+  await expect(dimmed).toHaveCount(0);
+});
+
 // The same remount that yanked the scroll position also dropped the filters the
-// reader had set on the board: one locale switch and a list narrowed to a handful
-// of comps was back at its full length, re-flowing under a pointer still over a
-// card. Style values and carry names are the same strings in both locales, so the
-// count is comparable across the switch.
+// reader had set on the board: one locale switch and a narrowed board was back
+// at its full length, re-flowing under a pointer still over a card. Style values
+// and champion names are stable across locales, so the counts and chips are
+// comparable across the switch. Search never drops a row — it dims the comps
+// that do not hold the picked champions — so the style alone sets the count and
+// the chips set which cards are dim.
 test('the board filters survive a locale switch', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 950 });
   const comps = await boardComps(page);
-  // A pair of filters that genuinely narrows the board today: a carry both
+  // A pair of filters that genuinely narrows the board today: a champion both
   // locales spell the same way, plus the style one of those comps carries.
   const matched = comps.filter((comp) => comp.title.toLowerCase().includes('ahri'));
   expect(matched.length, 'the board needs a comp named after Ahri').toBeGreaterThan(0);
@@ -310,35 +370,65 @@ test('the board filters survive a locale switch', async ({ page }) => {
   const total = await cards.count();
   await styleSelect.selectOption(styleName);
   await search.fill('ahri');
-  await expect.poll(() => cards.count(), { message: 'the two filters have to reach the board' }).toBeLessThan(total);
+  await page.getByRole('option', { name: 'Ahri', exact: true }).click();
+  await expect.poll(() => cards.count(), { message: 'the style filter has to reach the board' }).toBeLessThan(total);
   const narrowed = await cards.count();
   expect(narrowed).toBeGreaterThan(0);
+  const dimmed = page.locator('[data-section="tierlist"] a.opacity-30');
+  await expect.poll(() => dimmed.count(), { message: 'the champion chip has to dim the comps without Ahri' }).toBeGreaterThan(0);
+  await expect.poll(() => dimmed.count()).toBeLessThan(narrowed);
+  const dimmedCount = await dimmed.count();
 
   await page.click('[data-section="lang-switch"] a[href^="/vi"]');
   await expect(page).toHaveURL(/\/vi\/tierlist\/comps$/);
-  await expect(page.getByRole('searchbox', { name: 'Tìm đội hình' })).toHaveValue('ahri');
+  await expect(page.getByRole('searchbox', { name: 'Tìm đội hình' })).toHaveValue('');
+  await expect(page.getByRole('button', { name: 'Xoá Ahri' })).toBeVisible();
   await expect(page.getByLabel('Lối chơi')).toHaveValue(styleName);
   await expect(page.locator('[data-section="tierlist"] a[href^="/vi/tierlist/comps/"]')).toHaveCount(narrowed);
+  await expect(page.locator('[data-section="tierlist"] a.opacity-30')).toHaveCount(dimmedCount);
 });
 
-// The mirror of that rule: a comp detail never inherits the list's text filter.
-// A query that no longer matches the open comp would filter out its tier row, and
-// with no row the panel has nowhere to sit — so the detail always opens plain.
-test('a comp detail opens the whole board even when the list was filtered', async ({ page }) => {
+// A comp detail keeps the picked champions, so the comps the reader searched
+// for stay lit behind the panel. Picking a dimmed comp lights that active card
+// up, while every other card keeps its dim/lit state; picking another dimmed one
+// moves the active light and returns the first to dim. Switching back to a lit
+// comp keeps the same rule.
+test('a comp detail keeps the search, and a picked dimmed comp lights up alone', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 950 });
   await page.goto('/en/tierlist/comps');
   const search = page.getByRole('searchbox', { name: 'Search comps' });
-  const cards = page.locator('[data-section="tierlist"] a[href^="/en/tierlist/comps/"]');
-  const total = await cards.count();
   await search.fill('ahri');
-  await expect.poll(() => cards.count(), { message: 'the query has to reach the board' }).toBeLessThan(total);
-  const href = (await cards.first().getAttribute('href'))!;
+  await page.getByRole('option', { name: 'Ahri', exact: true }).click();
+  await search.press('Escape');
 
-  await clickHref(page, href);
-  await expect(page).toHaveURL(new RegExp(href + '$'));
+  const dimmed = page.locator('[data-section="tierlist"] a.opacity-30');
+  const bright = page.locator('[data-section="tierlist"] a[href^="/en/tierlist/comps/"]:not(.opacity-30)');
+  await expect.poll(() => dimmed.count()).toBeGreaterThan(1);
+  const dimmedBefore = await dimmed.count();
+  const firstDimmed = (await dimmed.nth(0).getAttribute('href'))!;
+  const secondDimmed = (await dimmed.nth(1).getAttribute('href'))!;
+  const brightHref = (await bright.first().getAttribute('href'))!;
+
+  await clickHref(page, firstDimmed);
+  await expect(page).toHaveURL(new RegExp(firstDimmed + '$'));
   await expect(page.locator('[data-section="comp-detail"]')).toHaveCount(1);
-  await expect(page.getByRole('searchbox', { name: 'Search comps' })).toHaveValue('');
-  expect(await cards.count(), 'the detail board carries every comp, not the filtered few').toBeGreaterThan(10);
+  await expect(page.getByRole('button', { name: 'Remove Ahri' })).toBeVisible();
+  const first = page.locator(`[data-section="tierlist"] a[href="${firstDimmed}"]`).first();
+  const second = page.locator(`[data-section="tierlist"] a[href="${secondDimmed}"]`).first();
+  const brightCard = page.locator(`[data-section="tierlist"] a[href="${brightHref}"]`).first();
+  await expect(first).not.toHaveClass(/opacity-30/);
+  await expect(first).toHaveClass(/ring-brand/);
+  await expect(brightCard).not.toHaveClass(/opacity-30/);
+  await expect(second).toHaveClass(/opacity-30/);
+  await expect(dimmed).toHaveCount(dimmedBefore - 1);
+
+  await clickHref(page, secondDimmed);
+  await expect(page).toHaveURL(new RegExp(secondDimmed + '$'));
+  await expect(second).not.toHaveClass(/opacity-30/);
+  await expect(second).toHaveClass(/ring-brand/);
+  await expect(first).toHaveClass(/opacity-30/);
+  await expect(brightCard).not.toHaveClass(/opacity-30/);
+  await expect(dimmed).toHaveCount(dimmedBefore - 1);
 });
 
 // The tierlist pins both bars, so the stack a glide lands under is header plus
