@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-18T05:21:26.804Z",
+  "generatedAt": "2026-12-19T16:53:50.522Z",
   "locale": "vi",
   "source": "en",
   "counts": {
     "total": 1411,
-    "resolved": 758,
+    "resolved": 1236,
     "resolvedBy": {
-      "worklist.json": 398,
+      "worklist.json": 876,
       "tft.json": 343,
       "messages.ts": 17
     },
     "bySurface": {
       "loot": {
         "tasks": 934,
-        "resolved": 456,
+        "resolved": 934,
         "kinds": [
           "card-description",
           "card-name",
@@ -119,7 +119,8 @@
         "pages[0].tables[1].headers[0]"
       ],
       "en": "Total Hype",
-      "vi": null
+      "vi": "Tổng Hype",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::reward",
@@ -132,7 +133,8 @@
         "pages[6].tables[1].headers[1]"
       ],
       "en": "Reward",
-      "vi": null
+      "vi": "Phần Thưởng",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::1 gold",
@@ -142,8 +144,9 @@
         "pages[0].tables[0].rows[0][1]"
       ],
       "en": "1 Gold",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "1 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::tiny champion duplicator",
@@ -153,8 +156,9 @@
         "pages[0].tables[0].rows[1][1]"
       ],
       "en": "Tiny Champion Duplicator",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Máy Nhân Bản Tướng Nhỏ",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::2 gold",
@@ -164,8 +168,9 @@
         "pages[0].tables[0].rows[2][1]"
       ],
       "en": "2 Gold",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "2 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::3 gold",
@@ -175,8 +180,9 @@
         "pages[0].tables[0].rows[3][1]"
       ],
       "en": "3 Gold",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "3 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::tiny champion duplicator + 1 gold",
@@ -186,8 +192,9 @@
         "pages[0].tables[0].rows[4][1]"
       ],
       "en": "Tiny Champion Duplicator + 1 Gold",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Máy Nhân Bản Tướng Nhỏ + 1 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::2–3 copies of 1 of 8 champions",
@@ -197,8 +204,9 @@
         "pages[0].tables[0].rows[5][1]"
       ],
       "en": "2–3 copies of 1 of 8 champions",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "2–3 bản sao của 1 trong 8 tướng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::2 gold + ×2 item remover",
@@ -208,8 +216,9 @@
         "pages[0].tables[0].rows[6][1]"
       ],
       "en": "2 Gold + ×2 Item Remover",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "2 Vàng + ×2 Dụng Cụ Gỡ Trang Bị",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::lesser champion duplicator",
@@ -219,8 +228,9 @@
         "pages[0].tables[0].rows[7][1]"
       ],
       "en": "Lesser Champion Duplicator",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Máy Nhân Bản Tướng Cấp Thấp",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::random item component",
@@ -231,8 +241,9 @@
         "pages[11].tables[0].rows[0][2]"
       ],
       "en": "Random Item Component",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Thành Phần Trang Bị Ngẫu Nhiên",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::9 gold",
@@ -242,8 +253,9 @@
         "pages[0].tables[0].rows[9][1]"
       ],
       "en": "9 Gold",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "9 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::1 of 5 champions",
@@ -253,8 +265,9 @@
         "pages[0].tables[1].rows[0][1]"
       ],
       "en": "1 of 5 champions",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "1 trong 5 tướng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::3 gold + component anvil",
@@ -264,8 +277,9 @@
         "pages[0].tables[1].rows[1][1]"
       ],
       "en": "3 Gold + Component Anvil",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "3 Vàng + Đe Linh Kiện",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::1 of 5 champions + 1 of 8 champions",
@@ -275,8 +289,9 @@
         "pages[0].tables[1].rows[2][1]"
       ],
       "en": "1 of 5 champions + 1 of 8 champions",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "1 trong 5 tướng + 1 trong 8 tướng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::×2 random item component",
@@ -286,8 +301,9 @@
         "pages[0].tables[1].rows[3][1]"
       ],
       "en": "×2 Random Item Component",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "×2 Thành Phần Trang Bị Ngẫu Nhiên",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::1 of 5",
@@ -297,8 +313,9 @@
         "pages[0].tables[1].rows[4][1]"
       ],
       "en": "1 of 5",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "1 trong 5",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::×2 1 of 8 champions",
@@ -308,8 +325,9 @@
         "pages[0].tables[1].rows[5][1]"
       ],
       "en": "×2 1 of 8 champions",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "×2 1 trong 8 tướng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::artifact item anvil",
@@ -320,8 +338,9 @@
         "pages[6].tables[1].rows[1][1]"
       ],
       "en": "Artifact Item Anvil",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Đe Trang Bị Tạo Tác",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::50 gold",
@@ -331,8 +350,9 @@
         "pages[0].tables[1].rows[7][1]"
       ],
       "en": "50 Gold",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "50 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::convert all items to radiant + 80 gold + ×2 tacticians crown",
@@ -342,8 +362,9 @@
         "pages[0].tables[1].rows[8][1]"
       ],
       "en": "Convert All Items to Radiant + 80 Gold + ×2 Tacticians Crown",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Chuyển Toàn Bộ Trang Bị Thành Ánh Sáng + 80 Vàng + ×2 Vương Miện Chiến Thuật",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-title::true damage rewards",
@@ -1838,8 +1859,9 @@
         "pages[2].owners[0].tables[0].outcomes[0].items[0].name"
       ],
       "en": "In every bundle",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "Trong Mọi Gói",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::one of these, by bundle",
@@ -1849,8 +1871,9 @@
         "pages[2].owners[0].tables[0].outcomes[1].items[0].name"
       ],
       "en": "One of these, by bundle",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "Một Trong Số Này, Theo Gói",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::energetic charm",
@@ -1860,8 +1883,9 @@
         "pages[2].owners[0].tables[0].outcomes[1].items[1].name"
       ],
       "en": "Energetic Charm",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "Bùa Sung Sức",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::passion charm",
@@ -1871,8 +1895,9 @@
         "pages[2].owners[0].tables[0].outcomes[1].items[2].name"
       ],
       "en": "Passion Charm",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "Bùa Đam Mê",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::joyous charm",
@@ -1882,8 +1907,9 @@
         "pages[2].owners[0].tables[0].outcomes[1].items[3].name"
       ],
       "en": "Joyous Charm",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "Bùa Vui Vẻ",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::fearless charm",
@@ -1893,8 +1919,9 @@
         "pages[2].owners[0].tables[0].outcomes[1].items[4].name"
       ],
       "en": "Fearless Charm",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "Bùa Can Đảm",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-title::seraphine's gifts",
@@ -1987,7 +2014,8 @@
         "pages[3].tables[0].title"
       ],
       "en": "Bank Gain and Chance by Stage",
-      "vi": null
+      "vi": "Lãi Ngân Hàng Và Tỉ Lệ Theo Giai Đoạn",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::stage",
@@ -2012,7 +2040,8 @@
         "pages[3].tables[0].headers[1]"
       ],
       "en": "Gain",
-      "vi": null
+      "vi": "Lãi",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::from board",
@@ -2023,7 +2052,8 @@
         "pages[3].tables[1].headers[1]"
       ],
       "en": "From Board",
-      "vi": null
+      "vi": "Từ Đội Hình",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::prices and conditions by cost",
@@ -2033,7 +2063,8 @@
         "pages[3].tables[1].title"
       ],
       "en": "Prices and Conditions by Cost",
-      "vi": null
+      "vi": "Giá Và Điều Kiện Theo Giá Tướng",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::cost",
@@ -2054,7 +2085,8 @@
         "pages[3].tables[1].headers[2]"
       ],
       "en": "Random",
-      "vi": null
+      "vi": "Ngẫu Nhiên",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::price",
@@ -2065,7 +2097,8 @@
         "pages[3].tables[1].headers[5]"
       ],
       "en": "Price",
-      "vi": null
+      "vi": "Giá",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::excluded at",
@@ -2075,7 +2108,8 @@
         "pages[3].tables[1].headers[4]"
       ],
       "en": "Excluded At",
-      "vi": null
+      "vi": "Bị Loại Tại",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::bank needed",
@@ -2085,7 +2119,8 @@
         "pages[3].tables[1].headers[6]"
       ],
       "en": "Bank Needed",
-      "vi": null
+      "vi": "Ngân Hàng Cần",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::1-cost",
@@ -2095,8 +2130,9 @@
         "pages[3].tables[1].rows[0][0]"
       ],
       "en": "1-cost",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Tướng 1 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::7+ copies",
@@ -2108,8 +2144,9 @@
         "pages[3].tables[1].rows[2][2]"
       ],
       "en": "7+ copies",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "7+ bản sao",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::always",
@@ -2119,8 +2156,9 @@
         "pages[3].tables[1].rows[0][4]"
       ],
       "en": "Always",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Luôn Luôn",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::2-cost",
@@ -2130,8 +2168,9 @@
         "pages[3].tables[1].rows[1][0]"
       ],
       "en": "2-cost",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Tướng 2 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::3-cost",
@@ -2141,8 +2180,9 @@
         "pages[3].tables[1].rows[2][0]"
       ],
       "en": "3-cost",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Tướng 3 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::4-cost",
@@ -2152,8 +2192,9 @@
         "pages[3].tables[1].rows[3][0]"
       ],
       "en": "4-cost",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Tướng 4 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::2+ copies",
@@ -2164,8 +2205,9 @@
         "pages[3].tables[1].rows[4][2]"
       ],
       "en": "2+ copies",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "2+ bản sao",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::5-cost",
@@ -2175,8 +2217,9 @@
         "pages[3].tables[1].rows[4][0]"
       ],
       "en": "5-cost",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Tướng 5 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-title::illbeats mixer",
@@ -2208,7 +2251,8 @@
         "pages[4].tables[0].title"
       ],
       "en": "Total by Decibels Allocated",
-      "vi": null
+      "vi": "Tổng Theo Decibel Đã Phân Bổ",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-note::at (4), values are 1.5×this table.",
@@ -2218,7 +2262,8 @@
         "pages[4].tables[0].note"
       ],
       "en": "At (4), values are 1.5×this table.",
-      "vi": null
+      "vi": "Ở (4), giá trị là 1.5× bảng này.",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::decibels",
@@ -2228,7 +2273,8 @@
         "pages[4].tables[0].headers[0]"
       ],
       "en": "Decibels",
-      "vi": null
+      "vi": "Decibel",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::health",
@@ -2238,7 +2284,8 @@
         "pages[4].tables[0].headers[1]"
       ],
       "en": "Health",
-      "vi": null
+      "vi": "Máu",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::attack damage",
@@ -2248,7 +2295,8 @@
         "pages[4].tables[0].headers[2]"
       ],
       "en": "Attack Damage",
-      "vi": null
+      "vi": "Sức Mạnh Công Kích",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::ability power",
@@ -2258,7 +2306,8 @@
         "pages[4].tables[0].headers[3]"
       ],
       "en": "Ability Power",
-      "vi": null
+      "vi": "Sức Mạnh Phép Thuật",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::gold chance on kill",
@@ -2268,7 +2317,8 @@
         "pages[4].tables[0].headers[4]"
       ],
       "en": "Gold Chance on Kill",
-      "vi": null
+      "vi": "Tỉ Lệ Vàng Khi Hạ Gục",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::gold dropped on kill",
@@ -2278,7 +2328,8 @@
         "pages[4].tables[1].title"
       ],
       "en": "Gold Dropped on Kill",
-      "vi": null
+      "vi": "Vàng Rơi Khi Hạ Gục",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::gold",
@@ -2302,8 +2353,9 @@
         "pages[30].tables[0].rows[0][2]"
       ],
       "en": "1G",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "1 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::2g",
@@ -2316,8 +2368,9 @@
         "pages[30].tables[0].rows[1][1]"
       ],
       "en": "2G",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "2 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-title::collab groups and rewards",
@@ -2361,7 +2414,8 @@
         "pages[5].owners[0].tables[0].title"
       ],
       "en": "Up to Stage 2",
-      "vi": null
+      "vi": "Đến Hết Giai Đoạn 2",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::1 cost ×2 (collab)",
@@ -2372,8 +2426,9 @@
         "pages[5].owners[0].tables[1].outcomes[3].items[0].name"
       ],
       "en": "1 Cost ×2 (Collab)",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "Tướng 1 Vàng ×2 (Collab)",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::2 cost (collab)",
@@ -2387,8 +2442,9 @@
         "pages[5].owners[0].tables[3].outcomes[4].items[1].name"
       ],
       "en": "2 Cost (Collab)",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "Tướng 2 Vàng (Collab)",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::1 cost (collab)",
@@ -2403,8 +2459,9 @@
         "pages[5].owners[0].tables[3].outcomes[5].items[1].name"
       ],
       "en": "1 Cost (Collab)",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "Tướng 1 Vàng (Collab)",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::3 cost (collab)",
@@ -2419,8 +2476,9 @@
         "pages[5].owners[0].tables[3].outcomes[4].items[0].name"
       ],
       "en": "3 Cost (Collab)",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "Tướng 3 Vàng (Collab)",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::stage 3",
@@ -2434,7 +2492,8 @@
         "pages[38].tables[5].title"
       ],
       "en": "Stage 3",
-      "vi": null
+      "vi": "Giai Đoạn 3",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::4 cost (collab)",
@@ -2447,8 +2506,9 @@
         "pages[5].owners[0].tables[3].outcomes[5].items[0].name"
       ],
       "en": "4 Cost (Collab)",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "Tướng 4 Vàng (Collab)",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::stage 4",
@@ -2462,7 +2522,8 @@
         "pages[38].tables[7].title"
       ],
       "en": "Stage 4",
-      "vi": null
+      "vi": "Giai Đoạn 4",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::2 cost ×2 (collab)",
@@ -2473,8 +2534,9 @@
         "pages[5].owners[0].tables[3].outcomes[1].items[0].name"
       ],
       "en": "2 Cost ×2 (Collab)",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "Tướng 2 Vàng ×2 (Collab)",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::5 cost (collab)",
@@ -2485,8 +2547,9 @@
         "pages[5].owners[0].tables[3].outcomes[3].items[0].name"
       ],
       "en": "5 Cost (Collab)",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "Tướng 5 Vàng (Collab)",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::stage 5+",
@@ -2496,7 +2559,8 @@
         "pages[5].owners[0].tables[3].title"
       ],
       "en": "Stage 5+",
-      "vi": null
+      "vi": "Giai Đoạn 5+",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::groups",
@@ -2506,7 +2570,8 @@
         "pages[5].tables[0].title"
       ],
       "en": "Groups",
-      "vi": null
+      "vi": "Nhóm",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::1 cost",
@@ -2518,7 +2583,8 @@
         "pages[40].tables[0].headers[1]"
       ],
       "en": "1 Cost",
-      "vi": null
+      "vi": "Tướng 1 Vàng",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::2 cost",
@@ -2530,7 +2596,8 @@
         "pages[40].tables[0].headers[2]"
       ],
       "en": "2 Cost",
-      "vi": null
+      "vi": "Tướng 2 Vàng",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::3 cost",
@@ -2542,7 +2609,8 @@
         "pages[40].tables[0].headers[3]"
       ],
       "en": "3 Cost",
-      "vi": null
+      "vi": "Tướng 3 Vàng",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::4 cost",
@@ -2554,7 +2622,8 @@
         "pages[40].tables[0].headers[4]"
       ],
       "en": "4 Cost",
-      "vi": null
+      "vi": "Tướng 4 Vàng",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::5 cost",
@@ -2566,7 +2635,8 @@
         "pages[40].tables[0].headers[5]"
       ],
       "en": "5 Cost",
-      "vi": null
+      "vi": "Tướng 5 Vàng",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::taric",
@@ -2588,8 +2658,9 @@
         "pages[5].tables[0].rows[0][1]"
       ],
       "en": "Camille, Ezreal",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Camille, Ezreal",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::senna, tibbers",
@@ -2601,8 +2672,9 @@
         "pages[5].tables[0].rows[28][2]"
       ],
       "en": "Senna, Tibbers",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Senna, Tibbers",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::dr. mundo",
@@ -2639,8 +2711,9 @@
         "pages[5].tables[0].rows[1][1]"
       ],
       "en": "Camille, Nasus",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Camille, Nasus",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::shyvana, yuumi",
@@ -2650,8 +2723,9 @@
         "pages[5].tables[0].rows[1][3]"
       ],
       "en": "Shyvana, Yuumi",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Shyvana, Yuumi",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::kennen, sett",
@@ -2661,8 +2735,9 @@
         "pages[5].tables[0].rows[2][0]"
       ],
       "en": "Kennen, Sett",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Kennen, Sett",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::karthus",
@@ -2687,8 +2762,9 @@
         "pages[5].tables[0].rows[2][2]"
       ],
       "en": "Bard, Evelynn",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Bard, Evelynn",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::twisted fate",
@@ -2726,8 +2802,9 @@
         "pages[5].tables[0].rows[3][1]"
       ],
       "en": "Camille, Karthus",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Camille, Karthus",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::braum",
@@ -2766,8 +2843,9 @@
         "pages[5].tables[0].rows[4][0]"
       ],
       "en": "Kayn, Taric",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Kayn, Taric",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::renata glasc",
@@ -2818,8 +2896,9 @@
         "pages[5].tables[0].rows[9][0]"
       ],
       "en": "Gnar, Kennen",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Gnar, Kennen",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::gragas",
@@ -2854,8 +2933,9 @@
         "pages[5].tables[0].rows[6][0]"
       ],
       "en": "Kayn, Varus",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Kayn, Varus",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::illaoi, karthus",
@@ -2865,8 +2945,9 @@
         "pages[5].tables[0].rows[6][1]"
       ],
       "en": "Illaoi, Karthus",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Illaoi, Karthus",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::tibbers",
@@ -2901,8 +2982,9 @@
         "pages[5].tables[0].rows[7][0]"
       ],
       "en": "Elise, Kayn",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Elise, Kayn",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::malzahar",
@@ -2941,8 +3023,9 @@
         "pages[5].tables[0].rows[8][0]"
       ],
       "en": "Sett, Yunara",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Sett, Yunara",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::qiyana",
@@ -2979,8 +3062,9 @@
         "pages[5].tables[0].rows[9][1]"
       ],
       "en": "Ezreal, Renata Glasc",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Ezreal, Renata Glasc",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::evelynn",
@@ -3014,8 +3098,9 @@
         "pages[5].tables[0].rows[10][0]"
       ],
       "en": "Kayn, Yunara",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Kayn, Yunara",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::nasus",
@@ -3040,8 +3125,9 @@
         "pages[5].tables[0].rows[10][2]"
       ],
       "en": "Evelynn, Senna",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Evelynn, Senna",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::nunu & willump",
@@ -3064,8 +3150,9 @@
         "pages[5].tables[0].rows[11][0]"
       ],
       "en": "Gnar, Yunara",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Gnar, Yunara",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::gragas, qiyana",
@@ -3075,8 +3162,9 @@
         "pages[5].tables[0].rows[11][1]"
       ],
       "en": "Gragas, Qiyana",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Gragas, Qiyana",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::syndra",
@@ -3111,8 +3199,9 @@
         "pages[5].tables[0].rows[12][0]"
       ],
       "en": "Varus, Zoe",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Varus, Zoe",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::bard, draven",
@@ -3122,8 +3211,9 @@
         "pages[5].tables[0].rows[12][2]"
       ],
       "en": "Bard, Draven",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Bard, Draven",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::elise, gnar",
@@ -3133,8 +3223,9 @@
         "pages[5].tables[0].rows[13][0]"
       ],
       "en": "Elise, Gnar",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Elise, Gnar",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::ezreal, gragas, qiyana",
@@ -3144,8 +3235,9 @@
         "pages[5].tables[0].rows[13][1]"
       ],
       "en": "Ezreal, Gragas, Qiyana",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Ezreal, Gragas, Qiyana",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::jinx",
@@ -3183,8 +3275,9 @@
         "pages[5].tables[0].rows[23][1]"
       ],
       "en": "Lux, Renekton",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Lux, Renekton",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::evelynn, k'sante",
@@ -3194,8 +3287,9 @@
         "pages[5].tables[0].rows[14][2]"
       ],
       "en": "Evelynn, K'Sante",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Evelynn, K'Sante",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::rell",
@@ -3218,8 +3312,9 @@
         "pages[5].tables[0].rows[15][1]"
       ],
       "en": "Illaoi, Renata Glasc",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Illaoi, Renata Glasc",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::briar",
@@ -3256,8 +3351,9 @@
         "pages[5].tables[0].rows[16][0]"
       ],
       "en": "Katarina, Zoe",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Katarina, Zoe",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::garen",
@@ -3281,8 +3377,9 @@
         "pages[5].tables[0].rows[17][0]"
       ],
       "en": "Lillia, Sett",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Lillia, Sett",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::draven",
@@ -3319,8 +3416,9 @@
         "pages[5].tables[0].rows[18][1]"
       ],
       "en": "Ezreal, Renekton",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Ezreal, Renekton",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::zeri",
@@ -3342,8 +3440,9 @@
         "pages[5].tables[0].rows[19][0]"
       ],
       "en": "Katarina, Yunara",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Katarina, Yunara",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::renekton",
@@ -3379,8 +3478,9 @@
         "pages[5].tables[0].rows[20][0]"
       ],
       "en": "Katarina, Taric",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Katarina, Taric",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::galio",
@@ -3403,8 +3503,9 @@
         "pages[5].tables[0].rows[21][0]"
       ],
       "en": "Sett, Zoe",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Sett, Zoe",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::yunara, zoe",
@@ -3414,8 +3515,9 @@
         "pages[5].tables[0].rows[22][0]"
       ],
       "en": "Yunara, Zoe",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Yunara, Zoe",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::illaoi",
@@ -3477,8 +3579,9 @@
         "pages[5].tables[0].rows[24][1]"
       ],
       "en": "Gragas, Karthus",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Gragas, Karthus",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::yuumi",
@@ -3500,8 +3603,9 @@
         "pages[5].tables[0].rows[25][1]"
       ],
       "en": "Lux, Qiyana",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Lux, Qiyana",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::yorick",
@@ -3536,8 +3640,9 @@
         "pages[5].tables[0].rows[26][1]"
       ],
       "en": "Gragas, Renata Glasc",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Gragas, Renata Glasc",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::gnar, taric",
@@ -3547,8 +3652,9 @@
         "pages[5].tables[0].rows[27][0]"
       ],
       "en": "Gnar, Taric",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Gnar, Taric",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::katarina, varus",
@@ -3558,8 +3664,9 @@
         "pages[5].tables[0].rows[28][0]"
       ],
       "en": "Katarina, Varus",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Katarina, Varus",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::elise, zoe",
@@ -3569,8 +3676,9 @@
         "pages[5].tables[0].rows[29][0]"
       ],
       "en": "Elise, Zoe",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Elise, Zoe",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::yone",
@@ -3593,8 +3701,9 @@
         "pages[5].tables[0].rows[30][0]"
       ],
       "en": "Taric, Varus",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Taric, Varus",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::vayne",
@@ -3628,8 +3737,9 @@
         "pages[5].tables[0].rows[31][0]"
       ],
       "en": "Lillia, Yunara",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Lillia, Yunara",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::ezreal",
@@ -3651,8 +3761,9 @@
         "pages[5].tables[0].rows[32][1]"
       ],
       "en": "Gragas, Renekton",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Gragas, Renekton",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::kennen",
@@ -3674,8 +3785,9 @@
         "pages[5].tables[0].rows[33][1]"
       ],
       "en": "Karthus, Renekton",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Karthus, Renekton",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::sett, varus",
@@ -3685,8 +3797,9 @@
         "pages[5].tables[0].rows[34][0]"
       ],
       "en": "Sett, Varus",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Sett, Varus",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::kennen, zoe",
@@ -3696,8 +3809,9 @@
         "pages[5].tables[0].rows[35][0]"
       ],
       "en": "Kennen, Zoe",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Kennen, Zoe",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::lux",
@@ -3719,8 +3833,9 @@
         "pages[5].tables[0].rows[35][2]"
       ],
       "en": "Evelynn, Galio",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Evelynn, Galio",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::katarina, lillia",
@@ -3730,8 +3845,9 @@
         "pages[5].tables[0].rows[36][0]"
       ],
       "en": "Katarina, Lillia",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Katarina, Lillia",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::kayn",
@@ -3753,8 +3869,9 @@
         "pages[5].tables[0].rows[37][1]"
       ],
       "en": "Renata Glasc, Renekton",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Renata Glasc, Renekton",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::braum, evelynn",
@@ -3764,8 +3881,9 @@
         "pages[5].tables[0].rows[37][2]"
       ],
       "en": "Braum, Evelynn",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Braum, Evelynn",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::zoe",
@@ -3787,8 +3905,9 @@
         "pages[5].tables[0].rows[38][1]"
       ],
       "en": "Camille, Illaoi",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Camille, Illaoi",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::karthus, qiyana",
@@ -3798,8 +3917,9 @@
         "pages[5].tables[0].rows[39][1]"
       ],
       "en": "Karthus, Qiyana",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Karthus, Qiyana",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-title::miss fortune rewards",
@@ -3844,7 +3964,8 @@
         "pages[6].tables[1].headers[0]"
       ],
       "en": "High score",
-      "vi": null
+      "vi": "Điểm Cao",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::4 gold",
@@ -3854,8 +3975,9 @@
         "pages[6].tables[0].rows[0][1]"
       ],
       "en": "4 Gold",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "4 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::lesser champion duplicator + 4 gold",
@@ -3865,8 +3987,9 @@
         "pages[6].tables[0].rows[1][1]"
       ],
       "en": "Lesser Champion Duplicator + 4 Gold",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Máy Nhân Bản Tướng Cấp Thấp + 4 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::5 cost + 4 cost",
@@ -3876,8 +3999,9 @@
         "pages[6].tables[0].rows[2][1]"
       ],
       "en": "5 Cost + 4 Cost",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Tướng 5 Vàng + Tướng 4 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::thief's gloves",
@@ -3899,8 +4023,9 @@
         "pages[6].tables[1].rows[0][1]"
       ],
       "en": "Random Completed Item + ×2 Reforger",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Trang Bị Hoàn Chỉnh Ngẫu Nhiên + ×2 Búa Rèn Lại",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::radiant spear of shojin + radiant infinity edge + radiant deathblade + golden item remover",
@@ -3910,8 +4035,9 @@
         "pages[6].tables[1].rows[2][1]"
       ],
       "en": "Radiant Spear of Shojin + Radiant Infinity Edge + Radiant Deathblade + Golden Item Remover",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Ngọn Giáo Shojin Ánh Sáng + Vô Cực Kiếm Ánh Sáng + Kiếm Tử Thần Ánh Sáng + Máy Gỡ Trang Bị Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::×9 champion duplicator",
@@ -3921,8 +4047,9 @@
         "pages[6].tables[1].rows[3][1]"
       ],
       "en": "×9 Champion Duplicator",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "×9 Máy Nhân Bản Tướng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-title::twisted fate's hands and rewards",
@@ -3932,7 +4059,8 @@
         "pages[7].title"
       ],
       "en": "Twisted Fate's Hands and Rewards",
-      "vi": null
+      "vi": "Bàn Tay Và Phần Thưởng Của Twisted Fate",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-name::twisted fate's hands and rewards",
@@ -3942,7 +4070,8 @@
         "pages[7].name"
       ],
       "en": "Twisted Fate's Hands and Rewards",
-      "vi": null
+      "vi": "Bàn Tay Và Phần Thưởng Của Twisted Fate",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::owner-name::twisted fate's hands and rewards",
@@ -3952,8 +4081,9 @@
         "pages[7].owners[0].name"
       ],
       "en": "Twisted Fate's Hands and Rewards",
-      "vi": null,
-      "entity": "champion"
+      "vi": "Bàn Tay Và Phần Thưởng Của Twisted Fate",
+      "entity": "champion",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::first time",
@@ -3963,7 +4093,8 @@
         "pages[7].owners[0].tables[0].title"
       ],
       "en": "First Time",
-      "vi": null
+      "vi": "Lần Đầu",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::twisted fate",
@@ -3986,7 +4117,8 @@
         "pages[7].owners[0].tables[1].title"
       ],
       "en": "2nd Time Onward",
-      "vi": null
+      "vi": "Từ Lần 2 Trở Đi",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::1 cost",
@@ -4034,8 +4166,9 @@
         "pages[35].owners[0].tables[0].outcomes[0].items[0].name"
       ],
       "en": "1 Cost",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "Tướng 1 Vàng",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::four of a kind!",
@@ -4045,7 +4178,8 @@
         "pages[7].owners[0].tables[2].title"
       ],
       "en": "Four of a Kind!",
-      "vi": null
+      "vi": "Tứ Quý!",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::3 of a kind!",
@@ -4055,7 +4189,8 @@
         "pages[7].owners[0].tables[3].title"
       ],
       "en": "3 of a Kind!",
-      "vi": null
+      "vi": "Bộ Ba!",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::nothin' but a bunch of jokers",
@@ -4065,7 +4200,8 @@
         "pages[7].owners[0].tables[4].title"
       ],
       "en": "Nothin' But a Bunch of Jokers",
-      "vi": null
+      "vi": "Toàn Là Joker",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::perfect 5 of a kind",
@@ -4075,7 +4211,8 @@
         "pages[7].owners[0].tables[5].title"
       ],
       "en": "Perfect 5 of a Kind",
-      "vi": null
+      "vi": "Ngũ Quý Hoàn Hảo",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::partner in crime",
@@ -4085,7 +4222,8 @@
         "pages[7].owners[0].tables[6].title"
       ],
       "en": "Partner in Crime",
-      "vi": null
+      "vi": "Đồng Phạm",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::graves",
@@ -4134,7 +4272,8 @@
         "pages[7].owners[0].tables[7].title"
       ],
       "en": "FOUR!",
-      "vi": null
+      "vi": "BỐN!",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::b.f. sword",
@@ -4158,8 +4297,9 @@
         "pages[7].owners[0].tables[7].outcomes[0].items[1].name"
       ],
       "en": "4 Shop Rerolls",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "4 Lượt Đổi Cửa Hàng",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::lucky 7s",
@@ -4169,7 +4309,8 @@
         "pages[7].owners[0].tables[8].title"
       ],
       "en": "Lucky 7s",
-      "vi": null
+      "vi": "Bảy May Mắn",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::40 gold",
@@ -4180,8 +4321,9 @@
         "pages[32].owners[0].tables[0].outcomes[0].items[0].name"
       ],
       "en": "40 Gold",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "40 Vàng",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::royal flush",
@@ -4191,7 +4333,8 @@
         "pages[7].owners[0].tables[9].title"
       ],
       "en": "Royal Flush",
-      "vi": null
+      "vi": "Sảnh Hoàng Gia",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::fire started",
@@ -4201,7 +4344,8 @@
         "pages[7].owners[0].tables[10].title"
       ],
       "en": "fire started",
-      "vi": null
+      "vi": "Lửa Bùng Phát",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::hellfire hatchet",
@@ -4223,7 +4367,8 @@
         "pages[7].tables[0].title"
       ],
       "en": "Odds",
-      "vi": null
+      "vi": "Tỉ Lệ",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::level",
@@ -4245,7 +4390,8 @@
         "pages[7].tables[0].headers[1]"
       ],
       "en": "Five of a Kind!",
-      "vi": null
+      "vi": "Ngũ Quý!",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::four of a kind!",
@@ -4255,7 +4401,8 @@
         "pages[7].tables[0].headers[2]"
       ],
       "en": "Four of a Kind!",
-      "vi": null
+      "vi": "Tứ Quý!",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::3 of a kind!",
@@ -4265,7 +4412,8 @@
         "pages[7].tables[0].headers[3]"
       ],
       "en": "3 of a Kind!",
-      "vi": null
+      "vi": "Bộ Ba!",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::2 or fewer",
@@ -4275,7 +4423,8 @@
         "pages[7].tables[0].headers[4]"
       ],
       "en": "2 or fewer",
-      "vi": null
+      "vi": "Từ 2 Trở Xuống",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-title::smeech's emblems",
@@ -4285,7 +4434,8 @@
         "pages[8].title"
       ],
       "en": "Smeech's Emblems",
-      "vi": null
+      "vi": "Ấn Của Smeech",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-name::smeech's emblems",
@@ -4295,7 +4445,8 @@
         "pages[8].name"
       ],
       "en": "Smeech's Emblems",
-      "vi": null
+      "vi": "Ấn Của Smeech",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::beats required per emblem",
@@ -4305,7 +4456,8 @@
         "pages[8].tables[0].title"
       ],
       "en": "Beats Required per Emblem",
-      "vi": null
+      "vi": "Số Nhịp Cần Mỗi Ấn",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::emblem",
@@ -4326,7 +4478,8 @@
         "pages[8].tables[0].headers[1]"
       ],
       "en": "Beats Required",
-      "vi": null
+      "vi": "Số Nhịp Cần",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::total",
@@ -4336,7 +4489,8 @@
         "pages[8].tables[0].headers[2]"
       ],
       "en": "Total",
-      "vi": null
+      "vi": "Tổng",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-title::slightly magic roll",
@@ -4380,7 +4534,8 @@
         "pages[9].owners[0].description"
       ],
       "en": "Rewards for each die result",
-      "vi": null
+      "vi": "Phần Thưởng Cho Từng Kết Quả Xúc Xắc",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::2-star 2 cost",
@@ -4406,8 +4561,9 @@
         "pages[26].owners[0].tables[2].outcomes[5].items[3].name"
       ],
       "en": "2-star 2 Cost",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "Tướng 2 Vàng 2 Sao",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::+ 160 health ( all units)",
@@ -4417,8 +4573,9 @@
         "pages[9].owners[0].tables[0].outcomes[3].items[0].name"
       ],
       "en": "+ 160 Health ( all units)",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "+ 160 Máu (tất cả tướng)",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::6 shop rerolls",
@@ -4428,8 +4585,9 @@
         "pages[9].owners[0].tables[0].outcomes[5].items[0].name"
       ],
       "en": "6 Shop Rerolls",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "6 Lượt Đổi Cửa Hàng",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-title::missed connections",
@@ -4666,7 +4824,8 @@
         "pages[11].tables[0].headers[1]"
       ],
       "en": "Code",
-      "vi": null
+      "vi": "Mã",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::cheat code",
@@ -4709,8 +4868,9 @@
         "pages[11].tables[0].rows[0][0]"
       ],
       "en": "2 Stage 2",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Giai Đoạn 2",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::buy a champion buy xp roll the shop sell a champion",
@@ -4720,8 +4880,9 @@
         "pages[11].tables[0].rows[0][1]"
       ],
       "en": "Buy a champion Buy XP Roll the shop Sell a champion",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Mua tướng Mua XP Đổi cửa hàng Bán tướng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::random item component + 3 gold",
@@ -4731,8 +4892,9 @@
         "pages[11].tables[0].rows[0][3]"
       ],
       "en": "Random Item Component + 3 Gold",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Thành Phần Trang Bị Ngẫu Nhiên + 3 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::random item component + 8 gold",
@@ -4742,8 +4904,9 @@
         "pages[11].tables[0].rows[0][4]"
       ],
       "en": "Random Item Component + 8 Gold",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Thành Phần Trang Bị Ngẫu Nhiên + 8 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::3 stage 3",
@@ -4753,8 +4916,9 @@
         "pages[11].tables[0].rows[1][0]"
       ],
       "en": "3 Stage 3",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Giai Đoạn 3",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::33% roll the shop buy a champion roll the shop buy a champion roll the shop roll the shop sell a champion 33% buy xp buy a champion roll the shop sell a champion buy xp buy a champion roll the shop 33% buy xp roll the shop buy a champion buy a champion buy a champion buy a champion buy a champion",
@@ -4764,8 +4928,9 @@
         "pages[11].tables[0].rows[1][1]"
       ],
       "en": "33% Roll the shop Buy a champion Roll the shop Buy a champion Roll the shop Roll the shop Sell a champion 33% Buy XP Buy a champion Roll the shop Sell a champion Buy XP Buy a champion Roll the shop 33% Buy XP Roll the shop Buy a champion Buy a champion Buy a champion Buy a champion Buy a champion",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "33% Đổi cửa hàng Mua tướng Đổi cửa hàng Mua tướng Đổi cửa hàng Đổi cửa hàng Bán tướng 33% Mua XP Mua tướng Đổi cửa hàng Bán tướng Mua XP Mua tướng Đổi cửa hàng 33% Mua XP Đổi cửa hàng Mua tướng Mua tướng Mua tướng Mua tướng Mua tướng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::4 gold + ×2 3 cost",
@@ -4775,8 +4940,9 @@
         "pages[11].tables[0].rows[1][2]"
       ],
       "en": "4 Gold + ×2 3 Cost",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "4 Vàng + ×2 Tướng 3 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::5 gold + ×3 3 cost",
@@ -4786,8 +4952,9 @@
         "pages[11].tables[0].rows[1][3]"
       ],
       "en": "5 Gold + ×3 3 Cost",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "5 Vàng + ×3 Tướng 3 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::×3 3 cost + 9 gold",
@@ -4797,8 +4964,9 @@
         "pages[11].tables[0].rows[1][4]"
       ],
       "en": "×3 3 Cost + 9 Gold",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "×3 Tướng 3 Vàng + 9 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::4 stage 4",
@@ -4808,8 +4976,9 @@
         "pages[11].tables[0].rows[2][0]"
       ],
       "en": "4 Stage 4",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Giai Đoạn 4",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::50% buy a champion roll the shop sell a champion buy a champion buy a champion roll the shop sell a champion 50% buy a champion buy a champion buy xp buy xp sell a champion sell a champion roll the shop",
@@ -4819,8 +4988,9 @@
         "pages[11].tables[0].rows[2][1]"
       ],
       "en": "50% Buy a champion Roll the shop Sell a champion Buy a champion Buy a champion Roll the shop Sell a champion 50% Buy a champion Buy a champion Buy XP Buy XP Sell a champion Sell a champion Roll the shop",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "50% Mua tướng Đổi cửa hàng Bán tướng Mua tướng Mua tướng Đổi cửa hàng Bán tướng 50% Mua tướng Mua tướng Mua XP Mua XP Bán tướng Bán tướng Đổi cửa hàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::5 gold + ×2 4 cost",
@@ -4830,8 +5000,9 @@
         "pages[11].tables[0].rows[2][2]"
       ],
       "en": "5 Gold + ×2 4 Cost",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "5 Vàng + ×2 Tướng 4 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::6 gold + ×3 4 cost",
@@ -4841,8 +5012,9 @@
         "pages[11].tables[0].rows[2][3]"
       ],
       "en": "6 Gold + ×3 4 Cost",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "6 Vàng + ×3 Tướng 4 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::×5 4 cost + 4 gold",
@@ -4852,8 +5024,9 @@
         "pages[11].tables[0].rows[2][4]"
       ],
       "en": "×5 4 Cost + 4 Gold",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "×5 Tướng 4 Vàng + 4 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::5 stage 5",
@@ -4863,8 +5036,9 @@
         "pages[11].tables[0].rows[3][0]"
       ],
       "en": "5 Stage 5",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Giai Đoạn 5",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::50% buy xp buy xp roll the shop roll the shop buy a champion sell a champion buy a champion sell a champion 50% roll the shop roll the shop buy a champion buy a champion buy xp buy xp sell a champion sell a champion",
@@ -4874,8 +5048,9 @@
         "pages[11].tables[0].rows[3][1]"
       ],
       "en": "50% Buy XP Buy XP Roll the shop Roll the shop Buy a champion Sell a champion Buy a champion Sell a champion 50% Roll the shop Roll the shop Buy a champion Buy a champion Buy XP Buy XP Sell a champion Sell a champion",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "50% Mua XP Mua XP Đổi cửa hàng Đổi cửa hàng Mua tướng Bán tướng Mua tướng Bán tướng 50% Đổi cửa hàng Đổi cửa hàng Mua tướng Mua tướng Mua XP Mua XP Bán tướng Bán tướng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::12 gold + ×2 5 cost",
@@ -4885,8 +5060,9 @@
         "pages[11].tables[0].rows[3][2]"
       ],
       "en": "12 Gold + ×2 5 Cost",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "12 Vàng + ×2 Tướng 5 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::10 gold + ×3 5 cost",
@@ -4896,8 +5072,9 @@
         "pages[11].tables[0].rows[3][3]"
       ],
       "en": "10 Gold + ×3 5 Cost",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "10 Vàng + ×3 Tướng 5 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::12 gold + ×4 5 cost",
@@ -4907,8 +5084,9 @@
         "pages[11].tables[0].rows[3][4]"
       ],
       "en": "12 Gold + ×4 5 Cost",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "12 Vàng + ×4 Tướng 5 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::6–8 stages 6–8",
@@ -4918,8 +5096,9 @@
         "pages[11].tables[0].rows[4][0]"
       ],
       "en": "6–8 Stages 6–8",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Giai Đoạn 6–8",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::50% roll the shop sell a champion sell a champion sell a champion buy a champion buy a champion buy a champion buy xp 50% buy a champion sell a champion buy a champion sell a champion buy xp buy xp buy xp roll the shop",
@@ -4929,8 +5108,9 @@
         "pages[11].tables[0].rows[4][1]"
       ],
       "en": "50% Roll the shop Sell a champion Sell a champion Sell a champion Buy a champion Buy a champion Buy a champion Buy XP 50% Buy a champion Sell a champion Buy a champion Sell a champion Buy XP Buy XP Buy XP Roll the shop",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "50% Đổi cửa hàng Bán tướng Bán tướng Bán tướng Mua tướng Mua tướng Mua tướng Mua XP 50% Mua tướng Bán tướng Mua tướng Bán tướng Mua XP Mua XP Mua XP Đổi cửa hàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::10 gold",
@@ -4940,8 +5120,9 @@
         "pages[11].tables[0].rows[4][2]"
       ],
       "en": "10 Gold",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "10 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::12 gold",
@@ -4951,8 +5132,9 @@
         "pages[11].tables[0].rows[4][3]"
       ],
       "en": "12 Gold",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "12 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::14 gold",
@@ -4962,8 +5144,9 @@
         "pages[11].tables[0].rows[4][4]"
       ],
       "en": "14 Gold",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "14 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-title::stats on stats",
@@ -5006,7 +5189,8 @@
         "pages[12].tables[0].headers[0]"
       ],
       "en": "Consumable",
-      "vi": null
+      "vi": "Vật Phẩm Tiêu Hao",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::stats",
@@ -5027,7 +5211,8 @@
         "pages[12].tables[0].headers[2]"
       ],
       "en": "More likely with",
-      "vi": null
+      "vi": "Dễ Xuất Hiện Hơn Với",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::health booster",
@@ -5037,8 +5222,9 @@
         "pages[12].tables[0].rows[0][0]"
       ],
       "en": "Health Booster",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Vật Phẩm Tăng Máu",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::health +100",
@@ -5048,8 +5234,9 @@
         "pages[12].tables[0].rows[0][1]"
       ],
       "en": "Health +100",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Máu +100",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::tanks",
@@ -5060,8 +5247,9 @@
         "pages[12].tables[0].rows[2][2]"
       ],
       "en": "Tanks",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Đỡ Đòn",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::mana regen booster",
@@ -5071,8 +5259,9 @@
         "pages[12].tables[0].rows[1][0]"
       ],
       "en": "Mana Regen Booster",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Vật Phẩm Tăng Hồi Năng Lượng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::mana regen +1",
@@ -5082,8 +5271,9 @@
         "pages[12].tables[0].rows[1][1]"
       ],
       "en": "Mana Regen +1",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Hồi Năng Lượng +1",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::casters",
@@ -5093,8 +5283,9 @@
         "pages[12].tables[0].rows[1][2]"
       ],
       "en": "Casters",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Pháp Sư",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::armor and magic resist booster",
@@ -5104,8 +5295,9 @@
         "pages[12].tables[0].rows[2][0]"
       ],
       "en": "Armor and Magic Resist Booster",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Vật Phẩm Tăng Giáp Và Kháng Phép",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::armor +10 magic resist +10",
@@ -5115,8 +5307,9 @@
         "pages[12].tables[0].rows[2][1]"
       ],
       "en": "Armor +10 Magic Resist +10",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Giáp +10 Kháng Phép +10",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::ability power booster",
@@ -5126,8 +5319,9 @@
         "pages[12].tables[0].rows[3][0]"
       ],
       "en": "Ability Power Booster",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Vật Phẩm Tăng Sức Mạnh Phép Thuật",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::ability power +8%",
@@ -5137,8 +5331,9 @@
         "pages[12].tables[0].rows[3][1]"
       ],
       "en": "Ability Power +8%",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Sức Mạnh Phép Thuật +8%",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::non-tank magic and hybrid",
@@ -5148,8 +5343,9 @@
         "pages[12].tables[0].rows[3][2]"
       ],
       "en": "non-Tank Magic and Hybrid",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Phép và Lai không Đỡ Đòn",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::attack damage booster",
@@ -5159,8 +5355,9 @@
         "pages[12].tables[0].rows[4][0]"
       ],
       "en": "Attack Damage Booster",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Vật Phẩm Tăng Sức Mạnh Công Kích",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::attack damage +8%",
@@ -5170,8 +5367,9 @@
         "pages[12].tables[0].rows[4][1]"
       ],
       "en": "Attack Damage +8%",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Sức Mạnh Công Kích +8%",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::non-tank attack and hybrid",
@@ -5181,8 +5379,9 @@
         "pages[12].tables[0].rows[4][2]"
       ],
       "en": "non-Tank Attack and Hybrid",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Vật Lý và Lai không Đỡ Đòn",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::attack speed booster",
@@ -5192,8 +5391,9 @@
         "pages[12].tables[0].rows[5][0]"
       ],
       "en": "Attack Speed Booster",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Vật Phẩm Tăng Tốc Độ Đánh",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::attack speed +8%",
@@ -5203,8 +5403,9 @@
         "pages[12].tables[0].rows[5][1]"
       ],
       "en": "Attack Speed +8%",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Tốc Độ Đánh +8%",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::neither tanks nor casters",
@@ -5214,8 +5415,9 @@
         "pages[12].tables[0].rows[5][2]"
       ],
       "en": "neither Tanks nor Casters",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Không phải Đỡ Đòn lẫn Pháp Sư",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-title::bundle o' shrooms",
@@ -5259,7 +5461,8 @@
         "pages[13].tables[0].headers[0]"
       ],
       "en": "Mushroom",
-      "vi": null
+      "vi": "Nấm",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::normal",
@@ -5269,7 +5472,8 @@
         "pages[13].tables[0].headers[1]"
       ],
       "en": "Normal",
-      "vi": null
+      "vi": "Thường",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::huge",
@@ -5279,7 +5483,8 @@
         "pages[13].tables[0].headers[2]"
       ],
       "en": "HUGE",
-      "vi": null
+      "vi": "KHỔNG LỒ",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::reroll",
@@ -5289,8 +5494,9 @@
         "pages[13].tables[0].rows[0][0]"
       ],
       "en": "Reroll",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Đổi Cửa Hàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::xp",
@@ -5300,8 +5506,9 @@
         "pages[13].tables[0].rows[1][0]"
       ],
       "en": "XP",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "XP",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::tactician health",
@@ -5311,8 +5518,9 @@
         "pages[13].tables[0].rows[2][0]"
       ],
       "en": "Tactician Health",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Máu Chiến Thuật Gia",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::silver",
@@ -5333,8 +5541,9 @@
         "pages[13].tables[1].rows[0][0]"
       ],
       "en": "Mushrooms",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Nấm",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::guaranteed non-health",
@@ -5344,8 +5553,9 @@
         "pages[13].tables[1].rows[1][0]"
       ],
       "en": "Guaranteed Non-Health",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Chắc Chắn Không Phải Máu",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::reroll mushrooms (avg.)",
@@ -5355,8 +5565,9 @@
         "pages[13].tables[1].rows[2][0]"
       ],
       "en": "Reroll Mushrooms (Avg.)",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Nấm Đổi Cửa Hàng (TB)",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::xp mushrooms (avg.)",
@@ -5366,8 +5577,9 @@
         "pages[13].tables[1].rows[3][0]"
       ],
       "en": "XP Mushrooms (Avg.)",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Nấm XP (TB)",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::tactician health mushrooms (avg.)",
@@ -5377,8 +5589,9 @@
         "pages[13].tables[1].rows[4][0]"
       ],
       "en": "Tactician Health Mushrooms (Avg.)",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Nấm Máu Chiến Thuật Gia (TB)",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::huge chance (each)",
@@ -5388,8 +5601,9 @@
         "pages[13].tables[1].rows[5][0]"
       ],
       "en": "HUGE Chance (Each)",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Tỉ Lệ KHỔNG LỒ (Mỗi Cái)",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::huge cap",
@@ -5399,8 +5613,9 @@
         "pages[13].tables[1].rows[6][0]"
       ],
       "en": "HUGE Cap",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Giới Hạn KHỔNG LỒ",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::0 huge",
@@ -5410,8 +5625,9 @@
         "pages[13].tables[1].rows[7][0]"
       ],
       "en": "0 HUGE",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "0 KHỔNG LỒ",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::1 huge",
@@ -5421,8 +5637,9 @@
         "pages[13].tables[1].rows[8][0]"
       ],
       "en": "1 HUGE",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "1 KHỔNG LỒ",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::2 huge",
@@ -5432,8 +5649,9 @@
         "pages[13].tables[1].rows[9][0]"
       ],
       "en": "2 HUGE",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "2 KHỔNG LỒ",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-title::reunion show",
@@ -5492,8 +5710,9 @@
         "pages[26].owners[0].tables[2].outcomes[2].items[1].name"
       ],
       "en": "2-star 1 Cost",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "Tướng 1 Vàng 2 Sao",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::2-star 3 cost",
@@ -5517,8 +5736,9 @@
         "pages[35].owners[0].tables[4].outcomes[8].items[1].name"
       ],
       "en": "2-star 3 Cost",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "Tướng 3 Vàng 2 Sao",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::reunion show ii",
@@ -5545,8 +5765,9 @@
         "pages[26].owners[0].tables[2].outcomes[8].items[2].name"
       ],
       "en": "3-star 1 Cost",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "Tướng 1 Vàng 3 Sao",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-title::expedition",
@@ -5590,7 +5811,8 @@
         "pages[15].owners[0].description"
       ],
       "en": "Reward earned after losing enough bench champions",
-      "vi": null
+      "vi": "Phần Thưởng Nhận Được Sau Khi Mất Đủ Tướng Ở Hàng Chờ",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::masterwork upgrade",
@@ -5649,7 +5871,8 @@
         "pages[16].owners[0].description"
       ],
       "en": "Contents of the chest earned by dealing player damage",
-      "vi": null
+      "vi": "Nội Dung Rương Nhận Được Khi Gây Sát Thương Lên Người Chơi",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::2-star 4 cost",
@@ -5662,8 +5885,9 @@
         "pages[26].owners[0].tables[2].outcomes[7].items[2].name"
       ],
       "en": "2-star 4 Cost",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "Tướng 4 Vàng 2 Sao",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-title::magic roll",
@@ -5707,7 +5931,8 @@
         "pages[17].owners[0].description"
       ],
       "en": "Rewards by dice total and special rolls",
-      "vi": null
+      "vi": "Phần Thưởng Theo Tổng Xúc Xắc Và Các Lần Đổ Đặc Biệt",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::+ 250 health ( all units)",
@@ -5717,8 +5942,9 @@
         "pages[17].owners[0].tables[0].outcomes[2].items[0].name"
       ],
       "en": "+ 250 Health ( all units)",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "+ 250 Máu (tất cả tướng)",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::tactician's cape",
@@ -5740,8 +5966,9 @@
         "pages[17].owners[0].tables[0].outcomes[5].items[1].name"
       ],
       "en": "4~6 Gold",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "4~6 Vàng",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::the golden egg",
@@ -6149,8 +6376,9 @@
         "pages[26].owners[0].tables[2].outcomes[0].items[1].name"
       ],
       "en": "3-star 2 Cost",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "Tướng 2 Vàng 3 Sao",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-title::high rolling",
@@ -6194,7 +6422,8 @@
         "pages[21].owners[0].description"
       ],
       "en": "Kills needed for loot, and the value distribution and contents",
-      "vi": null
+      "vi": "Số Mạng Hạ Gục Cần Cho Loot, Cùng Phân Bố Giá Trị Và Nội Dung",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::contents without crits",
@@ -6207,7 +6436,8 @@
         "pages[21].owners[0].tables[3].title"
       ],
       "en": "Contents Without Crits",
-      "vi": null
+      "vi": "Nội Dung Không Tính Chí Mạng",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::value distribution",
@@ -6220,7 +6450,8 @@
         "pages[21].tables[3].title"
       ],
       "en": "Value Distribution",
-      "vi": null
+      "vi": "Phân Bố Giá Trị",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::value",
@@ -6233,7 +6464,8 @@
         "pages[21].tables[3].headers[0]"
       ],
       "en": "Value",
-      "vi": null
+      "vi": "Giá Trị",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::chance",
@@ -6247,7 +6479,8 @@
         "pages[30].tables[0].headers[0]"
       ],
       "en": "Chance",
-      "vi": null
+      "vi": "Tỉ Lệ",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::chance",
@@ -6260,8 +6493,9 @@
         "pages[21].tables[3].rows[0][0]"
       ],
       "en": "Chance",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Tỉ Lệ",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-title::the golden egg",
@@ -6305,7 +6539,8 @@
         "pages[22].owners[0].description"
       ],
       "en": "Loot bundles and odds when the egg hatches",
-      "vi": null
+      "vi": "Các Gói Loot Và Tỉ Lệ Khi Trứng Nở",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::88 gold",
@@ -6315,8 +6550,9 @@
         "pages[22].owners[0].tables[0].outcomes[0].items[0].name"
       ],
       "en": "88 Gold",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "88 Vàng",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::thief's gloves",
@@ -6394,8 +6630,9 @@
         "pages[22].owners[0].tables[0].outcomes[5].items[1].name"
       ],
       "en": "Random Artifact Item",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "Trang Bị Tạo Tác Ngẫu Nhiên",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::infinity edge",
@@ -6475,7 +6712,8 @@
         "pages[23].owners[0].description"
       ],
       "en": "Dice roll reward table",
-      "vi": null
+      "vi": "Bảng Phần Thưởng Kết Quả Xúc Xắc",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::stage 2",
@@ -6488,7 +6726,8 @@
         "pages[38].tables[3].title"
       ],
       "en": "Stage 2",
-      "vi": null
+      "vi": "Giai Đoạn 2",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::18 gold",
@@ -6500,8 +6739,9 @@
         "pages[35].owners[0].tables[6].outcomes[5].items[0].name"
       ],
       "en": "18 Gold",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "18 Vàng",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-title::call to chaos",
@@ -6545,7 +6785,8 @@
         "pages[24].owners[0].description"
       ],
       "en": "The rewards one of which is chosen at random",
-      "vi": null
+      "vi": "Các Phần Thưởng, Một Trong Số Đó Được Chọn Ngẫu Nhiên",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::58 gold",
@@ -6555,8 +6796,9 @@
         "pages[24].owners[0].tables[0].outcomes[0].items[0].name"
       ],
       "en": "58 Gold",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "58 Vàng",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::×64 64 xp",
@@ -6566,8 +6808,9 @@
         "pages[24].owners[0].tables[0].outcomes[1].items[0].name"
       ],
       "en": "×64 64 XP",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "×64 64 XP",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::40 shop rerolls",
@@ -6577,8 +6820,9 @@
         "pages[24].owners[0].tables[0].outcomes[2].items[0].name"
       ],
       "en": "40 Shop Rerolls",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "40 Lượt Đổi Cửa Hàng",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-title::trait ladder",
@@ -6622,7 +6866,8 @@
         "pages[25].owners[0].description"
       ],
       "en": "Rewards at each active trait milestone",
-      "vi": null
+      "vi": "Phần Thưởng Tại Mỗi Mốc Tộc Hệ Kích Hoạt",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::2 traits",
@@ -6632,7 +6877,8 @@
         "pages[25].owners[0].tables[0].title"
       ],
       "en": "2 traits",
-      "vi": null
+      "vi": "2 tộc hệ",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::3 traits",
@@ -6642,7 +6888,8 @@
         "pages[25].owners[0].tables[1].title"
       ],
       "en": "3 traits",
-      "vi": null
+      "vi": "3 tộc hệ",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::4 traits",
@@ -6652,7 +6899,8 @@
         "pages[25].owners[0].tables[2].title"
       ],
       "en": "4 traits",
-      "vi": null
+      "vi": "4 tộc hệ",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::5 traits",
@@ -6662,7 +6910,8 @@
         "pages[25].owners[0].tables[3].title"
       ],
       "en": "5 traits",
-      "vi": null
+      "vi": "5 tộc hệ",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::6 traits",
@@ -6672,7 +6921,8 @@
         "pages[25].owners[0].tables[4].title"
       ],
       "en": "6 traits",
-      "vi": null
+      "vi": "6 tộc hệ",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::7 gold",
@@ -6683,8 +6933,9 @@
         "pages[35].owners[0].tables[5].outcomes[7].items[0].name"
       ],
       "en": "7 Gold",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "7 Vàng",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::7 traits",
@@ -6694,7 +6945,8 @@
         "pages[25].owners[0].tables[5].title"
       ],
       "en": "7 traits",
-      "vi": null
+      "vi": "7 tộc hệ",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::8 traits",
@@ -6704,7 +6956,8 @@
         "pages[25].owners[0].tables[6].title"
       ],
       "en": "8 traits",
-      "vi": null
+      "vi": "8 tộc hệ",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::9 traits",
@@ -6714,7 +6967,8 @@
         "pages[25].owners[0].tables[7].title"
       ],
       "en": "9 traits",
-      "vi": null
+      "vi": "9 tộc hệ",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::13 traits",
@@ -6724,7 +6978,8 @@
         "pages[25].owners[0].tables[8].title"
       ],
       "en": "13 traits",
-      "vi": null
+      "vi": "13 tộc hệ",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::14+ traits",
@@ -6734,7 +6989,8 @@
         "pages[25].owners[0].tables[9].title"
       ],
       "en": "14+ traits",
-      "vi": null
+      "vi": "14+ tộc hệ",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-title::booster box",
@@ -6778,7 +7034,8 @@
         "pages[26].owners[0].description"
       ],
       "en": "Champion pack contents and odds for each stage",
-      "vi": null
+      "vi": "Nội Dung Và Tỉ Lệ Gói Tướng Theo Từng Giai Đoạn",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-title::prismatic tour rewards",
@@ -6788,7 +7045,8 @@
         "pages[27].title"
       ],
       "en": "Prismatic Tour Rewards",
-      "vi": null
+      "vi": "Phần Thưởng Nhạc Hội Muôn Màu",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-name::prismatic tour rewards",
@@ -6798,7 +7056,8 @@
         "pages[27].name"
       ],
       "en": "Prismatic Tour Rewards",
-      "vi": null
+      "vi": "Phần Thưởng Nhạc Hội Muôn Màu",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-group::heartsteel",
@@ -6830,7 +7089,8 @@
         "pages[27].cards[0].cards[0].description"
       ],
       "en": "Gain the Heartsteel Prismatic Quest, 3 Heartsteel champions, a Lucky Item Chest, and 7 gold. Have Heartsteel allies deal damage, block damage, and heal health with 7 Heartsteel active!",
-      "vi": null
+      "vi": "Nhận Nhiệm Vụ Kim Cương Heartsteel, 3 tướng Heartsteel, 1 Rương Trang Bị May Mắn và 7 vàng. Để các đồng đội Heartsteel gây sát thương, chặn sát thương và hồi máu khi đang kích hoạt 7 Heartsteel!",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::ezreal",
@@ -6886,7 +7146,8 @@
         "pages[27].cards[0].cards[1].description"
       ],
       "en": "Gain the Heartsteel Prismatic Quest, 3 Heartsteel champions, 3 components, and 2 gold. Have Heartsteel allies deal damage, block damage, and heal health with 7 Heartsteel active!",
-      "vi": null
+      "vi": "Nhận Nhiệm Vụ Kim Cương Heartsteel, 3 tướng Heartsteel, 3 trang bị thành phần và 2 vàng. Để các đồng minh Heartsteel gây sát thương, chặn sát thương và hồi máu khi đang kích hoạt 7 Heartsteel!",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::k'sante",
@@ -6965,7 +7226,8 @@
         "pages[27].cards[1].cards[0].description"
       ],
       "en": "Gain the Ionic Spark Prismatic Quest, 3 Ionic Spark champions, a Lucky Item Chest, and 7 gold. With 7 Ionic Spark active, collect album signatures over 10 rounds, then field 10 Ionic Spark!",
-      "vi": null
+      "vi": "Nhận Nhiệm Vụ Kim Cương Ionic Spark, 3 tướng Ionic Spark, 1 Rương Trang Bị May Mắn và 7 vàng. Khi 7 Ionic Spark đang kích hoạt, thu thập chữ ký album trong 10 vòng đấu, rồi triển khai 10 Ionic Spark!",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::annie",
@@ -7020,7 +7282,8 @@
         "pages[27].cards[1].cards[1].description"
       ],
       "en": "Gain the Ionic Spark Prismatic Quest, 3 Ionic Spark champions, 2 components, and 10 gold. With 7 Ionic Spark active, collect album signatures over 10 rounds, then field 10 Ionic Spark!",
-      "vi": null
+      "vi": "Nhận Nhiệm Vụ Kim Cương Ionic Spark, 3 tướng Ionic Spark, 2 trang bị thành phần và 10 vàng. Khi 7 Ionic Spark đang kích hoạt, thu thập chữ ký album trong 10 vòng đấu, rồi triển khai 10 Ionic Spark!",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::briar",
@@ -7085,7 +7348,8 @@
         "pages[27].cards[2].cards[0].description"
       ],
       "en": "Gain the K/DA Prismatic Quest, 3 K/DA champions, 2 Tiny Duplicators, a Lesser Champion Duplicator, and 10 gold. Reach 21 star levels of K/DA champions!",
-      "vi": null
+      "vi": "Nhận Nhiệm Vụ Kim Cương K/DA, 3 tướng K/DA, 2 Máy Sao Chép Tí Hon, 1 Máy Sao Chép Tướng Cỡ Nhỏ và 10 vàng. Đạt 21 cấp sao tướng K/DA!",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::gragas",
@@ -7142,7 +7406,8 @@
         "pages[27].cards[2].cards[1].description"
       ],
       "en": "Gain the K/DA Prismatic Quest, 3 K/DA champions, a Lesser Champion Duplicator, and 8 free rerolls. Reach 21 star levels of K/DA champions!",
-      "vi": null
+      "vi": "Nhận Nhiệm Vụ Kim Cương K/DA, 3 tướng K/DA, 1 Máy Sao Chép Tướng Cỡ Nhỏ và 8 lượt làm mới miễn phí. Đạt 21 cấp sao tướng K/DA!",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-group::pentakill",
@@ -7174,7 +7439,8 @@
         "pages[27].cards[3].cards[0].description"
       ],
       "en": "Gain the Pentakill Prismatic Quest, 3 Pentakill champions, a Lucky Item Chest, and 7 gold. With 7 Pentakill active, have the Lightbringer get kills and reach level 10!",
-      "vi": null
+      "vi": "Nhận Nhiệm Vụ Kim Cương Pentakill, 3 tướng Pentakill, 1 Rương Trang Bị May Mắn và 7 vàng. Khi kích hoạt mốc 7 Pentakill, hãy để Lightbringer hạ gục kẻ địch và đạt cấp 10!",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::gnar",
@@ -7230,7 +7496,8 @@
         "pages[27].cards[3].cards[1].description"
       ],
       "en": "Gain the Pentakill Prismatic Quest, 3 Pentakill champions, 2 components, and 6 gold. With 7 Pentakill active, have the Lightbringer get kills and reach level 10!",
-      "vi": null
+      "vi": "Nhận Nhiệm Vụ Kim Cương Pentakill, 3 tướng Pentakill, 2 trang bị thành phần và 6 vàng. Khi kích hoạt mốc 7 Pentakill, hãy để Lightbringer hạ gục kẻ địch và đạt cấp 10!",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::viego",
@@ -7273,7 +7540,8 @@
         "pages[27].cards[4].cards[0].description"
       ],
       "en": "Gain the True Damage Prismatic Quest, 3 True Damage champions, 3 components, and 2 gold. Hit the right sequence of wins and losses with 5 True Damage active!",
-      "vi": null
+      "vi": "Nhận Nhiệm Vụ Kim Cương True Damage, 3 tướng True Damage, 3 trang bị thành phần và 2 vàng. Đạt đúng chuỗi thắng và thua với 5 tướng True Damage được kích hoạt!",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::kennen",
@@ -7339,7 +7607,8 @@
         "pages[28].owners[0].description"
       ],
       "en": "Loot by stage, and the average drops per round",
-      "vi": null
+      "vi": "Loot Theo Giai Đoạn Và Lượng Rơi Trung Bình Mỗi Vòng",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::normal",
@@ -7353,7 +7622,8 @@
         "pages[28].owners[0].tables[7].title"
       ],
       "en": "Normal",
-      "vi": null
+      "vi": "Thường",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::taric",
@@ -7387,8 +7657,9 @@
         "pages[28].owners[0].tables[0].outcomes[3].items[0].name"
       ],
       "en": "Tiny Champion Duplicator",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "Máy Nhân Bản Tướng Nhỏ",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::ashe",
@@ -7425,7 +7696,8 @@
         "pages[28].owners[0].tables[8].title"
       ],
       "en": "Special",
-      "vi": null
+      "vi": "Đặc Biệt",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::2 cost (excluding 2)",
@@ -7435,8 +7707,9 @@
         "pages[28].owners[0].tables[3].outcomes[1].items[0].name"
       ],
       "en": "2 Cost (excluding 2)",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "Tướng 2 Vàng (trừ 2)",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::syndra",
@@ -7459,8 +7732,9 @@
         "pages[28].owners[0].tables[5].outcomes[1].items[0].name"
       ],
       "en": "3 Cost (excluding 1)",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "Tướng 3 Vàng (trừ 1)",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::4 cost (excluding 1)",
@@ -7472,8 +7746,9 @@
         "pages[28].owners[0].tables[7].outcomes[2].items[0].name"
       ],
       "en": "4 Cost (excluding 1)",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "Tướng 4 Vàng (trừ 1)",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::unearthed treasure",
@@ -7494,7 +7769,8 @@
         "pages[28].tables[0].note"
       ],
       "en": "No special drops.",
-      "vi": null
+      "vi": "Không Có Rơi Đặc Biệt.",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::empowered champions",
@@ -7504,7 +7780,8 @@
         "pages[28].tables[0].headers[0]"
       ],
       "en": "Empowered Champions",
-      "vi": null
+      "vi": "Tướng Được Cường Hóa",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::avg. drops per round",
@@ -7514,7 +7791,8 @@
         "pages[28].tables[0].headers[6]"
       ],
       "en": "Avg. Drops per Round",
-      "vi": null
+      "vi": "Trung Bình Rơi Mỗi Vòng",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::avg. drops per round",
@@ -7524,8 +7802,9 @@
         "pages[28].tables[0].rows[0][0]"
       ],
       "en": "Avg. Drops per Round",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Trung Bình Rơi Mỗi Vòng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-title::what's in thief's gloves",
@@ -7535,7 +7814,8 @@
         "pages[29].title"
       ],
       "en": "What's in Thief's Gloves",
-      "vi": null
+      "vi": "Bên Trong Găng Đạo Tặc",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-name::what's in thief's gloves",
@@ -7545,7 +7825,8 @@
         "pages[29].name"
       ],
       "en": "What's in Thief's Gloves",
-      "vi": null
+      "vi": "Bên Trong Găng Đạo Tặc",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::what's in thief's gloves",
@@ -7555,7 +7836,8 @@
         "pages[29].tables[0].title"
       ],
       "en": "What's in Thief's Gloves",
-      "vi": null
+      "vi": "Bên Trong Găng Đạo Tặc",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::tier 2",
@@ -7565,7 +7847,8 @@
         "pages[29].tables[0].headers[1]"
       ],
       "en": "Tier 2",
-      "vi": null
+      "vi": "Bậc 2",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::tier 3",
@@ -7575,7 +7858,8 @@
         "pages[29].tables[0].headers[2]"
       ],
       "en": "Tier 3",
-      "vi": null
+      "vi": "Bậc 3",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::tier 4",
@@ -7585,7 +7869,8 @@
         "pages[29].tables[0].headers[3]"
       ],
       "en": "Tier 4",
-      "vi": null
+      "vi": "Bậc 4",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::tier 5",
@@ -7595,7 +7880,8 @@
         "pages[29].tables[0].headers[4]"
       ],
       "en": "Tier 5",
-      "vi": null
+      "vi": "Bậc 5",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::stage 1",
@@ -7605,8 +7891,9 @@
         "pages[29].tables[0].rows[0][0]"
       ],
       "en": "Stage 1",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Giai Đoạn 1",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::stage 2",
@@ -7664,8 +7951,9 @@
         "pages[29].tables[0].rows[5][0]"
       ],
       "en": "Stage 6+",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Giai Đoạn 6+",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-title::gold subscription",
@@ -7675,7 +7963,8 @@
         "pages[30].title"
       ],
       "en": "Gold Subscription",
-      "vi": null
+      "vi": "Đăng Ký Vàng",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-name::gold subscription",
@@ -7696,7 +7985,8 @@
         "pages[30].tables[0].title"
       ],
       "en": "Gold Subscription",
-      "vi": null
+      "vi": "Đăng Ký Vàng",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::stage 2",
@@ -7780,8 +8070,9 @@
         "pages[30].tables[0].rows[1][2]"
       ],
       "en": "3G",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "3 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::4g",
@@ -7792,8 +8083,9 @@
         "pages[30].tables[0].rows[2][1]"
       ],
       "en": "4G",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "4 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::5g",
@@ -7803,8 +8095,9 @@
         "pages[30].tables[0].rows[1][4]"
       ],
       "en": "5G",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "5 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::6g",
@@ -7816,8 +8109,9 @@
         "pages[30].tables[0].rows[3][1]"
       ],
       "en": "6G",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "6 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::7g",
@@ -7827,8 +8121,9 @@
         "pages[30].tables[0].rows[1][6]"
       ],
       "en": "7G",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "7 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::8g",
@@ -7838,8 +8133,9 @@
         "pages[30].tables[0].rows[2][3]"
       ],
       "en": "8G",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "8 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::10g",
@@ -7849,8 +8145,9 @@
         "pages[30].tables[0].rows[2][4]"
       ],
       "en": "10G",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "10 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::12g",
@@ -7861,8 +8158,9 @@
         "pages[30].tables[0].rows[3][3]"
       ],
       "en": "12G",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "12 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::14g",
@@ -7872,8 +8170,9 @@
         "pages[30].tables[0].rows[2][6]"
       ],
       "en": "14G",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "14 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::9g",
@@ -7883,8 +8182,9 @@
         "pages[30].tables[0].rows[3][2]"
       ],
       "en": "9G",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "9 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::15g",
@@ -7894,8 +8194,9 @@
         "pages[30].tables[0].rows[3][4]"
       ],
       "en": "15G",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "15 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::18g",
@@ -7905,8 +8206,9 @@
         "pages[30].tables[0].rows[3][5]"
       ],
       "en": "18G",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "18 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::21g",
@@ -7916,8 +8218,9 @@
         "pages[30].tables[0].rows[3][6]"
       ],
       "en": "21G",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "21 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::16g",
@@ -7927,8 +8230,9 @@
         "pages[30].tables[0].rows[4][1]"
       ],
       "en": "16G",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "16 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::24g",
@@ -7938,8 +8242,9 @@
         "pages[30].tables[0].rows[4][2]"
       ],
       "en": "24G",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "24 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::32g",
@@ -7949,8 +8254,9 @@
         "pages[30].tables[0].rows[4][3]"
       ],
       "en": "32G",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "32 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::40g",
@@ -7960,8 +8266,9 @@
         "pages[30].tables[0].rows[4][4]"
       ],
       "en": "40G",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "40 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::48g",
@@ -7971,8 +8278,9 @@
         "pages[30].tables[0].rows[4][5]"
       ],
       "en": "48G",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "48 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::56g",
@@ -7982,8 +8290,9 @@
         "pages[30].tables[0].rows[4][6]"
       ],
       "en": "56G",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "56 Vàng",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-title::reroll subscription",
@@ -7993,7 +8302,8 @@
         "pages[31].title"
       ],
       "en": "Reroll Subscription",
-      "vi": null
+      "vi": "Gói Roll Miễn Phí",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-name::reroll subscription",
@@ -8003,7 +8313,8 @@
         "pages[31].name"
       ],
       "en": "Reroll Subscription",
-      "vi": null
+      "vi": "Gói Roll Miễn Phí",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::reroll subscription",
@@ -8013,7 +8324,8 @@
         "pages[31].tables[0].title"
       ],
       "en": "Reroll Subscription",
-      "vi": null
+      "vi": "Gói Roll Miễn Phí",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-title::beat drop",
@@ -8023,7 +8335,8 @@
         "pages[32].title"
       ],
       "en": "Beat Drop",
-      "vi": null
+      "vi": "Nhịp Bùng Nổ",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-name::beat drop",
@@ -8033,7 +8346,8 @@
         "pages[32].name"
       ],
       "en": "Beat Drop",
-      "vi": null
+      "vi": "Nhịp Bùng Nổ",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::owner-name::beat drop",
@@ -8043,8 +8357,9 @@
         "pages[32].owners[0].name"
       ],
       "en": "Beat Drop",
-      "vi": null,
-      "entity": "encounter"
+      "vi": "Nhịp Bùng Nổ",
+      "entity": "encounter",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::owner-description::loot in the orb you get when your player health drops low. one bundle is rolled per game, and everyone who gets the orb gets the same one",
@@ -8054,7 +8369,8 @@
         "pages[32].owners[0].description"
       ],
       "en": "Loot in the orb you get when your player health drops low. One bundle is rolled per game, and everyone who gets the orb gets the same one",
-      "vi": null
+      "vi": "Loot trong orb bạn nhận được khi máu người chơi của bạn xuống thấp. Mỗi trận chỉ quay một gói, và tất cả ai nhận được orb đều nhận cùng một gói.",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::high quality",
@@ -8064,7 +8380,8 @@
         "pages[32].owners[0].tables[0].title"
       ],
       "en": "High Quality",
-      "vi": null
+      "vi": "Chất Lượng Cao",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::14 gold",
@@ -8074,8 +8391,9 @@
         "pages[32].owners[0].tables[0].outcomes[1].items[1].name"
       ],
       "en": "14 Gold",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "14 Vàng",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::17 gold",
@@ -8085,8 +8403,9 @@
         "pages[32].owners[0].tables[0].outcomes[3].items[1].name"
       ],
       "en": "17 Gold",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "17 Vàng",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::standard",
@@ -8096,7 +8415,8 @@
         "pages[32].owners[0].tables[1].title"
       ],
       "en": "Standard",
-      "vi": null
+      "vi": "Tiêu Chuẩn",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-title::scuttle party",
@@ -8106,7 +8426,8 @@
         "pages[33].title"
       ],
       "en": "Scuttle Party",
-      "vi": null
+      "vi": "Tiệc Cua",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-name::scuttle party",
@@ -8116,7 +8437,8 @@
         "pages[33].name"
       ],
       "en": "Scuttle Party",
-      "vi": null
+      "vi": "Tiệc Cua",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::scuttle party",
@@ -8127,7 +8449,8 @@
         "pages[33].tables[1].title"
       ],
       "en": "Scuttle Party",
-      "vi": null
+      "vi": "Tiệc Cua",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::round",
@@ -8138,7 +8461,8 @@
         "pages[33].tables[1].headers[0]"
       ],
       "en": "Round",
-      "vi": null
+      "vi": "Vòng",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::extra loot",
@@ -8149,7 +8473,8 @@
         "pages[33].tables[1].headers[1]"
       ],
       "en": "Extra Loot",
-      "vi": null
+      "vi": "Loot Thêm",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::completed item anvil",
@@ -8174,7 +8499,8 @@
         "pages[34].title"
       ],
       "en": "Excluded Augments by Encounter",
-      "vi": null
+      "vi": "Nâng Cấp Bị Loại Theo Kỳ Ngộ",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-name::excluded augments by encounter",
@@ -8184,7 +8510,8 @@
         "pages[34].name"
       ],
       "en": "Excluded Augments by Encounter",
-      "vi": null
+      "vi": "Nâng Cấp Bị Loại Theo Kỳ Ngộ",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::excluded augments by encounter",
@@ -8194,7 +8521,8 @@
         "pages[34].tables[0].title"
       ],
       "en": "Excluded Augments by Encounter",
-      "vi": null
+      "vi": "Nâng Cấp Bị Loại Theo Kỳ Ngộ",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::encounter",
@@ -8215,7 +8543,8 @@
         "pages[34].tables[0].headers[1]"
       ],
       "en": "Augments That No Longer Appear",
-      "vi": null
+      "vi": "Nâng Cấp Không Còn Xuất Hiện",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::cheaper levels",
@@ -8237,8 +8566,9 @@
         "pages[34].tables[0].rows[0][1]"
       ],
       "en": "Axe Crescendo, Bite Marks, Dancin' n' Prancin', He's Electric, Punch Line",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Rìu Khúc Tột Đỉnh, Vết Cắn, Nhảy Múa Tung Tăng, Anh Chàng Sấm Sét, Cú Chốt",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::gwen's gifts",
@@ -8248,8 +8578,9 @@
         "pages[34].tables[0].rows[1][0]"
       ],
       "en": "Gwen's Gifts",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Quà Của Gwen",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::crafted crafting",
@@ -8284,8 +8615,9 @@
         "pages[34].tables[0].rows[2][1]"
       ],
       "en": "Latent Forge, Portable Forge, Salvage Bin, Salvage Bin+, Spreading Roots, Spreading Roots+, Flexible, Forged In Strength, Living Forge, Nesting Anvils, Nesting Anvils+, Sweet Treats, The Trait Tree, The Trait Tree+",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Lò Rèn Tiềm Ẩn, Lò Rèn Thần Thoại, Nhà Máy Tái Chế, Nhà Máy Tái Chế+, Cắm Rễ Phân Tán, Cắm Rễ Phân Tán+, Linh Hoạt, Tôi Luyện Sức Mạnh, Chế Tạo Tại Chỗ, Gói Trang Bị Bất Ngờ, Gói Trang Bị Bất Ngờ+, Món Quà Ngọt Ngào, Cây Tộc/Hệ, Cây Tộc/Hệ+",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::reroll subscription",
@@ -8307,8 +8639,9 @@
         "pages[34].tables[0].rows[3][1]"
       ],
       "en": "Patience Is A Virtue, Rolling For Days, Calculated Loss, Prismatic Ticket",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Kiên Nhẫn Là Một Đức Tính, Xúc Xắc Vô Tận, Thua Có Tính Toán, Vé Kim Cương",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::scuttle party",
@@ -8318,8 +8651,9 @@
         "pages[34].tables[0].rows[4][0]"
       ],
       "en": "Scuttle Party",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Tiệc Cua",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::crafted crafting, heartsteel prismatic tour+, ionic spark prismatic tour+, k/da prismatic tour+, pentakill prismatic tour+, true damage prismatic tour",
@@ -8329,8 +8663,9 @@
         "pages[34].tables[0].rows[4][1]"
       ],
       "en": "Crafted Crafting, Heartsteel Prismatic Tour+, Ionic Spark Prismatic Tour+, K/DA Prismatic Tour+, Pentakill Prismatic Tour+, True Damage Prismatic Tour",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Khéo Tay Hay Làm, Heartsteel Nhạc Hội Muôn Màu+, Ionic Spark Nhạc Hội Muôn Màu+, K/DA Nhạc Hội Muôn Màu+, Pentakill Nhạc Hội Muôn Màu+, True Damage Nhạc Hội Muôn Màu",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::beat drop",
@@ -8340,8 +8675,9 @@
         "pages[34].tables[0].rows[5][0]"
       ],
       "en": "Beat Drop",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Nhịp Bùng Nổ",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::branching out, branching out+, cooking pot, salvage bin, salvage bin+, spreading roots, spreading roots+, cursed crown, the trait tree, the trait tree+",
@@ -8351,8 +8687,9 @@
         "pages[34].tables[0].rows[5][1]"
       ],
       "en": "Branching Out, Branching Out+, Cooking Pot, Salvage Bin, Salvage Bin+, Spreading Roots, Spreading Roots+, Cursed Crown, The Trait Tree, The Trait Tree+",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Phân Nhánh, Phân Nhánh+, Nồi Nấu Ăn, Nhà Máy Tái Chế, Nhà Máy Tái Chế+, Cắm Rễ Phân Tán, Cắm Rễ Phân Tán+, Vương Miện Hắc Hóa, Cây Tộc/Hệ, Cây Tộc/Hệ+",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::emblem ensemble",
@@ -8374,8 +8711,9 @@
         "pages[34].tables[0].rows[6][1]"
       ],
       "en": "Branching Out, Branching Out+, Pandora's Items, Cooking Pot, Legion Of Threes, Pandora's Items II, Pandora's Items II+, Pandora's Items II++, Spreading Roots, Spreading Roots+, U.R.F, Arcanist Circlet, Beach Pop Circlet, Choreographer Circlet, Classical Circlet, Cursed Crown, Flexible, Heartsteel Circlet, Hitmaker Circlet, Illbeats Circlet, Ionic Spark Circlet, Jazz Circlet, K/DA Circlet, Pandora's Items III, Pentakill Circlet, Renegade Circlet, Rock Circlet, Slayer Circlet, Swiftstriker Circlet, The Trait Tree, The Trait Tree+, Trait Ladder, True Damage Circlet, Urf's Grab Bag, We Stick Together",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Phân Nhánh, Phân Nhánh+, Trang Bị Pandora, Nồi Nấu Ăn, Quân Đoàn 3 Sao, Trang Bị Pandora II, Trang Bị Pandora II+, Trang Bị Pandora II++, Cắm Rễ Phân Tán, Cắm Rễ Phân Tán+, U.R.F, Vòng Tròn Pháp Sư, Vòng Tròn Beach Pop, Vòng Tròn Biên Đạo, Vòng Tròn Cổ Điển, Vương Miện Hắc Hóa, Linh Hoạt, Vòng Tròn Heartsteel, Vòng Tròn Hitmaker, Vòng Tròn Illbeats, Vòng Tròn Ionic Spark, Vòng Tròn Jazz, Vòng Tròn K/DA, Trang Bị Pandora III, Vòng Tròn Pentakill, Vòng Tròn Ngoại Đạo, Vòng Tròn Rock, Vòng Tròn Đồ Tể, Vòng Tròn Tốc Kích, Cây Tộc/Hệ, Cây Tộc/Hệ+, Thứ Hạng Tộc Hệ, Vòng Tròn True Damage, Túi Đồ Urf, Kề Vai Sát Cánh",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::lucky treasure",
@@ -8385,8 +8723,9 @@
         "pages[34].tables[0].rows[7][0]"
       ],
       "en": "Lucky Treasure",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Kho Báu May Mắn",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::latent forge, portable forge, forged in strength, living forge, nesting anvils, nesting anvils+, pandora's items iii, radiant relics, sweet treats",
@@ -8396,8 +8735,9 @@
         "pages[34].tables[0].rows[7][1]"
       ],
       "en": "Latent Forge, Portable Forge, Forged In Strength, Living Forge, Nesting Anvils, Nesting Anvils+, Pandora's Items III, Radiant Relics, Sweet Treats",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Lò Rèn Tiềm Ẩn, Lò Rèn Thần Thoại, Tôi Luyện Sức Mạnh, Chế Tạo Tại Chỗ, Gói Trang Bị Bất Ngờ, Gói Trang Bị Bất Ngờ+, Trang Bị Pandora III, Kho Thần Tích, Món Quà Ngọt Ngào",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::superstar",
@@ -8419,8 +8759,9 @@
         "pages[34].tables[0].rows[8][1]"
       ],
       "en": "Weight The Worth, Worth the Wait, Worth the Wait II",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Xứng Đáng Chờ Đợi, Chờ Đợi Xứng Đáng, Chờ Đợi Xứng Đáng II",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-title::loot orbs",
@@ -8430,7 +8771,8 @@
         "pages[35].title"
       ],
       "en": "Loot Orbs",
-      "vi": null
+      "vi": "Orb Loot",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-name::loot orbs",
@@ -8440,7 +8782,8 @@
         "pages[35].name"
       ],
       "en": "Loot Orbs",
-      "vi": null
+      "vi": "Orb Loot",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::owner-name::loot orbs",
@@ -8450,8 +8793,9 @@
         "pages[35].owners[0].name"
       ],
       "en": "Loot Orbs",
-      "vi": null,
-      "entity": "system"
+      "vi": "Orb Loot",
+      "entity": "system",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::owner-description::loot orb rewards from pve rounds",
@@ -8461,7 +8805,8 @@
         "pages[35].owners[0].description"
       ],
       "en": "Loot orb rewards from PvE rounds",
-      "vi": null
+      "vi": "Phần Thưởng Orb Loot Từ Các Vòng PvE",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::gray until stage 2",
@@ -8471,7 +8816,8 @@
         "pages[35].owners[0].tables[0].title"
       ],
       "en": "Gray Until Stage 2",
-      "vi": null
+      "vi": "Xám Đến Hết Giai Đoạn 2",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::gray stage 3+",
@@ -8481,7 +8827,8 @@
         "pages[35].owners[0].tables[1].title"
       ],
       "en": "Gray Stage 3+",
-      "vi": null
+      "vi": "Xám Từ Giai Đoạn 3+",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::blue until stage 3",
@@ -8491,7 +8838,8 @@
         "pages[35].owners[0].tables[2].title"
       ],
       "en": "Blue Until Stage 3",
-      "vi": null
+      "vi": "Xanh Đến Hết Giai Đoạn 3",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::blue stage 4+",
@@ -8501,7 +8849,8 @@
         "pages[35].owners[0].tables[3].title"
       ],
       "en": "Blue Stage 4+",
-      "vi": null
+      "vi": "Xanh Từ Giai Đoạn 4+",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::gold stages 2–3",
@@ -8511,7 +8860,8 @@
         "pages[35].owners[0].tables[4].title"
       ],
       "en": "Gold Stages 2–3",
-      "vi": null
+      "vi": "Vàng Giai Đoạn 2–3",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::spatula or frying pan",
@@ -8522,8 +8872,9 @@
         "pages[35].owners[0].tables[5].outcomes[5].items[1].name"
       ],
       "en": "Spatula or Frying Pan",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "Siêu Xẻng hoặc Chảo Vàng",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::gold stage 4+",
@@ -8533,7 +8884,8 @@
         "pages[35].owners[0].tables[5].title"
       ],
       "en": "Gold Stage 4+",
-      "vi": null
+      "vi": "Vàng Từ Giai Đoạn 4+",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::13 gold",
@@ -8543,8 +8895,9 @@
         "pages[35].owners[0].tables[5].outcomes[0].items[0].name"
       ],
       "en": "13 Gold",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "13 Vàng",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::prismatic stage 3+",
@@ -8554,7 +8907,8 @@
         "pages[35].owners[0].tables[6].title"
       ],
       "en": "Prismatic Stage 3+",
-      "vi": null
+      "vi": "Kim Cương Từ Giai Đoạn 3+",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::outcome-item::24 gold",
@@ -8564,8 +8918,9 @@
         "pages[35].owners[0].tables[6].outcomes[2].items[0].name"
       ],
       "en": "24 Gold",
-      "vi": null,
-      "entity": "unknown"
+      "vi": "24 Vàng",
+      "entity": "unknown",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-title::player damage",
@@ -8575,7 +8930,8 @@
         "pages[36].title"
       ],
       "en": "Player Damage",
-      "vi": null
+      "vi": "Sát Thương Người Chơi",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-name::player damage",
@@ -8585,7 +8941,8 @@
         "pages[36].name"
       ],
       "en": "Player Damage",
-      "vi": null
+      "vi": "Sát Thương Người Chơi",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::player damage",
@@ -8595,7 +8952,8 @@
         "pages[36].tables[0].title"
       ],
       "en": "Player Damage",
-      "vi": null
+      "vi": "Sát Thương Người Chơi",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::damage",
@@ -8605,8 +8963,9 @@
         "pages[36].tables[0].rows[0][0]"
       ],
       "en": "Damage",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Sát Thương",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-title::shop odds",
@@ -8616,7 +8975,8 @@
         "pages[37].title"
       ],
       "en": "Shop Odds",
-      "vi": null
+      "vi": "Tỉ Lệ Cửa Hàng",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-name::shop odds",
@@ -8626,7 +8986,8 @@
         "pages[37].name"
       ],
       "en": "Shop Odds",
-      "vi": null
+      "vi": "Tỉ Lệ Cửa Hàng",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::shop odds",
@@ -8636,7 +8997,8 @@
         "pages[37].tables[0].title"
       ],
       "en": "Shop Odds",
-      "vi": null
+      "vi": "Tỉ Lệ Cửa Hàng",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-title::pve round loot",
@@ -8646,7 +9008,8 @@
         "pages[38].title"
       ],
       "en": "PvE Round Loot",
-      "vi": null
+      "vi": "Loot Vòng PvE",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-name::pve round loot",
@@ -8656,7 +9019,8 @@
         "pages[38].name"
       ],
       "en": "PvE Round Loot",
-      "vi": null
+      "vi": "Loot Vòng PvE",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::stage 1",
@@ -8667,7 +9031,8 @@
         "pages[38].tables[1].title"
       ],
       "en": "Stage 1",
-      "vi": null
+      "vi": "Giai Đoạn 1",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::odds",
@@ -8699,7 +9064,8 @@
         "pages[38].tables[6].headers[1]"
       ],
       "en": "Orbs",
-      "vi": null
+      "vi": "Orb",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::component ×3 gray ×3",
@@ -8712,8 +9078,9 @@
         "pages[38].tables[6].rows[4][1]"
       ],
       "en": "Component ×3 Gray ×3",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Thành Phần ×3 Xám ×3",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::component ×3 blue ×1",
@@ -8724,8 +9091,9 @@
         "pages[38].tables[2].rows[3][1]"
       ],
       "en": "Component ×3 Blue ×1",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Thành Phần ×3 Xanh ×1",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::component ×2 gray ×3 blue ×1",
@@ -8735,8 +9103,9 @@
         "pages[38].tables[0].rows[2][1]"
       ],
       "en": "Component ×2 Gray ×3 Blue ×1",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Thành Phần ×2 Xám ×3 Xanh ×1",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::component ×2 blue ×2",
@@ -8749,8 +9118,9 @@
         "pages[38].tables[6].rows[8][1]"
       ],
       "en": "Component ×2 Blue ×2",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Thành Phần ×2 Xanh ×2",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::component ×5 gray ×3",
@@ -8760,8 +9130,9 @@
         "pages[38].tables[0].rows[4][1]"
       ],
       "en": "Component ×5 Gray ×3",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Thành Phần ×5 Xám ×3",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::component ×5 blue ×1",
@@ -8771,8 +9142,9 @@
         "pages[38].tables[0].rows[5][1]"
       ],
       "en": "Component ×5 Blue ×1",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Thành Phần ×5 Xanh ×1",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::component ×4 blue ×1",
@@ -8783,8 +9155,9 @@
         "pages[38].tables[4].rows[5][1]"
       ],
       "en": "Component ×4 Blue ×1",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Thành Phần ×4 Xanh ×1",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::component ×3 blue ×2",
@@ -8795,8 +9168,9 @@
         "pages[38].tables[4].rows[4][1]"
       ],
       "en": "Component ×3 Blue ×2",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Thành Phần ×3 Xanh ×2",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::component ×3 gray ×5",
@@ -8806,8 +9180,9 @@
         "pages[38].tables[0].rows[8][1]"
       ],
       "en": "Component ×3 Gray ×5",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Thành Phần ×3 Xám ×5",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::components",
@@ -8832,8 +9207,9 @@
         "pages[38].tables[2].rows[0][1]"
       ],
       "en": "Component ×3 Gray ×1",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Thành Phần ×3 Xám ×1",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::component ×2 gray ×1",
@@ -8843,8 +9219,9 @@
         "pages[38].tables[2].rows[1][1]"
       ],
       "en": "Component ×2 Gray ×1",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Thành Phần ×2 Xám ×1",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::component ×2 blue ×1",
@@ -8854,8 +9231,9 @@
         "pages[38].tables[2].rows[2][1]"
       ],
       "en": "Component ×2 Blue ×1",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Thành Phần ×2 Xanh ×1",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::component ×2 gray ×2",
@@ -8865,8 +9243,9 @@
         "pages[38].tables[2].rows[4][1]"
       ],
       "en": "Component ×2 Gray ×2",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Thành Phần ×2 Xám ×2",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::component ×2 gray ×1 gold ×1",
@@ -8876,8 +9255,9 @@
         "pages[38].tables[2].rows[6][1]"
       ],
       "en": "Component ×2 Gray ×1 Gold ×1",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Thành Phần ×2 Xám ×1 Vàng ×1",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::component ×2 gray ×1 blue ×1",
@@ -8887,8 +9267,9 @@
         "pages[38].tables[2].rows[7][1]"
       ],
       "en": "Component ×2 Gray ×1 Blue ×1",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Thành Phần ×2 Xám ×1 Xanh ×1",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::component ×2 blue ×1 gold ×1",
@@ -8898,8 +9279,9 @@
         "pages[38].tables[2].rows[9][1]"
       ],
       "en": "Component ×2 Blue ×1 Gold ×1",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Thành Phần ×2 Xanh ×1 Vàng ×1",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::component ×4 gray ×1",
@@ -8910,8 +9292,9 @@
         "pages[38].tables[6].rows[3][1]"
       ],
       "en": "Component ×4 Gray ×1",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Thành Phần ×4 Xám ×1",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::component ×4 gray ×2",
@@ -8921,8 +9304,9 @@
         "pages[38].tables[4].rows[1][1]"
       ],
       "en": "Component ×4 Gray ×2",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Thành Phần ×4 Xám ×2",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::component ×3 gray ×1 blue ×1",
@@ -8933,8 +9317,9 @@
         "pages[38].tables[6].rows[1][1]"
       ],
       "en": "Component ×3 Gray ×1 Blue ×1",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Thành Phần ×3 Xám ×1 Xanh ×1",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::component ×5 gray ×1",
@@ -8945,8 +9330,9 @@
         "pages[38].tables[6].rows[5][1]"
       ],
       "en": "Component ×5 Gray ×1",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Thành Phần ×5 Xám ×1",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::component ×3 gray ×1 gold ×1",
@@ -8957,8 +9343,9 @@
         "pages[38].tables[6].rows[7][1]"
       ],
       "en": "Component ×3 Gray ×1 Gold ×1",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Thành Phần ×3 Xám ×1 Vàng ×1",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::component ×3 gray ×1 prismatic ×1",
@@ -8968,8 +9355,9 @@
         "pages[38].tables[4].rows[8][1]"
       ],
       "en": "Component ×3 Gray ×1 Prismatic ×1",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Thành Phần ×3 Xám ×1 Kim Cương ×1",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::component ×3 blue ×1 gold ×1",
@@ -8979,8 +9367,9 @@
         "pages[38].tables[4].rows[10][1]"
       ],
       "en": "Component ×3 Blue ×1 Gold ×1",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Thành Phần ×3 Xanh ×1 Vàng ×1",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::component ×4 gray ×1 gold ×1",
@@ -8990,8 +9379,9 @@
         "pages[38].tables[4].rows[11][1]"
       ],
       "en": "Component ×4 Gray ×1 Gold ×1",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Thành Phần ×4 Xám ×1 Vàng ×1",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::component ×3 gray ×2",
@@ -9001,8 +9391,9 @@
         "pages[38].tables[6].rows[0][1]"
       ],
       "en": "Component ×3 Gray ×2",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Thành Phần ×3 Xám ×2",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::component ×3 gray ×2 blue ×1",
@@ -9012,8 +9403,9 @@
         "pages[38].tables[6].rows[2][1]"
       ],
       "en": "Component ×3 Gray ×2 Blue ×1",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Thành Phần ×3 Xám ×2 Xanh ×1",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::component ×4 gray ×1 blue ×1",
@@ -9023,8 +9415,9 @@
         "pages[38].tables[6].rows[6][1]"
       ],
       "en": "Component ×4 Gray ×1 Blue ×1",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Thành Phần ×4 Xám ×1 Xanh ×1",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::component ×2 gray ×2 prismatic ×1",
@@ -9034,8 +9427,9 @@
         "pages[38].tables[6].rows[9][1]"
       ],
       "en": "Component ×2 Gray ×2 Prismatic ×1",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Thành Phần ×2 Xám ×2 Kim Cương ×1",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::component ×3 blue ×2 gold ×1",
@@ -9045,8 +9439,9 @@
         "pages[38].tables[6].rows[10][1]"
       ],
       "en": "Component ×3 Blue ×2 Gold ×1",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Thành Phần ×3 Xanh ×2 Vàng ×1",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::component ×2 gold ×1 prismatic ×1",
@@ -9056,8 +9451,9 @@
         "pages[38].tables[6].rows[11][1]"
       ],
       "en": "Component ×2 Gold ×1 Prismatic ×1",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Thành Phần ×2 Vàng ×1 Kim Cương ×1",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::components in the whole game (pve only)",
@@ -9067,7 +9463,8 @@
         "pages[38].tables[8].title"
       ],
       "en": "Components in the Whole Game (PvE Only)",
-      "vi": null
+      "vi": "Thành Phần Trong Cả Trận (Chỉ PvE)",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::odds",
@@ -9077,8 +9474,9 @@
         "pages[38].tables[8].rows[0][0]"
       ],
       "en": "Odds",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Tỉ Lệ",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-title::mutually exclusive augments",
@@ -9088,7 +9486,8 @@
         "pages[39].title"
       ],
       "en": "Mutually Exclusive Augments",
-      "vi": null
+      "vi": "Nâng Cấp Loại Trừ Nhau",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-name::mutually exclusive augments",
@@ -9098,7 +9497,8 @@
         "pages[39].name"
       ],
       "en": "Mutually Exclusive Augments",
-      "vi": null
+      "vi": "Nâng Cấp Loại Trừ Nhau",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::mutually exclusive augments",
@@ -9108,7 +9508,8 @@
         "pages[39].tables[0].title"
       ],
       "en": "Mutually Exclusive Augments",
-      "vi": null
+      "vi": "Nâng Cấp Loại Trừ Nhau",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::selected augment",
@@ -9118,7 +9519,8 @@
         "pages[39].tables[0].headers[0]"
       ],
       "en": "Selected Augment",
-      "vi": null
+      "vi": "Nâng Cấp Đã Chọn",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::column-header::excluded augments",
@@ -9128,7 +9530,8 @@
         "pages[39].tables[0].headers[1]"
       ],
       "en": "Excluded Augments",
-      "vi": null
+      "vi": "Nâng Cấp Bị Loại",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::arcanist crown",
@@ -9174,8 +9577,9 @@
         "pages[39].tables[0].rows[1][1]"
       ],
       "en": "Management Track+, Stakeholder Management",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Tiến Trình Quản Lý+, Quản Lý Cổ Đông",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::band of thieves ii",
@@ -9197,8 +9601,9 @@
         "pages[39].tables[0].rows[2][1]"
       ],
       "en": "Band of Thieves, Band of Thieves II+, Band of Thieves II++",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Băng Trộm, Băng Trộm II+, Băng Trộm II++",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::band of thieves i i+",
@@ -9208,8 +9613,9 @@
         "pages[39].tables[0].rows[3][0]"
       ],
       "en": "Band of Thieves I I+",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Băng Trộm II+",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::band of thieves, band of thieves ii++",
@@ -9219,8 +9625,9 @@
         "pages[39].tables[0].rows[3][1]"
       ],
       "en": "Band of Thieves, Band of Thieves II++",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Băng Trộm, Băng Trộm II++",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::build a bud",
@@ -9269,8 +9676,9 @@
         "pages[39].tables[0].rows[5][1]"
       ],
       "en": "Celestial Blessing, Celestial Blessing II",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Thiên Giới Ban Phước, Phước Lành Vũ Trụ II",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::choreographer crown",
@@ -9344,8 +9752,9 @@
         "pages[39].tables[0].rows[9][1]"
       ],
       "en": "Salvage Bin+, Solo Plate, Spirit Of Redemption",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Nhà Máy Tái Chế+, Khiên Đơn Đấu, Linh Hồn Chuộc Tội",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::deadlier caps",
@@ -9403,8 +9812,9 @@
         "pages[39].tables[0].rows[11][1]"
       ],
       "en": "Pandora's Items, Pandora's Items III, Pandora's Items II+, Pandora's Items II++, Salvage Bin+, The Trait Tree+, U.R.F",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Trang Bị Pandora, Trang Bị Pandora III, Trang Bị Pandora II+, Trang Bị Pandora II++, Nhà Máy Tái Chế+, Cây Tộc/Hệ+, U.R.F",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::forged in strength",
@@ -9427,8 +9837,9 @@
         "pages[39].tables[0].rows[90][1]"
       ],
       "en": "Nesting Anvils, Nesting Anvils+, Portable Forge, Sweet Treats",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Gói Trang Bị Bất Ngờ, Gói Trang Bị Bất Ngờ+, Lò Rèn Thần Thoại, Món Quà Ngọt Ngào",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::heartsteel crown",
@@ -9474,8 +9885,9 @@
         "pages[39].tables[0].rows[14][1]"
       ],
       "en": "Small Squad, Heartsteel Prismatic Tour+, Ionic Spark Prismatic Tour+, K/DA Prismatic Tour+, Pentakill Prismatic Tour+, True Damage Prismatic Tour",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Biệt Đội Nhỏ, Heartsteel Nhạc Hội Muôn Màu+, Ionic Spark Nhạc Hội Muôn Màu+, K/DA Nhạc Hội Muôn Màu+, Pentakill Nhạc Hội Muôn Màu+, True Damage Nhạc Hội Muôn Màu",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::hedge fund",
@@ -9498,8 +9910,9 @@
         "pages[39].tables[0].rows[64][1]"
       ],
       "en": "Invested+, Invested++",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Đầu Tư+, Đầu Tư++",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::hitmaker crown",
@@ -9557,8 +9970,9 @@
         "pages[39].tables[0].rows[18][0]"
       ],
       "en": "Investe d+",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Đầu Tư+",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::investe d++",
@@ -9568,8 +9982,9 @@
         "pages[39].tables[0].rows[18][1]"
       ],
       "en": "Investe d++",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Đầu Tư++",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::ionic spark crown",
@@ -9617,8 +10032,9 @@
         "pages[39].tables[0].rows[34][1]"
       ],
       "en": "Heartsteel Prismatic Tour+, Ionic Spark Prismatic Tour+, K/DA Prismatic Tour+, Pentakill Prismatic Tour+, True Damage Prismatic Tour",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Heartsteel Nhạc Hội Muôn Màu+, Ionic Spark Nhạc Hội Muôn Màu+, K/DA Nhạc Hội Muôn Màu+, Pentakill Nhạc Hội Muôn Màu+, True Damage Nhạc Hội Muôn Màu",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::jazz crown",
@@ -9678,8 +10094,9 @@
         "pages[39].tables[0].rows[23][0]"
       ],
       "en": "K/ DA Crown",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Vương Miện K/DA",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::k/ da circlet",
@@ -9689,8 +10106,9 @@
         "pages[39].tables[0].rows[23][1]"
       ],
       "en": "K/ DA Circlet",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Vòng Tròn K/DA",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::k/ da prismatic tour",
@@ -9700,8 +10118,9 @@
         "pages[39].tables[0].rows[24][0]"
       ],
       "en": "K/ DA Prismatic Tour",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "K/DA Nhạc Hội Muôn Màu",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::level up!",
@@ -9747,8 +10166,9 @@
         "pages[39].tables[0].rows[26][1]"
       ],
       "en": "Lucky Gloves+, Makeshift Armor, Makeshift Armor II",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Đo Ni Đóng Giày+, Giáp Tự Chế, Giáp Tự Chế II",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::slayer crown",
@@ -9794,8 +10214,9 @@
         "pages[39].tables[0].rows[28][1]"
       ],
       "en": "Nesting Anvils+, Portable Forge, Sweet Treats",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Gói Trang Bị Bất Ngờ+, Lò Rèn Thần Thoại, Món Quà Ngọt Ngào",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::beach pop crown",
@@ -9868,8 +10289,9 @@
         "pages[39].tables[0].rows[93][1]"
       ],
       "en": "Blind Box++, Silver Destiny++",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Hộp Mù++, Vận Mệnh Bạc++",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::pandora's items iii",
@@ -9891,8 +10313,9 @@
         "pages[39].tables[0].rows[32][1]"
       ],
       "en": "Pandora's Items, Pandora's Items II+, Pandora's Items II++, Slammin'+",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Trang Bị Pandora, Trang Bị Pandora II+, Trang Bị Pandora II++, Hạ Đo Ván+",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::pentakill crown",
@@ -9952,8 +10375,9 @@
         "pages[39].tables[0].rows[92][1]"
       ],
       "en": "Blind Box II+, Blind Box+, Blind Box++, Gold Destiny+, Supercombobulator, Prismatic Destiny+, Silver Destiny+, Silver Destiny++",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Hộp Mù II+, Hộp Mù+, Hộp Mù++, Vận Mệnh Vàng+, Bất Ngờ Siêu Cấp, Vận Mệnh Kim Cương+, Vận Mệnh Bạc+, Vận Mệnh Bạc++",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::prismatic destin y+",
@@ -9963,8 +10387,9 @@
         "pages[39].tables[0].rows[36][0]"
       ],
       "en": "Prismatic Destin y+",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Vận Mệnh Kim Cương+",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::renegade crown",
@@ -10011,8 +10436,9 @@
         "pages[39].tables[0].rows[80][0]"
       ],
       "en": "Trade Secto r+",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Khu Giao Dịch+",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::sweet treats",
@@ -10034,8 +10460,9 @@
         "pages[39].tables[0].rows[39][1]"
       ],
       "en": "Nesting Anvils+, Portable Forge",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Gói Trang Bị Bất Ngờ+, Lò Rèn Thần Thoại",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::swiftstriker crown",
@@ -10122,8 +10549,9 @@
         "pages[39].tables[0].rows[81][1]"
       ],
       "en": "The Trait Tre e+",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Cây Tộc/Hệ+",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::trait ladder",
@@ -10145,8 +10573,9 @@
         "pages[39].tables[0].rows[44][1]"
       ],
       "en": "Cursed Crown, Spreading Roots+, The Trait Tree+, Verticality, Verticality II, Verticality III",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Vương Miện Hắc Hóa, Cắm Rễ Phân Tán+, Cây Tộc/Hệ+, Chỉ Một Con Đường, Chỉ Một Con Đường II, Chỉ Một Con Đường III",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::true damage crown",
@@ -10228,8 +10657,9 @@
         "pages[39].tables[0].rows[48][1]"
       ],
       "en": "Construct a Companion, Forge A Friend, Missed Connections",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Người Bạn Vàng, Chế Tạo Bằng Hữu, Kết Nối Gián Đoạn",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::bonus gift s+",
@@ -10239,8 +10669,9 @@
         "pages[39].tables[0].rows[49][0]"
       ],
       "en": "Bonus Gift s+",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Quà Tặng Thêm+",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::forge a friend, missed connections",
@@ -10250,8 +10681,9 @@
         "pages[39].tables[0].rows[49][1]"
       ],
       "en": "Forge A Friend, Missed Connections",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Chế Tạo Bằng Hữu, Kết Nối Gián Đoạn",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::booster pac k+",
@@ -10261,8 +10693,9 @@
         "pages[39].tables[0].rows[50][0]"
       ],
       "en": "Booster Pac k+",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Gói Tăng Cường+",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::plot armor",
@@ -10296,8 +10729,9 @@
         "pages[39].tables[0].rows[51][1]"
       ],
       "en": "Celestial Blessing, Celestial Blessing III",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Thiên Giới Ban Phước, Phước Lành Vũ Trụ III",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::clear mind",
@@ -10343,8 +10777,9 @@
         "pages[39].tables[0].rows[54][1]"
       ],
       "en": "Spreading Roots+, The Trait Tree+",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Cắm Rễ Phân Tán+, Cây Tộc/Hệ+",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::cry me a river",
@@ -10367,8 +10802,9 @@
         "pages[39].tables[0].rows[71][1]"
       ],
       "en": "Makeshift Armor, Makeshift Armor II",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Giáp Tự Chế, Giáp Tự Chế II",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::double trouble",
@@ -10428,8 +10864,9 @@
         "pages[39].tables[0].rows[58][1]"
       ],
       "en": "Epoc h+",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Kỷ Nguyên+",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::gold destiny",
@@ -10451,8 +10888,9 @@
         "pages[39].tables[0].rows[60][0]"
       ],
       "en": "Gold Destin y+",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Vận Mệnh Vàng+",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::heart of steel",
@@ -10474,8 +10912,9 @@
         "pages[39].tables[0].rows[61][1]"
       ],
       "en": "Salvage Bin+, Solo Plate",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Nhà Máy Tái Chế+, Khiên Đơn Đấu",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::heroic grab bag",
@@ -10497,8 +10936,9 @@
         "pages[39].tables[0].rows[62][1]"
       ],
       "en": "Heroic Grab Bag+, Heroic Grab Bag++",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Túi Đồ Siêu Hùng+, Túi Đồ Siêu Hùng++",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::heroic grab ba g+",
@@ -10508,8 +10948,9 @@
         "pages[39].tables[0].rows[63][0]"
       ],
       "en": "Heroic Grab Ba g+",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Túi Đồ Siêu Hùng+",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::heroic grab ba g++",
@@ -10519,8 +10960,9 @@
         "pages[39].tables[0].rows[63][1]"
       ],
       "en": "Heroic Grab Ba g++",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Túi Đồ Siêu Hùng++",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::hustler",
@@ -10554,8 +10996,9 @@
         "pages[39].tables[0].rows[66][1]"
       ],
       "en": "Dummify, Supercombobulator, Recombobulator",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Hình Nhân Hóa, Bất Ngờ Siêu Cấp, Xoay Bài Tự Động",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::pandora's items ii",
@@ -10577,8 +11020,9 @@
         "pages[39].tables[0].rows[67][1]"
       ],
       "en": "Pandora's Items, Pandora's Items III, Pandora's Items II+, Pandora's Items II++, Slammin'+",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Trang Bị Pandora, Trang Bị Pandora III, Trang Bị Pandora II+, Trang Bị Pandora II++, Hạ Đo Ván+",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::pandora's items i i+",
@@ -10588,8 +11032,9 @@
         "pages[39].tables[0].rows[68][0]"
       ],
       "en": "Pandora's Items I I+",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Trang Bị Pandora II+",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::pandora's items, pandora's items ii++",
@@ -10600,8 +11045,9 @@
         "pages[39].tables[0].rows[74][1]"
       ],
       "en": "Pandora's Items, Pandora's Items II++",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Trang Bị Pandora, Trang Bị Pandora II++",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::piñata",
@@ -10647,8 +11093,9 @@
         "pages[39].tables[0].rows[70][1]"
       ],
       "en": "Nesting Anvils, Nesting Anvils+, Sweet Treats",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Gói Trang Bị Bất Ngờ, Gói Trang Bị Bất Ngờ+, Món Quà Ngọt Ngào",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::promised protection",
@@ -10682,8 +11129,9 @@
         "pages[39].tables[0].rows[72][1]"
       ],
       "en": "Solo Plate, Spirit Of Redemption",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Khiên Đơn Đấu, Linh Hồn Chuộc Tội",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::slammin'",
@@ -10705,8 +11153,9 @@
         "pages[39].tables[0].rows[73][1]"
       ],
       "en": "Pandora's Items, Pandora's Items III, Pandora's Items II+, Pandora's Items II++",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Trang Bị Pandora, Trang Bị Pandora III, Trang Bị Pandora II+, Trang Bị Pandora II++",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::slammin '+",
@@ -10716,8 +11165,9 @@
         "pages[39].tables[0].rows[74][0]"
       ],
       "en": "Slammin '+",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Hạ Đo Ván+",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::solo plate",
@@ -10740,8 +11190,9 @@
         "pages[39].tables[0].rows[75][1]"
       ],
       "en": "Spirit Of Redemption, Twin Guardians",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Linh Hồn Chuộc Tội, Song Vệ",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::spirit of redemption",
@@ -10775,8 +11226,9 @@
         "pages[39].tables[0].rows[78][0]"
       ],
       "en": "Spreading Root s+",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Cắm Rễ Phân Tán+",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::trade sector",
@@ -10798,8 +11250,9 @@
         "pages[39].tables[0].rows[79][1]"
       ],
       "en": "Commerce Core, Trade Sector+",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Trung Tâm Thương Mại, Khu Giao Dịch+",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::commerce core",
@@ -10845,8 +11298,9 @@
         "pages[39].tables[0].rows[83][1]"
       ],
       "en": "Band of Thieves II+, Band of Thieves II++",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Băng Trộm II+, Băng Trộm II++",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::branching out",
@@ -10868,8 +11322,9 @@
         "pages[39].tables[0].rows[84][1]"
       ],
       "en": "Branching Ou t+",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Phân Nhánh+",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::celestial blessing",
@@ -10891,8 +11346,9 @@
         "pages[39].tables[0].rows[85][1]"
       ],
       "en": "Celestial Blessing II, Celestial Blessing III",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Phước Lành Vũ Trụ II, Phước Lành Vũ Trụ III",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::salvage bi n+",
@@ -10902,8 +11358,9 @@
         "pages[39].tables[0].rows[86][1]"
       ],
       "en": "Salvage Bi n+",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Nhà Máy Tái Chế+",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::expedition",
@@ -10937,8 +11394,9 @@
         "pages[39].tables[0].rows[89][1]"
       ],
       "en": "Cybernetic Implants, Cybernetic Uplink",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Cấy Ghép Siêu Công Nghệ, Trí Tuệ Siêu Công Nghệ",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::latent forge",
@@ -10972,8 +11430,9 @@
         "pages[39].tables[0].rows[91][1]"
       ],
       "en": "Pandora's Items III, Pandora's Items II+, Pandora's Items II++, Slammin'+",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Trang Bị Pandora III, Trang Bị Pandora II+, Trang Bị Pandora II++, Hạ Đo Ván+",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::silver destiny",
@@ -10995,8 +11454,9 @@
         "pages[39].tables[0].rows[93][0]"
       ],
       "en": "Silver Destin y+",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Vận Mệnh Bạc+",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::twin guardians",
@@ -11030,7 +11490,8 @@
         "pages[40].title"
       ],
       "en": "Champion Pool",
-      "vi": null
+      "vi": "Bể Tướng",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::page-name::champion pool",
@@ -11040,7 +11501,8 @@
         "pages[40].name"
       ],
       "en": "Champion Pool",
-      "vi": null
+      "vi": "Bể Tướng",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-title::champion pool",
@@ -11050,7 +11512,8 @@
         "pages[40].tables[0].title"
       ],
       "en": "Champion Pool",
-      "vi": null
+      "vi": "Bể Tướng",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::types",
@@ -11060,8 +11523,9 @@
         "pages[40].tables[0].rows[0][0]"
       ],
       "en": "Types",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Loại",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::cell::pool / type",
@@ -11071,8 +11535,9 @@
         "pages[40].tables[0].rows[1][0]"
       ],
       "en": "Pool / Type",
-      "vi": null,
-      "mentionsEntity": true
+      "vi": "Bể / Loại",
+      "mentionsEntity": true,
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::card-name::gold income",
@@ -11170,7 +11635,8 @@
         "pages[3].tables[0].group"
       ],
       "en": "Bank Gain and Chance by Stage",
-      "vi": null
+      "vi": "Lãi Ngân Hàng Và Tỉ Lệ Theo Giai Đoạn",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-group::prices and conditions by cost",
@@ -11180,7 +11646,8 @@
         "pages[3].tables[1].group"
       ],
       "en": "Prices and Conditions by Cost",
-      "vi": null
+      "vi": "Giá Và Điều Kiện Theo Giá Tướng",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-group::total by decibels allocated",
@@ -11190,7 +11657,8 @@
         "pages[4].tables[0].group"
       ],
       "en": "Total by Decibels Allocated",
-      "vi": null
+      "vi": "Tổng Theo Decibel Đã Phân Bổ",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-group::gold dropped on kill",
@@ -11200,7 +11668,8 @@
         "pages[4].tables[1].group"
       ],
       "en": "Gold Dropped on Kill",
-      "vi": null
+      "vi": "Vàng Rơi Khi Hạ Gục",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-group::groups",
@@ -11210,7 +11679,8 @@
         "pages[5].tables[0].group"
       ],
       "en": "Groups",
-      "vi": null
+      "vi": "Nhóm",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-group::odds",
@@ -11220,7 +11690,8 @@
         "pages[7].tables[0].group"
       ],
       "en": "Odds",
-      "vi": null
+      "vi": "Tỉ Lệ",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-group::beats required per emblem",
@@ -11230,7 +11701,8 @@
         "pages[8].tables[0].group"
       ],
       "en": "Beats Required per Emblem",
-      "vi": null
+      "vi": "Số Nhịp Cần Mỗi Ấn",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-group::stage 2",
@@ -11242,7 +11714,8 @@
         "pages[38].tables[3].group"
       ],
       "en": "Stage 2",
-      "vi": null
+      "vi": "Giai Đoạn 2",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-group::stage 3",
@@ -11254,7 +11727,8 @@
         "pages[38].tables[5].group"
       ],
       "en": "Stage 3",
-      "vi": null
+      "vi": "Giai Đoạn 3",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-group::stage 4",
@@ -11266,7 +11740,8 @@
         "pages[38].tables[7].group"
       ],
       "en": "Stage 4",
-      "vi": null
+      "vi": "Giai Đoạn 4",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-group::stage 5+",
@@ -11276,7 +11751,8 @@
         "pages[21].tables[3].group"
       ],
       "en": "Stage 5+",
-      "vi": null
+      "vi": "Giai Đoạn 5+",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-group::stage 1",
@@ -11287,7 +11763,8 @@
         "pages[38].tables[1].group"
       ],
       "en": "Stage 1",
-      "vi": null
+      "vi": "Giai Đoạn 1",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "loot::table-group::components in the whole game (pve only)",
@@ -11297,7 +11774,8 @@
         "pages[38].tables[8].group"
       ],
       "en": "Components in the Whole Game (PvE Only)",
-      "vi": null
+      "vi": "Thành Phần Trong Cả Trận (Chỉ PvE)",
+      "resolvedBy": "worklist.json"
     },
     {
       "id": "economy::strategy-name::1-cost reroll",
