@@ -15,7 +15,8 @@ export const SMEECH_NAME = 'Smeech';
 export const UNLOCK_LEVEL = 9;
 export const UNLOCK_ACTIVE_TRAITS = 9;
 export const DEFAULT_STARS = 2;
-export const MAX_STARS = 3;
+// 16 owned champions is C(16, 8) = 12,870 boards, fast enough to enumerate.
+export const MAX_POOL = 16;
 
 export const boardCapacity = (level: number) => Math.max(0, Math.min(level, 11));
 export const canUnlockSmeech = (level: number, activeCount: number) =>
@@ -129,77 +130,84 @@ export function evaluateBoard(board: BoardUnit[]): BoardStatus {
   return { traits, active, close, activeCount: active.length };
 }
 
-export type SuggestionAction =
-  | { kind: 'add'; unit: BoardUnit }
-  | { kind: 'swap'; from: string; unit: BoardUnit }
-  | { kind: 'upgrade'; name: string; stars: number };
-
-export type Suggestion = {
-  action: SuggestionAction;
+export type Variant = {
   board: BoardUnit[];
-  count: number;
-  delta: number;
-  gained: string[];
+  activeCount: number;
+  active: string[];
   locked: boolean;
 };
 
-export function suggestChanges(board: BoardUnit[], level: number, limit = 6): Suggestion[] {
-  const current = evaluateBoard(board);
-  const currentActive = new Set(current.active.map((trait) => trait.name));
-  const onBoard = new Set(board.map((unit) => unit.name));
-  const capacity = boardCapacity(level);
-  const results: Suggestion[] = [];
+export type VariantResult = {
+  variants: Variant[];
+  maxCount: number;
+  size: number;
+  poolSize: number;
+  unlocked: boolean;
+};
 
-  const push = (action: SuggestionAction, nextBoard: BoardUnit[], locked: boolean) => {
-    const next = evaluateBoard(nextBoard);
-    const delta = next.activeCount - current.activeCount;
-    if (delta <= 0) return;
-    results.push({
-      action,
-      board: nextBoard,
-      count: next.activeCount,
-      delta,
-      gained: next.active.filter((trait) => !currentActive.has(trait.name)).map((trait) => trait.name),
-      locked,
-    });
+// The picked champions are the owned pool, not the board: every combination of
+// board size is tried and only the boards that reach the unlock (or the closest
+// count when none do) are returned.
+export function findBestVariants(pool: BoardUnit[], level: number): VariantResult {
+  const seen = new Set<string>();
+  const owned = pool.filter((unit) => {
+    if (unit.name === SMEECH_NAME || seen.has(unit.name) || !championsByName.has(unit.name)) return false;
+    seen.add(unit.name);
+    return true;
+  });
+  const size = Math.min(boardCapacity(level), owned.length);
+  const unlock: Variant[] = [];
+  let best: Variant[] = [];
+  let maxCount = 0;
+
+  const evaluate = (board: BoardUnit[]) => {
+    const status = evaluateBoard(board);
+    if (status.activeCount > maxCount) {
+      maxCount = status.activeCount;
+      best = [];
+    }
+    if (status.activeCount < maxCount && status.activeCount < UNLOCK_ACTIVE_TRAITS) return;
+    const variant: Variant = {
+      board: [...board],
+      activeCount: status.activeCount,
+      active: status.active.map((trait) => trait.name),
+      locked: board.some((unit) => questByChampion.has(unit.name)),
+    };
+    if (status.activeCount >= UNLOCK_ACTIVE_TRAITS) unlock.push(variant);
+    if (status.activeCount === maxCount) best.push(variant);
   };
 
-  const candidates = tft.champions.filter((champion) => champion.name !== SMEECH_NAME);
-  if (board.length < capacity) {
-    for (const candidate of candidates) {
-      if (onBoard.has(candidate.name)) continue;
-      const unit = { name: candidate.name, stars: DEFAULT_STARS };
-      push({ kind: 'add', unit }, [...board, unit], questByChampion.has(candidate.name));
+  const board: BoardUnit[] = [];
+  const choose = (start: number) => {
+    if (board.length === size) {
+      evaluate(board);
+      return;
     }
-  } else {
-    for (const from of board) {
-      for (const candidate of candidates) {
-        if (onBoard.has(candidate.name)) continue;
-        const unit = { name: candidate.name, stars: DEFAULT_STARS };
-        const nextBoard = board.map((entry) => (entry.name === from.name ? unit : entry));
-        push({ kind: 'swap', from: from.name, unit }, nextBoard, questByChampion.has(candidate.name));
-      }
+    for (let index = start; index <= owned.length - (size - board.length); index++) {
+      board.push(owned[index]);
+      choose(index + 1);
+      board.pop();
     }
-  }
+  };
+  if (size > 0) choose(0);
 
-  for (const unit of board) {
-    if (unit.stars >= MAX_STARS) continue;
-    const stars = unit.stars + 1;
-    const nextBoard = board.map((entry) => (entry.name === unit.name ? { ...entry, stars } : entry));
-    push({ kind: 'upgrade', name: unit.name, stars }, nextBoard, false);
-  }
+  const variants = unlock.length ? unlock : best;
+  const costOfBoard = (entries: BoardUnit[]) =>
+    entries.reduce((sum, unit) => sum + (championsByName.get(unit.name)?.cost ?? 0), 0);
+  const keyOf = (variant: Variant) => variant.board.map((unit) => unit.name).join('|');
+  variants.sort(
+    (a, b) =>
+      b.activeCount - a.activeCount ||
+      Number(a.locked) - Number(b.locked) ||
+      costOfBoard(a.board) - costOfBoard(b.board) ||
+      keyOf(a).localeCompare(keyOf(b)),
+  );
 
-  const costOf = (name: string) => championsByName.get(name)?.cost ?? 0;
-  const actionCost = (action: SuggestionAction) => (action.kind === 'upgrade' ? 0 : costOf(action.unit.name));
-  const actionName = (action: SuggestionAction) => (action.kind === 'upgrade' ? action.name : action.unit.name);
-
-  return results
-    .sort(
-      (a, b) =>
-        b.delta - a.delta ||
-        Number(a.locked) - Number(b.locked) ||
-        actionCost(a.action) - actionCost(b.action) ||
-        actionName(a.action).localeCompare(actionName(b.action)),
-    )
-    .slice(0, limit);
+  return {
+    variants,
+    maxCount,
+    size,
+    poolSize: owned.length,
+    unlocked: canUnlockSmeech(level, maxCount),
+  };
 }

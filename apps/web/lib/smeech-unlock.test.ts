@@ -6,7 +6,8 @@ import {
   canUnlockSmeech,
   countedTraits,
   evaluateBoard,
-  suggestChanges,
+  findBestVariants,
+  MAX_POOL,
   type BoardUnit,
 } from './smeech-unlock.ts';
 
@@ -65,45 +66,91 @@ test('Smeech needs level 9 and 9 active non-unique traits', () => {
   assert.equal(boardCapacity(10), 10);
 });
 
-test('suggestions add a unit when a slot is free and swap when full', () => {
-  const eight = at(['Yone', 'Briar', 'Mel', 'Vladimir', 'Samira', 'Aurora', 'Annie', 'Gnar']);
-  assert.equal(evaluateBoard(eight).activeCount, 8);
-
-  const adds = suggestChanges(eight, 9);
-  assert.ok(adds.length > 0);
-  assert.equal(adds[0].action.kind, 'add');
-  assert.equal(adds[0].count, 9);
-  assert.ok(adds[0].gained.length > 0);
-  assert.equal(adds[0].board.length, 9);
-  const onBoard = new Set([...eight.map((unit) => unit.name), 'Sona']);
-  for (const suggestion of adds) {
-    if (suggestion.action.kind === 'upgrade') continue;
-    assert.notEqual(suggestion.action.unit.name, 'Smeech');
-    assert.ok(!onBoard.has(suggestion.action.unit.name));
-  }
-
-  // A full level-9 board with one dead slot: Sona adds only Collab and Producer.
-  const full = [...eight, { name: 'Sona', stars: 2 }];
-  assert.equal(evaluateBoard(full).activeCount, 8);
-  const swaps = suggestChanges(full, 9);
-  assert.ok(swaps.length > 0);
-  assert.ok(swaps.every((suggestion) => suggestion.action.kind !== 'add'));
-  const top = swaps.find((suggestion) => suggestion.action.kind === 'swap');
-  assert.ok(top);
-  assert.equal(top.board.length, 9);
-  assert.ok(top.delta > 0);
-  assert.ok(evaluateBoard(top.board).activeCount >= 9);
+test('finds every owned board that reaches 9 traits, ignoring spare champions', () => {
+  const unlock = at(['Yone', 'Briar', 'Mel', 'Vladimir', 'Samira', 'Aurora', 'Annie', 'Gnar', 'Zac']);
+  const pool = [...unlock, { name: 'Sona', stars: 2 }];
+  const result = findBestVariants(pool, 9);
+  assert.equal(result.size, 9);
+  assert.equal(result.poolSize, 10);
+  assert.equal(result.maxCount, 9);
+  assert.equal(result.unlocked, true);
+  assert.equal(result.variants.length, 1);
+  assert.deepEqual(
+    result.variants[0].board.map((unit) => unit.name).sort(),
+    unlock.map((unit) => unit.name).sort(),
+  );
+  assert.ok(result.variants.every((variant) => variant.activeCount >= 9));
+  // Samira, Vladimir and Zac sit behind unlock quests.
+  assert.equal(result.variants[0].locked, true);
 });
 
-test('star upgrades can activate K/DA without using a slot', () => {
-  const kdaBoard: BoardUnit[] = [
-    { name: 'Ahri', stars: 1 },
-    { name: 'Evelynn', stars: 1 },
-  ];
-  const upgrade = suggestChanges(kdaBoard, 9, 100).find(
-    (suggestion) => suggestion.action.kind === 'upgrade' && suggestion.action.name === 'Ahri',
+test('returns every closest board when no combination reaches the threshold', () => {
+  // Level 8 fits 8 of the 9 owned champions; the 8-unit core tops out at 8 traits.
+  const pool = at(['Yone', 'Briar', 'Mel', 'Vladimir', 'Samira', 'Aurora', 'Annie', 'Gnar', 'Sona']);
+  const result = findBestVariants(pool, 8);
+  assert.equal(result.size, 8);
+  assert.equal(result.maxCount, 8);
+  assert.equal(result.unlocked, false);
+  assert.ok(result.variants.length > 0);
+  assert.ok(result.variants.every((variant) => variant.board.length === 8 && variant.activeCount === 8));
+  const core = ['Yone', 'Briar', 'Mel', 'Vladimir', 'Samira', 'Aurora', 'Annie', 'Gnar'].sort();
+  assert.ok(
+    result.variants.some((variant) => variant.board.map((unit) => unit.name).sort().join() === core.join()),
   );
-  assert.ok(upgrade);
-  assert.ok(upgrade.gained.includes('K/DA'));
-  assert.equal(evaluateBoard(upgrade.board).traits.find((trait) => trait.name === 'K/DA')?.active, true);
+
+  // A lone 8-unit pool is a single board and cannot unlock at level 9 either.
+  const alone = findBestVariants(at(core), 9);
+  assert.equal(alone.variants.length, 1);
+  assert.equal(alone.maxCount, 8);
+  assert.equal(alone.unlocked, false);
+});
+
+test('enumerates boards from a pool larger than the board limit', () => {
+  const unlock = at(['Yone', 'Briar', 'Mel', 'Vladimir', 'Samira', 'Aurora', 'Annie', 'Gnar', 'Zac']);
+  const pool = [...unlock, { name: 'Sona', stars: 2 }, { name: 'Garen', stars: 2 }, { name: 'Lux', stars: 2 }];
+  const result = findBestVariants(pool, 9);
+  assert.equal(result.poolSize, 12);
+  assert.equal(result.size, 9);
+  assert.equal(result.variants.length, 1);
+  const keys = new Set(result.variants.map((variant) => variant.board.map((unit) => unit.name).join('|')));
+  assert.equal(keys.size, result.variants.length);
+
+  // No owned combination hits 9 here, so every board at the max count is listed.
+  const partial = at(['Yone', 'Briar', 'Mel', 'Vladimir', 'Samira', 'Aurora', 'Annie', 'Gnar', 'Sona', 'Garen', 'Lux']);
+  const closest = findBestVariants(partial, 9);
+  assert.equal(closest.maxCount < 9, true);
+  assert.equal(closest.unlocked, false);
+  assert.ok(closest.variants.length > 1);
+  assert.ok(closest.variants.every((variant) => variant.board.length === 9 && variant.activeCount === closest.maxCount));
+});
+
+test('solver keeps star levels for K/DA and drops Smeech, duplicates and unknown names', () => {
+  const kda = findBestVariants(
+    [
+      { name: 'Ahri', stars: 2 },
+      { name: 'Evelynn', stars: 1 },
+    ],
+    2,
+  );
+  assert.equal(kda.size, 2);
+  assert.ok(kda.variants[0].active.includes('K/DA'));
+  assert.equal(kda.variants[0].board.find((unit) => unit.name === 'Ahri')?.stars, 2);
+  assert.equal(kda.variants[0].board.find((unit) => unit.name === 'Evelynn')?.stars, 1);
+
+  const dirty = findBestVariants(
+    [
+      { name: 'Smeech', stars: 1 },
+      { name: 'Ahri', stars: 1 },
+      { name: 'Ahri', stars: 3 },
+      { name: 'Evelynn', stars: 1 },
+      { name: 'NotAChampion', stars: 1 },
+    ],
+    2,
+  );
+  assert.equal(dirty.poolSize, 2);
+  assert.equal(dirty.size, 2);
+  assert.ok(dirty.variants.every((variant) => variant.board.every((unit) => unit.name !== 'Smeech' && unit.name !== 'NotAChampion')));
+  assert.equal(dirty.variants[0].board.find((unit) => unit.name === 'Ahri')?.stars, 1);
+  assert.equal(dirty.variants[0].locked, true);
+  assert.equal(MAX_POOL, 16);
 });
