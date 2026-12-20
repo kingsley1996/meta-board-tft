@@ -33,6 +33,34 @@ export function CompDeleteButton({ slug, title }: { slug: string; title: string 
   return <DeleteButton kind="comps" slug={slug} title={title} />;
 }
 
+export function CompHiddenButton({ slug, hidden }: { slug: string; hidden: boolean }) {
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+
+  async function toggle() {
+    setBusy(true);
+    const res = await fetch(`/api/admin/comps/${slug}/hidden`, {
+      method: 'PUT',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ hidden: !hidden }),
+    });
+    setBusy(false);
+    if (res.ok) router.refresh();
+    else window.alert('Update failed — check the console for details.');
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      disabled={busy}
+      className="smooth rounded-full border border-line px-3 py-1 text-xs font-semibold text-mist hover:border-brand hover:text-fog disabled:opacity-50"
+    >
+      {busy ? 'Saving…' : hidden ? 'Unhide' : 'Hide'}
+    </button>
+  );
+}
+
 export function GuideDeleteButton({ slug, title }: { slug: string; title: string }) {
   return <DeleteButton kind="guides" slug={slug} title={title} />;
 }

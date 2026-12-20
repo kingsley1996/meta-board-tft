@@ -362,6 +362,7 @@ export function ensureCompsColumns(): Promise<void> {
   compsColumnsReady ??= (async () => {
     await pool.query('ALTER TABLE comps ADD COLUMN IF NOT EXISTS set_number int');
     await pool.query('ALTER TABLE comps ADD COLUMN IF NOT EXISTS rank int');
+    await pool.query('ALTER TABLE comps ADD COLUMN IF NOT EXISTS hidden boolean NOT NULL DEFAULT false');
     // D is datatft's lowest band and the seed ships it, so a database created
     // before it needs the wider CHECK — the inline one from CREATE TABLE stays.
     const tierCheck = await pool.query<{ def: string }>(
@@ -493,13 +494,25 @@ export async function deleteComp(slug: string): Promise<boolean> {
   return (rowCount ?? 0) > 0;
 }
 
-export function listComps(slug?: string, lang: 'en' | 'vi' = 'en', sort?: string): Promise<any[]> {
-  // listComps runs ~9 queries per call and is hit by the public API, the admin
-  // alias routes, and every assistant tool call — memoize per argument combo.
-  return cached(`comps:${slug ?? ''}:${lang}:${sort ?? ''}`, () => listCompsUncached(slug, lang, sort));
+// An editor can hide a comp instead of deleting it: the row and its votes stay,
+// but every public read (board, sitemap, detail page, assistant) skips it.
+export async function setCompHidden(slug: string, hidden: boolean): Promise<boolean> {
+  await ensureCompsColumns();
+  const { rowCount } = await pool.query('UPDATE comps SET hidden = $2, updated_at = now() WHERE slug = $1', [slug, hidden]);
+  if ((rowCount ?? 0) > 0) {
+    invalidateCachePrefix('comps');
+    notifyRevalidate('comps');
+  }
+  return (rowCount ?? 0) > 0;
 }
 
-async function listCompsUncached(slug?: string, lang: 'en' | 'vi' = 'en', sort?: string): Promise<any[]> {
+export function listComps(slug?: string, lang: 'en' | 'vi' = 'en', sort?: string, includeHidden = false): Promise<any[]> {
+  // listComps runs ~9 queries per call and is hit by the public API, the admin
+  // alias routes, and every assistant tool call — memoize per argument combo.
+  return cached(`comps:${slug ?? ''}:${lang}:${sort ?? ''}:${includeHidden ? 'all' : ''}`, () => listCompsUncached(slug, lang, sort, includeHidden));
+}
+
+async function listCompsUncached(slug?: string, lang: 'en' | 'vi' = 'en', sort?: string, includeHidden = false): Promise<any[]> {
   await ensureCompsColumns();
   const vi = lang === 'vi';
   // Publication order, not insert order: the seed snapshot is ranked by the
@@ -515,8 +528,9 @@ async function listCompsUncached(slug?: string, lang: 'en' | 'vi' = 'en', sort?:
   // visible on databases whose meta has no set yet. Single-slug reads stay unfiltered so
   // admin and deep links can still open an old row.
   const liveSet = "set_number IS NOT DISTINCT FROM (SELECT value::int FROM meta WHERE key = 'set_number')";
+  const visible = includeHidden ? '' : 'AND hidden = false';
   const comps = await pool.query(
-    slug ? 'SELECT * FROM comps WHERE slug = $1' : `SELECT * FROM comps WHERE ${liveSet} ${order}`,
+    slug ? 'SELECT * FROM comps WHERE slug = $1' : `SELECT * FROM comps WHERE ${liveSet} ${visible} ${order}`,
     slug ? [slug] : []
   );
   if (!comps.rows.length) return [];
@@ -631,6 +645,7 @@ async function listCompsUncached(slug?: string, lang: 'en' | 'vi' = 'en', sort?:
       titleVi: row.title_vi ?? null,
       tier: row.tier,
       situational: row.situational ?? false,
+      hidden: row.hidden ?? false,
       style: row.style,
       difficulty: row.difficulty,
       trend: row.trend ?? null,

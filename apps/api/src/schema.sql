@@ -93,6 +93,10 @@ ALTER TABLE comps ADD COLUMN IF NOT EXISTS matchups jsonb NOT NULL DEFAULT '[]';
 -- itself keeps the band they actually deserve.
 ALTER TABLE comps ADD COLUMN IF NOT EXISTS situational boolean NOT NULL DEFAULT false;
 
+-- Editorial hide: the row keeps its votes, views and history but drops off the
+-- public board, sitemap and detail pages. Admin screens still list and edit it.
+ALTER TABLE comps ADD COLUMN IF NOT EXISTS hidden boolean NOT NULL DEFAULT false;
+
 -- Newsletter signups from the public footer. Sending is manual for now
 -- (export the list from /admin/subscribers).
 CREATE TABLE IF NOT EXISTS subscribers (

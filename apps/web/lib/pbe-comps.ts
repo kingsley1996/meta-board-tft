@@ -46,6 +46,7 @@ export function pbeCompsResponse(lang: Lang): CompsResponse {
       titleVi: comp.nameVi,
       tier: ((comp as any).tier as Tier) ?? tierOf(comp.avg),
       situational: comp.academy?.tier === 'X',
+      hidden: false,
       style: comp.academy?.style ?? styleOf(comp.level),
       difficulty: comp.academy?.difficulty ?? 2,
       trend: null,

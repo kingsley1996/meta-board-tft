@@ -1,7 +1,7 @@
 import express from 'express';
 import { pool, getMeta } from './db.ts';
 import { ensureCatalogCurrent } from './tft.ts';
-import { bumpComp, compExists, deleteComp, ensureCompsColumns, listComps, validateCompPayload, writeComp } from './comps.ts';
+import { bumpComp, compExists, deleteComp, ensureCompsColumns, listComps, setCompHidden, validateCompPayload, writeComp } from './comps.ts';
 import { candidatePayload, listCompCandidates } from './comp-candidates.ts';
 import { compProvenance } from './comp-provenance.ts';
 import { deleteGuide, guideExists, isGuideKind, listGuides, validateGuidePayload, writeGuide, type GuideKind } from './guides.ts';
@@ -208,6 +208,21 @@ app.delete('/api/admin/comps/:slug', async (req, res) => {
     return res.status(404).json({ error: `no comp with slug "${req.params.slug}"` });
   }
   res.json({ ok: true });
+});
+
+// The admin board reads the same list plus the rows an editor has hidden.
+app.get('/api/admin/comps', async (_req, res) => {
+  const meta = await getMeta();
+  const comps = await listComps(undefined, 'en', undefined, true);
+  res.json({ patch: { version: meta.patch ?? 'latest', updated: 'via TFTIQ' }, set: Number(meta.set_number ?? 0), comps });
+});
+
+app.put('/api/admin/comps/:slug/hidden', async (req, res) => {
+  const hidden = req.body?.hidden === true;
+  if (!(await setCompHidden(req.params.slug, hidden))) {
+    return res.status(404).json({ error: `no comp with slug "${req.params.slug}"` });
+  }
+  res.json({ ok: true, hidden });
 });
 
 // The boards the crawler found but refused to ship. Reading the list is the

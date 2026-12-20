@@ -30,6 +30,8 @@ export type ApiComp = {
   // tftacademy's X: the comp needs a condition (emblem, item line, augment) to
   // run. The rail files it under X while tier keeps the band it deserves.
   situational: boolean;
+  // An editor hid it: off the public board and detail pages, still in admin.
+  hidden: boolean;
   style: string;
   difficulty: number;
   trend: 'up' | 'down' | null;

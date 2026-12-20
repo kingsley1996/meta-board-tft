@@ -1,16 +1,19 @@
 import Link from 'next/link';
-import { CompDeleteButton } from '@/components/admin/admin-buttons';
+import { CompDeleteButton, CompHiddenButton } from '@/components/admin/admin-buttons';
 import { AdminPageHeader, AdminTable, btnGhost, btnQuiet } from '@/components/admin/ui';
 import { Chip, tierColor } from '@/components/ui';
 import type { CompsResponse } from '@/lib/api';
 import { backendJson } from '@/lib/backend';
+import { sessionCookieHeader } from '@/lib/session';
 
 export const dynamic = 'force-dynamic';
 
 export default async function AdminCompsPage() {
-  const data = await backendJson<CompsResponse>('/api/comps');
+  // The admin board lists hidden rows too, so it reads the guarded list.
+  const data = await backendJson<CompsResponse>('/api/admin/comps', { headers: { cookie: await sessionCookieHeader() } });
   if (!data) throw new Error('backend is unreachable');
   const comps = data.comps;
+  const hidden = comps.filter((comp) => comp.hidden).length;
   const counts = comps.reduce<Record<string, number>>((acc, comp) => {
     acc[comp.tier] = (acc[comp.tier] ?? 0) + 1;
     return acc;
@@ -20,7 +23,7 @@ export default async function AdminCompsPage() {
     <>
       <AdminPageHeader
         title="Comps"
-        sub={`${comps.length} comps · ${['S', 'A', 'B', 'C', 'D', 'X'].map((tier) => `${tier}:${counts[tier] ?? 0}`).join('  ')}`}
+        sub={`${comps.length} comps${hidden ? ` · ${hidden} hidden` : ''} · ${['S', 'A', 'B', 'C', 'D', 'X'].map((tier) => `${tier}:${counts[tier] ?? 0}`).join('  ')}`}
       >
         <Link href="/admin/comps/new" className={btnGhost}>
           New comp
@@ -36,7 +39,10 @@ export default async function AdminCompsPage() {
               </span>
             </td>
             <td>
-              <p className="font-semibold text-fog">{comp.title}</p>
+              <p className="font-semibold text-fog">
+                {comp.title}
+                {comp.hidden ? <span className="ml-2 rounded-full border border-line px-2 py-0.5 text-xs font-semibold text-mist">Hidden</span> : null}
+              </p>
               <p className="text-xs text-mist">/{comp.slug}</p>
             </td>
             <td className="text-mist">{comp.style}</td>
@@ -58,6 +64,7 @@ export default async function AdminCompsPage() {
                 <Link href={`/en/tierlist/comps/${comp.slug}`} className={btnQuiet}>
                   View
                 </Link>
+                <CompHiddenButton slug={comp.slug} hidden={comp.hidden} />
                 <CompDeleteButton slug={comp.slug} title={comp.title} />
               </div>
             </td>
