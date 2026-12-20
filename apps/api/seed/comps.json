@@ -3,7 +3,7 @@
     "slug": "bodyguard-jax-edm-reroll",
     "title": "Bodyguard Jax EDM Reroll",
     "titleVi": null,
-    "tier": "S",
+    "tier": "A",
     "situational": false,
     "rescued": false,
     "style": "Reroll",
@@ -12,8 +12,8 @@
     "playstyle": "Reroll · Jax carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.18,
-      "games": 159592,
+      "avg": 4.25,
+      "games": 166243,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -180,11 +180,11 @@
     "style": "Fast 8",
     "difficulty": 2,
     "trend": "down",
-    "playstyle": "Fast 8 · Aurora carry",
+    "playstyle": "Fast 8 · Alistar carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.49,
-      "games": 82981,
+      "avg": 4.47,
+      "games": 84298,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -279,11 +279,10 @@
       "Annie",
       "Renekton"
     ],
-    "carry": "Aurora",
+    "carry": "Alistar",
     "items": [
-      "Jeweled Gauntlet",
-      "Striker's Flail",
-      "Spear of Shojin"
+      "Protector's Vow",
+      "Spirit Visage"
     ],
     "augments": [
       "Promised Protection",
@@ -364,8 +363,8 @@
     "playstyle": "Reroll · Qiyana carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.16,
-      "games": 115025,
+      "avg": 4.17,
+      "games": 127955,
       "level": 7
     },
     "statsSource": "MetaTFT",
@@ -533,8 +532,8 @@
     "playstyle": "Fast 8 · Graves carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.34,
-      "games": 160369,
+      "avg": 4.35,
+      "games": 163651,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -721,8 +720,8 @@
     "playstyle": "Fast 8 · Kayle carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.27,
-      "games": 128429,
+      "avg": 4.24,
+      "games": 134820,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -903,8 +902,8 @@
     "playstyle": "Fast 8 · Jhin carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.32,
-      "games": 159017,
+      "avg": 4.27,
+      "games": 169673,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -1064,7 +1063,7 @@
     "playstyleVi": null,
     "stats": {
       "avg": 5.03,
-      "games": 104251,
+      "games": 98937,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -1245,8 +1244,8 @@
     "playstyle": "Reroll · Ziggs carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.73,
-      "games": 59612,
+      "avg": 4.75,
+      "games": 59022,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -1399,8 +1398,8 @@
     "playstyle": "Fast 8 · Jinx carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.39,
-      "games": 92516,
+      "avg": 4.36,
+      "games": 98465,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -1734,8 +1733,8 @@
     "playstyle": "Reroll · Malzahar carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.43,
-      "games": 40877,
+      "avg": 4.44,
+      "games": 43971,
       "level": 7
     },
     "statsSource": "MetaTFT",
@@ -1904,8 +1903,8 @@
     "playstyle": "Fast 8 · Akali (K/DA) carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 5.63,
-      "games": 6027,
+      "avg": 5.62,
+      "games": 6087,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -2084,8 +2083,8 @@
     "playstyle": "Reroll · Ashe carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.21,
-      "games": 82041,
+      "avg": 4.24,
+      "games": 83427,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -2152,10 +2151,10 @@
       }
     ],
     "early": [
+      "Ziggs",
+      "Lulu",
       "Annie",
       "Ashe",
-      "Lulu",
-      "Ziggs",
       "Kobuko",
       "Renekton"
     ],
@@ -2195,7 +2194,7 @@
     "stages": [
       {
         "stage": "Stage 2",
-        "text": "You can unlock Kobuko / Ashe in Stage 1 PvE. Prioritize Tank items + Ashe items."
+        "text": "You can unlock Kobuko / Ashe in Stage 1 PvE. Prioritize Tank items + Lulu items because Lulu items = more Annie tank + Ashe DPS."
       },
       {
         "stage": "Stage 3",
@@ -2242,12 +2241,12 @@
     "rescued": false,
     "style": "Reroll",
     "difficulty": 2,
-    "trend": "up",
+    "trend": null,
     "playstyle": "Reroll · Draven carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.3,
-      "games": 104298,
+      "avg": 4.29,
+      "games": 123047,
       "level": 7
     },
     "statsSource": "MetaTFT",
@@ -2420,8 +2419,8 @@
     "playstyle": "Fast 8 · Graves carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.46,
-      "games": 27950,
+      "avg": 4.49,
+      "games": 28713,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -2604,12 +2603,12 @@
     "rescued": false,
     "style": "Reroll",
     "difficulty": 1,
-    "trend": "down",
+    "trend": "up",
     "playstyle": "Reroll · Elise carry",
     "playstyleVi": null,
     "stats": {
       "avg": 4.49,
-      "games": 2748,
+      "games": 2951,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -2925,8 +2924,8 @@
     "playstyle": "Reroll · Lillia carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.95,
-      "games": 32263,
+      "avg": 5,
+      "games": 29574,
       "level": 7
     },
     "statsSource": "MetaTFT",
@@ -3086,8 +3085,8 @@
     "playstyle": "Fast 9 · Xayah carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.44,
-      "games": 61254,
+      "avg": 4.45,
+      "games": 65764,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -3248,8 +3247,8 @@
     "playstyle": "Fast 8 · Aphelios carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.54,
-      "games": 4450,
+      "avg": 4.55,
+      "games": 4517,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -3424,8 +3423,8 @@
     "playstyle": "Fast 8 · Gwen carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.44,
-      "games": 107950,
+      "avg": 4.45,
+      "games": 118234,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -3583,15 +3582,15 @@
     "rescued": false,
     "style": "Fast 8",
     "difficulty": 1,
-    "trend": null,
+    "trend": "down",
     "playstyle": "Fast 8 · Kayle carry",
     "playstyleVi": null,
     "stats": {
-      "avg": null,
-      "games": 0,
-      "level": null
+      "avg": 4.77,
+      "games": 44966,
+      "level": 9
     },
-    "statsSource": null,
+    "statsSource": "MetaTFT",
     "units": [
       {
         "name": "Infernal Idol",
@@ -3761,8 +3760,8 @@
     "playstyle": "Fast 8 · Mordekaiser carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.38,
-      "games": 82338,
+      "avg": 4.37,
+      "games": 98587,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -3923,8 +3922,8 @@
     "playstyle": "Reroll · Sett carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.54,
-      "games": 4450,
+      "avg": 4.55,
+      "games": 4517,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -4082,7 +4081,7 @@
     "playstyleVi": null,
     "stats": {
       "avg": 4.43,
-      "games": 31633,
+      "games": 31919,
       "level": 7
     },
     "statsSource": "MetaTFT",
@@ -4425,7 +4424,7 @@
     "playstyleVi": null,
     "stats": {
       "avg": 4.56,
-      "games": 41159,
+      "games": 44761,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -4591,12 +4590,12 @@
     "rescued": false,
     "style": "Reroll",
     "difficulty": 1,
-    "trend": null,
+    "trend": "up",
     "playstyle": "Reroll · Olaf carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.59,
-      "games": 4734,
+      "avg": 4.65,
+      "games": 4709,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -4922,8 +4921,8 @@
     "playstyle": "Reroll · Ezreal carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 5.36,
-      "games": 6079,
+      "avg": 5.42,
+      "games": 5818,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -5096,8 +5095,8 @@
     "playstyle": "Reroll · Kennen carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.89,
-      "games": 1784,
+      "avg": 4.92,
+      "games": 1842,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -5274,8 +5273,8 @@
     "playstyle": "Reroll · Karthus carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 5.12,
-      "games": 4796,
+      "avg": 5.1,
+      "games": 4659,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -5453,8 +5452,8 @@
     "playstyle": "Reroll · Ashe carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.58,
-      "games": 6863,
+      "avg": 4.62,
+      "games": 6859,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -5626,8 +5625,8 @@
     "playstyle": "Fast 8 · Vayne carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.73,
-      "games": 9836,
+      "avg": 4.76,
+      "games": 10124,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -5812,8 +5811,8 @@
     "playstyle": "Reroll · Annie carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.82,
-      "games": 6221,
+      "avg": 4.85,
+      "games": 6225,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -5978,8 +5977,8 @@
     "playstyle": "Fast 8 · Vayne carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.34,
-      "games": 160369,
+      "avg": 4.35,
+      "games": 163651,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -6162,8 +6161,8 @@
     "playstyle": "Fast 8 · Ahri carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.41,
-      "games": 151314,
+      "avg": 4.43,
+      "games": 186030,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -6829,8 +6828,8 @@
     "playstyle": "Fast 9 · Zeri carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 5.93,
-      "games": 6121,
+      "avg": 5.78,
+      "games": 7664,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -6994,8 +6993,8 @@
     "playstyle": "Reroll · Evelynn carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.95,
-      "games": 32263,
+      "avg": 5,
+      "games": 29574,
       "level": 7
     },
     "statsSource": "MetaTFT",
@@ -7142,8 +7141,8 @@
     "playstyle": "Reroll · Renekton carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.58,
-      "games": 6863,
+      "avg": 4.62,
+      "games": 6859,
       "level": 8
     },
     "statsSource": "MetaTFT",
@@ -7601,8 +7600,8 @@
     "playstyle": "Fast 8 · Zac carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 4.83,
-      "games": 4778,
+      "avg": 4.77,
+      "games": 5563,
       "level": 9
     },
     "statsSource": "MetaTFT",
@@ -7904,8 +7903,8 @@
     "playstyle": "Reroll · Kai'Sa carry",
     "playstyleVi": null,
     "stats": {
-      "avg": 5.63,
-      "games": 6027,
+      "avg": 5.62,
+      "games": 6087,
       "level": 8
     },
     "statsSource": "MetaTFT",

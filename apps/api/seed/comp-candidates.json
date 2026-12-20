@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T06:52:57.084Z",
+  "generatedAt": "2026-12-20T07:00:11.630Z",
   "set": 19,
   "patch": "19.2",
   "sources": [
@@ -222,12 +222,12 @@
       "situational": false,
       "style": "Fast 8",
       "difficulty": 2,
-      "trend": "down",
+      "trend": null,
       "playstyle": "Fast 8 · Graves carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 5.12,
-        "games": 4638,
+        "avg": 5.14,
+        "games": 4586,
         "level": 8
       },
       "statsSource": "MetaTFT",
@@ -929,8 +929,8 @@
       "playstyle": "Reroll · Kayn carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 5.85,
-        "games": 1641,
+        "avg": 5.88,
+        "games": 1671,
         "level": 8
       },
       "statsSource": "MetaTFT",
@@ -1106,7 +1106,7 @@
       "rescued": null,
       "overlay": {
         "slug": "kayn-early-learnings",
-        "jaccard": 0.6,
+        "jaccard": 1,
         "tier": "X"
       },
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
@@ -1267,8 +1267,8 @@
       "playstyle": "Reroll · Bard carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 4.67,
-        "games": 18656,
+        "avg": 4.61,
+        "games": 19821,
         "level": 7
       },
       "statsSource": "MetaTFT",
