@@ -3,6 +3,7 @@
 // `label` is the key into messages[lang].nav; `href` is the path under /[lang].
 export const tools = [
   { id: 'builder', label: 'builder', href: '/builder' },
+  { id: 'smeech-unlock', label: 'smeechUnlock', href: '/smeech-unlock' },
   { id: 'assistant', label: 'assistant', href: '/assistant' },
   { id: 'tier-maker', label: 'tierMaker', href: '/tier-maker' },
   { id: 'quiz', label: 'quiz', href: '/quiz' },

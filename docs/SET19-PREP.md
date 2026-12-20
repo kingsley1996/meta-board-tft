@@ -45,7 +45,7 @@ Quest 7 vàng (đây là mốc tiến trình, không phải "đợi đủ vàng"
 |---|---|
 | Baron Nashor | gom đủ 5 Mystical Instrument + đủ sát thương bằng Malzahar (không cần level) |
 | Rakan | chuỗi thắng **hoặc** chuỗi thua ở level ≥ 8 |
-| Smeech | level 9 + ≥ 8 trait không-unique đang bật |
+| Smeech | level 9 + ≥ 9 trait không-unique đang bật |
 | Sona | level 10 + Collab được "inspire" đủ lần |
 
 ## 3. Trait: 47 cái, ba nhóm
