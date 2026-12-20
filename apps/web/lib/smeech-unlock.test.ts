@@ -8,8 +8,10 @@ import {
   evaluateBoard,
   findBestVariants,
   MAX_POOL,
+  suggestComps,
   type BoardUnit,
 } from './smeech-unlock.ts';
+import { smeechCompHints } from './smeech-comps.ts';
 
 const at = (names: string[], stars = 2): BoardUnit[] => names.map((name) => ({ name, stars }));
 
@@ -97,12 +99,64 @@ test('returns every closest board when no combination reaches the threshold', ()
   assert.ok(
     result.variants.some((variant) => variant.board.map((unit) => unit.name).sort().join() === core.join()),
   );
+});
 
-  // A lone 8-unit pool is a single board and cannot unlock at level 9 either.
-  const alone = findBestVariants(at(core), 9);
-  assert.equal(alone.variants.length, 1);
-  assert.equal(alone.maxCount, 8);
-  assert.equal(alone.unlocked, false);
+test('completes the open slots from the full roster for a short owned pool', () => {
+  const core: BoardUnit[] = [
+    { name: 'Yone', stars: 2 },
+    { name: 'Briar', stars: 1 },
+    { name: 'Mel', stars: 2 },
+  ];
+  const result = findBestVariants(core, 9);
+  assert.equal(result.mode, 'complete');
+  assert.equal(result.size, 9);
+  assert.equal(result.poolSize, 3);
+  assert.equal(result.maxCount, 10);
+  assert.equal(result.unlocked, true);
+  assert.ok(result.variants.length > 0);
+  const coreNames = core.map((unit) => unit.name);
+  for (const variant of result.variants) {
+    assert.equal(variant.board.length, 9);
+    assert.equal(variant.activeCount, 10);
+    for (const name of coreNames) assert.ok(variant.board.some((unit) => unit.name === name));
+    assert.equal(variant.board.find((unit) => unit.name === 'Briar')?.stars, 1);
+    assert.ok(variant.board.every((unit) => unit.name !== 'Smeech'));
+  }
+  const names = new Set(result.variants.map((variant) => variant.board.map((unit) => unit.name).sort().join('|')));
+  assert.equal(names.size, result.variants.length);
+
+  // One open slot is checked exhaustively over the catalog.
+  const coreEight = at(['Yone', 'Briar', 'Mel', 'Vladimir', 'Samira', 'Aurora', 'Annie', 'Gnar']);
+  const filled = findBestVariants(coreEight, 9);
+  assert.equal(filled.mode, 'complete');
+  assert.equal(filled.size, 9);
+  assert.ok(filled.maxCount >= 9);
+  assert.equal(filled.unlocked, true);
+  assert.ok(filled.variants.length > 0);
+  for (const variant of filled.variants) {
+    assert.equal(variant.board.length, 9);
+    assert.equal(variant.activeCount, filled.maxCount);
+    for (const unit of coreEight) assert.ok(variant.board.some((entry) => entry.name === unit.name));
+  }
+  assert.ok(filled.variants.some((variant) => variant.board.some((unit) => unit.name === 'Zac')));
+});
+
+test('completion keeps owned star levels for K/DA', () => {
+  const result = findBestVariants(
+    [
+      { name: 'Ahri', stars: 2 },
+      { name: 'Evelynn', stars: 1 },
+      { name: 'Leona', stars: 2 },
+    ],
+    9,
+  );
+  assert.equal(result.mode, 'complete');
+  assert.equal(result.size, 9);
+  assert.ok(result.maxCount >= 9);
+  const first = result.variants[0];
+  assert.equal(first.board.find((unit) => unit.name === 'Ahri')?.stars, 2);
+  assert.equal(first.board.find((unit) => unit.name === 'Evelynn')?.stars, 1);
+  assert.ok(first.active.includes('K/DA'));
 });
 
 test('enumerates boards from a pool larger than the board limit', () => {
@@ -153,4 +207,28 @@ test('solver keeps star levels for K/DA and drops Smeech, duplicates and unknown
   assert.equal(dirty.variants[0].board.find((unit) => unit.name === 'Ahri')?.stars, 1);
   assert.equal(dirty.variants[0].locked, true);
   assert.equal(MAX_POOL, 16);
+});
+
+test('comp suggestions rank shared picks and skip comps that need Smeech', () => {
+  const hints = smeechCompHints();
+  assert.ok(hints.length > 0);
+  const championNames = new Set(tft.champions.map((champion) => champion.name));
+  for (const comp of hints) {
+    assert.ok(comp.units.every((name) => championNames.has(name)), `${comp.name} has unknown unit names`);
+    assert.ok(!comp.units.includes('Smeech'));
+    assert.ok(comp.carry === null || championNames.has(comp.carry));
+  }
+
+  const suggestions = suggestComps(
+    ['Yone', 'Briar', 'Mel'],
+    ['Yone', 'Briar', 'Mel', 'Ziggs', 'Jax', 'Leona', 'Neeko', 'Alune', 'Lucian'],
+    hints,
+  );
+  assert.ok(suggestions.length > 0);
+  assert.ok(suggestions[0].picks >= 1);
+  for (let index = 1; index < suggestions.length; index++) {
+    assert.ok(suggestions[index - 1].picks >= suggestions[index].picks);
+  }
+  assert.ok(suggestions.every((comp) => comp.id > 0 && comp.level >= 1));
+  assert.deepEqual(suggestComps([], [], hints), []);
 });

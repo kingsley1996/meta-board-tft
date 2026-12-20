@@ -13,11 +13,13 @@ import {
   findBestVariants,
   smeechChampions,
   smeechTarget,
+  suggestComps,
   type BoardUnit,
+  type CompHint,
   type TraitStatus,
   type Variant,
 } from '@/lib/smeech-unlock';
-import { iconFor, traitName } from '@/lib/tips';
+import { iconFor, itemName, traitName } from '@/lib/tips';
 
 const LEVELS = [8, 9, 10];
 const VARIANTS_PAGE = 12;
@@ -32,7 +34,7 @@ const fold = (value: string) =>
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
 
-export function SmeechUnlockBoard({ lang }: { lang: Lang }) {
+export function SmeechUnlockBoard({ lang, compHints }: { lang: Lang; compHints: CompHint[] }) {
   const t = messages[lang].smeechUnlock;
   const champions = useMemo(() => smeechChampions(lang), [lang]);
   const target = useMemo(() => smeechTarget(lang), [lang]);
@@ -48,6 +50,15 @@ export function SmeechUnlockBoard({ lang }: { lang: Lang }) {
   const bestBoard = result.variants[0]?.board;
   const bestStatus = useMemo(() => evaluateBoard(bestBoard ?? []), [bestBoard]);
   const best = result.variants[0];
+  const comps = useMemo(
+    () =>
+      suggestComps(
+        pool.map((unit) => unit.name),
+        bestBoard?.map((unit) => unit.name) ?? [],
+        compHints,
+      ),
+    [pool, bestBoard, compHints],
+  );
   const remaining = Math.max(0, UNLOCK_ACTIVE_TRAITS - result.maxCount);
   const traitsReady = result.maxCount >= UNLOCK_ACTIVE_TRAITS;
   const unlocked = result.unlocked;
@@ -247,6 +258,10 @@ export function SmeechUnlockBoard({ lang }: { lang: Lang }) {
               </div>
             </div>
 
+            {result.mode === 'complete' ? (
+              <p className="text-xs leading-relaxed text-mist">{t.completionNote(result.size - result.poolSize)}</p>
+            ) : null}
+
             <div className="flex flex-wrap items-center gap-3 rounded-lg border border-line bg-page px-4 py-3">
               <span className="font-display text-3xl font-bold leading-none text-fog">
                 {result.maxCount}
@@ -367,6 +382,62 @@ export function SmeechUnlockBoard({ lang }: { lang: Lang }) {
               {pool.length && !levelOk ? <p className="mt-1 text-xs text-tier-a">{t.levelNeeded}</p> : null}
             </div>
           )}
+
+          {comps.length ? (
+            <div className="border-t border-line/70 pt-3">
+              <h2 className="text-[10px] font-semibold uppercase tracking-[0.18em] text-mist">{t.compTitle}</h2>
+              <ol className="mt-2 flex flex-col gap-2">
+                {comps.map((comp) => {
+                  const carry = comp.carry ? championByName.get(comp.carry) : null;
+                  const compName = lang === 'vi' && comp.nameVi ? comp.nameVi : comp.name;
+                  const items = comp.items.map((item) => itemName(item, lang)).join(' · ');
+                  return (
+                    <li key={comp.id} className="rounded-lg border border-line bg-page p-2.5">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <p className="truncate text-xs font-semibold text-fog" title={compName}>
+                            {compName}
+                          </p>
+                          <p className="text-[10px] text-mist">
+                            {t.compPicks(comp.picks, pool.length)} · {t.levelOption(comp.level)}
+                          </p>
+                        </div>
+                        <a
+                          href={`/${lang}/set-19?tab=comps&comp=${comp.id}`}
+                          className="smooth shrink-0 rounded-md border border-brand bg-brand px-2 py-0.5 text-[10px] font-semibold text-on-brand hover:bg-brand-deep"
+                        >
+                          {t.compView}
+                        </a>
+                      </div>
+                      {carry ? (
+                        <div className="mt-2 flex items-center gap-2">
+                          <UnitHex
+                            name={carry.name}
+                            cost={carry.cost}
+                            icon={carry.icon}
+                            size={26}
+                            tip={false}
+                            locked={carry.locked}
+                            unlockLabel={carry.unlockLabel}
+                          />
+                          <div className="min-w-0">
+                            <p className="truncate text-[10px] font-semibold text-fog">
+                              {t.carry}: {carry.display}
+                            </p>
+                            {items ? (
+                              <p className="line-clamp-2 text-[10px] leading-snug text-mist" title={items}>
+                                {items}
+                              </p>
+                            ) : null}
+                          </div>
+                        </div>
+                      ) : null}
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          ) : null}
         </section>
       </div>
 

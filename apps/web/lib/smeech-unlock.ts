@@ -143,11 +143,209 @@ export type VariantResult = {
   size: number;
   poolSize: number;
   unlocked: boolean;
+  // 'owned' picks a legal board out of the owned pool; 'complete' keeps every
+  // owned champion and fills the remaining slots from the whole Set 19 roster.
+  mode: 'owned' | 'complete';
 };
 
-// The picked champions are the owned pool, not the board: every combination of
-// board size is tried and only the boards that reach the unlock (or the closest
-// count when none do) are returned.
+export type CompHint = {
+  id: number;
+  name: string;
+  nameVi: string | null;
+  level: number;
+  units: string[];
+  carry: string | null;
+  items: string[];
+};
+
+export type CompSuggestion = CompHint & { picks: number; boardMatches: number };
+
+export function suggestComps(
+  picked: string[],
+  board: string[],
+  comps: CompHint[],
+  limit = 3,
+): CompSuggestion[] {
+  if (!picked.length && !board.length) return [];
+  const pickedSet = new Set(picked);
+  const boardSet = new Set(board);
+  return comps
+    .map((comp) => ({
+      ...comp,
+      picks: comp.units.filter((name) => pickedSet.has(name)).length,
+      boardMatches: comp.units.filter((name) => boardSet.has(name)).length,
+    }))
+    .filter((comp) => comp.picks > 0 || comp.boardMatches > 0)
+    .sort(
+      (a, b) =>
+        b.picks - a.picks ||
+        b.boardMatches - a.boardMatches ||
+        a.level - b.level ||
+        a.id - b.id,
+    )
+    .slice(0, limit);
+}
+
+const traitIndexByName = new Map(countedTraits.map((trait, index) => [trait.name, index]));
+const traitNeeds = countedTraits.map((trait) => trait.need);
+
+type SolverUnit = { name: string; adds: [number, number][] };
+
+// Zero-counted-trait champions can never help the objective, so they are not
+// offered as completion candidates.
+const solverUnits: SolverUnit[] = tft.champions.flatMap((champion) => {
+  if (champion.name === SMEECH_NAME) return [];
+  const adds: [number, number][] = [];
+  for (const trait of champion.traits) {
+    const index = traitIndexByName.get(trait);
+    if (index === undefined) continue;
+    adds.push([index, trait === 'K/DA' ? DEFAULT_STARS : 1]);
+  }
+  return adds.length ? [{ name: champion.name, adds }] : [];
+});
+
+const addToCounts = (counts: number[], unit: SolverUnit) => {
+  const next = counts.slice();
+  for (const [index, amount] of unit.adds) {
+    next[index] = Math.min(traitNeeds[index], next[index] + amount);
+  }
+  return next;
+};
+
+const coreCounts = (board: BoardUnit[]) => {
+  const counts = traitNeeds.map(() => 0);
+  for (const unit of board) {
+    const champion = championsByName.get(unit.name);
+    if (!champion) continue;
+    for (const trait of champion.traits) {
+      const index = traitIndexByName.get(trait);
+      if (index === undefined) continue;
+      const amount = trait === 'K/DA' ? Math.max(1, unit.stars) : 1;
+      counts[index] = Math.min(traitNeeds[index], counts[index] + amount);
+    }
+  }
+  return counts;
+};
+
+const activeCountOf = (counts: number[]) => {
+  let active = 0;
+  for (let index = 0; index < counts.length; index++) {
+    if (counts[index] >= traitNeeds[index]) active++;
+  }
+  return active;
+};
+
+const progressOf = (counts: number[]) => {
+  let progress = 0;
+  for (let index = 0; index < counts.length; index++) {
+    progress += Math.min(counts[index], traitNeeds[index]) / traitNeeds[index];
+  }
+  return progress;
+};
+
+const variantOf = (board: BoardUnit[], counts: number[]): Variant => {
+  const active: string[] = [];
+  for (let index = 0; index < countedTraits.length; index++) {
+    if (counts[index] >= traitNeeds[index]) active.push(countedTraits[index].name);
+  }
+  return {
+    board,
+    activeCount: active.length,
+    active,
+    locked: board.some((unit) => questByChampion.has(unit.name)),
+  };
+};
+
+// Exact search is instant for up to three open slots; deeper completions use a
+// beam over capped trait-count signatures so the page stays responsive.
+// shortcut: beam width 250 can miss a rare higher-trait completion, widen or make exact if that matters.
+const BEAM_WIDTH = 250;
+
+function completeVariants(core: BoardUnit[], capacity: number): Variant[] {
+  const slots = capacity - core.length;
+  const coreNames = new Set(core.map((unit) => unit.name));
+  const candidates = solverUnits.filter((unit) => !coreNames.has(unit.name));
+  const initialCounts = coreCounts(core);
+  const variants = new Map<string, Variant>();
+  let maxCount = 0;
+
+  const record = (board: BoardUnit[], counts: number[]) => {
+    const count = activeCountOf(counts);
+    if (count < maxCount) return;
+    if (count > maxCount) {
+      maxCount = count;
+      variants.clear();
+    }
+    const key = board.map((unit) => unit.name).sort().join('|');
+    if (!variants.has(key)) variants.set(key, variantOf(board, counts));
+  };
+
+  if (slots <= 3) {
+    const chosen: BoardUnit[] = [];
+    const walk = (start: number, counts: number[]) => {
+      if (chosen.length === slots) {
+        record([...core, ...chosen], counts);
+        return;
+      }
+      const remaining = slots - chosen.length;
+      for (let index = start; index <= candidates.length - remaining; index++) {
+        const candidate = candidates[index];
+        chosen.push({ name: candidate.name, stars: DEFAULT_STARS });
+        walk(index + 1, addToCounts(counts, candidate));
+        chosen.pop();
+      }
+    };
+    if (slots > 0) walk(0, initialCounts);
+    return [...variants.values()];
+  }
+
+  type BeamState = { units: SolverUnit[]; counts: number[]; active: number; progress: number };
+  let states: BeamState[] = [
+    {
+      units: [],
+      counts: initialCounts,
+      active: activeCountOf(initialCounts),
+      progress: progressOf(initialCounts),
+    },
+  ];
+  for (let depth = 0; depth < slots - 1; depth++) {
+    const layer = new Map<string, BeamState>();
+    for (const state of states) {
+      const used = new Set(state.units.map((unit) => unit.name));
+      for (const candidate of candidates) {
+        if (used.has(candidate.name)) continue;
+        const counts = addToCounts(state.counts, candidate);
+        const key = counts.join(',');
+        if (layer.has(key)) continue;
+        const active = activeCountOf(counts);
+        layer.set(key, {
+          units: [...state.units, candidate],
+          counts,
+          active,
+          progress: progressOf(counts),
+        });
+      }
+    }
+    states = [...layer.values()]
+      .sort((a, b) => b.active - a.active || b.progress - a.progress)
+      .slice(0, BEAM_WIDTH);
+  }
+  for (const state of states) {
+    const used = new Set(state.units.map((unit) => unit.name));
+    const chosen = state.units.map((unit) => ({ name: unit.name, stars: DEFAULT_STARS }));
+    for (const candidate of candidates) {
+      if (used.has(candidate.name)) continue;
+      const counts = addToCounts(state.counts, candidate);
+      record([...core, ...chosen, { name: candidate.name, stars: DEFAULT_STARS }], counts);
+    }
+  }
+  return [...variants.values()];
+}
+
+// The picked champions are owned. Once they fill the board, every legal subset
+// is checked and unlock boards (or the closest count) are returned. While the
+// owned pool is smaller than the board, all picked champions stay and the open
+// slots are filled from the full Set 19 roster to maximize traits.
 export function findBestVariants(pool: BoardUnit[], level: number): VariantResult {
   const seen = new Set<string>();
   const owned = pool.filter((unit) => {
@@ -155,43 +353,51 @@ export function findBestVariants(pool: BoardUnit[], level: number): VariantResul
     seen.add(unit.name);
     return true;
   });
-  const size = Math.min(boardCapacity(level), owned.length);
-  const unlock: Variant[] = [];
-  let best: Variant[] = [];
+  const capacity = boardCapacity(level);
+  const complete = owned.length > 0 && owned.length < capacity;
+  const size = owned.length ? capacity : 0;
+  let variants: Variant[] = [];
   let maxCount = 0;
 
-  const evaluate = (board: BoardUnit[]) => {
-    const status = evaluateBoard(board);
-    if (status.activeCount > maxCount) {
-      maxCount = status.activeCount;
-      best = [];
-    }
-    if (status.activeCount < maxCount && status.activeCount < UNLOCK_ACTIVE_TRAITS) return;
-    const variant: Variant = {
-      board: [...board],
-      activeCount: status.activeCount,
-      active: status.active.map((trait) => trait.name),
-      locked: board.some((unit) => questByChampion.has(unit.name)),
+  if (complete) {
+    variants = completeVariants(owned, capacity);
+    maxCount = variants.reduce((max, variant) => Math.max(max, variant.activeCount), 0);
+  } else if (size > 0) {
+    const unlock: Variant[] = [];
+    let best: Variant[] = [];
+    const evaluate = (board: BoardUnit[]) => {
+      const status = evaluateBoard(board);
+      if (status.activeCount > maxCount) {
+        maxCount = status.activeCount;
+        best = [];
+      }
+      if (status.activeCount < maxCount && status.activeCount < UNLOCK_ACTIVE_TRAITS) return;
+      const variant: Variant = {
+        board: [...board],
+        activeCount: status.activeCount,
+        active: status.active.map((trait) => trait.name),
+        locked: board.some((unit) => questByChampion.has(unit.name)),
+      };
+      if (status.activeCount >= UNLOCK_ACTIVE_TRAITS) unlock.push(variant);
+      if (status.activeCount === maxCount) best.push(variant);
     };
-    if (status.activeCount >= UNLOCK_ACTIVE_TRAITS) unlock.push(variant);
-    if (status.activeCount === maxCount) best.push(variant);
-  };
 
-  const board: BoardUnit[] = [];
-  const choose = (start: number) => {
-    if (board.length === size) {
-      evaluate(board);
-      return;
-    }
-    for (let index = start; index <= owned.length - (size - board.length); index++) {
-      board.push(owned[index]);
-      choose(index + 1);
-      board.pop();
-    }
-  };
-  if (size > 0) choose(0);
+    const board: BoardUnit[] = [];
+    const choose = (start: number) => {
+      if (board.length === size) {
+        evaluate(board);
+        return;
+      }
+      for (let index = start; index <= owned.length - (size - board.length); index++) {
+        board.push(owned[index]);
+        choose(index + 1);
+        board.pop();
+      }
+    };
+    choose(0);
+    variants = unlock.length ? unlock : best;
+  }
 
-  const variants = unlock.length ? unlock : best;
   const costOfBoard = (entries: BoardUnit[]) =>
     entries.reduce((sum, unit) => sum + (championsByName.get(unit.name)?.cost ?? 0), 0);
   const keyOf = (variant: Variant) => variant.board.map((unit) => unit.name).join('|');
@@ -209,5 +415,6 @@ export function findBestVariants(pool: BoardUnit[], level: number): VariantResul
     size,
     poolSize: owned.length,
     unlocked: canUnlockSmeech(level, maxCount),
+    mode: complete ? 'complete' : 'owned',
   };
 }

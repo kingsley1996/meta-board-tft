@@ -3,6 +3,7 @@ import { PatchBar } from '@/components/patch-bar';
 import { SmeechUnlockBoard } from '@/components/smeech-unlock';
 import type { Lang } from '@/lib/i18n';
 import { messages } from '@/lib/messages';
+import { smeechCompHints } from '@/lib/smeech-comps';
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -17,7 +18,7 @@ export default async function SmeechUnlockPage({ params }: { params: Promise<{ l
   return (
     <div className="flex flex-col gap-6">
       <PatchBar lang={lang} />
-      <SmeechUnlockBoard lang={lang} />
+      <SmeechUnlockBoard lang={lang} compHints={smeechCompHints()} />
     </div>
   );
 }
