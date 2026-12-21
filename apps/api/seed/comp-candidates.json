@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T06:52:57.084Z",
+  "generatedAt": "2026-12-21T07:48:06.947Z",
   "set": 19,
   "patch": "19.2",
   "sources": [
@@ -26,7 +26,7 @@
   "seedSimilar": 0.6,
   "measureSimilar": 0.5,
   "overlaySimilar": 0.6,
-  "total": 9,
+  "total": 10,
   "candidates": [
     {
       "title": "Beach Pop Graves Aurora",
@@ -222,11 +222,11 @@
       "situational": false,
       "style": "Fast 8",
       "difficulty": 2,
-      "trend": "down",
+      "trend": "up",
       "playstyle": "Fast 8 · Graves carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 5.12,
+        "avg": 5.1,
         "games": 4638,
         "level": 8
       },
@@ -611,6 +611,187 @@
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
     },
     {
+      "title": "Max Cap Aphelios",
+      "titleVi": null,
+      "tier": "X",
+      "situational": true,
+      "style": "Fast 8",
+      "difficulty": 3,
+      "trend": null,
+      "playstyle": "Fast 8 · Aphelios carry",
+      "playstyleVi": null,
+      "stats": {
+        "avg": null,
+        "games": 0,
+        "level": null
+      },
+      "statsSource": null,
+      "units": [
+        {
+          "name": "K'Sante",
+          "row": 0,
+          "col": 4,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Dr. Mundo",
+          "row": 0,
+          "col": 3,
+          "items": [
+            "Thief's Gloves"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Aphelios",
+          "row": 3,
+          "col": 6,
+          "items": [
+            "Guinsoo's Rageblade",
+            "Infinity Edge",
+            "Striker's Flail"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Twisted Fate",
+          "row": 3,
+          "col": 5,
+          "items": [
+            "Last Whisper"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Rell",
+          "row": 0,
+          "col": 2,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Leona",
+          "row": 0,
+          "col": 1,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Garen",
+          "row": 0,
+          "col": 5,
+          "items": [
+            "Protector's Vow",
+            "Crownguard",
+            "Spirit Visage"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Nidalee",
+          "row": 3,
+          "col": 4,
+          "items": [
+            "Jeweled Gauntlet",
+            "Hand Of Justice",
+            "Nashor's Tooth"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Alune",
+          "row": 3,
+          "col": 0,
+          "items": [],
+          "stars": null
+        }
+      ],
+      "early": [
+        "Elise",
+        "Sett",
+        "Kayn",
+        "Ezreal"
+      ],
+      "carry": "Aphelios",
+      "items": [
+        "Guinsoo's Rageblade",
+        "Infinity Edge",
+        "Striker's Flail"
+      ],
+      "augments": [
+        "Advanced Loan",
+        "Slammin'",
+        "Cheat Code",
+        "Level Up!",
+        "Pyramid Scheme"
+      ],
+      "augmentTypes": [
+        "ITEMS",
+        "ECON",
+        "EMBLEM"
+      ],
+      "alt": [
+        {
+          "name": "Leona",
+          "stars": null,
+          "items": [
+            "Frontman Emblem"
+          ]
+        },
+        {
+          "name": "Aphelios",
+          "stars": null,
+          "items": [
+            "Gold Collector"
+          ]
+        }
+      ],
+      "levelNine": [
+        {
+          "name": "Rakan",
+          "stars": null,
+          "items": []
+        }
+      ],
+      "tips": "Max Cap version of Aphelios, Ideally played from a 7 heartsteel or Ahri transition.",
+      "tipsVi": null,
+      "stages": [
+        {
+          "stage": "Stage 2",
+          "text": "Play around a win streak Hearsteel opener with Kayn / Ezreal holding items. Slam all items -- this comp can pretty much use everything."
+        },
+        {
+          "stage": "Stage 3",
+          "text": "Flex in other frontline traits such as Frontman and Bodyguards while pushing levels. If ahead, you can unlock Alune early on 7."
+        },
+        {
+          "stage": "Stage 4",
+          "text": "Roll for Yone or Alune 2 on 8 to unlock Aphelios, you need to hit him very early to play this version.\nGo 9 on Aphelios 1 and roll for other 5 costs."
+        }
+      ],
+      "cover": null,
+      "sources": [
+        "tftacademy"
+      ],
+      "sourceCount": 1,
+      "variants": [],
+      "links": [
+        {
+          "source": "tftacademy",
+          "name": "Max Cap Aphelios",
+          "url": null,
+          "tier": "X"
+        }
+      ],
+      "slug": "max-cap-aphelios",
+      "gaps": [],
+      "score": 0.263,
+      "rescued": null,
+      "overlay": null,
+      "reason": "1 nguồn guide, số liệu chưa đủ cứu"
+    },
+    {
       "title": "R&B Arcanist Mel Rell",
       "titleVi": null,
       "tier": "B",
@@ -929,8 +1110,8 @@
       "playstyle": "Reroll · Kayn carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 5.85,
-        "games": 1641,
+        "avg": 5.97,
+        "games": 1671,
         "level": 8
       },
       "statsSource": "MetaTFT",
@@ -1114,7 +1295,7 @@
     {
       "title": "Trickshot Draven",
       "titleVi": null,
-      "tier": "B",
+      "tier": "C",
       "situational": false,
       "style": "Reroll",
       "difficulty": 1,
@@ -1244,14 +1425,14 @@
           "source": "tftflow",
           "name": "Trickshot Draven",
           "url": "https://tftflow.com/composition/set19/trickshot-draven",
-          "tier": "B"
+          "tier": "C"
         }
       ],
       "slug": "trickshot-draven",
       "gaps": [
         "augments"
       ],
-      "score": 0.325,
+      "score": 0.294,
       "rescued": null,
       "overlay": null,
       "reason": "thiếu: augments"
@@ -1259,7 +1440,7 @@
     {
       "title": "Amumu Bard Reroll",
       "titleVi": null,
-      "tier": "C",
+      "tier": "B",
       "situational": false,
       "style": "Reroll",
       "difficulty": 1,
@@ -1267,8 +1448,8 @@
       "playstyle": "Reroll · Bard carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 4.67,
-        "games": 18656,
+        "avg": 4.56,
+        "games": 20770,
         "level": 7
       },
       "statsSource": "MetaTFT",
@@ -1407,12 +1588,12 @@
           "source": "tftacademy",
           "name": "Amumu Bard Reroll",
           "url": null,
-          "tier": "C"
+          "tier": "B"
         }
       ],
       "slug": "amumu-bard-reroll",
       "gaps": [],
-      "score": 0.294,
+      "score": 0.325,
       "rescued": null,
       "overlay": {
         "slug": "bard-swiftstriker",
@@ -1428,15 +1609,15 @@
       "situational": true,
       "style": "Reroll",
       "difficulty": 2,
-      "trend": null,
+      "trend": "up",
       "playstyle": "Reroll · Galio carry",
       "playstyleVi": null,
       "stats": {
-        "avg": null,
-        "games": 0,
-        "level": null
+        "avg": 5.66,
+        "games": 10185,
+        "level": 7
       },
-      "statsSource": null,
+      "statsSource": "MetaTFT",
       "units": [
         {
           "name": "Ziggs",
@@ -1585,7 +1766,11 @@
       "gaps": [],
       "score": 0.263,
       "rescued": null,
-      "overlay": null,
+      "overlay": {
+        "slug": "galio-jazz",
+        "jaccard": 1,
+        "tier": "X"
+      },
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
     }
   ]
