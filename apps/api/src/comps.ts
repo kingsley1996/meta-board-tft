@@ -509,7 +509,7 @@ export async function setCompHidden(slug: string, hidden: boolean): Promise<bool
 export function listComps(slug?: string, lang: 'en' | 'vi' = 'en', sort?: string, includeHidden = false): Promise<any[]> {
   // listComps runs ~9 queries per call and is hit by the public API, the admin
   // alias routes, and every assistant tool call — memoize per argument combo.
-  return cached(`comps:${slug ?? ''}:${lang}:${sort ?? ''}:${includeHidden ? 'all' : ''}`, () => listCompsUncached(slug, lang, sort, includeHidden));
+  return cached(`comps:${slug ?? ''}:${lang}:${sort ?? ''}${includeHidden ? ':all' : ''}`, () => listCompsUncached(slug, lang, sort, includeHidden));
 }
 
 async function listCompsUncached(slug?: string, lang: 'en' | 'vi' = 'en', sort?: string, includeHidden = false): Promise<any[]> {
