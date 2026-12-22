@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-19T06:51:25.789Z",
+  "generatedAt": "2026-12-22T07:53:11.965Z",
   "patch": "19.3",
   "set": 19,
   "isPbe": true,
   "source": {
     "provider": "tftips-catalog",
-    "fetchedAt": "2026-12-19T06:50:08.931Z"
+    "fetchedAt": "2026-12-22T07:51:51.788Z"
   },
   "baseline": {
     "patch": "19.2",
     "provider": "tftips-catalog",
-    "fetchedAt": "2026-12-19T06:50:13.786Z"
+    "fetchedAt": "2026-12-22T07:51:57.153Z"
   },
   "coverage": {
     "champs": {
@@ -22,8 +22,8 @@
       "pbe": 50
     },
     "augments": {
-      "released": 349,
-      "pbe": 350
+      "released": 350,
+      "pbe": 351
     },
     "items": {
       "released": 163,
@@ -34,7 +34,7 @@
     "rows": 42,
     "added": 0,
     "removed": 0,
-    "editorial": 10,
+    "editorial": 11,
     "unmatched": 1,
     "skipped": 0
   },
@@ -1071,6 +1071,14 @@
       "field": "ability.desc",
       "from": "Passive: Attacks deal 50/75/500 bonus magic damage. All damage Locke deals to enemies is increased by 15% for each mark he has applied to them. ; Active: Hurl 3 Soul Nails at the furthest enemy within 4 hexes, each dealing 15/22/400 magic damage and marking all enemies hit. Then, teleport to the enemy and deal 125/185/2500 magic damage.",
       "to": "Passive: Attacks deal 50/75/500 bonus magic damage. All damage Locke deals to enemies is increased by 15% for each mark he has applied to them. ; Active: Heal 100/100/600 Health and hurl 3 Soul Nails at the furthest enemy within 4 hexes, each dealing 15/22/400 magic damage and marking all enemies hit. Then, teleport to the enemy and deal 125/185/2500 magic damage."
+    },
+    {
+      "name": "All That Shimmers",
+      "kind": "augment",
+      "heading": "AUGMENTS",
+      "field": "desc",
+      "from": "Choose a gold-generating Artifact. Gain a Magnetic Remover and 4 gold.",
+      "to": "Choose a gold-generating Artifact. Gain a Magnetic Remover."
     },
     {
       "name": "Heartsteel Prismatic Tour",
