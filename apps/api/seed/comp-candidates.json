@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T06:52:57.084Z",
+  "generatedAt": "2026-12-22T07:55:20.561Z",
   "set": 19,
   "patch": "19.2",
   "sources": [
@@ -26,7 +26,7 @@
   "seedSimilar": 0.6,
   "measureSimilar": 0.5,
   "overlaySimilar": 0.6,
-  "total": 9,
+  "total": 10,
   "candidates": [
     {
       "title": "Beach Pop Graves Aurora",
@@ -222,12 +222,12 @@
       "situational": false,
       "style": "Fast 8",
       "difficulty": 2,
-      "trend": "down",
+      "trend": null,
       "playstyle": "Fast 8 · Graves carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 5.12,
-        "games": 4638,
+        "avg": 5.13,
+        "games": 4796,
         "level": 8
       },
       "statsSource": "MetaTFT",
@@ -418,6 +418,187 @@
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
     },
     {
+      "title": "Fast 9 Aphelios",
+      "titleVi": null,
+      "tier": "B",
+      "situational": false,
+      "style": "Fast 9",
+      "difficulty": 3,
+      "trend": null,
+      "playstyle": "Fast 9 · Aphelios carry",
+      "playstyleVi": null,
+      "stats": {
+        "avg": null,
+        "games": 0,
+        "level": null
+      },
+      "statsSource": null,
+      "units": [
+        {
+          "name": "K'Sante",
+          "row": 0,
+          "col": 4,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Alune",
+          "row": 3,
+          "col": 0,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Leona",
+          "row": 0,
+          "col": 1,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Garen",
+          "row": 0,
+          "col": 5,
+          "items": [
+            "Protector's Vow",
+            "Crownguard",
+            "Spirit Visage"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Rell",
+          "row": 0,
+          "col": 2,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Dr. Mundo",
+          "row": 0,
+          "col": 3,
+          "items": [
+            "Thief's Gloves"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Twisted Fate",
+          "row": 3,
+          "col": 5,
+          "items": [
+            "Last Whisper"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Aphelios",
+          "row": 3,
+          "col": 6,
+          "items": [
+            "Guinsoo's Rageblade",
+            "Infinity Edge",
+            "Striker's Flail"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Nidalee",
+          "row": 3,
+          "col": 4,
+          "items": [
+            "Jeweled Gauntlet",
+            "Hand Of Justice",
+            "Nashor's Tooth"
+          ],
+          "stars": null
+        }
+      ],
+      "early": [
+        "Elise",
+        "Sett",
+        "Kayn",
+        "Ezreal"
+      ],
+      "carry": "Aphelios",
+      "items": [
+        "Guinsoo's Rageblade",
+        "Infinity Edge",
+        "Striker's Flail"
+      ],
+      "augments": [
+        "Advanced Loan",
+        "Slammin'",
+        "Cheat Code",
+        "Level Up!",
+        "Pyramid Scheme"
+      ],
+      "augmentTypes": [
+        "ITEMS",
+        "ECON",
+        "EMBLEM"
+      ],
+      "alt": [
+        {
+          "name": "Leona",
+          "stars": null,
+          "items": [
+            "Frontman Emblem"
+          ]
+        },
+        {
+          "name": "Aphelios",
+          "stars": null,
+          "items": [
+            "Gold Collector"
+          ]
+        }
+      ],
+      "levelNine": [
+        {
+          "name": "Rakan",
+          "stars": null,
+          "items": []
+        }
+      ],
+      "tips": "Max Cap version of Aphelios, Ideally played from a 7 heartsteel or Ahri transition.",
+      "tipsVi": null,
+      "stages": [
+        {
+          "stage": "Stage 2",
+          "text": "Play around a win streak Hearsteel opener with Kayn / Ezreal holding items. Slam all items -- this comp can pretty much use everything."
+        },
+        {
+          "stage": "Stage 3",
+          "text": "Flex in other frontline traits such as Frontman and Bodyguards while pushing levels. If ahead, you can unlock Alune early on 7."
+        },
+        {
+          "stage": "Stage 4",
+          "text": "Roll for Yone or Alune 2 on 8 to unlock Aphelios, you need to hit him very early to play this version.\nGo 9 on Aphelios 1 and roll for other 5 costs."
+        }
+      ],
+      "cover": null,
+      "sources": [
+        "tftacademy"
+      ],
+      "sourceCount": 1,
+      "variants": [],
+      "links": [
+        {
+          "source": "tftacademy",
+          "name": "Fast 9 Aphelios",
+          "url": null,
+          "tier": "B"
+        }
+      ],
+      "slug": "fast-9-aphelios",
+      "gaps": [],
+      "score": 0.325,
+      "rescued": null,
+      "overlay": null,
+      "reason": "1 nguồn guide, số liệu chưa đủ cứu"
+    },
+    {
       "title": "Jazz Xayah Flex",
       "titleVi": null,
       "tier": "B",
@@ -442,9 +623,25 @@
           "stars": null
         },
         {
+          "name": "Lucian",
+          "row": 3,
+          "col": 1,
+          "items": [
+            "Last Whisper"
+          ],
+          "stars": null
+        },
+        {
           "name": "Galio",
           "row": 0,
           "col": 4,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Yone",
+          "row": 3,
+          "col": 6,
           "items": [],
           "stars": null
         },
@@ -460,22 +657,6 @@
           "stars": null
         },
         {
-          "name": "Lucian",
-          "row": 3,
-          "col": 1,
-          "items": [
-            "Last Whisper"
-          ],
-          "stars": null
-        },
-        {
-          "name": "Rell",
-          "row": 0,
-          "col": 5,
-          "items": [],
-          "stars": null
-        },
-        {
           "name": "Xayah",
           "row": 3,
           "col": 0,
@@ -487,20 +668,6 @@
           "stars": null
         },
         {
-          "name": "Yone",
-          "row": 3,
-          "col": 6,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Smeech",
-          "row": 3,
-          "col": 5,
-          "items": [],
-          "stars": null
-        },
-        {
           "name": "Yuumi",
           "row": 3,
           "col": 3,
@@ -509,6 +676,20 @@
             "Spear of Shojin",
             "Void Staff"
           ],
+          "stars": null
+        },
+        {
+          "name": "Rell",
+          "row": 0,
+          "col": 5,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Smeech",
+          "row": 3,
+          "col": 5,
+          "items": [],
           "stars": null
         }
       ],
@@ -552,28 +733,25 @@
       ],
       "levelNine": [
         {
-          "name": "Thresh",
-          "stars": null,
-          "items": []
-        },
-        {
-          "name": "Jhin",
-          "stars": null,
-          "items": [
-            "Infinity Edge",
-            "Deathblade"
-          ]
-        },
-        {
           "name": "Jinx",
           "stars": null,
           "items": [
             "Guinsoo's Rageblade",
             "Kraken's Fury"
           ]
+        },
+        {
+          "name": "Janna",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Lee Sin",
+          "stars": null,
+          "items": []
         }
       ],
-      "tips": "This is assuming you don't get early Xayah so getting to 4 Gu Feng is hard. If you get extra swords and can unlock Thresh, play towards Classical package > Illbeats. If you get extra bows / emblem, you can play Jinx + Miss Fortune for 4 Hitmaker.",
+      "tips": "This is assuming you don't get early Xayah so getting to 4 Gu Feng is hard. If you get extra swords and can unlock Thresh, play towards Illbeats Yuumi or 4 Hitmaker MF. If you get extra bows / emblem, you can play Jinx + Miss Fortune for 4 Hitmaker.",
       "tipsVi": null,
       "stages": [
         {
@@ -929,8 +1107,8 @@
       "playstyle": "Reroll · Kayn carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 5.85,
-        "games": 1641,
+        "avg": 6.05,
+        "games": 1726,
         "level": 8
       },
       "statsSource": "MetaTFT",
@@ -1106,7 +1284,7 @@
       "rescued": null,
       "overlay": {
         "slug": "kayn-early-learnings",
-        "jaccard": 0.6,
+        "jaccard": 1,
         "tier": "X"
       },
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
@@ -1114,7 +1292,7 @@
     {
       "title": "Trickshot Draven",
       "titleVi": null,
-      "tier": "B",
+      "tier": "C",
       "situational": false,
       "style": "Reroll",
       "difficulty": 1,
@@ -1244,14 +1422,14 @@
           "source": "tftflow",
           "name": "Trickshot Draven",
           "url": "https://tftflow.com/composition/set19/trickshot-draven",
-          "tier": "B"
+          "tier": "C"
         }
       ],
       "slug": "trickshot-draven",
       "gaps": [
         "augments"
       ],
-      "score": 0.325,
+      "score": 0.294,
       "rescued": null,
       "overlay": null,
       "reason": "thiếu: augments"
@@ -1259,7 +1437,7 @@
     {
       "title": "Amumu Bard Reroll",
       "titleVi": null,
-      "tier": "C",
+      "tier": "B",
       "situational": false,
       "style": "Reroll",
       "difficulty": 1,
@@ -1267,8 +1445,8 @@
       "playstyle": "Reroll · Bard carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 4.67,
-        "games": 18656,
+        "avg": 4.55,
+        "games": 21538,
         "level": 7
       },
       "statsSource": "MetaTFT",
@@ -1407,12 +1585,12 @@
           "source": "tftacademy",
           "name": "Amumu Bard Reroll",
           "url": null,
-          "tier": "C"
+          "tier": "B"
         }
       ],
       "slug": "amumu-bard-reroll",
       "gaps": [],
-      "score": 0.294,
+      "score": 0.325,
       "rescued": null,
       "overlay": {
         "slug": "bard-swiftstriker",
@@ -1428,15 +1606,15 @@
       "situational": true,
       "style": "Reroll",
       "difficulty": 2,
-      "trend": null,
+      "trend": "up",
       "playstyle": "Reroll · Galio carry",
       "playstyleVi": null,
       "stats": {
-        "avg": null,
-        "games": 0,
-        "level": null
+        "avg": 5.6,
+        "games": 12935,
+        "level": 7
       },
-      "statsSource": null,
+      "statsSource": "MetaTFT",
       "units": [
         {
           "name": "Ziggs",
@@ -1585,7 +1763,11 @@
       "gaps": [],
       "score": 0.263,
       "rescued": null,
-      "overlay": null,
+      "overlay": {
+        "slug": "galio-jazz",
+        "jaccard": 1,
+        "tier": "X"
+      },
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
     }
   ]
