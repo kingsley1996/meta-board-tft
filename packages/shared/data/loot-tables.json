@@ -3,8 +3,8 @@
     "provider": "tftips.app",
     "page": "https://tftips.app/en/tables",
     "set": "set19",
-    "generatedAt": "2026-12-19T17:09:12.626Z",
-    "fetchedAt": "2026-12-19T17:09:12.627Z"
+    "generatedAt": "2026-12-23T07:44:46.933Z",
+    "fetchedAt": "2026-12-23T07:44:46.933Z"
   },
   "categories": [
     {
@@ -14387,6 +14387,16 @@
               {
                 "value": "Weight The Worth",
                 "icon": "/tft/tables/aug/18_weighttheworth.avif"
+              }
+            ],
+            [
+              {
+                "value": "All That Shimmers",
+                "icon": "/tft/tables/aug/19_allthatshimmers.avif"
+              },
+              {
+                "value": "All That Shimmer s+",
+                "icon": "/tft/tables/aug/19_allthatshimmersplus.avif"
               }
             ],
             [

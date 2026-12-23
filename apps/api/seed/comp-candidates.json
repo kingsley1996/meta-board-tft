@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-22T07:55:20.561Z",
+  "generatedAt": "2026-12-23T07:46:55.990Z",
   "set": 19,
-  "patch": "19.2",
+  "patch": "19.1",
   "sources": [
     "tftacademy",
     "tftflow",
@@ -226,11 +226,11 @@
       "playstyle": "Fast 8 · Graves carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 5.13,
-        "games": 4796,
-        "level": 8
+        "avg": null,
+        "games": 0,
+        "level": null
       },
-      "statsSource": "MetaTFT",
+      "statsSource": null,
       "units": [
         {
           "name": "Maracas",
@@ -410,11 +410,7 @@
       "gaps": [],
       "score": 0.294,
       "rescued": null,
-      "overlay": {
-        "slug": "graves-renegade",
-        "jaccard": 0.8,
-        "tier": "X"
-      },
+      "overlay": null,
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
     },
     {
@@ -609,11 +605,11 @@
       "playstyle": "Fast 8 · Xayah carry",
       "playstyleVi": null,
       "stats": {
-        "avg": null,
-        "games": 0,
-        "level": null
+        "avg": 4.5007,
+        "games": 10738,
+        "level": 8.82
       },
-      "statsSource": null,
+      "statsSource": "datatft",
       "units": [
         {
           "name": "Illaoi",
@@ -783,7 +779,7 @@
       ],
       "slug": "jazz-xayah-flex",
       "gaps": [],
-      "score": 0.325,
+      "score": 0.266,
       "rescued": null,
       "overlay": null,
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
@@ -1103,15 +1099,15 @@
       "situational": false,
       "style": "Reroll",
       "difficulty": 1,
-      "trend": "down",
+      "trend": null,
       "playstyle": "Reroll · Kayn carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 6.05,
-        "games": 1726,
-        "level": 8
+        "avg": null,
+        "games": 0,
+        "level": null
       },
-      "statsSource": "MetaTFT",
+      "statsSource": null,
       "units": [
         {
           "name": "Elise",
@@ -1282,11 +1278,7 @@
       "gaps": [],
       "score": 0.294,
       "rescued": null,
-      "overlay": {
-        "slug": "kayn-early-learnings",
-        "jaccard": 1,
-        "tier": "X"
-      },
+      "overlay": null,
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
     },
     {
@@ -1300,11 +1292,11 @@
       "playstyle": "Reroll · Draven carry",
       "playstyleVi": null,
       "stats": {
-        "avg": null,
-        "games": 0,
-        "level": null
+        "avg": 4.039,
+        "games": 4484,
+        "level": 7.72
       },
-      "statsSource": null,
+      "statsSource": "datatft",
       "units": [
         {
           "name": "Braum",
@@ -1429,7 +1421,7 @@
       "gaps": [
         "augments"
       ],
-      "score": 0.294,
+      "score": 0.329,
       "rescued": null,
       "overlay": null,
       "reason": "thiếu: augments"
@@ -1441,15 +1433,15 @@
       "situational": false,
       "style": "Reroll",
       "difficulty": 1,
-      "trend": "up",
+      "trend": null,
       "playstyle": "Reroll · Bard carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 4.55,
-        "games": 21538,
-        "level": 7
+        "avg": null,
+        "games": 0,
+        "level": null
       },
-      "statsSource": "MetaTFT",
+      "statsSource": null,
       "units": [
         {
           "name": "Jax",
@@ -1592,11 +1584,7 @@
       "gaps": [],
       "score": 0.325,
       "rescued": null,
-      "overlay": {
-        "slug": "bard-swiftstriker",
-        "jaccard": 1,
-        "tier": "B"
-      },
+      "overlay": null,
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
     },
     {
@@ -1606,15 +1594,15 @@
       "situational": true,
       "style": "Reroll",
       "difficulty": 2,
-      "trend": "up",
+      "trend": null,
       "playstyle": "Reroll · Galio carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 5.6,
-        "games": 12935,
-        "level": 7
+        "avg": null,
+        "games": 0,
+        "level": null
       },
-      "statsSource": "MetaTFT",
+      "statsSource": null,
       "units": [
         {
           "name": "Ziggs",
@@ -1763,11 +1751,7 @@
       "gaps": [],
       "score": 0.263,
       "rescued": null,
-      "overlay": {
-        "slug": "galio-jazz",
-        "jaccard": 1,
-        "tier": "X"
-      },
+      "overlay": null,
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
     }
   ]
