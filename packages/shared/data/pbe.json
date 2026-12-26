@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-22T07:53:11.965Z",
+  "generatedAt": "2026-12-25T07:59:26.662Z",
   "patch": "19.3",
   "set": 19,
   "isPbe": true,
   "source": {
     "provider": "tftips-catalog",
-    "fetchedAt": "2026-12-22T07:51:51.788Z"
+    "fetchedAt": "2026-12-25T07:58:22.250Z"
   },
   "baseline": {
     "patch": "19.2",
     "provider": "tftips-catalog",
-    "fetchedAt": "2026-12-22T07:51:57.153Z"
+    "fetchedAt": "2026-12-25T07:58:26.896Z"
   },
   "coverage": {
     "champs": {
@@ -84,7 +84,7 @@
       "to": "190/285/450",
       "direction": "nerf",
       "note": {
-        "en": "Bash the current target, dealing 190/285/450 magic damage and healing for 20% of damage dealt. Gain 15% Attack Speed for the rest of combat. ; EDM Upgrade: Fire beams at the 2 nearest enemies that deal 42/63/100 42/63/100 magic damage, reduced by 40% for each enemy they pass through."
+        "en": "Bash the current target, dealing 190/285/450 magic damage and healing for 20% of damage dealt. Gain 15% Attack Speed for the rest of combat. ; EDM Upgrade: Fire beams at the 2 nearest enemies that deal 42/63/100 magic damage, reduced by 40% for each enemy they pass through."
       }
     },
     {
