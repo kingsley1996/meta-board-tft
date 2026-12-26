@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T08:01:44.823Z",
+  "generatedAt": "2026-12-26T07:45:19.870Z",
   "set": 19,
   "patch": "19.2",
   "sources": [
@@ -605,8 +605,8 @@
       "playstyle": "Fast 8 · Xayah carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 4.5294,
-        "games": 17491,
+        "avg": 4.5224,
+        "games": 19900,
         "level": 8.81
       },
       "statsSource": "datatft",
@@ -779,7 +779,7 @@
       ],
       "slug": "jazz-xayah-flex",
       "gaps": [],
-      "score": 0.233,
+      "score": 0.229,
       "rescued": null,
       "overlay": null,
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
@@ -1292,9 +1292,9 @@
       "playstyle": "Reroll · Draven carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 4.0191,
-        "games": 6927,
-        "level": 7.72
+        "avg": 4.0087,
+        "games": 7821,
+        "level": 7.73
       },
       "statsSource": "datatft",
       "units": [
@@ -1421,7 +1421,7 @@
       "gaps": [
         "augments"
       ],
-      "score": 0.341,
+      "score": 0.345,
       "rescued": null,
       "overlay": null,
       "reason": "thiếu: augments"
@@ -1437,8 +1437,8 @@
       "playstyle": "Reroll · Bard carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 4.368,
-        "games": 6353,
+        "avg": 4.4133,
+        "games": 6876,
         "level": 7.6
       },
       "statsSource": "datatft",
@@ -1582,7 +1582,7 @@
       ],
       "slug": "amumu-bard-reroll",
       "gaps": [],
-      "score": 0.323,
+      "score": 0.312,
       "rescued": null,
       "overlay": null,
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
