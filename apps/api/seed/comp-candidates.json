@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T08:01:44.823Z",
+  "generatedAt": "2026-12-27T07:43:57.172Z",
   "set": 19,
   "patch": "19.2",
   "sources": [
@@ -605,8 +605,8 @@
       "playstyle": "Fast 8 · Xayah carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 4.5294,
-        "games": 17491,
+        "avg": 4.5181,
+        "games": 21234,
         "level": 8.81
       },
       "statsSource": "datatft",
@@ -779,7 +779,7 @@
       ],
       "slug": "jazz-xayah-flex",
       "gaps": [],
-      "score": 0.233,
+      "score": 0.227,
       "rescued": null,
       "overlay": null,
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
@@ -1292,9 +1292,9 @@
       "playstyle": "Reroll · Draven carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 4.0191,
-        "games": 6927,
-        "level": 7.72
+        "avg": 4.0022,
+        "games": 8231,
+        "level": 7.73
       },
       "statsSource": "datatft",
       "units": [
@@ -1421,7 +1421,7 @@
       "gaps": [
         "augments"
       ],
-      "score": 0.341,
+      "score": 0.346,
       "rescued": null,
       "overlay": null,
       "reason": "thiếu: augments"
@@ -1437,9 +1437,9 @@
       "playstyle": "Reroll · Bard carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 4.368,
-        "games": 6353,
-        "level": 7.6
+        "avg": 4.4497,
+        "games": 6678,
+        "level": 7.59
       },
       "statsSource": "datatft",
       "units": [
@@ -1582,7 +1582,7 @@
       ],
       "slug": "amumu-bard-reroll",
       "gaps": [],
-      "score": 0.323,
+      "score": 0.305,
       "rescued": null,
       "overlay": null,
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
@@ -1605,52 +1605,24 @@
       "statsSource": null,
       "units": [
         {
-          "name": "Ziggs",
-          "row": 3,
-          "col": 4,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Ezreal",
-          "row": 3,
-          "col": 2,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Tristana",
-          "row": 3,
-          "col": 3,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Lucian",
+          "name": "Bard",
           "row": 3,
           "col": 0,
           "items": [
+            "Jeweled Gauntlet",
             "Spear of Shojin",
-            "Last Whisper",
-            "Infinity Edge"
+            "Void Staff"
           ],
           "stars": 3
         },
         {
-          "name": "Swain",
-          "row": 1,
-          "col": 2,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Bard",
+          "name": "Lucian",
           "row": 3,
           "col": 1,
           "items": [
-            "Jeweled Gauntlet",
             "Spear of Shojin",
-            "Morellonomicon"
+            "Last Whisper",
+            "Infinity Edge"
           ],
           "stars": 3
         },
@@ -1664,6 +1636,36 @@
             "Warmog's Armor"
           ],
           "stars": 3
+        },
+        {
+          "name": "Swain",
+          "row": 1,
+          "col": 3,
+          "items": [
+            "Sunfire Cape"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Ziggs",
+          "row": 3,
+          "col": 6,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Tristana",
+          "row": 3,
+          "col": 5,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Ezreal",
+          "row": 3,
+          "col": 3,
+          "items": [],
+          "stars": null
         }
       ],
       "early": [
