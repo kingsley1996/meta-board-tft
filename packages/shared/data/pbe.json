@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-25T07:59:26.662Z",
+  "generatedAt": "2026-12-28T08:43:48.901Z",
   "patch": "19.3",
   "set": 19,
   "isPbe": true,
   "source": {
     "provider": "tftips-catalog",
-    "fetchedAt": "2026-12-25T07:58:22.250Z"
+    "fetchedAt": "2026-12-28T08:42:35.872Z"
   },
   "baseline": {
     "patch": "19.2",
     "provider": "tftips-catalog",
-    "fetchedAt": "2026-12-25T07:58:26.896Z"
+    "fetchedAt": "2026-12-28T08:42:39.942Z"
   },
   "coverage": {
     "champs": {
@@ -184,30 +184,6 @@
       }
     },
     {
-      "ref": "TFT19_Augment_Blind_Box_II",
-      "slug": "tft19-augment-blind-box-ii",
-      "kind": "augment",
-      "table": "augments",
-      "name": {
-        "en": "Blind Box II",
-        "vi": "Túi Mù II"
-      },
-      "icon": "/tft/set19/augments/da-blindboxii.webp",
-      "cost": null,
-      "day": null,
-      "dayDate": null,
-      "heading": "AUGMENTS",
-      "field": {
-        "en": "gold"
-      },
-      "from": "12",
-      "to": "8",
-      "direction": "nerf",
-      "note": {
-        "en": "Gain a random Prismatic Augment, but lose 8 gold."
-      }
-    },
-    {
       "ref": "TFT19_Augment_Blind_Box",
       "slug": "tft19-augment-blind-box",
       "kind": "augment",
@@ -229,6 +205,30 @@
       "direction": "nerf",
       "note": {
         "en": "Gain a random Gold Augment, but lose 8 gold."
+      }
+    },
+    {
+      "ref": "TFT19_Augment_Blind_Box_II",
+      "slug": "tft19-augment-blind-box-ii",
+      "kind": "augment",
+      "table": "augments",
+      "name": {
+        "en": "Blind Box II",
+        "vi": "Túi Mù II"
+      },
+      "icon": "/tft/set19/augments/da-blindboxii.webp",
+      "cost": null,
+      "day": null,
+      "dayDate": null,
+      "heading": "AUGMENTS",
+      "field": {
+        "en": "gold"
+      },
+      "from": "12",
+      "to": "8",
+      "direction": "nerf",
+      "note": {
+        "en": "Gain a random Prismatic Augment, but lose 8 gold."
       }
     },
     {

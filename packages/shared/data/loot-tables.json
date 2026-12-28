@@ -3,8 +3,8 @@
     "provider": "tftips.app",
     "page": "https://tftips.app/en/tables",
     "set": "set19",
-    "generatedAt": "2026-12-25T07:59:26.465Z",
-    "fetchedAt": "2026-12-25T07:59:26.465Z"
+    "generatedAt": "2026-12-28T08:43:48.730Z",
+    "fetchedAt": "2026-12-28T08:43:48.730Z"
   },
   "categories": [
     {
@@ -13921,16 +13921,6 @@
             ],
             [
               {
-                "value": "Management Track",
-                "icon": "/tft/tables/aug/19_augment19_manager_managementtrack.avif"
-              },
-              {
-                "value": "Management Track+, Stakeholder Management",
-                "icon": null
-              }
-            ],
-            [
-              {
                 "value": "Band of Thieves II",
                 "icon": "/tft/tables/aug/19_bandofthievesii.avif"
               },
@@ -13947,6 +13937,16 @@
               {
                 "value": "Band of Thieves, Band of Thieves II++",
                 "icon": null
+              }
+            ],
+            [
+              {
+                "value": "Beach Pop Crown",
+                "icon": "/tft/tables/aug/19_oceansongcrown.avif"
+              },
+              {
+                "value": "Beach Pop Circlet",
+                "icon": "/tft/tables/aug/19_oceansongcirclet.avif"
               }
             ],
             [
@@ -13981,6 +13981,16 @@
             ],
             [
               {
+                "value": "Classical Crown",
+                "icon": "/tft/tables/aug/19_virtuososcrown.avif"
+              },
+              {
+                "value": "Classical Circlet",
+                "icon": "/tft/tables/aug/19_virtuososcirclet.avif"
+              }
+            ],
+            [
+              {
                 "value": "Cloning",
                 "icon": "/tft/tables/aug/19_cloning.avif"
               },
@@ -14011,21 +14021,11 @@
             ],
             [
               {
-                "value": "Rock Crown",
-                "icon": "/tft/tables/aug/19_demonvisioncrown.avif"
-              },
-              {
-                "value": "Rock Circlet",
-                "icon": "/tft/tables/aug/19_demonvisioncirclet.avif"
-              }
-            ],
-            [
-              {
                 "value": "Flexible",
                 "icon": "/tft/tables/aug/19_flexible.avif"
               },
               {
-                "value": "Pandora's Items, Pandora's Items III, Pandora's Items II+, Pandora's Items II++, Salvage Bin+, The Trait Tree+, U.R.F",
+                "value": "Pandora's Items, Pandora's Items II+, Pandora's Items II++, Salvage Bin+, U.R.F, Pandora's Items III, The Trait Tree+",
                 "icon": null
               }
             ],
@@ -14035,7 +14035,7 @@
                 "icon": "/tft/tables/aug/19_forgedinstrength.avif"
               },
               {
-                "value": "Nesting Anvils, Nesting Anvils+, Portable Forge, Sweet Treats",
+                "value": "Portable Forge, Nesting Anvils, Nesting Anvils+, Sweet Treats",
                 "icon": null
               }
             ],
@@ -14175,18 +14175,18 @@
                 "icon": "/tft/tables/aug/19_luckygloves.avif"
               },
               {
-                "value": "Lucky Gloves+, Makeshift Armor, Makeshift Armor II",
+                "value": "Makeshift Armor, Makeshift Armor II, Lucky Gloves+",
                 "icon": null
               }
             ],
             [
               {
-                "value": "Slayer Crown",
-                "icon": "/tft/tables/aug/19_moshercrown.avif"
+                "value": "Management Track",
+                "icon": "/tft/tables/aug/19_augment19_manager_managementtrack.avif"
               },
               {
-                "value": "Slayer Circlet",
-                "icon": "/tft/tables/aug/19_moshercirclet.avif"
+                "value": "Stakeholder Management, Management Track+",
+                "icon": null
               }
             ],
             [
@@ -14195,18 +14195,8 @@
                 "icon": "/tft/tables/aug/19_nestinganvils.avif"
               },
               {
-                "value": "Nesting Anvils+, Portable Forge, Sweet Treats",
+                "value": "Portable Forge, Nesting Anvils+, Sweet Treats",
                 "icon": null
-              }
-            ],
-            [
-              {
-                "value": "Beach Pop Crown",
-                "icon": "/tft/tables/aug/19_oceansongcrown.avif"
-              },
-              {
-                "value": "Beach Pop Circlet",
-                "icon": "/tft/tables/aug/19_oceansongcirclet.avif"
               }
             ],
             [
@@ -14217,16 +14207,6 @@
               {
                 "value": "Max Build",
                 "icon": "/tft/tables/aug/19_maxbuild.avif"
-              }
-            ],
-            [
-              {
-                "value": "Supercombobulator",
-                "icon": "/tft/tables/aug/19_pandorasbox.avif"
-              },
-              {
-                "value": "Blind Box++, Silver Destiny++",
-                "icon": null
               }
             ],
             [
@@ -14265,7 +14245,7 @@
                 "icon": "/tft/tables/aug/19_prismaticdestiny.avif"
               },
               {
-                "value": "Blind Box II+, Blind Box+, Blind Box++, Gold Destiny+, Supercombobulator, Prismatic Destiny+, Silver Destiny+, Silver Destiny++",
+                "value": "Blind Box+, Blind Box++, Silver Destiny+, Silver Destiny++, Blind Box II+, Gold Destiny+, Prismatic Destiny+, Supercombobulator",
                 "icon": null
               }
             ],
@@ -14291,6 +14271,16 @@
             ],
             [
               {
+                "value": "Rock Crown",
+                "icon": "/tft/tables/aug/19_demonvisioncrown.avif"
+              },
+              {
+                "value": "Rock Circlet",
+                "icon": "/tft/tables/aug/19_demonvisioncirclet.avif"
+              }
+            ],
+            [
+              {
                 "value": "Shopping Spree",
                 "icon": "/tft/tables/aug/19_shoppingspree.avif"
               },
@@ -14301,11 +14291,31 @@
             ],
             [
               {
+                "value": "Slayer Crown",
+                "icon": "/tft/tables/aug/19_moshercrown.avif"
+              },
+              {
+                "value": "Slayer Circlet",
+                "icon": "/tft/tables/aug/19_moshercirclet.avif"
+              }
+            ],
+            [
+              {
+                "value": "Supercombobulator",
+                "icon": "/tft/tables/aug/19_pandorasbox.avif"
+              },
+              {
+                "value": "Blind Box++, Silver Destiny++",
+                "icon": null
+              }
+            ],
+            [
+              {
                 "value": "Sweet Treats",
                 "icon": "/tft/tables/aug/19_sweettreats.avif"
               },
               {
-                "value": "Nesting Anvils+, Portable Forge",
+                "value": "Portable Forge, Nesting Anvils+",
                 "icon": null
               }
             ],
@@ -14355,7 +14365,7 @@
                 "icon": "/tft/tables/aug/19_traitladder.avif"
               },
               {
-                "value": "Cursed Crown, Spreading Roots+, The Trait Tree+, Verticality, Verticality II, Verticality III",
+                "value": "Verticality, Spreading Roots+, Verticality II, Cursed Crown, The Trait Tree+, Verticality III",
                 "icon": null
               }
             ],
@@ -14367,16 +14377,6 @@
               {
                 "value": "True Damage Circlet",
                 "icon": "/tft/tables/aug/19_truedamagecirclet.avif"
-              }
-            ],
-            [
-              {
-                "value": "Classical Crown",
-                "icon": "/tft/tables/aug/19_virtuososcrown.avif"
-              },
-              {
-                "value": "Classical Circlet",
-                "icon": "/tft/tables/aug/19_virtuososcirclet.avif"
               }
             ],
             [
@@ -14405,7 +14405,7 @@
                 "icon": "/tft/tables/aug/19_bonusgift.avif"
               },
               {
-                "value": "Construct a Companion, Forge A Friend, Missed Connections",
+                "value": "Forge A Friend, Missed Connections, Construct a Companion",
                 "icon": null
               }
             ],
@@ -14515,7 +14515,7 @@
                 "icon": "/tft/tables/aug/19_golddestiny.avif"
               },
               {
-                "value": "Blind Box II+, Blind Box+, Blind Box++, Gold Destiny+, Supercombobulator, Prismatic Destiny+, Silver Destiny+, Silver Destiny++",
+                "value": "Blind Box+, Blind Box++, Silver Destiny+, Silver Destiny++, Blind Box II+, Gold Destiny+, Prismatic Destiny+, Supercombobulator",
                 "icon": null
               }
             ],
@@ -14585,7 +14585,7 @@
                 "icon": "/tft/tables/aug/19_noscoutnopivot.avif"
               },
               {
-                "value": "Dummify, Supercombobulator, Recombobulator",
+                "value": "Dummify, Recombobulator, Supercombobulator",
                 "icon": null
               }
             ],
@@ -14595,7 +14595,7 @@
                 "icon": "/tft/tables/aug/19_pandorasitemsiiminus.avif"
               },
               {
-                "value": "Pandora's Items, Pandora's Items III, Pandora's Items II+, Pandora's Items II++, Slammin'+",
+                "value": "Pandora's Items, Pandora's Items II+, Pandora's Items II++, Slammin'+, Pandora's Items III",
                 "icon": null
               }
             ],
@@ -14655,7 +14655,7 @@
                 "icon": "/tft/tables/aug/19_slammin.avif"
               },
               {
-                "value": "Pandora's Items, Pandora's Items III, Pandora's Items II+, Pandora's Items II++",
+                "value": "Pandora's Items, Pandora's Items II+, Pandora's Items II++, Pandora's Items III",
                 "icon": null
               }
             ],
@@ -14675,7 +14675,7 @@
                 "icon": "/tft/tables/aug/19_soloplate.avif"
               },
               {
-                "value": "Spirit Of Redemption, Twin Guardians",
+                "value": "Twin Guardians, Spirit Of Redemption",
                 "icon": null
               }
             ],
@@ -14715,7 +14715,7 @@
                 "icon": "/tft/tables/aug/19_tradesector.avif"
               },
               {
-                "value": "Commerce Core, Trade Sector+",
+                "value": "Trade Sector+, Commerce Core",
                 "icon": null
               }
             ],
@@ -14825,7 +14825,7 @@
                 "icon": "/tft/tables/aug/19_latentforge.avif"
               },
               {
-                "value": "Nesting Anvils, Nesting Anvils+, Portable Forge, Sweet Treats",
+                "value": "Portable Forge, Nesting Anvils, Nesting Anvils+, Sweet Treats",
                 "icon": null
               }
             ],
@@ -14835,7 +14835,7 @@
                 "icon": "/tft/tables/aug/19_pandorasitemsi.avif"
               },
               {
-                "value": "Pandora's Items III, Pandora's Items II+, Pandora's Items II++, Slammin'+",
+                "value": "Pandora's Items II+, Pandora's Items II++, Slammin'+, Pandora's Items III",
                 "icon": null
               }
             ],
@@ -14845,7 +14845,7 @@
                 "icon": "/tft/tables/aug/19_silverdestiny.avif"
               },
               {
-                "value": "Blind Box II+, Blind Box+, Blind Box++, Gold Destiny+, Supercombobulator, Prismatic Destiny+, Silver Destiny+, Silver Destiny++",
+                "value": "Blind Box+, Blind Box++, Silver Destiny+, Silver Destiny++, Blind Box II+, Gold Destiny+, Prismatic Destiny+, Supercombobulator",
                 "icon": null
               }
             ],
