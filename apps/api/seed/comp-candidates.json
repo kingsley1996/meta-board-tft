@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T08:01:44.823Z",
+  "generatedAt": "2026-12-29T08:49:30.898Z",
   "set": 19,
   "patch": "19.2",
   "sources": [
@@ -143,7 +143,9 @@
       "augments": [
         "Epic Rolldown",
         "Bodyguard Training",
-        "Staffsmith",
+        "Beach Pop Circlet",
+        "Beach Pop Crown",
+        "Staffsmith II",
         "One, Two, Five!",
         "Gilded Steel",
         "Baron's Lair"
@@ -332,7 +334,7 @@
         "Slammin'",
         "Patient Study",
         "Advanced Loan",
-        "Swordsmith",
+        "Swordsmith II",
         "Sword Overflow",
         "Epic Rolldown",
         "Renegade Crown"
@@ -525,6 +527,8 @@
       "augments": [
         "Advanced Loan",
         "Slammin'",
+        "Cheat Code II",
+        "Cheat Code III",
         "Cheat Code",
         "Level Up!",
         "Pyramid Scheme"
@@ -605,8 +609,8 @@
       "playstyle": "Fast 8 · Xayah carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 4.5294,
-        "games": 17491,
+        "avg": 4.5489,
+        "games": 24228,
         "level": 8.81
       },
       "statsSource": "datatft",
@@ -702,7 +706,7 @@
         "Striker's Flail"
       ],
       "augments": [
-        "All That Shimmers",
+        "All That Shimmers+",
         "Bodyguard Training",
         "Epic Rolldown",
         "Augmented Power",
@@ -779,7 +783,7 @@
       ],
       "slug": "jazz-xayah-flex",
       "gaps": [],
-      "score": 0.233,
+      "score": 0.223,
       "rescued": null,
       "overlay": null,
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
@@ -890,8 +894,8 @@
       ],
       "augments": [
         "Flowing Tears",
+        "Staffsmith II",
         "Duo Queue",
-        "Staffsmith",
         "Seraphim's Staff",
         "Wand Overflow",
         "Hold the Line",
@@ -1193,10 +1197,11 @@
       "augments": [
         "Early Learnings",
         "NO SCOUT NO PIVOT",
-        "Swordsmith",
+        "Swordsmith II",
         "Infinity Protection",
         "Portable Forge",
-        "Missed Connections"
+        "Missed Connections",
+        "Big Solo"
       ],
       "augmentTypes": [
         "ITEMS",
@@ -1292,9 +1297,9 @@
       "playstyle": "Reroll · Draven carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 4.0191,
-        "games": 6927,
-        "level": 7.72
+        "avg": 3.9751,
+        "games": 9269,
+        "level": 7.74
       },
       "statsSource": "datatft",
       "units": [
@@ -1421,7 +1426,7 @@
       "gaps": [
         "augments"
       ],
-      "score": 0.341,
+      "score": 0.35,
       "rescued": null,
       "overlay": null,
       "reason": "thiếu: augments"
@@ -1433,13 +1438,13 @@
       "situational": false,
       "style": "Reroll",
       "difficulty": 1,
-      "trend": null,
+      "trend": "down",
       "playstyle": "Reroll · Bard carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 4.368,
-        "games": 6353,
-        "level": 7.6
+        "avg": 4.4653,
+        "games": 6637,
+        "level": 7.59
       },
       "statsSource": "datatft",
       "units": [
@@ -1518,6 +1523,7 @@
       ],
       "augments": [
         "Legion Of Threes",
+        "Dig on This",
         "Jazz Circlet",
         "Solo Plate",
         "Fighter Apprentice",
@@ -1582,9 +1588,13 @@
       ],
       "slug": "amumu-bard-reroll",
       "gaps": [],
-      "score": 0.323,
+      "score": 0.301,
       "rescued": null,
-      "overlay": null,
+      "overlay": {
+        "slug": "bard-swiftstriker",
+        "jaccard": 1,
+        "tier": "C"
+      },
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
     },
     {
@@ -1594,63 +1604,35 @@
       "situational": true,
       "style": "Reroll",
       "difficulty": 2,
-      "trend": null,
+      "trend": "down",
       "playstyle": "Reroll · Galio carry",
       "playstyleVi": null,
       "stats": {
-        "avg": null,
-        "games": 0,
-        "level": null
+        "avg": 5.01,
+        "games": 4507,
+        "level": 7
       },
-      "statsSource": null,
+      "statsSource": "MetaTFT",
       "units": [
         {
-          "name": "Ziggs",
-          "row": 3,
-          "col": 4,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Ezreal",
-          "row": 3,
-          "col": 2,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Tristana",
-          "row": 3,
-          "col": 3,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Lucian",
+          "name": "Bard",
           "row": 3,
           "col": 0,
           "items": [
+            "Jeweled Gauntlet",
             "Spear of Shojin",
-            "Last Whisper",
-            "Infinity Edge"
+            "Void Staff"
           ],
           "stars": 3
         },
         {
-          "name": "Swain",
-          "row": 1,
-          "col": 2,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Bard",
+          "name": "Lucian",
           "row": 3,
           "col": 1,
           "items": [
-            "Jeweled Gauntlet",
             "Spear of Shojin",
-            "Morellonomicon"
+            "Last Whisper",
+            "Infinity Edge"
           ],
           "stars": 3
         },
@@ -1664,6 +1646,36 @@
             "Warmog's Armor"
           ],
           "stars": 3
+        },
+        {
+          "name": "Swain",
+          "row": 1,
+          "col": 3,
+          "items": [
+            "Sunfire Cape"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Ziggs",
+          "row": 3,
+          "col": 6,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Tristana",
+          "row": 3,
+          "col": 5,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Ezreal",
+          "row": 3,
+          "col": 3,
+          "items": [],
+          "stars": null
         }
       ],
       "early": [
@@ -1679,10 +1691,11 @@
         "Warmog's Armor"
       ],
       "augments": [
+        "Dig on This",
         "Heroic Grab Bag",
         "Jazz Circlet",
-        "Swordsmith",
-        "Staffsmith",
+        "Swordsmith II",
+        "Staffsmith II",
         "Small Grab Bag",
         "Radiant Relics",
         "Commerce Core"
@@ -1751,7 +1764,11 @@
       "gaps": [],
       "score": 0.263,
       "rescued": null,
-      "overlay": null,
+      "overlay": {
+        "slug": "galio-jazz",
+        "jaccard": 1,
+        "tier": "X"
+      },
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
     }
   ]

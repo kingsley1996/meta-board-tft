@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-25T07:59:26.662Z",
+  "generatedAt": "2026-12-29T08:47:13.126Z",
   "patch": "19.3",
   "set": 19,
   "isPbe": true,
   "source": {
     "provider": "tftips-catalog",
-    "fetchedAt": "2026-12-25T07:58:22.250Z"
+    "fetchedAt": "2026-12-29T08:45:30.631Z"
   },
   "baseline": {
     "patch": "19.2",
     "provider": "tftips-catalog",
-    "fetchedAt": "2026-12-25T07:58:26.896Z"
+    "fetchedAt": "2026-12-29T08:45:36.360Z"
   },
   "coverage": {
     "champs": {
@@ -32,23 +32,23 @@
   },
   "stats": {
     "rows": 42,
-    "added": 0,
+    "added": 1,
     "removed": 0,
     "editorial": 11,
-    "unmatched": 1,
+    "unmatched": 2,
     "skipped": 0
   },
   "rows": [
     {
-      "ref": "DA_19_Annie",
-      "slug": "da-19-annie",
+      "ref": "DA_Annie19",
+      "slug": "da-annie19",
       "kind": "champion",
       "table": "champions",
       "name": {
         "en": "Annie",
         "vi": "Annie"
       },
-      "icon": "/tft/set19/champions/da-annie19.webp",
+      "icon": "/tft/champions/da-annie19.png",
       "cost": 2,
       "day": null,
       "dayDate": null,
@@ -64,15 +64,15 @@
       }
     },
     {
-      "ref": "DA_19_Jax",
-      "slug": "da-19-jax",
+      "ref": "DA_Jax19",
+      "slug": "da-jax19",
       "kind": "champion",
       "table": "champions",
       "name": {
         "en": "Jax",
         "vi": "Jax"
       },
-      "icon": "/tft/set19/champions/da-jax19.webp",
+      "icon": "/tft/champions/da-jax19.png",
       "cost": 2,
       "day": null,
       "dayDate": null,
@@ -160,8 +160,8 @@
       }
     },
     {
-      "ref": "TFT19_Augment_Blind_Box",
-      "slug": "tft19-augment-blind-box",
+      "ref": "DA_VIPAccess",
+      "slug": "da-vipaccess",
       "kind": "augment",
       "table": "augments",
       "name": {
@@ -184,32 +184,8 @@
       }
     },
     {
-      "ref": "TFT19_Augment_Blind_Box_II",
-      "slug": "tft19-augment-blind-box-ii",
-      "kind": "augment",
-      "table": "augments",
-      "name": {
-        "en": "Blind Box II",
-        "vi": "Túi Mù II"
-      },
-      "icon": "/tft/set19/augments/da-blindboxii.webp",
-      "cost": null,
-      "day": null,
-      "dayDate": null,
-      "heading": "AUGMENTS",
-      "field": {
-        "en": "gold"
-      },
-      "from": "12",
-      "to": "8",
-      "direction": "nerf",
-      "note": {
-        "en": "Gain a random Prismatic Augment, but lose 8 gold."
-      }
-    },
-    {
-      "ref": "TFT19_Augment_Blind_Box",
-      "slug": "tft19-augment-blind-box",
+      "ref": "DA_VIPAccess",
+      "slug": "da-vipaccess",
       "kind": "augment",
       "table": "augments",
       "name": {
@@ -232,15 +208,39 @@
       }
     },
     {
-      "ref": "DA_BonusGift",
-      "slug": "da-bonusgift",
+      "ref": "DA_VIPAccessII",
+      "slug": "da-vipaccessii",
       "kind": "augment",
       "table": "augments",
       "name": {
-        "en": "Bonus Gifts",
-        "vi": "Quà Tặng Thêm"
+        "en": "Blind Box II",
+        "vi": "Túi Mù II"
       },
-      "icon": "/tft/set19/augments/da-bonusgift.webp",
+      "icon": "/tft/set19/augments/da-blindboxii.webp",
+      "cost": null,
+      "day": null,
+      "dayDate": null,
+      "heading": "AUGMENTS",
+      "field": {
+        "en": "gold"
+      },
+      "from": "12",
+      "to": "8",
+      "direction": "nerf",
+      "note": {
+        "en": "Gain a random Prismatic Augment, but lose 8 gold."
+      }
+    },
+    {
+      "ref": "DA_BonusGiftPlus",
+      "slug": "da-bonusgiftplus",
+      "kind": "augment",
+      "table": "augments",
+      "name": {
+        "en": "Bonus Gifts+",
+        "vi": "Quà Tặng Thêm+"
+      },
+      "icon": "/tft/set19/augments/da-bonusgiftplus.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -400,8 +400,8 @@
       }
     },
     {
-      "ref": "TFT19_Augment_Crit_Rune",
-      "slug": "tft19-augment-crit-rune",
+      "ref": "DA_CritQuintessence",
+      "slug": "da-critquintessence",
       "kind": "augment",
       "table": "augments",
       "name": {
@@ -640,8 +640,8 @@
       }
     },
     {
-      "ref": "TFT19_Augment_Management_Track",
-      "slug": "tft19-augment-management-track",
+      "ref": "DA_Augment19_Manager_ManagementTrack",
+      "slug": "da-augment19-manager-managementtrack",
       "kind": "augment",
       "table": "augments",
       "name": {
@@ -712,15 +712,15 @@
       }
     },
     {
-      "ref": "DA_PandorasItemsIIMinus",
-      "slug": "da-pandorasitemsiiminus",
+      "ref": "DA_PandorasItemsIIPlus",
+      "slug": "da-pandorasitemsiiplus",
       "kind": "augment",
       "table": "augments",
       "name": {
-        "en": "Pandora's Items II",
-        "vi": "Trang Bị Pandora II"
+        "en": "Pandora's Items II+",
+        "vi": "Trang Bị Pandora II+"
       },
-      "icon": "/tft/set19/augments/da-pandorasitemsiiminus.webp",
+      "icon": "/tft/set19/augments/da-pandorasitemsiiplus.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -736,15 +736,15 @@
       }
     },
     {
-      "ref": "DA_PandorasItemsIIMinus",
-      "slug": "da-pandorasitemsiiminus",
+      "ref": "DA_PandorasItemsIIPlus",
+      "slug": "da-pandorasitemsiiplus",
       "kind": "augment",
       "table": "augments",
       "name": {
-        "en": "Pandora's Items II",
-        "vi": "Trang Bị Pandora II"
+        "en": "Pandora's Items II+",
+        "vi": "Trang Bị Pandora II+"
       },
-      "icon": "/tft/set19/augments/da-pandorasitemsiiminus.webp",
+      "icon": "/tft/set19/augments/da-pandorasitemsiiplus.webp",
       "cost": null,
       "day": null,
       "dayDate": null,
@@ -1053,7 +1053,22 @@
     "adjust": 16,
     "buff": 1
   },
-  "added": [],
+  "added": [
+    {
+      "ref": "DA_KDA19_StarPower",
+      "slug": "da-kda19-starpower",
+      "kind": "augment",
+      "table": "augments",
+      "name": {
+        "en": "Star Power",
+        "vi": "Sức Mạnh Siêu Sao"
+      },
+      "icon": "/tft/set19/augments/da-kda19-starpower.webp",
+      "cost": null,
+      "change": "added",
+      "heading": "AUGMENTS"
+    }
+  ],
   "removed": [],
   "editorial": [
     {
@@ -1147,10 +1162,14 @@
   ],
   "unmatched": [
     {
-      "name": "Star Power",
-      "kind": "augment",
-      "heading": "AUGMENTS",
-      "presence": true
+      "name": "Akali (K/DA)",
+      "kind": "champion",
+      "heading": "CHAMPIONS"
+    },
+    {
+      "name": "Akali (True Damage)",
+      "kind": "champion",
+      "heading": "CHAMPIONS"
     }
   ],
   "skipped": []
