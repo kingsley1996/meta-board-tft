@@ -2690,7 +2690,7 @@ export class CombatEngine {
     });
     if (healthDamage > 0) {
       const targetBehavior = championBehaviorFor(target.championId);
-      targetBehavior?.onDamageTaken?.(target, source, healthDamage, tag === "spell" || abilityDamage);
+      targetBehavior?.onDamageTaken?.(target, source, healthDamage, tag === "spell" || abilityDamage, this.time);
       const allyHealRate = source.items.reduce(
         (max, itemId) => Math.max(max, this.dataset.items[itemId]?.healLowestAllyPercentDamage ?? 0),
         0,

@@ -2,6 +2,7 @@ import { apheliosBehavior } from "./aphelios.ts";
 import { asheBehavior } from "./ashe.ts";
 import { ekkoBehavior } from "./ekko.ts";
 import { gnarBehavior } from "./gnar.ts";
+import { alistarBehavior } from "./alistar.ts";
 import { briarBehavior } from "./briar.ts";
 import { camilleBehavior } from "./camille.ts";
 import { karthusBehavior } from "./karthus.ts";
@@ -19,6 +20,7 @@ import { evelynnBehavior } from "./evelynn.ts";
 import { luluBehavior } from "./lulu.ts";
 import { mordekaiserBehavior } from "./mordekaiser.ts";
 import { olafBehavior } from "./olaf.ts";
+import { settBehavior } from "./sett.ts";
 import { sonaBehavior } from "./sona.ts";
 import { teemoBehavior } from "./teemo.ts";
 import { ziggsBehavior } from "./ziggs.ts";
@@ -33,10 +35,12 @@ import { yuumiBehavior } from "./yuumi.ts";
 import { sennaBehavior } from "./senna.ts";
 import { yoneBehavior } from "./yone.ts";
 import { yunaraBehavior } from "./yunara.ts";
+import { vayneBehavior } from "./vayne.ts";
 import type { ChampionBehavior } from "./types.ts";
 
 const championBehaviors: Readonly<Record<string, ChampionBehavior>> = {
   DA_Aphelios19: apheliosBehavior,
+  DA_Alistar19: alistarBehavior,
   DA_Briar19: briarBehavior,
   DA_Camille19: camilleBehavior,
   DA_DrMundo19: drMundoBehavior,
@@ -56,6 +60,7 @@ const championBehaviors: Readonly<Record<string, ChampionBehavior>> = {
   DA_Kaisa19: kaisaBehavior,
   DA_Yuumi19: yuumiBehavior,
   DA_Senna19: sennaBehavior,
+  DA_Sett19: settBehavior,
   DA_Jhin19: jhinBehavior,
   DA_Kennen19: kennenBehavior,
   DA_Kayle19: kayleBehavior,
@@ -71,6 +76,7 @@ const championBehaviors: Readonly<Record<string, ChampionBehavior>> = {
   DA_Ziggs19: ziggsBehavior,
   DA_Yone19: yoneBehavior,
   DA_Yunara19: yunaraBehavior,
+  DA_Vayne19: vayneBehavior,
 };
 
 export function championBehaviorFor(championId: string): ChampionBehavior | undefined {

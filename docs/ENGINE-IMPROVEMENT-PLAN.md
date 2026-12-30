@@ -194,6 +194,13 @@ Với mỗi trait: lấy số từ catalog/lookup, đưa vào overlay nếu look
 - **Mordekaiser**: Hand of Doom có 40% Durability (`DurabilityCalc1`), cast xong cộng +1 Attack Range (không cộng dồn khi recast).
 - Test engine **187 pass**.
 
+### Phase 3.4 — Champion behavior: Sett, Alistar, Vayne (commit tiếp theo)
+
+- **Sett**: passive `BonusMaxHealth` ×1.3 max Health lúc combat start.
+- **Alistar**: heal active scale theo missing Health tới +100% (`HealthCalc1` × (1 + missing)), chuyển khỏi dataset effect sang hook.
+- **Vayne**: passive tumble (50% Durability 2s, cooldown 4s) kích hoạt khi cast hoặc nhận damage; active đánh dấu 3 đòn kế tiếp thành `PhysicalDamageCalc1` + true damage `% max Health` (`PercentMaxHealthDamage`), thay cho damage tức thời cũ.
+- `onDamageTaken` nhận thêm timestamp; test engine **194 pass**.
+
 ### Phase 3 — Champion abilities (94/94)
 
 Quy trình từng tướng:

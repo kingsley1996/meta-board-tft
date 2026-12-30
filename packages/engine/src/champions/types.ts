@@ -116,7 +116,7 @@ export interface ChampionBehavior {
     now: number,
   ): void;
   onFirstTargetAcquired?(unit: UnitRuntime, target: UnitRuntime, applyStatus: ChampionStatusApplier): void;
-  onDamageTaken?(unit: UnitRuntime, source: UnitRuntime, damage: number, isAbility: boolean): void;
+  onDamageTaken?(unit: UnitRuntime, source: UnitRuntime, damage: number, isAbility: boolean, now?: number): void;
   onKill?(unit: UnitRuntime, victim: UnitRuntime): AbilityEffect[] | void;
   onUpdate?(unit: UnitRuntime, now: number, api?: ChampionUpdateApi): void;
 }

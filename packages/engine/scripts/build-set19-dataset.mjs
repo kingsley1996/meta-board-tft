@@ -1208,8 +1208,8 @@ const observedAbilityOverrides = {
   DA_Alistar19(unit) {
     return {
       status: "partial",
+      // The missing-Health scaled heal is emitted by the Alistar hook.
       effects: [
-        { kind: "heal", amount: starValues(unit, "TFTCalculationAttributes.HealthCalc1"), targets: "self", delay: 0.03333333333333333 },
         abilityDamage(unit, "MagicDamageCalc1", "magic", "adjacentEnemies", {
           radius: 3,
           center: "target",
@@ -1386,25 +1386,10 @@ const observedAbilityOverrides = {
       ],
     };
   },
-  DA_Vayne19(unit) {
-    const durability = 1 - (starValues(unit, "TFTCalculationAttributes.DurabilityCalc1")?.[0] ?? 0.5);
-    return {
-      status: "partial",
-      castStartEffects: [abilityStatus("Darkest Hour", curveValue(unit, "DurabilityDuration") ?? 2, "self", {
-        statusModifiers: { damageReduction: durability },
-      })],
-      effects: [
-        abilityDamage(unit, "PhysicalDamageCalc1", "physical", "current", { repeat: 3 }),
-        {
-          kind: "damage",
-          amount: { maxHealth: curveValue(unit, "PercentMaxHealthDamage") ?? 0.025 },
-          damageType: "true",
-          targets: "current",
-          repeat: 3,
-          effectTag: "Darkest Hour",
-        },
-      ],
-    };
+  DA_Vayne19() {
+    // Tumble durability and the next-3-attacks enhancement are emitted by the
+    // Vayne champion hook so the cooldown stays in sync.
+    return { status: "partial", effects: [] };
   },
   DA_Wukong19(unit) {
     return {

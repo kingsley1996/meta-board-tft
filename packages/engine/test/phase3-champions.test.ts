@@ -1,14 +1,17 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { alistarBehavior } from "../src/champions/alistar.ts";
 import { briarBehavior } from "../src/champions/briar.ts";
 import { camilleBehavior } from "../src/champions/camille.ts";
 import { jannaBehavior } from "../src/champions/janna.ts";
 import { karthusBehavior } from "../src/champions/karthus.ts";
 import { mordekaiserBehavior } from "../src/champions/mordekaiser.ts";
 import { nunuBehavior } from "../src/champions/nunu.ts";
+import { settBehavior } from "../src/champions/sett.ts";
 import { yasuoBehavior } from "../src/champions/yasuo.ts";
 import { threshBehavior } from "../src/champions/thresh.ts";
+import { vayneBehavior } from "../src/champions/vayne.ts";
 import { drMundoBehavior } from "../src/champions/dr-mundo.ts";
 import { gwenBehavior } from "../src/champions/gwen.ts";
 import { sennaBehavior } from "../src/champions/senna.ts";
@@ -208,4 +211,50 @@ test("Nunu gains passive Mana Regen and Mordekaiser gains Durability plus range 
   assert.equal(morde.stats.range, startRange + 1);
   const hand = dataset.champions.DA_Mordekaiser19!.ability.castStartEffects?.find((effect) => effect.statusName === "Hand of Doom");
   assert.deepEqual(hand?.statusModifiers, { damageReduction: 0.4 });
+});
+
+
+test("Sett gains 30% more max Health and Alistar heals more at low Health", () => {
+  const sett = championUnit("DA_Sett19", 2);
+  const before = sett.stats.hp;
+  settBehavior.onCombatStart!(sett);
+  assert.ok(Math.abs(sett.stats.hp - before * 1.3) < 1e-6);
+
+  const alistar = championUnit("DA_Alistar19", 2);
+  alistar.stats.hp = 1000;
+  alistar.hp = 1000;
+  const full = Number(alistarBehavior.abilityEffectsForCast!(alistar)[0]?.amount);
+  assert.equal(full, 320);
+  alistar.hp = 400;
+  const low = Number(alistarBehavior.abilityEffectsForCast!(alistar)[0]?.amount);
+  assert.ok(low > 320);
+  assert.ok(Math.abs(low - 320 * 1.6) < 1e-6);
+});
+
+test("Vayne tumbles with a cooldown on cast or damage and enhances the next 3 attacks", () => {
+  const unit = championUnit("DA_Vayne19", 2);
+  const statuses: Array<{ name: string; options: unknown }> = [];
+  (unit as unknown as { engineRef: Record<string, unknown> }).engineRef = {
+    time: 0,
+    applyStatus: (_target: unknown, name: string, _src: unknown, _duration: number, _value: number, _policy: string, _amount: unknown, options: unknown) =>
+      statuses.push({ name, options }),
+  };
+  vayneBehavior.onCastStart!(unit, undefined, (_target, name, _source, _duration, _value, options) =>
+    statuses.push({ name, options }));
+  assert.equal(statuses[0]?.name, "Darkest Hour");
+  const dr = (statuses[0]?.options as { statModifiers?: { damageReduction?: number } })?.statModifiers?.damageReduction ?? 0;
+  assert.ok(Math.abs(dr - 0.2222) < 1e-4);
+  vayneBehavior.onDamageTaken!(unit, unit, 10, false, 1);
+  assert.equal(statuses.length, 1, "4s cooldown should block a second tumble");
+  vayneBehavior.onDamageTaken!(unit, unit, 10, false, 4.5);
+  assert.equal(statuses.length, 2, "tumble should trigger again after cooldown");
+
+  vayneBehavior.onCastComplete!(unit, () => {});
+  for (let index = 0; index < 3; index += 1) {
+    const attack = vayneBehavior.modifyBasicAttack!(unit, { amount: 90, damageType: "physical" });
+    assert.equal(attack.amount, 265);
+    assert.equal(attack.effectTag, "Darkest Hour");
+  }
+  const normal = vayneBehavior.modifyBasicAttack!(unit, { amount: 90, damageType: "physical" });
+  assert.equal(normal.amount, 90);
 });
