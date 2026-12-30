@@ -2698,6 +2698,7 @@ export class CombatEngine {
       ...(abilityDamage ? { abilityDamage: true } : {}),
     });
     if (healthDamage > 0) {
+      championBehaviorFor(source.championId)?.postDamage?.(source, target, healthDamage, tag);
       const targetBehavior = championBehaviorFor(target.championId);
       targetBehavior?.onDamageTaken?.(target, source, healthDamage, tag === "spell" || abilityDamage, this.time);
       const allyHealRate = source.items.reduce(

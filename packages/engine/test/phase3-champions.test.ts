@@ -25,6 +25,7 @@ import { missFortuneBehavior } from "../src/champions/miss-fortune.ts";
 import { mordekaiserBehavior } from "../src/champions/mordekaiser.ts";
 import { nunuBehavior } from "../src/champions/nunu.ts";
 import { pykeBehavior } from "../src/champions/pyke.ts";
+import { qiyanaBehavior, qiyanaRingColor } from "../src/champions/qiyana.ts";
 import { samiraBehavior } from "../src/champions/samira.ts";
 import { settBehavior } from "../src/champions/sett.ts";
 import { sonaBehavior } from "../src/champions/sona.ts";
@@ -792,4 +793,33 @@ test("Syndra spikes current target and bounces to nearest other enemy after 0.4s
   assert.equal(effects[1]?.delay, 0.4);
   assert.deepEqual(dataset.champions.DA_Ezreal19!.ability.effects, []);
   assert.deepEqual(dataset.champions.DA_Syndra19!.ability.effects, []);
+});
+
+
+test("Qiyana ring cycles every 1.5s and grants Red/Green/Blue bonuses", () => {
+  const qiyana = championUnit("DA_Qiyana19", 2);
+  qiyana.championState = {};
+  qiyanaBehavior.onCombatStart!(qiyana);
+  assert.equal(qiyanaRingColor(qiyana), "Red");
+  assert.ok(Math.abs(qiyanaBehavior.damageAmp!(qiyana, qiyana) - 0.2) < 1e-9);
+
+  qiyanaBehavior.onUpdate!(qiyana, 1.5);
+  assert.equal(qiyanaRingColor(qiyana), "Green");
+  const heals: Array<{ amount: number; tag?: string }> = [];
+  (qiyana as unknown as { engineRef: { heal: (s: unknown, t: unknown, amount: number, tag: string) => void } }).engineRef = {
+    heal: (_s, _t, amount, tag) => heals.push({ amount, tag }),
+  };
+  qiyanaBehavior.postDamage!(qiyana, qiyana, 100, "spell");
+  assert.deepEqual(heals, [{ amount: 20, tag: "Qiyana" }]);
+
+  qiyanaBehavior.onUpdate!(qiyana, 3);
+  assert.equal(qiyanaRingColor(qiyana), "Blue");
+  qiyana.mana = 20;
+  qiyana.stats.mana = 100;
+  qiyanaBehavior.onCastComplete!(qiyana, () => {});
+  assert.equal(qiyana.mana, 30);
+
+  qiyanaBehavior.onUpdate!(qiyana, 4.5);
+  assert.equal(qiyanaRingColor(qiyana), "Gold");
+  assert.equal(qiyanaBehavior.damageAmp!(qiyana, qiyana), 0);
 });

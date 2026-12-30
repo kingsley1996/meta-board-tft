@@ -322,6 +322,15 @@ Với mỗi trait: lấy số từ catalog/lookup, đưa vào overlay nếu look
 - **Syndra**: hook sinh damage chính + bounce tới `nearestToCurrent` sau 0.4s; bỏ effect tĩnh khỏi dataset.
 - Test engine **227 pass**.
 
+### Phase 3.25 — Qiyana ring colors behavior (commit tiếp theo)
+
+- Thêm `ChampionBehavior.postDamage` (engine gọi sau damage của champion).
+- **Qiyana**: ring xoay vòng mỗi 1.5s (`TimeRingChange`) qua Red/Green/Blue/Gold:
+  - Red: +20% damage (`RedBonusDamagePercent`).
+  - Green: heal 20% damage dealt (`GreenHealPercent`).
+  - Blue: hoàn 10 Mana khi cast xong (`BlueManaRefund`).
+- Test engine **228 pass**.
+
 ### Phase 3 — Champion abilities (94/94)
 
 Quy trình từng tướng:

@@ -53,6 +53,7 @@ import { taliyahBehavior } from "./taliyah.ts";
 import { kaisaBehavior } from "./kaisa.ts";
 import { yuumiBehavior } from "./yuumi.ts";
 import { pykeBehavior } from "./pyke.ts";
+import { qiyanaBehavior } from "./qiyana.ts";
 import { samiraBehavior } from "./samira.ts";
 import { sennaBehavior } from "./senna.ts";
 import { shyvanaBehavior } from "./shyvana.ts";
@@ -112,6 +113,7 @@ const championBehaviors: Readonly<Record<string, ChampionBehavior>> = {
   DA_Kaisa19: kaisaBehavior,
   DA_Yuumi19: yuumiBehavior,
   DA_Pyke19: pykeBehavior,
+  DA_Qiyana19: qiyanaBehavior,
   DA_Samira19: samiraBehavior,
   DA_Senna19: sennaBehavior,
   DA_Sett19: settBehavior,
