@@ -366,6 +366,11 @@ export function initializeUnits(
       if (item?.shieldPercent) {
         addTimedShield(unit, unit.id, roundShield(unit.stats.hp * item.shieldPercent * (1 + (item.healingShieldingMultiplier ?? 0))), item.shieldDuration ?? Number.POSITIVE_INFINITY);
       }
+      if (item?.timedResistBuff) {
+        unit.stats.armor += item.timedResistBuff.armor;
+        unit.stats.magicResist += item.timedResistBuff.magicResist;
+        unit.championState[`timedResist:${itemId}:applied`] = 1;
+      }
     }
   }
 

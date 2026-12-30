@@ -183,6 +183,13 @@ Nhóm ưu tiên sửa nặng trước:
 - Hỗ trợ `unitIsCcImmune` chung cho item/status Unstoppable; `addMana` nhân mana gain theo item.
 - Item coverage: core **34 implemented / 7 partial / 16 not-simulated**, radiant **31 implemented / 5 partial / 1 not-simulated**. Test engine **166 pass**.
 
+### Phase 4.3 — Evenshroud & Ionic Spark (commit tiếp theo)
+
+- **Evenshroud** (`implemented` core+radiant): aura 30% Sunder bán kính 2/3 hex refresh mỗi tick, timed Armor/MR +15 trong 15s / +50 trong 20s.
+- **Ionic Spark** (`implemented` core+radiant): aura 30% Shred bán kính 2 hex; khi địch cast gây magic damage bằng 150%/300% Mana spent.
+- Thêm cơ chế item aura shred/sunder dùng chung (`updateItemAuras`) và timed resist buff.
+- Core item coverage: **36 implemented / 5 partial / 16 not-simulated**; radiant **33 implemented / 3 partial / 1 not-simulated**. Test engine **169 pass**.
+
 ### Phase 4 — Item & Augment
 
 - Items: stats tự động từ lookup; passive theo trigger framework; ưu tiên core item (Bloodthirster, Blue Buff, Crownguard, Deathblade, Ionic Spark, Rabadon, Shojin, Last Whisper, Void Staff, Morello, Red Buff, Sunfire, Bramble, Dragon's Claw, Warmog, Protector, Sterak, Edge of Night, Giant Slayer, JG/IE, Striker's Flail, Adaptive Helm, Gargoyle, Guinsoo, Nashor, etc.) rồi artifact/radiant/emblem.

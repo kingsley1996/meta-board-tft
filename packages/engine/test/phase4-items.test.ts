@@ -266,3 +266,63 @@ test("new item fields are present on the live dataset", () => {
   assert.equal(dataset.items.DA_KrakensFury?.krakenStacks?.maxStacks, 15);
   assert.deepEqual(dataset.items.DA_TitansResolve?.titanResolve, { maxStacks: 25, adapPerStackPercent: 0.02, maxHealthMultiplier: 1.15 });
 });
+
+test("Evenshroud applies timed resists and a sunder aura", () => {
+  const data = datasetWith((ds) => {
+    ds.items.Evenshroud = item("Evenshroud", {
+      stats: { magicResist: 20, hp: 325 },
+      sunderPercent: 0.3,
+      sunderDuration: 0.6,
+      sunderAura: true,
+      auraRadius: 2,
+      timedResistBuff: { armor: 15, magicResist: 15, duration: 1 },
+    });
+    ds.champions.duelist!.ability.canCast = false;
+    ds.champions.ranger!.ability.canCast = false;
+    ds.champions.ranger!.stats.hp = 5000;
+  });
+  const record = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 6, items: ["Evenshroud"] },
+    { name: "Ranger", team: 1, col: 3, row: 4 },
+  ]);
+  assert.ok(record.ev.some((event) => event.k === "st" && event.name === "sunder" && event.tgt === 2));
+  const startArmor = record.frames[0]!.u["1"]![13]!;
+  const laterArmor = record.frames.find((frame) => frame.t >= 1.2)!.u["1"]![13]!;
+  assert.ok(laterArmor < startArmor, "timed Evenshroud resists should expire");
+});
+
+test("Ionic Spark damages an enemy caster based on Mana spent", () => {
+  const data = datasetWith((ds) => {
+    ds.items.Ionic = item("Ionic", {
+      stats: { hp: 455, magicResist: 35, percent: { abilityPower: 0.15 } },
+      shredPercent: 0.3,
+      shredDuration: 0.6,
+      shredAura: true,
+      auraRadius: 2,
+      enemyCastDamageManaPercent: 1.5,
+    });
+    ds.champions.duelist!.ability.canCast = false;
+    const ranger = ds.champions.ranger!;
+    ranger.stats.initialMana = 100;
+    ranger.stats.mana = 100;
+    ranger.ability.castTime = 0;
+    ranger.ability.effects = [];
+    ranger.stats.hp = 5000;
+  });
+  const record = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 6, items: ["Ionic"] },
+    { name: "Ranger", team: 1, col: 3, row: 4 },
+  ]);
+  assert.ok(record.ev.some((event) => event.k === "st" && event.name === "shred" && event.tgt === 2));
+  const proc = record.ev.find((event) => event.k === "dmg" && event.src === 1 && event.tag === "Ionic Spark");
+  assert.equal(proc?.v, 130); // 150 raw, 25 MR shredded 30% -> 15 MR
+});
+
+test("Evenshroud and Ionic Spark radiant fields are wired in the dataset", () => {
+  assert.equal(dataset.items.DA_Evenshroud?.sunderAura, true);
+  assert.equal(dataset.items.DA_EvenshroudRadiant?.auraRadius, 3);
+  assert.deepEqual(dataset.items.DA_Evenshroud?.timedResistBuff, { armor: 15, magicResist: 15, duration: 15 });
+  assert.equal(dataset.items.DA_IonicSpark?.shredAura, true);
+  assert.equal(dataset.items.DA_IonicSpark?.enemyCastDamageManaPercent, 1.5);
+  assert.equal(dataset.items.DA_IonicSparkRadiant?.enemyCastDamageManaPercent, 3);
+});

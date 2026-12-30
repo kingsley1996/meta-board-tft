@@ -17690,7 +17690,16 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "sunderPercent": 0.3,
+      "sunderDuration": 0.6,
+      "status": "implemented",
+      "sunderAura": true,
+      "auraRadius": 2,
+      "timedResistBuff": {
+        "armor": 15,
+        "magicResist": 15,
+        "duration": 15
+      }
     },
     "DA_EvenshroudRadiant": {
       "id": "DA_EvenshroudRadiant",
@@ -17701,11 +17710,20 @@
       "slots": 1,
       "stats": {
         "magicResist": 40,
-        "hp": 650
+        "hp": 500
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "sunderPercent": 0.3,
+      "sunderDuration": 0.6,
+      "status": "implemented",
+      "sunderAura": true,
+      "auraRadius": 3,
+      "timedResistBuff": {
+        "armor": 50,
+        "magicResist": 50,
+        "duration": 20
+      }
     },
     "DA_GargoyleStoneplate": {
       "id": "DA_GargoyleStoneplate",
@@ -17989,7 +18007,12 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "shredPercent": 0.3,
+      "shredDuration": 0.6,
+      "status": "implemented",
+      "shredAura": true,
+      "auraRadius": 2,
+      "enemyCastDamageManaPercent": 1.5
     },
     "DA_IonicSparkRadiant": {
       "id": "DA_IonicSparkRadiant",
@@ -18006,7 +18029,12 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "shredPercent": 0.3,
+      "shredDuration": 0.6,
+      "status": "implemented",
+      "shredAura": true,
+      "auraRadius": 2,
+      "enemyCastDamageManaPercent": 3
     },
     "DA_JeweledGauntlet": {
       "id": "DA_JeweledGauntlet",

@@ -68,6 +68,19 @@ export function updateDynamicItems(units: readonly UnitRuntime[], dataset: Engin
         unit.championState["hoj:omni"] = targetOmni;
       }
     }
+    for (const itemId of unit.items) {
+      const item = dataset.items[itemId];
+      const buff = item?.timedResistBuff;
+      if (!buff) continue;
+      const key = `timedResist:${itemId}:applied`;
+      const active = time < buff.duration;
+      const applied = unit.championState[key] === 1;
+      if (!active && applied) {
+        unit.stats.armor = Math.max(0, unit.stats.armor - buff.armor);
+        unit.stats.magicResist = Math.max(0, unit.stats.magicResist - buff.magicResist);
+        unit.championState[key] = 0;
+      }
+    }
     const gargoyle = unit.items.find((itemId) => dataset.items[itemId]?.armorPerTargetingEnemy);
     if (gargoyle) {
       const item = dataset.items[gargoyle]!;

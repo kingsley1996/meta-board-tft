@@ -235,6 +235,11 @@ export interface ItemDefinition {
   manaGainMultiplier?: number;
   ccImmuneDuration?: number;
   adaptiveRoleBonus?: { tankFighter: { armor: number; magicResist: number }; other: { damage: number; abilityPower: number } };
+  shredAura?: boolean;
+  sunderAura?: boolean;
+  auraRadius?: number;
+  timedResistBuff?: { armor: number; magicResist: number; duration: number };
+  enemyCastDamageManaPercent?: number;
   krakenStacks?: { maxStacks: number; damagePerStackPercent: number; bonusAttackSpeedPercent: number };
   titanResolve?: { maxStacks: number; adapPerStackPercent: number; maxHealthMultiplier: number };
   aura?: { radius: number; sameRow?: boolean; includeHolder?: boolean; modifier: StatModifier };

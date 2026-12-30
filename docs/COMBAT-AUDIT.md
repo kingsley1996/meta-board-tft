@@ -197,7 +197,7 @@ Cột `Effect` là các effect data-driven hiện có trong dataset (không tín
 
 ## 8. Item & Augment coverage hiện tại
 
-- Items: **73 implemented / 63 partial / 23 not-simulated** (core 34/7/16 chủ yếu consumable/quest; radiant 31/5/1). Đã wire combat-start mana, low-health shields, burn/wound, precision + extra crit damage, periodic heal/burn, missing-health regen, Archangel AP intervals, Gunblade ally heal, Nashor mana, Steadfast durability, Hand of Justice dynamic stats, auras Chalice/Randuin/Zeke, Guinsoo per-item rate, Adaptive Helm mana amp + role bonus, Quicksilver CC immunity + AS stack, Kraken's Fury stacks, Titan's Resolve stacks. Còn partial: Evenshroud, Ionic Spark, Thief's Gloves, artifact/emblem effects.
+- Items: **77 implemented / 59 partial / 23 not-simulated** (core 36/5/16 chủ yếu consumable/quest; radiant 33/3/1). Đã wire combat-start mana, low-health shields, burn/wound, precision + extra crit damage, periodic heal/burn, missing-health regen, Archangel AP intervals, Gunblade ally heal, Nashor mana, Steadfast durability, Hand of Justice dynamic stats, auras Chalice/Randuin/Zeke, Guinsoo per-item rate, Adaptive Helm mana amp + role bonus, Quicksilver CC immunity + AS stack, Kraken's Fury stacks, Titan's Resolve stacks. Evenshroud/Ionic Spark aura shred/sunder + cast proc đã thêm ở Phase 4.3. Còn partial: Deathblade/Rabadon scaling, Thief's Gloves, Scroll quest, artifact/emblem effects.
 - Augments: {'partial': 25, 'empty': 347}. Chỉ 25 augment có static modifiers, toàn bộ hiệu ứng đặc biệt/quest/điều kiện chưa có.
 
 ## 9. Đề xuất thứ tự làm tiếp

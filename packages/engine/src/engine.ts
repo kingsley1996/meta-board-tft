@@ -406,6 +406,7 @@ export class CombatEngine {
     this.updateTraitMechanics();
     this.updateBeatMasterHealing();
     this.updateBurn();
+    this.updateItemAuras();
     this.updateItemPeriodics();
     this.updateProjectiles();
     this.updateChampionPassiveTicks();
@@ -659,6 +660,23 @@ export class CombatEngine {
 
   private updateDynamicItems(): void {
     updateDynamicItems(this.units, this.dataset, this.time);
+  }
+
+  private updateItemAuras(): void {
+    for (const source of this.units) {
+      if (!isAlive(source)) continue;
+      for (const itemId of source.items) {
+        const item = this.dataset.items[itemId];
+        if (!item || (!item.shredAura && !item.sunderAura)) continue;
+        const radius = item.auraRadius ?? 2;
+        for (const target of this.units) {
+          if (target.team === source.team || !isAlive(target) || !isTargetable(target)) continue;
+          if (distance(source.position, target.position) > radius) continue;
+          if (item.shredAura) this.applyVoidShred(source, target, item);
+          if (item.sunderAura) this.applySunder(source, target, item);
+        }
+      }
+    }
   }
 
   private updateProjectiles(): void {
@@ -1275,6 +1293,16 @@ export class CombatEngine {
     const overflow = Math.max(0, unit.mana - unit.stats.mana);
     unit.mana = this.rules.mana.overflow === "carry" ? overflow + this.rules.mana.resetOnCast : this.rules.mana.resetOnCast;
     unit.cc.manaLock = this.rules.mana.manaLockDuration;
+    for (const source of this.units) {
+      if (source.team === unit.team || !isAlive(source)) continue;
+      const percent = source.items.reduce(
+        (max, itemId) => Math.max(max, this.dataset.items[itemId]?.enemyCastDamageManaPercent ?? 0),
+        0,
+      );
+      if (percent > 0) {
+        this.damage(source, unit, unit.stats.mana * percent, "magic", false, "spell", 0, new Set(), "Ionic Spark");
+      }
+    }
     championBehaviorFor(unit.championId)?.onCastComplete?.(
       unit,
       (statusTarget, effectType, sourceId, duration, value, options) =>
@@ -2647,8 +2675,8 @@ const omnivamp = omnivampHealAmount(source, healthDamage);
     );
   }
 
-  private applyVoidShred(source: UnitRuntime, target: UnitRuntime): void {
-    const item = source.items.map((itemId) => this.dataset.items[itemId]).find((candidate) => candidate?.shredPercent);
+  private applyVoidShred(source: UnitRuntime, target: UnitRuntime, itemOverride?: EngineDataset["items"][string]): void {
+    const item = itemOverride ?? source.items.map((itemId) => this.dataset.items[itemId]).find((candidate) => candidate?.shredPercent);
     if (!item?.shredPercent) return;
     const currentShred = target.mrdShredAmount;
     const desired = Math.round(((target.stats.magicResist + currentShred) * item.shredPercent) / 5) * 5;
@@ -2660,8 +2688,8 @@ const omnivamp = omnivampHealAmount(source, healthDamage);
     target.mrdShredUntil = this.time + (item.shredDuration ?? 5);
   }
 
-  private applySunder(source: UnitRuntime, target: UnitRuntime): void {
-    const item = source.items.map((itemId) => this.dataset.items[itemId]).find((candidate) => candidate?.sunderPercent);
+  private applySunder(source: UnitRuntime, target: UnitRuntime, itemOverride?: EngineDataset["items"][string]): void {
+    const item = itemOverride ?? source.items.map((itemId) => this.dataset.items[itemId]).find((candidate) => candidate?.sunderPercent);
     if (!item?.sunderPercent) return;
     const current = target.championState.sunderAmount ?? 0;
     const desired = Math.round(((target.stats.armor + current) * item.sunderPercent) / 5) * 5;

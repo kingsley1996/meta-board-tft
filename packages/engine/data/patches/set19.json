@@ -949,6 +949,50 @@
         "adapPerStackPercent": 0.04,
         "maxHealthMultiplier": 1.3
       }
+    },
+    "DA_Evenshroud": {
+      "status": "implemented",
+      "sunderPercent": 0.3,
+      "sunderDuration": 0.6,
+      "sunderAura": true,
+      "auraRadius": 2,
+      "timedResistBuff": {
+        "armor": 15,
+        "magicResist": 15,
+        "duration": 15
+      }
+    },
+    "DA_EvenshroudRadiant": {
+      "status": "implemented",
+      "sunderPercent": 0.3,
+      "sunderDuration": 0.6,
+      "sunderAura": true,
+      "auraRadius": 3,
+      "timedResistBuff": {
+        "armor": 50,
+        "magicResist": 50,
+        "duration": 20
+      },
+      "stats": {
+        "magicResist": 40,
+        "hp": 500
+      }
+    },
+    "DA_IonicSpark": {
+      "status": "implemented",
+      "shredPercent": 0.3,
+      "shredDuration": 0.6,
+      "shredAura": true,
+      "auraRadius": 2,
+      "enemyCastDamageManaPercent": 1.5
+    },
+    "DA_IonicSparkRadiant": {
+      "status": "implemented",
+      "shredPercent": 0.3,
+      "shredDuration": 0.6,
+      "shredAura": true,
+      "auraRadius": 2,
+      "enemyCastDamageManaPercent": 3
     }
   }
 }
