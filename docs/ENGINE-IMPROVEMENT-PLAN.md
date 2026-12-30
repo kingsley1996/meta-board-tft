@@ -337,6 +337,13 @@ Với mỗi trait: lấy số từ catalog/lookup, đưa vào overlay nếu look
 - Thêm test Mel missile amp params và Renekton maxHealth/damage repeat.
 - Test engine **230 pass**.
 
+### Phase 3.27 — Bard falloff + Seraphine forms (commit tiếp theo)
+
+- Thêm `AbilityEffect.falloffPerTarget` / `minimumFalloff`; engine áp giảm damage theo thứ tự mục tiêu trong một effect.
+- **Bard**: hook sinh meep wave đánh 7 enemy gần nhất, falloff 30%/mục tiêu, sàn theo `MinimumDamagePercent` (0.25).
+- **Seraphine**: Rising Star thêm bonus notes `MagicDamageCalc2` quanh target; Superstar thêm high notes `MagicDamageCalc3` toàn địch; Indie stream vẫn từ dataset.
+- Test engine **231 pass**.
+
 ### Phase 3 — Champion abilities (94/94)
 
 Quy trình từng tướng:

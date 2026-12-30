@@ -27,6 +27,7 @@ import { nunuBehavior } from "../src/champions/nunu.ts";
 import { pykeBehavior } from "../src/champions/pyke.ts";
 import { qiyanaBehavior, qiyanaRingColor } from "../src/champions/qiyana.ts";
 import { samiraBehavior } from "../src/champions/samira.ts";
+import { seraphineBehavior } from "../src/champions/seraphine.ts";
 import { settBehavior } from "../src/champions/sett.ts";
 import { sonaBehavior } from "../src/champions/sona.ts";
 import { renataBehavior } from "../src/champions/renata.ts";
@@ -45,6 +46,7 @@ import { vladimirBehavior } from "../src/champions/vladimir.ts";
 import { xayahBehavior } from "../src/champions/xayah.ts";
 import { zoeBehavior } from "../src/champions/zoe.ts";
 import { drMundoBehavior } from "../src/champions/dr-mundo.ts";
+import { bardBehavior } from "../src/champions/bard.ts";
 import { eliseBehavior } from "../src/champions/elise.ts";
 import { ezrealBehavior } from "../src/champions/ezreal.ts";
 import { gwenBehavior } from "../src/champions/gwen.ts";
@@ -758,8 +760,9 @@ test("Elise gains max Health on first cast and heals on subsequent casts", () =>
 test("Qiyana, Syndra, Bard, Seraphine and Viego dataset effects match tooltips", () => {
   assert.equal(dataset.champions.DA_Qiyana19!.ability.effects.length, 2);
   assert.deepEqual(dataset.champions.DA_Syndra19!.ability.effects, []);
-  const bard = dataset.champions.DA_Bard19!.ability.effects[0];
-  assert.equal(bard?.repeat, 7);
+  const bard = bardBehavior.abilityEffectsForCast!(championUnit("DA_Bard19", 2))[0];
+  assert.equal(bard?.count, 7);
+  assert.equal(bard?.falloffPerTarget, 0.3);
   assert.equal(bard?.effectTag, "meep");
   const seraphine = dataset.champions.DA_Seraphine19_Indie!.ability.effects[0];
   assert.equal(seraphine?.tickInterval, 0.1);
@@ -843,4 +846,24 @@ test("Mel and Renekton data effects expose expected missile/stack values", () =>
   const rene = dataset.champions.DA_Renekton19!.ability.effects;
   assert.equal(rene.some((effect) => effect.kind === "maxHealth"), true);
   assert.equal(rene.find((effect) => effect.kind === "damage")?.repeat, 2);
+});
+
+
+test("Bard meep wave uses per-target falloff and Seraphine forms add notes", () => {
+  const bard = championUnit("DA_Bard19", 2);
+  const wave = bardBehavior.abilityEffectsForCast!(bard)[0];
+  assert.equal(wave?.minimumFalloff, 0.25);
+  assert.equal(wave?.amount, 400);
+
+  const seraphine = championUnit("DA_Seraphine19_Indie", 2);
+  seraphine.traits = ["Indie"];
+  assert.deepEqual(seraphineBehavior.abilityEffectsForCast!(seraphine), []);
+  seraphine.traits = ["Indie", "Rising Star"];
+  const rising = seraphineBehavior.abilityEffectsForCast!(seraphine);
+  assert.equal(rising[0]?.effectTag, "bonus note");
+  assert.equal(rising[0]?.amount, 30);
+  seraphine.traits = ["Indie", "Superstar"];
+  const superstar = seraphineBehavior.abilityEffectsForCast!(seraphine);
+  assert.equal(superstar[0]?.effectTag, "high note");
+  assert.equal(superstar[0]?.targets, "allEnemies");
 });

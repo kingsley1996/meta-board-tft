@@ -1600,7 +1600,7 @@ export class CombatEngine {
       return;
     }
     const targetDivisor = effect.splitAmongTargets ? Math.max(1, targets.length) : 1;
-    for (const target of targets) {
+    for (const [targetIndex, target] of targets.entries()) {
       const repeats = effect.repeat ?? 1;
       for (let repeat = 0; repeat < repeats; repeat += 1) {
         if (effect.kind === "attackSpeed") {
@@ -1643,7 +1643,11 @@ export class CombatEngine {
             ? this.unitById.get(source.targetId) ?? source
             : source;
           const falloff = Math.max(0, 1 - (effect.falloffPerHex ?? 0) * distance(center.position, target.position));
-          const base = this.effectAmount(source, effect) * falloff / targetDivisor;
+          const chainFalloff = Math.max(
+            effect.minimumFalloff ?? 0,
+            1 - (effect.falloffPerTarget ?? 0) * targetIndex,
+          );
+          const base = this.effectAmount(source, effect) * falloff * chainFalloff / targetDivisor;
           const type = effect.damageType ?? "magic";
           const crit = (type === "physical" || this.hasPrecision(source)) && effect.canCrit !== false ? this.rollCrit(source) : false;
           const targetHpBefore = target.hp;

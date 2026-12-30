@@ -70,6 +70,8 @@ export interface AbilityEffect {
   statusModifiers?: StatModifier | StatModifier[];
   armorPenetration?: number;
   falloffPerHex?: number;
+  falloffPerTarget?: number;
+  minimumFalloff?: number;
   canCrit?: boolean;
   healPercentDamage?: number;
   includeCenter?: boolean;

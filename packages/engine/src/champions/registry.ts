@@ -7,6 +7,7 @@ import { akaliTrueDamageBehavior } from "./akali-true-damage.ts";
 import { akaliKdaBehavior } from "./akali-kda.ts";
 import { alistarBehavior } from "./alistar.ts";
 import { aluneBehavior } from "./alune.ts";
+import { bardBehavior } from "./bard.ts";
 import { braumBehavior } from "./braum.ts";
 import { briarBehavior } from "./briar.ts";
 import { camilleBehavior } from "./camille.ts";
@@ -39,6 +40,7 @@ import { evelynnBehavior } from "./evelynn.ts";
 import { luluBehavior } from "./lulu.ts";
 import { mordekaiserBehavior } from "./mordekaiser.ts";
 import { olafBehavior } from "./olaf.ts";
+import { seraphineBehavior } from "./seraphine.ts";
 import { settBehavior } from "./sett.ts";
 import { sonaBehavior } from "./sona.ts";
 import { teemoBehavior } from "./teemo.ts";
@@ -77,6 +79,7 @@ const championBehaviors: Readonly<Record<string, ChampionBehavior>> = {
   DA_Akali_TrueDamage19: akaliTrueDamageBehavior,
   DA_Alistar19: alistarBehavior,
   DA_Alune19: aluneBehavior,
+  DA_Bard19: bardBehavior,
   DA_Braum19: braumBehavior,
   DA_Briar19: briarBehavior,
   DA_Camille19: camilleBehavior,
@@ -117,6 +120,7 @@ const championBehaviors: Readonly<Record<string, ChampionBehavior>> = {
   DA_Qiyana19: qiyanaBehavior,
   DA_Samira19: samiraBehavior,
   DA_Senna19: sennaBehavior,
+  DA_Seraphine19_Indie: seraphineBehavior,
   DA_Sett19: settBehavior,
   DA_Shyvana19: shyvanaBehavior,
   DA_Smeech19: smeechBehavior,
