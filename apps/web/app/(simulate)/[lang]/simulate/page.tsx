@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import { SimulateBuilder } from '@/components/simulate/simulate-builder';
+import type { Lang } from '@/lib/i18n';
+import { simulateComps } from '@/lib/simulate-comps';
 
 export const metadata: Metadata = {
   title: 'TFT Board Builder',
 };
 
-export default async function Page({ params }: { params: Promise<{ lang: string }> }) {
+export default async function Page({ params }: { params: Promise<{ lang: Lang }> }) {
   const { lang } = await params;
-  return <SimulateBuilder viewerUrl={`/${lang}/simulate/viewer`} />;
+  return <SimulateBuilder viewerUrl={`/${lang}/simulate/viewer`} comps={simulateComps(lang)} />;
 }

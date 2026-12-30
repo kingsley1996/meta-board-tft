@@ -2,7 +2,7 @@
 import { SET_DATA, SET_TRAITS, SET_ITEMS, SET_AUGMENTS, CHAMPION_DEFS, TRAIT_DEFS, ITEM_DEFS, MANAGER, ILLBEATS_PER_DB, RULES, HEX_ROW_H, Hex, hasAbility, _traitsData, traitsOf, countTraits, traitStatus, hasTrait, _itemsData, validateItems, tileNumber, tileFromNumber, TEAM_NAMES, SETUP_FLAGS, SETUP_REFS, variantsOf, AUTO_VARIANT, variantOf, champData, GOTO_GIVEUP, COLLAB_MAX, collabList, collabTraitsOf, tileLabel, parseTileLabel, remapSetupRefs, PLANT_RULES, setupToText, textToSetup, traitVarAt, PRODUCER_BANDS, MIX_KEYS, SETUP_PROPS, parseProp, propText, propsFor, setupExtraTraits, _augData, AUGMENT_MAX, augName, parseAugParam, augmentList, augmentsOpt, parseAugmentLine, augText, REC_FLAGS, REC_STATES, REC_F } from './legacy-shared';
 import { SET_ICONS } from './legacy-icons';
 
-export function initBuilder({ viewerUrl }: { viewerUrl: string }) {
+export function initBuilder({ viewerUrl, comps = [] }: { viewerUrl: string; comps?: any[] }) {
   const listeners = [];
   const origAdd = EventTarget.prototype.addEventListener;
   EventTarget.prototype.addEventListener = function (type, listener, options) {
@@ -14,6 +14,7 @@ export function initBuilder({ viewerUrl }: { viewerUrl: string }) {
 // ===================== BUILDER =====================
 const $ = id => document.getElementById(id);
 const CH = SET_DATA.champions, IT = SET_ITEMS;
+const COMPS = comps;
 const ICONS = typeof SET_ICONS !== 'undefined' ? SET_ICONS : { champions: {}, items: {} };
 const ROWS = RULES.ROWS, COLS = RULES.COLS, HALF = ROWS / 2;
 const COST_VAR = c => `var(--c${Math.min(5, Math.max(1, c))})`;
@@ -660,6 +661,23 @@ function loadSample(key) {
 }
 $('sampleArcanist').onclick = () => loadSample('arcanist');
 $('sampleSlayer').onclick = () => loadSample('slayer');
+function loadComp(team, id) {
+  const c = COMPS.find(x => x.id === id); if (!c) return;
+  mutate(() => {
+    const units = c.units.map(u => {
+      const items = (u.items || []).filter(n => IT[n]);
+      return { name: u.name, team, col: u.col, row: team === 0 ? 4 + u.row : 3 - u.row, star: u.star || 2,
+        ...(items.length ? { items: items.slice() } : {}) };
+    });
+    setup = [...setup.filter(p => p.team !== team), ...units];
+    sel = null; syncPlants();
+    flash(`Đã nạp comp ${c.label} cho đội ${TEAM_VN[team]} (Ctrl+Z để hoàn tác).`);
+  });
+}
+for (const [team, id] of [[0, 'comp0'], [1, 'comp1']]) {
+  $(id).innerHTML = '<option value="">— Chọn comp —</option>' + COMPS.map(c => `<option value="${esc(c.id)}">${esc(c.label)}</option>`).join('');
+  $(id).onchange = e => { if (e.target.value) loadComp(team, e.target.value); };
+}
 $('swapTeams').onclick = () => mutate(() => {
   const flip = lb => lb && (lb[0] === 'X' ? 'Đ' : 'X') + lb.slice(1);
   for (const p of setup) { const t = tileFromNumber(tileNumber(p.col, p.row), 1 - p.team); p.team = 1 - p.team; p.col = t.col; p.row = t.row;
