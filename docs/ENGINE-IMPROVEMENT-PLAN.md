@@ -154,6 +154,15 @@ Với mỗi trait: lấy số từ catalog/lookup, đưa vào overlay nếu look
 - **Hitmaker** (`implemented`): toàn team member +12% AD, top 1/2 item holders thành Big Shots nhận thêm 20/45% AD.
 - Coverage trait: **13 implemented / 18 partial / 19 unsupported**. Test engine **154 pass**; sample trait regression test trở lại so khớp reference thuần (Bodyguard/Frontman + Heartsteel khớp).
 
+### Phase 3.2 — Champion behavior ưu tiên (commit tiếp theo)
+
+- Thêm `ChampionBehavior.onKill` + `ChampionUpdateApi` cho `onUpdate`.
+- **Karthus**: recast 70% effectiveness khi target chết, chain scale 0.7 mỗi lần recast từ `PercentDamageOfPreviousCast`.
+- **Camille**: passive hookshot damage `PhysicalDamageCalc2` lên mục tiêu gần nhất khi target chết.
+- **Senna**: kill target đang mark nhận Damage Amp `BonusDA` (8%) ngoài nhánh detonate.
+- **Thresh**: passive mỗi 6s Captivate enemy xa nhất chưa bị Captivate trong 12s; active thêm self `Dark Passage` 15% Durability khi drain.
+- Test engine **184 pass** (thêm test Karthus/Camille/Senna/Thresh behavior).
+
 ### Phase 3 — Champion abilities (94/94)
 
 Quy trình từng tướng:

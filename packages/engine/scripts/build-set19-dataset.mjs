@@ -1380,6 +1380,9 @@ const observedAbilityOverrides = {
         { kind: "heal", amount: starValues(unit, "TFTCalculationAttributes.HealthCalc1"), targets: "self" },
         abilityStatus("Captivate", curveValue(unit, "CaptivateDuration") ?? 12, "farthestEnemy"),
         abilityStatus("Dark Passage Drained", curveValue(unit, "DrainDuration") ?? 3, "nearestEnemies", { count: 3 }),
+        abilityStatus("Dark Passage", curveValue(unit, "DrainDuration") ?? 3, "self", {
+          statusModifiers: { damageReduction: curveValue(unit, "Durability") ?? 0.15 },
+        }),
       ],
     };
   },

@@ -9109,6 +9109,16 @@
             "duration": 3,
             "targets": "nearestEnemies",
             "count": 3
+          },
+          {
+            "kind": "status",
+            "statusName": "Dark Passage",
+            "displayName": "Dark Passage",
+            "duration": 3,
+            "targets": "self",
+            "statusModifiers": {
+              "damageReduction": 0.15
+            }
           }
         ],
         "castStartEffects": [

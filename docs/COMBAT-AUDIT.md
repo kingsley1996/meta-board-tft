@@ -111,12 +111,12 @@ Cột `Effect` là các effect data-driven hiện có trong dataset (không tín
 | **Zoe** (`DA_Zoe19`) | 1 | — | damage→farthestEnemy | — | Damage farthest; passive spell drop chưa mô phỏng; values chưa cập nhật 19.2 nếu có. |
 | **Annie** (`DA_Annie19`) | 2 | — | shield→self; damage→nearestEnemies×2; status:burn→nearestEnemies×2; status:wound→nearestEnemies×2 | — | Shield 325/375/525 chưa cập nhật 19.2b (300/350/475); burn/wound có status nhưng Wound chỉ giảm heal 33% cứng khi có status. |
 | **Ashe** (`DA_Ashe19`) | 2 | asheBehavior | status:Feelin' Shot Shot Shot→self | — | Module 6 attack bắn 3 mũi; chưa mô phỏng on-hit effectiveness 45% của 19.2; giá trị arrow/chỉ số cũ. |
-| **Camille** (`DA_Camille19`) | 2 | — | damage→nearestEnemies×2 | có | Active 2 mục tiêu gần nhất; thiếu passive hookshot khi target chết; damage chưa cập nhật 19.2 (255/380/610). |
+| **Camille** (`DA_Camille19`) | 2 | camilleBehavior | damage→nearestEnemies×2 | có | Phase 3.2: passive hookshot `PhysicalDamageCalc2` khi target chết. |
 | **Ezreal** (`DA_Ezreal19`) | 2 | — | status:ezreal-mark→current; damage→current; damage→adjacentEnemies | có | Hai damage + mark; thiếu nâng cấp Heartsteel; giá trị chưa cập nhật 19.2. |
 | **Gragas** (`DA_Gragas19`) | 2 | gragasBehavior | status:fan-clubbing→self; healOverTime:Fan Clubbing→self | có | Cast status + HoT hard-code 25/tick + bonus attack module [117,137,157]; heal chưa lấy từ lookup 19.2 (74/79/84), hiệu ứng K/DA 3★ chưa nhân. |
 | **Illaoi** (`DA_Illaoi19`) | 2 | — | heal→self; damage→current | — | Heal + damage; thiếu quest Fame/Platinum. |
 | **Jax** (`DA_Jax19`) | 2 | — | damage→current; attackSpeed→self; status:jax-as→self | có | Damage/AS buff; thiếu EDM laser beams; damage 200/300/480 chưa cập nhật 19.2b (190/285/450). |
-| **Karthus** (`DA_Karthus19`) | 2 | — | damage→current | — | Damage hiện tại; thiếu recast 70% khi target chết; giá trị damage chưa cập nhật 19.2. |
+| **Karthus** (`DA_Karthus19`) | 2 | karthusBehavior | damage→current | — | Phase 3.2: recast 70% khi target chết (chain scale 0.7). |
 | **Lucian** (`DA_Lucian19`) | 2 | — | damage→current; damage→current | — | Dash + 2 hit; thiếu một số hiệu ứng đòn/phụ. |
 | **Lulu** (`DA_Lulu19`) | 2 | luluBehavior | — | — | Module Whimsy/Wild Growth; attack speed [0.45,0.55,0.65] lệch lookup hiện tại [0.8,0.9,1]; on-hit effectiveness 19.2 chưa xử lý. |
 | **Lux** (`DA_Lux19`) | 2 | — | damage→current; damage→nearestToCurrent | — | Phase 3.1 thêm beam phụ MagicDamageCalc2 lên mục tiêu gần target; thiếu mana refund on kill. |
@@ -156,7 +156,7 @@ Cột `Effect` là các effect data-driven hiện có trong dataset (không tín
 | **Locke** (`DA_Locke19`) | 4 | — | damage→farthestEnemy×3; status:Locke Mark→nearestEnemies×3 | có | Dash + 3 damage farthest + mark; 19.2 AS 0.9→0.85 chưa cập nhật; 19.3 PBE heal chưa live. |
 | **Mel** (`DA_Mel19`) | 4 | — | missiles:Blues→nearestEnemies×3×30 | — | Missiles 30 lần + amp theo stack Blues; sample-derived. |
 | **Shyvana** (`DA_Shyvana19`) | 4 | — | shield→self | — | Chỉ shield self `{ap:4,maxHealth:0.1}`; thiếu phần lớn ability thật nếu có. |
-| **Thresh** (`DA_Thresh19`) | 4 | — | heal→self; status:Captivate→farthestEnemy; status:Dark Passage Drained→nearestEnemies×3 | có | Heal + Captivate + drain status; thiếu drain max HP thực, damage/heal theo 3 mục tiêu, durability 15%; giá trị chưa cập nhật 19.2. |
+| **Thresh** (`DA_Thresh19`) | 4 | threshBehavior | heal→self; status:Captivate→farthestEnemy; status:Dark Passage Drained→nearestEnemies×3; status:Dark Passage→self | có | Phase 3.2: passive Captivate mỗi 6s + self 15% Durability khi drain; còn thiếu drain max HP thực. |
 | **Vayne** (`DA_Vayne19`) | 4 | — | status:Darkest Hour→self; damage→current×3; damage:Darkest Hour→current×3 | có | 3 physical + 3% max HP true + Darkest Hour status; durability chưa áp dụng; giá trị chưa cập nhật 19.2. |
 | **Wukong** (`DA_Wukong19`) | 4 | — | heal→self; heal→self; damage→nearestEnemies×3×2; status:Wukong Resist Steal→nearestEnemies×3 | có | 2 heal + damage + resist steal status; status resist steal chưa áp dụng; heal hard-code lệch lookup 19.2. |
 | **Xayah** (`DA_Xayah19`) | 4 | — | damage:feather→current×30; status:Xayah shred→current | có | 30 feather damage + shred status; shred không giảm MR; damage chưa cập nhật 19.2. |

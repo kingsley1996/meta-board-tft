@@ -77,6 +77,11 @@ export interface ChampionAreaDamage {
   abilityDamage?: boolean;
 }
 
+export interface ChampionUpdateApi {
+  units: readonly UnitRuntime[];
+  applyStatus: ChampionStatusApplier;
+}
+
 export interface ChampionBehavior {
   canBasicAttack?: boolean;
   onCombatStart?(unit: UnitRuntime): void;
@@ -112,5 +117,6 @@ export interface ChampionBehavior {
   ): void;
   onFirstTargetAcquired?(unit: UnitRuntime, target: UnitRuntime, applyStatus: ChampionStatusApplier): void;
   onDamageTaken?(unit: UnitRuntime, source: UnitRuntime, damage: number, isAbility: boolean): void;
-  onUpdate?(unit: UnitRuntime, now: number): void;
+  onKill?(unit: UnitRuntime, victim: UnitRuntime): AbilityEffect[] | void;
+  onUpdate?(unit: UnitRuntime, now: number, api?: ChampionUpdateApi): void;
 }

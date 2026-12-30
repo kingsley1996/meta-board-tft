@@ -10,6 +10,17 @@ export const sennaBehavior: ChampionBehavior = {
     unit.championState.sennaDetonate = target && hasStatus(target, "Senna Mark") ? 1 : 0;
   },
 
+  onKill(unit, victim) {
+    if (!victim.statuses.some((status) => status.effectType === "Senna Mark")) return;
+    return [{
+      kind: "status",
+      statusName: "Senna Damage Amp",
+      displayName: "Senna Damage Amp",
+      statusModifiers: { damageAmp: abilityValue(unit, "BonusDA", 0.08) },
+      targets: "self",
+    }];
+  },
+
   abilityEffectsForCast(unit: UnitRuntime): AbilityEffect[] {
     if (unit.championState.sennaDetonate === 1) {
       return [

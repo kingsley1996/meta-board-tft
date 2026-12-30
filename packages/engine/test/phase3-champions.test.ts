@@ -2,6 +2,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { briarBehavior } from "../src/champions/briar.ts";
+import { camilleBehavior } from "../src/champions/camille.ts";
+import { karthusBehavior } from "../src/champions/karthus.ts";
+import { threshBehavior } from "../src/champions/thresh.ts";
 import { drMundoBehavior } from "../src/champions/dr-mundo.ts";
 import { gwenBehavior } from "../src/champions/gwen.ts";
 import { sennaBehavior } from "../src/champions/senna.ts";
@@ -112,4 +115,43 @@ test("removeStatus strips statuses and emits statusRemoved", () => {
   }).rec;
   assert.ok(record.ev.some((event) => event.k === "st" && event.name === "Test Mark"));
   assert.ok(record.ev.some((event) => event.k === "statusRemoved" && event.name === "Test Mark"));
+});
+
+
+test("Karthus recasts at 70% of the previous cast on kill", () => {
+  const unit = championUnit("DA_Karthus19", 2);
+  karthusBehavior.onCastStart!(unit, undefined, () => {});
+  const first = karthusBehavior.onKill!(unit, unit) as Array<{ amount?: number }>;
+  assert.ok(Math.abs((first[0]?.amount ?? 0) - 660 * 0.7) < 1e-9);
+  const second = karthusBehavior.onKill!(unit, unit) as Array<{ amount?: number }>;
+  assert.ok(Math.abs((second[0]?.amount ?? 0) - 660 * 0.7 * 0.7) < 1e-9);
+});
+
+test("Camille hookshots on kill and Senna gains Damage Amp from marked kills", () => {
+  const camille = championUnit("DA_Camille19", 2);
+  const camilleEffects = camilleBehavior.onKill!(camille, camille) as Array<{ amount?: number; effectTag?: string }>;
+  assert.equal(camilleEffects[0]?.amount, 135);
+  assert.equal(camilleEffects[0]?.effectTag, "Hookshot");
+
+  const senna = championUnit("DA_Senna19", 2);
+  assert.equal(sennaBehavior.onKill!(senna, { statuses: [] } as unknown as UnitRuntime), undefined);
+  const marked = sennaBehavior.onKill!(senna, { statuses: [{ effectType: "Senna Mark" }] } as unknown as UnitRuntime) as Array<{ statusModifiers?: unknown }>;
+  assert.deepEqual(marked[0]?.statusModifiers, { damageAmp: 0.08 });
+});
+
+test("Thresh passive Captivates the farthest non-Captivated enemy every 6 seconds", () => {
+  const unit = championUnit("DA_Thresh19", 1);
+  const near = { id: "near", team: 1, position: { col: 3, row: 3 }, deadAt: null, hp: 100, cc: { untargetable: 0 }, statuses: [] } as unknown as UnitRuntime;
+  const far = { id: "far", team: 1, position: { col: 0, row: 0 }, deadAt: null, hp: 100, cc: { untargetable: 0 }, statuses: [] } as unknown as UnitRuntime;
+  const applied: Array<{ target: string; type: string; duration: number }> = [];
+  threshBehavior.onUpdate!(unit, 6, {
+    units: [unit, near, far],
+    applyStatus: (target, type, _sourceId, duration) => applied.push({ target: target.id, type, duration: duration ?? 0 }),
+  });
+  assert.deepEqual(applied, [{ target: "far", type: "Captivate", duration: 12 }]);
+  threshBehavior.onUpdate!(unit, 6.5, {
+    units: [unit, near, far],
+    applyStatus: (target, type, _sourceId, duration) => applied.push({ target: target.id, type, duration: duration ?? 0 }),
+  });
+  assert.equal(applied.length, 1);
 });
