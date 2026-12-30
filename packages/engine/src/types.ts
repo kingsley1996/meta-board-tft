@@ -75,6 +75,7 @@ export interface AbilityEffect {
   canCrit?: boolean;
   healPercentDamage?: number;
   includeCenter?: boolean;
+  excludeHighestHpCount?: number;
   count?: number;
   repeat?: number;
   // Separate simultaneous instances of a damage-over-time effect (e.g. Renata's 2 Toxin stacks).

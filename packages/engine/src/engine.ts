@@ -2299,7 +2299,15 @@ export class CombatEngine {
       effect.radius === undefined || distance(source.position, unit.position) <= effect.radius;
     if (selector === "self") return [source];
     if (selector === "allEnemies") {
-      return this.units.filter((unit) => unit.team !== source.team && isTargetable(unit) && withinRadius(unit));
+      let targets = this.units.filter((unit) => unit.team !== source.team && isTargetable(unit) && withinRadius(unit));
+      if (effect.excludeHighestHpCount) {
+        const excluded = new Set([...targets]
+          .sort((a, b) => b.stats.hp - a.stats.hp || a.id.localeCompare(b.id))
+          .slice(0, effect.excludeHighestHpCount)
+          .map((unit) => unit.id));
+        targets = targets.filter((unit) => !excluded.has(unit.id));
+      }
+      return targets;
     }
     if (selector === "allAllies") {
       return this.units.filter((unit) => unit.team === source.team && isAlive(unit) && withinRadius(unit));

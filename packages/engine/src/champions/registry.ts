@@ -9,6 +9,7 @@ import { alistarBehavior } from "./alistar.ts";
 import { aluneBehavior } from "./alune.ts";
 import { bardBehavior } from "./bard.ts";
 import { braumBehavior } from "./braum.ts";
+import { auroraBehavior } from "./aurora.ts";
 import { briarBehavior } from "./briar.ts";
 import { camilleBehavior } from "./camille.ts";
 import { karthusBehavior } from "./karthus.ts";
@@ -17,6 +18,7 @@ import { kobukoBehavior } from "./kobuko.ts";
 import { leonaBehavior } from "./leona.ts";
 import { ksanteBehavior } from "./ksante.ts";
 import { lockeBehavior } from "./locke.ts";
+import { luxBehavior } from "./lux.ts";
 import { missFortuneBehavior } from "./miss-fortune.ts";
 import { threshBehavior } from "./thresh.ts";
 import { tibbersBehavior } from "./tibbers.ts";
@@ -80,6 +82,7 @@ const championBehaviors: Readonly<Record<string, ChampionBehavior>> = {
   DA_Alistar19: alistarBehavior,
   DA_Alune19: aluneBehavior,
   DA_Bard19: bardBehavior,
+  DA_Aurora19: auroraBehavior,
   DA_Braum19: braumBehavior,
   DA_Briar19: briarBehavior,
   DA_Camille19: camilleBehavior,
@@ -92,6 +95,7 @@ const championBehaviors: Readonly<Record<string, ChampionBehavior>> = {
   DA_Kobuko19: kobukoBehavior,
   DA_Leona19: leonaBehavior,
   DA_Locke19: lockeBehavior,
+  DA_Lux19: luxBehavior,
   DA_MissFortune19: missFortuneBehavior,
   DA_Thresh19: threshBehavior,
   DA_Tibbers19: tibbersBehavior,

@@ -9,6 +9,7 @@ import { nasusBehavior } from "../src/champions/nasus.ts";
 import { neekoBehavior } from "../src/champions/neeko.ts";
 import { nidaleeBehavior } from "../src/champions/nidalee.ts";
 import { alistarBehavior } from "../src/champions/alistar.ts";
+import { auroraBehavior } from "../src/champions/aurora.ts";
 import { braumBehavior } from "../src/champions/braum.ts";
 import { briarBehavior } from "../src/champions/briar.ts";
 import { galioBehavior } from "../src/champions/galio.ts";
@@ -21,6 +22,7 @@ import { kobukoBehavior } from "../src/champions/kobuko.ts";
 import { ksanteBehavior } from "../src/champions/ksante.ts";
 import { leonaBehavior } from "../src/champions/leona.ts";
 import { lockeBehavior } from "../src/champions/locke.ts";
+import { luxBehavior } from "../src/champions/lux.ts";
 import { missFortuneBehavior } from "../src/champions/miss-fortune.ts";
 import { mordekaiserBehavior } from "../src/champions/mordekaiser.ts";
 import { nunuBehavior } from "../src/champions/nunu.ts";
@@ -866,4 +868,19 @@ test("Bard meep wave uses per-target falloff and Seraphine forms add notes", () 
   const superstar = seraphineBehavior.abilityEffectsForCast!(seraphine);
   assert.equal(superstar[0]?.effectTag, "high note");
   assert.equal(superstar[0]?.targets, "allEnemies");
+});
+
+
+test("Aurora adds secondary blast to other enemies and Lux refunds Mana on kill", () => {
+  const aurora = championUnit("DA_Aurora19", 2);
+  const secondary = auroraBehavior.abilityEffectsForCast!(aurora)[0];
+  assert.equal(secondary?.targets, "allEnemies");
+  assert.equal(secondary?.excludeHighestHpCount, 2);
+  assert.equal(secondary?.amount, 145);
+
+  const lux = championUnit("DA_Lux19", 2);
+  lux.mana = 10;
+  lux.stats.mana = 100;
+  luxBehavior.onKill!(lux, lux);
+  assert.equal(lux.mana, 18);
 });

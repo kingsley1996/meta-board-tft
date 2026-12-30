@@ -344,6 +344,13 @@ Với mỗi trait: lấy số từ catalog/lookup, đưa vào overlay nếu look
 - **Seraphine**: Rising Star thêm bonus notes `MagicDamageCalc2` quanh target; Superstar thêm high notes `MagicDamageCalc3` toàn địch; Indie stream vẫn từ dataset.
 - Test engine **231 pass**.
 
+### Phase 3.28 — Aurora secondary + Lux mana refund (commit tiếp theo)
+
+- Thêm `AbilityEffect.excludeHighestHpCount` để loại các mục tiêu HP cao nhất khỏi selector allEnemies.
+- **Aurora**: hook thêm secondary damage `MagicDamageCalc1` lên các enemy còn lại (loại 2 highest HP).
+- **Lux**: `onKill` hoàn `ManaRefundOnKill` (8) Mana.
+- Test engine **232 pass**.
+
 ### Phase 3 — Champion abilities (94/94)
 
 Quy trình từng tướng:
