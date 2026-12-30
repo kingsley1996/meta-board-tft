@@ -16174,9 +16174,11 @@
       "countMode": "units",
       "mechanics": {
         "kind": "rnb",
-        "abilityReduction": 0.06
+        "abilityReduction": 0.06,
+        "redirectPercent": 0.7,
+        "rellHealPercent": 0.25
       },
-      "status": "partial"
+      "status": "implemented"
     },
     "Swiftstriker": {
       "id": "Swiftstriker",

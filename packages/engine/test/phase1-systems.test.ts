@@ -784,3 +784,33 @@ test("Goth steals Attack Damage once per combat and R&B reduces ability damage",
   const reduction = rnbHook.abilityDamageReduction!(target as never, { kind: "rnb", abilityReduction: 0.06 } as never, 0, ctx as never);
   assert.equal(reduction, 0.06);
 });
+
+
+test("R&B soul-link redirects Mel damage to Rell and heals Rell from Mel damage", async () => {
+  const { rnbHook, traitDamageRedirect } = await import("../src/traits/rnb.ts");
+  const mel = { id: "mel", team: 0, championId: "DA_Mel19", traits: ["R&B"], deadAt: null, hp: 100 } as never;
+  const rell = { id: "rell", team: 0, championId: "DA_Rell19", traits: ["R&B"], deadAt: null, hp: 100 } as never;
+  const units = [mel, rell] as never;
+  const dataset = structuredClone(fixtureDataset);
+  dataset.traits["R&B"] = {
+    id: "R&B",
+    name: "R&B",
+    description: "",
+    breakpoints: [1, 2],
+    levels: {},
+    status: "implemented",
+    mechanics: { kind: "rnb", abilityReduction: 0.06, redirectPercent: 0.7, rellHealPercent: 0.25 },
+  };
+  const redirect = traitDamageRedirect(dataset, units, mel as never);
+  assert.equal(redirect?.ally, rell);
+  assert.equal(redirect?.percent, 0.7);
+
+  const heals: Array<{ target: string; amount: number }> = [];
+  rnbHook.postDamage!(mel as never, rell as never, 100, "spell", {
+    tier: 1,
+    mechanics: { kind: "rnb", rellHealPercent: 0.25 },
+    units,
+    heal: (_source: unknown, target: { id: string }, amount: number) => heals.push({ target: target.id, amount }),
+  } as never);
+  assert.deepEqual(heals, [{ target: "rell", amount: 25 }]);
+});

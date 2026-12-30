@@ -515,11 +515,13 @@
       }
     },
     "R&B": {
-      "status": "partial",
+      "status": "implemented",
       "unique": false,
       "mechanics": {
         "kind": "rnb",
-        "abilityReduction": 0.06
+        "abilityReduction": 0.06,
+        "redirectPercent": 0.7,
+        "rellHealPercent": 0.25
       }
     },
     "Goth": {

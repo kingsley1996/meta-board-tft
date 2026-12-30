@@ -22,6 +22,7 @@ import { forcedTarget, isAlive, isTargetable, selectTarget, unitsInRadius, effec
 import { BEAT_MASTER_HEAL_INTERVAL, BEAT_MASTER_HEAL_TICKS, beatMasterHealPerTick } from "./traits/beat-master.ts";
 import { discoHeals } from "./traits/disco.ts";
 import { resolveTrickshotProc } from "./traits/trickshot.ts";
+import { traitDamageRedirect } from "./traits/rnb.ts";
 import { onTraitCast, onTraitDamage, onTraitDamageTaken, traitAbilityDamageReduction, traitCombatStartEffects, traitDamageReduction, traitHasPrecision, traitIncomingDamagePenalty, traitOutgoingDamageAmp, updateTraitMechanics } from "./traits/registry.ts";
 import { resolveEncoreProc } from "./traits/encore.ts";
 import { omnivampHeal as omnivampHealAmount } from "./traits/slayer.ts";
@@ -2658,6 +2659,15 @@ export class CombatEngine {
     abilityDamage = false,
   ): void {
     if (!isAlive(target) || target.cc.invulnerable > 0 || damage <= 0) return;
+    if (this.options.traits) {
+      const redirect = traitDamageRedirect(this.dataset, this.units, target);
+      if (redirect && redirect.ally.id !== source.id) {
+        const portion = damage * redirect.percent;
+        this.damage(source, redirect.ally, portion, damageType, false, "passive", 0, new Set(), "R&B");
+        damage -= portion;
+        if (damage <= 0) return;
+      }
+    }
     const targetChampion = this.championById.get(target.id);
     const takenManaRate = targetChampion?.damageTakenManaRate ?? this.rules.mana.defaultDamageTakenRate;
     const rate = takenManaRate * (tag === "attack" ? 1 : NON_ATTACK_DAMAGE_MANA_MULTIPLIER);

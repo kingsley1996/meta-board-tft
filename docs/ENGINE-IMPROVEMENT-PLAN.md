@@ -156,6 +156,11 @@ Mục tiêu: mọi trait/item/status/champion dùng các primitive chung, không
 - **Goth** (`implemented`): lần đầu Zeri damage enemy mỗi combat, steal 8% AD của target và cộng cho Zeri.
 - Coverage trait: **19 implemented / 16 partial / 15 unsupported**. Test engine **235 pass**.
 
+### Phase 2.9 — R&B soul-link (commit tiếp theo)
+
+- **R&B** (`implemented`): tier 2 Mel + Rell — 70% damage Mel nhận được redirect sang Rell (engine `applyDirectDamage` dùng `traitDamageRedirect`), Rell hồi 25% damage Mel gây; tier 1 vẫn giảm 6% ability damage.
+- Coverage trait: **20 implemented / 15 partial / 15 unsupported**. Test engine **236 pass**.
+
 ### Phase 2 — Trait coverage (ưu tiên theo ảnh hưởng combat)
 
 Thứ tự triển khai:
