@@ -2,7 +2,7 @@ import type { TraitHook } from "./registry.ts";
 
 // Pentakill executes the first few enemies that drop below 10% Health.
 export const pentakillHook: TraitHook = {
-  postDamage(source, target, _healthDamage, ctx) {
+  postDamage(source, target, _healthDamage, _tag, ctx) {
     if (target.team === source.team || target.deadAt !== null || target.hp <= 0) return;
     if (target.championState["pentakill:executing"]) return;
     const threshold = Number(ctx.mechanics?.threshold ?? 0.1);

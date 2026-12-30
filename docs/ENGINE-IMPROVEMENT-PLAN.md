@@ -129,6 +129,11 @@ Mục tiêu: mọi trait/item/status/champion dùng các primitive chung, không
 - **Pentakill** (`partial`): khi enemy tụt dưới 10% Health sẽ bị execute (true damage bằng HP + shield còn lại), giới hạn 2/3/4 enemy theo tier; `target` được guard để không execute lặp. Còn thiếu summon ghoul.
 - Test engine **189 pass**.
 
+### Phase 2.5 — True Damage A-Side (commit tiếp theo)
+
+- Thêm `TraitHook.postDamage` nhận thêm `tag`; **True Damage** (`partial`): A-Side members gây thêm true damage bằng `18%/30%/67%` (theo tier) của damage đã gây, không retrigger từ damage passive; B-Side/Bling ngoài combat chưa mô phỏng.
+- Trait coverage: **14 implemented / 18 partial / 18 unsupported**. Test engine **190 pass**.
+
 ### Phase 2 — Trait coverage (ưu tiên theo ảnh hưởng combat)
 
 Thứ tự triển khai:

@@ -16,6 +16,7 @@ import { kdaHook } from "./kda.ts";
 import { pentakillHook } from "./pentakill.ts";
 import { renegadeHook } from "./renegade.ts";
 import { slayerHook } from "./slayer.ts";
+import { trueDamageHook } from "./true-damage.ts";
 import { swiftstrikerHook } from "./swiftstriker.ts";
 
 export interface TraitHookContext {
@@ -54,7 +55,7 @@ export interface TraitHook {
   statModifiers?(mechanics: TraitMechanics, tier: number, ctx: TraitHookContext): TraitStatModifierGrant[];
   precision?(unit: UnitRuntime, mechanics: TraitMechanics, tier: number, ctx: TraitHookContext): boolean;
   onTeamUpdate?(mechanics: TraitMechanics, tier: number, ctx: TraitHookContext): void;
-  postDamage?(source: UnitRuntime, target: UnitRuntime, healthDamage: number, ctx: TraitHookContext): void;
+  postDamage?(source: UnitRuntime, target: UnitRuntime, healthDamage: number, tag: string, ctx: TraitHookContext): void;
 }
 
 const TRAIT_HOOKS: Record<string, TraitHook> = {
@@ -68,6 +69,7 @@ const TRAIT_HOOKS: Record<string, TraitHook> = {
   emo: emoHook,
   bodyguard: bodyguardHook,
   pentakill: pentakillHook,
+  trueDamage: trueDamageHook,
   country: countryHook,
   renegade: renegadeHook,
   gufeng: guFengHook,
@@ -243,6 +245,7 @@ export function onTraitDamage(
   source: UnitRuntime,
   target: UnitRuntime,
   healthDamage: number,
+  tag: string,
   time: number,
   state: Map<string, number>,
   callbacks: { damage: NonNullable<TraitHookContext["damage"]> },
@@ -252,7 +255,7 @@ export function onTraitDamage(
     if (!entry?.hook.postDamage) continue;
     const tier = activeTraitTier(dataset, units, source.team, traitId);
     if (tier < 0) continue;
-    entry.hook.postDamage(source, target, healthDamage, contextFor(dataset, units, source.team, tier, time, state, 1, entry.mechanics, callbacks.damage));
+    entry.hook.postDamage(source, target, healthDamage, tag, contextFor(dataset, units, source.team, tier, time, state, 1, entry.mechanics, callbacks.damage));
   }
 }
 

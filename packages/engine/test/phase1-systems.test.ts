@@ -639,3 +639,26 @@ test("Pentakill executes enemies dropped below 10% Health", () => {
   assert.ok(execute);
   assert.equal(execute?.killed, true);
 });
+
+test("True Damage members add bonus true damage based on damage dealt", () => {
+  const data = datasetWith((dataset) => {
+    dataset.champions.duelist!.traits = ["True Damage"];
+    dataset.champions.ranger!.traits = [];
+    dataset.champions.ranger!.ability.canCast = false;
+    dataset.champions.ranger!.stats.hp = 5000;
+    dataset.traits["True Damage"] = trait("True Damage", {
+      breakpoints: [3],
+      mechanics: { kind: "trueDamage", percentByTier: [0.18] },
+    });
+  });
+  const record = run(data, [
+    { name: "Duelist", team: 0, col: 2, row: 5 },
+    { name: "Duelist", team: 0, col: 4, row: 5 },
+    { name: "Duelist", team: 0, col: 0, row: 5 },
+    { name: "Ranger", team: 1, col: 3, row: 4 },
+  ]);
+  const bonus = record.ev.find((event) => event.k === "dmg" && event.src === 1 && event.tag === "True Damage");
+  assert.ok(bonus);
+  assert.equal(bonus?.type, "true");
+  assert.ok((bonus?.v ?? 0) > 0);
+});

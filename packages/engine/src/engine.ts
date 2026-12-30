@@ -2747,7 +2747,7 @@ const omnivamp = omnivampHealAmount(source, healthDamage);
       this.applyStatus(target, lethalPassive.statusName, target.id, null, 1, "refresh");
     }
     if (!killed && healthDamage > 0 && this.options.traits) {
-      onTraitDamage(this.dataset, this.units, source, target, healthDamage, this.time, this.traitState, {
+      onTraitDamage(this.dataset, this.units, source, target, healthDamage, tag, this.time, this.traitState, {
         damage: (damageSource, damageTarget, amount, damageType, tag) =>
           this.damage(damageSource, damageTarget, amount, damageType, false, "passive", 0, new Set(), tag),
       });

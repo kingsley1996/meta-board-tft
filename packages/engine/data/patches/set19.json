@@ -385,6 +385,20 @@
           4
         ]
       }
+    },
+    "True Damage": {
+      "status": "partial",
+      "mechanics": {
+        "kind": "trueDamage",
+        "percentByTier": [
+          0.18,
+          0.3,
+          0.3,
+          0.18,
+          0.3,
+          0.3
+        ]
+      }
     }
   },
   "items": {

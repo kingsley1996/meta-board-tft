@@ -16456,7 +16456,18 @@
       "levels": {},
       "unique": false,
       "countMode": "units",
-      "status": "unsupported"
+      "mechanics": {
+        "kind": "trueDamage",
+        "percentByTier": [
+          0.18,
+          0.3,
+          0.3,
+          0.18,
+          0.3,
+          0.3
+        ]
+      },
+      "status": "partial"
     },
     "Classical": {
       "id": "Classical",
