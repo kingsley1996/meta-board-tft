@@ -1,0 +1,90 @@
+import assert from 'node:assert/strict';
+import type { Server } from 'node:http';
+import test, { type TestContext } from 'node:test';
+import express from 'express';
+import { simulateRouter } from './simulate.ts';
+
+const VALID = {
+  setup: [
+    { name: 'Braum', team: 0, col: 4, row: 4, star: 2, items: ['Gargoyle Stoneplate'] },
+    { name: 'Jinx', team: 1, col: 6, row: 0, star: 2, items: [] },
+  ],
+  seed: 1,
+  opts: { traits: true, critAvg: false, targeting: 'path' },
+};
+
+async function withServer(t: TestContext): Promise<string> {
+  const app = express();
+  app.use(express.json());
+  app.use('/api', simulateRouter);
+  const server: Server = app.listen(0, '127.0.0.1');
+  await new Promise((resolve) => server.once('listening', resolve));
+  t.after(() => server.close());
+  return `http://127.0.0.1:${(server.address() as { port: number }).port}`;
+}
+
+async function post(base: string, body: unknown): Promise<{ status: number; body: Record<string, unknown> }> {
+  const res = await fetch(`${base}/api/simulate`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  return { status: res.status, body: (await res.json()) as Record<string, unknown> };
+}
+
+test('returns a combat record for a valid setup', async (t) => {
+  const base = await withServer(t);
+  const res = await post(base, VALID);
+  assert.equal(res.status, 200);
+  const rec = res.body.rec as { winner: number; frames: unknown[]; units: Record<string, unknown> };
+  assert.ok([0, 1, -1].includes(rec.winner));
+  assert.ok(Array.isArray(rec.frames) && rec.frames.length > 0);
+  assert.ok(Object.keys(rec.units).length >= 2);
+  assert.ok(Array.isArray(res.body.warnings));
+});
+
+test('rejects an unknown champion with 400', async (t) => {
+  const base = await withServer(t);
+  const res = await post(base, { ...VALID, setup: [{ ...VALID.setup[0], name: 'Not A Champion' }, VALID.setup[1]] });
+  assert.equal(res.status, 400);
+  assert.match(String(res.body.error), /Unknown champion/);
+});
+
+test('rejects a fractional hex position with 400', async (t) => {
+  const base = await withServer(t);
+  const res = await post(base, { ...VALID, setup: [{ ...VALID.setup[0], col: 1.5 }, VALID.setup[1]] });
+  assert.equal(res.status, 400);
+  assert.match(String(res.body.error), /outside the board/);
+});
+
+test('rejects non-array items with 400', async (t) => {
+  const base = await withServer(t);
+  const res = await post(base, { ...VALID, setup: [{ ...VALID.setup[0], items: 'Gargoyle Stoneplate' }, VALID.setup[1]] });
+  assert.equal(res.status, 400);
+  assert.match(String(res.body.error), /items/);
+});
+
+test('rejects a malformed body with 400', async (t) => {
+  const base = await withServer(t);
+  const res = await post(base, { setup: [VALID.setup[0]] });
+  assert.equal(res.status, 400);
+  assert.match(String(res.body.error), /2 to 24/);
+});
+
+test('rate limits a burst from one IP with 429 and retryAfter', async (t) => {
+  const base = await withServer(t);
+  let limited: Record<string, unknown> | undefined;
+  let allowed = 0;
+  for (let i = 0; i < 20 && !limited; i += 1) {
+    const res = await post(base, VALID);
+    if (res.status === 429) limited = res.body;
+    else {
+      assert.equal(res.status, 200);
+      allowed += 1;
+    }
+  }
+  assert.ok(limited, 'expected a 429 within 20 requests');
+  assert.equal(limited.error, 'rate_limited');
+  assert.ok(typeof limited.retryAfter === 'number' && limited.retryAfter > 0);
+  assert.ok(allowed <= 12);
+});

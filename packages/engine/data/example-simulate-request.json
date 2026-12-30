@@ -1,0 +1,30 @@
+{
+  "setup": [
+    {
+      "name": "Amumu",
+      "team": 0,
+      "col": 3,
+      "row": 7,
+      "star": 2,
+      "items": ["Giant's Belt", "Chain Vest"]
+    },
+    {
+      "name": "Ziggs",
+      "team": 1,
+      "col": 3,
+      "row": 3,
+      "star": 2,
+      "items": ["Needlessly Large Rod", "Tear Of The Goddess"]
+    }
+  ],
+  "seed": 19,
+  "opts": {
+    "traits": true,
+    "critAvg": false,
+    "targeting": "path",
+    "hype": 0,
+    "level": 8,
+    "collab": [],
+    "augments": [[], []]
+  }
+}

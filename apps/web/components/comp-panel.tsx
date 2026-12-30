@@ -234,18 +234,26 @@ export function CompPanel({
         <div className="flex flex-col items-start gap-2">
           <h3 data-pv="title" className="font-display text-2xl font-bold uppercase leading-tight tracking-tight text-fog">{comp.title}</h3>
           {pbe ? null : (
-            <>
-              <p data-pv="playstyle" className="text-xs font-semibold uppercase tracking-wide text-brand">
-                {t.playstyleLabel}: {comp.playstyle}
-              </p>
+            <p data-pv="playstyle" className="text-xs font-semibold uppercase tracking-wide text-brand">
+              {t.playstyleLabel}: {comp.playstyle}
+            </p>
+          )}
+          <div className="mt-1 flex flex-wrap items-center gap-2">
+            {pbe ? null : (
               <Link
                 href={`/${lang}/assistant?comp=${comp.slug}`}
-                className="smooth mt-1 inline-flex rounded-full border border-line bg-util px-3 py-1.5 text-xs font-semibold text-fog hover:border-brand hover:text-fog"
+                className="smooth inline-flex rounded-full border border-line bg-util px-3 py-1.5 text-xs font-semibold text-fog hover:border-brand hover:text-fog"
               >
                 {t.askAssistant}
               </Link>
-            </>
-          )}
+            )}
+            <Link
+              href={`/${lang}/simulate?a=${comp.slug}`}
+              className="smooth inline-flex rounded-full border border-line bg-util px-3 py-1.5 text-xs font-semibold text-fog hover:border-brand hover:text-fog"
+            >
+              {messages[lang].simulate.fromComp}
+            </Link>
+          </div>
         </div>
         <div data-pv="chips" className="flex flex-wrap items-center justify-center gap-1.5">
           <Chip>{comp.style}</Chip>

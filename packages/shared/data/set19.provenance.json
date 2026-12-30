@@ -1,0 +1,58 @@
+{
+  "generatedAt": "2026-12-02T08:50:31.802Z",
+  "inputs": [
+    {
+      "path": "/Users/samuel/ai-projects/tft-comps/packages/shared/data/set19.json",
+      "sha256": "d9c14111dd5bfbd8abb45fde5ab756b5ead35745e1e1b9448276209cd220eb97",
+      "bytes": 423990
+    },
+    {
+      "path": "/Users/samuel/ai-projects/tft-comps-crawler/.cache/set19-refresh-2026-11-29/metatft/lookup-en.json",
+      "sha256": "65066d46a0a6c909c6f08ffd0d0c99f84a9471f42d45b2346d457bcdcb06a98e",
+      "bytes": 2767648
+    }
+  ],
+  "counts": {
+    "champions": 94,
+    "traits": 50,
+    "items": 159,
+    "augments": 372
+  },
+  "coverage": {
+    "abilities": {
+      "partial": 94
+    },
+    "traits": {
+      "unsupported": 29,
+      "partial": 19,
+      "implemented": 2
+    },
+    "items": {
+      "partial": 124,
+      "not-simulated": 26,
+      "implemented": 9
+    },
+    "augments": {
+      "partial": 25,
+      "empty": 347
+    }
+  },
+  "references": [
+    "https://tactics.tools/info/set-update",
+    "https://data.metatft.com/lookups/TFTSet19_latest_en_us.json",
+    "https://tftips.app/api/catalog/pbe/en/champs",
+    "https://app.blitz.gg/fr/tft/set19",
+    "https://www.youtube.com/watch?v=ehNDT_IYjSQ"
+  ],
+  "assumptions": [
+    "Base Ability Power is 100 because the lookup does not expose it as a unit stat.",
+    "Health uses 1/1.8/3.24 star scaling; attack damage uses damageByStar; AP, armor and magic resist do not star scale.",
+    "Sample-derived champion overrides record attack mana, damage-taken mana rate, mana regen and cast time where the public lookup does not expose them.",
+    "Sampled casters gain 7 mana per attack plus 2 mana per second, while sampled marksmen and fighters gain 10 per attack; sampled ranged champions do not gain mana from damage taken. Unobserved champions keep the 10-per-attack default.",
+    "Adaptive Helm, Guinsoo's Rageblade, Warmog's Armor, Gargoyle Stoneplate, Crownguard, Void Staff and Spear of Shojin have evidence-backed combat hooks; other items remain partial or empty.",
+    "Arcanist, Bodyguard, Frontman, Hyperpop, Illbeats, Indie, Jazz, Slayer and Swiftstriker have sample-backed stat levels; their ramp, mix, threshold and conditional parts remain partial.",
+    "Emo, Tango and Trickshot have evidence-backed combat hooks; other traits remain explicitly unsupported.",
+    "Draven's direct-hit delay and persistent vortex timing/radius/splitting are modeled from the public skill description and sample-sim response; exact AD/AP scaling remains uncalibrated.",
+    "Only the listed ability overrides are simulated; all other abilities are explicitly unsupported."
+  ]
+}

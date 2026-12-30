@@ -1,0 +1,25 @@
+import { starValue } from "../systems/damage.ts";
+import type { ChampionBehavior } from "./types.ts";
+
+export const olafBehavior: ChampionBehavior = {
+  onBasicAttackHit(unit) {
+    return { healAmount: unit.stats.hp * 0.01 + starValue([12, 16, 25], unit.star) };
+  },
+
+  onLethalDamage() {
+    return {
+      recoveryDuration: 0.8,
+      attackSpeedMultiplier: 2,
+      healthDrainPercent: 0.22,
+      recoveryStatusName: "Ragnarok 'n' Roll: hồi sinh",
+      statusName: "Ragnarok 'n' Roll",
+    };
+  },
+
+  onPassiveFx(_unit, trigger, _target, _units, emit) {
+    if (trigger !== "lethal") return;
+    emit({ kind: "transform", color: "rage", duration: 0.6, anchor: "source" });
+    emit({ kind: "text", color: "rage", duration: 1.2, anchor: "source" });
+    emit({ kind: "aura", color: "rage", radius: 0.5, duration: 999, anchor: "source" });
+  },
+};

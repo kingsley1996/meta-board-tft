@@ -1,0 +1,19 @@
+{
+  "name": "@tftiq/engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18.0" },
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "test": "node --test 'test/*.test.ts'",
+    "typecheck": "tsc --noEmit",
+    "simulate": "node src/cli.ts",
+    "dataset": "node scripts/build-set19-dataset.mjs",
+    "compare:samples": "node scripts/compare-saved-samples.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "@types/node": "^24.0.0"
+  }
+}

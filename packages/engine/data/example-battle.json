@@ -1,0 +1,32 @@
+{
+  "setup": [
+    {
+      "id": "blue-amumu",
+      "championId": "DA_Amumu19",
+      "team": 0,
+      "position": { "col": 3, "row": 7 },
+      "star": 2,
+      "items": ["DA_Component_GiantsBelt", "DA_Component_ChainVest"]
+    },
+    {
+      "id": "red-ziggs",
+      "championId": "DA_Ziggs19",
+      "team": 1,
+      "position": { "col": 3, "row": 3 },
+      "star": 2,
+      "items": ["DA_Component_NeedlesslyLargeRod", "DA_Component_TearOfTheGoddess"]
+    }
+  ],
+  "options": {
+    "seed": 19,
+    "traits": true,
+    "critAvg": false,
+    "targeting": "path",
+    "hype": 0,
+    "level": 8,
+    "collab": [],
+    "augments": [[], []],
+    "tickInterval": 0.03333333333333333,
+    "maxTime": 45
+  }
+}

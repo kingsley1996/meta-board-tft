@@ -8,6 +8,7 @@ import { deleteGuide, guideExists, isGuideKind, listGuides, validateGuidePayload
 import { assistantRouter } from './assistant/index.ts';
 import { translateText } from './assistant/translate.ts';
 import { voiceRouter } from './voice.ts';
+import { simulateRouter } from './simulate.ts';
 import { authRouter, currentAccountUser, currentSessionUser, type AuthedRequest } from './auth-routes.ts';
 import { membershipRouter } from './membership/routes.ts';
 import { adminMembershipRouter } from './membership/admin-routes.ts';
@@ -428,6 +429,9 @@ app.use('/api/assistant', resolveSessionUser);
 app.use('/api/voice', resolveSessionUser);
 app.use('/api/assistant', assistantRouter);
 app.use('/api/voice', voiceRouter);
+// Battle simulator: stateless, anonymous, rate-limited inside the router. Mounted
+// before the error handler so an unexpected engine throw answers the same 500 JSON.
+app.use('/api', simulateRouter);
 
 app.use((error: Error, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
   console.error(error);

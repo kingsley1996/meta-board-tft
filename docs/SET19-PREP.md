@@ -20,6 +20,13 @@ những chỗ kế hoạch cũ chưa thấy.
 Riot chưa đăng bài set 19 trên trang tin `vi-vn` (index chỉ có teaser "nhóm nhạc" ngày 2/11). Vì vậy
 **không tự đặt tên tiếng Việt**: `set.json.upcoming.name` chỉ có `en` cho tới khi Riot công bố.
 
+## Công cụ Mô phỏng trận đấu
+
+Tool `/[lang]/simulate` gọi `POST /api/simulate` để chạy engine Set 19
+(`@tftiq/engine`, dữ liệu tại `packages/shared/data/set19.dataset.json`). Vào tool từ
+trang Comp (nút "Mô phỏng trận") hoặc từ Builder (nút "Mô phỏng với đội này").
+Cách sinh lại dataset nằm trong [`ENGINE.md`](ENGINE.md#data-pipeline-regenerating-the-dataset).
+
 ## 2. Roster
 
 **94 tướng**, không có 6 vàng:

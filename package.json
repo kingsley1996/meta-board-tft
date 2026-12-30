@@ -8,6 +8,7 @@
   "workspaces": [
     "apps/web",
     "apps/api",
+    "packages/engine",
     "packages/shared"
   ],
   "scripts": {
@@ -19,13 +20,14 @@
     "extract-translations": "npm run extract-translations --workspace @tftiq/web",
     "test:server": "npm test --workspace @tftiq/api",
     "test:web": "node --test 'apps/web/lib/*.test.ts'",
-    "typecheck": "npm run typecheck --workspace @tftiq/web && npm run typecheck --workspace @tftiq/api",
+    "typecheck": "npm run typecheck --workspace @tftiq/web && npm run typecheck --workspace @tftiq/api && npm run typecheck --workspace @tftiq/engine",
     "test:e2e": "playwright test",
     "test:eval": "npm run eval --workspace @tftiq/api",
     "build:knowledge": "npm run build:knowledge --workspace @tftiq/api",
     "test:rag": "npm run test:rag --workspace @tftiq/api",
     "test:quality": "npm run test:quality --workspace @tftiq/api",
-    "test:accuracy": "npm run test:accuracy --workspace @tftiq/api"
+    "test:accuracy": "npm run test:accuracy --workspace @tftiq/api",
+    "test:engine": "npm test --workspace @tftiq/engine"
   },
   "devDependencies": {
     "playwright": "^1.64.1",

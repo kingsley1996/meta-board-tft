@@ -19,7 +19,8 @@
       "@tftiq/shared/economy-match": ["../../packages/shared/src/economy-match.ts"],
       "@tftiq/shared/speech-text": ["../../packages/shared/src/speech-text.ts"],
       "@tftiq/shared/translation-id": ["../../packages/shared/src/translation-id.ts"],
-      "@tftiq/shared/data/*": ["../../packages/shared/data/*"]
+      "@tftiq/shared/data/*": ["../../packages/shared/data/*"],
+      "@tftiq/engine": ["../../packages/engine/src/index.ts"]
     }
   },
   "include": ["src/**/*.ts", "seed/**/*.ts"]

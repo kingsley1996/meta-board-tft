@@ -1,0 +1,29 @@
+import { starValue } from "../systems/damage.ts";
+import { distance as hexDistance } from "../hex.ts";
+import type { ChampionBehavior } from "./types.ts";
+
+// Mordekaiser — "Hand of Doom": after casting, his attacks are replaced by a slam
+// (magic damage to the target) that also hits nearby enemies in a circle.
+export const mordekaiserBehavior: ChampionBehavior = {
+  onCastComplete(unit) {
+    unit.championState.slam = 1;
+    // "For the rest of combat, gain 20% Omnivamp."
+    unit.stats.omnivamp = 0.2;
+  },
+  modifyBasicAttack(unit, attack) {
+    if (!unit.championState.slam) return attack;
+    return {
+      amount: starValue([300, 480, 3000], unit.star),
+      damageType: "magic",
+      canCrit: false,
+      effectTag: "slam",
+    };
+  },
+  onBasicAttackArea(unit, target, units) {
+    if (!unit.championState.slam) return [];
+    const amount = starValue([70, 105, 1500], unit.star);
+    return units
+      .filter((other) => other.id !== target.id && other.team !== unit.team && other.hp > 0 && hexDistance(unit.position, other.position) <= 2)
+      .map((other) => ({ target: other, amount, damageType: "magic" as const, effectTag: "slam", canCrit: false }));
+  },
+};

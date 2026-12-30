@@ -63,6 +63,7 @@ jobs:
         run: |
           npm run test:web
           npm run test:server
+          npm run test:engine
 
       - name: Seed the database and start the API
         env:

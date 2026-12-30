@@ -16,7 +16,7 @@ function positiveNumber(value: string | undefined, fallback: number): number {
  *  cookie, which made a shared machine one account and a cleared cookie free quota —
  *  the account's `chat_per_day` bucket is the budget now (task #83), and this gate
  *  stays only to stop one client from flooding the inference queue. */
-export function checkRateLimit(key: string): { allowed: true } | { allowed: false; retryAfter: number } {
+export function checkRateLimit(key: string, perWindowOverride?: number): { allowed: true } | { allowed: false; retryAfter: number } {
   const now = Date.now();
   if (hits.size > MAX_TRACKED_KEYS) {
     for (const [tracked, entry] of hits) {
@@ -24,7 +24,7 @@ export function checkRateLimit(key: string): { allowed: true } | { allowed: fals
     }
   }
 
-  const perWindow = positiveNumber(process.env.ASSISTANT_RATE_LIMIT, DEFAULT_PER_WINDOW);
+  const perWindow = perWindowOverride ?? positiveNumber(process.env.ASSISTANT_RATE_LIMIT, DEFAULT_PER_WINDOW);
   const previous = hits.get(key);
   if (!previous || previous.resetAt <= now) {
     hits.set(key, { count: 1, resetAt: now + WINDOW_MS });

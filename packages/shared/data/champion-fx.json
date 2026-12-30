@@ -1,0 +1,1819 @@
+{
+  "Amumu": [
+    {
+      "kind": "burst",
+      "color": "heal",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 0.6
+    },
+    {
+      "kind": "burst",
+      "color": "web",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 0.5
+    }
+  ],
+  "Aphelios": [
+    {
+      "kind": "aura",
+      "color": "physical",
+      "anchor": "source",
+      "duration": 4,
+      "radius": 0.5
+    },
+    {
+      "kind": "burst",
+      "color": "physical",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 0.6
+    }
+  ],
+  "Gnar": [
+    {
+      "kind": "burst",
+      "color": "physical",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 0.45
+    }
+  ],
+  "Jhin": [
+    {
+      "kind": "aura",
+      "color": "gold",
+      "anchor": "source",
+      "duration": 8.17,
+      "radius": 0.5
+    },
+    {
+      "kind": "text",
+      "color": "gold",
+      "anchor": "source",
+      "duration": 1.2
+    },
+    {
+      "kind": "transform",
+      "color": "gold",
+      "anchor": "source",
+      "duration": 0.6
+    },
+    {
+      "kind": "burst",
+      "color": "gold",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 0.6
+    },
+    {
+      "kind": "beam",
+      "color": "gold",
+      "anchor": "target",
+      "duration": 0.15,
+      "width": 0.06
+    }
+  ],
+  "Kennen": [
+    {
+      "kind": "aura",
+      "color": "electric",
+      "anchor": "source",
+      "duration": 25.63,
+      "radius": 0.5
+    },
+    {
+      "kind": "beam",
+      "color": "electric",
+      "anchor": "target",
+      "duration": 0.2,
+      "width": 0.08
+    }
+  ],
+  "Olaf": [
+    {
+      "kind": "aura",
+      "color": "rage",
+      "anchor": "source",
+      "duration": 4.8,
+      "radius": 0.5
+    },
+    {
+      "kind": "text",
+      "color": "rage",
+      "anchor": "source",
+      "duration": 1.2
+    },
+    {
+      "kind": "transform",
+      "color": "rage",
+      "anchor": "source",
+      "duration": 0.6
+    }
+  ],
+  "Sona": [
+    {
+      "kind": "text",
+      "color": "magic",
+      "anchor": "source",
+      "duration": 1.2
+    },
+    {
+      "kind": "burst",
+      "color": "magic",
+      "anchor": "target",
+      "duration": 0.6,
+      "radius": 3
+    },
+    {
+      "kind": "burst",
+      "color": "shield",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 0.5
+    },
+    {
+      "kind": "beam",
+      "color": "magic",
+      "anchor": "target",
+      "duration": 0.25,
+      "width": 0.06,
+      "perHit": true
+    },
+    {
+      "kind": "beam",
+      "color": "shield",
+      "anchor": "target",
+      "duration": 0.25,
+      "width": 0.05,
+      "perHit": true
+    }
+  ],
+  "Teemo": [
+    {
+      "kind": "hexes",
+      "color": "toxic",
+      "anchor": "target",
+      "duration": 0.45
+    },
+    {
+      "kind": "burst",
+      "color": "toxic",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 1.3
+    }
+  ],
+  "Zeri": [
+    {
+      "kind": "aura",
+      "color": "electric",
+      "anchor": "target",
+      "duration": 2.5,
+      "radius": 0.5
+    },
+    {
+      "kind": "text",
+      "color": "electric",
+      "anchor": "source",
+      "duration": 1.2
+    },
+    {
+      "kind": "burst",
+      "color": "electric",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 1
+    }
+  ],
+  "Sett": [
+    {
+      "kind": "burst",
+      "color": "physical",
+      "anchor": "target",
+      "duration": 0.3,
+      "radius": 0.45
+    },
+    {
+      "kind": "slash",
+      "color": "physical",
+      "anchor": "target",
+      "duration": 0.25,
+      "size": 0.65
+    }
+  ],
+  "Lee Sin": [
+    {
+      "kind": "hexes",
+      "color": "fire",
+      "anchor": "target",
+      "duration": 0.45
+    },
+    {
+      "kind": "burst",
+      "color": "fire",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 2.6
+    },
+    {
+      "kind": "hexes",
+      "color": "gold",
+      "anchor": "target",
+      "duration": 0.4
+    },
+    {
+      "kind": "aura",
+      "color": "gold",
+      "anchor": "source",
+      "duration": 0.3,
+      "radius": 0.6
+    },
+    {
+      "kind": "slash",
+      "color": "gold",
+      "anchor": "target",
+      "duration": 0.15,
+      "size": 0.5
+    },
+    {
+      "kind": "burst",
+      "color": "true",
+      "anchor": "target",
+      "duration": 0.03,
+      "radius": 0.9
+    }
+  ],
+  "Yunara": [
+    {
+      "kind": "aura",
+      "color": "arcane",
+      "anchor": "source",
+      "duration": 11.5,
+      "radius": 0.5
+    },
+    {
+      "kind": "text",
+      "color": "arcane",
+      "anchor": "source",
+      "duration": 1.2
+    },
+    {
+      "kind": "beam",
+      "color": "arcane",
+      "anchor": "target",
+      "duration": 0.15,
+      "width": 0.08
+    }
+  ],
+  "Katarina": [
+    {
+      "kind": "hexes",
+      "color": "magic",
+      "anchor": "target",
+      "duration": 0.4
+    },
+    {
+      "kind": "aura",
+      "color": "magic",
+      "anchor": "source",
+      "duration": 0.35,
+      "radius": 0.55
+    },
+    {
+      "kind": "slash",
+      "color": "magic",
+      "anchor": "target",
+      "duration": 0.25,
+      "size": 0.55
+    }
+  ],
+  "Kayn": [
+    {
+      "kind": "slash",
+      "color": "physical",
+      "anchor": "target",
+      "duration": 0.25,
+      "size": 0.6
+    }
+  ],
+  "Taric": [
+    {
+      "kind": "beam",
+      "color": "shield",
+      "anchor": "target",
+      "duration": 0.5,
+      "width": 0.1
+    },
+    {
+      "kind": "burst",
+      "color": "shield",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 0.6
+    }
+  ],
+  "Neeko": [
+    {
+      "kind": "beam",
+      "color": "magic",
+      "anchor": "target",
+      "duration": 0.18,
+      "width": 0.12
+    },
+    {
+      "kind": "beam",
+      "color": "gold",
+      "anchor": "target",
+      "duration": 0.18,
+      "width": 0.12
+    },
+    {
+      "kind": "beam",
+      "color": "arcane",
+      "anchor": "target",
+      "duration": 0.18,
+      "width": 0.12
+    }
+  ],
+  "Ziggs": [
+    {
+      "kind": "hexes",
+      "color": "fire",
+      "anchor": "target",
+      "duration": 0.5
+    },
+    {
+      "kind": "burst",
+      "color": "fire",
+      "anchor": "target",
+      "duration": 0.45,
+      "radius": 1.3
+    }
+  ],
+  "Varus": [
+    {
+      "kind": "hexes",
+      "color": "arcane",
+      "anchor": "target",
+      "duration": 0.6
+    },
+    {
+      "kind": "rain",
+      "color": "arcane",
+      "anchor": "target",
+      "duration": 0.45
+    }
+  ],
+  "Kobuko": [
+    {
+      "kind": "aura",
+      "color": "heal",
+      "anchor": "source",
+      "duration": 8,
+      "radius": 0.5
+    },
+    {
+      "kind": "text",
+      "color": "heal",
+      "anchor": "source",
+      "duration": 1.2
+    },
+    {
+      "kind": "burst",
+      "color": "heal",
+      "anchor": "target",
+      "duration": 0.35,
+      "radius": 0.5
+    }
+  ],
+  "Lillia": [
+    {
+      "kind": "hexes",
+      "color": "arcane",
+      "anchor": "target",
+      "duration": 0.5
+    },
+    {
+      "kind": "burst",
+      "color": "arcane",
+      "anchor": "target",
+      "duration": 0.45,
+      "radius": 1.2
+    },
+    {
+      "kind": "burst",
+      "color": "heal",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 0.5
+    }
+  ],
+  "Elise": [
+    {
+      "kind": "aura",
+      "color": "web",
+      "anchor": "source",
+      "duration": 16.57,
+      "radius": 0.42
+    },
+    {
+      "kind": "text",
+      "color": "web",
+      "anchor": "source",
+      "duration": 1.2
+    },
+    {
+      "kind": "transform",
+      "color": "web",
+      "anchor": "source",
+      "duration": 0.6
+    },
+    {
+      "kind": "burst",
+      "color": "web",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 0.5
+    }
+  ],
+  "Zoe": [
+    {
+      "kind": "burst",
+      "color": "arcane",
+      "anchor": "target",
+      "duration": 0.35,
+      "radius": 0.6
+    }
+  ],
+  "Lucian": [
+    {
+      "kind": "beam",
+      "color": "gold",
+      "anchor": "target",
+      "duration": 0.12,
+      "width": 0.06
+    }
+  ],
+  "Ashe": [
+    {
+      "kind": "aura",
+      "color": "magic",
+      "anchor": "source",
+      "duration": 4.57,
+      "radius": 0.5
+    }
+  ],
+  "Ezreal": [
+    {
+      "kind": "aura",
+      "color": "gold",
+      "anchor": "target",
+      "duration": 1,
+      "radius": 0.42
+    },
+    {
+      "kind": "hexes",
+      "color": "gold",
+      "anchor": "target",
+      "duration": 0.45
+    },
+    {
+      "kind": "burst",
+      "color": "gold",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 1.4
+    },
+    {
+      "kind": "beam",
+      "color": "gold",
+      "anchor": "target",
+      "duration": 0.2,
+      "width": 0.07
+    }
+  ],
+  "Jax": [
+    {
+      "kind": "burst",
+      "color": "magic",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 0.5
+    },
+    {
+      "kind": "slash",
+      "color": "magic",
+      "anchor": "target",
+      "duration": 0.25,
+      "size": 0.6
+    }
+  ],
+  "Illaoi": [
+    {
+      "kind": "burst",
+      "color": "heal",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 0.5
+    }
+  ],
+  "Qiyana": [
+    {
+      "kind": "text",
+      "color": "heal",
+      "anchor": "source",
+      "duration": 1.2
+    },
+    {
+      "kind": "text",
+      "color": "fire",
+      "anchor": "source",
+      "duration": 1.2
+    },
+    {
+      "kind": "burst",
+      "color": "heal",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 0.7
+    },
+    {
+      "kind": "burst",
+      "color": "fire",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 0.7
+    }
+  ],
+  "Gragas": [
+    {
+      "kind": "aura",
+      "color": "heal",
+      "anchor": "source",
+      "duration": 5,
+      "radius": 0.5
+    },
+    {
+      "kind": "text",
+      "color": "heal",
+      "anchor": "source",
+      "duration": 1.2
+    }
+  ],
+  "Nasus": [
+    {
+      "kind": "hexes",
+      "color": "arcane",
+      "anchor": "target",
+      "duration": 5
+    }
+  ],
+  "Lulu": [
+    {
+      "kind": "aura",
+      "color": "arcane",
+      "anchor": "target",
+      "duration": 5,
+      "radius": 0.48
+    },
+    {
+      "kind": "aura",
+      "color": "heal",
+      "anchor": "source",
+      "duration": 5,
+      "radius": 0.62
+    },
+    {
+      "kind": "text",
+      "color": "arcane",
+      "anchor": "target",
+      "duration": 1.2
+    },
+    {
+      "kind": "transform",
+      "color": "heal",
+      "anchor": "source",
+      "duration": 0.6
+    },
+    {
+      "kind": "beam",
+      "color": "arcane",
+      "anchor": "target",
+      "duration": 0.3,
+      "width": 0.08
+    },
+    {
+      "kind": "beam",
+      "color": "heal",
+      "anchor": "target",
+      "duration": 0.3,
+      "width": 0.08
+    },
+    {
+      "kind": "burst",
+      "color": "heal",
+      "anchor": "target",
+      "duration": 0.3,
+      "radius": 1.3
+    }
+  ],
+  "Lux": [
+    {
+      "kind": "burst",
+      "color": "gold",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 0.6
+    },
+    {
+      "kind": "beam",
+      "color": "gold",
+      "anchor": "target",
+      "duration": 0.35,
+      "width": 0.2
+    }
+  ],
+  "Renata Glasc": [
+    {
+      "kind": "burst",
+      "color": "toxic",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 0.5
+    },
+    {
+      "kind": "beam",
+      "color": "toxic",
+      "anchor": "target",
+      "duration": 0.25,
+      "width": 0.07
+    }
+  ],
+  "Karthus": [
+    {
+      "kind": "hexes",
+      "color": "arcane",
+      "anchor": "target",
+      "duration": 0.5
+    },
+    {
+      "kind": "burst",
+      "color": "arcane",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 0.7
+    },
+    {
+      "kind": "transform",
+      "color": "arcane",
+      "anchor": "target",
+      "duration": 0.4
+    }
+  ],
+  "Annie": [
+    {
+      "kind": "burst",
+      "color": "shield",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 0.6
+    },
+    {
+      "kind": "burst",
+      "color": "fire",
+      "anchor": "target",
+      "duration": 0.3,
+      "radius": 0.4
+    }
+  ],
+  "Tristana": [
+    {
+      "kind": "text",
+      "color": "fire",
+      "anchor": "target",
+      "duration": 1.2
+    },
+    {
+      "kind": "burst",
+      "color": "fire",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 0.45
+    }
+  ],
+  "Seraphine": [
+    {
+      "kind": "aura",
+      "color": "magic",
+      "anchor": "source",
+      "duration": 3,
+      "radius": 0.55
+    }
+  ],
+  "Camille": [
+    {
+      "kind": "beam",
+      "color": "physical",
+      "anchor": "target",
+      "duration": 0.3,
+      "width": 0.05
+    },
+    {
+      "kind": "slash",
+      "color": "physical",
+      "anchor": "target",
+      "duration": 0.25,
+      "size": 0.6
+    }
+  ],
+  "Renekton": [
+    {
+      "kind": "transform",
+      "color": "rage",
+      "anchor": "source",
+      "duration": 0.6
+    },
+    {
+      "kind": "hexes",
+      "color": "physical",
+      "anchor": "target",
+      "duration": 0.45
+    },
+    {
+      "kind": "aura",
+      "color": "physical",
+      "anchor": "source",
+      "duration": 0.4,
+      "radius": 0.6
+    }
+  ],
+  "Kai'Sa": [
+    {
+      "kind": "text",
+      "color": "arcane",
+      "anchor": "source",
+      "duration": 1.2
+    },
+    {
+      "kind": "burst",
+      "color": "arcane",
+      "anchor": "target",
+      "duration": 0.25,
+      "radius": 0.3
+    }
+  ],
+  "Briar": [
+    {
+      "kind": "aura",
+      "color": "rage",
+      "anchor": "source",
+      "duration": 1.5,
+      "radius": 0.5
+    },
+    {
+      "kind": "hexes",
+      "color": "rage",
+      "anchor": "target",
+      "duration": 0.45
+    },
+    {
+      "kind": "burst",
+      "color": "rage",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 1.5
+    }
+  ],
+  "Senna": [
+    {
+      "kind": "aura",
+      "color": "heal",
+      "anchor": "target",
+      "duration": 3.53,
+      "radius": 0.42
+    },
+    {
+      "kind": "burst",
+      "color": "heal",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 0.8
+    }
+  ],
+  "Evelynn": [
+    {
+      "kind": "slash",
+      "color": "arcane",
+      "anchor": "target",
+      "duration": 0.25,
+      "size": 0.65
+    }
+  ],
+  "Swain": [
+    {
+      "kind": "aura",
+      "color": "rage",
+      "anchor": "source",
+      "duration": 34.87,
+      "radius": 0.6
+    },
+    {
+      "kind": "text",
+      "color": "rage",
+      "anchor": "source",
+      "duration": 1.2
+    },
+    {
+      "kind": "transform",
+      "color": "rage",
+      "anchor": "source",
+      "duration": 0.6
+    },
+    {
+      "kind": "burst",
+      "color": "rage",
+      "anchor": "target",
+      "duration": 0.3,
+      "radius": 1.4,
+      "perHit": true
+    }
+  ],
+  "Galio": [
+    {
+      "kind": "burst",
+      "color": "shield",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 0.6
+    },
+    {
+      "kind": "burst",
+      "color": "magic",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 0.8
+    },
+    {
+      "kind": "beam",
+      "color": "magic",
+      "anchor": "target",
+      "duration": 0.3,
+      "width": 0.14
+    }
+  ],
+  "Syndra": [
+    {
+      "kind": "burst",
+      "color": "arcane",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 0.6
+    }
+  ],
+  "Braum": [
+    {
+      "kind": "hexes",
+      "color": "magic",
+      "anchor": "target",
+      "duration": 0.45
+    },
+    {
+      "kind": "burst",
+      "color": "shield",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 0.6
+    },
+    {
+      "kind": "burst",
+      "color": "magic",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 1.4
+    }
+  ],
+  "Malzahar": [
+    {
+      "kind": "beam",
+      "color": "arcane",
+      "anchor": "target",
+      "duration": 0.45,
+      "width": 0.12,
+      "perHit": true
+    },
+    {
+      "kind": "hexes",
+      "color": "arcane",
+      "anchor": "target",
+      "duration": 0.45,
+      "perHit": true
+    },
+    {
+      "kind": "burst",
+      "color": "arcane",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 1.5,
+      "perHit": true
+    }
+  ],
+  "Ekko": [
+    {
+      "kind": "transform",
+      "color": "electric",
+      "anchor": "source",
+      "duration": 0.6
+    },
+    {
+      "kind": "burst",
+      "color": "electric",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 0.5
+    },
+    {
+      "kind": "slash",
+      "color": "electric",
+      "anchor": "target",
+      "duration": 0.25,
+      "size": 0.6
+    }
+  ],
+  "Tibbers": [
+    {
+      "kind": "aura",
+      "color": "fire",
+      "anchor": "source",
+      "duration": 6,
+      "radius": 0.6
+    },
+    {
+      "kind": "text",
+      "color": "fire",
+      "anchor": "source",
+      "duration": 1.2
+    },
+    {
+      "kind": "transform",
+      "color": "fire",
+      "anchor": "source",
+      "duration": 0.6
+    },
+    {
+      "kind": "burst",
+      "color": "shield",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 0.7
+    }
+  ],
+  "K'Sante": [
+    {
+      "kind": "beam",
+      "color": "taunt",
+      "anchor": "target",
+      "duration": 0.5,
+      "width": 0.04
+    },
+    {
+      "kind": "hexes",
+      "color": "physical",
+      "anchor": "target",
+      "duration": 0.45
+    },
+    {
+      "kind": "burst",
+      "color": "shield",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 0.6
+    },
+    {
+      "kind": "slash",
+      "color": "physical",
+      "anchor": "target",
+      "duration": 0.25,
+      "size": 0.7
+    }
+  ],
+  "Yasuo": [
+    {
+      "kind": "text",
+      "color": "magic",
+      "anchor": "source",
+      "duration": 1.2
+    },
+    {
+      "kind": "transform",
+      "color": "magic",
+      "anchor": "target",
+      "duration": 1
+    },
+    {
+      "kind": "hexes",
+      "color": "magic",
+      "anchor": "target",
+      "duration": 0.45
+    },
+    {
+      "kind": "burst",
+      "color": "magic",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 1.6
+    },
+    {
+      "kind": "slash",
+      "color": "magic",
+      "anchor": "target",
+      "duration": 0.25,
+      "size": 0.6
+    }
+  ],
+  "Locke": [
+    {
+      "kind": "hexes",
+      "color": "magic",
+      "anchor": "target",
+      "duration": 0.35
+    },
+    {
+      "kind": "burst",
+      "color": "magic",
+      "anchor": "target",
+      "duration": 0.3,
+      "radius": 1
+    },
+    {
+      "kind": "slash",
+      "color": "magic",
+      "anchor": "target",
+      "duration": 0.25,
+      "size": 0.75
+    }
+  ],
+  "Shyvana": [
+    {
+      "kind": "aura",
+      "color": "fire",
+      "anchor": "source",
+      "duration": 23,
+      "radius": 0.6
+    },
+    {
+      "kind": "text",
+      "color": "fire",
+      "anchor": "source",
+      "duration": 1.2
+    },
+    {
+      "kind": "transform",
+      "color": "fire",
+      "anchor": "source",
+      "duration": 0.6
+    },
+    {
+      "kind": "hexes",
+      "color": "fire",
+      "anchor": "target",
+      "duration": 0.45
+    },
+    {
+      "kind": "burst",
+      "color": "shield",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 0.7
+    },
+    {
+      "kind": "burst",
+      "color": "fire",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 1.3
+    }
+  ],
+  "Ahri": [
+    {
+      "kind": "aura",
+      "color": "magic",
+      "anchor": "source",
+      "duration": 0.9,
+      "radius": 0.55
+    }
+  ],
+  "Yuumi": [
+    {
+      "kind": "text",
+      "color": "arcane",
+      "anchor": "target",
+      "duration": 1.2
+    },
+    {
+      "kind": "burst",
+      "color": "arcane",
+      "anchor": "target",
+      "duration": 0.3,
+      "radius": 0.45
+    }
+  ],
+  "Graves": [
+    {
+      "kind": "burst",
+      "color": "physical",
+      "anchor": "target",
+      "duration": 0.25,
+      "radius": 0.45
+    }
+  ],
+  "Vayne": [
+    {
+      "kind": "aura",
+      "color": "arcane",
+      "anchor": "source",
+      "duration": 3.47,
+      "radius": 0.5
+    },
+    {
+      "kind": "text",
+      "color": "arcane",
+      "anchor": "source",
+      "duration": 1.2
+    },
+    {
+      "kind": "burst",
+      "color": "arcane",
+      "anchor": "target",
+      "duration": 0.3,
+      "radius": 0.5
+    },
+    {
+      "kind": "burst",
+      "color": "true",
+      "anchor": "target",
+      "duration": 0.3,
+      "radius": 0.45
+    }
+  ],
+  "Zac": [
+    {
+      "kind": "aura",
+      "color": "heal",
+      "anchor": "source",
+      "duration": 2,
+      "radius": 0.6
+    },
+    {
+      "kind": "hexes",
+      "color": "heal",
+      "anchor": "target",
+      "duration": 0.45
+    },
+    {
+      "kind": "burst",
+      "color": "heal",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 1.6
+    }
+  ],
+  "Yone": [
+    {
+      "kind": "burst",
+      "color": "arcane",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 0.7
+    },
+    {
+      "kind": "slash",
+      "color": "physical",
+      "anchor": "target",
+      "duration": 0.15,
+      "size": 0.5
+    },
+    {
+      "kind": "slash",
+      "color": "arcane",
+      "anchor": "target",
+      "duration": 0.15,
+      "size": 0.5
+    }
+  ],
+  "Kayle": [
+    {
+      "kind": "aura",
+      "color": "gold",
+      "anchor": "source",
+      "duration": 0.67,
+      "radius": 0.55
+    },
+    {
+      "kind": "transform",
+      "color": "gold",
+      "anchor": "source",
+      "duration": 0.6
+    },
+    {
+      "kind": "hexes",
+      "color": "gold",
+      "anchor": "target",
+      "duration": 0.6
+    },
+    {
+      "kind": "rain",
+      "color": "gold",
+      "anchor": "target",
+      "duration": 0.45
+    }
+  ],
+  "Garen": [
+    {
+      "kind": "aura",
+      "color": "heal",
+      "anchor": "source",
+      "duration": 0.9,
+      "radius": 0.5
+    },
+    {
+      "kind": "slash",
+      "color": "gold",
+      "anchor": "target",
+      "duration": 0.25,
+      "size": 0.6
+    }
+  ],
+  "Alune": [
+    {
+      "kind": "hexes",
+      "color": "arcane",
+      "anchor": "target",
+      "duration": 0.6
+    },
+    {
+      "kind": "transform",
+      "color": "arcane",
+      "anchor": "target",
+      "duration": 0.45
+    },
+    {
+      "kind": "burst",
+      "color": "arcane",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 2.6
+    }
+  ],
+  "Thresh": [
+    {
+      "kind": "beam",
+      "color": "toxic",
+      "anchor": "target",
+      "duration": 3,
+      "width": 0.06
+    },
+    {
+      "kind": "burst",
+      "color": "heal",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 0.6
+    }
+  ],
+  "Leona": [
+    {
+      "kind": "rain",
+      "color": "gold",
+      "anchor": "target",
+      "duration": 0.3,
+      "perHit": true
+    },
+    {
+      "kind": "burst",
+      "color": "gold",
+      "anchor": "target",
+      "duration": 0.25,
+      "radius": 0.4,
+      "perHit": true
+    }
+  ],
+  "Mel": [
+    {
+      "kind": "burst",
+      "color": "gold",
+      "anchor": "target",
+      "duration": 0.25,
+      "radius": 0.35,
+      "perHit": true
+    }
+  ],
+  "Xayah": [
+    {
+      "kind": "aura",
+      "color": "arcane",
+      "anchor": "source",
+      "duration": 1.2,
+      "radius": 0.6
+    },
+    {
+      "kind": "burst",
+      "color": "arcane",
+      "anchor": "target",
+      "duration": 0.2,
+      "radius": 0.3,
+      "perHit": true
+    }
+  ],
+  "Wukong": [
+    {
+      "kind": "aura",
+      "color": "gold",
+      "anchor": "source",
+      "duration": 0.85,
+      "radius": 1.6
+    },
+    {
+      "kind": "hexes",
+      "color": "gold",
+      "anchor": "target",
+      "duration": 0.45
+    },
+    {
+      "kind": "burst",
+      "color": "heal",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 0.6
+    },
+    {
+      "kind": "burst",
+      "color": "gold",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 0.6
+    },
+    {
+      "kind": "slash",
+      "color": "gold",
+      "anchor": "target",
+      "duration": 0.25,
+      "size": 0.55
+    }
+  ],
+  "Jinx": [
+    {
+      "kind": "burst",
+      "color": "fire",
+      "anchor": "target",
+      "duration": 0.3,
+      "radius": 0.5,
+      "perHit": true
+    }
+  ],
+  "Alistar": [
+    {
+      "kind": "hexes",
+      "color": "physical",
+      "anchor": "target",
+      "duration": 0.45
+    },
+    {
+      "kind": "burst",
+      "color": "heal",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 0.6
+    },
+    {
+      "kind": "burst",
+      "color": "physical",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 3.6
+    }
+  ],
+  "Yorick": [
+    {
+      "kind": "hexes",
+      "color": "magic",
+      "anchor": "target",
+      "duration": 3
+    },
+    {
+      "kind": "burst",
+      "color": "magic",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 2.6
+    }
+  ],
+  "Aurora": [
+    {
+      "kind": "burst",
+      "color": "magic",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 0.6,
+      "perHit": true
+    },
+    {
+      "kind": "transform",
+      "color": "magic",
+      "anchor": "source",
+      "duration": 0.4
+    }
+  ],
+  "Nunu & Willump": [
+    {
+      "kind": "aura",
+      "color": "magic",
+      "anchor": "source",
+      "duration": 5.5,
+      "radius": 0.65
+    },
+    {
+      "kind": "text",
+      "color": "magic",
+      "anchor": "source",
+      "duration": 1.2
+    },
+    {
+      "kind": "transform",
+      "color": "magic",
+      "anchor": "source",
+      "duration": 0.6
+    },
+    {
+      "kind": "burst",
+      "color": "magic",
+      "anchor": "target",
+      "duration": 0.3,
+      "radius": 0.5,
+      "perHit": true
+    }
+  ],
+  "Gwen": [
+    {
+      "kind": "hexes",
+      "color": "magic",
+      "anchor": "target",
+      "duration": 1.5
+    },
+    {
+      "kind": "slash",
+      "color": "magic",
+      "anchor": "target",
+      "duration": 0.18,
+      "size": 0.5
+    }
+  ],
+  "Nidalee": [
+    {
+      "kind": "text",
+      "color": "physical",
+      "anchor": "source",
+      "duration": 1.2
+    },
+    {
+      "kind": "text",
+      "color": "heal",
+      "anchor": "source",
+      "duration": 1.2
+    },
+    {
+      "kind": "beam",
+      "color": "physical",
+      "anchor": "target",
+      "duration": 0.3,
+      "width": 0.12
+    },
+    {
+      "kind": "slash",
+      "color": "physical",
+      "anchor": "target",
+      "duration": 0.25,
+      "size": 0.6,
+      "perHit": true
+    }
+  ],
+  "Pyke": [
+    {
+      "kind": "slash",
+      "color": "toxic",
+      "anchor": "target",
+      "duration": 0.25,
+      "size": 0.75
+    }
+  ],
+  "Rell": [
+    {
+      "kind": "aura",
+      "color": "electric",
+      "anchor": "source",
+      "duration": 5.6,
+      "radius": 0.6
+    },
+    {
+      "kind": "text",
+      "color": "electric",
+      "anchor": "source",
+      "duration": 1.2
+    },
+    {
+      "kind": "transform",
+      "color": "electric",
+      "anchor": "source",
+      "duration": 0.6
+    },
+    {
+      "kind": "hexes",
+      "color": "electric",
+      "anchor": "target",
+      "duration": 0.45
+    },
+    {
+      "kind": "burst",
+      "color": "shield",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 0.7
+    },
+    {
+      "kind": "burst",
+      "color": "electric",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 2.5
+    }
+  ],
+  "Akali (K/DA)": [
+    {
+      "kind": "hexes",
+      "color": "arcane",
+      "anchor": "target",
+      "duration": 4.57
+    },
+    {
+      "kind": "slash",
+      "color": "physical",
+      "anchor": "target",
+      "duration": 0.25,
+      "size": 0.55
+    }
+  ],
+  "Vladimir": [
+    {
+      "kind": "burst",
+      "color": "rage",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 0.5,
+      "perHit": true
+    },
+    {
+      "kind": "beam",
+      "color": "rage",
+      "anchor": "target",
+      "duration": 0.25,
+      "width": 0.08
+    }
+  ],
+  "Dr. Mundo": [
+    {
+      "kind": "aura",
+      "color": "toxic",
+      "anchor": "source",
+      "duration": 5,
+      "radius": 2.5
+    }
+  ],
+  "Vi": [
+    {
+      "kind": "burst",
+      "color": "shield",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 0.7,
+      "perHit": true
+    },
+    {
+      "kind": "burst",
+      "color": "electric",
+      "anchor": "target",
+      "duration": 0.3,
+      "radius": 2.4
+    },
+    {
+      "kind": "slash",
+      "color": "electric",
+      "anchor": "target",
+      "duration": 0.18,
+      "size": 0.7,
+      "perHit": true
+    }
+  ],
+  "Akali": [
+    {
+      "kind": "aura",
+      "color": "arcane",
+      "anchor": "source",
+      "duration": 2.6,
+      "radius": 0.55
+    },
+    {
+      "kind": "text",
+      "color": "arcane",
+      "anchor": "source",
+      "duration": 1.2
+    },
+    {
+      "kind": "hexes",
+      "color": "arcane",
+      "anchor": "target",
+      "duration": 0.6
+    },
+    {
+      "kind": "transform",
+      "color": "arcane",
+      "anchor": "source",
+      "duration": 0.4
+    },
+    {
+      "kind": "slash",
+      "color": "arcane",
+      "anchor": "target",
+      "duration": 0.18,
+      "size": 0.55
+    }
+  ],
+  "Taliyah": [
+    {
+      "kind": "burst",
+      "color": "physical",
+      "anchor": "target",
+      "duration": 0.3,
+      "radius": 0.5
+    }
+  ],
+  "Janna": [
+    {
+      "kind": "burst",
+      "color": "shield",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 0.5,
+      "perHit": true
+    }
+  ],
+  "Twisted Fate": [
+    {
+      "kind": "burst",
+      "color": "gold",
+      "anchor": "target",
+      "duration": 0.3,
+      "radius": 0.5
+    },
+    {
+      "kind": "beam",
+      "color": "gold",
+      "anchor": "target",
+      "duration": 0.15,
+      "width": 0.04
+    }
+  ],
+  "Miss Fortune": [
+    {
+      "kind": "burst",
+      "color": "gold",
+      "anchor": "target",
+      "duration": 0.25,
+      "radius": 0.45
+    }
+  ],
+  "Mordekaiser": [
+    {
+      "kind": "aura",
+      "color": "toxic",
+      "anchor": "source",
+      "duration": 4.13,
+      "radius": 0.6
+    },
+    {
+      "kind": "text",
+      "color": "toxic",
+      "anchor": "source",
+      "duration": 1.2
+    },
+    {
+      "kind": "transform",
+      "color": "toxic",
+      "anchor": "source",
+      "duration": 0.6
+    },
+    {
+      "kind": "hexes",
+      "color": "toxic",
+      "anchor": "target",
+      "duration": 0.35
+    },
+    {
+      "kind": "slash",
+      "color": "toxic",
+      "anchor": "target",
+      "duration": 0.25,
+      "size": 0.7,
+      "perHit": true
+    }
+  ],
+  "Smeech": [
+    {
+      "kind": "text",
+      "color": "gold",
+      "anchor": "source",
+      "duration": 1.2
+    },
+    {
+      "kind": "hexes",
+      "color": "physical",
+      "anchor": "target",
+      "duration": 0.45
+    },
+    {
+      "kind": "burst",
+      "color": "physical",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 2.5,
+      "perHit": true
+    },
+    {
+      "kind": "slash",
+      "color": "gold",
+      "anchor": "target",
+      "duration": 0.18,
+      "size": 0.6
+    }
+  ],
+  "Rakan": [
+    {
+      "kind": "transform",
+      "color": "gold",
+      "anchor": "target",
+      "duration": 0.5
+    },
+    {
+      "kind": "hexes",
+      "color": "gold",
+      "anchor": "target",
+      "duration": 0.45
+    },
+    {
+      "kind": "aura",
+      "color": "gold",
+      "anchor": "source",
+      "duration": 0.4,
+      "radius": 1.2
+    },
+    {
+      "kind": "beam",
+      "color": "gold",
+      "anchor": "target",
+      "duration": 0.25,
+      "width": 0.06
+    }
+  ],
+  "Baron Nashor": [
+    {
+      "kind": "text",
+      "color": "arcane",
+      "anchor": "source",
+      "duration": 1.2
+    },
+    {
+      "kind": "transform",
+      "color": "arcane",
+      "anchor": "target",
+      "duration": 1
+    },
+    {
+      "kind": "burst",
+      "color": "arcane",
+      "anchor": "target",
+      "duration": 0.4,
+      "radius": 0.6
+    },
+    {
+      "kind": "slash",
+      "color": "arcane",
+      "anchor": "target",
+      "duration": 0.15,
+      "size": 0.45,
+      "perHit": true
+    }
+  ],
+  "perHitTag": {
+    "Malzahar": "pulse"
+  }
+}

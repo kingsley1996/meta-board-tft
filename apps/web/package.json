@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@tftiq/engine": "*",
     "@tftiq/shared": "*",
     "next": "^16.0.0",
     "page-mascot": "^0.1.0",

@@ -1,0 +1,23 @@
+{
+  "setup": [
+    { "name": "Draven", "team": 0, "col": 0, "row": 7, "star": 2, "items": ["Adaptive Helm", "Guinsoo's Rageblade"] },
+    { "name": "Kai'Sa", "team": 0, "col": 1, "row": 7, "star": 1, "items": [] },
+    { "name": "Samira", "team": 0, "col": 2, "row": 7, "star": 1, "items": [] },
+    { "name": "Gnar", "team": 0, "col": 6, "row": 7, "star": 1, "items": [] },
+    { "name": "Amumu", "team": 0, "col": 3, "row": 4, "star": 2, "items": ["Warmog's Armor", "Gargoyle Stoneplate", "Crownguard"] },
+    { "name": "Taliyah", "team": 1, "col": 6, "row": 0, "star": 1, "items": [] },
+    { "name": "Twisted Fate", "team": 1, "col": 5, "row": 0, "star": 1, "items": [] },
+    { "name": "Mel", "team": 1, "col": 0, "row": 0, "star": 2, "items": ["Adaptive Helm", "Void Staff", "Spear of Shojin"] },
+    { "name": "Shyvana", "team": 1, "col": 3, "row": 3, "star": 2, "items": [] }
+  ],
+  "seed": 1,
+  "opts": {
+    "traits": true,
+    "critAvg": false,
+    "targeting": "path",
+    "hype": 0,
+    "level": 8,
+    "collab": [],
+    "augments": [[], []]
+  }
+}

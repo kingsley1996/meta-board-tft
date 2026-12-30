@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import { HexBoard } from '@/components/hex-board';
 import { ItemHex, MiniItem, UnitHex } from '@/components/ui';
@@ -45,7 +46,7 @@ function decode(value: string | undefined): { units: Placed[]; carry: string } |
   }
 }
 
-export function Builder({ lang, champions, items, initial }: { lang: Lang; champions: BuilderChampion[]; items: BuilderItem[]; initial?: string }) {
+export function Builder({ lang, champions, items, initial, opponent }: { lang: Lang; champions: BuilderChampion[]; items: BuilderItem[]; initial?: string; opponent: string }) {
   const t = messages[lang].builder;
   const restored = decode(initial);
   const [units, setUnits] = useState<Placed[]>(restored?.units ?? []);
@@ -151,6 +152,13 @@ export function Builder({ lang, champions, items, initial }: { lang: Lang; champ
           <button type="button" onClick={copyLink} className="smooth rounded-full border border-brand bg-brand px-4 py-1.5 text-xs font-semibold text-on-brand hover:bg-brand-deep">
             {copied === 'link' ? t.copied : t.copyLink}
           </button>
+          <Link
+            href={`/${lang}/simulate?board=${encode(units, carry)}&vs=${opponent}`}
+            aria-disabled={!units.length}
+            className={`smooth rounded-full border border-line bg-panel px-4 py-1.5 text-xs font-semibold text-fog hover:border-brand ${units.length ? '' : 'pointer-events-none opacity-50'}`}
+          >
+            {messages[lang].simulate.fromBuilderButton}
+          </Link>
           <button type="button" onClick={copyText} disabled={!units.length} className="smooth rounded-full border border-line bg-panel px-4 py-1.5 text-xs font-semibold text-fog hover:border-brand disabled:opacity-50">
             {copied === 'text' ? t.copyTextDone : t.copyText}
           </button>

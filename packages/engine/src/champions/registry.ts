@@ -1,0 +1,62 @@
+import { apheliosBehavior } from "./aphelios.ts";
+import { asheBehavior } from "./ashe.ts";
+import { ekkoBehavior } from "./ekko.ts";
+import { gnarBehavior } from "./gnar.ts";
+import { gragasBehavior } from "./gragas.ts";
+import { jhinBehavior } from "./jhin.ts";
+import { kennenBehavior } from "./kennen.ts";
+import { kayleBehavior } from "./kayle.ts";
+import { swainBehavior } from "./swain.ts";
+import { evelynnBehavior } from "./evelynn.ts";
+import { luluBehavior } from "./lulu.ts";
+import { mordekaiserBehavior } from "./mordekaiser.ts";
+import { olafBehavior } from "./olaf.ts";
+import { sonaBehavior } from "./sona.ts";
+import { teemoBehavior } from "./teemo.ts";
+import { ziggsBehavior } from "./ziggs.ts";
+import { twistedFateBehavior } from "./twisted-fate.ts";
+import { zeriBehavior } from "./zeri.ts";
+import { gravesBehavior } from "./graves.ts";
+import { gwenBehavior } from "./gwen.ts";
+import { rellBehavior } from "./rell.ts";
+import { taliyahBehavior } from "./taliyah.ts";
+import { kaisaBehavior } from "./kaisa.ts";
+import { yuumiBehavior } from "./yuumi.ts";
+import { sennaBehavior } from "./senna.ts";
+import { yoneBehavior } from "./yone.ts";
+import { yunaraBehavior } from "./yunara.ts";
+import type { ChampionBehavior } from "./types.ts";
+
+const championBehaviors: Readonly<Record<string, ChampionBehavior>> = {
+  DA_Aphelios19: apheliosBehavior,
+  DA_Ashe19: asheBehavior,
+  DA_Ekko19: ekkoBehavior,
+  DA_Gnar19: gnarBehavior,
+  DA_Gragas19: gragasBehavior,
+  DA_Graves19: gravesBehavior,
+  DA_Gwen19: gwenBehavior,
+  DA_Rell19: rellBehavior,
+  DA_Taliyah19: taliyahBehavior,
+  DA_Kaisa19: kaisaBehavior,
+  DA_Yuumi19: yuumiBehavior,
+  DA_Senna19: sennaBehavior,
+  DA_Jhin19: jhinBehavior,
+  DA_Kennen19: kennenBehavior,
+  DA_Kayle19: kayleBehavior,
+  DA_Swain19: swainBehavior,
+  DA_Evelynn19: evelynnBehavior,
+  DA_Lulu19: luluBehavior,
+  DA_Mordekaiser19: mordekaiserBehavior,
+  DA_Olaf19: olafBehavior,
+  DA_Sona19: sonaBehavior,
+  DA_Teemo19: teemoBehavior,
+  DA_TwistedFate19: twistedFateBehavior,
+  DA_Zeri19: zeriBehavior,
+  DA_Ziggs19: ziggsBehavior,
+  DA_Yone19: yoneBehavior,
+  DA_Yunara19: yunaraBehavior,
+};
+
+export function championBehaviorFor(championId: string): ChampionBehavior | undefined {
+  return championBehaviors[championId];
+}
