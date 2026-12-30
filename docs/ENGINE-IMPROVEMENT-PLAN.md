@@ -271,6 +271,12 @@ Với mỗi trait: lấy số từ catalog/lookup, đưa vào overlay nếu look
 - Thêm regression test Tristana 3 delayed bombs, final blast = 2× normal.
 - Test engine **213 pass**.
 
+### Phase 3.16 — Sona/Wukong/Seraphine regression tests (commit tiếp theo)
+
+- Test Sona passive: Mana per tick 30/100, số enemy target 3/10 theo star, shield 2/2/5 ally và amount/duration scale theo star.
+- Test Wukong data effects (heal [508,608,2108], resist steal −5/−5) và Seraphine Stream DOT (2.5s, [520,780,1150]).
+- Test engine **215 pass**.
+
 ### Phase 3 — Champion abilities (94/94)
 
 Quy trình từng tướng:

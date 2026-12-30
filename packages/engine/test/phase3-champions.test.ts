@@ -24,6 +24,7 @@ import { nunuBehavior } from "../src/champions/nunu.ts";
 import { pykeBehavior } from "../src/champions/pyke.ts";
 import { samiraBehavior } from "../src/champions/samira.ts";
 import { settBehavior } from "../src/champions/sett.ts";
+import { sonaBehavior } from "../src/champions/sona.ts";
 import { rellBehavior } from "../src/champions/rell.ts";
 import { shyvanaBehavior } from "../src/champions/shyvana.ts";
 import { smeechBehavior } from "../src/champions/smeech.ts";
@@ -564,4 +565,46 @@ test("Tristana throws three delayed bombs with doubled final blast", () => {
   const effects = dataset.champions.DA_Tristana19!.ability.effects;
   assert.equal(effects.length, 3);
   assert.equal((effects[2]?.amount as number[])[1], (effects[0]?.amount as number[])[1]! * 2);
+});
+
+
+test("Sona passive scales targets, shields and Mana by star", () => {
+  const sona2 = championUnit("DA_Sona19", 2);
+  assert.equal(sonaBehavior.passiveManaPerTick!(sona2), 30);
+  const enemies2 = sonaBehavior.onPassiveTick!(sona2, [
+    sona2,
+    { id: "e1", team: 1, position: { col: 0, row: 0 }, hp: 100, deadAt: null, cc: { untargetable: 0, stealth: 0 } } as never,
+    { id: "e2", team: 1, position: { col: 1, row: 0 }, hp: 100, deadAt: null, cc: { untargetable: 0, stealth: 0 } } as never,
+    { id: "e3", team: 1, position: { col: 2, row: 0 }, hp: 100, deadAt: null, cc: { untargetable: 0, stealth: 0 } } as never,
+    { id: "e4", team: 1, position: { col: 3, row: 0 }, hp: 100, deadAt: null, cc: { untargetable: 0, stealth: 0 } } as never,
+  ]);
+  assert.equal(enemies2.length, 3);
+  assert.equal(enemies2[0]?.amount, 180);
+
+  const sona3 = championUnit("DA_Sona19", 3);
+  assert.equal(sonaBehavior.passiveManaPerTick!(sona3), 100);
+  const allies = [
+    { id: "a1", team: 0, position: { col: 0, row: 7 }, hp: 100, deadAt: null },
+    { id: "a2", team: 0, position: { col: 1, row: 7 }, hp: 100, deadAt: null },
+    { id: "a3", team: 0, position: { col: 2, row: 7 }, hp: 100, deadAt: null },
+    { id: "a4", team: 0, position: { col: 3, row: 7 }, hp: 100, deadAt: null },
+    { id: "a5", team: 0, position: { col: 4, row: 7 }, hp: 100, deadAt: null },
+    { id: "a6", team: 0, position: { col: 5, row: 7 }, hp: 100, deadAt: null },
+  ];
+  const shields = sonaBehavior.onPassiveShieldTick!(sona3, [sona3, ...allies] as never);
+  assert.equal(shields.length, 5);
+  assert.equal(shields[0]?.amount, 9999);
+  assert.equal(shields[0]?.duration, 10);
+});
+
+test("Wukong and Seraphine dataset effects carry expected combat values", () => {
+  const wukong = dataset.champions.DA_Wukong19!.ability.effects;
+  const heal = wukong.find((effect) => effect.kind === "heal");
+  assert.deepEqual(heal?.amount, [508, 608, 2108]);
+  const steal = wukong.find((effect) => effect.statusName === "Wukong Resist Steal");
+  assert.deepEqual(steal?.statusModifiers, { armor: -5, magicResist: -5 });
+  const seraphine = dataset.champions.DA_Seraphine19_Indie!.ability.effects.find((effect) => effect.kind === "damageOverTime");
+  assert.equal(seraphine?.duration, 2.5);
+  assert.equal(seraphine?.statusName, "Stream");
+  assert.deepEqual(seraphine?.amount, [520, 780, 1150]);
 });
