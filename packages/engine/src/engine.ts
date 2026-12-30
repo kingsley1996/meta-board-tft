@@ -1274,6 +1274,9 @@ export class CombatEngine {
         throw new Error(`Missing status name for ${source.name}'s ${this.championById.get(source.id)?.ability.name ?? "ability"}`);
       }
       const duration = effect.duration === undefined ? null : starValue(effect.duration, source.star);
+      const statusModifiers = Array.isArray(effect.statusModifiers)
+        ? effect.statusModifiers[source.star - 1] ?? effect.statusModifiers[0]
+        : effect.statusModifiers;
       for (const target of this.effectTargets(source, effect)) {
         this.applyStatus(
           target,
@@ -1283,11 +1286,11 @@ export class CombatEngine {
           effect.statusValue ?? 1,
           "refresh",
           undefined,
-          effect.statusActionLockDuration === undefined && effect.statusModifiers === undefined
+          effect.statusActionLockDuration === undefined && statusModifiers === undefined
             ? undefined
             : {
                 ...(effect.statusActionLockDuration !== undefined ? { actionLockDuration: effect.statusActionLockDuration } : {}),
-                ...(effect.statusModifiers !== undefined ? { statModifiers: effect.statusModifiers } : {}),
+                ...(statusModifiers !== undefined ? { statModifiers: statusModifiers } : {}),
               },
           effect.displayName,
         );
@@ -2378,12 +2381,12 @@ export class CombatEngine {
     }
     if (tag === "attack" && isAlive(target)) {
       const whimsy = source.statuses.find((status) => status.effectType === "Whimsy");
-      if (whimsy) {
-        const lulu = whimsy.sourceId ? this.unitById.get(whimsy.sourceId) : undefined;
+      const whimsyDamage = Number(whimsy?.params.value ?? 0);
+      if (whimsy && whimsyDamage > 0) {
         this.damage(
           source,
           target,
-          starValue([20, 30, 45], lulu?.star ?? source.star),
+          whimsyDamage,
           "magic",
           false,
           "spell",

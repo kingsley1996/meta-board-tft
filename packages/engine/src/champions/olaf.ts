@@ -1,16 +1,19 @@
-import { abilityValue, starValue } from "../systems/damage.ts";
+import { abilityValue } from "../systems/damage.ts";
 import type { ChampionBehavior } from "./types.ts";
 
 export const olafBehavior: ChampionBehavior = {
   onBasicAttackHit(unit) {
-    return { healAmount: unit.stats.hp * 0.01 + starValue([12, 16, 25], unit.star) };
+    return {
+      healAmount: unit.stats.hp * abilityValue(unit, "HealPerAutoHP", 0.01)
+        + abilityValue(unit, "HealPerAutoAP", [12, 16, 25]),
+    };
   },
 
   onLethalDamage(unit) {
     return {
-      recoveryDuration: 0.8,
+      recoveryDuration: abilityValue(unit, "ReviveHealOverTimeDuration", 0.8),
       attackSpeedMultiplier: abilityValue(unit, "AttackSpeedCalc1", [2, 2, 2]),
-      healthDrainPercent: 0.22,
+      healthDrainPercent: abilityValue(unit, "HealthDrainPercent", 0.22),
       recoveryStatusName: "Ragnarok 'n' Roll: hồi sinh",
       statusName: "Ragnarok 'n' Roll",
     };

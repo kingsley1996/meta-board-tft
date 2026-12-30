@@ -66,7 +66,8 @@ export interface AbilityEffect {
   statusValue?: number;
   statusActionLockDuration?: number;
   // Stat changes granted while this status is active; removed/reverted when it expires.
-  statusModifiers?: StatModifier;
+  // An array supplies per-star values.
+  statusModifiers?: StatModifier | StatModifier[];
   armorPenetration?: number;
   falloffPerHex?: number;
   canCrit?: boolean;

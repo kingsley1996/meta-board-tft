@@ -1,5 +1,5 @@
 import { distance } from "../hex.ts";
-import { abilityValue, starValue } from "../systems/damage.ts";
+import { abilityValue } from "../systems/damage.ts";
 import { isAlive, isTargetable } from "../systems/targeting.ts";
 import type { ChampionBehavior } from "./types.ts";
 
@@ -10,18 +10,18 @@ export const sonaBehavior: ChampionBehavior = {
   passiveTickOffset: 3,
 
   passiveManaPerTick(unit) {
-    return starValue([30, 31, 100], unit.star);
+    return abilityValue(unit, "ManaPerPassiveTick", [30, 30, 100]);
   },
 
   onPassiveShieldTick(unit, units) {
     return units
       .filter((target) => target.team === unit.team && target.id !== unit.id && isAlive(target))
       .sort((a, b) => distance(unit.position, a.position) - distance(unit.position, b.position) || a.id.localeCompare(b.id))
-      .slice(0, 2)
+      .slice(0, Math.max(1, Math.round(abilityValue(unit, "PassiveNumAllies", [2, 2, 5]))))
       .map((target) => ({
         target,
         amount: abilityValue(unit, "ShieldCalc1", [40, 65, 9999]),
-        duration: starValue([3, 3, 10], unit.star),
+        duration: abilityValue(unit, "PassiveDuration", [3, 3, 10]),
       }));
   },
 
@@ -29,7 +29,7 @@ export const sonaBehavior: ChampionBehavior = {
     return units
       .filter((target) => target.team !== unit.team && isTargetable(target))
       .sort((a, b) => distance(unit.position, a.position) - distance(unit.position, b.position) || a.id.localeCompare(b.id))
-      .slice(0, 3)
+      .slice(0, Math.max(1, Math.round(abilityValue(unit, "PassiveNumEnemies", [3, 3, 10]))))
       .map((target) => ({
         target,
         amount: abilityValue(unit, "MagicDamageCalc2", [120, 180, 1000]),
@@ -44,7 +44,7 @@ export const sonaBehavior: ChampionBehavior = {
     const targets = units
       .filter((target) => target.team !== unit.team && isTargetable(target))
       .sort((a, b) => distance(unit.position, a.position) - distance(unit.position, b.position) || a.id.localeCompare(b.id))
-      .slice(0, 3);
+      .slice(0, Math.max(1, Math.round(abilityValue(unit, "PassiveNumEnemies", [3, 3, 10]))));
     for (const target of targets) {
       emit({ kind: "beam", color: "magic", width: 0.06, duration: 0.25, anchor: "target" }, target);
     }

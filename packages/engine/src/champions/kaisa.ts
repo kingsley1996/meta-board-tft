@@ -1,20 +1,21 @@
-import { starValue } from "../systems/damage.ts";
+import { abilityValue } from "../systems/damage.ts";
 import type { UnitRuntime } from "../types.ts";
 import type { ChampionBehavior } from "./types.ts";
 
-// Kai'Sa — passive "Second Skin": every 3rd basic attack launches a volley of
-// 3 missiles (magic). Measured ~48 missiles in 2★ samples (35 magic each),
-// fired in groups of 3, and never on the opening attack.
+// Kai'Sa — passive "Second Skin": every Nth basic attack launches a volley of
+// missiles (physical). Values and counts come from lookup curves/attributes.
 export const kaisaBehavior: ChampionBehavior = {
   onBasicAttackHit(unit: UnitRuntime) {
+    const attacksRequired = Math.max(1, Math.round(abilityValue(unit, "NumAttacksForMissiles", 3)));
     const attacks = (unit.championState.kaisaAttacks ?? 0) + 1;
     unit.championState.kaisaAttacks = attacks;
-    if (attacks % 3 !== 0) return undefined;
-    const amount = starValue([20, 35, 175], unit.star);
+    if (attacks % attacksRequired !== 0) return undefined;
+    const amount = abilityValue(unit, "PhysicalDamageCalc1", [41, 62, 100]);
+    const missiles = Math.max(1, Math.round(abilityValue(unit, "NumMissiles", 3)));
     return {
-      additionalDamage: [0, 1, 2].map(() => ({
+      additionalDamage: Array.from({ length: missiles }, () => ({
         amount,
-        damageType: "magic" as const,
+        damageType: "physical" as const,
         canCrit: false,
         effectTag: "missile",
       })),
@@ -23,8 +24,10 @@ export const kaisaBehavior: ChampionBehavior = {
 
   onPassiveFx(unit, trigger, _target, _units, emit) {
     if (trigger !== "attackHit") return;
-    if ((unit.championState.kaisaAttacks ?? 0) % 3 !== 0) return;
-    for (let i = 0; i < 3; i += 1) {
+    const attacksRequired = Math.max(1, Math.round(abilityValue(unit, "NumAttacksForMissiles", 3)));
+    if ((unit.championState.kaisaAttacks ?? 0) % attacksRequired !== 0) return;
+    const missiles = Math.max(1, Math.round(abilityValue(unit, "NumMissiles", 3)));
+    for (let i = 0; i < missiles; i += 1) {
       emit({ kind: "burst", color: "arcane", radius: 0.3, duration: 0.25, anchor: "target" });
     }
   },

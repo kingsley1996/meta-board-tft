@@ -26,6 +26,15 @@
           816
         ]
       }
+    },
+    "DA_Yuumi19": {
+      "abilityValues": {
+        "YuumiPopDamage": [
+          60,
+          100,
+          500
+        ]
+      }
     }
   },
   "traits": {

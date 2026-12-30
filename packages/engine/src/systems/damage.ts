@@ -11,7 +11,8 @@ export function abilityValue(
   fallback: StarScalar,
 ): number {
   const fullKey = key.includes(".") ? key : `TFTCalculationAttributes.${key}`;
-  const row = unit.abilityAttributes?.[fullKey] as StarScalar | undefined;
+  const row = (unit.abilityAttributes?.[fullKey]
+    ?? (!key.includes(".") ? unit.abilityAttributes?.[key] : undefined)) as StarScalar | undefined;
   return starValue(row ?? fallback, unit.star);
 }
 

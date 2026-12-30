@@ -9,9 +9,10 @@ export const luluBehavior: ChampionBehavior = {
       return [
         {
           kind: "attackSpeed",
-          amount: [0.45, 0.55, 0.65],
-          duration: 5,
+          amount: abilityValue(unit, "AttackSpeedCalc1", [0.8, 0.9, 1]),
+          duration: abilityValue(unit, "WhimsyDuration", 5),
           statusName: "Whimsy",
+          statusValue: abilityValue(unit, "MagicDamageCalc2", [20, 30, 45]),
           targets: "lowestHpAlly",
         },
       ];
@@ -22,13 +23,13 @@ export const luluBehavior: ChampionBehavior = {
         kind: "status",
         statusName: "Wild Growth",
         displayName: "Wild Growth",
-        duration: 5,
+        duration: abilityValue(unit, "WildGrowthDuration", 5),
         targets: "lowestHpAlly",
       },
       {
         kind: "maxHealth",
         amount: abilityValue(unit, "HealthCalc1", [175, 260, 395]),
-        duration: 5,
+        duration: abilityValue(unit, "WildGrowthDuration", 5),
         targets: "lowestHpAlly",
       },
       {
@@ -36,8 +37,8 @@ export const luluBehavior: ChampionBehavior = {
         zoneDamagePerSecond: abilityValue(unit, "MagicDamageCalc3", [20, 30, 45]),
         damageType: "magic",
         radius: 1,
-        duration: 5,
-        tickInterval: 1,
+        duration: abilityValue(unit, "WildGrowthDuration", 5),
+        tickInterval: abilityValue(unit, "WildGrowthTickInterval", 1),
         center: "target",
         targets: "lowestHpAlly",
         effectTag: "Wild Growth",

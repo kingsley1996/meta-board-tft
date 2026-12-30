@@ -216,3 +216,29 @@ test("Juggernaut trait applies missing-health durability, Classical adds Damage 
   const feverAS = disco.frames.find((frame) => frame.t >= 0.2)!.u["1"]![12]!;
   assert.ok(feverAS > baseAS, "Disco Fever should raise team attack speed");
 });
+
+
+test("per-star statusModifiers pick the caster's star level and restore on expiry", () => {
+  const data = datasetWith((dataset) => {
+    const blue = dataset.champions.duelist!;
+    blue.stats.hp = 1000;
+    blue.stats.initialMana = 100;
+    blue.stats.mana = 100;
+    blue.ability.castTime = 0;
+    blue.ability.effects = [{
+      kind: "status",
+      statusName: "Armor Break",
+      duration: 0.5,
+      targets: "current",
+      statusModifiers: [{ armor: -10 }, { armor: -20 }, { armor: -30 }],
+    }];
+    dataset.champions.ranger!.ability.canCast = false;
+    dataset.champions.ranger!.stats.hp = 3000;
+  });
+  const record = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 7, star: 3 },
+    { name: "Ranger", team: 1, col: 3, row: 4 },
+  ], { traits: false });
+  assert.equal(record.frames.find((frame) => frame.t >= 0.1)!.u["2"]![13], 20);
+  assert.equal(record.frames.find((frame) => frame.t >= 0.7)!.u["2"]![13], 50);
+});

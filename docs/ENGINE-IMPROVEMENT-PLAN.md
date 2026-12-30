@@ -1,6 +1,6 @@
 # Kế hoạch cải thiện toàn diện Combat Engine (Set 19)
 
-Ngày lập: 2026-12-30. Trạng thái: **đang triển khai** — Phase 0 xong; Phase 1 đã xong các nền tảng chính (status modifier, item trigger, trait hook, migrate module).
+Ngày lập: 2026-12-30. Trạng thái: **đang triển khai** — Phase 0 xong; Phase 1 hoàn tất nền tảng (status modifier, item trigger, trait hook, migrate toàn bộ hard-code champion còn lại).
 
 Mục tiêu: đưa `@tftiq/engine` từ mức sample-calibrated/partial lên engine có thể tin cậy cho mọi comp Set 19, đồng thời **mỗi patch mới chỉ cần cập nhật dữ liệu, không sửa code chính**.
 
@@ -76,6 +76,14 @@ Lưu ý: `dataset:sync` đã gồm `sync-live-lookup` + build + patch-fx. Snapsh
 - **Item trigger framework**: thêm `ItemDefinition.triggers` (`lowHealth`, `burnOnDamage`, `periodicHeal`, `periodicBurn`, `thorns`, `precision`, `tankDamageAmp`, `critAmpStack`). Đã cấu hình qua overlay cho: Bloodthirster, Protector's Vow, Sterak's Gage, Edge of Night, Giant Slayer, Jeweled Gauntlet, Infinity Edge, Morellonomicon, Red Buff, Sunfire Cape, Bramble Vest, Dragon's Claw, Striker's Flail. Sửa dedupe shred/sunder (không spam status) và trigger item/Tango trên cả spell (không chỉ attack).
 - **Trait hook framework**: thêm `TraitDefinition.mechanics` + `src/traits/registry.ts` + hook files: `juggernaut`, `classical`, `swiftstriker`, `disco`; overlay cấu hình tiers. Đã triển khai Juggernaut durability theo missing HP, Classical Damage Amp theo captivated, Swiftstriker stack AS mỗi 2s, Disco Fever sau 6 cast, Tango partner cố định + burn/wound từ attack/ability.
 - **Test**: thêm `test/phase1-systems.test.ts` (status restore, item passives, trait hooks); tổng 133 test engine pass.
+
+### Phase 1.4 — Hoàn tất migrate champion hard-code (commit tiếp theo)
+
+- Expose toàn bộ `curveTable`/`curveValues` của lookup thành `ability.attributes` (chuẩn hoá theo star 1–4, fallback mốc thấp hơn) và cho `abilityValue` đọc cả attribute lẫn curve key. Overlay `abilityValues` giờ override được cả curve key (nếu tồn tại) lẫn attribute row, nên patch mới chỉ sửa JSON.
+- Migrate các module còn hard-code sang `abilityValue`/curve data: Taliyah, Olaf, Kai'Sa, Yuumi, Rell, Graves, Sona, Senna, Swain, Lulu, Gwen passive; bỏ toàn bộ mảng số literal damage/heal trong `src/champions/*` và các array literal heal/damage còn lại trong build script (Kobuko, Nasus, Garen, Wukong, Yorick, Zac, Dr. Mundo, Gwen, Nunu, Vi).
+- Status modifiers bổ sung: Leona `-4` MR flat, Xayah `-ArmorReduction × NumFeathers` (theo star), Swain `Demon Form Damage Amp` (+5/8/12% Damage Amp), Wukong Resist Steal (-5 Armor/MR địch, +15 self), Evelynn `Malice` 50% Durability; `statusModifiers` hỗ trợ mảng theo star.
+- Sửa các lỗi lộ ra khi migrate: Rell coi `Mounted` có thời hạn là mounted (trước đây damage = 0), Kai'Sa missile dùng PhysicalDamageCalc1 + physical, Lulu Whimsy dùng AttackSpeedCalc1 (0.8/0.9/1.0) và statusValue cho on-hit, Nunu Disco Ball `amountMode: total` (không cộng dồn 14x), Wukong bỏ heal trùng, Gwen snip = row + split theo lookup 19.2, Yorick/Zac heal chia upfront/over-time từ HealthCalc1 lookup, Dr. Mundo duration theo curve.
+- Test: thêm test curve attributes/status modifiers/hook outputs vào `patch-data.test.ts` và per-star status modifier restore vào `phase1-systems.test.ts`; tổng 137 test engine pass. Phase 1 hoàn tất theo tiêu chí (status modifier, item trigger ≥10 passive, trait hook ≥4 trait, 0 literal array damage/heal trong module hook).
 
 ## 4. Lộ trình chi tiết
 

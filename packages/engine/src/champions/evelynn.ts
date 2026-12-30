@@ -1,4 +1,5 @@
 import { inBounds } from "../hex.ts";
+import { abilityValue } from "../systems/damage.ts";
 import type { ChampionBehavior } from "./types.ts";
 
 export const evelynnBehavior: ChampionBehavior = {
@@ -12,7 +13,11 @@ export const evelynnBehavior: ChampionBehavior = {
     const behindRow = Math.max(0, Math.min(3, target.position.row + dy));
     if (inBounds(behindCol, behindRow)) unit.position = { col: behindCol, row: behindRow };
 
-    applyStatus(unit, "untargetable", unit.id, 15, 1, { actionLockDuration: 0 });
-    applyStatus(unit, "durability", unit.id, 15, 1);
+    const duration = abilityValue(unit, "PassiveDuration", 15);
+    const durability = abilityValue(unit, "PassiveDurability", 0.5);
+    applyStatus(unit, "untargetable", unit.id, duration, 1, { actionLockDuration: 0 });
+    applyStatus(unit, "durability", unit.id, duration, 1, {
+      statModifiers: { damageReduction: durability },
+    });
   },
 };

@@ -35,10 +35,35 @@ function starValues(unit, row) {
   return values.slice(0, 3);
 }
 
+function normalizedCurveValues(rows) {
+  if (!Array.isArray(rows)) return undefined;
+  if (!rows.length) return undefined;
+  if (!Array.isArray(rows[0])) return rows.slice(0, 4);
+  const pairs = rows.filter((entry) => Array.isArray(entry) && typeof entry[0] === "number" && typeof entry[1] === "number");
+  if (!pairs.length) return undefined;
+  return [1, 2, 3, 4].map((star) => {
+    const exact = pairs.find(([column]) => column === star);
+    if (exact) return exact[1];
+    const lower = pairs.filter(([column]) => column <= star).sort((a, b) => b[0] - a[0])[0];
+    return lower?.[1] ?? pairs[0]?.[1];
+  });
+}
+
+function curveRowValues(unit, row) {
+  return normalizedCurveValues(unit?.curveValues?.[row] ?? unit?.curveTable?.[row])?.slice(0, 3);
+}
+
 function curveStarValues(unit, row) {
-  const values = unit?.curveValues?.[row] ?? unit?.curveTable?.[row];
-  if (!Array.isArray(values)) return undefined;
-  return [1, 2, 3].map((star) => values.find(([column]) => column === star)?.[1]).filter((value) => typeof value === "number");
+  return curveRowValues(unit, row);
+}
+
+function curveAttributes(unit) {
+  const attributes = {};
+  for (const [key, rows] of Object.entries({ ...(unit?.curveTable ?? {}), ...(unit?.curveValues ?? {}) })) {
+    const values = normalizedCurveValues(rows);
+    if (values) attributes[key] = values;
+  }
+  return attributes;
 }
 
 const baseHpOverrides = {
@@ -665,10 +690,10 @@ const abilityOverrides = {
       ],
     };
   },
-  DA_Kaisa19() {
+  DA_Kaisa19(unit) {
     return {
       status: "partial",
-      effects: [{ kind: "attackSpeed", amount: 0.15, targets: "self" }],
+      effects: [{ kind: "attackSpeed", amount: curveValue(unit, "ASOnCast") ?? 0.15, targets: "self" }],
     };
   },
   DA_Samira19(unit) {
@@ -769,7 +794,7 @@ const observedAbilityOverrides = {
         abilityStatus("Amp Up", curveValue(unit, "Duration") ?? 8, "self"),
         {
           kind: "healOverTime",
-          amount: [50, 60, 75],
+          amount: starValues(unit, "TFTCalculationAttributes.HealthCalc1"),
           duration: curveValue(unit, "Duration") ?? 8,
           tickInterval: 1,
           effectTag: "Amp Up",
@@ -867,7 +892,7 @@ const observedAbilityOverrides = {
         },
         {
           kind: "healOverTime",
-          amount: [500, 650, 1125],
+          amount: starValues(unit, "TFTCalculationAttributes.GenericCalc2"),
           amountMode: "total",
           duration: curveValue(unit, "FieldDuration") ?? 5,
           tickInterval: 0.5,
@@ -876,7 +901,7 @@ const observedAbilityOverrides = {
         },
         {
           kind: "healOverTime",
-          amount: [100, 150, 250],
+          amount: starValues(unit, "TFTCalculationAttributes.HealthCalc3"),
           amountMode: "total",
           duration: curveValue(unit, "FieldDuration") ?? 5,
           tickInterval: 0.5,
@@ -1245,7 +1270,7 @@ const observedAbilityOverrides = {
     return {
       status: "partial",
       effects: [
-        { kind: "heal", amount: [506, 681, 2905], targets: "self", delay: 0.03333333333333333 },
+        { kind: "heal", amount: starValues(unit, "TFTCalculationAttributes.HealthCalc1"), targets: "self", delay: 0.03333333333333333 },
         abilityDamage(unit, "PhysicalDamageCalc1", "physical", "nearestEnemies", { count: 4 }),
         abilityStatus("Weaken", curveValue(unit, "WeakenDuration") ?? 4, "nearestEnemies", {
           count: 4,
@@ -1327,7 +1352,10 @@ const observedAbilityOverrides = {
           repeat: curveValue(unit, "NumLasers") ?? 7,
           effectTag: "light",
         },
-        abilityStatus("Leona MR shred", 4, "nearestEnemies", { count: 3 }),
+        abilityStatus("Leona MR shred", 4, "nearestEnemies", {
+          count: 3,
+          statusModifiers: { magicResist: -(curveValue(unit, "MRShred") ?? 4) },
+        }),
       ],
     };
   },
@@ -1384,16 +1412,29 @@ const observedAbilityOverrides = {
       status: "partial",
       effects: [
         { kind: "heal", amount: starValues(unit, "TFTCalculationAttributes.HealthCalc1"), targets: "self" },
-        { kind: "heal", amount: [375, 450, 2000], targets: "self" },
         abilityDamage(unit, "PhysicalDamageCalc1", "physical", "nearestEnemies", {
           count: 3,
           repeat: 2,
         }),
-        abilityStatus("Wukong Resist Steal", 5, "nearestEnemies", { count: 3 }),
+        abilityStatus("Wukong Resist Steal", 5, "nearestEnemies", {
+          count: 3,
+          statusModifiers: (() => {
+            const steal = curveValue(unit, "ResistStealPerHit") ?? 5;
+            return { armor: -steal, magicResist: -steal };
+          })(),
+        }),
+        abilityStatus("Wukong Stolen Defenses", 5, "self", {
+          statusModifiers: (() => {
+            const steal = curveValue(unit, "ResistStealPerHit") ?? 5;
+            return { armor: steal * 3, magicResist: steal * 3 };
+          })(),
+        }),
       ],
     };
   },
   DA_Xayah19(unit) {
+    const armorPerFeather = curveRowValues(unit, "ArmorReduction") ?? [1, 1, 1];
+    const feathers = curveRowValues(unit, "NumFeathers") ?? [30, 30, 60];
     return {
       status: "partial",
       effects: [
@@ -1401,7 +1442,11 @@ const observedAbilityOverrides = {
           repeat: curveValue(unit, "NumFeathers") ?? 30,
           effectTag: "feather",
         }),
-        abilityStatus("Xayah shred", 5, "current"),
+        abilityStatus("Xayah shred", 5, "current", {
+          statusModifiers: armorPerFeather.map((reduction, index) => ({
+            armor: -(reduction * (feathers[index] ?? feathers[0] ?? 30)),
+          })),
+        }),
       ],
     };
   },
@@ -1443,14 +1488,17 @@ const observedAbilityOverrides = {
     };
   },
   DA_Yorick19(unit) {
+    const totalHeal = starValues(unit, "TFTCalculationAttributes.HealthCalc1") ?? [0, 0, 0];
+    const upfrontPercent = curveValue(unit, "UpfrontHealPercent") ?? 0.4;
+    const upfrontHeal = totalHeal.map((value) => value * upfrontPercent);
+    const overTimeHeal = totalHeal.map((value, index) => value - (upfrontHeal[index] ?? 0));
     return {
       status: "partial",
       effects: [
-        // Total heal 544/712/2337 is paid 40% on cast and 60% over 3 s (0.25 s ticks).
-        { kind: "heal", amount: [218, 285, 935], targets: "self" },
+        { kind: "heal", amount: upfrontHeal, targets: "self" },
         {
           kind: "healOverTime",
-          amount: [326, 427, 1402],
+          amount: overTimeHeal,
           amountMode: "total",
           duration: 3,
           tickInterval: 0.25,
@@ -1494,21 +1542,27 @@ const observedAbilityOverrides = {
     };
   },
   DA_Zac19(unit) {
+    const totalHeal = starValues(unit, "TFTCalculationAttributes.HealthCalc1") ?? [0, 0, 0];
+    const upfrontPercent = curveValue(unit, "HealPercentInitial") ?? 0.4;
+    const upfrontHeal = totalHeal.map((value) => value * upfrontPercent);
+    const overTimeHeal = totalHeal.map((value, index) => value - (upfrontHeal[index] ?? 0));
+    const durability = curveRowValues(unit, "Durability") ?? [0.15, 0.15, 0.5];
     return {
       status: "partial",
       castStartEffects: [
-        // Total heal 631/806/3005 is paid 40% on cast and 60% over 2 s (0.25 s ticks).
-        { kind: "heal", amount: [252, 322, 1202], targets: "self" },
+        { kind: "heal", amount: upfrontHeal, targets: "self" },
         {
           kind: "healOverTime",
-          amount: [379, 484, 1803],
+          amount: overTimeHeal,
           amountMode: "total",
-          duration: 2,
+          duration: curveRowValues(unit, "ChargeDuration") ?? [2, 2, 1],
           tickInterval: 0.25,
           effectTag: "charge heal",
           targets: "self",
         },
-        abilityStatus("Charging", curveValue(unit, "ChargeDuration") ?? 2, "self"),
+        abilityStatus("Charging", curveRowValues(unit, "ChargeDuration") ?? [2, 2, 1], "self", {
+          statusModifiers: durability.map((value) => ({ damageReduction: value })),
+        }),
       ],
       effects: [
         abilityDamage(unit, "MagicDamageCalc1", "magic", "adjacentEnemies", {
@@ -1562,9 +1616,9 @@ const observedAbilityOverrides = {
         abilityStatus("Big Business", 5, "self"),
         {
           kind: "healOverTime",
-          amount: [555, 709, 4212],
+          amount: starValues(unit, "TFTCalculationAttributes.GenericCalc1"),
           amountMode: "total",
-          duration: [5, 5, 3.5],
+          duration: curveRowValues(unit, "Duration") ?? [5, 5, 3.5],
           tickInterval: 0.5,
           effectTag: "Big Business",
           targets: "self",
@@ -1587,14 +1641,18 @@ const observedAbilityOverrides = {
     };
   },
   DA_Gwen19(unit) {
+    const rowDamage = starValues(unit, "TFTCalculationAttributes.MagicDamageCalc3") ?? [0, 0, 0];
+    const splitDamage = starValues(unit, "TFTCalculationAttributes.GenericCalc1") ?? [0, 0, 0];
     return {
       status: "partial",
       effects: [
-        // Active "snip": row + split damage combined (raw 920/1435/12000 by star;
-        // the 1v1 vs 3★ Amumu probes show the mitigated 575/895/7500 because Amumu
-        // has 60 magic resist). Glimmer (passive on-attack magic) is emitted by the
-        // Gwen champion hook.
-        { kind: "damage", amount: [920, 1435, 12000], damageType: "magic", targets: "current", effectTag: "snip" },
+        {
+          kind: "damage",
+          amount: rowDamage.map((value, index) => value + (splitDamage[index] ?? 0)),
+          damageType: "magic",
+          targets: "current",
+          effectTag: "snip",
+        },
       ],
     };
   },
@@ -1669,14 +1727,17 @@ const observedAbilityOverrides = {
     };
   },
   DA_Nunu19(unit) {
+    const duration = 7;
+    const perSecond = curveRowValues(unit, "Damage") ?? [120, 180, 1500];
     return {
       status: "partial",
       castStartEffects: [abilityStatus("Disco Ball", null, "self")],
       effects: [
         {
           kind: "damageOverTime",
-          amount: [840, 1260, 10500],
-          duration: 7,
+          amount: perSecond.map((value) => value * duration),
+          amountMode: "total",
+          duration,
           tickInterval: 0.5,
           damageType: "magic",
           targets: "allEnemies",
@@ -1702,10 +1763,10 @@ const observedAbilityOverrides = {
         {
           kind: "shield",
           amount: starValues(unit, "TFTCalculationAttributes.ShieldCalc1"),
-          duration: 4,
+          duration: curveValue(unit, "ShieldDuration") ?? 4,
           targets: "self",
         },
-        abilityStatus("Mounted", 4, "self"),
+        abilityStatus("Mounted", curveValue(unit, "ShieldDuration") ?? 4, "self"),
       ],
       // Rhythm Blaster (speaker) / Metal Pony Club damage is emitted by the Rell
       // champion hook so it can switch forms once Beat Master mounts her.
@@ -1731,9 +1792,20 @@ const observedAbilityOverrides = {
         },
       ],
       effects: [
-        abilityDamage(unit, "PhysicalDamageCalc1", "physical", "current", { repeat: 5 }),
-        // Splash: measured ~35 physical (2★) per enemy hit in the samples.
-        { kind: "damage", amount: [25, 35, 200], damageType: "physical", targets: "adjacentEnemies", radius: 2, center: "target", includeCenter: false, repeat: 5, effectTag: "splash" },
+        abilityDamage(unit, "PhysicalDamageCalc1", "physical", "current", {
+          repeat: curveValue(unit, "BoardSlamsTotal") ?? 5,
+        }),
+        {
+          kind: "damage",
+          amount: starValues(unit, "TFTCalculationAttributes.PhysicalDamageCalc2"),
+          damageType: "physical",
+          targets: "adjacentEnemies",
+          radius: 2,
+          center: "target",
+          includeCenter: false,
+          repeat: curveValue(unit, "BoardSlamsTotal") ?? 5,
+          effectTag: "splash",
+        },
       ],
     };
   },
@@ -1996,7 +2068,15 @@ for (const [apiName, patch] of Object.entries(patchOverlay.champions ?? {})) {
     unit.ability ??= {};
     unit.ability.attributeValues ??= {};
     for (const [key, values] of Object.entries(patch.abilityValues)) {
-      unit.ability.attributeValues[key.startsWith("TFT") ? key : `TFTCalculationAttributes.${key}`] = values;
+      if (key.startsWith("TFT")) {
+        unit.ability.attributeValues[key] = values;
+      } else if (unit.curveTable?.[key] !== undefined || unit.curveValues?.[key] !== undefined) {
+        const rows = values.map((value, index) => [index + 1, value]);
+        if (unit.curveTable?.[key] !== undefined) unit.curveTable[key] = rows;
+        if (unit.curveValues?.[key] !== undefined) unit.curveValues[key] = rows;
+      } else {
+        unit.ability.attributeValues[`TFTCalculationAttributes.${key}`] = values;
+      }
     }
   }
 }
@@ -2039,7 +2119,7 @@ for (const champion of catalog.champions) {
     ability: {
       name: champion.ability.name,
       description: plainText(champion.ability.desc),
-      attributes: unit.ability?.attributeValues ?? {},
+      attributes: { ...(unit.ability?.attributeValues ?? {}), ...curveAttributes(unit) },
       castTime: castTimeOverrides[champion.apiName] ?? 0.25,
       ...(castIntervalOverrides[champion.apiName] === undefined ? {} : { castInterval: castIntervalOverrides[champion.apiName] }),
       ...(passiveOnlyChampions.has(champion.apiName) ? { canCast: false } : {}),

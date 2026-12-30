@@ -54,6 +54,54 @@
             135,
             200,
             345
+          ],
+          "AutoAttackDamage": [
+            50,
+            75,
+            112.5,
+            150
+          ],
+          "HealAmount": [
+            230,
+            300,
+            350,
+            400
+          ],
+          "StunDuration": [
+            1.5,
+            1.5,
+            1.5,
+            1.5
+          ],
+          "BonusHealth": [
+            280,
+            330,
+            400,
+            470
+          ],
+          "Damage": [
+            90,
+            135,
+            200,
+            345
+          ],
+          "HA_Damage": [
+            90,
+            135,
+            200,
+            345
+          ],
+          "HA_ReducedDamageOnRecast": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "HA_IncreasedDamageAgainstTanks": [
+            0,
+            0,
+            0,
+            0
           ]
         },
         "castTime": 0.25,
@@ -156,6 +204,24 @@
             1.09,
             1.09,
             1.09
+          ],
+          "AutoAttackDamage": [
+            40,
+            60,
+            90,
+            120
+          ],
+          "ADDamage": [
+            120,
+            180,
+            270,
+            460
+          ],
+          "AttackSpeedAP": [
+            0.09,
+            0.09,
+            0.09,
+            0.09
           ]
         },
         "castTime": 0.25,
@@ -205,6 +271,36 @@
             485
           ],
           "TFTCalculationAttributes.MagicDamageCalc2": [
+            240,
+            360,
+            610,
+            1040
+          ],
+          "AutoAttackDamage": [
+            30,
+            45,
+            67.5,
+            90
+          ],
+          "AoEDamageAp": [
+            120,
+            180,
+            285,
+            485
+          ],
+          "CaptivateDuration": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "AoERadius": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "TargetDamageAP": [
             240,
             360,
             610,
@@ -339,6 +435,60 @@
             25,
             45,
             75
+          ],
+          "AutoAttackDamage": [
+            42,
+            63,
+            94.5,
+            126
+          ],
+          "SpellMagicDamage": [
+            15,
+            25,
+            45,
+            75
+          ],
+          "SpellPhysicalDamage": [
+            105,
+            160,
+            240,
+            410
+          ],
+          "SpellWidth": [
+            100,
+            100,
+            100,
+            100
+          ],
+          "SpellLength": [
+            429,
+            429,
+            429,
+            429
+          ],
+          "SpellHexLength": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "ExtraDashRangeAboveAttackRange": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "HeartsteelStan_PercentHealthTrigger": [
+            0.7,
+            0.7,
+            0.7,
+            0.7
+          ],
+          "HeartsteelStan_MagicDamagePostTransform": [
+            0.35,
+            0.35,
+            0.35,
+            0.35
           ]
         },
         "castTime": 1.5,
@@ -431,6 +581,42 @@
             16,
             21,
             24
+          ],
+          "Damage": [
+            12,
+            18,
+            30,
+            50
+          ],
+          "FlatDR": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "RefreshDuration": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "AutoAttackDamage": [
+            45,
+            67.5,
+            101.25,
+            135
+          ],
+          "NonAutoAttackCooldown": [
+            0.98,
+            0.98,
+            0.98,
+            0.98
+          ],
+          "APDR": [
+            6,
+            9,
+            14,
+            17
           ]
         },
         "castTime": 0.25,
@@ -484,6 +670,42 @@
             416,
             536,
             736
+          ],
+          "APHeal": [
+            35,
+            45,
+            60,
+            85
+          ],
+          "MaxHealthHeal": [
+            0.01,
+            0.01,
+            0.01,
+            0.01
+          ],
+          "Duration": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "HealthPerHype": [
+            0.75,
+            0.75,
+            0.75,
+            0.75
+          ],
+          "PermanentScalePerHP": [
+            0.0004,
+            0.0004,
+            0.0004,
+            0.0004
+          ],
+          "AutoAttackDamage": [
+            65,
+            97.5,
+            146.25,
+            195
           ]
         },
         "castTime": 0.26666666666666666,
@@ -500,9 +722,9 @@
           {
             "kind": "healOverTime",
             "amount": [
-              50,
-              60,
-              75
+              42,
+              52,
+              67
             ],
             "duration": 8,
             "tickInterval": 1,
@@ -584,6 +806,36 @@
             180,
             270,
             460
+          ],
+          "HealAmount": [
+            330,
+            400,
+            600,
+            800
+          ],
+          "Damage": [
+            120,
+            180,
+            270,
+            460
+          ],
+          "WeakenDuration": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "WeakenPercent": [
+            10,
+            10,
+            10,
+            10
+          ],
+          "AutoAttackDamage": [
+            45,
+            67.5,
+            101.25,
+            135
           ]
         },
         "castTime": 1.0333333333333332,
@@ -699,6 +951,36 @@
             110,
             165,
             285
+          ],
+          "AutoAttackDamage": [
+            30,
+            45,
+            67.5,
+            90
+          ],
+          "APGain": [
+            0.01,
+            0.01,
+            0.01,
+            0.01
+          ],
+          "DamageAP": [
+            74,
+            110,
+            165,
+            285
+          ],
+          "NumProjectiles": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "KillBuffer": [
+            0.2,
+            0.2,
+            0.2,
+            0.2
           ]
         },
         "castTime": 0.25,
@@ -799,6 +1081,66 @@
             2,
             2,
             2
+          ],
+          "AutoAttackDamage": [
+            60,
+            90,
+            135,
+            202.5
+          ],
+          "HealPerAutoAP": [
+            12,
+            16,
+            25,
+            34
+          ],
+          "BonusAS": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "HealthDrainTickRate": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "HealthDrainPercent": [
+            0.22,
+            0.22,
+            0.22,
+            0.22
+          ],
+          "HPThreshold": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "HealthDrainTimer": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "ReviveInitialHealPercent": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ReviveHealOverTimeDuration": [
+            0.8,
+            0.8,
+            0.8,
+            0.8
+          ],
+          "HealPerAutoHP": [
+            0.01,
+            0.01,
+            0.01,
+            0.01
           ]
         },
         "castTime": 0.25,
@@ -864,6 +1206,54 @@
             28,
             28,
             28
+          ],
+          "AutoAttackDamage": [
+            45,
+            67.5,
+            101.25,
+            135
+          ],
+          "BonusMaxHealth": [
+            1.3,
+            1.3,
+            1.3,
+            1.3
+          ],
+          "HealAmount": [
+            200,
+            210,
+            220,
+            230
+          ],
+          "MaxHealthDamage": [
+            0.07,
+            0.07,
+            0.07,
+            0.07
+          ],
+          "HealthScalePercent": [
+            0.04,
+            0.04,
+            0.04,
+            0.04
+          ],
+          "HeartsteelStan_RefreshDuration": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "HeartsteelStan_PercentHealth": [
+            0.04,
+            0.04,
+            0.04,
+            0.04
+          ],
+          "HeartsteelStan_PercentIncreaseMaxBasedOnMissingHealth": [
+            1,
+            1,
+            1,
+            1
           ]
         },
         "castTime": 0.25,
@@ -953,6 +1343,24 @@
             350,
             500,
             650
+          ],
+          "AutoAttackDamage": [
+            65,
+            82.5,
+            123.75,
+            165
+          ],
+          "ShieldAmountAP": [
+            275,
+            350,
+            500,
+            650
+          ],
+          "Duration": [
+            4,
+            4,
+            4,
+            4
           ]
         },
         "castTime": 0.26666666666666666,
@@ -1049,6 +1457,48 @@
             207.5,
             330,
             557.5
+          ],
+          "AutoAttackDamage": [
+            35,
+            67.5,
+            101.25,
+            135
+          ],
+          "DamageAD": [
+            245,
+            370,
+            590,
+            1000
+          ],
+          "SlowLevel": [
+            20,
+            20,
+            20,
+            20
+          ],
+          "DamageAP": [
+            30,
+            45,
+            70,
+            115
+          ],
+          "AOEDamagePercent": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "SlowDuration": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "AOEHexRange": [
+            1,
+            1,
+            1,
+            1
           ]
         },
         "castTime": 0.25,
@@ -1138,6 +1588,30 @@
             26,
             40,
             68
+          ],
+          "AutoAttackDamage": [
+            50,
+            75,
+            112.5,
+            150
+          ],
+          "APDamage": [
+            3,
+            5,
+            7,
+            12
+          ],
+          "NumOrbsToAdd": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "ADDamage": [
+            14,
+            21,
+            33,
+            56
           ]
         },
         "castTime": 0,
@@ -1234,6 +1708,30 @@
             50,
             75,
             130
+          ],
+          "AutoAttackDamage": [
+            10,
+            15,
+            22.5,
+            30
+          ],
+          "InitialDamage": [
+            155,
+            235,
+            355,
+            600
+          ],
+          "AADamageAP": [
+            33,
+            50,
+            75,
+            130
+          ],
+          "SecondaryDamageAP": [
+            70,
+            105,
+            160,
+            275
           ]
         },
         "castTime": 0.25,
@@ -1325,6 +1823,18 @@
             705,
             1200,
             2000
+          ],
+          "AutoAttackDamage": [
+            30,
+            45,
+            67.5,
+            101.25
+          ],
+          "SpellDamageAP": [
+            470,
+            705,
+            1200,
+            2000
           ]
         },
         "castTime": 2,
@@ -1406,6 +1916,54 @@
             120,
             180,
             305
+          ],
+          "AutoAttackDamage": [
+            50,
+            75,
+            112.5,
+            150
+          ],
+          "TargetDamageAP": [
+            80,
+            120,
+            180,
+            305
+          ],
+          "ShieldAP": [
+            325,
+            375,
+            525,
+            700
+          ],
+          "ShieldDuration": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "BurnLevel": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "BurnDuration": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "TibbersRadius": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "WoundLevel": [
+            33,
+            33,
+            33,
+            33
           ]
         },
         "castTime": 1.0333333333333332,
@@ -1519,6 +2077,48 @@
             53,
             80,
             135
+          ],
+          "AutoAttackDamage": [
+            50,
+            75,
+            112.5,
+            150
+          ],
+          "SpellASBase": [
+            0.3,
+            0.3,
+            0.3,
+            0.3
+          ],
+          "NumFlurryAttacks": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "ArrowsPerFlurry": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "ArrowDamageAD": [
+            35,
+            53,
+            80,
+            135
+          ],
+          "SpellASAP": [
+            0.2,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "OnHitEffectivenessPerFlurryArrow": [
+            0.4,
+            0.4,
+            0.4,
+            0.4
           ]
         },
         "castTime": 0,
@@ -1591,6 +2191,30 @@
             135,
             210,
             355
+          ],
+          "AutoAttackDamage": [
+            45,
+            67.5,
+            101.25,
+            151.875
+          ],
+          "APDamage": [
+            60,
+            90,
+            135,
+            230
+          ],
+          "PassiveDamage": [
+            90,
+            135,
+            210,
+            355
+          ],
+          "ADDamage": [
+            195,
+            290,
+            475,
+            825
           ]
         },
         "castTime": 1.0333333333333332,
@@ -1679,6 +2303,36 @@
             113.85,
             174.9,
             298.65
+          ],
+          "AutoAttackDamage": [
+            40,
+            60,
+            90,
+            120
+          ],
+          "ADDamage": [
+            200,
+            300,
+            460,
+            785
+          ],
+          "APDamage": [
+            30,
+            45,
+            70,
+            120
+          ],
+          "AoEPercentDamage": [
+            0.33,
+            0.33,
+            0.33,
+            0.33
+          ],
+          "HeartsteelStan_PercentIncreasedAbilityDamage": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
           ]
         },
         "castTime": 1.0333333333333332,
@@ -1797,6 +2451,54 @@
             137,
             157,
             227
+          ],
+          "AutoAttackDamage": [
+            50,
+            75,
+            112.5,
+            150
+          ],
+          "Duration": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "MaxHealthRegen": [
+            0.02,
+            0.02,
+            0.02,
+            0.02
+          ],
+          "KDAIncrease": [
+            0.12,
+            0.12,
+            0.12,
+            0.12
+          ],
+          "PercentHPMagicDamage": [
+            0.06,
+            0.06,
+            0.06,
+            0.06
+          ],
+          "HealAP": [
+            55,
+            60,
+            65,
+            75
+          ],
+          "DamageAP": [
+            60,
+            80,
+            100,
+            170
+          ],
+          "HealTickRate": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
           ]
         },
         "castTime": 0.5333333333333333,
@@ -1891,6 +2593,78 @@
             1.15,
             1.15,
             1.15
+          ],
+          "AutoAttackDamage": [
+            50,
+            75,
+            112.5,
+            150
+          ],
+          "APDamage": [
+            120,
+            180,
+            270,
+            460
+          ],
+          "APHeal": [
+            300,
+            350,
+            550,
+            900
+          ],
+          "PercentIncreasePerBreakpoint": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "BlingDurability": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "BlingGoldAmount": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "BlingGoldDropInterval": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "BlingRequired": [
+            175,
+            175,
+            175,
+            175
+          ],
+          "GoldPerBlingVFX": [
+            10,
+            10,
+            10,
+            10
+          ],
+          "BlingMult": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "MaxGoldToEarnBlingFrom": [
+            70,
+            70,
+            70,
+            70
+          ],
+          "BlingBaseGainPerCast": [
+            3,
+            3,
+            3,
+            3
           ]
         },
         "castTime": 1.5,
@@ -1981,6 +2755,72 @@
             63,
             100,
             170
+          ],
+          "AutoAttackDamage": [
+            15,
+            22.5,
+            33.75,
+            45
+          ],
+          "PercentHeal": [
+            0.2,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "EDM_AttackSpeed": [
+            0.08,
+            0.08,
+            0.08,
+            0.08
+          ],
+          "EDM_NumBeams": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "EDM_APDamage": [
+            42,
+            63,
+            100,
+            170
+          ],
+          "EDM_DamageReductionPerEnemyHit": [
+            0.4,
+            0.4,
+            0.4,
+            0.4
+          ],
+          "APDamage": [
+            200,
+            300,
+            480,
+            816
+          ],
+          "ASonCast": [
+            0.15,
+            0.15,
+            0.15,
+            0.3
+          ],
+          "ASDuration": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "ASOnCast": [
+            0.15,
+            0.15,
+            0.15,
+            0.3
+          ],
+          "EDM_DamageReductionPerEnemyHit ": [
+            0.4,
+            0.4,
+            0.4,
+            0.4
           ]
         },
         "castTime": 0.43333333333333335,
@@ -2073,6 +2913,24 @@
             660,
             1000,
             1700
+          ],
+          "AutoAttackDamage": [
+            30,
+            45,
+            67.5,
+            90
+          ],
+          "APDamage": [
+            440,
+            660,
+            1000,
+            1700
+          ],
+          "PercentDamageOfPreviousCast": [
+            0.7,
+            0.7,
+            0.7,
+            0.7
           ]
         },
         "castTime": 1.5,
@@ -2160,6 +3018,30 @@
             147,
             223,
             381
+          ],
+          "AutoAttackDamage": [
+            30,
+            45,
+            67.5,
+            90
+          ],
+          "ADDamage": [
+            90,
+            135,
+            205,
+            350
+          ],
+          "APDamage": [
+            8,
+            12,
+            18,
+            31
+          ],
+          "MinDashDistance": [
+            1,
+            1,
+            1,
+            1
           ]
         },
         "castTime": 1.2,
@@ -2288,6 +3170,66 @@
             30,
             45,
             75
+          ],
+          "AutoAttackDamage": [
+            35,
+            52.5,
+            78.75,
+            105
+          ],
+          "WildGrowthHealth": [
+            175,
+            260,
+            395,
+            670
+          ],
+          "Damage": [
+            400,
+            600,
+            900,
+            1200
+          ],
+          "WhimsyDuration": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "WildGrowthDuration": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "WhimsyASFlat": [
+            0.35,
+            0.35,
+            0.35,
+            0.35
+          ],
+          "WhimsyAS_AP": [
+            0.45,
+            0.55,
+            0.65,
+            0.85
+          ],
+          "WildGrowthTickInterval": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "WildGrowthPerTickDamage": [
+            20,
+            30,
+            45,
+            75
+          ],
+          "WhimsyMagicDamageBonus": [
+            20,
+            30,
+            45,
+            75
           ]
         },
         "castTime": 1.0333333333333332,
@@ -2397,6 +3339,36 @@
             240,
             360,
             610
+          ],
+          "AutoAttackDamage": [
+            30,
+            45,
+            67.5,
+            90
+          ],
+          "NumSecondaryTargets": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "PrimaryDamageAP": [
+            300,
+            450,
+            675,
+            1150
+          ],
+          "SecondaryDamageAP": [
+            160,
+            240,
+            360,
+            610
+          ],
+          "ManaRefundOnKill": [
+            8,
+            8,
+            8,
+            8
           ]
         },
         "castTime": 0.25,
@@ -2518,6 +3490,72 @@
             650,
             1125,
             1675
+          ],
+          "AutoAttackDamage": [
+            50,
+            75,
+            112.5,
+            150
+          ],
+          "HealAP": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "CaptivateDuration": [
+            0.55,
+            0.55,
+            0.55,
+            0.55
+          ],
+          "FieldHexRange": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "DamagePerSecondAP": [
+            30,
+            45,
+            70,
+            120
+          ],
+          "FieldTickRate": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "FieldDuration": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "HealPerSecondAP": [
+            20,
+            30,
+            50,
+            75
+          ],
+          "BonusPerCaptivated": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "Durability": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "SelfHPSAP": [
+            100,
+            130,
+            225,
+            335
           ]
         },
         "castTime": 2,
@@ -2636,6 +3674,90 @@
             180,
             272.5,
             462.5
+          ],
+          "AutoAttackDamage": [
+            45,
+            67.5,
+            101.25,
+            135
+          ],
+          "GreenHealPercent": [
+            0.2,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "BlueManaRefund": [
+            10,
+            10,
+            10,
+            10
+          ],
+          "GoldAmount": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "RedBonusDamagePercent": [
+            0.2,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "DamageAD": [
+            210,
+            315,
+            475,
+            810
+          ],
+          "DamageAP": [
+            30,
+            45,
+            70,
+            115
+          ],
+          "SecondaryDamagePercent": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "RedWeight": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "GreenWeight": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "BlueWeight": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "GoldChanceIndependent": [
+            0.1,
+            0.1,
+            0.2,
+            0.2
+          ],
+          "TimeRingChange": [
+            1.5,
+            1.5,
+            1.5,
+            1.5
+          ],
+          "WaveNumHexesBehindTarget": [
+            2,
+            2,
+            2,
+            2
           ]
         },
         "castTime": 1.0333333333333332,
@@ -2753,6 +3875,78 @@
             260,
             600,
             1000
+          ],
+          "AutoAttackDamage": [
+            30,
+            45,
+            67.5,
+            90
+          ],
+          "SecondaryTargetSpellDamage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "PrimaryTargetSpellDamage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "StunDuration": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "NumSecondaryTargets": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "PrimaryTargetStacks": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "SecondaryTargetStacks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "ToxinDamageAP": [
+            175,
+            260,
+            600,
+            1000
+          ],
+          "TickRate": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "ToxinDuration": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "CaptivateDurationShort": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "CaptivateDurationLong": [
+            6,
+            6,
+            6,
+            6
           ]
         },
         "castTime": 1.5,
@@ -2867,6 +4061,36 @@
             221,
             316,
             376
+          ],
+          "AutoAttackDamage": [
+            50,
+            75,
+            112.5,
+            150
+          ],
+          "MaxHealthAP": [
+            180,
+            230,
+            325,
+            475
+          ],
+          "DamageHPPercent": [
+            0.08,
+            0.08,
+            0.08,
+            0.08
+          ],
+          "AOEHexRange": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "DamageAD": [
+            100,
+            145,
+            240,
+            300
           ]
         },
         "castTime": 2,
@@ -2973,6 +4197,36 @@
             53,
             79,
             134
+          ],
+          "AutoAttackDamage": [
+            42,
+            63,
+            94.5,
+            126
+          ],
+          "NumBullets": [
+            10,
+            10,
+            10,
+            10
+          ],
+          "DamageAP": [
+            4,
+            6,
+            9,
+            15
+          ],
+          "DamageAD": [
+            31,
+            47,
+            70,
+            119
+          ],
+          "CaptivateDuration": [
+            7,
+            7,
+            7,
+            7
           ]
         },
         "castTime": 1.5,
@@ -3057,6 +4311,90 @@
             170
           ],
           "TFTCalculationAttributes.GenericCalc1": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "AutoAttackDamage": [
+            30,
+            45,
+            67.5,
+            90
+          ],
+          "ShieldAmount": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "DamageAP": [
+            520,
+            780,
+            1150,
+            1955
+          ],
+          "HealRadius": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "HealAmount": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ShieldDuration": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "RewardsForFirstUpgrade": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "PopularityPerFreeReroll": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "PopularityPerPaidReroll": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "RewardsForSecondUpgrade": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "PopularityForReward": [
+            20,
+            20,
+            20,
+            20
+          ],
+          "HighNoteDamageAP": [
+            45,
+            68,
+            100,
+            170
+          ],
+          "ExtraNoteDamageAP": [
+            20,
+            30,
+            45,
+            75
+          ],
+          "RisingStarExtraNotes": [
             6,
             6,
             6,
@@ -3146,6 +4484,30 @@
             460,
             690,
             1170
+          ],
+          "AutoAttackDamage": [
+            45,
+            67.5,
+            101.25,
+            135
+          ],
+          "ADDamage": [
+            140,
+            210,
+            315,
+            535
+          ],
+          "APDamage": [
+            15,
+            20,
+            30,
+            50
+          ],
+          "FinalShotPercentOfNormalShot": [
+            2,
+            2,
+            2,
+            2
           ]
         },
         "castTime": 0.6333333333333333,
@@ -3254,6 +4616,60 @@
             575,
             725,
             850
+          ],
+          "AutoAttackDamage": [
+            50,
+            75,
+            112.5,
+            150
+          ],
+          "SpellDamageAP": [
+            100,
+            150,
+            240,
+            410
+          ],
+          "HealAP": [
+            450,
+            575,
+            725,
+            850
+          ],
+          "StunDuration": [
+            1.25,
+            1.5,
+            1.75,
+            1.75
+          ],
+          "TossHexRange": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "AOEHexRange": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "BonusArmorMR": [
+            25,
+            40,
+            55,
+            80
+          ],
+          "NoAlliesWithinHexRangeTOOLTIPONLY": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "NumTargets": [
+            4,
+            4,
+            4,
+            4
           ]
         },
         "castTime": 1.5,
@@ -3360,6 +4776,48 @@
             400,
             690,
             1175
+          ],
+          "AutoAttackDamage": [
+            30,
+            45,
+            67.5,
+            90
+          ],
+          "Meeps Damage": [
+            265,
+            400,
+            690,
+            1175
+          ],
+          "ManaPerAttack": [
+            2,
+            7,
+            20,
+            35
+          ],
+          "MaxMeeps": [
+            9999,
+            9999,
+            9999,
+            9999
+          ],
+          "FalloffPerUnit": [
+            0.3,
+            0.3,
+            0.3,
+            0.3
+          ],
+          "MeepXP": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "MinimumDamagePercent": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
           ]
         },
         "castTime": 1.5,
@@ -3427,6 +4885,42 @@
             180,
             300,
             510
+          ],
+          "AutoAttackDamage": [
+            55,
+            82.5,
+            123.75,
+            185.625
+          ],
+          "ShieldHPPercent": [
+            0.1,
+            0.1,
+            0.1,
+            0.1
+          ],
+          "ShieldAP": [
+            275,
+            325,
+            375,
+            500
+          ],
+          "ShieldDuration": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "DamageAP": [
+            120,
+            180,
+            300,
+            510
+          ],
+          "StunDuration": [
+            1,
+            1,
+            1,
+            1
           ]
         },
         "castTime": 1.0333333333333332,
@@ -3554,6 +5048,54 @@
             120,
             160,
             200
+          ],
+          "AutoAttackDamage": [
+            50,
+            75,
+            112.5,
+            150
+          ],
+          "DamageAOE_AD": [
+            95,
+            145,
+            230,
+            405
+          ],
+          "HexRangeAOE": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "NumFrenzyAttacks": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "DamageFrenzyAD": [
+            83,
+            125,
+            210,
+            355
+          ],
+          "HealFrenzyAP": [
+            80,
+            120,
+            160,
+            200
+          ],
+          "HexRangeSnack": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "FrenzyAS": [
+            2,
+            2,
+            2,
+            2
           ]
         },
         "castTime": 1.3333333333333333,
@@ -3696,6 +5238,36 @@
             215,
             335,
             570
+          ],
+          "AutoAttackDamage": [
+            45,
+            67.5,
+            101.25,
+            170
+          ],
+          "BladeDamage": [
+            155,
+            235,
+            370,
+            630
+          ],
+          "BladeRiftPerSecondAD": [
+            125,
+            190,
+            300,
+            510
+          ],
+          "BladeRiftPerSecondAP": [
+            15,
+            25,
+            35,
+            60
+          ],
+          "Duration": [
+            3,
+            3,
+            3,
+            3
           ]
         },
         "castTime": 1.7666666666666666,
@@ -3793,6 +5365,48 @@
             150,
             200,
             250
+          ],
+          "AutoAttackDamage": [
+            50,
+            75,
+            112.5,
+            150
+          ],
+          "BaseHealAP": [
+            125,
+            150,
+            200,
+            250
+          ],
+          "RewindPercent": [
+            0.35,
+            0.35,
+            0.35,
+            0.35
+          ],
+          "RewindOverTime": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "BaseDamageAP": [
+            230,
+            345,
+            675,
+            1150
+          ],
+          "DamageRewindPercent": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "RewindTickRate": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
           ]
         },
         "castTime": 1.0333333333333332,
@@ -3902,6 +5516,54 @@
             1.35,
             1.35,
             1.35
+          ],
+          "AutoAttackDamage": [
+            30,
+            45,
+            67.5,
+            90
+          ],
+          "DamageTarget": [
+            230,
+            345,
+            550,
+            980
+          ],
+          "PassiveDurability": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "PassiveNumAllies": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "DamageNonTarget": [
+            90,
+            135,
+            215,
+            385
+          ],
+          "SemiCircleHex": [
+            1.5,
+            1.5,
+            1.5,
+            1.5
+          ],
+          "MRPercentIgnore": [
+            0.35,
+            0.35,
+            0.35,
+            0.35
+          ],
+          "PassiveDuration": [
+            15,
+            15,
+            15,
+            15
           ]
         },
         "castTime": 0.5333333333333333,
@@ -4000,6 +5662,42 @@
             180,
             300,
             500
+          ],
+          "AutoAttackDamage": [
+            50,
+            75,
+            112.5,
+            168.75
+          ],
+          "ShieldAP": [
+            300,
+            350,
+            550,
+            700
+          ],
+          "Damage": [
+            120,
+            180,
+            300,
+            500
+          ],
+          "ShieldDuration": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "StunDuration": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "ShieldHPPercent": [
+            0.1,
+            0.1,
+            0.1,
+            0.1
           ]
         },
         "castTime": 2.5,
@@ -4115,6 +5813,48 @@
             75,
             120,
             205
+          ],
+          "AutoAttackDamage": [
+            50,
+            75,
+            112.5,
+            150
+          ],
+          "APShield": [
+            600,
+            700,
+            850,
+            1000
+          ],
+          "StunDuration": [
+            1.25,
+            1.25,
+            1.25,
+            1.25
+          ],
+          "ADDamage": [
+            150,
+            225,
+            360,
+            615
+          ],
+          "ShieldDuration": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "HeartsteelStan_ArmorMRPercentDamageOnAttack": [
+            0.5,
+            0.75,
+            1.2,
+            2.05
+          ],
+          "HeartsteelStan_ArmorMR": [
+            25,
+            25,
+            25,
+            25
           ]
         },
         "castTime": 1.7,
@@ -4242,6 +5982,66 @@
             62,
             100,
             170
+          ],
+          "AutoAttackDamage": [
+            30,
+            45,
+            67.5,
+            90
+          ],
+          "HexSearchRangeAroundCurrentTarget": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "NumAttacksForMissiles": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "NumMissiles": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "ADDamage": [
+            35,
+            53,
+            85,
+            145
+          ],
+          "APDamage": [
+            6,
+            9,
+            15,
+            25
+          ],
+          "ASOnCast": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "ASDuration": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "MaxSecondaryTargets": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "PercentMissilesOnCurrentTarget": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
           ]
         },
         "castTime": 0,
@@ -4322,6 +6122,84 @@
             54,
             86,
             153
+          ],
+          "AutoAttackDamage": [
+            35,
+            52.5,
+            78.75,
+            105
+          ],
+          "SecondaryDamageAP": [
+            36,
+            54,
+            86,
+            153
+          ],
+          "DamageOverSecondsDONTCHANGE": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "ShredPercent": [
+            30,
+            30,
+            30,
+            30
+          ],
+          "ShredDuration": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "UniqueTrait_GLP_NumShops": [
+            10,
+            10,
+            10,
+            10
+          ],
+          "UniqueTrait_GLP_NumInstruments": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "UniqueTrait_DamageDealt_TOOLTIPONLYEDITUNLOCKCONDITION": [
+            60000,
+            60000,
+            60000,
+            60000
+          ],
+          "DamageAP": [
+            275,
+            415,
+            660,
+            1122
+          ],
+          "PrimaryTickRate": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "AOEHexRange": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "UniqueTrait_APPerInstrument": [
+            0.03,
+            0.03,
+            0.03,
+            0.03
+          ],
+          "UniqueTrait_MalzaharBonusAPPercent": [
+            1,
+            1,
+            1,
+            1
           ]
         },
         "castTime": 2.4,
@@ -4451,6 +6329,48 @@
             450,
             765,
             1297.5
+          ],
+          "AutoAttackDamage": [
+            55,
+            82.5,
+            123.75,
+            185.625
+          ],
+          "SpellAD": [
+            175,
+            265,
+            450,
+            765
+          ],
+          "BonusDA": [
+            0.08,
+            0.08,
+            0.08,
+            0.08
+          ],
+          "SpellAP": [
+            25,
+            35,
+            60,
+            100
+          ],
+          "Duration": [
+            10,
+            10,
+            10,
+            10
+          ],
+          "AOERange": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "MarkerPercentOfSpellAD": [
+            1.5,
+            1.5,
+            1.5,
+            1.5
           ]
         },
         "castTime": 1.2,
@@ -4558,6 +6478,42 @@
             8,
             12,
             20
+          ],
+          "AutoAttackDamage": [
+            40,
+            60,
+            90,
+            135
+          ],
+          "MaxHealthGainAP": [
+            220,
+            275,
+            400,
+            500
+          ],
+          "DamagePassiveTransformed": [
+            20,
+            30,
+            48,
+            80
+          ],
+          "DamageIncreaseForSubsequentCasts": [
+            5,
+            8,
+            12,
+            20
+          ],
+          "HealAndDamageTickRate": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "HealAPForSubsequentCasts": [
+            275,
+            350,
+            475,
+            600
           ]
         },
         "castTime": 1.5,
@@ -4681,6 +6637,48 @@
             165,
             265,
             450
+          ],
+          "AutoAttackDamage": [
+            30,
+            45,
+            67.5,
+            90
+          ],
+          "SecondaryDamageAP": [
+            110,
+            165,
+            265,
+            450
+          ],
+          "ShredPercent": [
+            20,
+            20,
+            20,
+            20
+          ],
+          "PrimaryDamageAP": [
+            350,
+            525,
+            850,
+            1445
+          ],
+          "ShredDuration": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "StartingBounceAngle": [
+            120,
+            120,
+            120,
+            120
+          ],
+          "SearchAngleIncreasePerCheck": [
+            30,
+            30,
+            30,
+            30
           ]
         },
         "castTime": 2,
@@ -4772,6 +6770,54 @@
             3,
             3,
             3
+          ],
+          "AutoAttackDamage": [
+            50,
+            75,
+            112.5,
+            150
+          ],
+          "EnrageHealth": [
+            300,
+            500,
+            800,
+            1200
+          ],
+          "ShieldDuration": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "DecayOverSeconds": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "ShieldAP": [
+            550,
+            650,
+            800,
+            1000
+          ],
+          "EnrageAS": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "EnrageAD": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "EnrageThreshold": [
+            0.3,
+            0.3,
+            0.3,
+            0.3
           ]
         },
         "castTime": 0.7666666666666667,
@@ -4864,6 +6910,42 @@
             45,
             70,
             120
+          ],
+          "AutoAttackDamage": [
+            55,
+            82.5,
+            123.75,
+            185.625
+          ],
+          "KillsToGainSword": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "SwordPerStack": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "NumBaseSwords": [
+            10,
+            10,
+            10,
+            10
+          ],
+          "DamagePerSwordAD": [
+            26,
+            40,
+            63,
+            107
+          ],
+          "DamagePerSwordAP": [
+            3,
+            5,
+            7,
+            13
           ]
         },
         "castTime": 1.9,
@@ -4932,6 +7014,54 @@
             350,
             2000,
             2720
+          ],
+          "AutoAttackDamage": [
+            30,
+            45,
+            67.5,
+            90
+          ],
+          "APDamage": [
+            27,
+            40,
+            400,
+            680
+          ],
+          "HexRangeAroundTarget": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "APDamage_Secondary": [
+            235,
+            350,
+            2000,
+            2720
+          ],
+          "FoxFiresPerCast": [
+            2,
+            2,
+            4,
+            2
+          ],
+          "BaseFoxFires": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "APAtMaxFire": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "MaxFoxFires": [
+            14,
+            14,
+            14,
+            14
           ]
         },
         "castTime": 1.5,
@@ -5031,6 +7161,54 @@
             1.15,
             1.15,
             1.15
+          ],
+          "AutoAttackDamage": [
+            60,
+            90,
+            135,
+            180
+          ],
+          "HexRange": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "HealAP": [
+            285,
+            320,
+            2000,
+            3000
+          ],
+          "HealingIncreaseBasedOnMissingHealthMax": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "Damage": [
+            100,
+            150,
+            2500,
+            1500
+          ],
+          "StunDuration": [
+            1.5,
+            1.75,
+            8,
+            8
+          ],
+          "Country_HealthThreshold": [
+            450,
+            450,
+            450,
+            450
+          ],
+          "Country_Durability": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
           ]
         },
         "castTime": 1.2,
@@ -5163,6 +7341,54 @@
             510,
             2750,
             4250
+          ],
+          "AutoAttackDamage": [
+            30,
+            45,
+            67.5,
+            90
+          ],
+          "Damage": [
+            315,
+            475,
+            2250,
+            3825
+          ],
+          "HexRadius": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "MinimumDamage": [
+            0.2,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "HeartsteelStan_NumMissiles": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "HeartsteelStan_APDamage": [
+            35,
+            52,
+            72,
+            122
+          ],
+          "AOESplitDamage": [
+            340,
+            510,
+            2750,
+            4250
+          ],
+          "OverkillNumTargets": [
+            2,
+            2,
+            2,
+            2
           ]
         },
         "castTime": 1.5,
@@ -5269,6 +7495,36 @@
             480,
             2000,
             3400
+          ],
+          "AutoAttackDamage": [
+            35,
+            67.5,
+            101.25,
+            151.875
+          ],
+          "PrimaryDamageAP": [
+            320,
+            480,
+            2000,
+            3400
+          ],
+          "AOEDamageAP": [
+            95,
+            145,
+            1500,
+            840
+          ],
+          "MaximumHexMove": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "MinimumHexMove": [
+            0,
+            0,
+            0,
+            0
           ]
         },
         "castTime": 2,
@@ -5376,6 +7632,78 @@
             105,
             1500,
             2000
+          ],
+          "AutoAttackDamage": [
+            60,
+            90,
+            135,
+            180
+          ],
+          "HexRange": [
+            10,
+            10,
+            10,
+            10
+          ],
+          "HealAP": [
+            375,
+            435,
+            1500,
+            2000
+          ],
+          "HealPercentHealth": [
+            0.12,
+            0.12,
+            0.12,
+            0.12
+          ],
+          "Damage": [
+            70,
+            105,
+            1500,
+            2000
+          ],
+          "WeakenPercent": [
+            10,
+            10,
+            10,
+            10
+          ],
+          "WeakenDuration": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "PercentHealUpFront": [
+            0.3,
+            0.3,
+            0.3,
+            0.3
+          ],
+          "HealOverSeconds": [
+            0.9,
+            0.9,
+            0.9,
+            0.9
+          ],
+          "UniqueTrait_ShieldDuration": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "UniqueTrait_HealthThreshold": [
+            0.35,
+            0.35,
+            0.35,
+            0.35
+          ],
+          "UniqueTrait_PercentHealShieldRepeat": [
+            0.4,
+            0.4,
+            0.4,
+            0.4
           ]
         },
         "castTime": 1.8,
@@ -5386,9 +7714,9 @@
           {
             "kind": "heal",
             "amount": [
-              506,
-              681,
-              2905
+              531,
+              591,
+              1656
             ],
             "targets": "self",
             "delay": 0.03333333333333333
@@ -5485,6 +7813,60 @@
             2.25,
             2.25,
             2.25
+          ],
+          "AutoAttackDamage": [
+            85,
+            127.5,
+            127.5,
+            255
+          ],
+          "ADDamage": [
+            42,
+            63,
+            325,
+            500
+          ],
+          "NumAttacks": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "APDamage": [
+            5,
+            7,
+            35,
+            85
+          ],
+          "AttackSpeed": [
+            1.25,
+            1.25,
+            1.25,
+            1.25
+          ],
+          "NumMissiles": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "ExtraAttackPerKill": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "ConeWidth": [
+            500,
+            500,
+            500,
+            500
+          ],
+          "OnHitEffectivenessPerBullet": [
+            0.4,
+            0.4,
+            0.4,
+            0.4
           ]
         },
         "castTime": 0,
@@ -5572,6 +7954,66 @@
             141,
             848,
             2618
+          ],
+          "AutoAttackDamage": [
+            30,
+            45,
+            67.5,
+            90
+          ],
+          "4thShotDamageAP": [
+            14,
+            21,
+            104,
+            174
+          ],
+          "DamageReductionPerHit": [
+            0.6,
+            0.6,
+            0.6,
+            0.6
+          ],
+          "BaseAttackSpeed": [
+            0.84,
+            0.84,
+            1.04,
+            1.04
+          ],
+          "CaptivateDuration": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "ViolinDamageAD": [
+            25,
+            38,
+            124,
+            210
+          ],
+          "MinDamagePercent": [
+            0.4,
+            0.4,
+            0.4,
+            0.4
+          ],
+          "ASToADRatio": [
+            0.8,
+            0.8,
+            0.8,
+            0.8
+          ],
+          "4thShotDamageAD": [
+            80,
+            120,
+            744,
+            2444
+          ],
+          "Num4thShotsToAscend": [
+            3,
+            3,
+            1,
+            1
           ]
         },
         "castTime": 0.25,
@@ -5619,6 +8061,66 @@
             77,
             380,
             690
+          ],
+          "AutoAttackDamage": [
+            55,
+            83.25,
+            124.875,
+            166.5
+          ],
+          "BaseMissiles": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "DamagePerMissileAP": [
+            6,
+            9,
+            30,
+            50
+          ],
+          "DamagePerMissileAD": [
+            45,
+            68,
+            350,
+            640
+          ],
+          "PercentMissilesOnCurrentTarget": [
+            0.75,
+            0.75,
+            0.75,
+            0.75
+          ],
+          "NumMissilesPerSimulatedAuto": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "BonusASPerBonusMissile": [
+            0.35,
+            0.35,
+            0.35,
+            0.35
+          ],
+          "PercentMissilesOnNHexWithinTarget": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "PercentMissilesEveryoneElse": [
+            0.1,
+            0.1,
+            0.1,
+            0.1
+          ],
+          "NHex": [
+            2,
+            2,
+            2,
+            2
           ]
         },
         "castTime": 2.3,
@@ -5711,6 +8213,78 @@
             1.8,
             1.8,
             1.8
+          ],
+          "AutoAttackDamage": [
+            10,
+            15,
+            22.5,
+            30
+          ],
+          "APDamage": [
+            45,
+            67,
+            500,
+            380
+          ],
+          "AscensionTwoWavePercent": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "SwordAPDamage": [
+            45,
+            68,
+            480,
+            800
+          ],
+          "FirstAscensionEveryXAttacks": [
+            999,
+            999,
+            999,
+            999
+          ],
+          "SecondAscensionEveryXAttacks": [
+            999,
+            999,
+            999,
+            999
+          ],
+          "ThirdAscensionEveryXAttacks": [
+            999,
+            999,
+            999,
+            999
+          ],
+          "ExtraCastsExtraSwords": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "AOEHexRange": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "AOEDamageAP": [
+            180,
+            270,
+            2000,
+            2450
+          ],
+          "BonusAttackSpeed": [
+            0.8,
+            0.8,
+            0.8,
+            0.8
+          ],
+          "Duration": [
+            4,
+            4,
+            4,
+            4
           ]
         },
         "castTime": 0.7,
@@ -5827,6 +8401,54 @@
             75,
             1500,
             2550
+          ],
+          "AutoAttackDamage": [
+            60,
+            90,
+            135,
+            180
+          ],
+          "ShieldAP": [
+            625,
+            775,
+            1500,
+            2500
+          ],
+          "ShieldDuration": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "NumLasers": [
+            7,
+            7,
+            25,
+            25
+          ],
+          "LaserDamageAP": [
+            50,
+            75,
+            1500,
+            2550
+          ],
+          "LaserShowHexRange": [
+            2,
+            2,
+            4,
+            4
+          ],
+          "LaserShowFallbackN": [
+            3,
+            3,
+            6,
+            6
+          ],
+          "MRShred": [
+            4,
+            4,
+            4,
+            4
           ]
         },
         "castTime": 3.533333333333333,
@@ -5882,7 +8504,10 @@
             "displayName": "Leona MR shred",
             "duration": 4,
             "targets": "nearestEnemies",
-            "count": 3
+            "count": 3,
+            "statusModifiers": {
+              "magicResist": -4
+            }
           }
         ]
       }
@@ -5934,6 +8559,42 @@
             850
           ],
           "TFTCalculationAttributes.MagicDamageCalc3": [
+            125,
+            185,
+            2500,
+            4250
+          ],
+          "AutoAttackDamage": [
+            10,
+            15,
+            22.5,
+            30
+          ],
+          "BonusPercentPerNail": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "SearchHexRange": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "APDamage": [
+            15,
+            22,
+            400,
+            680
+          ],
+          "AP_DamageOnAttack": [
+            50,
+            75,
+            500,
+            850
+          ],
+          "FinalAPDamage": [
             125,
             185,
             2500,
@@ -6063,6 +8724,54 @@
             0.0167,
             0.0167,
             0.0167
+          ],
+          "AutoAttackDamage": [
+            30,
+            45,
+            67.5,
+            90
+          ],
+          "NumEnemies": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "NumMissiles": [
+            30,
+            30,
+            60,
+            60
+          ],
+          "APDamage": [
+            19,
+            29,
+            200,
+            340
+          ],
+          "PercentDamageOnCurrentTarget": [
+            0.7,
+            0.7,
+            0.7,
+            0.7
+          ],
+          "RadianceStacksForNegativeDR": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "NegativeDRForRadianceBundle": [
+            0.05,
+            0.05,
+            0.05,
+            0.05
+          ],
+          "AoeRangeAroundTarget": [
+            10,
+            10,
+            10,
+            10
           ]
         },
         "castTime": 2.3,
@@ -6144,6 +8853,60 @@
             2.5,
             3.5,
             2.5
+          ],
+          "AutoAttackDamage": [
+            55,
+            82.5,
+            123.75,
+            185.625
+          ],
+          "DragonHealth": [
+            250,
+            450,
+            2000,
+            3000
+          ],
+          "ShieldAP": [
+            350,
+            400,
+            1000,
+            1200
+          ],
+          "ShieldHPPercent": [
+            0.1,
+            0.1,
+            0.1,
+            0.1
+          ],
+          "ShieldDuration": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "DragonAttackSpeed": [
+            1.5,
+            1.5,
+            2.5,
+            1.5
+          ],
+          "TransformHealthThreshold": [
+            0.7,
+            0.7,
+            0.95,
+            0.7
+          ],
+          "DamageAP": [
+            100,
+            150,
+            3000,
+            1800
+          ],
+          "NumAttacksDragon": [
+            3,
+            3,
+            3,
+            3
           ]
         },
         "castTime": 0.26666666666666666,
@@ -6264,6 +9027,66 @@
             1.15,
             1.15,
             1.15
+          ],
+          "AutoAttackDamage": [
+            50,
+            75,
+            112.5,
+            150
+          ],
+          "CaptivateDuration": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "APHeal": [
+            340,
+            475,
+            1500,
+            2550
+          ],
+          "APHealthToSteal": [
+            50,
+            75,
+            1000,
+            1700
+          ],
+          "DrainDuration": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "TickRate": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "NumEnemiesToDrain": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "SearchHexRange": [
+            2.8,
+            2.8,
+            2.8,
+            2.8
+          ],
+          "CaptivateTimer": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "Durability": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
           ]
         },
         "castTime": 3.033333333333333,
@@ -6382,6 +9205,54 @@
             4,
             4,
             4
+          ],
+          "AutoAttackDamage": [
+            62,
+            93,
+            139.5,
+            185
+          ],
+          "TumbleDurability": [
+            0.4,
+            0.4,
+            0.4,
+            0.4
+          ],
+          "NumAttacks": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "DamageAD": [
+            175,
+            265,
+            2400,
+            3000
+          ],
+          "PercentMaxHealthDamage": [
+            0.015,
+            0.025,
+            0.2,
+            0.3
+          ],
+          "DurabilityDuration": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "TumbleCooldown": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "MaxTumbleHexDistance": [
+            3,
+            3,
+            3,
+            3
           ]
         },
         "castTime": 0.26666666666666666,
@@ -6502,6 +9373,48 @@
             45,
             2500,
             4250
+          ],
+          "AutoAttackDamage": [
+            60,
+            90,
+            135,
+            180
+          ],
+          "DamageAD": [
+            30,
+            45,
+            2500,
+            4250
+          ],
+          "ResistStealPerHit": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "NumClones": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "HealPercentHealth": [
+            0.08,
+            0.08,
+            0.08,
+            0.08
+          ],
+          "HealAP": [
+            400,
+            500,
+            2000,
+            2500
+          ],
+          "HealPercentInitial": [
+            0.3,
+            0.3,
+            0.3,
+            0.3
           ]
         },
         "castTime": 1.5,
@@ -6515,15 +9428,6 @@
               508,
               608,
               2108
-            ],
-            "targets": "self"
-          },
-          {
-            "kind": "heal",
-            "amount": [
-              375,
-              450,
-              2000
             ],
             "targets": "self"
           },
@@ -6545,7 +9449,22 @@
             "displayName": "Wukong Resist Steal",
             "duration": 5,
             "targets": "nearestEnemies",
-            "count": 3
+            "count": 3,
+            "statusModifiers": {
+              "armor": -5,
+              "magicResist": -5
+            }
+          },
+          {
+            "kind": "status",
+            "statusName": "Wukong Stolen Defenses",
+            "displayName": "Wukong Stolen Defenses",
+            "duration": 5,
+            "targets": "self",
+            "statusModifiers": {
+              "armor": 15,
+              "magicResist": 15
+            }
           }
         ],
         "castStartEffects": [
@@ -6649,6 +9568,48 @@
             1,
             1,
             1
+          ],
+          "AutoAttackDamage": [
+            55,
+            82.5,
+            123.75,
+            165
+          ],
+          "FeatherDamage": [
+            23,
+            35,
+            150,
+            255
+          ],
+          "RetractionDamage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ArmorReduction": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "NumFeathers": [
+            30,
+            30,
+            60,
+            60
+          ],
+          "TankBonusDamage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "FeatherDamageAP": [
+            3,
+            5,
+            16,
+            27
           ]
         },
         "castTime": 2.4,
@@ -6683,7 +9644,18 @@
             "statusName": "Xayah shred",
             "displayName": "Xayah shred",
             "duration": 5,
-            "targets": "current"
+            "targets": "current",
+            "statusModifiers": [
+              {
+                "armor": -30
+              },
+              {
+                "armor": -30
+              },
+              {
+                "armor": -60
+              }
+            ]
           }
         ],
         "castStartEffects": [
@@ -6766,6 +9738,66 @@
             315,
             2200,
             3740
+          ],
+          "AutoAttackDamage": [
+            60,
+            90,
+            135,
+            180
+          ],
+          "UltDamageAD": [
+            400,
+            600,
+            2500,
+            4250
+          ],
+          "SlashDamageAD": [
+            180,
+            270,
+            1400,
+            2380
+          ],
+          "SlashHexLength": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "UltDamageAOEAD": [
+            180,
+            270,
+            2000,
+            3400
+          ],
+          "AOEHexRadius": [
+            1,
+            1,
+            2,
+            1
+          ],
+          "UltDamageAOEAP": [
+            30,
+            45,
+            200,
+            340
+          ],
+          "TargetSearchRadius": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "NumCastsToUlt": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "UltKnockupDuration": [
+            1,
+            1,
+            1,
+            1
           ]
         },
         "castTime": 1,
@@ -6906,6 +9938,66 @@
             1.3,
             1.3,
             1.3
+          ],
+          "AutoAttackDamage": [
+            58,
+            87,
+            130.5,
+            175
+          ],
+          "NumSpirits": [
+            10,
+            10,
+            30,
+            30
+          ],
+          "PrimaryDamage": [
+            42,
+            63,
+            350,
+            595
+          ],
+          "TanksBonusDamage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "NumBonusEnemies": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "AOERangeAroundCurrentTarget": [
+            2,
+            2,
+            4,
+            4
+          ],
+          "PercentStrikesOnTarget": [
+            0.6,
+            0.6,
+            0.6,
+            0.6
+          ],
+          "SecondaryDamage": [
+            235,
+            350,
+            1500,
+            1500
+          ],
+          "HeartsteelStan_ExtraClones": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "HeartsteelStan_ArmorIgnore": [
+            0.3,
+            0.3,
+            0.3,
+            0.3
           ]
         },
         "castTime": 1.7,
@@ -7017,6 +10109,66 @@
             40,
             1250,
             1000
+          ],
+          "AutoAttackDamage": [
+            65,
+            97.5,
+            146.25,
+            219.375
+          ],
+          "DamageAmount": [
+            100,
+            150,
+            2400,
+            3000
+          ],
+          "APHeal": [
+            475,
+            565,
+            1500,
+            2000
+          ],
+          "ChillAmount": [
+            20,
+            20,
+            20,
+            20
+          ],
+          "HPHeal": [
+            0.08,
+            0.08,
+            0.08,
+            0.08
+          ],
+          "DebuffDuration": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "HexRange": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "UpfrontHealPercent": [
+            0.4,
+            0.4,
+            0.4,
+            0.4
+          ],
+          "APDamagePerSecondInZone": [
+            25,
+            40,
+            1250,
+            1000
+          ],
+          "ZoneTickRate": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
           ]
         },
         "castTime": 0.26666666666666666,
@@ -7027,18 +10179,18 @@
           {
             "kind": "heal",
             "amount": [
-              218,
-              285,
-              935
+              231.60000000000002,
+              267.6,
+              641.6
             ],
             "targets": "self"
           },
           {
             "kind": "healOverTime",
             "amount": [
-              326,
-              427,
-              1402
+              347.4,
+              401.4,
+              962.4
             ],
             "amountMode": "total",
             "duration": 3,
@@ -7178,6 +10330,71 @@
             1,
             1,
             1
+          ],
+          "TFTCalculationAttributes.YuumiPopDamage": [
+            60,
+            100,
+            500
+          ],
+          "AutoAttackDamage": [
+            30,
+            45,
+            67.5,
+            90
+          ],
+          "PopDamageAP": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "TickRate": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "DoTDuration": [
+            999,
+            999,
+            999,
+            999
+          ],
+          "NumDiscsToPop": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "DoTDamageAP": [
+            200,
+            300,
+            1500,
+            2550
+          ],
+          "PoppedDotPercentToMainTarget": [
+            0.45,
+            0.45,
+            0.45,
+            0.45
+          ],
+          "PoppedDotPercentToOtherTargets": [
+            0.45,
+            0.45,
+            0.45,
+            0.45
+          ],
+          "NumTargetsToDistributeDiscs": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "MRShredPerSecond": [
+            1,
+            1,
+            1,
+            1
           ]
         },
         "castTime": 1.7,
@@ -7276,6 +10493,66 @@
             1.15,
             1.5,
             1.5
+          ],
+          "AutoAttackDamage": [
+            65,
+            97.5,
+            146.25,
+            195
+          ],
+          "ChargeDuration": [
+            2,
+            2,
+            1,
+            2
+          ],
+          "HealHPPercent": [
+            0.12,
+            0.12,
+            0.12,
+            0.12
+          ],
+          "Durability": [
+            0.15,
+            0.15,
+            0.5,
+            0.5
+          ],
+          "HealAP": [
+            475,
+            525,
+            1500,
+            3000
+          ],
+          "DamageAP": [
+            250,
+            375,
+            3500,
+            9999
+          ],
+          "KnockupDuration": [
+            0.5,
+            0.5,
+            4,
+            99
+          ],
+          "HealTickRate": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "HealPercentInitial": [
+            0.4,
+            0.4,
+            0.4,
+            0.4
+          ],
+          "HexRangeAOE": [
+            1,
+            1,
+            2,
+            1
           ]
         },
         "castTime": 3.333333333333333,
@@ -7286,21 +10563,25 @@
           {
             "kind": "heal",
             "amount": [
-              252,
-              322,
-              1202
+              252.4,
+              272.40000000000003,
+              662.4000000000001
             ],
             "targets": "self"
           },
           {
             "kind": "healOverTime",
             "amount": [
-              379,
-              484,
-              1803
+              378.6,
+              408.59999999999997,
+              993.5999999999999
             ],
             "amountMode": "total",
-            "duration": 2,
+            "duration": [
+              2,
+              2,
+              1
+            ],
             "tickInterval": 0.25,
             "effectTag": "charge heal",
             "targets": "self"
@@ -7309,8 +10590,23 @@
             "kind": "status",
             "statusName": "Charging",
             "displayName": "Charging",
-            "duration": 2,
-            "targets": "self"
+            "duration": [
+              2,
+              2,
+              1
+            ],
+            "targets": "self",
+            "statusModifiers": [
+              {
+                "damageReduction": 0.15
+              },
+              {
+                "damageReduction": 0.15
+              },
+              {
+                "damageReduction": 0.5
+              }
+            ]
           },
           {
             "kind": "visual",
@@ -7424,6 +10720,48 @@
             390,
             19496.75,
             39000
+          ],
+          "AutoAttackDamage": [
+            60,
+            90,
+            135,
+            180
+          ],
+          "NormalCastSecondaryTargetsPercentDamage": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "ADDamage": [
+            70,
+            105,
+            5000,
+            10000
+          ],
+          "APDamage": [
+            10,
+            15,
+            999,
+            2000
+          ],
+          "VunerablePercent": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "MegaCastPercentDamage": [
+            3.25,
+            3.25,
+            3.25,
+            3.25
+          ],
+          "NumCastsForMegaCast": [
+            3,
+            3,
+            3,
+            3
           ]
         },
         "castTime": 0.7333333333333333,
@@ -7539,6 +10877,114 @@
             875,
             9999,
             20000
+          ],
+          "AutoAttackDamage": [
+            50,
+            75,
+            112.5,
+            150
+          ],
+          "SlashTotalDamage": [
+            550,
+            835,
+            9999,
+            20000
+          ],
+          "NumSlashes": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "TankDamageIncrease": [
+            1.5,
+            1.5,
+            1.5,
+            1.5
+          ],
+          "ShroudDuration": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "StrikeDuration": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "ExplosionDamage": [
+            560,
+            875,
+            9999,
+            20000
+          ],
+          "ShroudHexRadius": [
+            2,
+            2,
+            8,
+            8
+          ],
+          "ShroudDurability": [
+            0.3,
+            0.3,
+            0.3,
+            0.3
+          ],
+          "ASidePassiveKillReq": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "ASidePassiveTakedownReq": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "ASideTakedownHealthReward": [
+            1,
+            1,
+            10,
+            10
+          ],
+          "ASideKillHealthReward": [
+            3,
+            4,
+            30,
+            30
+          ],
+          "BSidePassiveKillReq": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "BSidePassiveTakedownReq": [
+            4,
+            4,
+            4,
+            3
+          ],
+          "BSideTakedownGoldReward": [
+            2,
+            3,
+            20,
+            20
+          ],
+          "BSideKillGoldReward": [
+            5,
+            8,
+            60,
+            60
+          ],
+          "BSideFreeRerollsReward": [
+            1,
+            2,
+            10,
+            10
           ]
         },
         "castTime": 3.433333333333333,
@@ -7689,6 +11135,102 @@
             1,
             1,
             1
+          ],
+          "AutoAttackDamage": [
+            65,
+            97.5,
+            146.25,
+            195
+          ],
+          "APDamage": [
+            60,
+            90,
+            300,
+            500
+          ],
+          "NumEnemies": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "PostCaseAS": [
+            0.75,
+            0.75,
+            0.75,
+            0.75
+          ],
+          "PercentSecondaryDamage": [
+            0.15,
+            0.15,
+            1,
+            1
+          ],
+          "ADDamage": [
+            315,
+            475,
+            8000,
+            9000
+          ],
+          "HeartsteelStan_ExcessChakramArmorReduction": [
+            10,
+            10,
+            10,
+            10
+          ],
+          "HeartsteelStan_MaxChakrams": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "HeartsteelStan_ADDamage": [
+            9,
+            14,
+            200,
+            300
+          ],
+          "HeartsteelStan_NumAttacksForChakram": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "NumBoltsToSplitTo": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "PostCaseASPerEnemyHit": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "PostCaseASDuration": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "HeartsteelStan_CombatStartChakrams": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "MaxChakramsExtraRange": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "MaxChakramsExtraAD": [
+            0.3,
+            0.3,
+            5,
+            10
           ]
         },
         "castTime": 2.2666666666666666,
@@ -7808,6 +11350,120 @@
             29,
             102,
             102
+          ],
+          "AutoAttackDamage": [
+            80,
+            120,
+            180,
+            270
+          ],
+          "AOEDamageHealth": [
+            0.01,
+            0.01,
+            0.04,
+            0.04
+          ],
+          "Duration": [
+            5,
+            5,
+            3.5,
+            3.5
+          ],
+          "PumpedUp_DamagePercentHealth": [
+            0.03,
+            0.03,
+            1,
+            1
+          ],
+          "PumpedUp_PercentHealthGain": [
+            1.25,
+            1.25,
+            4,
+            4
+          ],
+          "AOEDamageAD": [
+            45,
+            70,
+            300,
+            300
+          ],
+          "PercentHealthHeal": [
+            0.12,
+            0.12,
+            1,
+            1
+          ],
+          "AOEHexRadius": [
+            2,
+            2,
+            5,
+            5
+          ],
+          "TickRate": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "PumpedUp_PercentScaleIncrease": [
+            1.15,
+            1.15,
+            1.15,
+            1.15
+          ],
+          "HealAP": [
+            100,
+            250,
+            1250,
+            1250
+          ],
+          "PumpedUp_MaxHealthReq": [
+            3000,
+            3000,
+            3000,
+            3000
+          ],
+          "PumpedUp_FlatDamage": [
+            50,
+            75,
+            1000,
+            2000
+          ],
+          "FlatHealing": [
+            450,
+            550,
+            3000,
+            4000
+          ],
+          "AOEDamageAP": [
+            12,
+            16,
+            50,
+            50
+          ],
+          "ActiveHealInitialPercent": [
+            0.4,
+            0.4,
+            0.4,
+            0.4
+          ],
+          "ActiveHealOverTimePercent": [
+            0.6,
+            0.6,
+            0.6,
+            0.6
+          ],
+          "GoldPerKill": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "GoldToYoink": [
+            0,
+            0,
+            10,
+            50
           ]
         },
         "castTime": 0.26666666666666666,
@@ -7824,9 +11480,9 @@
           {
             "kind": "healOverTime",
             "amount": [
-              555,
-              709,
-              4212
+              606,
+              706,
+              4300
             ],
             "amountMode": "total",
             "duration": [
@@ -7929,6 +11585,78 @@
             1375,
             8000,
             99999
+          ],
+          "AutoAttackDamage": [
+            10,
+            15,
+            22.5,
+            30
+          ],
+          "BonusAutoDamageAP": [
+            60,
+            90,
+            1000,
+            9999
+          ],
+          "BonusConeDamageAP": [
+            22,
+            35,
+            500,
+            9999
+          ],
+          "RowDamageAP": [
+            90,
+            135,
+            4000,
+            99999
+          ],
+          "SplitDamageAP": [
+            870,
+            1375,
+            8000,
+            99999
+          ],
+          "RecastEffectiveness": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "UniqueTraitHexRange": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "UniqueTraitDR": [
+            0.1,
+            0.1,
+            0.1,
+            0.1
+          ],
+          "UniqueTraitSeconds": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "RefundManaAmount": [
+            50,
+            50,
+            200,
+            200
+          ],
+          "RefundManaNumEnemies": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "ConeOnHitEffectiveness": [
+            0.3,
+            0.3,
+            0.3,
+            0.3
           ]
         },
         "castTime": 2,
@@ -7939,8 +11667,8 @@
           {
             "kind": "damage",
             "amount": [
-              920,
-              1435,
+              960,
+              1510,
               12000
             ],
             "damageType": "magic",
@@ -8017,6 +11745,60 @@
             3000,
             9000,
             9000
+          ],
+          "AutoAttackDamage": [
+            35,
+            52.5,
+            78.75,
+            105
+          ],
+          "StormDamageAP": [
+            1950,
+            3000,
+            9000,
+            9000
+          ],
+          "NumCastsForStorm": [
+            4,
+            4,
+            1,
+            1
+          ],
+          "StormDuration": [
+            45,
+            45,
+            45,
+            45
+          ],
+          "StormTickRate": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "NumMissiles": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "MissileDamageAP": [
+            155,
+            250,
+            9999,
+            20000
+          ],
+          "MissileHexRange": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "UniqueKnockupDuration": [
+            1.25,
+            1.75,
+            99,
+            99
           ]
         },
         "castTime": 1.5,
@@ -8112,6 +11894,96 @@
             2,
             99,
             99
+          ],
+          "AutoAttackDamage": [
+            60,
+            90,
+            90,
+            180
+          ],
+          "SlamDamageAD": [
+            200,
+            320,
+            9900,
+            9900
+          ],
+          "SlamDamageAP": [
+            15,
+            20,
+            660,
+            660
+          ],
+          "SpinDamagePercent": [
+            1.35,
+            1.35,
+            1.35,
+            1.35
+          ],
+          "PunchDamagePercent": [
+            2.25,
+            2.25,
+            2.25,
+            2.25
+          ],
+          "BaseComboMoves": [
+            2,
+            2,
+            99,
+            99
+          ],
+          "ExtraMovesPerCast": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "SpinDamageSplitOverNHits": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "SlamHexRange": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "SlamAOEPercent": [
+            0.4,
+            0.4,
+            0.4,
+            0.4
+          ],
+          "SpinHexRange": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "SpinAOEPercent": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "SpinKnockupDuration": [
+            1,
+            1,
+            10,
+            10
+          ],
+          "PunchBonusPercent": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "PunchesForBonus": [
+            2,
+            2,
+            2,
+            2
           ]
         },
         "castTime": 1.5,
@@ -8248,6 +12120,78 @@
             250,
             2245,
             10907
+          ],
+          "AutoAttackDamage": [
+            85,
+            127.5,
+            190,
+            250
+          ],
+          "DamageReductionPerHit": [
+            0.3,
+            0.3,
+            0.3,
+            0.3
+          ],
+          "8BitMissFortuneBonusScoreMultiplier": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "DamageAmountPhysical": [
+            150,
+            225,
+            1337,
+            9999
+          ],
+          "DamageAmountMagic": [
+            15,
+            25,
+            908,
+            908
+          ],
+          "PinballAimbotMaxAngleCheck": [
+            30,
+            30,
+            30,
+            30
+          ],
+          "PinballBounceRandomAngleAmount": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "ProjectileSpeedIncrease": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ProjectileSpeedMax": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ProjectileSpeedBase": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ProjectileHitNumBeforeExpire": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "MinimumDamagePercent": [
+            0.2,
+            0.2,
+            0.2,
+            0.2
           ]
         },
         "castTime": 1.0333333333333332,
@@ -8341,6 +12285,84 @@
             0.4,
             0.4,
             0.4
+          ],
+          "AutoAttackDamage": [
+            75,
+            112.5,
+            168.75,
+            253.125
+          ],
+          "UltDuration": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "NumToYeet": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "StunDuration": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "SlamDamage": [
+            315,
+            500,
+            3000,
+            3000
+          ],
+          "SlamAOE": [
+            70,
+            105,
+            1500,
+            1500
+          ],
+          "Omnivamp": [
+            0.2,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "YeetDamage": [
+            100,
+            150,
+            800,
+            800
+          ],
+          "SlamRadius": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "Durability": [
+            0.4,
+            0.4,
+            0.4,
+            0.4
+          ],
+          "ClawBonusDamageAmp": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "RangeBonus": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "MaxPullDistance": [
+            230,
+            230,
+            230,
+            230
           ]
         },
         "castTime": 1.5,
@@ -8476,6 +12498,120 @@
             525,
             2000,
             5100
+          ],
+          "AutoAttackDamage": [
+            50,
+            75,
+            112.5,
+            150
+          ],
+          "ExtraDamagePercentPerPounce": [
+            0.4,
+            0.4,
+            0.75,
+            0.75
+          ],
+          "SpearDamageAP": [
+            360,
+            540,
+            8000,
+            9999
+          ],
+          "PounceDamageAP": [
+            150,
+            225,
+            4000,
+            4000
+          ],
+          "FlowerDamageAP": [
+            80,
+            120,
+            500,
+            850
+          ],
+          "AOEHexRange": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "HealAP": [
+            350,
+            525,
+            2000,
+            5100
+          ],
+          "NumPounces": [
+            4,
+            4,
+            99,
+            99
+          ],
+          "PounceSearchRadius": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "UniqueHumanDurability": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "UniqueCougarDA": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "HealthThresholdCougar": [
+            0.75,
+            0.75,
+            0.75,
+            0.75
+          ],
+          "HealthThresholdHuman": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "WeakenLevel": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "WeakenDuration": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "NumFlowers": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "HealPercentWeaken": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "CougarManaReduction": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "3Star5CostMaxHealthRegen": [
+            0,
+            0,
+            0.2,
+            0.2
           ]
         },
         "castTime": 1.8666666666666667,
@@ -8586,6 +12722,66 @@
             2000,
             2000,
             3400
+          ],
+          "AutoAttackDamage": [
+            15,
+            23,
+            34,
+            55
+          ],
+          "ManaRegen": [
+            10,
+            10,
+            40,
+            40
+          ],
+          "Damage": [
+            120,
+            180,
+            1500,
+            2000
+          ],
+          "MoveSpeed": [
+            75,
+            75,
+            150,
+            150
+          ],
+          "SizeDamageIncrease": [
+            0.3,
+            0.3,
+            2,
+            2
+          ],
+          "DamageCooldown": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "MaxMovementSpeed": [
+            900,
+            900,
+            1200,
+            1200
+          ],
+          "MinMovementSpeed": [
+            250,
+            250,
+            250,
+            250
+          ],
+          "BeamDamage": [
+            2000,
+            2000,
+            2000,
+            3400
+          ],
+          "SilvermereDawnMSPercentReduction": [
+            0.6,
+            0.6,
+            0.6,
+            0.6
           ]
         },
         "castTime": 0,
@@ -8632,6 +12828,7 @@
               1260,
               10500
             ],
+            "amountMode": "total",
             "duration": 7,
             "tickInterval": 0.5,
             "damageType": "magic",
@@ -8709,6 +12906,54 @@
             0.1,
             0.93,
             0.93
+          ],
+          "AutoAttackDamage": [
+            70,
+            105,
+            157.5,
+            210
+          ],
+          "ExecuteAP": [
+            0.02,
+            0.02,
+            0.85,
+            0.85
+          ],
+          "ExecuteBase": [
+            0.08,
+            0.08,
+            0.08,
+            0.08
+          ],
+          "ExecutesForBigBoom": [
+            5,
+            5,
+            1,
+            1
+          ],
+          "BigBoomADDamage": [
+            300,
+            470,
+            8000,
+            8000
+          ],
+          "DashADDamage": [
+            90,
+            135,
+            1000,
+            1360
+          ],
+          "ShadowADDamage": [
+            320,
+            480,
+            2000,
+            3000
+          ],
+          "PercentDealtToOtherUnits": [
+            0.3,
+            0.3,
+            0.3,
+            0.3
           ]
         },
         "castTime": 0.7333333333333333,
@@ -8820,6 +13065,84 @@
             187.2,
             39000,
             39000
+          ],
+          "AutoAttackDamage": [
+            50,
+            75,
+            112.5,
+            150
+          ],
+          "PercentArmorMRSpeakerDamage": [
+            0.8,
+            1.2,
+            15,
+            15
+          ],
+          "ShieldDuration": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "ShieldAmount": [
+            650,
+            800,
+            2000,
+            2000
+          ],
+          "SpeakerAttackSpeed": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "SlamDamageMultOfConeDamage": [
+            1.8,
+            1.8,
+            20,
+            20
+          ],
+          "Trait_PercentHealthTransform": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "Trait_ReviveTime": [
+            1.5,
+            1.5,
+            1.5,
+            1.5
+          ],
+          "Trait_MaxManaReduction": [
+            45,
+            45,
+            45,
+            45
+          ],
+          "Trait_LineDamagePercentArmorMR_Level1": [
+            0.7,
+            0.7,
+            0.7,
+            0.7
+          ],
+          "Trait_LineDamagePercentArmorMR_Level2": [
+            1.05,
+            1.05,
+            1.05,
+            1.05
+          ],
+          "Trait_LineDamagePercentArmorMR_Level3": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "SlamSingleTargetDamageMultOfConeDamage": [
+            1.2,
+            1.2,
+            20,
+            20
           ]
         },
         "castTime": 0.26666666666666666,
@@ -8944,6 +13267,96 @@
             300,
             2000,
             999
+          ],
+          "AutoAttackDamage": [
+            30,
+            45,
+            67.5,
+            90
+          ],
+          "KnockupDuration": [
+            0.5,
+            0.5,
+            10,
+            99
+          ],
+          "SpellDamageAP": [
+            160,
+            240,
+            2000,
+            9999
+          ],
+          "PercentMaxHPDamageAP": [
+            0.03,
+            0.04,
+            0.5,
+            0.5
+          ],
+          "ChanceChest": [
+            0,
+            0,
+            1,
+            0.45
+          ],
+          "MaxGoldChest": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "MinGoldChest": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "ChanceComponent": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "PercentTreasurePerHit": [
+            0,
+            0,
+            1.5,
+            1.5
+          ],
+          "PercentJunkPerHit": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ChanceCoin": [
+            0,
+            0,
+            0.75,
+            1
+          ],
+          "SmallSpellDamageAP": [
+            200,
+            300,
+            2000,
+            999
+          ],
+          "SmallSpellNumRocks": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "WaveEveryNthCast": [
+            3,
+            3,
+            1,
+            1
+          ],
+          "ComponentCooldown": [
+            5,
+            5,
+            0,
+            0
           ]
         },
         "castTime": 0.25,
@@ -9017,6 +13430,54 @@
             725,
             13337,
             33337
+          ],
+          "AutoAttackDamage": [
+            55,
+            82.5,
+            123.75,
+            185.625
+          ],
+          "ViralDuration": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "ZombieExplosionDamage": [
+            70,
+            105,
+            800,
+            1360
+          ],
+          "PercentReductionFromCenter": [
+            0.2,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "CastDamage": [
+            460,
+            725,
+            13337,
+            33337
+          ],
+          "ViralDamage": [
+            85,
+            130,
+            1337,
+            31337
+          ],
+          "DOTTickRate": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "AbilityCenterHexRange": [
+            4,
+            4,
+            4,
+            4
           ]
         },
         "castTime": 2,
@@ -9135,6 +13596,102 @@
             150,
             2000,
             5000
+          ],
+          "1MatchGold": [
+            1,
+            1,
+            100,
+            100
+          ],
+          "2MatchGold": [
+            1,
+            1,
+            100,
+            100
+          ],
+          "APDamage": [
+            30,
+            45,
+            1000,
+            2500
+          ],
+          "AttackSpeed": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "AutoAttackDamage": [
+            30,
+            45,
+            67.5,
+            90
+          ],
+          "BurnPercent": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "Duration": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "LootChance": [
+            0.1,
+            0.2,
+            1,
+            1
+          ],
+          "ManaGrant": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "PercentDamagePerCost": [
+            0.18,
+            0.18,
+            0.18,
+            0.18
+          ],
+          "PrimaryTargetDamage": [
+            125,
+            190,
+            2000,
+            5000
+          ],
+          "SecondaryOnHitEffectiveness": [
+            0.3,
+            0.3,
+            0.3,
+            0.3
+          ],
+          "TraitAttackSpeed": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "UniqueTrait_MaxHealthDamage": [
+            0.2,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "WoundPercent": [
+            33,
+            33,
+            33,
+            33
+          ],
+          "3Star5CostDamage": [
+            100,
+            150,
+            2000,
+            5000
           ]
         },
         "castTime": 0.25,
@@ -9221,6 +13778,72 @@
             55,
             500,
             680
+          ],
+          "AutoAttackDamage": [
+            80,
+            120,
+            180,
+            240
+          ],
+          "ShieldAmountAP": [
+            300,
+            400,
+            2500,
+            625
+          ],
+          "ADDamageOnTarget": [
+            130,
+            200,
+            8000,
+            1000
+          ],
+          "ShieldDuration": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "NumBonusAlliesForShield": [
+            2,
+            2,
+            10,
+            10
+          ],
+          "BoardSlamsTotal": [
+            5,
+            5,
+            40,
+            40
+          ],
+          "ADDamageOnOtherUnits": [
+            35,
+            55,
+            500,
+            680
+          ],
+          "EDMUpgradeHealPercent": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "EDMExtraSlams": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "NumStrikesForSimulatedAuto": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "AllyShieldPercentAP": [
+            125,
+            165,
+            215,
+            315
           ]
         },
         "castTime": 0.26666666666666666,
@@ -9296,9 +13919,9 @@
           {
             "kind": "damage",
             "amount": [
-              25,
               35,
-              200
+              55,
+              500
             ],
             "damageType": "physical",
             "targets": "adjacentEnemies",
@@ -9356,6 +13979,78 @@
             640,
             9999,
             9999
+          ],
+          "AutoAttackDamage": [
+            40,
+            60,
+            90,
+            120
+          ],
+          "CaptivateDuration": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "APDamage": [
+            110,
+            165,
+            1500,
+            2000
+          ],
+          "NumCastsForChandelier": [
+            5,
+            5,
+            1,
+            1
+          ],
+          "ShredPercent": [
+            0.2,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "ChandelierDamage": [
+            400,
+            640,
+            9999,
+            9999
+          ],
+          "DamageReductionPerHexFromCenter": [
+            0.1,
+            0.1,
+            0.1,
+            0.1
+          ],
+          "DamageMinimumPercent": [
+            0.01,
+            0.01,
+            0.01,
+            0.01
+          ],
+          "NumEnemiesMainCast": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "PassiveOmnivamp": [
+            0.3,
+            0.3,
+            1,
+            1
+          ],
+          "3StarDamageAmpNerf": [
+            0.2,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "CaptivateSpellDuration": [
+            3,
+            3,
+            3,
+            3
           ]
         },
         "castTime": 0.7666666666666667,
@@ -9455,6 +14150,66 @@
             1.35,
             1.35,
             1.35
+          ],
+          "AutoAttackDamage": [
+            60,
+            90,
+            135,
+            202.5
+          ],
+          "LaserDamageAP": [
+            30,
+            45,
+            500,
+            850
+          ],
+          "LaserDamageAD": [
+            125,
+            190,
+            1000,
+            9999
+          ],
+          "NumLasers": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "BonusTankDamage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "BonusFighterDamage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "UniqueTraitHealthThreshold": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ArmorPen": [
+            0.35,
+            0.35,
+            0.35,
+            0.35
+          ],
+          "UniqueTraitADSteal": [
+            0.08,
+            0.08,
+            0.08,
+            0.08
+          ],
+          "SimulateAutoEveryXLasers": [
+            2,
+            2,
+            2,
+            2
           ]
         },
         "castTime": 3.033333333333333,
@@ -9568,6 +14323,60 @@
             1.05,
             1.3,
             1.3
+          ],
+          "AutoAttackDamage": [
+            140,
+            210,
+            315,
+            535.5
+          ],
+          "NumEnemiesToTarget": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "APDamage": [
+            650,
+            1000,
+            3000,
+            3000
+          ],
+          "ADDamage": [
+            550,
+            825,
+            2475,
+            2475
+          ],
+          "ADDamagePerSummonAttack": [
+            35,
+            55,
+            250,
+            250
+          ],
+          "NumAttacksPerSummon": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "UniqueTrait_StatSteal": [
+            0.05,
+            0.05,
+            0.3,
+            0.3
+          ],
+          "BenchPercentScaleDecrease": [
+            0.9,
+            0.9,
+            0.9,
+            0.9
+          ],
+          "KnockupDuration": [
+            1,
+            1,
+            1,
+            1
           ]
         },
         "castTime": 1.7,
@@ -9691,6 +14500,60 @@
             210,
             2400,
             6000
+          ],
+          "AutoAttackDamage": [
+            65,
+            97.5,
+            97.5,
+            195
+          ],
+          "NumFeathers": [
+            8,
+            8,
+            32,
+            32
+          ],
+          "APDamage": [
+            125,
+            210,
+            2400,
+            6000
+          ],
+          "NumRepeatsBase": [
+            0,
+            0,
+            99,
+            99
+          ],
+          "NumRepeatsPerKill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "KnockupDuration": [
+            0.75,
+            0.75,
+            0.75,
+            0.75
+          ],
+          "CloneHealthMulitiplier": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "CloneDamageMultiplier": [
+            0.3,
+            0.3,
+            0.3,
+            0.3
+          ],
+          "NumClones": [
+            2,
+            2,
+            9,
+            9
           ]
         },
         "castTime": 1.5,
@@ -9843,6 +14706,108 @@
             7000,
             7000,
             10000
+          ],
+          "AutoAttackDamage": [
+            70,
+            105,
+            157.5,
+            236.25
+          ],
+          "BaseBeatReq": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "ResourcePerSecond": [
+            1,
+            1,
+            4,
+            4
+          ],
+          "BeatGainMax": [
+            4,
+            4,
+            10,
+            10
+          ],
+          "BeatGainMin": [
+            1,
+            1,
+            4,
+            4
+          ],
+          "DamagePerBeat": [
+            10,
+            15,
+            350,
+            500
+          ],
+          "PassiveDuration": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "MaxStrikes": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "BaseDamagePerStrike": [
+            215,
+            330,
+            2600,
+            3400
+          ],
+          "MinStrikes": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "ShieldDuration": [
+            3,
+            3,
+            10,
+            10
+          ],
+          "ShieldAP": [
+            250,
+            325,
+            40000,
+            40000
+          ],
+          "AoEDamageAD": [
+            225,
+            350,
+            6600,
+            6600
+          ],
+          "SpecialEnemyDamage": [
+            7000,
+            7000,
+            7000,
+            10000
+          ],
+          "SpecialDamageDuration": [
+            1000000,
+            1000000,
+            1000000,
+            1000000
+          ],
+          "SpecialDamageInterval": [
+            0.3,
+            0.3,
+            0.3,
+            0.3
+          ],
+          "EmblemTailoringAmount": [
+            2,
+            2,
+            2,
+            2
           ]
         },
         "castTime": 0.26666666666666666,
@@ -9987,6 +14952,168 @@
             650,
             99999,
             99999
+          ],
+          "AutoAttackDamage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "PassiveShield": [
+            40,
+            65,
+            9999,
+            9999
+          ],
+          "PassiveAS": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "PassiveNumAllies": [
+            2,
+            2,
+            5,
+            5
+          ],
+          "KDA_ManaRegen": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "IonicSpark_AttackSpeed": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "Heartsteel_ADAP": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "Pentakill_Health": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "TrueDamage_PercentTrueDamage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "PassiveCadence": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "ResourceStartCast": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "PassiveDuration": [
+            3,
+            3,
+            10,
+            10
+          ],
+          "ActiveDamage": [
+            1750,
+            2750,
+            9999999,
+            9999999
+          ],
+          "ActiveStunDuration": [
+            2,
+            2,
+            30,
+            30
+          ],
+          "StatConversionMult": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "ManaRegenConversionMult": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ManaConversionMult": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ManaPerAttackConversionMult": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ManaPerPassiveTick": [
+            30,
+            30,
+            100,
+            100
+          ],
+          "HeartsteelManaRegen": [
+            2,
+            2,
+            30,
+            30
+          ],
+          "HeartsteelAdditionalPassiveAllies": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "HeartsteelAdditionalPassiveEffectiveness": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "PassiveNumEnemies": [
+            3,
+            3,
+            10,
+            10
+          ],
+          "ActiveShield": [
+            300,
+            650,
+            99999,
+            99999
+          ],
+          "PassiveDamage": [
+            120,
+            180,
+            1000,
+            1000
+          ],
+          "ActiveShieldDuration": [
+            5,
+            5,
+            10,
+            10
+          ],
+          "KDA_ManaPerPassiveTickReduction": [
+            8,
+            8,
+            8,
+            8
           ]
         },
         "castTime": 0.25,

@@ -1,4 +1,4 @@
-import { starValue } from "../systems/damage.ts";
+import { abilityValue } from "../systems/damage.ts";
 import type { ChampionBehavior } from "./types.ts";
 
 export const swainBehavior: ChampionBehavior = {
@@ -10,8 +10,8 @@ export const swainBehavior: ChampionBehavior = {
       return [];
     }
 
-    const healAmount = starValue([275, 350, 475], unit.star);
-    const damageIncrease = starValue([5, 8, 12], unit.star);
+    const healAmount = abilityValue(unit, "HealthCalc2", [275, 350, 475]);
+    const damageIncrease = abilityValue(unit, "MagicDamageCalc2", [5, 8, 12]);
 
     return [
       {
@@ -25,6 +25,7 @@ export const swainBehavior: ChampionBehavior = {
         displayName: "Demon Form Damage Amp",
         duration: 30,
         statusValue: damageIncrease,
+        statusModifiers: { damageAmp: damageIncrease / 100 },
         targets: "self",
       },
     ];

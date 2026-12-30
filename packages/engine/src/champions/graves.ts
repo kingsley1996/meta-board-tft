@@ -1,7 +1,5 @@
-import { starValue } from "../systems/damage.ts";
+import { abilityValue } from "../systems/damage.ts";
 import type { ChampionBehavior } from "./types.ts";
-
-const ATTACK_SPEED_MULTIPLIER = 2.25;
 
 export const gravesBehavior: ChampionBehavior = {
   modifyBasicAttack(unit, attack) {
@@ -9,31 +7,35 @@ export const gravesBehavior: ChampionBehavior = {
     if (remaining <= 0) return attack;
 
     unit.championState.gravesAttacksRemaining = remaining - 1;
+    const attackSpeedMultiplier = abilityValue(unit, "AttackSpeedCalc1", [2.25, 2.25, 2.25]);
     if (remaining === 1 && unit.championState.gravesAttackSpeedActive === 1) {
-      unit.stats.attackSpeed /= ATTACK_SPEED_MULTIPLIER;
+      unit.stats.attackSpeed /= attackSpeedMultiplier;
       unit.championState.gravesAttackSpeedActive = 0;
     }
     return {
-      amount: starValue([42, 63, 325], unit.star),
+      amount: abilityValue(unit, "PhysicalDamageCalc1", [47, 70, 360]),
       damageType: "physical",
       effectTag: "bullet",
     };
   },
 
   onCastComplete(unit) {
+    const attackSpeedMultiplier = abilityValue(unit, "AttackSpeedCalc1", [2.25, 2.25, 2.25]);
     if (unit.championState.gravesAttackSpeedActive !== 1) {
-      unit.stats.attackSpeed *= ATTACK_SPEED_MULTIPLIER;
+      unit.stats.attackSpeed *= attackSpeedMultiplier;
       unit.championState.gravesAttackSpeedActive = 1;
     }
-    unit.championState.gravesAttacksRemaining = 2;
+    unit.championState.gravesAttacksRemaining = Math.max(1, Math.round(abilityValue(unit, "NumAttacks", 2)));
   },
 
   onBasicAttackHit(unit, _target, effectTag) {
     if (effectTag !== "bullet") return;
+    const amount = abilityValue(unit, "PhysicalDamageCalc1", [47, 70, 360]);
+    const extraBullets = Math.max(0, Math.round(abilityValue(unit, "NumMissiles", 5)) - 1);
     return {
-      additionalDamage: Array.from({ length: 4 }, () => ({
-        amount: starValue([20, 35, 175], unit.star),
-        damageType: "physical",
+      additionalDamage: Array.from({ length: extraBullets }, () => ({
+        amount,
+        damageType: "physical" as const,
         canCrit: false,
         effectTag: "bullet",
       })),

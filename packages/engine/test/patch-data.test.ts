@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { luluBehavior } from "../src/champions/lulu.ts";
+import { swainBehavior } from "../src/champions/swain.ts";
 import { ziggsBehavior } from "../src/champions/ziggs.ts";
 import type { EngineDataset, UnitRuntime } from "../src/types.ts";
 
@@ -35,4 +37,45 @@ test("champion hooks read patch-sensitive values from dataset attributes", () =>
   } as unknown as UnitRuntime;
   const hit = ziggsBehavior.onBasicAttackHit!(unit, unit);
   assert.equal(hit?.bonusDamage?.amount, 20);
+});
+
+
+test("dataset merges lookup curve rows with ability attributes for hooks and patches", () => {
+  const olaf = dataset.champions.DA_Olaf19!;
+  assert.deepEqual(olaf.ability.attributes?.HealPerAutoAP, [12, 16, 25, 34]);
+  assert.deepEqual(olaf.ability.attributes?.HealPerAutoHP, [0.01, 0.01, 0.01, 0.01]);
+  assert.deepEqual(dataset.champions.DA_Yuumi19!.ability.attributes?.["TFTCalculationAttributes.YuumiPopDamage"], [60, 100, 500]);
+  const nunu = dataset.champions.DA_Nunu19!.ability.effects.find((effect) => effect.kind === "damageOverTime");
+  assert.equal(nunu?.amountMode, "total");
+});
+
+test("dataset status effects carry patch-sensitive stat modifiers", () => {
+  const leona = dataset.champions.DA_Leona19!.ability.effects.find((effect) => effect.statusName === "Leona MR shred");
+  assert.deepEqual(leona?.statusModifiers, { magicResist: -4 });
+  const xayah = dataset.champions.DA_Xayah19!.ability.effects.find((effect) => effect.statusName === "Xayah shred");
+  assert.deepEqual(xayah?.statusModifiers, [{ armor: -30 }, { armor: -30 }, { armor: -60 }]);
+  const wukong = dataset.champions.DA_Wukong19!.ability.effects.find((effect) => effect.statusName === "Wukong Stolen Defenses");
+  assert.deepEqual(wukong?.statusModifiers, { armor: 15, magicResist: 15 });
+});
+
+test("champion hooks read curve rows for Lulu Whimsy and Swain Demon Form Damage Amp", () => {
+  const lulu = {
+    star: 2,
+    championState: {},
+    abilityAttributes: dataset.champions.DA_Lulu19!.ability.attributes,
+  } as unknown as UnitRuntime;
+  const [whimsy] = luluBehavior.abilityEffectsForCast!(lulu);
+  assert.equal(whimsy?.kind, "attackSpeed");
+  assert.equal(whimsy?.amount, 0.9);
+  assert.equal(whimsy?.statusValue, 30);
+
+  const swain = {
+    star: 2,
+    championState: { swainCastCount: 1 },
+    abilityAttributes: dataset.champions.DA_Swain19!.ability.attributes,
+  } as unknown as UnitRuntime;
+  const effects = swainBehavior.abilityEffectsForCast!(swain);
+  const amp = effects.find((effect) => effect.kind === "status");
+  assert.equal(amp?.statusValue, 8);
+  assert.equal((amp?.statusModifiers as { damageAmp?: number } | undefined)?.damageAmp, 0.08);
 });
