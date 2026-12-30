@@ -6,6 +6,7 @@ import { alistarBehavior } from "./alistar.ts";
 import { briarBehavior } from "./briar.ts";
 import { camilleBehavior } from "./camille.ts";
 import { karthusBehavior } from "./karthus.ts";
+import { lockeBehavior } from "./locke.ts";
 import { threshBehavior } from "./thresh.ts";
 import { drMundoBehavior } from "./dr-mundo.ts";
 import { gragasBehavior } from "./gragas.ts";
@@ -48,6 +49,7 @@ const championBehaviors: Readonly<Record<string, ChampionBehavior>> = {
   DA_Camille19: camilleBehavior,
   DA_DrMundo19: drMundoBehavior,
   DA_Karthus19: karthusBehavior,
+  DA_Locke19: lockeBehavior,
   DA_Thresh19: threshBehavior,
   DA_Ashe19: asheBehavior,
   DA_Ekko19: ekkoBehavior,

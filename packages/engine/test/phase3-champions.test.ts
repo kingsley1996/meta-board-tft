@@ -6,6 +6,7 @@ import { briarBehavior } from "../src/champions/briar.ts";
 import { camilleBehavior } from "../src/champions/camille.ts";
 import { jannaBehavior } from "../src/champions/janna.ts";
 import { karthusBehavior } from "../src/champions/karthus.ts";
+import { lockeBehavior } from "../src/champions/locke.ts";
 import { mordekaiserBehavior } from "../src/champions/mordekaiser.ts";
 import { nunuBehavior } from "../src/champions/nunu.ts";
 import { pykeBehavior } from "../src/champions/pyke.ts";
@@ -302,4 +303,16 @@ test("Pyke execute threshold scales by star and Vi adds an EDM slam", () => {
 
   const rakan = dataset.champions.DA_Rakan19!.ability.effects.find((effect) => effect.kind === "stun");
   assert.equal(rakan?.duration, 0.75);
+});
+
+
+test("Locke attacks add magic damage and deal extra damage to marked enemies", () => {
+  const locke = championUnit("DA_Locke19", 2);
+  const hit = lockeBehavior.onBasicAttackHit!(locke, locke);
+  assert.equal(hit?.bonusDamage?.amount, 75);
+  assert.equal(hit?.bonusDamage?.damageType, "magic");
+  const unmarked = { statuses: [] } as unknown as UnitRuntime;
+  const marked = { statuses: [{ effectType: "Locke Mark" }] } as unknown as UnitRuntime;
+  assert.equal(lockeBehavior.damageAmp!(locke, unmarked), 0);
+  assert.ok(Math.abs(lockeBehavior.damageAmp!(locke, marked) - 0.15) < 1e-9);
 });

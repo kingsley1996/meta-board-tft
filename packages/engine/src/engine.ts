@@ -2532,11 +2532,12 @@ export class CombatEngine {
       const spec = this.dataset.items[itemId]?.distanceDamageAmp;
       return spec && distance(source.position, target.position) >= spec.minDistance ? total + spec.amp : total;
     }, 0);
+    const behaviorAmp = behavior?.damageAmp?.(source, target) ?? 0;
     const attackDamageReduction = tag === "attack"
       ? target.items.reduce((total, itemId) => total + (this.dataset.items[itemId]?.attackDamageReduction ?? 0), 0)
       : 0;
     const resolved = resolveDamage(rawAmount, damageType, source.stats, target.stats, critApplied, {
-      damageAmp: (source.stats.damageAmp ?? 0) + tankAmp + traitAmp + distanceAmp,
+      damageAmp: (source.stats.damageAmp ?? 0) + tankAmp + traitAmp + distanceAmp + behaviorAmp,
       damageReductionSources: [
         target.stats.damageReduction ?? 0,
         ...(this.options.traits ? [traitDamageReduction(this.dataset, this.units, target)] : []),

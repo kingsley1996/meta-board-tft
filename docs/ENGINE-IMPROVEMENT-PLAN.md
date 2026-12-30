@@ -209,6 +209,12 @@ Với mỗi trait: lấy số từ catalog/lookup, đưa vào overlay nếu look
 - **Rakan**: knockup duration lấy `KnockupDuration` 0.75s thay vì hard-code 1s.
 - Test engine **196 pass**.
 
+### Phase 3.6 — Locke behavior + champion damage amp hook (commit tiếp theo)
+
+- Thêm `ChampionBehavior.damageAmp(unit, target)` và hook vào engine damage calculation (cộng cùng item/trait amp).
+- **Locke** (`locke.ts`): đòn đánh cộng bonus magic damage `MagicDamageCalc2`; damage lên mục tiêu có `Locke Mark` tăng 15%/mark (`BonusPercentPerNail`).
+- Test engine **197 pass**.
+
 ### Phase 3 — Champion abilities (94/94)
 
 Quy trình từng tướng:
