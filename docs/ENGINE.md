@@ -7,8 +7,9 @@ contract, and keep uncertain mechanics explicitly partial instead of guessing.
 > Integrated into the tft-comps monorepo as `@tftiq/engine`. Sources, tests and
 > scripts are in `packages/engine/`; the dataset, provenance and FX files live in
 > `packages/shared/data/`; saved samples are gzip-compressed under
-> `packages/engine/samples/*.json.gz`. The web tool is `/[lang]/simulate` (redirects to
-> the static Builder/Viewer at `/simulate/`), which calls `POST /api/simulate`
+> `packages/engine/samples/*.json.gz`. The web tool is `/[lang]/simulate` (Builder) and
+> `/[lang]/simulate/viewer` (Viewer), React ports of the engine's Builder/Viewer in
+> `apps/web/components/simulate/`, which calls `POST /api/simulate`
 > (`apps/api/src/simulate.ts`).
 
 ## Project map

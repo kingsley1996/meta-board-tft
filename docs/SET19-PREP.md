@@ -22,9 +22,9 @@ Riot chưa đăng bài set 19 trên trang tin `vi-vn` (index chỉ có teaser "n
 
 ## Công cụ Mô phỏng trận đấu
 
-Tool `/[lang]/simulate` chuyển hướng tới Builder của bộ mô phỏng tại `/simulate/builder.html`
-(Viewer 3D tại `/simulate/viewer.html`). Hai trang tĩnh này là bản chuyển từ
-`tft-set19-engine`; `remote-local.js` gọi `POST /api/simulate` để chạy engine Set 19
+Tool `/[lang]/simulate` mở Builder của bộ mô phỏng, `/[lang]/simulate/viewer` mở Viewer 3D.
+Hai trang này port nguyên UI/logic từ `tft-set19-engine` sang React
+(`apps/web/components/simulate/`); `remote.ts` gọi `POST /api/simulate` để chạy engine Set 19
 (`@tftiq/engine`, dữ liệu tại `packages/shared/data/set19.dataset.json`).
 Cách sinh lại dataset nằm trong [`ENGINE.md`](ENGINE.md#data-pipeline-regenerating-the-dataset).
 

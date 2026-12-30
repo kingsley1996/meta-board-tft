@@ -1,9 +1,9 @@
 # Plan tích hợp bộ mô phỏng trận đấu vào TFTIQ
 
 Ngày lập: 2026-12-30.
-Trạng thái: v1 đã triển khai; v2 thay UI React bằng Builder/Viewer của `tft-set19-engine`.
+Trạng thái: đã triển khai; UI Builder/Viewer của `tft-set19-engine` được port nguyên sang React.
 
-> **Cập nhật v2:** `/[lang]/simulate` chuyển hướng tới `/simulate/builder.html`. Hai trang tĩnh `builder.html` và `viewer.html` của repo cũ được đặt tại `apps/web/public/simulate/` (đã sửa đường dẫn script/nút quay lại), `remote-local.js` gọi `POST /api/simulate` thay vì bundle engine trong trình duyệt. Các mục 6.2–6.4 mô tả UI React v1 đã bỏ; phần engine, dataset và API giữ nguyên.
+> **Cập nhật:** UI React tối giản v1 đã bỏ. Builder và Viewer của `tft-set19-engine` được port nguyên DOM/CSS/JS vào `apps/web/components/simulate/` (`simulate-builder.tsx`, `simulate-viewer.tsx`, `builder-app.ts`, `viewer-app.ts`, `legacy-shared.ts`, `legacy-icons.ts`, `legacy-three.js`, `remote.ts`). Route mới nằm trong route group `(simulate)` để có root layout riêng: `/[lang]/simulate` là Builder, `/[lang]/simulate/viewer` là Viewer 3D. `remote.ts` gọi `POST /api/simulate` thay vì bundle engine trong trình duyệt. Các mục 6.2–6.4 mô tả UI React v1 đã bỏ; phần engine, dataset và API giữ nguyên.
 
 Bộ mô phỏng là repo `tft-set19-engine`. File này có một bản sao y hệt tại `tft-set19-engine/docs/SIMULATOR-PLAN.md`. Bản gốc là bản trong tft-comps; sau khi sửa, copy sang repo kia.
 
@@ -93,8 +93,8 @@ Engine nhận dataset làm tham số (`simulateBattle(dataset, input)`), không 
 
 | Chuyển sang tft-comps | Ở lại hoặc bỏ |
 |---|---|
-| `src/` (trừ `web-server.ts`) → `packages/engine/src/` | `web-server.ts`: Next.js phục vụ file tĩnh |
-| `test/` → `packages/engine/test/` | `scripts/build-web.mjs`; `web/` và `web-src/remote-local.js` → `apps/web/public/simulate/` (bản v2) |
+| `src/` (trừ `web-server.ts`) → `packages/engine/src/` | `web-server.ts`: Next.js phục vụ React route |
+| `test/` → `packages/engine/test/` | `scripts/build-web.mjs`; `web/` và `web-src/remote-local.js` → `apps/web/components/simulate/` |
 | `tsconfig.json` → `packages/engine/tsconfig.json` | `tsconfig.build.json`, `dist/`: monorepo dùng mã nguồn |
 | `data/set19.dataset.json`, `set19.provenance.json`, `champion-fx.json` → `packages/shared/data/` | `records/`, `scripts/_report.html`, `Root-cause per-champion sample9.html` |
 | `data/example-*.json`, `sample-board-request.json` → `packages/engine/data/` | `docs/research/`, `RULES_COMPARISON.md` |
