@@ -42,6 +42,7 @@ import { vladimirBehavior } from "../src/champions/vladimir.ts";
 import { xayahBehavior } from "../src/champions/xayah.ts";
 import { zoeBehavior } from "../src/champions/zoe.ts";
 import { drMundoBehavior } from "../src/champions/dr-mundo.ts";
+import { eliseBehavior } from "../src/champions/elise.ts";
 import { gwenBehavior } from "../src/champions/gwen.ts";
 import { sennaBehavior } from "../src/champions/senna.ts";
 import { simulateRequest } from "../src/contracts.ts";
@@ -737,4 +738,28 @@ test("Annie, Katarina, Illaoi, Lucian and Ezreal dataset effects match tooltips"
   assert.equal(ezreal.length, 2);
   assert.equal(ezreal[1]?.radius, 1);
   assert.equal(ezreal[1]?.center, "target");
+});
+
+
+test("Elise gains max Health on first cast and heals on subsequent casts", () => {
+  const elise = championUnit("DA_Elise19", 2);
+  const first = eliseBehavior.castStartEffectsForCast!(elise);
+  assert.equal(first[0]?.kind, "maxHealth");
+  assert.equal(first[0]?.amount, 330);
+  const second = eliseBehavior.castStartEffectsForCast!(elise);
+  assert.equal(second[0]?.kind, "heal");
+  assert.equal(second[0]?.amount, 300);
+});
+
+test("Qiyana, Syndra, Bard, Seraphine and Viego dataset effects match tooltips", () => {
+  assert.equal(dataset.champions.DA_Qiyana19!.ability.effects.length, 2);
+  assert.equal(dataset.champions.DA_Syndra19!.ability.effects[1]?.delay, 0.4);
+  const bard = dataset.champions.DA_Bard19!.ability.effects[0];
+  assert.equal(bard?.repeat, 7);
+  assert.equal(bard?.effectTag, "meep");
+  const seraphine = dataset.champions.DA_Seraphine19_Indie!.ability.effects[0];
+  assert.equal(seraphine?.tickInterval, 0.1);
+  const viego = dataset.champions.DA_Viego19!.ability.effects[0];
+  assert.equal(viego?.repeat, 10);
+  assert.equal(viego?.effectTag, "sword");
 });

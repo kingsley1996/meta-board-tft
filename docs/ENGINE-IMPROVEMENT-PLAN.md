@@ -305,6 +305,12 @@ Với mỗi trait: lấy số từ catalog/lookup, đưa vào overlay nếu look
 - Test dataset effects: Annie shield 300/350/475 + burn/wound; Katarina 2 Captivate 8s; Illaoi heal [300,350,550] + damage; Lucian 2 delayed shots; Ezreal main + AoE bán kính 1.
 - Test engine **222 pass**.
 
+### Phase 3.22 — Elise transform/heal behavior + dataset tests (commit tiếp theo)
+
+- **Elise**: `castStartEffectsForCast` — cast đầu cộng max Health `HealthCalc2` (280/330/400), các cast sau heal `HealthCalc1` (230/300/350); webbing damage/stun vẫn từ dataset.
+- Thêm regression test Qiyana/Syndra/Bard/Seraphine/Viego dataset effects.
+- Test engine **224 pass**.
+
 ### Phase 3 — Champion abilities (94/94)
 
 Quy trình từng tướng:
