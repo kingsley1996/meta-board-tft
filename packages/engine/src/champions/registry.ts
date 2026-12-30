@@ -18,6 +18,7 @@ import { ksanteBehavior } from "./ksante.ts";
 import { lockeBehavior } from "./locke.ts";
 import { missFortuneBehavior } from "./miss-fortune.ts";
 import { threshBehavior } from "./thresh.ts";
+import { tibbersBehavior } from "./tibbers.ts";
 import { drMundoBehavior } from "./dr-mundo.ts";
 import { galioBehavior } from "./galio.ts";
 import { gragasBehavior } from "./gragas.ts";
@@ -83,6 +84,7 @@ const championBehaviors: Readonly<Record<string, ChampionBehavior>> = {
   DA_Locke19: lockeBehavior,
   DA_MissFortune19: missFortuneBehavior,
   DA_Thresh19: threshBehavior,
+  DA_Tibbers19: tibbersBehavior,
   DA_Ashe19: asheBehavior,
   DA_Ekko19: ekkoBehavior,
   DA_Gnar19: gnarBehavior,

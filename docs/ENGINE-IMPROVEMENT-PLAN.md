@@ -295,6 +295,11 @@ Với mỗi trait: lấy số từ catalog/lookup, đưa vào overlay nếu look
 - **Renata Glasc**: bỏ Captivate tĩnh; hook Captivate target + 2 enemy gần target ưu tiên chưa nhiễm Toxin (`NumSecondaryTargets`), duration `CaptivateDurationLong` 6s nếu star thấp hơn Renata, ngược lại 3s.
 - Test engine **220 pass**.
 
+### Phase 3.20 — Tibbers enrage behavior (commit tiếp theo)
+
+- **Tibbers**: tại 30% Health (`EnrageThreshold`), enrage lần duy nhất: cộng `EnrageHealth`, +100% AD (`EnrageAD`), +200% AS (`EnrageAS`); shield active vẫn từ dataset.
+- Test engine **221 pass**.
+
 ### Phase 3 — Champion abilities (94/94)
 
 Quy trình từng tướng:

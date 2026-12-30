@@ -34,6 +34,7 @@ import { shyvanaBehavior } from "../src/champions/shyvana.ts";
 import { smeechBehavior } from "../src/champions/smeech.ts";
 import { yasuoBehavior } from "../src/champions/yasuo.ts";
 import { threshBehavior } from "../src/champions/thresh.ts";
+import { tibbersBehavior } from "../src/champions/tibbers.ts";
 import { vayneBehavior } from "../src/champions/vayne.ts";
 import { viBehavior } from "../src/champions/vi.ts";
 import { varusBehavior } from "../src/champions/varus.ts";
@@ -692,4 +693,23 @@ test("Renata Captivates the target and two nearby enemies with star-based durati
     { id: "f", duration: 6 },
   ]);
   assert.equal(dataset.champions.DA_RenataGlasc19!.ability.effects.some((effect) => effect.statusName === "Captivate"), false);
+});
+
+
+test("Tibbers enrages at 30% Health gaining Health, AD and Attack Speed once", () => {
+  const tibbers = championUnit("DA_Tibbers19", 2);
+  tibbers.stats.hp = 1000;
+  tibbers.hp = 700;
+  tibbers.stats.damage = 100;
+  const startAs = tibbers.stats.attackSpeed;
+  tibbersBehavior.onDamageTaken!(tibbers, tibbers, 100, false, 0);
+  assert.equal(tibbers.championState.tibbersEnraged, undefined);
+  tibbers.hp = 300;
+  tibbersBehavior.onDamageTaken!(tibbers, tibbers, 100, false, 0.1);
+  assert.equal(tibbers.championState.tibbersEnraged, 1);
+  assert.equal(tibbers.stats.hp, 1500);
+  assert.equal(tibbers.stats.damage, 200);
+  assert.equal(tibbers.stats.attackSpeed, startAs * 3);
+  tibbersBehavior.onDamageTaken!(tibbers, tibbers, 100, false, 0.2);
+  assert.equal(tibbers.stats.hp, 1500, "enrage should apply only once");
 });
