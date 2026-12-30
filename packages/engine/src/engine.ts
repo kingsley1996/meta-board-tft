@@ -21,7 +21,7 @@ import { forcedTarget, isAlive, isTargetable, selectTarget, unitsInRadius, effec
 import { BEAT_MASTER_HEAL_INTERVAL, BEAT_MASTER_HEAL_TICKS, beatMasterHealPerTick } from "./traits/beat-master.ts";
 import { discoHeals } from "./traits/disco.ts";
 import { resolveTrickshotProc } from "./traits/trickshot.ts";
-import { onTraitCast, traitCombatStartEffects, traitDamageReduction, traitIncomingDamagePenalty, traitOutgoingDamageAmp, updateTraitMechanics } from "./traits/registry.ts";
+import { onTraitCast, traitCombatStartEffects, traitDamageReduction, traitHasPrecision, traitIncomingDamagePenalty, traitOutgoingDamageAmp, updateTraitMechanics } from "./traits/registry.ts";
 import { resolveEncoreProc } from "./traits/encore.ts";
 import { omnivampHeal as omnivampHealAmount } from "./traits/slayer.ts";
 import type {
@@ -1476,7 +1476,7 @@ export class CombatEngine {
           const falloff = Math.max(0, 1 - (effect.falloffPerHex ?? 0) * distance(center.position, target.position));
           const base = this.effectAmount(source, effect) * falloff / targetDivisor;
           const type = effect.damageType ?? "magic";
-          const crit = (type === "physical" || this.hasItemTrigger(source, "precision")) && effect.canCrit !== false ? this.rollCrit(source) : false;
+          const crit = (type === "physical" || this.hasPrecision(source)) && effect.canCrit !== false ? this.rollCrit(source) : false;
           const targetHpBefore = target.hp;
           const eventCount = this.events.length;
           this.damage(
@@ -1523,7 +1523,7 @@ export class CombatEngine {
     }
     const baseAmount = amount;
     amount = championBehaviorFor(source.championId)?.modifyMissileDamage?.(source, target, effect, baseAmount) ?? baseAmount;
-    const crit = this.hasItemTrigger(source, "precision") && effect.canCrit !== false ? this.rollCrit(source) : false;
+    const crit = this.hasPrecision(source) && effect.canCrit !== false ? this.rollCrit(source) : false;
     this.damage(
       source,
       target,
@@ -2230,6 +2230,11 @@ export class CombatEngine {
     return this.itemTriggers(unit, type).length > 0;
   }
 
+  private hasPrecision(unit: UnitRuntime): boolean {
+    return this.hasItemTrigger(unit, "precision")
+      || (this.options.traits && traitHasPrecision(this.dataset, this.units, unit));
+  }
+
   private applyBurnWound(source: UnitRuntime, target: UnitRuntime, duration: number, percentMaxHealth = 0.01, woundPercent = 0.33): void {
     if (!isAlive(target)) return;
     const existingBurn = target.statuses.find((status) => status.effectType === "burn");
@@ -2537,6 +2542,7 @@ const omnivamp = omnivampHealAmount(source, healthDamage);
       source,
       target,
       this.units,
+      this.dataset,
       activeTraitTier(this.dataset, this.units, source.team, "Trickshot"),
       damage,
       bounce,

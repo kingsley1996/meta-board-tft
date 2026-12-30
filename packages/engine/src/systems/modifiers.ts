@@ -307,7 +307,7 @@ export function initializeUnits(
           applyModifier(unit.stats, modifier, percent);
         }
       }
-      for (const grant of traitStatModifiers(dataset, units, team)) {
+      for (const grant of traitStatModifiers(dataset, units, team, options.level)) {
         applyModifier(grant.unit.stats, grant.modifier, percentages.get(grant.unit.id) ?? {});
       }
       const twistedFate = teamUnits.find((unit) => unit.championId === "DA_TwistedFate19");

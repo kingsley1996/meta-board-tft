@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { simulateRequest } from "../src/contracts.ts";
 import type { CombatRecord } from "../src/contracts.ts";
-import type { EngineDataset, ItemDefinition, ItemTrigger, TraitDefinition } from "../src/types.ts";
+import type { EngineDataset, ItemDefinition, ItemTrigger, TraitDefinition, UnitRuntime } from "../src/types.ts";
 import { fixtureDataset } from "./fixtures.ts";
 
 function datasetWith(mutator: (dataset: EngineDataset) => void): EngineDataset {
@@ -408,4 +408,163 @@ test("Country damage reduction only applies to the strongest Alistar above the t
     countryHook.damageReduction!(low as never, mechanics, 0, { ...ctx, units: [low] } as never),
     0,
   );
+});
+
+test("Gu Feng scales stats with player level and adds Health at three members", () => {
+  const data = datasetWith((dataset) => {
+    dataset.champions.duelist!.traits = ["Gu Feng"];
+    dataset.champions.ranger!.traits = ["Gu Feng"];
+    dataset.champions.ranger!.ability.canCast = false;
+    dataset.traits["Gu Feng"] = trait("Gu Feng", {
+      breakpoints: [2, 3],
+      mechanics: {
+        kind: "gufeng",
+        damageApPerLevel: 0.02,
+        armorMrPerLevel: 2,
+        healthPercentPerLevel: 0.02,
+      },
+    });
+  });
+  const two = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 7 },
+    { name: "Ranger", team: 0, col: 4, row: 7 },
+    { name: "Duelist", team: 1, col: 3, row: 4 },
+  ], { level: 8 });
+  assert.equal(two.frames[0]!.u["1"]![10], 116);
+  assert.equal(two.frames[0]!.u["1"]![11], 116);
+  assert.equal(two.frames[0]!.u["1"]![13], 66);
+  assert.equal(two.frames[0]!.u["1"]![14], 41);
+  assert.equal(two.frames[0]!.u["1"]![3], 1000);
+
+  const three = run(data, [
+    { name: "Duelist", team: 0, col: 2, row: 7 },
+    { name: "Duelist", team: 0, col: 3, row: 7 },
+    { name: "Ranger", team: 0, col: 4, row: 7 },
+    { name: "Duelist", team: 1, col: 3, row: 4 },
+  ], { level: 8 });
+  assert.equal(three.frames[0]!.u["1"]![3], 1160);
+});
+
+test("Renegade grants Precision so magic abilities can crit", () => {
+  const data = datasetWith((dataset) => {
+    dataset.champions.duelist!.traits = ["Renegade"];
+    dataset.champions.ranger!.traits = ["Renegade"];
+    dataset.champions.duelist!.stats.critChance = 1;
+    dataset.champions.duelist!.stats.initialMana = 100;
+    dataset.champions.duelist!.stats.mana = 100;
+    dataset.champions.duelist!.ability.castTime = 0;
+    dataset.champions.duelist!.ability.effects = [
+      { kind: "damage", amount: [100, 100, 100], damageType: "magic", targets: "current" },
+    ];
+    dataset.champions.ranger!.ability.canCast = false;
+    dataset.traits.Renegade = trait("Renegade", {
+      breakpoints: [2],
+      mechanics: { kind: "renegade" },
+    });
+  });
+  const record = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 5 },
+    { name: "Ranger", team: 0, col: 4, row: 7 },
+    { name: "Duelist", team: 1, col: 3, row: 4 },
+  ]);
+  const spell = record.ev.find((event) => event.k === "dmg" && event.src === 1 && event.ab);
+  assert.equal(spell?.crit, true);
+});
+
+test("Trickshot ricochet count and percentage come from trait mechanics", async () => {
+  const { resolveTrickshotProc } = await import("../src/traits/trickshot.ts");
+  const data = structuredClone(fixtureDataset);
+  data.traits.Trickshot = {
+    id: "Trickshot",
+    name: "Trickshot",
+    description: "",
+    breakpoints: [2, 3, 4],
+    levels: {},
+    status: "implemented",
+    mechanics: { kind: "trickshot", ricochets: [1, 1, 2], damagePercent: [0.22, 0.3, 0.3] },
+  };
+  const unit = (id: string, team: 0 | 1, col: number): UnitRuntime => ({
+    id,
+    team,
+    traits: team === 0 ? ["Trickshot"] : [],
+    position: { col, row: 0 },
+    deadAt: null,
+    hp: 100,
+    cc: { untargetable: 0, stealth: 0 },
+  } as unknown as UnitRuntime);
+  const source = unit("a", 0, 0);
+  const target = unit("b", 1, 1);
+  const next = unit("c", 1, 2);
+  const proc = resolveTrickshotProc(source, target, [source, target, next], data, 0, 100, 0, new Set([target.id]));
+  assert.equal(proc?.target.id, "c");
+  assert.equal(proc?.amount, 20);
+  assert.equal(resolveTrickshotProc(source, target, [source, target, next], data, 0, 100, 1, new Set([target.id, next.id])), null);
+});
+
+test("Slayer attack speed scales up with missing Health", () => {
+  const data = datasetWith((dataset) => {
+    dataset.champions.duelist!.traits = ["Slayer"];
+    dataset.champions.ranger!.traits = ["Slayer"];
+    dataset.champions.duelist!.ability.canCast = false;
+    dataset.champions.ranger!.ability.canCast = false;
+    dataset.traits.Slayer = trait("Slayer", {
+      breakpoints: [2],
+      levels: { 2: { memberModifiers: { percent: { attackSpeed: 0.2 } } } },
+      mechanics: { kind: "slayer", attackSpeedTiers: [0.2] },
+    });
+  });
+  const record = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 5 },
+    { name: "Ranger", team: 0, col: 4, row: 7 },
+    { name: "Ranger", team: 1, col: 3, row: 4 },
+  ]);
+  const early = record.frames.find((frame) => frame.t >= 0.1)!.u["1"]![12]!;
+  const damaged = record.frames.find((frame) => frame.t >= 1.5)!.u["1"]!;
+  assert.ok(damaged[2]! < damaged[3]!, "Duelist should have taken damage");
+  assert.ok(damaged[12]! > early);
+});
+
+test("Frontman raises its member Health bonus after the first cast", () => {
+  const data = datasetWith((dataset) => {
+    dataset.champions.duelist!.traits = ["Frontman"];
+    dataset.champions.ranger!.traits = ["Frontman"];
+    dataset.champions.duelist!.stats.initialMana = 100;
+    dataset.champions.duelist!.stats.mana = 100;
+    dataset.champions.duelist!.ability.castTime = 0;
+    dataset.champions.duelist!.ability.effects = [];
+    dataset.champions.ranger!.ability.canCast = false;
+    dataset.traits.Frontman = trait("Frontman", {
+      breakpoints: [2],
+      levels: { 2: { modifiers: { hp: 100 }, memberModifiers: { hp: 100, percent: { hp: 0.15 } } } },
+      mechanics: { kind: "frontman", prePercent: [0.15], postPercent: [0.25] },
+    });
+  });
+  const record = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 7 },
+    { name: "Ranger", team: 0, col: 4, row: 7 },
+    { name: "Duelist", team: 1, col: 3, row: 4 },
+  ]);
+  assert.equal(record.frames[0]!.u["1"]![3], 1265);
+  assert.equal(record.frames.find((frame) => frame.t >= 0.1)!.u["1"]![3], 1375);
+});
+
+test("Hitmaker gives base Attack Damage to members and extra to item-heavy Big Shots", () => {
+  const data = datasetWith((dataset) => {
+    dataset.champions.duelist!.traits = ["Hitmaker"];
+    dataset.champions.ranger!.traits = ["Hitmaker"];
+    dataset.champions.ranger!.ability.canCast = false;
+    dataset.items.Trinket = { id: "Trinket", name: "Trinket", description: "", category: "component", status: "implemented", stats: {} };
+    dataset.traits.Hitmaker = trait("Hitmaker", {
+      breakpoints: [2, 4],
+      levels: { 2: { memberModifiers: { percent: { damage: 0.12 } } } },
+      mechanics: { kind: "hitmaker", bigShotsByTier: [1, 2], bonusDamageByTier: [0.2, 0.45] },
+    });
+  });
+  const record = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 7 },
+    { name: "Ranger", team: 0, col: 4, row: 7, items: ["Trinket", "Trinket"] },
+    { name: "Duelist", team: 1, col: 3, row: 4 },
+  ]);
+  assert.equal(record.frames[0]!.u["1"]![10], 112);
+  assert.equal(record.frames[0]!.u["2"]![10], 119);
 });

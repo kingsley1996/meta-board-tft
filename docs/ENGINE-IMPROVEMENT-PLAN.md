@@ -1,6 +1,6 @@
 # Kế hoạch cải thiện toàn diện Combat Engine (Set 19)
 
-Ngày lập: 2026-12-30. Trạng thái: **đang triển khai** — Phase 0/1 xong; Phase 2 đã có 8 trait implemented; Phase 3 bắt đầu.
+Ngày lập: 2026-12-30. Trạng thái: **đang triển khai** — Phase 0/1 xong; Phase 2 đã có 13 trait implemented; Phase 3 bắt đầu.
 
 Mục tiêu: đưa `@tftiq/engine` từ mức sample-calibrated/partial lên engine có thể tin cậy cho mọi comp Set 19, đồng thời **mỗi patch mới chỉ cần cập nhật dữ liệu, không sửa code chính**.
 
@@ -142,6 +142,17 @@ Với mỗi trait: lấy số từ catalog/lookup, đưa vào overlay nếu look
 - **Briar**: 3 đòn Frenzy sau cast thay đổi attack thường thành slash `PhysicalDamageCalc2` (magic/physical theo data) với `NumFrenzyAttacks`.
 - **Senna**: chuyển blast/mark và detonate sang hook — cast lên target chưa mark thì blast `PhysicalDamageCalc1` + mark 10s; cast lên target đã mark thì detonate `PhysicalDamageCalc2`, xóa mark và nhận status +8% Damage Amp (`BonusDA`).
 - Test: thêm `test/phase3-champions.test.ts`; tổng **147 test engine pass**.
+
+### Phase 2.2 — Trait data + more implemented traits (commit tiếp theo)
+
+- Sửa base trait levels theo lookup/catalog: Bodyguard (team 15, member 37/70/120), Frontman (team +100 Health, member +100 + 15/22/35%), Prodigy (team +1 Mana Regen), Hyperpop đủ 2/3/4/5, Renegade thêm crit damage + 5 Durability + Precision.
+- **Trickshot** (`implemented`): ricochet count/percent lấy từ mechanics overlay (1/1/2 bounce, 22/30/30%).
+- **Renegade** (`implemented`): Precision hook cho ability crit + critChance/critMultiplier/Durability levels.
+- **Gu Feng** (`partial`): stats theo player level (2% AD/AP + 2 Armor/MR mỗi level, +2% Health mỗi level từ 3 tướng); thiếu Scroll tier 4.
+- **Slayer** (`implemented`): AS scaling theo missing Health lên tới +100%, Omnivamp scaling đã có.
+- **Frontman** (`implemented`): member Health tăng từ pre-cast lên post-cast ở lần cast đầu.
+- **Hitmaker** (`implemented`): toàn team member +12% AD, top 1/2 item holders thành Big Shots nhận thêm 20/45% AD.
+- Coverage trait: **13 implemented / 18 partial / 19 unsupported**. Test engine **154 pass**; sample trait regression test trở lại so khớp reference thuần (Bodyguard/Frontman + Heartsteel khớp).
 
 ### Phase 3 — Champion abilities (94/94)
 

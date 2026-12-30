@@ -1,5 +1,5 @@
-import { roundDamage } from "../systems/damage.ts";
 import type { UnitRuntime } from "../types.ts";
+import type { TraitHook } from "./registry.ts";
 
 // Slayer Omnivamp grows with missing Health up to +100% (base x (1 + missing HP ratio)).
 // Sample heals are per damage event and rounded to 5.
@@ -9,5 +9,21 @@ export function omnivampHeal(unit: UnitRuntime, healthDamage: number): number {
   if (base <= 0 || healthDamage <= 0) return 0;
   const missing = unit.stats.hp > 0 ? Math.max(0, 1 - unit.hp / unit.stats.hp) : 0;
   const scaled = unit.traits.includes("Slayer") ? base * (1 + missing) : base;
-  return roundDamage(healthDamage * scaled);
+  return Math.round(healthDamage * scaled / 5) * 5;
 }
+
+// Slayer Attack Speed also ramps up to +100% with missing Health.
+export const slayerHook: TraitHook = {
+  onUpdate(unit, mechanics, tier) {
+    if (!unit.traits.includes("Slayer")) return;
+    const tiers = mechanics.attackSpeedTiers as number[] | undefined;
+    const baseBonus = tiers?.[tier] ?? 0;
+    if (baseBonus <= 0) return;
+    const missing = unit.stats.hp > 0 ? Math.max(0, Math.min(1, 1 - unit.hp / unit.stats.hp)) : 0;
+    const target = (unit.baseAttackSpeed / (1 + baseBonus)) * baseBonus * missing;
+    const applied = unit.championState["slayer:asExtra"] ?? 0;
+    if (Math.abs(target - applied) < 1e-9) return;
+    unit.stats.attackSpeed += target - applied;
+    unit.championState["slayer:asExtra"] = target;
+  },
+};

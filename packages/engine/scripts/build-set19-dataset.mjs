@@ -1892,9 +1892,9 @@ const traitOverrides = {
   Bodyguard: {
     status: "partial",
     levels: {
-      2: { modifiers: { armor: 23, magicResist: 23 }, memberModifiers: { armor: 45, magicResist: 45 } },
-      4: { modifiers: { armor: 23, magicResist: 23 }, memberModifiers: { armor: 70, magicResist: 70 } },
-      6: { modifiers: { armor: 23, magicResist: 23 }, memberModifiers: { armor: 120, magicResist: 120 } },
+      2: { modifiers: { armor: 15, magicResist: 15 }, memberModifiers: { armor: 37, magicResist: 37 } },
+      4: { modifiers: { armor: 15, magicResist: 15 }, memberModifiers: { armor: 70, magicResist: 70 } },
+      6: { modifiers: { armor: 15, magicResist: 15 }, memberModifiers: { armor: 120, magicResist: 120 } },
     },
   },
   "Beat Master": {
@@ -1909,21 +1909,42 @@ const traitOverrides = {
   Frontman: {
     status: "partial",
     levels: {
-      2: { modifiers: { hp: 175 }, memberModifiers: { hp: 175, percent: { hp: 0.15 } } },
-      4: { modifiers: { hp: 175 }, memberModifiers: { hp: 175, percent: { hp: 0.22 } } },
-      6: { modifiers: { hp: 175 }, memberModifiers: { hp: 175, percent: { hp: 0.35 } } },
+      2: { modifiers: { hp: 100 }, memberModifiers: { hp: 100, percent: { hp: 0.15 } } },
+      4: { modifiers: { hp: 100 }, memberModifiers: { hp: 100, percent: { hp: 0.22 } } },
+      6: { modifiers: { hp: 100 }, memberModifiers: { hp: 100, percent: { hp: 0.35 } } },
     },
   },
   Hyperpop: {
     status: "partial",
     levels: {
       2: { memberModifiers: { hp: 100, percent: { attackSpeed: 0.1 } } },
+      3: { memberModifiers: { hp: 150, percent: { attackSpeed: 0.15 } } },
+      4: { memberModifiers: { hp: 200, percent: { attackSpeed: 0.2 } } },
+      5: { memberModifiers: { hp: 350, percent: { attackSpeed: 0.33 } } },
     },
   },
   Illbeats: {
     status: "partial",
     levels: {
       2: { modifiers: { abilityPower: 8 }, memberModifiers: { abilityPower: 16 } },
+    },
+  },
+  Prodigy: {
+    status: "partial",
+    levels: {
+      2: { modifiers: { manaRegen: 1 }, memberModifiers: { manaRegen: 2 } },
+      3: { modifiers: { manaRegen: 1 }, memberModifiers: { manaRegen: 3 } },
+      4: { modifiers: { manaRegen: 1 }, memberModifiers: { manaRegen: 5 } },
+      5: { modifiers: { manaRegen: 1 }, memberModifiers: { manaRegen: 6 } },
+    },
+  },
+  Renegade: {
+    status: "implemented",
+    levels: {
+      2: { memberModifiers: { critChance: 0.15, critMultiplier: 0.12 } },
+      3: { memberModifiers: { critChance: 0.2, critMultiplier: 0.16 } },
+      4: { memberModifiers: { critChance: 0.25, critMultiplier: 0.2 } },
+      5: { memberModifiers: { critChance: 0.35, critMultiplier: 0.22, damageReduction: 0.1 } },
     },
   },
   Indie: {

@@ -275,6 +275,97 @@
         "bonusHealthThreshold": 450,
         "durability": 0.15
       }
+    },
+    "Trickshot": {
+      "status": "implemented",
+      "mechanics": {
+        "kind": "trickshot",
+        "ricochets": [
+          1,
+          1,
+          2
+        ],
+        "damagePercent": [
+          0.22,
+          0.3,
+          0.3
+        ]
+      }
+    },
+    "Renegade": {
+      "status": "implemented",
+      "mechanics": {
+        "kind": "renegade"
+      }
+    },
+    "Gu Feng": {
+      "status": "partial",
+      "mechanics": {
+        "kind": "gufeng",
+        "damageApPerLevel": 0.02,
+        "armorMrPerLevel": 2,
+        "healthPercentPerLevel": 0.02
+      }
+    },
+    "Prodigy": {
+      "status": "partial"
+    },
+    "Slayer": {
+      "status": "implemented",
+      "mechanics": {
+        "kind": "slayer",
+        "attackSpeedTiers": [
+          0.2,
+          0.35,
+          0.55
+        ]
+      }
+    },
+    "Frontman": {
+      "status": "implemented",
+      "mechanics": {
+        "kind": "frontman",
+        "prePercent": [
+          0.15,
+          0.22,
+          0.35
+        ],
+        "postPercent": [
+          0.25,
+          0.4,
+          0.6
+        ]
+      }
+    },
+    "Hitmaker": {
+      "status": "implemented",
+      "mechanics": {
+        "kind": "hitmaker",
+        "bigShotsByTier": [
+          1,
+          2
+        ],
+        "bonusDamageByTier": [
+          0.2,
+          0.45
+        ]
+      },
+      "levels": {
+        "2": {
+          "memberModifiers": {
+            "percent": {
+              "damage": 0.12
+            }
+          }
+        },
+        "4": {
+          "memberModifiers": {
+            "percent": {
+              "damage": 0.12
+            }
+          }
+        }
+      }
     }
   },
   "items": {

@@ -79,3 +79,25 @@ test("champion hooks read curve rows for Lulu Whimsy and Swain Demon Form Damage
   assert.equal(amp?.statusValue, 8);
   assert.equal((amp?.statusModifiers as { damageAmp?: number } | undefined)?.damageAmp, 0.08);
 });
+
+
+test("base trait levels use live 19.2 values for Bodyguard, Frontman, Prodigy, Hyperpop and Renegade", () => {
+  assert.deepEqual(dataset.traits.Bodyguard!.levels[2], {
+    modifiers: { armor: 15, magicResist: 15 },
+    memberModifiers: { armor: 37, magicResist: 37 },
+  });
+  assert.deepEqual(dataset.traits.Frontman!.levels[2], {
+    modifiers: { hp: 100 },
+    memberModifiers: { hp: 100, percent: { hp: 0.15 } },
+  });
+  assert.deepEqual(dataset.traits.Prodigy!.levels[2], {
+    modifiers: { manaRegen: 1 },
+    memberModifiers: { manaRegen: 2 },
+  });
+  assert.deepEqual(dataset.traits.Hyperpop!.levels[5], {
+    memberModifiers: { hp: 350, percent: { attackSpeed: 0.33 } },
+  });
+  assert.deepEqual(dataset.traits.Renegade!.levels[5], {
+    memberModifiers: { critChance: 0.35, critMultiplier: 0.22, damageReduction: 0.1 },
+  });
+});

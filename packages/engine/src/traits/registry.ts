@@ -6,9 +6,14 @@ import { classicalHook } from "./classical.ts";
 import { countryHook } from "./country.ts";
 import { discoHook } from "./disco.ts";
 import { emoHook } from "./emo.ts";
+import { frontmanHook } from "./frontman.ts";
+import { guFengHook } from "./gufeng.ts";
 import { heartsteelHook } from "./heartsteel.ts";
+import { hitmakerHook } from "./hitmaker.ts";
 import { juggernautHook } from "./juggernaut.ts";
 import { kdaHook } from "./kda.ts";
+import { renegadeHook } from "./renegade.ts";
+import { slayerHook } from "./slayer.ts";
 import { swiftstrikerHook } from "./swiftstriker.ts";
 
 export interface TraitHookContext {
@@ -18,6 +23,7 @@ export interface TraitHookContext {
   tier: number;
   time: number;
   state: Map<string, number>;
+  playerLevel: number;
   activeTier(traitId: string): number;
 }
 
@@ -42,6 +48,7 @@ export interface TraitHook {
   onCast?(caster: UnitRuntime, mechanics: TraitMechanics, tier: number, ctx: TraitHookContext): void;
   combatStartEffects?(mechanics: TraitMechanics, tier: number, ctx: TraitHookContext): TraitCombatStartEffect[];
   statModifiers?(mechanics: TraitMechanics, tier: number, ctx: TraitHookContext): TraitStatModifierGrant[];
+  precision?(unit: UnitRuntime, mechanics: TraitMechanics, tier: number, ctx: TraitHookContext): boolean;
 }
 
 const TRAIT_HOOKS: Record<string, TraitHook> = {
@@ -54,6 +61,11 @@ const TRAIT_HOOKS: Record<string, TraitHook> = {
   kda: kdaHook,
   emo: emoHook,
   country: countryHook,
+  renegade: renegadeHook,
+  gufeng: guFengHook,
+  slayer: slayerHook,
+  frontman: frontmanHook,
+  hitmaker: hitmakerHook,
 };
 
 function mechanicsFor(dataset: EngineDataset, traitId: string): { mechanics: TraitMechanics; hook: TraitHook; tier: number } | null {
@@ -64,8 +76,17 @@ function mechanicsFor(dataset: EngineDataset, traitId: string): { mechanics: Tra
   return { mechanics, hook, tier: -1 };
 }
 
-function contextFor(dataset: EngineDataset, units: readonly UnitRuntime[], team: Team, tier: number, time: number, state: Map<string, number>): TraitHookContext {
-  return { dataset, units, team, tier, time, state, activeTier: (traitId) => activeTraitTier(dataset, units, team, traitId) };
+function contextFor(dataset: EngineDataset, units: readonly UnitRuntime[], team: Team, tier: number, time: number, state: Map<string, number>, playerLevel = 1): TraitHookContext {
+  return {
+    dataset,
+    units,
+    team,
+    tier,
+    time,
+    state,
+    playerLevel,
+    activeTier: (traitId) => activeTraitTier(dataset, units, team, traitId),
+  };
 }
 
 function teamTraitIds(units: readonly UnitRuntime[], team: Team): Set<string> {
@@ -124,6 +145,7 @@ export function traitStatModifiers(
   dataset: EngineDataset,
   units: readonly UnitRuntime[],
   team: Team,
+  playerLevel = 1,
 ): TraitStatModifierGrant[] {
   const grants: TraitStatModifierGrant[] = [];
   for (const traitId of teamTraitIds(units, team)) {
@@ -131,9 +153,24 @@ export function traitStatModifiers(
     if (!entry?.hook.statModifiers) continue;
     const tier = activeTraitTier(dataset, units, team, traitId);
     if (tier < 0) continue;
-    grants.push(...entry.hook.statModifiers(entry.mechanics, tier, contextFor(dataset, units, team, tier, 0, new Map())));
+    grants.push(...entry.hook.statModifiers(entry.mechanics, tier, contextFor(dataset, units, team, tier, 0, new Map(), playerLevel)));
   }
   return grants;
+}
+
+export function traitHasPrecision(
+  dataset: EngineDataset,
+  units: readonly UnitRuntime[],
+  unit: UnitRuntime,
+): boolean {
+  for (const traitId of teamTraitIds(units, unit.team)) {
+    const entry = mechanicsFor(dataset, traitId);
+    if (!entry?.hook.precision) continue;
+    const tier = activeTraitTier(dataset, units, unit.team, traitId);
+    if (tier < 0) continue;
+    if (entry.hook.precision(unit, entry.mechanics, tier, contextFor(dataset, units, unit.team, tier, 0, new Map()))) return true;
+  }
+  return false;
 }
 
 export function updateTraitMechanics(

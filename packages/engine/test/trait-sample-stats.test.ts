@@ -45,16 +45,9 @@ test("sample trait bonuses match the reference opening stats", () => {
     for (const name of units) {
       const id = unitId(reference, name);
       for (const stat of stats) {
-        // The saved PBE reference predates the Heartsteel team bonuses. In
-        // sample 1 Sett grants the blue team +75 Health before percentage HP.
-        const heartsteelDelta = sample === 1 && stat === HP
-          ? (name === "Elise" ? 86 : 75)
-          : sample === 3 && (stat === ARMOR || stat === MR) && ["Amumu", "Braum", "K'Sante"].includes(name)
-            ? 8
-            : 0;
         assert.equal(
           actual.u[id]?.[stat],
-          (expected.u[id]?.[stat] ?? 0) + heartsteelDelta,
+          expected.u[id]?.[stat],
           `sample ${sample} ${name} frame stat ${stat}`,
         );
       }
