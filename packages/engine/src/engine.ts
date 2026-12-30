@@ -1294,7 +1294,11 @@ export class CombatEngine {
       (statusTarget, effectType, sourceId, duration, value, options) =>
         this.applyStatus(statusTarget, effectType, sourceId, duration, value, "refresh", undefined, options),
     );
-    for (const effect of champion.ability.castStartEffects ?? []) this.applyEffect(unit, effect);
+    const castStartEffects = [
+      ...(champion.ability.castStartEffects ?? []),
+      ...(championBehaviorFor(unit.championId)?.castStartEffectsForCast?.(unit) ?? []),
+    ];
+    for (const effect of castStartEffects) this.applyEffect(unit, effect);
     const castEffects = [
       ...champion.ability.effects,
       ...(championBehaviorFor(unit.championId)?.abilityEffectsForCast?.(unit) ?? []),

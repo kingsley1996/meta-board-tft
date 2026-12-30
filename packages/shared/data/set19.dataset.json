@@ -4940,16 +4940,6 @@
         "status": "partial",
         "castStartEffects": [
           {
-            "kind": "shield",
-            "amount": [
-              385,
-              435,
-              485
-            ],
-            "duration": 4,
-            "targets": "self"
-          },
-          {
             "kind": "visual",
             "targets": "current",
             "visuals": [
@@ -5716,16 +5706,6 @@
         "impactDelay": 1.5,
         "status": "partial",
         "castStartEffects": [
-          {
-            "kind": "shield",
-            "amount": [
-              410,
-              460,
-              660
-            ],
-            "duration": 4,
-            "targets": "self"
-          },
           {
             "kind": "visual",
             "targets": "current",

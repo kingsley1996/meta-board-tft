@@ -100,6 +100,7 @@ export interface ChampionBehavior {
   // Kennen's permanent aura + per-tick beam, Olaf's lethal transform.
   onPassiveFx?(unit: UnitRuntime, trigger: PassiveFxTrigger, target: UnitRuntime | undefined, units: readonly UnitRuntime[], emit: PassiveFxEmit): void;
   abilityEffectsForCast?(unit: UnitRuntime): AbilityEffect[];
+  castStartEffectsForCast?(unit: UnitRuntime): AbilityEffect[];
   passiveTickInterval?: number;
   passiveTickOffset?: number;
   onPassiveTick?(unit: UnitRuntime, units: readonly UnitRuntime[]): ChampionPassiveDamage[];

@@ -7,6 +7,7 @@ import { akaliTrueDamageBehavior } from "./akali-true-damage.ts";
 import { akaliKdaBehavior } from "./akali-kda.ts";
 import { alistarBehavior } from "./alistar.ts";
 import { aluneBehavior } from "./alune.ts";
+import { braumBehavior } from "./braum.ts";
 import { briarBehavior } from "./briar.ts";
 import { camilleBehavior } from "./camille.ts";
 import { karthusBehavior } from "./karthus.ts";
@@ -16,6 +17,7 @@ import { lockeBehavior } from "./locke.ts";
 import { missFortuneBehavior } from "./miss-fortune.ts";
 import { threshBehavior } from "./thresh.ts";
 import { drMundoBehavior } from "./dr-mundo.ts";
+import { galioBehavior } from "./galio.ts";
 import { gragasBehavior } from "./gragas.ts";
 import { jannaBehavior } from "./janna.ts";
 import { jaxBehavior } from "./jax.ts";
@@ -63,6 +65,7 @@ const championBehaviors: Readonly<Record<string, ChampionBehavior>> = {
   DA_Akali_TrueDamage19: akaliTrueDamageBehavior,
   DA_Alistar19: alistarBehavior,
   DA_Alune19: aluneBehavior,
+  DA_Braum19: braumBehavior,
   DA_Briar19: briarBehavior,
   DA_Camille19: camilleBehavior,
   DA_DrMundo19: drMundoBehavior,
@@ -75,6 +78,7 @@ const championBehaviors: Readonly<Record<string, ChampionBehavior>> = {
   DA_Ashe19: asheBehavior,
   DA_Ekko19: ekkoBehavior,
   DA_Gnar19: gnarBehavior,
+  DA_Galio19: galioBehavior,
   DA_Gragas19: gragasBehavior,
   DA_Graves19: gravesBehavior,
   DA_Gwen19: gwenBehavior,

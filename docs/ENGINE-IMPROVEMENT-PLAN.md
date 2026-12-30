@@ -259,6 +259,12 @@ Với mỗi trait: lấy số từ catalog/lookup, đưa vào overlay nếu look
 - **Kobuko**: onCombatStart cộng max Health bằng 75% Hyperpop Hype (`HealthPerHype`, đọc `options.hype`).
 - Test engine **210 pass**.
 
+### Phase 3.14 — Braum/Galio shield scaling hook (commit tiếp theo)
+
+- Thêm `ChampionBehavior.castStartEffectsForCast` và engine gọi khi startCast (cùng dataset castStartEffects).
+- **Braum** & **Galio**: shield = `ShieldAP` + 10% max Health (`ShieldHPPercent`), thay shield tĩnh trong dataset.
+- Test engine **211 pass**.
+
 ### Phase 3 — Champion abilities (94/94)
 
 Quy trình từng tướng:

@@ -1003,14 +1003,8 @@ const observedAbilityOverrides = {
   DA_Braum19(unit) {
     return {
       status: "partial",
-      castStartEffects: [
-        {
-          kind: "shield",
-          amount: starValues(unit, "TFTCalculationAttributes.ShieldCalc1"),
-          duration: curveValue(unit, "ShieldDuration") ?? 4,
-          targets: "self",
-        },
-      ],
+      // AP + %max Health shield is emitted by the Braum hook.
+      castStartEffects: [],
       effects: [
         abilityDamage(unit, "MagicDamageCalc1", "magic", "adjacentEnemies", { radius: 1, center: "source" }),
         { kind: "stun", duration: curveValue(unit, "StunDuration") ?? 1.5, targets: "adjacentEnemies", radius: 1, center: "source" },
@@ -1066,14 +1060,8 @@ const observedAbilityOverrides = {
   DA_Galio19(unit) {
     return {
       status: "partial",
-      castStartEffects: [
-        {
-          kind: "shield",
-          amount: starValues(unit, "TFTCalculationAttributes.ShieldCalc1"),
-          duration: curveValue(unit, "ShieldDuration") ?? 4,
-          targets: "self",
-        },
-      ],
+      // AP + %max Health shield is emitted by the Galio hook.
+      castStartEffects: [],
       effects: [
         abilityDamage(unit, "MagicDamageCalc1", "magic", "current"),
         { kind: "stun", duration: curveValue(unit, "StunDuration") ?? 1, targets: "current" },

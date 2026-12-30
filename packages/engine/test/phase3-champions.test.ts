@@ -7,7 +7,9 @@ import { akaliTrueDamageBehavior } from "../src/champions/akali-true-damage.ts";
 import { aluneBehavior } from "../src/champions/alune.ts";
 import { nidaleeBehavior } from "../src/champions/nidalee.ts";
 import { alistarBehavior } from "../src/champions/alistar.ts";
+import { braumBehavior } from "../src/champions/braum.ts";
 import { briarBehavior } from "../src/champions/briar.ts";
+import { galioBehavior } from "../src/champions/galio.ts";
 import { camilleBehavior } from "../src/champions/camille.ts";
 import { jannaBehavior } from "../src/champions/janna.ts";
 import { jaxBehavior } from "../src/champions/jax.ts";
@@ -523,4 +525,16 @@ test("Kobuko gains 75% of Hyperpop Hype as bonus Health at combat start", () => 
   const beforeNoHype = noHype.stats.hp;
   kobukoBehavior.onCombatStart!(noHype);
   assert.equal(noHype.stats.hp, beforeNoHype);
+});
+
+
+test("Braum and Galio shields include 10% max Health on top of AP", () => {
+  const braum = championUnit("DA_Braum19", 2);
+  const braumShield = Number(braumBehavior.castStartEffectsForCast!(braum)[0]?.amount);
+  assert.equal(braumShield, 325 + braum.stats.hp * 0.1);
+  const galio = championUnit("DA_Galio19", 2);
+  const galioShield = Number(galioBehavior.castStartEffectsForCast!(galio)[0]?.amount);
+  assert.equal(galioShield, 350 + galio.stats.hp * 0.1);
+  assert.equal(dataset.champions.DA_Braum19!.ability.castStartEffects?.some((effect) => effect.kind === "shield"), false);
+  assert.equal(dataset.champions.DA_Galio19!.ability.castStartEffects?.some((effect) => effect.kind === "shield"), false);
 });
