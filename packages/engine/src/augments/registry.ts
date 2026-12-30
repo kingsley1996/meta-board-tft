@@ -13,6 +13,7 @@ export interface AugmentHookContext {
   applyStatus?(target: UnitRuntime, effectType: string, sourceId: string | null, duration: number, value: number): void;
   heal?(source: UnitRuntime, target: UnitRuntime, amount: number, tag?: string): void;
   damage?(source: UnitRuntime, target: UnitRuntime, amount: number, damageType: "physical" | "magic" | "true", tag?: string): void;
+  shield?(source: UnitRuntime, target: UnitRuntime, amount: number, duration: number): void;
 }
 
 export interface AugmentStatGrant {
@@ -26,6 +27,9 @@ export interface AugmentHook {
   onCombatStart?(augment: AugmentDefinition, mechanics: TraitMechanics, ctx: AugmentHookContext): void;
   onUpdate?(augment: AugmentDefinition, mechanics: TraitMechanics, ctx: AugmentHookContext): void;
   onUnitDeath?(deadUnit: UnitRuntime, augment: AugmentDefinition, mechanics: TraitMechanics, ctx: AugmentHookContext): void;
+  onCast?(source: UnitRuntime, augment: AugmentDefinition, mechanics: TraitMechanics, ctx: AugmentHookContext): void;
+  onDamageTaken?(target: UnitRuntime, source: UnitRuntime, amount: number, isAttack: boolean, augment: AugmentDefinition, mechanics: TraitMechanics, ctx: AugmentHookContext): void;
+  onKill?(source: UnitRuntime, victim: UnitRuntime, augment: AugmentDefinition, mechanics: TraitMechanics, ctx: AugmentHookContext): void;
 }
 
 function isBackRow(unit: UnitRuntime): boolean {
@@ -725,6 +729,88 @@ const AUGMENT_HOOKS: Record<string, AugmentHook> = {
       ctx.state.set(key, ticks);
     },
   },
+  battleOfTheBands: {
+    statModifiers(_augment, mechanics, ctx) {
+      const bands = activeTraitIds(ctx).filter((traitId) => /band/i.test(ctx.dataset.traits[traitId]?.name ?? ""));
+      if (bands.length < 2) return [];
+      const percent = Number(mechanics.percent ?? 0.18);
+      return grantAll(ctx, { percent: { damage: percent, abilityPower: percent } });
+    },
+  },
+  electrocharge: {
+    statModifiers(_augment, _mechanics, ctx) {
+      return grantAll(ctx, {});
+    },
+    onDamageTaken(target, _source, _amount, isAttack, augment, mechanics, ctx) {
+      if (!isAttack || !isAlive(target)) return;
+      const key = `aug:${augment.id}:attacks:${target.id}`;
+      const attacks = (target.championState[key] ?? 0) + 1;
+      if (attacks < Number(mechanics.every ?? 4)) {
+        target.championState[key] = attacks;
+        return;
+      }
+      target.championState[key] = 0;
+      const cooldownKey = `aug:${augment.id}:cooldown:${target.id}`;
+      if ((target.championState[cooldownKey] ?? -Infinity) > ctx.time + 1e-9) return;
+      target.championState[cooldownKey] = ctx.time + Number(mechanics.cooldown ?? 1);
+      // Stage is approximated from player level because combat options carry level, not stage.
+      const stage = Math.max(2, Math.min(6, Math.ceil(ctx.playerLevel / 2)));
+      const base = Number(mechanics.base ?? 25);
+      const max = Number(mechanics.max ?? 80);
+      const amount = base + (max - base) * ((stage - 2) / 4);
+      const enemies = ctx.units.filter((unit) => unit.team !== ctx.team && isAlive(unit) && distance(unit.position, target.position) <= Number(mechanics.radius ?? 1));
+      for (const enemy of enemies) ctx.damage?.(target, enemy, amount, "magic", "Electrocharge");
+    },
+  },
+  theTower: {
+    onUpdate(augment, mechanics, ctx) {
+      const interval = Number(mechanics.interval ?? 4);
+      const ticks = Math.floor((ctx.time + 1e-9) / interval);
+      const key = `aug:${augment.id}:ticks`;
+      const applied = ctx.state.get(key) ?? 0;
+      if (ticks <= applied) return;
+      const source = teamUnits(ctx)[0];
+      if (!source) return;
+      const targets = faceOffUnits(ctx)
+        .sort((a, b) => distance(source.position, a.position) - distance(source.position, b.position) || a.id.localeCompare(b.id))
+        .slice(0, Number(mechanics.targets ?? 3));
+      const percent = Number(mechanics.percentMaxHealth ?? 0.05);
+      for (let tick = applied; tick < ticks; tick += 1) {
+        for (const enemy of targets) ctx.damage?.(source, enemy, enemy.stats.hp * percent, "true", "The Tower");
+      }
+      ctx.state.set(key, ticks);
+    },
+  },
+  ourHeartsAligned: {
+    onCast(source, augment, mechanics, ctx) {
+      if (!source.traits.includes("Ionic Spark")) return;
+      const key = `aug:${augment.id}:mana`;
+      let total = (ctx.state.get(key) ?? 0) + source.stats.mana;
+      const threshold = Number(mechanics.manaThreshold ?? 650);
+      while (total >= threshold) {
+        total -= threshold;
+        const percent = Number(mechanics.shieldPercent ?? 0.10);
+        const duration = Number(mechanics.duration ?? 6);
+        for (const unit of teamUnits(ctx).filter((ally) => ally.traits.includes("Ionic Spark"))) {
+          ctx.shield?.(source, unit, unit.stats.hp * percent, duration);
+        }
+      }
+      ctx.state.set(key, total);
+    },
+  },
+  deadlierBlades: {
+    onKill(source) {
+      if (!source.items.some((itemId) => /Deathblade/i.test(itemId))) return;
+      source.stats.damage *= 1.01;
+    },
+  },
+  deadlierCaps: {
+    onKill(source) {
+      if (!source.items.some((itemId) => /Rabadon|Deathcap/i.test(itemId))) return;
+      source.stats.abilityPower *= 1.01;
+      source.stats.manaRegen += 1;
+    },
+  },
   lightUpTheSky: {
     onUpdate(augment, mechanics, ctx) {
       const interval = Number(mechanics.interval ?? 3);
@@ -761,7 +847,7 @@ function contextFor(
   playerLevel: number,
   time: number,
   state: Map<string, number>,
-  callbacks?: Pick<AugmentHookContext, "applyStatus" | "heal" | "damage">,
+  callbacks?: Partial<Pick<AugmentHookContext, "applyStatus" | "heal" | "damage" | "shield">>,
 ): AugmentHookContext {
   return { dataset, units, team, time, state, playerLevel, ...callbacks };
 }
@@ -820,7 +906,7 @@ export function onAugmentUnitDeath(
   augmentIds: readonly string[],
   playerLevel: number,
   state: Map<string, number>,
-  callbacks: Pick<AugmentHookContext, "applyStatus" | "heal" | "damage">,
+  callbacks: Pick<AugmentHookContext, "applyStatus" | "heal" | "damage" | "shield">,
 ): void {
   for (const augmentId of augmentIds) {
     const entry = mechanicsFor(dataset, augmentId);
@@ -837,11 +923,68 @@ export function updateAugmentMechanics(
   playerLevel: number,
   time: number,
   state: Map<string, number>,
-  callbacks: Pick<AugmentHookContext, "applyStatus" | "heal" | "damage">,
+  callbacks: Pick<AugmentHookContext, "applyStatus" | "heal" | "damage" | "shield">,
 ): void {
   for (const augmentId of augmentIds) {
     const entry = mechanicsFor(dataset, augmentId);
     if (!entry?.hook.onUpdate) continue;
     entry.hook.onUpdate(entry.augment, entry.mechanics, contextFor(dataset, units, team, playerLevel, time, state, callbacks));
+  }
+}
+
+export function onAugmentCast(
+  dataset: EngineDataset,
+  units: readonly UnitRuntime[],
+  team: Team,
+  augmentIds: readonly string[],
+  playerLevel: number,
+  time: number,
+  state: Map<string, number>,
+  source: UnitRuntime,
+  callbacks: Pick<AugmentHookContext, "shield">,
+): void {
+  for (const augmentId of augmentIds) {
+    const entry = mechanicsFor(dataset, augmentId);
+    if (!entry?.hook.onCast) continue;
+    entry.hook.onCast(source, entry.augment, entry.mechanics, contextFor(dataset, units, team, playerLevel, time, state, callbacks));
+  }
+}
+
+export function onAugmentDamageTaken(
+  dataset: EngineDataset,
+  units: readonly UnitRuntime[],
+  team: Team,
+  augmentIds: readonly string[],
+  playerLevel: number,
+  time: number,
+  state: Map<string, number>,
+  target: UnitRuntime,
+  source: UnitRuntime,
+  amount: number,
+  isAttack: boolean,
+  callbacks: Pick<AugmentHookContext, "damage">,
+): void {
+  for (const augmentId of augmentIds) {
+    const entry = mechanicsFor(dataset, augmentId);
+    if (!entry?.hook.onDamageTaken) continue;
+    entry.hook.onDamageTaken(target, source, amount, isAttack, entry.augment, entry.mechanics, contextFor(dataset, units, team, playerLevel, time, state, callbacks));
+  }
+}
+
+export function onAugmentKill(
+  dataset: EngineDataset,
+  units: readonly UnitRuntime[],
+  team: Team,
+  augmentIds: readonly string[],
+  playerLevel: number,
+  time: number,
+  state: Map<string, number>,
+  source: UnitRuntime,
+  victim: UnitRuntime,
+): void {
+  for (const augmentId of augmentIds) {
+    const entry = mechanicsFor(dataset, augmentId);
+    if (!entry?.hook.onKill) continue;
+    entry.hook.onKill(source, victim, entry.augment, entry.mechanics, contextFor(dataset, units, team, playerLevel, time, state));
   }
 }

@@ -496,3 +496,132 @@ test("Spirit of Redemption heals nearby allies every 5 seconds; Submit to the Pi
   assert.equal(latePit["2"]![10], 100);
   assert.equal(latePit["3"]![10], 1);
 });
+
+
+test("Battle of the Bands grants team AD/AP only with two active Bands", () => {
+  const data = datasetWith((ds) => {
+    ds.champions.duelist!.traits = ["Boy Band"];
+    ds.champions.ranger!.traits = ["One Monster Band"];
+    ds.champions.ranger!.ability.canCast = false;
+    ds.traits["Boy Band"] = { id: "Boy Band", name: "Boy Band", description: "", breakpoints: [1], levels: { 1: {} } };
+    ds.traits["One Monster Band"] = { id: "One Monster Band", name: "One Monster Band", description: "", breakpoints: [1], levels: { 1: {} } };
+    addAugment(ds, "Bands", { kind: "battleOfTheBands", percent: 0.18 });
+  });
+  const both = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 7 },
+    { name: "Ranger", team: 0, col: 4, row: 7 },
+    { name: "Duelist", team: 1, col: 3, row: 4 },
+  ], { augments: [["Bands"], []] });
+  assert.ok(Math.abs((both.frames[0]!.u["1"]![10] ?? 0) - 118) < 0.01);
+  assert.ok(Math.abs((both.frames[0]!.u["1"]![11] ?? 0) - 118) < 0.01);
+
+  const one = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 7 },
+    { name: "Duelist", team: 0, col: 4, row: 7 },
+    { name: "Duelist", team: 1, col: 3, row: 4 },
+  ], { augments: [["Bands"], []] });
+  assert.equal(one.frames[0]!.u["1"]![10], 100);
+});
+
+test("Electrocharge zaps enemies near an ally after every 4 attacks taken", () => {
+  const data = datasetWith((ds) => {
+    ds.champions.duelist!.traits = [];
+    ds.champions.ranger!.traits = [];
+    ds.champions.duelist!.ability.canCast = false;
+    ds.champions.ranger!.ability.canCast = false;
+    for (const champion of Object.values(ds.champions)) {
+      champion.stats.hp = 1_000_000;
+      champion.stats.damage = 10;
+    }
+    addAugment(ds, "Charge", { kind: "electrocharge", base: 25, max: 80, every: 4, radius: 1, cooldown: 1 });
+  });
+  const record = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 5 },
+    { name: "Ranger", team: 1, col: 3, row: 4 },
+    { name: "Duelist", team: 1, col: 4, row: 5 },
+  ], { augments: [["Charge"], []], maxTime: 8 });
+  const zaps = record.ev.filter((event) => event.k === "dmg" && event.tag === "Electrocharge");
+  assert.ok(zaps.length > 0);
+  assert.ok(zaps.every((event) => event.type === "magic" && (event.v ?? 0) > 0));
+});
+
+test("The Tower zaps the 3 nearest enemies every 4 seconds for 5% max Health true damage", () => {
+  const data = datasetWith((ds) => {
+    ds.champions.duelist!.traits = [];
+    ds.champions.ranger!.traits = [];
+    ds.champions.duelist!.ability.canCast = false;
+    ds.champions.ranger!.ability.canCast = false;
+    ds.champions.duelist!.stats.hp = 1_000_000;
+    ds.champions.ranger!.stats.hp = 1_000_000;
+    ds.champions.duelist!.stats.damage = 1;
+    ds.champions.ranger!.stats.damage = 1;
+    addAugment(ds, "Tower", { kind: "theTower", interval: 4, targets: 3, percentMaxHealth: 0.05 });
+  });
+  const record = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 7 },
+    { name: "Ranger", team: 1, col: 3, row: 4 },
+    { name: "Duelist", team: 1, col: 4, row: 4 },
+    { name: "Ranger", team: 1, col: 2, row: 4 },
+  ], { augments: [["Tower"], []], maxTime: 4.5 });
+  const zaps = record.ev.filter((event) => event.k === "dmg" && event.tag === "The Tower" && Math.abs(event.t - 4) < 1e-6);
+  assert.equal(zaps.length, 3);
+  for (const zap of zaps) {
+    assert.equal(zap.type, "true");
+    assert.equal(zap.v, 50_000);
+  }
+});
+
+test("Our Hearts Aligned shields Ionic Spark champions at 650 collective Mana spent", () => {
+  const data = datasetWith((ds) => {
+    ds.champions.duelist!.traits = ["Ionic Spark"];
+    ds.champions.ranger!.traits = ["Ionic Spark"];
+    ds.champions.ranger!.ability.canCast = false;
+    ds.champions.duelist!.stats.initialMana = 650;
+    ds.champions.duelist!.stats.mana = 650;
+    ds.champions.duelist!.stats.damage = 1;
+    ds.champions.ranger!.stats.hp = 100_000;
+    ds.champions.ranger!.stats.damage = 1;
+    ds.champions.duelist!.ability.castTime = 0;
+    ds.champions.duelist!.ability.effects = [];
+    addAugment(ds, "Hearts", { kind: "ourHeartsAligned", manaThreshold: 650, shieldPercent: 0.1, duration: 6 });
+  });
+  const record = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 7 },
+    { name: "Ranger", team: 1, col: 3, row: 4 },
+  ], { augments: [["Hearts"], []], maxTime: 1 });
+  const shield = record.ev.find((event) => event.k === "shield" && event.tgt === 1);
+  assert.ok(shield);
+  assert.ok(Math.abs((shield.v ?? 0) - 100) < 0.01);
+  assert.equal(shield.dur, 6);
+});
+
+test("Deadlier Blades and Deadlier Caps stack holder stats on takedown", () => {
+  const data = datasetWith((ds) => {
+    ds.champions.duelist!.traits = [];
+    ds.champions.ranger!.traits = [];
+    ds.champions.duelist!.ability.canCast = false;
+    ds.champions.ranger!.ability.canCast = false;
+    ds.champions.duelist!.stats.hp = 100_000;
+    ds.champions.duelist!.stats.damage = 1000;
+    ds.champions.ranger!.stats.hp = 10;
+    ds.champions.ranger!.stats.damage = 1;
+    ds.items.Deathblade = item("Deathblade", { stats: {} });
+    ds.items.RabadonsDeathcap = item("RabadonsDeathcap", { stats: {} });
+    addAugment(ds, "Blades", { kind: "deadlierBlades" });
+    addAugment(ds, "Caps", { kind: "deadlierCaps" });
+  });
+  const blades = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 7, items: ["Deathblade"] },
+    { name: "Ranger", team: 1, col: 3, row: 4 },
+  ], { augments: [["Blades"], []] });
+  const lastBlades = blades.frames.at(-1)!;
+  assert.ok(Math.abs((lastBlades.u["1"]![10] ?? 0) - 1010) < 0.01);
+  assert.equal(lastBlades.u["1"]![11], 100);
+
+  const caps = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 7, items: ["RabadonsDeathcap"] },
+    { name: "Ranger", team: 1, col: 3, row: 4 },
+  ], { augments: [["Caps"], []] });
+  const lastCaps = caps.frames.at(-1)!;
+  assert.ok(Math.abs((lastCaps.u["1"]![11] ?? 0) - 101) < 0.01);
+});

@@ -518,6 +518,16 @@ Nhóm ưu tiên sửa nặng trước:
 - **Submit to the Pit** (`implemented`): ally ở 2 hàng trước nhận +3% AD/AP mỗi giây.
 - Augment coverage: **67 implemented / 16 partial / 289 empty**. Test engine **256 pass**.
 
+### Phase 4.14 — Electrocharge, The Tower, Our Hearts Aligned, Deadlier items, Battle of the Bands (commit tiếp theo)
+
+- Thêm augment hooks `onCast`, `onDamageTaken`, `onKill` và context `shield`.
+- **Electrocharge I/II** (`implemented`): mỗi 4 đòn đánh vào một ally gây magic damage (25–80 / 55–110 theo stage ước lượng từ level) cho enemy trong 1 hex, cooldown 1s.
+- **The Tower** (`implemented`): mỗi 4s zap 3 enemy gần nhất 5% max Health true damage (dùng ally đầu tiên làm mốc thay vì summon Training Dummy).
+- **Our Hearts Aligned** (`implemented`): Ionic Spark champions tích lũy max Mana mỗi lần cast; đủ 650 Mana shield 10% max Health trong 6s cho toàn bộ Ionic Spark champions.
+- **Deadlier Blades / Deadlier Caps** (`implemented`): takedown tăng 1% AD / 1% AP cho holder item tương ứng (Caps còn +1 Mana Regen).
+- **Battle of the Bands** (`implemented`): có ≥2 active Bands thì team +18% AD/AP.
+- Augment coverage: **74 implemented / 16 partial / 282 empty**. Test engine **261 pass**.
+
 ### Phase 4 — Item & Augment
 
 - Items: stats tự động từ lookup; passive theo trigger framework; ưu tiên core item (Bloodthirster, Blue Buff, Crownguard, Deathblade, Ionic Spark, Rabadon, Shojin, Last Whisper, Void Staff, Morello, Red Buff, Sunfire, Bramble, Dragon's Claw, Warmog, Protector, Sterak, Edge of Night, Giant Slayer, JG/IE, Striker's Flail, Adaptive Helm, Gargoyle, Guinsoo, Nashor, etc.) rồi artifact/radiant/emblem.

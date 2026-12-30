@@ -1921,6 +1921,72 @@
         "kind": "submitToThePit",
         "perSecond": 0.03
       }
+    },
+    "DA_BattleOfTheBands": {
+      "status": "implemented",
+      "modifiers": {},
+      "mechanics": {
+        "kind": "battleOfTheBands",
+        "percent": 0.18
+      }
+    },
+    "DA_ElectrochargeI": {
+      "status": "implemented",
+      "modifiers": {},
+      "mechanics": {
+        "kind": "electrocharge",
+        "base": 25,
+        "max": 80,
+        "every": 4,
+        "radius": 1,
+        "cooldown": 1
+      }
+    },
+    "DA_ElectrochargeII": {
+      "status": "implemented",
+      "modifiers": {},
+      "mechanics": {
+        "kind": "electrocharge",
+        "base": 55,
+        "max": 110,
+        "every": 4,
+        "radius": 1,
+        "cooldown": 1
+      }
+    },
+    "DA_TheTower": {
+      "status": "implemented",
+      "modifiers": {},
+      "mechanics": {
+        "kind": "theTower",
+        "interval": 4,
+        "targets": 3,
+        "percentMaxHealth": 0.05
+      }
+    },
+    "DA_IonicSpark19_OurHeartsAligned": {
+      "status": "implemented",
+      "modifiers": {},
+      "mechanics": {
+        "kind": "ourHeartsAligned",
+        "manaThreshold": 650,
+        "shieldPercent": 0.1,
+        "duration": 6
+      }
+    },
+    "DA_DeadlierBlades": {
+      "status": "implemented",
+      "modifiers": {},
+      "mechanics": {
+        "kind": "deadlierBlades"
+      }
+    },
+    "DA_DeadlierCaps": {
+      "status": "implemented",
+      "modifiers": {},
+      "mechanics": {
+        "kind": "deadlierCaps"
+      }
     }
   }
 }

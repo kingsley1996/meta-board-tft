@@ -15,7 +15,7 @@ import { initializeUnits } from "./systems/modifiers.ts";
 import { absorbShieldDamage, addTimedShield, expireShields } from "./systems/shields.ts";
 import { applyStatus, hasStatus, isActionLocked, removedStatuses, syncCcFromStatuses, syncStatusFields } from "./systems/status.ts";
 import { resolveDamage, roundDamage, scalingAmount, starValue } from "./systems/damage.ts";
-import { augmentHasPrecision, onAugmentUnitDeath, updateAugmentCombatStart, updateAugmentMechanics } from "./augments/registry.ts";
+import { augmentHasPrecision, onAugmentCast, onAugmentDamageTaken, onAugmentKill, onAugmentUnitDeath, updateAugmentCombatStart, updateAugmentMechanics } from "./augments/registry.ts";
 import { updateDynamicItems } from "./systems/items.ts";
 import { activeTraitTier } from "./systems/traits.ts";
 import { forcedTarget, isAlive, isTargetable, selectTarget, unitsInRadius, effectiveRange } from "./systems/targeting.ts";
@@ -681,6 +681,7 @@ export class CombatEngine {
         applyStatus: (target, effectType, sourceId, duration, value) =>
           this.applyStatus(target, effectType, sourceId, duration, value, "strongest-or-longest"),
         heal: (source, target, amount, tag) => this.heal(source, target, amount, tag),
+        shield: (source, target, amount, duration) => this.shield(source, target, amount, duration),
         damage: (source, target, amount, damageType, tag) =>
           this.damage(source, target, amount, damageType, false, "passive", 0, new Set(), tag),
       });
@@ -1412,6 +1413,17 @@ export class CombatEngine {
     unit.state = this.isAbilityDashing(unit) ? "DASH" : "IDLE";
     this.events.push({ k: "cast", t: this.time, src: unit.id, ...(unit.targetId ? { tgt: unit.targetId } : {}), ability: champion.ability.name });
     if (this.options.traits) onTraitCast(this.dataset, this.units, unit, this.time, this.traitState);
+    onAugmentCast(
+      this.dataset,
+      this.units,
+      unit.team,
+      this.options.augments[unit.team],
+      this.options.level,
+      this.time,
+      this.traitState,
+      unit,
+      { shield: (source, target, amount, duration) => this.shield(source, target, amount, duration) },
+    );
     this.scheduleMovementPhases(unit, "castComplete", unit.targetId);
     this.log("cast", `${unit.name} dùng ${champion.ability.name}`);
     const castEffects = this.castEffectsByUnit.get(unit.id) ?? champion.ability.effects;
@@ -2757,6 +2769,25 @@ export class CombatEngine {
       championBehaviorFor(source.championId)?.postDamage?.(source, target, healthDamage, tag);
       const targetBehavior = championBehaviorFor(target.championId);
       targetBehavior?.onDamageTaken?.(target, source, healthDamage, tag === "spell" || abilityDamage, this.time);
+      if (isAlive(target)) {
+        onAugmentDamageTaken(
+          this.dataset,
+          this.units,
+          target.team,
+          this.options.augments[target.team],
+          this.options.level,
+          this.time,
+          this.traitState,
+          target,
+          source,
+          healthDamage,
+          tag === "attack",
+          {
+            damage: (damageSource, damageTarget, amount, damageType, damageTag) =>
+              this.damage(damageSource, damageTarget, amount, damageType, false, "passive", 0, new Set(), damageTag),
+          },
+        );
+      }
       const allyHealRate = source.items.reduce(
         (max, itemId) => Math.max(max, this.dataset.items[itemId]?.healLowestAllyPercentDamage ?? 0),
         0,
@@ -2834,7 +2865,20 @@ const omnivamp = omnivampHealAmount(source, healthDamage);
     if (!killed && healthDamage > 0) this.triggerLowHealthItems(target, previousHp);
     if (!killed && healthDamage > 0) this.scheduleMovementPhases(target, "damageTaken", source.id);
     if (!killed && healthDamage > 0) this.startBeatMasterHealing(target, previousHp);
-    if (killed) this.kill(target, source);
+    if (killed) {
+      this.kill(target, source);
+      onAugmentKill(
+        this.dataset,
+        this.units,
+        source.team,
+        this.options.augments[source.team],
+        this.options.level,
+        this.time,
+        this.traitState,
+        source,
+        target,
+      );
+    }
     if (bounce > 0 || (tag !== "attack" && tag !== "spell")) return;
     const proc = resolveTrickshotProc(
       source,

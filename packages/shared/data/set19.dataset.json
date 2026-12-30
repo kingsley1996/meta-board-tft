@@ -19738,7 +19738,15 @@
       "tier": "Silver",
       "description": "Every 4 attacks an ally takes, they deal 25-80 (based on current Stage) magic damage to nearby enemies (1 second cooldown).",
       "modifiers": {},
-      "status": "empty"
+      "status": "implemented",
+      "mechanics": {
+        "kind": "electrocharge",
+        "base": 25,
+        "max": 80,
+        "every": 4,
+        "radius": 1,
+        "cooldown": 1
+      }
     },
     "DA_Expedition::Expedition::1": {
       "id": "DA_Expedition::Expedition::1",
@@ -20327,7 +20335,13 @@
       "tier": "Silver",
       "description": "Gain a giant Training Dummy. Every 4 seconds, it zaps the 3 nearest enemies dealing 5% max Health true damage.",
       "modifiers": {},
-      "status": "empty"
+      "status": "implemented",
+      "mechanics": {
+        "kind": "theTower",
+        "interval": 4,
+        "targets": 3,
+        "percentMaxHealth": 0.05
+      }
     },
     "DA_TwinGuardians::Twin Guardians::1": {
       "id": "DA_TwinGuardians::Twin Guardians::1",
@@ -20486,7 +20500,11 @@
       "tier": "Gold",
       "description": "If you have 2 or more active Bands, your team gains 18% Attack Damage and Ability Power.",
       "modifiers": {},
-      "status": "empty"
+      "status": "implemented",
+      "mechanics": {
+        "kind": "battleOfTheBands",
+        "percent": 0.18
+      }
     },
     "DA_BeltSmith2::Beltsmith II::1": {
       "id": "DA_BeltSmith2::Beltsmith II::1",
@@ -20850,7 +20868,15 @@
       "tier": "Gold",
       "description": "Every 4 attacks an ally takes, they deal 55-110 (based on current Stage) magic damage to nearby enemies (1 second cooldown).",
       "modifiers": {},
-      "status": "empty"
+      "status": "implemented",
+      "mechanics": {
+        "kind": "electrocharge",
+        "base": 55,
+        "max": 110,
+        "every": 4,
+        "radius": 1,
+        "cooldown": 1
+      }
     },
     "DA_EpicRolldown::Epic Rolldown::1": {
       "id": "DA_EpicRolldown::Epic Rolldown::1",
@@ -21303,7 +21329,13 @@
       "tier": "Gold",
       "description": "Every time Ionic Spark champions collectively spend 650 Mana, they all gain a 10% max Health Shield for 6 seconds. Gain an Elise, a Yunara, and an Annie.",
       "modifiers": {},
-      "status": "empty"
+      "status": "implemented",
+      "mechanics": {
+        "kind": "ourHeartsAligned",
+        "manaThreshold": 650,
+        "shieldPercent": 0.1,
+        "duration": 6
+      }
     },
     "DA_PandorasItemsIIMinus::Pandora's Items II::1": {
       "id": "DA_PandorasItemsIIMinus::Pandora's Items II::1",
@@ -22103,7 +22135,10 @@
       "tier": "Prismatic",
       "description": "Gain a Deathblade. Deathblades permanently gain 1% Attack Damage whenever their holders score a takedown.",
       "modifiers": {},
-      "status": "empty"
+      "status": "implemented",
+      "mechanics": {
+        "kind": "deadlierBlades"
+      }
     },
     "DA_DeadlierCaps::Deadlier Caps::1": {
       "id": "DA_DeadlierCaps::Deadlier Caps::1",
@@ -22112,7 +22147,10 @@
       "tier": "Prismatic",
       "description": "Gain a Rabadon's Deathcap. Rabadon's Deathcaps grant 1 Mana Regen and permanently gain 1% Ability Power whenever their holders score a takedown.",
       "modifiers": {},
-      "status": "empty"
+      "status": "implemented",
+      "mechanics": {
+        "kind": "deadlierCaps"
+      }
     },
     "DA_DuplicatorDeal::Duplicator Deal::1": {
       "id": "DA_DuplicatorDeal::Duplicator Deal::1",
