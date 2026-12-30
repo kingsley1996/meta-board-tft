@@ -316,6 +316,12 @@ Với mỗi trait: lấy số từ catalog/lookup, đưa vào overlay nếu look
 - Thêm `test/all-champions.test.ts`: chạy 1v1 deterministic cho tất cả 94 champion (seed cố định, đối thủ Amumu 2★), kiểm tra winner/end deterministic, end hữu hạn, có ít nhất một event từ champion, mọi frame stat hữu hạn.
 - Test engine **225 pass** (gồm matrix 94 tướng + các unit test behavior riêng).
 
+### Phase 3.24 — Ezreal Heartsteel upgrade + Syndra bounce (commit tiếp theo)
+
+- **Ezreal**: hook sinh main + detonation; với >=3 Heartsteel (Bias) tăng 25% damage (`HeartsteelStan_PercentIncreasedAbilityDamage`) và mỗi cast thứ 3 mở bán kính nổ lên 2 hex.
+- **Syndra**: hook sinh damage chính + bounce tới `nearestToCurrent` sau 0.4s; bỏ effect tĩnh khỏi dataset.
+- Test engine **227 pass**.
+
 ### Phase 3 — Champion abilities (94/94)
 
 Quy trình từng tướng:

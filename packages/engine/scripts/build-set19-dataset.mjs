@@ -410,22 +410,7 @@ const abilityOverrides = {
           targets: "current",
         },
       ],
-      effects: [
-        {
-          kind: "damage",
-          amount: starValues(unit, "TFTCalculationAttributes.PhysicalDamageCalc1"),
-          damageType: "physical",
-          targets: "current",
-        },
-        {
-          kind: "damage",
-          amount: starValues(unit, "TFTCalculationAttributes.PhysicalDamageCalc2"),
-          damageType: "physical",
-          targets: "adjacentEnemies",
-          radius: 1,
-          center: "target",
-        },
-      ],
+      effects: [],
     };
   },
   DA_Gragas19(unit) {
@@ -1158,10 +1143,7 @@ const observedAbilityOverrides = {
   DA_Syndra19(unit) {
     return {
       status: "partial",
-      effects: [
-        abilityDamage(unit, "MagicDamageCalc1", "magic", "current"),
-        abilityDamage(unit, "MagicDamageCalc2", "magic", "nearestEnemies", { delay: 0.4 }),
-      ],
+      effects: [],
     };
   },
   DA_Tibbers19(unit) {

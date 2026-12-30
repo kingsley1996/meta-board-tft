@@ -31,6 +31,7 @@ import { sonaBehavior } from "../src/champions/sona.ts";
 import { renataBehavior } from "../src/champions/renata.ts";
 import { rellBehavior } from "../src/champions/rell.ts";
 import { shyvanaBehavior } from "../src/champions/shyvana.ts";
+import { syndraBehavior } from "../src/champions/syndra.ts";
 import { smeechBehavior } from "../src/champions/smeech.ts";
 import { yasuoBehavior } from "../src/champions/yasuo.ts";
 import { threshBehavior } from "../src/champions/thresh.ts";
@@ -43,6 +44,7 @@ import { xayahBehavior } from "../src/champions/xayah.ts";
 import { zoeBehavior } from "../src/champions/zoe.ts";
 import { drMundoBehavior } from "../src/champions/dr-mundo.ts";
 import { eliseBehavior } from "../src/champions/elise.ts";
+import { ezrealBehavior } from "../src/champions/ezreal.ts";
 import { gwenBehavior } from "../src/champions/gwen.ts";
 import { sennaBehavior } from "../src/champions/senna.ts";
 import { simulateRequest } from "../src/contracts.ts";
@@ -734,7 +736,7 @@ test("Annie, Katarina, Illaoi, Lucian and Ezreal dataset effects match tooltips"
   assert.equal(lucian.length, 2);
   assert.deepEqual(lucian.map((effect) => effect.delay), [0.5, 0.7]);
 
-  const ezreal = dataset.champions.DA_Ezreal19!.ability.effects;
+  const ezreal = ezrealBehavior.abilityEffectsForCast!(championUnit("DA_Ezreal19", 2));
   assert.equal(ezreal.length, 2);
   assert.equal(ezreal[1]?.radius, 1);
   assert.equal(ezreal[1]?.center, "target");
@@ -753,7 +755,7 @@ test("Elise gains max Health on first cast and heals on subsequent casts", () =>
 
 test("Qiyana, Syndra, Bard, Seraphine and Viego dataset effects match tooltips", () => {
   assert.equal(dataset.champions.DA_Qiyana19!.ability.effects.length, 2);
-  assert.equal(dataset.champions.DA_Syndra19!.ability.effects[1]?.delay, 0.4);
+  assert.deepEqual(dataset.champions.DA_Syndra19!.ability.effects, []);
   const bard = dataset.champions.DA_Bard19!.ability.effects[0];
   assert.equal(bard?.repeat, 7);
   assert.equal(bard?.effectTag, "meep");
@@ -762,4 +764,32 @@ test("Qiyana, Syndra, Bard, Seraphine and Viego dataset effects match tooltips",
   const viego = dataset.champions.DA_Viego19!.ability.effects[0];
   assert.equal(viego?.repeat, 10);
   assert.equal(viego?.effectTag, "sword");
+});
+
+
+test("Ezreal Heartsteel bias boosts detonation and widens every third cast", () => {
+  const ezreal = championUnit("DA_Ezreal19", 2);
+  ezreal.traits = ["Heartsteel"];
+  (ezreal as unknown as { engineRef: { units: unknown[] } }).engineRef = {
+    units: [ezreal, { team: 0, traits: ["Heartsteel"] }, { team: 0, traits: ["Heartsteel"] }],
+  };
+  const first = ezrealBehavior.abilityEffectsForCast!(ezreal);
+  assert.equal(first[0]?.amount, 345 * 1.25);
+  assert.equal(first[1]?.radius, 1);
+  ezrealBehavior.abilityEffectsForCast!(ezreal);
+  const third = ezrealBehavior.abilityEffectsForCast!(ezreal);
+  assert.equal(third[1]?.radius, 2);
+  assert.equal(third[0]?.amount, 345 * 1.25);
+});
+
+test("Syndra spikes current target and bounces to nearest other enemy after 0.4s", () => {
+  const syndra = championUnit("DA_Syndra19", 2);
+  const effects = syndraBehavior.abilityEffectsForCast!(syndra);
+  assert.equal(effects.length, 2);
+  assert.equal(effects[0]?.amount, 525);
+  assert.equal(effects[1]?.amount, 165);
+  assert.equal(effects[1]?.targets, "nearestToCurrent");
+  assert.equal(effects[1]?.delay, 0.4);
+  assert.deepEqual(dataset.champions.DA_Ezreal19!.ability.effects, []);
+  assert.deepEqual(dataset.champions.DA_Syndra19!.ability.effects, []);
 });

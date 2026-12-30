@@ -2380,30 +2380,7 @@
             ]
           }
         ],
-        "effects": [
-          {
-            "kind": "damage",
-            "amount": [
-              230,
-              345,
-              530
-            ],
-            "damageType": "physical",
-            "targets": "current"
-          },
-          {
-            "kind": "damage",
-            "amount": [
-              75.9,
-              113.85,
-              174.9
-            ],
-            "damageType": "physical",
-            "targets": "adjacentEnemies",
-            "radius": 1,
-            "center": "target"
-          }
-        ]
+        "effects": []
       }
     },
     "DA_Gragas19": {
@@ -6643,29 +6620,7 @@
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 1.5666666666666667,
         "status": "partial",
-        "effects": [
-          {
-            "kind": "damage",
-            "amount": [
-              350,
-              525,
-              850
-            ],
-            "damageType": "magic",
-            "targets": "current"
-          },
-          {
-            "kind": "damage",
-            "amount": [
-              110,
-              165,
-              265
-            ],
-            "damageType": "magic",
-            "targets": "nearestEnemies",
-            "delay": 0.4
-          }
-        ],
+        "effects": [],
         "castStartEffects": [
           {
             "kind": "visual",
