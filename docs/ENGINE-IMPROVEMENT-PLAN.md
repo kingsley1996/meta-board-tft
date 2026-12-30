@@ -311,6 +311,11 @@ Với mỗi trait: lấy số từ catalog/lookup, đưa vào overlay nếu look
 - Thêm regression test Qiyana/Syndra/Bard/Seraphine/Viego dataset effects.
 - Test engine **224 pass**.
 
+### Phase 3.23 — Test matrix 94/94 tướng (commit tiếp theo)
+
+- Thêm `test/all-champions.test.ts`: chạy 1v1 deterministic cho tất cả 94 champion (seed cố định, đối thủ Amumu 2★), kiểm tra winner/end deterministic, end hữu hạn, có ít nhất một event từ champion, mọi frame stat hữu hạn.
+- Test engine **225 pass** (gồm matrix 94 tướng + các unit test behavior riêng).
+
 ### Phase 3 — Champion abilities (94/94)
 
 Quy trình từng tướng:
