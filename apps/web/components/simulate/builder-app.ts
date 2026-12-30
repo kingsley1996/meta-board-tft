@@ -2,6 +2,7 @@
 import { SET_DATA, SET_TRAITS, SET_ITEMS, SET_AUGMENTS, CHAMPION_DEFS, TRAIT_DEFS, ITEM_DEFS, MANAGER, ILLBEATS_PER_DB, RULES, HEX_ROW_H, Hex, hasAbility, _traitsData, traitsOf, countTraits, traitStatus, hasTrait, _itemsData, validateItems, tileNumber, tileFromNumber, TEAM_NAMES, SETUP_FLAGS, SETUP_REFS, variantsOf, AUTO_VARIANT, variantOf, champData, GOTO_GIVEUP, COLLAB_MAX, collabList, collabTraitsOf, tileLabel, parseTileLabel, remapSetupRefs, PLANT_RULES, setupToText, textToSetup, traitVarAt, PRODUCER_BANDS, MIX_KEYS, SETUP_PROPS, parseProp, propText, propsFor, setupExtraTraits, _augData, AUGMENT_MAX, augName, parseAugParam, augmentList, augmentsOpt, parseAugmentLine, augText, REC_FLAGS, REC_STATES, REC_F } from './legacy-shared';
 import { SET_ICONS } from './legacy-icons';
 import { compTile } from './comp-position';
+import { SUMMON_ICONS } from './summon-icons';
 
 export function initBuilder({ viewerUrl, comps = [] }: { viewerUrl: string; comps?: any[] }) {
   const listeners = [];
@@ -15,6 +16,7 @@ export function initBuilder({ viewerUrl, comps = [] }: { viewerUrl: string; comp
 // ===================== BUILDER =====================
 const $ = id => document.getElementById(id);
 const CH = SET_DATA.champions, IT = SET_ITEMS;
+const iconOf = n => SUMMON_ICONS[n] || ICONS.champions[n];
 const COMPS = comps;
 const ICONS = typeof SET_ICONS !== 'undefined' ? SET_ICONS : { champions: {}, items: {} };
 const ROWS = RULES.ROWS, COLS = RULES.COLS, HALF = ROWS / 2;
@@ -55,7 +57,7 @@ const recipeOf = (a, b) => RECIPE[[a, b].sort().join('|')];
 const compNames = n => (IT[n].composition || []).map(k => COMP_BY_KEY[k]).filter(Boolean);
 
 // ---------- ảnh ----------
-const champImg = (n, cls = '') => ICONS.champions[n] ? `<img src="${ICONS.champions[n]}" alt="" draggable="false" class="${cls}">`
+const champImg = (n, cls = '') => iconOf(n) ? `<img src="${iconOf(n)}" alt="" draggable="false" class="${cls}">`
   : `<div class="ph ${cls}">${esc(n.slice(0, 3))}</div>`;
 // data-icat: viền theo nhóm (Ánh sáng = vàng sáng, Tạo tác = tím) — CSS [data-icat]
 const itemCat = n => { const c = IT[n] && IT[n].category; return c === 'radiant' || c === 'artifact' ? ` data-icat="${c}"` : ''; };
@@ -112,6 +114,13 @@ function flash(msg, kind = '') {
 
 // ---------- vật đặt trên bàn (giống sim.html) ----------
 const champsOf = tm => setup.filter(p => p.team === tm && !p.plant);
+// Beach Pop rules create two generic Instrument plants; show the two instrument
+// summons (Maracas, Ukelele) instead of repeating one image.
+function plantIcon(p) {
+  if (p.plant !== 'Instrument') return iconOf(p.plant);
+  const same = setup.filter(q => q.plant === 'Instrument' && q.team === p.team);
+  return same.indexOf(p) === 1 ? SUMMON_ICONS.Ukelele : SUMMON_ICONS.Maracas;
+}
 const at = (c, r) => setup.find(p => p.col === c && p.row === r);
 function teamTraits(tm) {
   return traitStatus(champsOf(tm).map(p => ({ name: p.name, star: p.star || 1, data: champData(p.name, variantOf(p, setup)), extraTraits: setupExtraTraits(p, collab),
@@ -319,7 +328,7 @@ function renderBoard() {
       const cost = p.plant ? 1 : CH[p.name].cost, okItems = p.plant ? [] : validateItems(p.name, p.items || []).ok;
       const items = p.items || [];
       html += `<div class="u ${p.plant ? 'plant' : ''} ${p === sel ? 'sel' : ''}" data-drag="unit" data-c="${c}" data-r="${r}" data-tip="unit" aria-label="${esc(p.name)}" style="--cc:${COST_VAR(cost)}">` +
-        `<div class="hx ring"></div><div class="hx face">${p.plant ? `<span class="pt">${PLANT_ICON[p.plant] || '🌱'}</span>` : ICONS.champions[p.name] ? `<img src="${ICONS.champions[p.name]}" alt="">` : ''}</div>` +
+        `<div class="hx ring"></div><div class="hx face">${p.plant ? (plantIcon(p) ? `<img src="${plantIcon(p)}" alt="" draggable="false">` : `<span class="pt">${PLANT_ICON[p.plant] || '🌱'}</span>`) : iconOf(p.name) ? `<img src="${iconOf(p.name)}" alt="" draggable="false">` : ''}</div>` +
         (p.star >= 3 ? `<div class="stars s3">${'★'.repeat(p.star)}</div>` : '') + markBadges(p, MK) +
         `<div class="uit">${items.map((n, k) => unitItemImg(n, `class="ihx ${okItems.includes(n) ? '' : 'bad'}${items.length === 3 && k === 1 ? ' low' : ''}" data-drag="uitem" data-c="${c}" data-r="${r}" data-k="${k}" data-tip="item" data-name="${esc(n)}"`)).join('')}</div></div>`;
     }
@@ -360,7 +369,8 @@ function renderDetail() {
     return;
   }
   if (p.plant) {
-    $('detail').innerHTML = `<div class="nmL">${PLANT_ICON[p.plant] || ''} ${esc(p.plant)} · ${p.star}★</div><div class="desc">Vật đặt trên bàn (do tộc/hệ tạo): không phải tướng, không tính tộc/hệ, không gắn trang bị. Đội ${TEAM_VN[p.team]}, tự thêm/bớt theo mốc tộc/hệ. Kéo để đổi chỗ trong sân nhà.${p.plant === 'Instrument' ? '\nNhạc cụ Beach Pop: tăng sức mạnh cho đồng minh đứng kề (≤1 ô).' : p.plant === 'Infernal Idol' ? '\nThần Tượng Hỏa Ngục (Rock): vào trận được triệu hồi tại ô này và đánh như một tướng.' : ''}</div>`;
+    const pIcon = plantIcon(p);
+    $('detail').innerHTML = `<div class="nmL">${pIcon ? `<img src="${pIcon}" alt="" style="width:28px;height:28px;vertical-align:middle;border-radius:4px;margin-right:6px;object-fit:cover">` : (PLANT_ICON[p.plant] || '')} ${esc(p.plant)} · ${p.star}★</div><div class="desc">Vật đặt trên bàn (do tộc/hệ tạo): không phải tướng, không tính tộc/hệ, không gắn trang bị. Đội ${TEAM_VN[p.team]}, tự thêm/bớt theo mốc tộc/hệ. Kéo để đổi chỗ trong sân nhà.${p.plant === 'Instrument' ? '\nNhạc cụ Beach Pop: tăng sức mạnh cho đồng minh đứng kề (≤1 ô).' : p.plant === 'Infernal Idol' ? '\nThần Tượng Hỏa Ngục (Rock): vào trận được triệu hồi tại ô này và đánh như một tướng.' : ''}</div>`;
     return;
   }
   const d = CH[p.name], def = CHAMPION_DEFS[p.name], items = p.items || [], v = validateItems(p.name, items);
@@ -566,7 +576,7 @@ document.addEventListener('pointermove', e => {
     const isItem = drag.kind === 'item' || drag.kind === 'uitem';
     ghost.className = isItem ? 'item' : '';
     ghost.innerHTML = isItem ? itemImg(drag.name) : drag.kind === 'champ' || drag.kind === 'collab' ? champImg(drag.name)
-      : drag.unit.plant ? `<div class="ph" style="font-size:26px">${PLANT_ICON[drag.unit.plant] || '🌱'}</div>` : champImg(drag.unit.name);
+      : drag.unit.plant ? (plantIcon(drag.unit) ? `<img src="${plantIcon(drag.unit)}" alt="" draggable="false">` : `<div class="ph" style="font-size:26px">${PLANT_ICON[drag.unit.plant] || '🌱'}</div>`) : champImg(drag.unit.name);
     ghost.style.display = 'block';
     if (drag.kind === 'unit' || drag.kind === 'collab') drag.el.classList.add('lift');
   }

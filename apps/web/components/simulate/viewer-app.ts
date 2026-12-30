@@ -1,5 +1,6 @@
 // @ts-nocheck
 import './legacy-three';
+import { SUMMON_ICONS } from './summon-icons';
 import { SET_DATA, SET_TRAITS, SET_ITEMS, SET_AUGMENTS, CHAMPION_DEFS, TRAIT_DEFS, ITEM_DEFS, MANAGER, ILLBEATS_PER_DB, RULES, HEX_ROW_H, Hex, hasAbility, _traitsData, traitsOf, countTraits, traitStatus, hasTrait, _itemsData, validateItems, tileNumber, tileFromNumber, TEAM_NAMES, SETUP_FLAGS, SETUP_REFS, variantsOf, AUTO_VARIANT, variantOf, champData, GOTO_GIVEUP, COLLAB_MAX, collabList, collabTraitsOf, tileLabel, parseTileLabel, remapSetupRefs, PLANT_RULES, setupToText, textToSetup, traitVarAt, PRODUCER_BANDS, MIX_KEYS, SETUP_PROPS, parseProp, propText, propsFor, setupExtraTraits, _augData, AUGMENT_MAX, augName, parseAugParam, augmentList, augmentsOpt, parseAugmentLine, augText, REC_FLAGS, REC_STATES, REC_F } from './legacy-shared';
 import { SET_ICONS } from './legacy-icons';
 import { createRemote } from './remote';
@@ -175,7 +176,7 @@ function unitTexture(name, team) {
     g.lineWidth = 3; g.strokeStyle = 'rgba(0,0,0,.6)'; g.beginPath(); g.arc(S / 2, S / 2, S / 2 - 17, 0, Math.PI * 2); g.stroke();
     tex.needsUpdate = true;
   };
-  const im = img(ICONS.champions[name]);
+  const im = img(iconOf(name));
   paint(im); if (im && !im.complete) im.addEventListener('load', () => paint(im), { once: true });
   texCache.set(key, tex); return tex;
 }
@@ -195,6 +196,7 @@ function uLerp(uid, t) {
 const STATE_IDX = Object.fromEntries(REC_STATES.map((s, i) => [s, i]));
 const isDeadArr = a => a[F.STATE] === STATE_IDX.DEAD;
 const champ = name => SET_DATA.champions[name] || {};
+const iconOf = name => ICONS.champions[name] || SUMMON_ICONS[name];
 const isMelee = uid => ((champ(rec.units[uid].name).stats || {}).range || 1) <= 1;
 
 // ---------------- vẽ 3D theo thời gian T ----------------
@@ -830,7 +832,7 @@ function totals(t) {
 const sum3 = d => d.physical + d.magic + d.true;
 const fmt = v => v >= 10000 ? (v / 1000).toFixed(1) + 'k' : Math.round(v).toString();
 function unitHead(uid) {
-  const m = rec.units[uid], src = ICONS.champions[m.name];
+  const m = rec.units[uid], src = iconOf(m.name);
   return `<div class="uhead">${src ? `<img src="${src}" alt="" style="border-color:${TEAM_COL[m.team]}">` : `<div class="noimg" style="border-color:${TEAM_COL[m.team]}">${esc(m.name.slice(0, 2))}</div>`}` +
     `<div><div class="nm">${esc(m.label)} <span class="stars">${'★'.repeat(m.star)}</span></div><div class="hint">Đội ${TEAM_NAME[m.team]}${m.summon ? ' · triệu hồi' : ` · ${champ(m.name).cost || '?'} vàng`}${m.variant ? ' · ' + esc(m.variant) : ''}</div></div></div>`;
 }

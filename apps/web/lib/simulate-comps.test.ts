@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { compTile } from '../components/simulate/comp-position.ts';
+import { SUMMON_ICONS } from '../components/simulate/summon-icons.ts';
 import { compStar, simulateComps } from './simulate-comps.ts';
 
 test('simulateComps maps the live comp list into fieldable setups', () => {
@@ -54,5 +57,13 @@ test('compTile preserves the comp hex layout on both teams', () => {
         }
       }
     }
+  }
+});
+
+test('summon icons point at existing Set 19 assets', () => {
+  const publicDir = fileURLToPath(new URL('../public', import.meta.url));
+  for (const [name, path] of Object.entries(SUMMON_ICONS)) {
+    assert.ok(path.startsWith('/tft/set19/'), `${name}: ${path}`);
+    assert.ok(existsSync(publicDir + path), `${name}: ${path} missing`);
   }
 });
