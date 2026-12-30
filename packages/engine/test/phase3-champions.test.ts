@@ -8,10 +8,13 @@ import { jannaBehavior } from "../src/champions/janna.ts";
 import { karthusBehavior } from "../src/champions/karthus.ts";
 import { mordekaiserBehavior } from "../src/champions/mordekaiser.ts";
 import { nunuBehavior } from "../src/champions/nunu.ts";
+import { pykeBehavior } from "../src/champions/pyke.ts";
 import { settBehavior } from "../src/champions/sett.ts";
+import { shyvanaBehavior } from "../src/champions/shyvana.ts";
 import { yasuoBehavior } from "../src/champions/yasuo.ts";
 import { threshBehavior } from "../src/champions/thresh.ts";
 import { vayneBehavior } from "../src/champions/vayne.ts";
+import { viBehavior } from "../src/champions/vi.ts";
 import { drMundoBehavior } from "../src/champions/dr-mundo.ts";
 import { gwenBehavior } from "../src/champions/gwen.ts";
 import { sennaBehavior } from "../src/champions/senna.ts";
@@ -257,4 +260,46 @@ test("Vayne tumbles with a cooldown on cast or damage and enhances the next 3 at
   }
   const normal = vayneBehavior.modifyBasicAttack!(unit, { amount: 90, damageType: "physical" });
   assert.equal(normal.amount, 90);
+});
+
+
+test("Shyvana transforms into Dragon Form at the threshold and splashes every third attack", () => {
+  const unit = championUnit("DA_Shyvana19", 2);
+  unit.stats.hp = 1000;
+  unit.hp = 1000;
+  shyvanaBehavior.onDamageTaken!(unit, unit, 100, false, 0);
+  assert.equal(unit.championState.shyvanaDragon, undefined);
+  unit.hp = 650;
+  shyvanaBehavior.onDamageTaken!(unit, unit, 100, false, 0.1);
+  assert.equal(unit.championState.shyvanaDragon, 1);
+  assert.equal(unit.stats.hp, 1450);
+  assert.equal(unit.hp, 1100);
+  assert.ok(Math.abs(unit.stats.attackSpeed - 0.65 * 2.5) < 1e-9);
+  unit.attackCount = 3;
+  const hit = shyvanaBehavior.onBasicAttackHit!(unit, unit);
+  assert.equal(hit?.bonusDamage?.amount, 150);
+  assert.equal(hit?.bonusDamage?.damageType, "magic");
+  const target = { id: "t", team: 1, position: { col: 3, row: 3 }, hp: 1000, cc: { untargetable: 0 } } as unknown as UnitRuntime;
+  const near = { id: "n", team: 1, position: { col: 3, row: 4 }, hp: 1000, cc: { untargetable: 0 } } as unknown as UnitRuntime;
+  const area = shyvanaBehavior.onBasicAttackArea!(unit, target, [unit, target, near]);
+  assert.equal(area.length, 1);
+  assert.equal(area[0]?.target.id, "n");
+});
+
+test("Pyke execute threshold scales by star and Vi adds an EDM slam", () => {
+  assert.equal(pykeBehavior.executeThreshold!(championUnit("DA_Pyke19", 1)), 0.1);
+  assert.equal(pykeBehavior.executeThreshold!(championUnit("DA_Pyke19", 2)), 0.1);
+  assert.ok(Math.abs(pykeBehavior.executeThreshold!(championUnit("DA_Pyke19", 3)) - 0.93) < 1e-9);
+
+  const vi = championUnit("DA_Vi19", 2);
+  vi.traits = [];
+  assert.deepEqual(viBehavior.abilityEffectsForCast!(vi), []);
+  vi.traits = ["EDM"];
+  const slams = viBehavior.abilityEffectsForCast!(vi);
+  assert.equal(slams.length, 1);
+  assert.equal(slams[0]?.healPercentDamage, 0.15);
+  assert.equal(slams[0]?.effectTag, "EDM slam");
+
+  const rakan = dataset.champions.DA_Rakan19!.ability.effects.find((effect) => effect.kind === "stun");
+  assert.equal(rakan?.duration, 0.75);
 });

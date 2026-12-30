@@ -201,6 +201,14 @@ Với mỗi trait: lấy số từ catalog/lookup, đưa vào overlay nếu look
 - **Vayne**: passive tumble (50% Durability 2s, cooldown 4s) kích hoạt khi cast hoặc nhận damage; active đánh dấu 3 đòn kế tiếp thành `PhysicalDamageCalc1` + true damage `% max Health` (`PercentMaxHealthDamage`), thay cho damage tức thời cũ.
 - `onDamageTaken` nhận thêm timestamp; test engine **194 pass**.
 
+### Phase 3.5 — Shyvana, Pyke, Vi, Rakan behavior (commit tiếp theo)
+
+- **Shyvana**: transform Dragon Form tại ngưỡng Health (`TransformHealthThreshold`), cộng `DragonHealth`, nhân Attack Speed `DragonAttackSpeed`, đòn thứ 3 gây splash magic `MagicDamageCalc1` quanh target.
+- **Pyke**: thêm `ChampionBehavior.executeThreshold`, engine dùng chung với item execute; ngưỡng = `ExecuteBase + ExecuteAP` (10% / 93% ở 3★).
+- **Vi**: EDM upgrade thêm 1 slam và heal 15% damage dealt (`EDMUpgradeHealPercent`) khi có trait EDM.
+- **Rakan**: knockup duration lấy `KnockupDuration` 0.75s thay vì hard-code 1s.
+- Test engine **196 pass**.
+
 ### Phase 3 — Champion abilities (94/94)
 
 Quy trình từng tướng:

@@ -14561,7 +14561,7 @@
           },
           {
             "kind": "stun",
-            "duration": 1,
+            "duration": 0.75,
             "targets": "adjacentEnemies",
             "radius": 2,
             "center": "target"

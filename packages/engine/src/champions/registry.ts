@@ -32,10 +32,13 @@ import { rellBehavior } from "./rell.ts";
 import { taliyahBehavior } from "./taliyah.ts";
 import { kaisaBehavior } from "./kaisa.ts";
 import { yuumiBehavior } from "./yuumi.ts";
+import { pykeBehavior } from "./pyke.ts";
 import { sennaBehavior } from "./senna.ts";
+import { shyvanaBehavior } from "./shyvana.ts";
 import { yoneBehavior } from "./yone.ts";
 import { yunaraBehavior } from "./yunara.ts";
 import { vayneBehavior } from "./vayne.ts";
+import { viBehavior } from "./vi.ts";
 import type { ChampionBehavior } from "./types.ts";
 
 const championBehaviors: Readonly<Record<string, ChampionBehavior>> = {
@@ -59,8 +62,10 @@ const championBehaviors: Readonly<Record<string, ChampionBehavior>> = {
   DA_Taliyah19: taliyahBehavior,
   DA_Kaisa19: kaisaBehavior,
   DA_Yuumi19: yuumiBehavior,
+  DA_Pyke19: pykeBehavior,
   DA_Senna19: sennaBehavior,
   DA_Sett19: settBehavior,
+  DA_Shyvana19: shyvanaBehavior,
   DA_Jhin19: jhinBehavior,
   DA_Kennen19: kennenBehavior,
   DA_Kayle19: kayleBehavior,
@@ -77,6 +82,7 @@ const championBehaviors: Readonly<Record<string, ChampionBehavior>> = {
   DA_Yone19: yoneBehavior,
   DA_Yunara19: yunaraBehavior,
   DA_Vayne19: vayneBehavior,
+  DA_Vi19: viBehavior,
 };
 
 export function championBehaviorFor(championId: string): ChampionBehavior | undefined {

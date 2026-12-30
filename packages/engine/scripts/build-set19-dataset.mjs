@@ -1843,7 +1843,7 @@ const observedAbilityOverrides = {
           repeat: curveValue(unit, "NumFeathers") ?? 8,
           effectTag: "feather",
         },
-        { kind: "stun", duration: 1, targets: "adjacentEnemies", radius: 2, center: "target" },
+        { kind: "stun", duration: curveValue(unit, "KnockupDuration") ?? 0.75, targets: "adjacentEnemies", radius: 2, center: "target" },
       ],
     };
   },

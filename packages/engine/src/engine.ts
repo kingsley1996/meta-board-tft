@@ -2646,7 +2646,10 @@ export class CombatEngine {
     target.hp -= healthDamage;
     let killed = target.hp <= 0;
     if (!killed) {
-      const executeThreshold = source.items.reduce((max, itemId) => Math.max(max, this.dataset.items[itemId]?.executeThreshold ?? 0), 0);
+      const executeThreshold = Math.max(
+        source.items.reduce((max, itemId) => Math.max(max, this.dataset.items[itemId]?.executeThreshold ?? 0), 0),
+        championBehaviorFor(source.championId)?.executeThreshold?.(source) ?? 0,
+      );
       if (executeThreshold > 0 && target.hp <= target.stats.hp * executeThreshold) {
         healthDamage += target.hp;
         target.hp = 0;
