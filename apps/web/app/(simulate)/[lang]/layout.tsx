@@ -21,6 +21,12 @@ export default async function SimulateLayout({ children, params }: { children: R
 
   return (
     <html lang={lang}>
+      <head>
+        {process.env.NODE_ENV !== 'production' && (
+          // Hide Next 16's dev-tools/security-insight badge so it does not cover the simulator's transport/pool corners.
+          <style dangerouslySetInnerHTML={{ __html: 'nextjs-portal{display:none!important}' }} />
+        )}
+      </head>
       <body>{children}</body>
     </html>
   );
