@@ -76,8 +76,11 @@ const cam = Object.assign({}, CAM_DEF, store.get('tftview.cam', {}));
 function applyCamera() {
   const p = cam.pitch * Math.PI / 180, y = cam.yaw * Math.PI / 180;
   const tgt = new THREE.Vector3(cam.tx, 0, cam.tz);
+  // Keep the full board inside narrow/portrait viewports without changing the saved camera preset.
+  const fit = camera.aspect < 1.10 ? 1.10 / Math.max(0.35, camera.aspect) : 1;
+  const dist = cam.dist * (1 + (fit - 1) * 0.9);
   camera.fov = cam.fov;
-  camera.position.set(tgt.x + cam.dist * Math.cos(p) * Math.sin(y), cam.dist * Math.sin(p), tgt.z + cam.dist * Math.cos(p) * Math.cos(y));
+  camera.position.set(tgt.x + dist * Math.cos(p) * Math.sin(y), dist * Math.sin(p), tgt.z + dist * Math.cos(p) * Math.cos(y));
   camera.up.set(0, 1, 0);
   if (cam.pitch > 89.5) camera.up.set(0, 0, -1);
   camera.lookAt(tgt); camera.updateProjectionMatrix();
@@ -96,7 +99,7 @@ new ResizeObserver(resize).observe(stage);
 const G = {
   hex: new THREE.CircleGeometry(0.545, 6, Math.PI / 6),           // ô lục giác đỉnh nhọn theo hàng (odd-r)
   hexTile: new THREE.CircleGeometry(0.52, 6, Math.PI / 6),
-  pedestal: new THREE.CylinderGeometry(0.38, 0.45, 0.11, 6, 1, false, Math.PI / 6),
+  pedestal: new THREE.CylinderGeometry(0.40, 0.46, 0.085, 6, 1, false, Math.PI / 6),
   hexLine: (() => { const g = new THREE.BufferGeometry(), pts = [];
     for (let i = 0; i <= 6; i++) { const a = Math.PI / 6 + i * Math.PI / 3; pts.push(Math.cos(a) * 0.55, Math.sin(a) * 0.55, 0); }
     g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3)); return g; })(),
@@ -124,35 +127,43 @@ function buildFloor() {
     for (let i = 0; i < 6; i++) { const a = Math.PI / 6 + i * Math.PI / 3; const px = cx + r * Math.cos(a), py = cy + r * Math.sin(a); if (i === 0) g.moveTo(px, py); else g.lineTo(px, py); }
     g.closePath();
   };
-  const [bx0, by0] = P(-0.82, -0.92), [bx1, by1] = P(7.32, (RULES.ROWS - 1) * HR + 0.92);
-  // nền bàn: khung chìm + viền sáng nhẹ
-  g.save(); g.shadowColor = 'rgba(0,0,0,.7)'; g.shadowBlur = 44; g.shadowOffsetY = 20;
-  const bg = g.createLinearGradient(0, 0, 0, ch); bg.addColorStop(0, '#111a2b'); bg.addColorStop(0.5, '#0c1320'); bg.addColorStop(1, '#0a101a');
-  g.fillStyle = bg; g.beginPath(); g.roundRect(bx0, by0, bx1 - bx0, by1 - by0, 46); g.fill(); g.restore();
-  g.strokeStyle = 'rgba(122,162,230,.28)'; g.lineWidth = 6; g.beginPath(); g.roundRect(bx0, by0, bx1 - bx0, by1 - by0, 46); g.stroke();
-  g.strokeStyle = 'rgba(255,255,255,.05)'; g.lineWidth = 2; g.beginPath(); g.roundRect(bx0 + 10, by0 + 10, bx1 - bx0 - 20, by1 - by0 - 20, 38); g.stroke();
+  const [bx0, by0] = P(-0.96, -1.08), [bx1, by1] = P(7.46, (RULES.ROWS - 1) * HR + 1.08);
+  // thick 3D slab side + shadow
+  g.save(); g.shadowColor = 'rgba(0,0,0,.75)'; g.shadowBlur = 48; g.shadowOffsetY = 24;
+  g.fillStyle = '#04070c'; g.beginPath(); g.roundRect(bx0, by0 + 0.19 * sx, bx1 - bx0, by1 - by0, 54); g.fill(); g.restore();
+  // slab top surface
+  const slab = g.createLinearGradient(0, by0, 0, by1);
+  slab.addColorStop(0, '#202b3c'); slab.addColorStop(0.45, '#131c29'); slab.addColorStop(1, '#0b111a');
+  g.fillStyle = slab; g.beginPath(); g.roundRect(bx0, by0, bx1 - bx0, by1 - by0, 54); g.fill();
+  g.strokeStyle = 'rgba(214,176,96,.74)'; g.lineWidth = 6; g.stroke();
+  g.strokeStyle = 'rgba(255,231,170,.20)'; g.lineWidth = 2; g.beginPath(); g.roundRect(bx0 + 12, by0 + 12, bx1 - bx0 - 24, by1 - by0 - 24, 44); g.stroke();
   for (let r = 0; r < RULES.ROWS; r++) for (let col = 0; col < RULES.COLS; col++) {
     const p = Hex.pos(col, r), [cx, cy] = P(p.x, p.y), R = 0.53 * sx, own = r >= RULES.ROWS / 2 ? 0 : 1;
     const tint = own ? [255, 107, 107] : [77, 156, 255];
-    // cạnh khối 3D (extrusion)
-    g.save(); g.translate(0, 0.055 * sx); hexPath(cx, cy, R); g.fillStyle = own ? '#190d13' : '#091221'; g.fill(); g.restore();
-    // mặt trên hex: gradient + highlight cạnh trên
+    // hex side/extrusion
+    g.save(); g.translate(0, 0.07 * sx); hexPath(cx, cy, R); g.fillStyle = '#04070b'; g.fill(); g.restore();
+    // gold rim
     hexPath(cx, cy, R);
-    const hg = g.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
-    hg.addColorStop(0, own ? `rgba(${tint[0]},${tint[1]},${tint[2]},.28)` : `rgba(${tint[0]},${tint[1]},${tint[2]},.26)`);
-    hg.addColorStop(0.45, own ? '#221722' : '#142035');
-    hg.addColorStop(1, own ? '#130d14' : '#0b1422');
+    const rim = g.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
+    rim.addColorStop(0, '#d1ad63'); rim.addColorStop(0.42, '#866534'); rim.addColorStop(1, '#2c2111');
+    g.fillStyle = rim; g.fill();
+    g.strokeStyle = 'rgba(3,6,10,.8)'; g.lineWidth = 2; g.stroke();
+    // dark inset tile
+    const Ri = R - 7;
+    hexPath(cx, cy, Ri);
+    const hg = g.createLinearGradient(cx - Ri, cy - Ri, cx + Ri, cy + Ri);
+    hg.addColorStop(0, `rgba(${tint[0]},${tint[1]},${tint[2]},.14)`);
+    hg.addColorStop(0.45, own ? '#19151c' : '#121b29');
+    hg.addColorStop(1, own ? '#0d0b10' : '#080d16');
     g.fillStyle = hg; g.fill();
-    g.strokeStyle = `rgba(${tint[0]},${tint[1]},${tint[2]},.55)`; g.lineWidth = 4; g.stroke();
-    hexPath(cx, cy, R - 9); g.strokeStyle = 'rgba(255,255,255,.10)'; g.lineWidth = 2; g.stroke();
-    hexPath(cx, cy, R * 0.62); g.strokeStyle = `rgba(${tint[0]},${tint[1]},${tint[2]},.10)`; g.lineWidth = 2; g.stroke();
+    g.strokeStyle = 'rgba(0,0,0,.65)'; g.lineWidth = 2; g.stroke();
+    hexPath(cx, cy, Ri - 5); g.strokeStyle = `rgba(${tint[0]},${tint[1]},${tint[2]},.13)`; g.lineWidth = 2; g.stroke();
     if (L.tiles) {
-      g.fillStyle = 'rgba(210,224,246,.50)'; g.font = `700 ${Math.round(0.16 * sx)}px Segoe UI, system-ui, sans-serif`; g.textAlign = 'center';
+      g.fillStyle = 'rgba(214,200,170,.44)'; g.font = `700 ${Math.round(0.15 * sx)}px Segoe UI, system-ui, sans-serif`; g.textAlign = 'center';
       g.fillText((own ? 'Đ' : 'X') + tileNumber(col, r), cx, cy + R * 0.70);
     }
   }
-  // đường giữa sân phát sáng
-  const [mx0, my] = P(-0.6, (RULES.ROWS / 2 - 0.5) * HR), [mx1] = P(7.1, 0);
+  const [mx0, my] = P(-0.55, (RULES.ROWS / 2 - 0.5) * HR), [mx1] = P(7.05, 0);
   const lg = g.createLinearGradient(mx0, 0, mx1, 0); lg.addColorStop(0, 'rgba(245,196,81,0)'); lg.addColorStop(0.5, 'rgba(245,196,81,.55)'); lg.addColorStop(1, 'rgba(245,196,81,0)');
   g.save(); g.shadowColor = 'rgba(245,196,81,.35)'; g.shadowBlur = 10; g.strokeStyle = lg; g.lineWidth = 4; g.beginPath(); g.moveTo(mx0, my); g.lineTo(mx1, my); g.stroke(); g.restore();
   const tex = new THREE.CanvasTexture(c); tex.flipY = false; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
@@ -180,19 +191,48 @@ function sweepPool() {
 const imgCache = new Map();
 function img(src) { if (!src) return null; let i = imgCache.get(src); if (!i) { i = new Image(); i.src = src; imgCache.set(src, i); } return i; }
 const texCache = new Map();
-function unitTexture(name, team) {
-  const key = name + '|' + team; if (texCache.has(key)) return texCache.get(key);
+function unitTexture(name, cost) {
+  const key = name + '|' + cost; if (texCache.has(key)) return texCache.get(key);
   const S = 256, c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d');
   const tex = new THREE.CanvasTexture(c);
+  const cx = S / 2, cy = S / 2, R = 118;
+  const rings = {
+    1: ['#f3f6fb', '#a7b4c7', '#3a4556'],
+    2: ['#c5f8d8', '#4ade80', '#145230'],
+    3: ['#c3e1ff', '#4d9cff', '#14346b'],
+    4: ['#ead4ff', '#b779ff', '#472575'],
+    5: ['#ffeda9', '#f5c451', '#795312'],
+  };
+  const pal = rings[cost] || rings[1];
   const paint = im => {
     g.clearRect(0, 0, S, S);
-    g.save(); g.beginPath(); g.arc(S / 2, S / 2, S / 2 - 14, 0, Math.PI * 2); g.clip();
-    if (im && im.complete && im.naturalWidth) g.drawImage(im, 14, 14, S - 28, S - 28);
-    else { g.fillStyle = '#2a3242'; g.fillRect(0, 0, S, S); g.fillStyle = '#fff'; g.font = '700 84px Segoe UI, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.fillText(name.replace(/[^A-Za-z]/g, '').slice(0, 2), S / 2, S / 2 + 4); }
+    // outer dark rim
+    g.beginPath(); g.arc(cx, cy, R + 3, 0, Math.PI * 2); g.fillStyle = 'rgba(4,7,12,.92)'; g.fill();
+    // metallic cost-colored ring
+    const rim = g.createLinearGradient(0, 0, S, S);
+    rim.addColorStop(0, pal[0]); rim.addColorStop(0.38, pal[1]); rim.addColorStop(0.72, pal[2]); rim.addColorStop(1, pal[0]);
+    g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.fillStyle = rim; g.fill();
+    g.strokeStyle = 'rgba(5,8,13,.75)'; g.lineWidth = 3; g.beginPath(); g.arc(cx, cy, R - 1, 0, Math.PI * 2); g.stroke();
+    // dark inner bezel
+    g.beginPath(); g.arc(cx, cy, R - 13, 0, Math.PI * 2); g.fillStyle = '#070b12'; g.fill();
+    // portrait
+    const R3 = R - 19;
+    g.save(); g.beginPath(); g.arc(cx, cy, R3, 0, Math.PI * 2); g.clip();
+    if (im && im.complete && im.naturalWidth) {
+      const iw = im.naturalWidth, ih = im.naturalHeight, side = R3 * 2;
+      const scale = Math.max(side / iw, side / ih), dw = iw * scale, dh = ih * scale;
+      g.drawImage(im, cx - dw / 2, cy - dh / 2, dw, dh);
+    } else {
+      g.fillStyle = '#243149'; g.fillRect(0, 0, S, S);
+      g.fillStyle = '#eef4ff'; g.font = '800 78px Segoe UI, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(name.replace(/[^A-Za-z]/g, '').slice(0, 2), cx, cy + 4);
+    }
+    const gloss = g.createLinearGradient(0, 0, 0, S);
+    gloss.addColorStop(0, 'rgba(255,255,255,.18)'); gloss.addColorStop(0.26, 'rgba(255,255,255,0)');
+    gloss.addColorStop(0.74, 'rgba(0,0,0,0)'); gloss.addColorStop(1, 'rgba(0,0,0,.28)');
+    g.fillStyle = gloss; g.fillRect(0, 0, S, S);
     g.restore();
-    g.lineWidth = 14; g.strokeStyle = TEAM_COL[team]; g.beginPath(); g.arc(S / 2, S / 2, S / 2 - 9, 0, Math.PI * 2); g.stroke();
-    g.lineWidth = 3; g.strokeStyle = 'rgba(0,0,0,.6)'; g.beginPath(); g.arc(S / 2, S / 2, S / 2 - 17, 0, Math.PI * 2); g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, R3, 0, Math.PI * 2); g.stroke();
     tex.needsUpdate = true;
   };
   const im = img(iconOf(name));
@@ -229,22 +269,15 @@ function drawUnits3D(t) {
     if (dead && since > 0.6) continue;
     const g = obj('u' + uid, () => {
       const grp = new THREE.Group();
-      const teamDark = m.team === 0 ? 0x17345f : 0x5c242b;
-      const teamLight = m.team === 0 ? 0x4d9cff : 0xff6b6b;
-      const base = flat(G.hexTile, new THREE.MeshBasicMaterial({ color: teamDark, transparent: true, opacity: 0.55, depthWrite: false }));
-      base.position.y = 0.004; grp.add(base);
-      const shadow = flat(G.disc, new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.5, depthWrite: false }));
-      shadow.scale.setScalar(0.41); shadow.position.y = 0.006; grp.add(shadow);
-      const pedestal = new THREE.Mesh(G.pedestal, new THREE.MeshBasicMaterial({ color: teamDark, transparent: true, opacity: 0.98 }));
-      pedestal.position.y = 0.055; grp.add(pedestal);
-      const top = flat(G.hexTile, matBasic(teamLight, 0.55, false));
-      top.scale.setScalar(0.72); top.position.y = 0.116; grp.add(top);
-      const ring = flat(G.ring, matBasic(TEAM_COL[m.team], 0.9, false)); ring.scale.setScalar(0.48); ring.position.y = 0.012; grp.add(ring);
-      const sel = flat(G.thinRing, matBasic(0xf0c24b, 0, false)); sel.scale.setScalar(0.54); sel.position.y = 0.015; grp.add(sel);
-      const cast = flat(G.ring, matBasic(0xffc94a, 0)); cast.scale.setScalar(0.58); cast.position.y = 0.018; grp.add(cast);
-      const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: unitTexture(m.name, m.team), transparent: true, depthWrite: false }));
-      spr.scale.setScalar(m.summon ? 0.48 : 0.62); spr.position.y = m.summon ? 0.42 : 0.57; spr.renderOrder = 2; grp.add(spr);
-      grp.userData.parts = { shadow, ring, sel, cast, spr, top };
+      const cost = m.cost || (SET_DATA.champions[m.name] && SET_DATA.champions[m.name].cost) || 1;
+      const shadow = flat(G.disc, new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.42, depthWrite: false }));
+      shadow.scale.setScalar(0.36); shadow.position.y = 0.006; grp.add(shadow);
+      const ring = flat(G.ring, matBasic(TEAM_COL[m.team], 0.8, false)); ring.scale.setScalar(0.42); ring.position.y = 0.01; grp.add(ring);
+      const sel = flat(G.thinRing, matBasic(0xf0c24b, 0, false)); sel.scale.setScalar(0.47); sel.position.y = 0.012; grp.add(sel);
+      const cast = flat(G.ring, matBasic(0xffc94a, 0)); cast.scale.setScalar(0.51); cast.position.y = 0.014; grp.add(cast);
+      const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: unitTexture(m.name, cost), transparent: true, depthWrite: false }));
+      spr.scale.setScalar(m.summon ? 0.64 : 0.9); spr.position.y = m.summon ? 0.34 : 0.46; spr.renderOrder = 2; grp.add(spr);
+      grp.userData.parts = { shadow, ring, sel, cast, spr };
       return grp;
     });
     const P = g.userData.parts;
@@ -253,14 +286,13 @@ function drawUnits3D(t) {
     const untarget = a[F.FLAGS] & REC_FLAGS.untargetable;
     P.spr.material.opacity = fade * (untarget ? 0.38 : 1);
     P.spr.material.color.set(dead ? 0x777777 : 0xffffff);
-    P.ring.material.opacity = 0.9 * fade; P.shadow.material.opacity = 0.45 * fade;
+    P.ring.material.opacity = 0.42 * fade; P.shadow.material.opacity = 0.42 * fade;
     P.sel.material.opacity = +uid === selected ? 0.95 : +uid === hoverUid ? 0.4 : 0;
     const casting = a[F.STATE] === STATE_IDX.CASTING && !dead;
     P.cast.material.opacity = casting ? 0.35 + 0.25 * Math.sin(t * 18) : 0;
-    P.cast.scale.setScalar(casting ? 0.58 + 0.04 * Math.sin(t * 9) : 0.58);
-    P.top.material.opacity = (casting ? 0.72 : 0.55) * fade;
+    P.cast.scale.setScalar(casting ? 0.51 + 0.04 * Math.sin(t * 9) : 0.51);
     // nảy nhẹ khi bị khống chế
-    P.spr.position.y = (m.summon ? 0.42 : 0.57) + ((a[F.FLAGS] & REC_FLAGS.stun) && !dead ? 0.04 * Math.abs(Math.sin(t * 10)) : 0);
+    P.spr.position.y = (m.summon ? 0.34 : 0.46) + ((a[F.FLAGS] & REC_FLAGS.stun) && !dead ? 0.04 * Math.abs(Math.sin(t * 10)) : 0);
     // vệt lướt: từ đầu cú lướt tới vị trí hiện tại
     if (!dead && a[F.STATE] === STATE_IDX.DASH && L.fx) {
       let j = i; while (j > 0 && (uAt(uid, j - 1) || [])[F.STATE] === STATE_IDX.DASH) j--;
@@ -532,7 +564,7 @@ function drawHud(t) {
   for (const uid in rec.units) { const p = uLerp(uid, t); if (!p || isDeadArr(p.a)) continue; list.push({ uid: +uid, p }); }
   list.sort((a, b) => a.p.y - b.p.y);
   for (const { uid, p } of list) {
-    const m = rec.units[uid], a = p.a, head = project(p.x, p.y, m.summon ? 0.82 : 1.02), foot = project(p.x, p.y, 0), ctr = project(p.x, p.y, m.summon ? 0.45 : 0.6);
+    const m = rec.units[uid], a = p.a, head = project(p.x, p.y, m.summon ? 0.69 : 0.92), foot = project(p.x, p.y, 0), ctr = project(p.x, p.y, m.summon ? 0.34 : 0.46);
     const s = ppu(p.x, p.y, 0.6);
     hudUnits.push({ uid, x: ctr.x, y: ctr.y, r: s * 0.36 });
     if (!L.bars) continue;
@@ -568,13 +600,14 @@ function drawHud(t) {
     }
     // trang bị dưới chân
     if (L.items && m.items.length) {
-      const z = clamp(s * 0.2, 10, 22), y0 = foot.y + s * 0.12;
-      m.items.forEach((n, j) => { const im = img(ICONS.items[n]), xx = foot.x - (m.items.length * (z + 2)) / 2 + j * (z + 2);
+      const z = clamp(s * 0.28, 14, 25), y0 = foot.y + s * 0.06;
+      m.items.forEach((n, j) => { const im = img(ICONS.items[n]), xx = foot.x - (m.items.length * (z + 3)) / 2 + j * (z + 3);
+        rr(xx - 1, y0 - 1, z + 2, z + 2, 4); hctx.fillStyle = 'rgba(7,11,18,.9)'; hctx.fill();
         if (im && im.complete && im.naturalWidth) hctx.drawImage(im, xx, y0, z, z); else { hctx.fillStyle = '#3a4456'; hctx.fillRect(xx, y0, z, z); }
         const ic = ITEM_EDGE[(SET_ITEMS[n] || {}).category];      // Ánh sáng = vàng sáng, Tạo tác = tím
-        if (ic) { hctx.save(); hctx.strokeStyle = ic; hctx.lineWidth = 4; hctx.shadowColor = ic; hctx.shadowBlur = 5;
-          hctx.strokeRect(xx + 2, y0 + 2, z - 4, z - 4); hctx.restore(); }
-        else { hctx.strokeStyle = 'rgba(0,0,0,.7)'; hctx.lineWidth = 1; hctx.strokeRect(xx, y0, z, z); } });
+        if (ic) { hctx.save(); hctx.strokeStyle = ic; hctx.lineWidth = 2; hctx.shadowColor = ic; hctx.shadowBlur = 5;
+          hctx.strokeRect(xx + 1, y0 + 1, z - 2, z - 2); hctx.restore(); }
+        else { hctx.strokeStyle = 'rgba(214,176,96,.55)'; hctx.lineWidth = 1; hctx.strokeRect(xx, y0, z, z); } });
     }
   }
   drawFloatTexts(t);
