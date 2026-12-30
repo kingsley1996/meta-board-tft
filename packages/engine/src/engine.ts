@@ -22,7 +22,7 @@ import { forcedTarget, isAlive, isTargetable, selectTarget, unitsInRadius, effec
 import { BEAT_MASTER_HEAL_INTERVAL, BEAT_MASTER_HEAL_TICKS, beatMasterHealPerTick } from "./traits/beat-master.ts";
 import { discoHeals } from "./traits/disco.ts";
 import { resolveTrickshotProc } from "./traits/trickshot.ts";
-import { onTraitCast, onTraitDamage, traitCombatStartEffects, traitDamageReduction, traitHasPrecision, traitIncomingDamagePenalty, traitOutgoingDamageAmp, updateTraitMechanics } from "./traits/registry.ts";
+import { onTraitCast, onTraitDamage, onTraitDamageTaken, traitCombatStartEffects, traitDamageReduction, traitHasPrecision, traitIncomingDamagePenalty, traitOutgoingDamageAmp, updateTraitMechanics } from "./traits/registry.ts";
 import { resolveEncoreProc } from "./traits/encore.ts";
 import { omnivampHeal as omnivampHealAmount } from "./traits/slayer.ts";
 import type {
@@ -662,6 +662,7 @@ export class CombatEngine {
     if (!this.options.traits) return;
     updateTraitMechanics(this.dataset, this.units, this.time, this.traitState, {
       addMana: (unit, amount) => addMana(unit, amount, this.rules.mana, this.dataset),
+      heal: (source, target, amount, tag) => this.heal(source, target, amount, tag),
     });
   }
 
@@ -2775,10 +2776,13 @@ const omnivamp = omnivampHealAmount(source, healthDamage);
       this.applyStatus(target, lethalPassive.statusName, target.id, null, 1, "refresh");
     }
     if (!killed && healthDamage > 0 && this.options.traits) {
-      onTraitDamage(this.dataset, this.units, source, target, healthDamage, tag, this.time, this.traitState, {
-        damage: (damageSource, damageTarget, amount, damageType, tag) =>
+      const callbacks = {
+        damage: (damageSource: UnitRuntime, damageTarget: UnitRuntime, amount: number, damageType: "physical" | "magic" | "true", tag?: string) =>
           this.damage(damageSource, damageTarget, amount, damageType, false, "passive", 0, new Set(), tag),
-      });
+        heal: (healSource: UnitRuntime, healTarget: UnitRuntime, amount: number, tag?: string) => this.heal(healSource, healTarget, amount, tag),
+      };
+      onTraitDamage(this.dataset, this.units, source, target, healthDamage, tag, this.time, this.traitState, callbacks);
+      onTraitDamageTaken(this.dataset, this.units, target, source, healthDamage, tag, this.time, this.traitState, callbacks);
     }
     if (!killed && healthDamage > 0) this.triggerLowHealthItems(target, previousHp);
     if (!killed && healthDamage > 0) this.scheduleMovementPhases(target, "damageTaken", source.id);

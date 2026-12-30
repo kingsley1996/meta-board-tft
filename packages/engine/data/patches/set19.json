@@ -459,6 +459,60 @@
     },
     "Hyperpop": {
       "status": "implemented"
+    },
+    "Collab": {
+      "status": "implemented",
+      "levels": {},
+      "mechanics": {
+        "kind": "collab",
+        "instances": [
+          8,
+          8
+        ],
+        "adapByTier": [
+          0.12,
+          0.25
+        ]
+      }
+    },
+    "Beach Pop": {
+      "status": "partial",
+      "mechanics": {
+        "kind": "beachPop",
+        "interval": 3,
+        "healPercent": 0.02,
+        "mana": 5
+      },
+      "levels": {
+        "3": {
+          "memberModifiers": {
+            "percent": {
+              "attackSpeed": 0.25
+            }
+          }
+        },
+        "5": {
+          "memberModifiers": {
+            "percent": {
+              "attackSpeed": 0.45
+            }
+          }
+        },
+        "7": {
+          "memberModifiers": {
+            "percent": {
+              "attackSpeed": 0.45
+            }
+          }
+        }
+      }
+    },
+    "Rock": {
+      "status": "partial",
+      "mechanics": {
+        "kind": "rock",
+        "healPercent": 0.1
+      }
     }
   },
   "items": {

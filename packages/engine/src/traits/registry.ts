@@ -1,7 +1,9 @@
 import { activeTraitTier } from "../systems/traits.ts";
 import { isAlive } from "../systems/targeting.ts";
 import type { EngineDataset, StatModifier, Team, TraitMechanics, UnitRuntime } from "../types.ts";
+import { beachPopHook } from "./beach-pop.ts";
 import { bodyguardHook } from "./bodyguard.ts";
+import { collabHook } from "./collab.ts";
 import { choreographerHook } from "./choreographer.ts";
 import { classicalHook } from "./classical.ts";
 import { countryHook } from "./country.ts";
@@ -16,6 +18,7 @@ import { kdaHook } from "./kda.ts";
 import { managerHook } from "./manager.ts";
 import { pentakillHook } from "./pentakill.ts";
 import { renegadeHook } from "./renegade.ts";
+import { rockHook } from "./rock.ts";
 import { slayerHook } from "./slayer.ts";
 import { trueDamageHook } from "./true-damage.ts";
 import { swiftstrikerHook } from "./swiftstriker.ts";
@@ -32,6 +35,7 @@ export interface TraitHookContext {
   activeTier(traitId: string): number;
   damage?(source: UnitRuntime, target: UnitRuntime, amount: number, damageType: "physical" | "magic" | "true", tag?: string): void;
   addMana?(unit: UnitRuntime, amount: number): void;
+  heal?(source: UnitRuntime, target: UnitRuntime, amount: number, tag?: string): void;
 }
 
 export interface TraitCombatStartEffect {
@@ -58,6 +62,7 @@ export interface TraitHook {
   precision?(unit: UnitRuntime, mechanics: TraitMechanics, tier: number, ctx: TraitHookContext): boolean;
   onTeamUpdate?(mechanics: TraitMechanics, tier: number, ctx: TraitHookContext): void;
   postDamage?(source: UnitRuntime, target: UnitRuntime, healthDamage: number, tag: string, ctx: TraitHookContext): void;
+  postDamageTaken?(target: UnitRuntime, source: UnitRuntime, healthDamage: number, tag: string, ctx: TraitHookContext): void;
 }
 
 const TRAIT_HOOKS: Record<string, TraitHook> = {
@@ -73,6 +78,9 @@ const TRAIT_HOOKS: Record<string, TraitHook> = {
   pentakill: pentakillHook,
   trueDamage: trueDamageHook,
   manager: managerHook,
+  collab: collabHook,
+  beachPop: beachPopHook,
+  rock: rockHook,
   country: countryHook,
   renegade: renegadeHook,
   gufeng: guFengHook,
@@ -100,6 +108,7 @@ function contextFor(
   mechanics?: TraitMechanics,
   damage?: TraitHookContext["damage"],
   addMana?: TraitHookContext["addMana"],
+  heal?: TraitHookContext["heal"],
 ): TraitHookContext {
   return {
     dataset,
@@ -112,6 +121,7 @@ function contextFor(
     ...(mechanics ? { mechanics } : {}),
     ...(damage ? { damage } : {}),
     ...(addMana ? { addMana } : {}),
+    ...(heal ? { heal } : {}),
     activeTier: (traitId) => activeTraitTier(dataset, units, team, traitId),
   };
 }
@@ -205,7 +215,7 @@ export function updateTraitMechanics(
   units: readonly UnitRuntime[],
   time: number,
   state: Map<string, number>,
-  callbacks: { addMana?: TraitHookContext["addMana"]; damage?: TraitHookContext["damage"] } = {},
+  callbacks: { addMana?: TraitHookContext["addMana"]; damage?: TraitHookContext["damage"]; heal?: TraitHookContext["heal"] } = {},
 ): void {
   for (const unit of units) {
     if (!isAlive(unit)) continue;
@@ -214,7 +224,7 @@ export function updateTraitMechanics(
       if (!entry?.hook.onUpdate) continue;
       const tier = activeTraitTier(dataset, units, unit.team, traitId);
       if (tier < 0) continue;
-      entry.hook.onUpdate(unit, entry.mechanics, tier, contextFor(dataset, units, unit.team, tier, time, state, 1, undefined, callbacks.damage, callbacks.addMana));
+      entry.hook.onUpdate(unit, entry.mechanics, tier, contextFor(dataset, units, unit.team, tier, time, state, 1, undefined, callbacks.damage, callbacks.addMana, callbacks.heal));
     }
   }
   for (const team of [0, 1] as const) {
@@ -254,14 +264,34 @@ export function onTraitDamage(
   tag: string,
   time: number,
   state: Map<string, number>,
-  callbacks: { damage: NonNullable<TraitHookContext["damage"]> },
+  callbacks: { damage: NonNullable<TraitHookContext["damage"]>; heal?: TraitHookContext["heal"] },
 ): void {
   for (const traitId of teamTraitIds(units, source.team)) {
     const entry = mechanicsFor(dataset, traitId);
     if (!entry?.hook.postDamage) continue;
     const tier = activeTraitTier(dataset, units, source.team, traitId);
     if (tier < 0) continue;
-    entry.hook.postDamage(source, target, healthDamage, tag, contextFor(dataset, units, source.team, tier, time, state, 1, entry.mechanics, callbacks.damage));
+    entry.hook.postDamage(source, target, healthDamage, tag, contextFor(dataset, units, source.team, tier, time, state, 1, entry.mechanics, callbacks.damage, undefined, callbacks.heal));
+  }
+}
+
+export function onTraitDamageTaken(
+  dataset: EngineDataset,
+  units: readonly UnitRuntime[],
+  target: UnitRuntime,
+  source: UnitRuntime,
+  healthDamage: number,
+  tag: string,
+  time: number,
+  state: Map<string, number>,
+  callbacks: { damage: NonNullable<TraitHookContext["damage"]>; heal?: TraitHookContext["heal"] },
+): void {
+  for (const traitId of teamTraitIds(units, target.team)) {
+    const entry = mechanicsFor(dataset, traitId);
+    if (!entry?.hook.postDamageTaken) continue;
+    const tier = activeTraitTier(dataset, units, target.team, traitId);
+    if (tier < 0) continue;
+    entry.hook.postDamageTaken(target, source, healthDamage, tag, contextFor(dataset, units, target.team, tier, time, state, 1, entry.mechanics, callbacks.damage, undefined, callbacks.heal));
   }
 }
 

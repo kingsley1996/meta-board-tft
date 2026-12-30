@@ -715,3 +715,55 @@ test("Manager boosts the spotlight ally and grants Mana every 5 seconds at tier 
   assert.equal(record.frames[0]!.u["2"]![10], 90);
   assert.ok((record.frames.find((frame) => frame.t >= 5.1)!.u["1"]![4] ?? 0) >= 8);
 });
+
+
+test("Collab inspiration, Beach Pop regen and Rock heal hooks fire with shared context", async () => {
+  const { collabHook } = await import("../src/traits/collab.ts");
+  const { beachPopHook } = await import("../src/traits/beach-pop.ts");
+  const { rockHook } = await import("../src/traits/rock.ts");
+
+  const collabUnit = {
+    id: "c1",
+    team: 0,
+    traits: ["Collab"],
+    championState: {},
+    stats: { damage: 100, abilityPower: 100 },
+  };
+  const collabCtx = {
+    team: 0,
+    tier: 0,
+    mechanics: { kind: "collab", instances: [8, 8], adapByTier: [0.12, 0.25] },
+  };
+  for (let index = 0; index < 7; index += 1) {
+    collabHook.postDamage!(collabUnit as never, collabUnit as never, 50, "attack", collabCtx as never);
+  }
+  assert.equal(collabUnit.stats.damage, 100);
+  collabHook.postDamage!(collabUnit as never, collabUnit as never, 50, "attack", collabCtx as never);
+  assert.equal(collabUnit.stats.damage, 112);
+  assert.equal(collabUnit.stats.abilityPower, 112);
+
+  const beachUnit = { id: "b1", team: 0, traits: ["Beach Pop"], hp: 1000, stats: { hp: 1000 }, deadAt: null };
+  const ally = { id: "b2", team: 0, traits: [], hp: 800, stats: { hp: 1000 }, deadAt: null };
+  const heals: Array<{ id: string; amount: number }> = [];
+  const manas: Array<{ id: string; amount: number }> = [];
+  const state = new Map<string, number>();
+  beachPopHook.onUpdate!(beachUnit as never, { kind: "beachPop", interval: 3, healPercent: 0.02, mana: 5 }, 0, {
+    team: 0,
+    time: 3,
+    units: [beachUnit, ally],
+    state,
+    heal: (_source: unknown, target: { id: string }, amount: number) => heals.push({ id: target.id, amount }),
+    addMana: (target: { id: string }, amount: number) => manas.push({ id: target.id, amount }),
+  } as never);
+  assert.deepEqual(heals, [{ id: "b1", amount: 20 }, { id: "b2", amount: 20 }]);
+  assert.deepEqual(manas, [{ id: "b1", amount: 5 }]);
+
+  const rockUnit = { id: "r1", team: 0, traits: ["Rock"] };
+  const rockHeals: Array<{ target: string; amount: number }> = [];
+  rockHook.postDamage!(rockUnit as never, {} as never, 100, "spell", {
+    tier: 1,
+    mechanics: { kind: "rock", healPercent: 0.1 },
+    heal: (_source: unknown, target: { id: string }, amount: number) => rockHeals.push({ target: target.id, amount }),
+  } as never);
+  assert.deepEqual(rockHeals, [{ target: "r1", amount: 10 }]);
+});

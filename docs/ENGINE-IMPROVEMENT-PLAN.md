@@ -141,6 +141,14 @@ Mục tiêu: mọi trait/item/status/champion dùng các primitive chung, không
 - **Hyperpop** (`implemented`): phần combat (Health + Attack Speed theo tier 2-5) đã đủ, Hype/reward ngoài combat bỏ qua.
 - Trait coverage: **17 implemented / 15 partial / 18 unsupported**. Test engine **192 pass**.
 
+### Phase 2.7 — Collab, Rock, Beach Pop hooks (commit tiếp theo)
+
+- Thêm `postDamageTaken` trait hook + `heal` callback vào trait context/engine.
+- **Collab** (`implemented`): bỏ static modifier; champion trở nên Inspired sau 8 instance damage dealt/taken, cộng AD/AP 12%/25% một lần.
+- **Beach Pop** (`partial`): heal 2% max Health mỗi 3s cho team, Beach Pop champs nhận thêm Mana mỗi 3s; giữ static AS tier 3/5/7.
+- **Rock** (`partial`): tier 4+ heal 10% damage dealt cho Rock champions; thiếu Infernal Idol summon/blast.
+- Trait coverage: **18 implemented / 15 partial / 17 unsupported**. Test engine **234 pass**.
+
 ### Phase 2 — Trait coverage (ưu tiên theo ảnh hưởng combat)
 
 Thứ tự triển khai:

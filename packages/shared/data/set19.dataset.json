@@ -15397,27 +15397,21 @@
         3,
         5
       ],
-      "levels": {
-        "3": {
-          "memberModifiers": {
-            "percent": {
-              "damage": 0.12,
-              "abilityPower": 0.12
-            }
-          }
-        },
-        "5": {
-          "memberModifiers": {
-            "percent": {
-              "damage": 0.22,
-              "abilityPower": 0.22
-            }
-          }
-        }
-      },
+      "levels": {},
       "unique": false,
       "countMode": "units",
-      "status": "partial"
+      "mechanics": {
+        "kind": "collab",
+        "instances": [
+          8,
+          8
+        ],
+        "adapByTier": [
+          0.12,
+          0.25
+        ]
+      },
+      "status": "implemented"
     },
     "Rock": {
       "id": "Rock",
@@ -15432,7 +15426,11 @@
       "levels": {},
       "unique": false,
       "countMode": "units",
-      "status": "unsupported"
+      "mechanics": {
+        "kind": "rock",
+        "healPercent": 0.1
+      },
+      "status": "partial"
     },
     "EDM": {
       "id": "EDM",
@@ -15998,10 +15996,23 @@
               "attackSpeed": 0.45
             }
           }
+        },
+        "7": {
+          "memberModifiers": {
+            "percent": {
+              "attackSpeed": 0.45
+            }
+          }
         }
       },
       "unique": false,
       "countMode": "units",
+      "mechanics": {
+        "kind": "beachPop",
+        "interval": 3,
+        "healPercent": 0.02,
+        "mana": 5
+      },
       "status": "partial"
     },
     "Pentakill": {
