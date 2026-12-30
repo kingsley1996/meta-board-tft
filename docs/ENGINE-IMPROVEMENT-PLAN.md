@@ -215,6 +215,12 @@ Với mỗi trait: lấy số từ catalog/lookup, đưa vào overlay nếu look
 - **Locke** (`locke.ts`): đòn đánh cộng bonus magic damage `MagicDamageCalc2`; damage lên mục tiêu có `Locke Mark` tăng 15%/mark (`BonusPercentPerNail`).
 - Test engine **197 pass**.
 
+### Phase 3.7 — Miss Fortune, Vladimir behavior (commit tiếp theo)
+
+- **Miss Fortune**: pinball 12 hit, mỗi hit giảm 30% damage và sàn 20% (`DamageReductionPerHit`, `MinimumDamagePercent`), delay 0.05s giữa các hit.
+- **Vladimir**: passive cộng Omnivamp 30%/30%/100% lúc combat start; mỗi cast thứ 5 (3★: mọi cast) thả chandelier damage toàn địch có falloff 10%/hex từ target (`MagicDamageCalc2`).
+- Test engine **199 pass**.
+
 ### Phase 3 — Champion abilities (94/94)
 
 Quy trình từng tướng:

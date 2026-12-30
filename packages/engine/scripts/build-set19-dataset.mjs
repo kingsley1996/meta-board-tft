@@ -1667,16 +1667,9 @@ const observedAbilityOverrides = {
       ],
     };
   },
-  DA_MissFortune19(unit) {
-    return {
-      status: "partial",
-      effects: [
-        abilityDamage(unit, "PhysicalDamageCalc1", "physical", "current", {
-          repeat: curveValue(unit, "ProjectileHitNumBeforeExpire") ?? 12,
-          effectTag: "pinball",
-        }),
-      ],
-    };
+  DA_MissFortune19() {
+    // Pinball bounces with per-hit falloff are emitted by the Miss Fortune hook.
+    return { status: "partial", effects: [] };
   },
   DA_Mordekaiser19(unit) {
     return {

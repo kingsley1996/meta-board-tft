@@ -12167,20 +12167,7 @@
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 2.433333333333333,
         "status": "partial",
-        "effects": [
-          {
-            "kind": "damage",
-            "amount": [
-              165,
-              250,
-              2245
-            ],
-            "damageType": "physical",
-            "targets": "current",
-            "repeat": 12,
-            "effectTag": "pinball"
-          }
-        ],
+        "effects": [],
         "castStartEffects": [
           {
             "kind": "visual",

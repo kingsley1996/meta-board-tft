@@ -7,6 +7,7 @@ import { briarBehavior } from "./briar.ts";
 import { camilleBehavior } from "./camille.ts";
 import { karthusBehavior } from "./karthus.ts";
 import { lockeBehavior } from "./locke.ts";
+import { missFortuneBehavior } from "./miss-fortune.ts";
 import { threshBehavior } from "./thresh.ts";
 import { drMundoBehavior } from "./dr-mundo.ts";
 import { gragasBehavior } from "./gragas.ts";
@@ -40,6 +41,7 @@ import { yoneBehavior } from "./yone.ts";
 import { yunaraBehavior } from "./yunara.ts";
 import { vayneBehavior } from "./vayne.ts";
 import { viBehavior } from "./vi.ts";
+import { vladimirBehavior } from "./vladimir.ts";
 import type { ChampionBehavior } from "./types.ts";
 
 const championBehaviors: Readonly<Record<string, ChampionBehavior>> = {
@@ -50,6 +52,7 @@ const championBehaviors: Readonly<Record<string, ChampionBehavior>> = {
   DA_DrMundo19: drMundoBehavior,
   DA_Karthus19: karthusBehavior,
   DA_Locke19: lockeBehavior,
+  DA_MissFortune19: missFortuneBehavior,
   DA_Thresh19: threshBehavior,
   DA_Ashe19: asheBehavior,
   DA_Ekko19: ekkoBehavior,
@@ -85,6 +88,7 @@ const championBehaviors: Readonly<Record<string, ChampionBehavior>> = {
   DA_Yunara19: yunaraBehavior,
   DA_Vayne19: vayneBehavior,
   DA_Vi19: viBehavior,
+  DA_Vladimir19: vladimirBehavior,
 };
 
 export function championBehaviorFor(championId: string): ChampionBehavior | undefined {

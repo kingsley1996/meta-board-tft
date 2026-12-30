@@ -7,6 +7,7 @@ import { camilleBehavior } from "../src/champions/camille.ts";
 import { jannaBehavior } from "../src/champions/janna.ts";
 import { karthusBehavior } from "../src/champions/karthus.ts";
 import { lockeBehavior } from "../src/champions/locke.ts";
+import { missFortuneBehavior } from "../src/champions/miss-fortune.ts";
 import { mordekaiserBehavior } from "../src/champions/mordekaiser.ts";
 import { nunuBehavior } from "../src/champions/nunu.ts";
 import { pykeBehavior } from "../src/champions/pyke.ts";
@@ -16,6 +17,7 @@ import { yasuoBehavior } from "../src/champions/yasuo.ts";
 import { threshBehavior } from "../src/champions/thresh.ts";
 import { vayneBehavior } from "../src/champions/vayne.ts";
 import { viBehavior } from "../src/champions/vi.ts";
+import { vladimirBehavior } from "../src/champions/vladimir.ts";
 import { drMundoBehavior } from "../src/champions/dr-mundo.ts";
 import { gwenBehavior } from "../src/champions/gwen.ts";
 import { sennaBehavior } from "../src/champions/senna.ts";
@@ -315,4 +317,34 @@ test("Locke attacks add magic damage and deal extra damage to marked enemies", (
   const marked = { statuses: [{ effectType: "Locke Mark" }] } as unknown as UnitRuntime;
   assert.equal(lockeBehavior.damageAmp!(locke, unmarked), 0);
   assert.ok(Math.abs(lockeBehavior.damageAmp!(locke, marked) - 0.15) < 1e-9);
+});
+
+
+test("Miss Fortune pinball bounces 12 times with 30% falloff and a 20% floor", () => {
+  const mf = championUnit("DA_MissFortune19", 2);
+  const effects = missFortuneBehavior.abilityEffectsForCast!(mf);
+  assert.equal(effects.length, 12);
+  const amounts = effects.map((effect) => Number(effect.amount));
+  assert.equal(amounts[0], 250);
+  assert.ok(Math.abs(amounts[1]! - 175) < 1e-9);
+  assert.ok(Math.abs(amounts[10]! - 50) < 1e-9, "damage should hit the 20% floor");
+  assert.equal(amounts[11], 50);
+  assert.equal(effects[11]?.effectTag, "pinball");
+});
+
+test("Vladimir gains passive Omnivamp and drops a chandelier every 5th cast", () => {
+  const vlad = championUnit("DA_Vladimir19", 2);
+  vladimirBehavior.onCombatStart!(vlad);
+  assert.equal(vlad.stats.omnivamp, 0.3);
+  for (let cast = 1; cast <= 4; cast += 1) {
+    assert.deepEqual(vladimirBehavior.abilityEffectsForCast!(vlad), []);
+  }
+  const chandelier = vladimirBehavior.abilityEffectsForCast!(vlad);
+  assert.equal(chandelier.length, 1);
+  assert.equal(chandelier[0]?.effectTag, "chandelier");
+  assert.equal(chandelier[0]?.falloffPerHex, 0.1);
+
+  const threeStar = championUnit("DA_Vladimir19", 3);
+  const first = vladimirBehavior.abilityEffectsForCast!(threeStar);
+  assert.equal(first.length, 1);
 });
