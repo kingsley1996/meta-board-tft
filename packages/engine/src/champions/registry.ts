@@ -44,6 +44,7 @@ import { twistedFateBehavior } from "./twisted-fate.ts";
 import { zeriBehavior } from "./zeri.ts";
 import { gravesBehavior } from "./graves.ts";
 import { gwenBehavior } from "./gwen.ts";
+import { renataBehavior } from "./renata.ts";
 import { rellBehavior } from "./rell.ts";
 import { taliyahBehavior } from "./taliyah.ts";
 import { kaisaBehavior } from "./kaisa.ts";
@@ -98,6 +99,7 @@ const championBehaviors: Readonly<Record<string, ChampionBehavior>> = {
   DA_Yasuo19: yasuoBehavior,
   DA_Xayah19: xayahBehavior,
   DA_Zoe19: zoeBehavior,
+  DA_RenataGlasc19: renataBehavior,
   DA_Rell19: rellBehavior,
   DA_Taliyah19: taliyahBehavior,
   DA_Kaisa19: kaisaBehavior,

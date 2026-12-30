@@ -290,6 +290,11 @@ Với mỗi trait: lấy số từ catalog/lookup, đưa vào overlay nếu look
 - Thêm regression test Lillia heal/Weaken và Taric 2 shield castStart.
 - Test engine **219 pass**.
 
+### Phase 3.19 — Renata Glasc Captivate behavior (commit tiếp theo)
+
+- **Renata Glasc**: bỏ Captivate tĩnh; hook Captivate target + 2 enemy gần target ưu tiên chưa nhiễm Toxin (`NumSecondaryTargets`), duration `CaptivateDurationLong` 6s nếu star thấp hơn Renata, ngược lại 3s.
+- Test engine **220 pass**.
+
 ### Phase 3 — Champion abilities (94/94)
 
 Quy trình từng tướng:

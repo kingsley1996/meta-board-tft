@@ -3986,13 +3986,6 @@
             "count": 2,
             "effectTag": "Toxin",
             "statusName": "Toxin"
-          },
-          {
-            "kind": "status",
-            "statusName": "Captivate",
-            "displayName": "Captivate",
-            "duration": 3,
-            "targets": "current"
           }
         ],
         "castStartEffects": [

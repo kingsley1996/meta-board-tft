@@ -28,6 +28,7 @@ import { pykeBehavior } from "../src/champions/pyke.ts";
 import { samiraBehavior } from "../src/champions/samira.ts";
 import { settBehavior } from "../src/champions/sett.ts";
 import { sonaBehavior } from "../src/champions/sona.ts";
+import { renataBehavior } from "../src/champions/renata.ts";
 import { rellBehavior } from "../src/champions/rell.ts";
 import { shyvanaBehavior } from "../src/champions/shyvana.ts";
 import { smeechBehavior } from "../src/champions/smeech.ts";
@@ -671,4 +672,24 @@ test("Lillia and Taric data effects carry expected combat values", () => {
   const taricShields = dataset.champions.DA_Taric19!.ability.castStartEffects?.filter((effect) => effect.kind === "shield") ?? [];
   assert.equal(taricShields.length, 2);
   assert.deepEqual(taricShields[0]?.amount, [275, 350, 500]);
+});
+
+
+test("Renata Captivates the target and two nearby enemies with star-based duration", () => {
+  const renata = championUnit("DA_RenataGlasc19", 3);
+  const target = { id: "t", team: 1, star: 2, position: { col: 3, row: 3 }, deadAt: null, hp: 100, statuses: [] } as never;
+  const poisoned = { id: "p", team: 1, star: 3, position: { col: 3, row: 4 }, deadAt: null, hp: 100, statuses: [{ effectType: "Toxin" }] } as never;
+  const clean = { id: "c", team: 1, star: 2, position: { col: 4, row: 3 }, deadAt: null, hp: 100, statuses: [] } as never;
+  const far = { id: "f", team: 1, star: 1, position: { col: 0, row: 0 }, deadAt: null, hp: 100, statuses: [] } as never;
+  (renata as unknown as { engineRef: { units: unknown[] } }).engineRef = { units: [renata, target, poisoned, clean, far] };
+  const applied: Array<{ id: string; duration: number }> = [];
+  renataBehavior.onCastStart!(renata, target as never, (statusTarget, _type, _src, duration) => {
+    applied.push({ id: statusTarget.id, duration: duration ?? 0 });
+  });
+  assert.deepEqual(applied, [
+    { id: "t", duration: 6 },
+    { id: "c", duration: 6 },
+    { id: "f", duration: 6 },
+  ]);
+  assert.equal(dataset.champions.DA_RenataGlasc19!.ability.effects.some((effect) => effect.statusName === "Captivate"), false);
 });

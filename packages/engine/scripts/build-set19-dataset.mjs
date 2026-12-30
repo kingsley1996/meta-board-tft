@@ -949,7 +949,7 @@ const observedAbilityOverrides = {
           effectTag: "Toxin",
           statusName: "Toxin",
         },
-        abilityStatus("Captivate", curveValue(unit, "CaptivateDurationShort") ?? 3, "current"),
+        // Captivate durations and secondary targets are emitted by the Renata hook.
       ],
     };
   },
