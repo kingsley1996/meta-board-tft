@@ -193,14 +193,16 @@ export function initializeUnits(
       applyModifier(stats, item?.stats, percent);
       if (item?.id === "DA_AdaptiveHelm") {
         if (/Tank|Fighter/i.test(champion.role)) {
-          stats.armor += 30;
-          stats.magicResist += 30;
+          stats.armor += 80;
+          stats.magicResist += 80;
         } else {
           percent.damage = (percent.damage ?? 0) + 0.1;
           percent.abilityPower = (percent.abilityPower ?? 0) + 0.1;
         }
       }
     }
+    const precisionItems = items.filter((itemId) => dataset.items[itemId]?.triggers?.some((trigger) => trigger.type === "precision")).length;
+    if (precisionItems >= 2) stats.critMultiplier += 0.1;
     const traits = new Set(champion.traits);
     for (const itemId of items) for (const trait of dataset.items[itemId]?.traits ?? []) traits.add(trait);
     if (options.collab.includes(champion.id)) traits.add("Collab");
@@ -320,6 +322,20 @@ export function initializeUnits(
           const percent = percentages.get(partner.id) ?? {};
           percent.attackSpeed = (percent.attackSpeed ?? 0) + 0.15;
         }
+      }
+    }
+  }
+
+  for (const holder of units) {
+    for (const itemId of holder.items) {
+      const aura = dataset.items[itemId]?.aura;
+      if (!aura) continue;
+      for (const target of units) {
+        if (target.team !== holder.team) continue;
+        if (!aura.includeHolder && target.id === holder.id) continue;
+        if (aura.sameRow && target.position.row !== holder.position.row) continue;
+        if (distance(holder.position, target.position) > aura.radius) continue;
+        applyModifier(target.stats, aura.modifier, percentages.get(target.id) ?? {});
       }
     }
   }

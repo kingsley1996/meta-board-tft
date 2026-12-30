@@ -16468,7 +16468,18 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented",
+      "aura": {
+        "radius": 2,
+        "sameRow": true,
+        "includeHolder": true,
+        "modifier": {
+          "manaRegen": 1,
+          "percent": {
+            "abilityPower": 0.25
+          }
+        }
+      }
     },
     "DA_RanduinsOmen": {
       "id": "DA_RanduinsOmen",
@@ -16483,7 +16494,15 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented",
+      "aura": {
+        "radius": 1,
+        "includeHolder": false,
+        "modifier": {
+          "armor": 33,
+          "magicResist": 33
+        }
+      }
     },
     "DA_ZekesHerald": {
       "id": "DA_ZekesHerald",
@@ -16499,7 +16518,17 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented",
+      "aura": {
+        "radius": 2,
+        "sameRow": true,
+        "includeHolder": false,
+        "modifier": {
+          "percent": {
+            "attackSpeed": 0.33
+          }
+        }
+      }
     },
     "DA_ZZRotPortal": {
       "id": "DA_ZZRotPortal",
@@ -16563,7 +16592,9 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented",
+      "abilityPowerPercentPerInterval": 0.2,
+      "abilityPowerInterval": 5
     },
     "DA_ArchangelsStaffRadiant": {
       "id": "DA_ArchangelsStaffRadiant",
@@ -16580,7 +16611,9 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented",
+      "abilityPowerPercentPerInterval": 0.4,
+      "abilityPowerInterval": 5
     },
     "DA_Artifact_AegisOfDawn": {
       "id": "DA_Artifact_AegisOfDawn",
@@ -17146,7 +17179,7 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial",
+      "status": "implemented",
       "triggers": [
         {
           "type": "lowHealth",
@@ -17173,7 +17206,17 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented",
+      "triggers": [
+        {
+          "type": "lowHealth",
+          "hpRatio": 0.5,
+          "oncePerCombat": true,
+          "shieldPercentMaxHealth": 0.5,
+          "shieldDuration": 999,
+          "omnivamp": 0.3
+        }
+      ]
     },
     "DA_BlueBuff": {
       "id": "DA_BlueBuff",
@@ -17190,11 +17233,12 @@
         "percent": {
           "abilityPower": 0.17,
           "damage": 0.16
-        }
+        },
+        "initialMana": 10
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented"
     },
     "DA_BlueBuffRadiant": {
       "id": "DA_BlueBuffRadiant",
@@ -17208,11 +17252,12 @@
         "percent": {
           "damage": 0.4,
           "abilityPower": 0.4
-        }
+        },
+        "initialMana": 20
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented"
     },
     "DA_BrambleVest": {
       "id": "DA_BrambleVest",
@@ -17232,7 +17277,7 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial",
+      "status": "implemented",
       "triggers": [
         {
           "type": "thorns",
@@ -17240,7 +17285,8 @@
           "cooldown": 2,
           "radius": 1
         }
-      ]
+      ],
+      "attackDamageReduction": 0.05
     },
     "DA_BrambleVestRadiant": {
       "id": "DA_BrambleVestRadiant",
@@ -17250,11 +17296,23 @@
       "composition": [],
       "slots": 1,
       "stats": {
-        "armor": 100
+        "armor": 100,
+        "percent": {
+          "hp": 0.12
+        }
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented",
+      "attackDamageReduction": 0.1,
+      "triggers": [
+        {
+          "type": "thorns",
+          "damage": 200,
+          "cooldown": 2,
+          "radius": 1
+        }
+      ]
     },
     "DA_Component_BFSword": {
       "id": "DA_Component_BFSword",
@@ -17420,7 +17478,7 @@
       "shieldPercent": 0.2,
       "shieldDuration": 8,
       "healingShieldingMultiplier": 0.25,
-      "status": "partial",
+      "status": "implemented",
       "triggers": []
     },
     "DA_CrownguardRadiant": {
@@ -17439,7 +17497,10 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "shieldPercent": 0.3,
+      "shieldDuration": 8,
+      "healingShieldingMultiplier": 0.5,
+      "status": "implemented"
     },
     "DA_Deathblade": {
       "id": "DA_Deathblade",
@@ -17494,7 +17555,7 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial",
+      "status": "implemented",
       "triggers": [
         {
           "type": "periodicHeal",
@@ -17511,11 +17572,21 @@
       "composition": [],
       "slots": 1,
       "stats": {
-        "magicResist": 120
+        "magicResist": 120,
+        "percent": {
+          "hp": 0.28
+        }
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented",
+      "triggers": [
+        {
+          "type": "periodicHeal",
+          "interval": 2,
+          "percentMaxHealth": 0.05
+        }
+      ]
     },
     "DA_EdgeOfNight": {
       "id": "DA_EdgeOfNight",
@@ -17537,7 +17608,7 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial",
+      "status": "implemented",
       "triggers": [
         {
           "type": "lowHealth",
@@ -17566,7 +17637,17 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented",
+      "triggers": [
+        {
+          "type": "lowHealth",
+          "hpRatio": 0.4,
+          "oncePerCombat": true,
+          "untargetableDuration": 1.5,
+          "cleanse": true,
+          "healMissingPercent": 1
+        }
+      ]
     },
     "DA_Evenshroud": {
       "id": "DA_Evenshroud",
@@ -17620,7 +17701,7 @@
       "unique": false,
       "armorPerTargetingEnemy": 10,
       "magicResistPerTargetingEnemy": 10,
-      "status": "partial"
+      "status": "implemented"
     },
     "DA_GargoyleStoneplate_Radiant": {
       "id": "DA_GargoyleStoneplate_Radiant",
@@ -17636,7 +17717,9 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "armorPerTargetingEnemy": 20,
+      "magicResistPerTargetingEnemy": 20,
+      "status": "implemented"
     },
     "DA_GiantSlayer": {
       "id": "DA_GiantSlayer",
@@ -17657,7 +17740,7 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial",
+      "status": "implemented",
       "triggers": [
         {
           "type": "tankDamageAmp",
@@ -17681,7 +17764,13 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented",
+      "triggers": [
+        {
+          "type": "tankDamageAmp",
+          "amount": 0.3
+        }
+      ]
     },
     "DA_GuinsoosRageblade": {
       "id": "DA_GuinsoosRageblade",
@@ -17702,7 +17791,7 @@
       "traits": [],
       "unique": false,
       "attackSpeedPerSecondPercent": 0.07,
-      "status": "partial"
+      "status": "implemented"
     },
     "DA_GuinsoosRagebladeRadiant": {
       "id": "DA_GuinsoosRagebladeRadiant",
@@ -17719,7 +17808,8 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "attackSpeedPerSecondPercent": 0.16,
+      "status": "implemented"
     },
     "DA_HandOfJustice": {
       "id": "DA_HandOfJustice",
@@ -17731,10 +17821,21 @@
         "DA_Component_SparringGloves"
       ],
       "slots": 1,
-      "stats": {},
+      "stats": {
+        "omnivamp": 0.12,
+        "percent": {
+          "damage": 0.18,
+          "abilityPower": 0.18
+        }
+      },
       "traits": [],
       "unique": false,
-      "status": "not-simulated"
+      "status": "implemented",
+      "handOfJusticeBonus": {
+        "damage": 0.18,
+        "abilityPower": 0.18,
+        "omnivamp": 0.12
+      }
     },
     "DA_HandOfJusticeRadiant": {
       "id": "DA_HandOfJusticeRadiant",
@@ -17743,10 +17844,21 @@
       "category": "radiant",
       "composition": [],
       "slots": 1,
-      "stats": {},
+      "stats": {
+        "omnivamp": 0.25,
+        "percent": {
+          "damage": 0.35,
+          "abilityPower": 0.35
+        }
+      },
       "traits": [],
       "unique": false,
-      "status": "not-simulated"
+      "status": "implemented",
+      "handOfJusticeBonus": {
+        "damage": 0.35,
+        "abilityPower": 0.35,
+        "omnivamp": 0.25
+      }
     },
     "DA_HextechGunblade": {
       "id": "DA_HextechGunblade",
@@ -17766,7 +17878,8 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented",
+      "healLowestAllyPercentDamage": 0.2
     },
     "DA_HextechGunbladeRadiant": {
       "id": "DA_HextechGunbladeRadiant",
@@ -17782,7 +17895,8 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented",
+      "healLowestAllyPercentDamage": 0.4
     },
     "DA_InfinityEdge": {
       "id": "DA_InfinityEdge",
@@ -17802,7 +17916,7 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial",
+      "status": "implemented",
       "triggers": [
         {
           "type": "precision"
@@ -17824,7 +17938,12 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented",
+      "triggers": [
+        {
+          "type": "precision"
+        }
+      ]
     },
     "DA_IonicSpark": {
       "id": "DA_IonicSpark",
@@ -17881,7 +18000,7 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial",
+      "status": "implemented",
       "triggers": [
         {
           "type": "precision"
@@ -17902,7 +18021,12 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented",
+      "triggers": [
+        {
+          "type": "precision"
+        }
+      ]
     },
     "DA_KrakensFury": {
       "id": "DA_KrakensFury",
@@ -17981,7 +18105,9 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "sunderPercent": 0.3,
+      "sunderDuration": 999,
+      "status": "implemented"
     },
     "DA_LuckyItemChest": {
       "id": "DA_LuckyItemChest",
@@ -18037,11 +18163,12 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial",
+      "status": "implemented",
       "triggers": [
         {
           "type": "burnOnDamage",
-          "duration": 10
+          "duration": 10,
+          "percentMaxHealth": 0.01
         }
       ]
     },
@@ -18060,7 +18187,14 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented",
+      "triggers": [
+        {
+          "type": "burnOnDamage",
+          "duration": 10,
+          "percentMaxHealth": 0.02
+        }
+      ]
     },
     "DA_NashorsTooth": {
       "id": "DA_NashorsTooth",
@@ -18082,7 +18216,9 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "manaPerAttack": 2,
+      "status": "implemented",
+      "manaPerAttackCritBonus": 2
     },
     "DA_NashorsToothRadiant": {
       "id": "DA_NashorsToothRadiant",
@@ -18096,7 +18232,9 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "manaPerAttack": 4,
+      "status": "implemented",
+      "manaPerAttackCritBonus": 4
     },
     "DA_ProtectorsVow": {
       "id": "DA_ProtectorsVow",
@@ -18116,7 +18254,7 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial",
+      "status": "implemented",
       "triggers": [
         {
           "type": "lowHealth",
@@ -18138,11 +18276,22 @@
       "stats": {
         "manaRegen": 2,
         "armor": 50,
-        "magicResist": 50
+        "magicResist": 50,
+        "initialMana": 40
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented",
+      "triggers": [
+        {
+          "type": "lowHealth",
+          "hpRatio": 0.4,
+          "oncePerCombat": true,
+          "mana": 30,
+          "shieldPercentMaxHealth": 0.5,
+          "shieldDuration": 4
+        }
+      ]
     },
     "DA_Quicksilver": {
       "id": "DA_Quicksilver",
@@ -18233,11 +18382,12 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial",
+      "status": "implemented",
       "triggers": [
         {
           "type": "burnOnDamage",
-          "duration": 5
+          "duration": 5,
+          "percentMaxHealth": 0.01
         }
       ]
     },
@@ -18255,7 +18405,14 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented",
+      "triggers": [
+        {
+          "type": "burnOnDamage",
+          "duration": 5,
+          "percentMaxHealth": 0.02
+        }
+      ]
     },
     "DA_ScissorSalvager": {
       "id": "DA_ScissorSalvager",
@@ -18289,7 +18446,7 @@
       "traits": [],
       "unique": false,
       "manaPerAttack": 5,
-      "status": "partial"
+      "status": "implemented"
     },
     "DA_SpearOfShojinRadiant": {
       "id": "DA_SpearOfShojinRadiant",
@@ -18307,7 +18464,8 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "manaPerAttack": 10,
+      "status": "implemented"
     },
     "DA_SpiritVisage": {
       "id": "DA_SpiritVisage",
@@ -18324,7 +18482,14 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented",
+      "triggers": [
+        {
+          "type": "periodicHeal",
+          "interval": 1,
+          "missingHealthPercent": 0.02
+        }
+      ]
     },
     "DA_SpiritVisage_Radiant": {
       "id": "DA_SpiritVisage_Radiant",
@@ -18338,7 +18503,14 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented",
+      "triggers": [
+        {
+          "type": "periodicHeal",
+          "interval": 1,
+          "missingHealthPercent": 0.04
+        }
+      ]
     },
     "DA_SteadfastHeart": {
       "id": "DA_SteadfastHeart",
@@ -18355,7 +18527,12 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented",
+      "durabilityThreshold": {
+        "hpRatio": 0.5,
+        "low": 0.05,
+        "high": 0.15
+      }
     },
     "DA_SteadfastHeartRadiant": {
       "id": "DA_SteadfastHeartRadiant",
@@ -18369,7 +18546,12 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented",
+      "durabilityThreshold": {
+        "hpRatio": 0.5,
+        "low": 0.1,
+        "high": 0.3
+      }
     },
     "DA_SteraksGage": {
       "id": "DA_SteraksGage",
@@ -18387,7 +18569,7 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial",
+      "status": "implemented",
       "triggers": [
         {
           "type": "lowHealth",
@@ -18410,7 +18592,16 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented",
+      "triggers": [
+        {
+          "type": "lowHealth",
+          "hpRatio": 0.6,
+          "oncePerCombat": true,
+          "shieldPercentMaxHealth": 0.8,
+          "shieldDuration": 6
+        }
+      ]
     },
     "DA_StrikersFlail": {
       "id": "DA_StrikersFlail",
@@ -18430,7 +18621,7 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial",
+      "status": "implemented",
       "triggers": [
         {
           "type": "critAmpStack",
@@ -18455,7 +18646,15 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented",
+      "triggers": [
+        {
+          "type": "critAmpStack",
+          "amount": 0.1,
+          "maxStacks": 4,
+          "duration": 5
+        }
+      ]
     },
     "DA_SunfireCape_Radiant": {
       "id": "DA_SunfireCape_Radiant",
@@ -18465,11 +18664,23 @@
       "composition": [],
       "slots": 1,
       "stats": {
-        "armor": 40
+        "armor": 40,
+        "percent": {
+          "hp": 0.16
+        }
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented",
+      "triggers": [
+        {
+          "type": "periodicBurn",
+          "interval": 2,
+          "radius": 2,
+          "duration": 10,
+          "percentMaxHealth": 0.02
+        }
+      ]
     },
     "DA_SunfireCape": {
       "id": "DA_SunfireCape",
@@ -18487,13 +18698,14 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial",
+      "status": "implemented",
       "triggers": [
         {
           "type": "periodicBurn",
           "interval": 2,
           "radius": 2,
-          "duration": 10
+          "duration": 10,
+          "percentMaxHealth": 0.01
         }
       ]
     },
@@ -18630,7 +18842,7 @@
       "unique": false,
       "shredPercent": 0.3,
       "shredDuration": 5,
-      "status": "partial"
+      "status": "implemented"
     },
     "DA_VoidStaffRadiant": {
       "id": "DA_VoidStaffRadiant",
@@ -18648,7 +18860,9 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "shredPercent": 0.3,
+      "shredDuration": 999,
+      "status": "implemented"
     },
     "DA_WarmogsArmor": {
       "id": "DA_WarmogsArmor",
@@ -18668,7 +18882,7 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented"
     },
     "DA_WarmogsArmorRadiant": {
       "id": "DA_WarmogsArmorRadiant",
@@ -18685,7 +18899,7 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented"
     },
     "DA_Bard19_UniqueItem": {
       "id": "DA_Bard19_UniqueItem",

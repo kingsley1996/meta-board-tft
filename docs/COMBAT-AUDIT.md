@@ -197,7 +197,7 @@ Cột `Effect` là các effect data-driven hiện có trong dataset (không tín
 
 ## 8. Item & Augment coverage hiện tại
 
-- Items: {'partial': 124, 'not-simulated': 26, 'implemented': 9}. Implemented: B.F. Sword, Chain Vest, Giant's Belt, Needlessly Large Rod, Negatron Cloak, Recurve Bow, Sparring Gloves, Tear Of The Goddess, Last Whisper. Các item có hook động trong engine: các field `manaPerAttack` (Shojin), `attackSpeedPerSecondPercent` (Guinsoo), `armorPerMagicResistPerTargetingEnemy` (Gargoyle), `shieldPercent/healingShieldingMultiplier` (Crownguard), `shredPercent` (Void Staff), `sunderPercent` (Last Whisper), `Adaptive Helm` role branch. Còn lại là stats tĩnh hoặc chưa mô phỏng.
+- Items: **65 implemented / 70 partial / 24 not-simulated** (core 30/11/16 chủ yếu consumable/quest; radiant 27/8/2). Đã wire combat-start mana, low-health shields, burn/wound, precision + extra crit damage, periodic heal/burn, missing-health regen, Archangel AP intervals, Gunblade ally heal, Nashor mana, Steadfast durability, Hand of Justice dynamic stats, auras Chalice/Randuin/Zeke, Guinsoo per-item rate. Còn partial: Adaptive Helm mana amp, Titan's Resolve, Kraken's Fury, Quicksilver, Evenshroud, Ionic Spark, Thief's Gloves, artifact/emblem effects.
 - Augments: {'partial': 25, 'empty': 347}. Chỉ 25 augment có static modifiers, toàn bộ hiệu ứng đặc biệt/quest/điều kiện chưa có.
 
 ## 9. Đề xuất thứ tự làm tiếp

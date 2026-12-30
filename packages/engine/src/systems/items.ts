@@ -6,13 +6,66 @@ import { isAlive } from "./targeting.ts";
 export function updateDynamicItems(units: readonly UnitRuntime[], dataset: EngineDataset, time: number): void {
   for (const unit of units) {
     if (!isAlive(unit)) continue;
-    const guinsoo = unit.items.some((itemId) => (dataset.items[itemId]?.attackSpeedPerSecondPercent ?? 0) > 0);
-    if (guinsoo) {
+    const guinsooRate = unit.items.reduce(
+      (max, itemId) => Math.max(max, dataset.items[itemId]?.attackSpeedPerSecondPercent ?? 0),
+      0,
+    );
+    if (guinsooRate > 0) {
       const stacks = Math.floor(time + 1e-9);
       if (stacks > unit.guinsooStacks) {
-        const bonus = (stacks - unit.guinsooStacks) * unit.baseAttackSpeed * 0.07;
+        const bonus = (stacks - unit.guinsooStacks) * unit.baseAttackSpeed * guinsooRate;
         unit.stats.attackSpeed += bonus;
         unit.guinsooStacks = stacks;
+      }
+    }
+    const archangel = unit.items
+      .map((itemId) => dataset.items[itemId])
+      .find((item) => (item?.abilityPowerPercentPerInterval ?? 0) > 0);
+    if (archangel) {
+      const interval = archangel.abilityPowerInterval ?? 5;
+      const stacks = Math.floor((time + 1e-9) / interval);
+      const applied = unit.championState["archangel:stacks"] ?? 0;
+      if (stacks > applied) {
+        for (let index = applied; index < stacks; index += 1) {
+          unit.stats.abilityPower *= 1 + (archangel.abilityPowerPercentPerInterval ?? 0);
+        }
+        unit.championState["archangel:stacks"] = stacks;
+      }
+    }
+    const steadfast = unit.items
+      .map((itemId) => dataset.items[itemId])
+      .find((item) => item?.durabilityThreshold);
+    if (steadfast?.durabilityThreshold) {
+      const threshold = steadfast.durabilityThreshold;
+      const target = unit.hp > unit.stats.hp * threshold.hpRatio ? threshold.high : threshold.low;
+      const applied = unit.championState["steadfast:dr"] ?? 0;
+      if (Math.abs(target - applied) > 1e-9) {
+        unit.stats.damageReduction = Math.max(0, (unit.stats.damageReduction ?? 0) + target - applied);
+        unit.championState["steadfast:dr"] = target;
+      }
+    }
+    const hoj = unit.items
+      .map((itemId) => dataset.items[itemId])
+      .find((item) => item?.handOfJusticeBonus)?.handOfJusticeBonus;
+    if (hoj) {
+      const above = unit.hp > unit.stats.hp * 0.5;
+      const targetDmg = above ? unit.stats.damage * hoj.damage / (1 + hoj.damage) : 0;
+      const targetAp = above ? unit.stats.abilityPower * hoj.abilityPower / (1 + hoj.abilityPower) : 0;
+      const targetOmni = above ? 0 : hoj.omnivamp;
+      const appliedDmg = unit.championState["hoj:dmg"] ?? 0;
+      const appliedAp = unit.championState["hoj:ap"] ?? 0;
+      const appliedOmni = unit.championState["hoj:omni"] ?? 0;
+      if (Math.abs(targetDmg - appliedDmg) > 1e-9) {
+        unit.stats.damage += targetDmg - appliedDmg;
+        unit.championState["hoj:dmg"] = targetDmg;
+      }
+      if (Math.abs(targetAp - appliedAp) > 1e-9) {
+        unit.stats.abilityPower += targetAp - appliedAp;
+        unit.championState["hoj:ap"] = targetAp;
+      }
+      if (Math.abs(targetOmni - appliedOmni) > 1e-9) {
+        unit.stats.omnivamp = (unit.stats.omnivamp ?? 0) + targetOmni - appliedOmni;
+        unit.championState["hoj:omni"] = targetOmni;
       }
     }
     const gargoyle = unit.items.find((itemId) => dataset.items[itemId]?.armorPerTargetingEnemy);

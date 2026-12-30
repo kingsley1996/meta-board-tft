@@ -430,7 +430,10 @@ export class CombatEngine {
       if (!attack.cooldownAppliedAtStart) {
         source.attackCooldown = 1 / Math.max(0.1, this.effectiveAttackSpeed(source.stats.attackSpeed));
       }
-      const itemMana = source.items.reduce((total, itemId) => total + (this.dataset.items[itemId]?.manaPerAttack ?? 0), 0);
+      const itemMana = source.items.reduce((total, itemId) => {
+        const item = this.dataset.items[itemId];
+        return total + (item?.manaPerAttack ?? 0) + (attack.crit ? (item?.manaPerAttackCritBonus ?? 0) : 0);
+      }, 0);
       if (targetValid || this.rules.attack.manaOnCancelledAttack === "grant") {
         const champion = this.championById.get(source.id);
         const attackMana = champion?.attackMana ?? 10;
@@ -2295,7 +2298,10 @@ export class CombatEngine {
         if (next === undefined) { next = trigger.interval; unit.championState[key] = next; }
         while (next <= this.time + 1e-9) {
           if (trigger.type === "periodicHeal") {
-            this.heal(unit, unit, unit.stats.hp * (trigger.percentMaxHealth ?? 0.03), "item");
+            const healAmount = trigger.missingHealthPercent !== undefined
+              ? Math.max(0, unit.stats.hp - unit.hp) * trigger.missingHealthPercent
+              : unit.stats.hp * (trigger.percentMaxHealth ?? 0.03);
+            this.heal(unit, unit, healAmount, "item");
           } else {
             const radius = trigger.radius ?? 2;
             const target = this.units
@@ -2341,11 +2347,15 @@ export class CombatEngine {
       ? traitOutgoingDamageAmp(this.dataset, this.units, source, this.time, this.traitState)
         + traitIncomingDamagePenalty(this.dataset, this.units, source)
       : 0;
+    const attackDamageReduction = tag === "attack"
+      ? target.items.reduce((total, itemId) => total + (this.dataset.items[itemId]?.attackDamageReduction ?? 0), 0)
+      : 0;
     const resolved = resolveDamage(rawAmount, damageType, source.stats, target.stats, critApplied, {
       damageAmp: (source.stats.damageAmp ?? 0) + tankAmp + traitAmp,
       damageReductionSources: [
         target.stats.damageReduction ?? 0,
         ...(this.options.traits ? [traitDamageReduction(this.dataset, this.units, target)] : []),
+        ...(attackDamageReduction > 0 ? [attackDamageReduction] : []),
         ...target.damageReductionSources,
       ],
       flatDamageReduction: championBehaviorFor(target.championId)?.flatDamageReduction?.(target) ?? 0,
@@ -2488,6 +2498,16 @@ export class CombatEngine {
     if (healthDamage > 0) {
       const targetBehavior = championBehaviorFor(target.championId);
       targetBehavior?.onDamageTaken?.(target, source, healthDamage, tag === "spell" || abilityDamage);
+      const allyHealRate = source.items.reduce(
+        (max, itemId) => Math.max(max, this.dataset.items[itemId]?.healLowestAllyPercentDamage ?? 0),
+        0,
+      );
+      if (allyHealRate > 0 && isAlive(source)) {
+        const ally = this.units
+          .filter((candidate) => candidate.team === source.team && isAlive(candidate))
+          .sort((a, b) => a.hp / a.stats.hp - b.hp / b.stats.hp || a.id.localeCompare(b.id))[0];
+        if (ally) this.heal(source, ally, healthDamage * allyHealRate, "item");
+      }
     }
     if (bounce === 0 && (tag === "attack" || tag === "spell")) {
       this.applyVoidShred(source, target);

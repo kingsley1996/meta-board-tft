@@ -379,10 +379,12 @@
           "shieldDuration": 999,
           "omnivamp": 0.15
         }
-      ]
+      ],
+      "status": "implemented"
     },
     "DA_Crownguard": {
-      "triggers": []
+      "triggers": [],
+      "status": "implemented"
     },
     "DA_ProtectorsVow": {
       "triggers": [
@@ -394,7 +396,8 @@
           "shieldPercentMaxHealth": 0.2,
           "shieldDuration": 4
         }
-      ]
+      ],
+      "status": "implemented"
     },
     "DA_SteraksGage": {
       "triggers": [
@@ -405,7 +408,8 @@
           "shieldPercentMaxHealth": 0.4,
           "shieldDuration": 4
         }
-      ]
+      ],
+      "status": "implemented"
     },
     "DA_EdgeOfNight": {
       "triggers": [
@@ -417,7 +421,8 @@
           "cleanse": true,
           "healMissingPercent": 0.15
         }
-      ]
+      ],
+      "status": "implemented"
     },
     "DA_GiantSlayer": {
       "triggers": [
@@ -425,37 +430,44 @@
           "type": "tankDamageAmp",
           "amount": 0.15
         }
-      ]
+      ],
+      "status": "implemented"
     },
     "DA_JeweledGauntlet": {
       "triggers": [
         {
           "type": "precision"
         }
-      ]
+      ],
+      "status": "implemented"
     },
     "DA_InfinityEdge": {
       "triggers": [
         {
           "type": "precision"
         }
-      ]
+      ],
+      "status": "implemented"
     },
     "DA_Morellonomicon": {
       "triggers": [
         {
           "type": "burnOnDamage",
-          "duration": 10
+          "duration": 10,
+          "percentMaxHealth": 0.01
         }
-      ]
+      ],
+      "status": "implemented"
     },
     "DA_RedBuff": {
       "triggers": [
         {
           "type": "burnOnDamage",
-          "duration": 5
+          "duration": 5,
+          "percentMaxHealth": 0.01
         }
-      ]
+      ],
+      "status": "implemented"
     },
     "DA_SunfireCape": {
       "triggers": [
@@ -463,9 +475,11 @@
           "type": "periodicBurn",
           "interval": 2,
           "radius": 2,
-          "duration": 10
+          "duration": 10,
+          "percentMaxHealth": 0.01
         }
-      ]
+      ],
+      "status": "implemented"
     },
     "DA_BrambleVest": {
       "triggers": [
@@ -475,7 +489,9 @@
           "cooldown": 2,
           "radius": 1
         }
-      ]
+      ],
+      "status": "implemented",
+      "attackDamageReduction": 0.05
     },
     "DA_DragonsClaw": {
       "triggers": [
@@ -484,7 +500,8 @@
           "interval": 2,
           "percentMaxHealth": 0.03
         }
-      ]
+      ],
+      "status": "implemented"
     },
     "DA_StrikersFlail": {
       "triggers": [
@@ -494,7 +511,360 @@
           "maxStacks": 4,
           "duration": 5
         }
+      ],
+      "status": "implemented"
+    },
+    "DA_BlueBuff": {
+      "status": "implemented",
+      "stats": {
+        "initialMana": 10
+      }
+    },
+    "DA_BlueBuffRadiant": {
+      "status": "implemented",
+      "stats": {
+        "initialMana": 20
+      }
+    },
+    "DA_CrownguardRadiant": {
+      "status": "implemented",
+      "shieldPercent": 0.3,
+      "shieldDuration": 8,
+      "healingShieldingMultiplier": 0.5
+    },
+    "DA_BrambleVestRadiant": {
+      "status": "implemented",
+      "attackDamageReduction": 0.1,
+      "percent": {
+        "hp": 0.12
+      },
+      "triggers": [
+        {
+          "type": "thorns",
+          "damage": 200,
+          "cooldown": 2,
+          "radius": 1
+        }
       ]
+    },
+    "DA_DragonsClawRadiant": {
+      "status": "implemented",
+      "percent": {
+        "hp": 0.28
+      },
+      "triggers": [
+        {
+          "type": "periodicHeal",
+          "interval": 2,
+          "percentMaxHealth": 0.05
+        }
+      ]
+    },
+    "DA_EdgeOfNightRadiant": {
+      "status": "implemented",
+      "triggers": [
+        {
+          "type": "lowHealth",
+          "hpRatio": 0.4,
+          "oncePerCombat": true,
+          "untargetableDuration": 1.5,
+          "cleanse": true,
+          "healMissingPercent": 1
+        }
+      ]
+    },
+    "DA_GiantSlayer_Radiant": {
+      "status": "implemented",
+      "triggers": [
+        {
+          "type": "tankDamageAmp",
+          "amount": 0.3
+        }
+      ]
+    },
+    "DA_GuinsoosRageblade": {
+      "status": "implemented",
+      "attackSpeedPerSecondPercent": 0.07
+    },
+    "DA_GuinsoosRagebladeRadiant": {
+      "status": "implemented",
+      "attackSpeedPerSecondPercent": 0.16
+    },
+    "DA_InfinityEdgeRadiant": {
+      "status": "implemented",
+      "triggers": [
+        {
+          "type": "precision"
+        }
+      ]
+    },
+    "DA_JeweledGauntletRadiant": {
+      "status": "implemented",
+      "triggers": [
+        {
+          "type": "precision"
+        }
+      ]
+    },
+    "DA_MorellonomiconRadiant": {
+      "status": "implemented",
+      "triggers": [
+        {
+          "type": "burnOnDamage",
+          "duration": 10,
+          "percentMaxHealth": 0.02
+        }
+      ]
+    },
+    "DA_ProtectorsVowRadiant": {
+      "status": "implemented",
+      "stats": {
+        "initialMana": 40
+      },
+      "triggers": [
+        {
+          "type": "lowHealth",
+          "hpRatio": 0.4,
+          "oncePerCombat": true,
+          "mana": 30,
+          "shieldPercentMaxHealth": 0.5,
+          "shieldDuration": 4
+        }
+      ]
+    },
+    "DA_RedBuffRadiant": {
+      "status": "implemented",
+      "triggers": [
+        {
+          "type": "burnOnDamage",
+          "duration": 5,
+          "percentMaxHealth": 0.02
+        }
+      ]
+    },
+    "DA_SteraksGageRadiant": {
+      "status": "implemented",
+      "triggers": [
+        {
+          "type": "lowHealth",
+          "hpRatio": 0.6,
+          "oncePerCombat": true,
+          "shieldPercentMaxHealth": 0.8,
+          "shieldDuration": 6
+        }
+      ]
+    },
+    "DA_StrikersFlailRadiant": {
+      "status": "implemented",
+      "triggers": [
+        {
+          "type": "critAmpStack",
+          "amount": 0.1,
+          "maxStacks": 4,
+          "duration": 5
+        }
+      ]
+    },
+    "DA_SunfireCape_Radiant": {
+      "status": "implemented",
+      "percent": {
+        "hp": 0.16
+      },
+      "triggers": [
+        {
+          "type": "periodicBurn",
+          "interval": 2,
+          "radius": 2,
+          "duration": 10,
+          "percentMaxHealth": 0.02
+        }
+      ]
+    },
+    "DA_SpearOfShojin": {
+      "status": "implemented"
+    },
+    "DA_SpearOfShojinRadiant": {
+      "status": "implemented",
+      "manaPerAttack": 10
+    },
+    "DA_VoidStaff": {
+      "status": "implemented",
+      "shredPercent": 0.3,
+      "shredDuration": 5
+    },
+    "DA_VoidStaffRadiant": {
+      "status": "implemented",
+      "shredPercent": 0.3,
+      "shredDuration": 999
+    },
+    "DA_LastWhisper": {
+      "status": "implemented",
+      "sunderPercent": 0.3,
+      "sunderDuration": 3
+    },
+    "DA_LastWhisperRadiant": {
+      "status": "implemented",
+      "sunderPercent": 0.3,
+      "sunderDuration": 999
+    },
+    "DA_GargoyleStoneplate": {
+      "status": "implemented"
+    },
+    "DA_GargoyleStoneplate_Radiant": {
+      "status": "implemented",
+      "armorPerTargetingEnemy": 20,
+      "magicResistPerTargetingEnemy": 20
+    },
+    "DA_WarmogsArmor": {
+      "status": "implemented"
+    },
+    "DA_WarmogsArmorRadiant": {
+      "status": "implemented"
+    },
+    "DA_BloodthirsterRadiant": {
+      "status": "implemented",
+      "triggers": [
+        {
+          "type": "lowHealth",
+          "hpRatio": 0.5,
+          "oncePerCombat": true,
+          "shieldPercentMaxHealth": 0.5,
+          "shieldDuration": 999,
+          "omnivamp": 0.3
+        }
+      ]
+    },
+    "DA_SpiritVisage": {
+      "status": "implemented",
+      "triggers": [
+        {
+          "type": "periodicHeal",
+          "interval": 1,
+          "missingHealthPercent": 0.02
+        }
+      ]
+    },
+    "DA_SpiritVisage_Radiant": {
+      "status": "implemented",
+      "triggers": [
+        {
+          "type": "periodicHeal",
+          "interval": 1,
+          "missingHealthPercent": 0.04
+        }
+      ]
+    },
+    "DA_ArchangelsStaff": {
+      "status": "implemented",
+      "abilityPowerPercentPerInterval": 0.2,
+      "abilityPowerInterval": 5
+    },
+    "DA_ArchangelsStaffRadiant": {
+      "status": "implemented",
+      "abilityPowerPercentPerInterval": 0.4,
+      "abilityPowerInterval": 5
+    },
+    "DA_HextechGunblade": {
+      "status": "implemented",
+      "healLowestAllyPercentDamage": 0.2
+    },
+    "DA_HextechGunbladeRadiant": {
+      "status": "implemented",
+      "healLowestAllyPercentDamage": 0.4
+    },
+    "DA_NashorsTooth": {
+      "status": "implemented",
+      "manaPerAttack": 2,
+      "manaPerAttackCritBonus": 2
+    },
+    "DA_NashorsToothRadiant": {
+      "status": "implemented",
+      "manaPerAttack": 4,
+      "manaPerAttackCritBonus": 4
+    },
+    "DA_SteadfastHeart": {
+      "status": "implemented",
+      "durabilityThreshold": {
+        "hpRatio": 0.5,
+        "low": 0.05,
+        "high": 0.15
+      }
+    },
+    "DA_SteadfastHeartRadiant": {
+      "status": "implemented",
+      "durabilityThreshold": {
+        "hpRatio": 0.5,
+        "low": 0.1,
+        "high": 0.3
+      }
+    },
+    "DA_HandOfJustice": {
+      "status": "implemented",
+      "percent": {
+        "damage": 0.18,
+        "abilityPower": 0.18
+      },
+      "stats": {
+        "omnivamp": 0.12
+      },
+      "handOfJusticeBonus": {
+        "damage": 0.18,
+        "abilityPower": 0.18,
+        "omnivamp": 0.12
+      }
+    },
+    "DA_HandOfJusticeRadiant": {
+      "status": "implemented",
+      "percent": {
+        "damage": 0.35,
+        "abilityPower": 0.35
+      },
+      "stats": {
+        "omnivamp": 0.25
+      },
+      "handOfJusticeBonus": {
+        "damage": 0.35,
+        "abilityPower": 0.35,
+        "omnivamp": 0.25
+      }
+    },
+    "DA_ChaliceOfPower": {
+      "status": "implemented",
+      "aura": {
+        "radius": 2,
+        "sameRow": true,
+        "includeHolder": true,
+        "modifier": {
+          "manaRegen": 1,
+          "percent": {
+            "abilityPower": 0.25
+          }
+        }
+      }
+    },
+    "DA_RanduinsOmen": {
+      "status": "implemented",
+      "aura": {
+        "radius": 1,
+        "includeHolder": false,
+        "modifier": {
+          "armor": 33,
+          "magicResist": 33
+        }
+      }
+    },
+    "DA_ZekesHerald": {
+      "status": "implemented",
+      "aura": {
+        "radius": 2,
+        "sameRow": true,
+        "includeHolder": false,
+        "modifier": {
+          "percent": {
+            "attackSpeed": 0.33
+          }
+        }
+      }
     }
   }
 }

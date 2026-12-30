@@ -205,6 +205,7 @@ export interface ItemTrigger {
   shieldDuration?: number;
   mana?: number;
   healMissingPercent?: number;
+  missingHealthPercent?: number;
   cleanse?: boolean;
   untargetableDuration?: number;
   omnivamp?: number;
@@ -230,6 +231,14 @@ export interface ItemDefinition {
   healingShieldingMultiplier?: number;
   armorPerTargetingEnemy?: number;
   magicResistPerTargetingEnemy?: number;
+  attackDamageReduction?: number;
+  aura?: { radius: number; sameRow?: boolean; includeHolder?: boolean; modifier: StatModifier };
+  abilityPowerPercentPerInterval?: number;
+  abilityPowerInterval?: number;
+  healLowestAllyPercentDamage?: number;
+  manaPerAttackCritBonus?: number;
+  durabilityThreshold?: { hpRatio: number; low: number; high: number };
+  handOfJusticeBonus?: { damage: number; abilityPower: number; omnivamp: number };
   shredPercent?: number;
   shredDuration?: number;
   sunderPercent?: number;

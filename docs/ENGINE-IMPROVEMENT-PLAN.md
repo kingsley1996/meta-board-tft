@@ -167,6 +167,13 @@ Nhóm ưu tiên sửa nặng trước:
 - Gwen, Nunu, Rell, Dr. Mundo, Karthus, Lux, Briar, Camille, Senna, Thresh, Zoe, Swain, Yorick, Wukong, Vayne, Sona, Twisted Fate, Taliyah, Aurora, Evelynn, Jax (EDM), Ashe/Graves (on-hit effectiveness), Lulu (on-hit effectiveness + AS), Kai'Sa, Graves.
 - Sau đó rà 94 tướng còn lại; mục tiêu coverage implemented cho toàn bộ kỹ năng chính, partial chỉ còn hiệu ứng phụ chưa có bằng chứng.
 
+### Phase 4.1 — Item passives + radiant mapping (commit tiếp theo)
+
+- Thêm item fields/trigger hỗ trợ: `attackDamageReduction`, `aura`, `abilityPowerPercentPerInterval`, `healLowestAllyPercentDamage`, `manaPerAttackCritBonus`, `durabilityThreshold`, `handOfJusticeBonus`, trigger `missingHealthPercent`; fix Guinsoo dùng rate từng item (radiant 16%/s).
+- Wire overlay đầy đủ cho core + radiant: Blue Buff (+10/+20 Mana), Crownguard (20%/30% shield, 25%/50% heal-shield), Bramble (5%/10% attack DR, 100/200 thorns), Dragon's Claw (3%/5% max HP periodic heal), Edge of Night, Giant Slayer, Guinsoo, JG/IE Precision + extra 10% crit damage khi có 2 nguồn Precision, Morello/Red Buff/Sunfire (1%/2% burn), Protector's Vow (+20/+40 Mana), Sterak, Striker's Flail, Shojin (+5/+10 mana/attack), Void Staff/Last Whisper (duration 999 cho radiant), Gargoyle, Warmog.
+- Implement thêm: Spirit Visage regen missing HP 2%/4% mỗi giây, Archangel +20%/40% AP mỗi 5s, Hextech Gunblade heal lowest-HP ally 20%/40% damage dealt, Nashor's Tooth +2/+4 mana on attack (+crit bonus), Steadfast Heart durability threshold 5→15% / 10→30%, Hand of Justice dynamic double AD/AP hoặc Omnivamp, aura Chalice/Randuin/Zeke.
+- Item coverage: core **30 implemented / 11 partial / 16 not-simulated (chủ yếu consumable/quest/tactician)**, radiant **27 implemented / 8 partial / 2 not-simulated**; tổng **65 implemented / 70 partial / 24 not-simulated**. Test engine **162 pass** (thêm `phase4-items.test.ts`).
+
 ### Phase 4 — Item & Augment
 
 - Items: stats tự động từ lookup; passive theo trigger framework; ưu tiên core item (Bloodthirster, Blue Buff, Crownguard, Deathblade, Ionic Spark, Rabadon, Shojin, Last Whisper, Void Staff, Morello, Red Buff, Sunfire, Bramble, Dragon's Claw, Warmog, Protector, Sterak, Edge of Night, Giant Slayer, JG/IE, Striker's Flail, Adaptive Helm, Gargoyle, Guinsoo, Nashor, etc.) rồi artifact/radiant/emblem.
