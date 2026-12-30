@@ -19621,10 +19621,11 @@
       "tier": "Silver",
       "description": "Your team gains 12% Omnivamp. Excess healing is converted to a shield up to 200 Health.",
       "modifiers": {},
-      "status": "partial",
+      "status": "implemented",
       "mechanics": {
         "kind": "celestialBlessing",
-        "omnivamp": 0.12
+        "omnivamp": 0.12,
+        "healOverflowShieldCap": 200
       }
     },
     "DA_ChampDelivery::Champ Delivery::1": {
@@ -20643,10 +20644,11 @@
       "tier": "Gold",
       "description": "Your team gains 18% Omnivamp. Excess healing is converted to a shield up to 400 Health.",
       "modifiers": {},
-      "status": "partial",
+      "status": "implemented",
       "mechanics": {
         "kind": "celestialBlessing",
-        "omnivamp": 0.18
+        "omnivamp": 0.18,
+        "healOverflowShieldCap": 400
       }
     },
     "DA_ChaliceOfPowerAugment::Chalice of Power::1": {
@@ -21152,12 +21154,13 @@
       "name": "It's Me, Baby",
       "tier": "Gold",
       "description": "Gain a championship hex in the bottom right corner. The champion in it gains 15% Damage Amp and 15% Attack Speed, and drops 1 gold every 5 takedowns.Lore & Legends Tactician's Crown, 2026",
-      "modifiers": {
-        "percent": {
-          "attackSpeed": 0.1499999999999999
-        }
-      },
-      "status": "partial"
+      "modifiers": {},
+      "status": "implemented",
+      "mechanics": {
+        "kind": "itsMeBaby",
+        "damageAmp": 0.15,
+        "attackSpeed": 0.15
+      }
     },
     "DA_JeweledLotus_I::Jeweled Lotus::1": {
       "id": "DA_JeweledLotus_I::Jeweled Lotus::1",
@@ -21566,7 +21569,12 @@
       "tier": "Gold",
       "description": "Gain a Spirit Visage. Every 5 seconds, Spirit Visage heals allies within 1 hex for 8% of their missing Health.",
       "modifiers": {},
-      "status": "empty"
+      "status": "implemented",
+      "mechanics": {
+        "kind": "spiritOfRedemption",
+        "interval": 5,
+        "healPercent": 0.08
+      }
     },
     "DA_SpreadingRoots::Spreading Roots::1": {
       "id": "DA_SpreadingRoots::Spreading Roots::1",
@@ -21652,7 +21660,11 @@
       "tier": "Gold",
       "description": "Your and your opponent’s front 2 rows are The Pit. Allies gain 3% Attack Damage and Ability Power for every second they are in The Pit.",
       "modifiers": {},
-      "status": "empty"
+      "status": "implemented",
+      "mechanics": {
+        "kind": "submitToThePit",
+        "perSecond": 0.03
+      }
     },
     "DA_Swordsmith::Swordsmith II::1": {
       "id": "DA_Swordsmith::Swordsmith II::1",
@@ -21987,10 +21999,11 @@
       "tier": "Prismatic",
       "description": "Your team gains 25% Omnivamp. Excess healing is converted to a shield up to 1000 Health.",
       "modifiers": {},
-      "status": "partial",
+      "status": "implemented",
       "mechanics": {
         "kind": "celestialBlessing",
-        "omnivamp": 0.25
+        "omnivamp": 0.25,
+        "healOverflowShieldCap": 1000
       }
     },
     "DA_CheatCodePrismatic::Cheat Code III::1": {
@@ -22364,7 +22377,12 @@
       "tier": "Prismatic",
       "description": "Your team gains 25% Critical Strike Chance, 10% Critical Strike Damage, and Precision.Precision: Ability damage can critically strike. Additional Precision grants 10% Critical Strike Damage.",
       "modifiers": {},
-      "status": "empty"
+      "status": "implemented",
+      "mechanics": {
+        "kind": "jeweledLotus",
+        "critChance": 0.25,
+        "critMultiplier": 0.1
+      }
     },
     "DA_19_KDACirclet::K/DA Circlet::1": {
       "id": "DA_19_KDACirclet::K/DA Circlet::1",
@@ -22454,7 +22472,10 @@
       "tier": "Prismatic",
       "description": "Each ally randomly becomes huge or tiny.Huge units gain 12% max Health and 20% Attack Damage and Ability Power. Tiny units gain 11% Durability and 20% Attack Speed",
       "modifiers": {},
-      "status": "empty"
+      "status": "implemented",
+      "mechanics": {
+        "kind": "madScience"
+      }
     },
     "DA_Augment19_Manager_ManagementTrack::Management Track::1": {
       "id": "DA_Augment19_Manager_ManagementTrack::Management Track::1",

@@ -508,6 +508,16 @@ Nhóm ưu tiên sửa nặng trước:
 - **Bronze For Life II**: hook tính thêm Armor/MR theo số Bronze trait (+2.5 mỗi trait) thay vì static.
 - Augment coverage: **59 implemented / 20 partial / 293 empty**. Test engine **253 pass**.
 
+### Phase 4.13 — Celestial Blessing, Mad Science, Spirit of Redemption, Submit to the Pit (commit tiếp theo)
+
+- **Celestial Blessing I/II/III** (`implemented`): team Omnivamp (12/18/25%), healing vượt quá max HP chuyển thành shield capped 200/400/1000.
+- **It's Me, Baby** (`implemented`): championship hex nhận +15% Damage Amp và +15% Attack Speed.
+- **Mad Science** (`implemented`): ally chia huge/tiny theo hash ổn định; huge +12% max HP, +20% AD/AP; tiny +11% Durability, +20% Attack Speed.
+- **Jeweled Lotus II** (`implemented`): +25% crit chance, +10% crit multiplier.
+- **Spirit Of Redemption** (`implemented`): holder Spirit Visage heal ally trong bán kính 1 hex mỗi 5s bằng 8% missing Health.
+- **Submit to the Pit** (`implemented`): ally ở 2 hàng trước nhận +3% AD/AP mỗi giây.
+- Augment coverage: **67 implemented / 16 partial / 289 empty**. Test engine **256 pass**.
+
 ### Phase 4 — Item & Augment
 
 - Items: stats tự động từ lookup; passive theo trigger framework; ưu tiên core item (Bloodthirster, Blue Buff, Crownguard, Deathblade, Ionic Spark, Rabadon, Shojin, Last Whisper, Void Staff, Morello, Red Buff, Sunfire, Bramble, Dragon's Claw, Warmog, Protector, Sterak, Edge of Night, Giant Slayer, JG/IE, Striker's Flail, Adaptive Helm, Gargoyle, Guinsoo, Nashor, etc.) rồi artifact/radiant/emblem.

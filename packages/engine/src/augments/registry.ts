@@ -258,7 +258,9 @@ const AUGMENT_HOOKS: Record<string, AugmentHook> = {
   },
   jeweledLotus: {
     statModifiers(_augment, mechanics, ctx) {
-      return grantAll(ctx, { critChance: Number(mechanics.critChance ?? 0.15) });
+      const modifier: StatModifier = { critChance: Number(mechanics.critChance ?? 0.15) };
+      if (mechanics.critMultiplier !== undefined) modifier.critMultiplier = Number(mechanics.critMultiplier);
+      return grantAll(ctx, modifier);
     },
     precision(unit, _augment, _mechanics, ctx) {
       return unit.team === ctx.team;
@@ -644,6 +646,83 @@ const AUGMENT_HOOKS: Record<string, AugmentHook> = {
             damageReduction: Number(mechanics.durability ?? 0.15),
           },
         }));
+    },
+  },
+  itsMeBaby: {
+    statModifiers(_augment, mechanics, ctx) {
+      const target = teamUnits(ctx).find((unit) => (ctx.team === 0
+        ? unit.position.col === 6 && unit.position.row === 7
+        : unit.position.col === 0 && unit.position.row === 0));
+      if (!target) return [];
+      return [{
+        unit: target,
+        modifier: {
+          damageAmp: Number(mechanics.damageAmp ?? 0.15),
+          percent: { attackSpeed: Number(mechanics.attackSpeed ?? 0.15) },
+        },
+      }];
+    },
+  },
+  madScience: {
+    statModifiers(_augment, _mechanics, ctx) {
+      return teamUnits(ctx).map((unit) => {
+        const hash = [...unit.id].reduce((total, char) => total + char.charCodeAt(0), 0);
+        if (hash % 2 === 0) {
+          return {
+            unit,
+            modifier: { percent: { hp: 0.12, damage: 0.20, abilityPower: 0.20 } },
+          };
+        }
+        return {
+          unit,
+          modifier: { damageReduction: 0.11, percent: { attackSpeed: 0.20 } },
+        };
+      });
+    },
+  },
+  spiritOfRedemption: {
+    onUpdate(augment, mechanics, ctx) {
+      const holders = teamUnits(ctx).filter((unit) => unit.items.some((itemId) => /SpiritVisage/i.test(itemId)));
+      if (!holders.length) return;
+      const interval = Number(mechanics.interval ?? 5);
+      const key = `aug:${augment.id}:next:${ctx.team}`;
+      let next = ctx.state.get(key) ?? interval;
+      while (next <= ctx.time + 1e-9) {
+        for (const holder of holders) {
+          for (const ally of teamUnits(ctx)) {
+            if (distance(holder.position, ally.position) > 1) continue;
+            ctx.heal?.(holder, ally, Math.max(0, ally.stats.hp - ally.hp) * Number(mechanics.healPercent ?? 0.08), "spirit of redemption");
+          }
+        }
+        next += interval;
+      }
+      ctx.state.set(key, next);
+    },
+  },
+  submitToThePit: {
+    onUpdate(augment, mechanics, ctx) {
+      const ticks = Math.floor(ctx.time + 1e-9);
+      const key = `aug:${augment.id}:ticks:${ctx.team}`;
+      const applied = ctx.state.get(key) ?? 0;
+      if (ticks <= applied) return;
+      const rate = Number(mechanics.perSecond ?? 0.03);
+      for (const unit of teamUnits(ctx)) {
+        const inPit = ctx.team === 0 ? unit.position.row === 4 || unit.position.row === 5 : unit.position.row === 2 || unit.position.row === 3;
+        if (!inPit) continue;
+        const baseKey = `aug:${augment.id}:base:${unit.id}`;
+        const baseDamage = unit.championState[baseKey] ?? unit.stats.damage;
+        const baseApKey = `${baseKey}:ap`;
+        const baseAp = unit.championState[baseApKey] ?? unit.stats.abilityPower;
+        unit.championState[baseKey] = baseDamage;
+        unit.championState[baseApKey] = baseAp;
+        const unitKey = `aug:${augment.id}:applied:${unit.id}`;
+        const prev = unit.championState[unitKey] ?? 0;
+        const next = rate * ticks;
+        unit.stats.damage += baseDamage * (next - prev);
+        unit.stats.abilityPower += baseAp * (next - prev);
+        unit.championState[unitKey] = next;
+      }
+      ctx.state.set(key, ticks);
     },
   },
   lightUpTheSky: {

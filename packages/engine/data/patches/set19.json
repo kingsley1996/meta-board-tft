@@ -1365,24 +1365,27 @@
       }
     },
     "DA_CelestialBlessingI": {
-      "status": "partial",
+      "status": "implemented",
       "mechanics": {
         "kind": "celestialBlessing",
-        "omnivamp": 0.12
+        "omnivamp": 0.12,
+        "healOverflowShieldCap": 200
       }
     },
     "DA_CelestialBlessingII": {
-      "status": "partial",
+      "status": "implemented",
       "mechanics": {
         "kind": "celestialBlessing",
-        "omnivamp": 0.18
+        "omnivamp": 0.18,
+        "healOverflowShieldCap": 400
       }
     },
     "DA_CelestialBlessingIII": {
-      "status": "partial",
+      "status": "implemented",
       "mechanics": {
         "kind": "celestialBlessing",
-        "omnivamp": 0.25
+        "omnivamp": 0.25,
+        "healOverflowShieldCap": 1000
       }
     },
     "DA_CritQuintessence": {
@@ -1878,6 +1881,45 @@
         "kind": "bronzeForLife",
         "perTrait": 0.03,
         "armorPerTrait": 2.5
+      }
+    },
+    "DA_ItsMeBaby": {
+      "status": "implemented",
+      "modifiers": {},
+      "mechanics": {
+        "kind": "itsMeBaby",
+        "damageAmp": 0.15,
+        "attackSpeed": 0.15
+      }
+    },
+    "DA_JeweledLotus_II": {
+      "status": "implemented",
+      "mechanics": {
+        "kind": "jeweledLotus",
+        "critChance": 0.25,
+        "critMultiplier": 0.1
+      }
+    },
+    "DA_MadScience": {
+      "status": "implemented",
+      "modifiers": {},
+      "mechanics": {
+        "kind": "madScience"
+      }
+    },
+    "DA_SpiritOfRedemption": {
+      "status": "implemented",
+      "mechanics": {
+        "kind": "spiritOfRedemption",
+        "interval": 5,
+        "healPercent": 0.08
+      }
+    },
+    "DA_SubmitToThePit": {
+      "status": "implemented",
+      "mechanics": {
+        "kind": "submitToThePit",
+        "perSecond": 0.03
       }
     }
   }

@@ -406,3 +406,93 @@ test("Previously partial combat augments are marked implemented", () => {
     assert.equal(augment?.status, "implemented", name);
   }
 });
+
+
+test("It's Me, Baby buffs the championship hex; Mad Science splits huge and tiny allies", () => {
+  const data = datasetWith((ds) => {
+    ds.champions.duelist!.traits = [];
+    ds.champions.ranger!.traits = [];
+    ds.champions.ranger!.ability.canCast = false;
+    addAugment(ds, "Baby", { kind: "itsMeBaby", damageAmp: 0.15, attackSpeed: 0.15 });
+    addAugment(ds, "Mad", { kind: "madScience" });
+  });
+  const baby = run(data, [
+    { name: "Duelist", team: 0, col: 6, row: 7 },
+    { name: "Ranger", team: 0, col: 0, row: 7 },
+    { name: "Duelist", team: 1, col: 3, row: 4 },
+  ], { augments: [["Baby"], []] });
+  assert.ok(Math.abs((baby.frames[0]!.u["1"]![12] ?? 0) - 1.15) < 1e-9);
+  const babyAttack = baby.ev.find((event) => event.k === "dmg" && event.src === 1 && event.atk);
+  assert.equal(babyAttack?.v, 75);
+  const plain = run(data, [
+    { name: "Duelist", team: 0, col: 6, row: 7 },
+    { name: "Ranger", team: 0, col: 0, row: 7 },
+    { name: "Duelist", team: 1, col: 3, row: 4 },
+  ]);
+  assert.equal(plain.ev.find((event) => event.k === "dmg" && event.src === 1 && event.atk)?.v, 65);
+
+  const mad = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 7 },
+    { name: "Ranger", team: 0, col: 4, row: 7 },
+    { name: "Duelist", team: 1, col: 3, row: 4 },
+  ], { augments: [["Mad"], []] });
+  assert.equal(mad.frames[0]!.u["1"]![3], 1000);
+  assert.ok(Math.abs((mad.frames[0]!.u["1"]![12] ?? 0) - 1.2) < 1e-9);
+  assert.equal(mad.frames[0]!.u["2"]![3], 1008);
+  assert.ok(Math.abs((mad.frames[0]!.u["2"]![10] ?? 0) - 108) < 0.01);
+});
+
+test("Celestial Blessing converts overheal into a capped shield", () => {
+  const data = datasetWith((ds) => {
+    ds.champions.duelist!.traits = [];
+    ds.champions.ranger!.traits = [];
+    ds.champions.duelist!.stats.initialMana = 100;
+    ds.champions.duelist!.stats.mana = 100;
+    ds.champions.duelist!.stats.damage = 1;
+    ds.champions.duelist!.ability.castTime = 0;
+    ds.champions.duelist!.ability.effects = [{ kind: "heal", amount: { ap: 5 }, targets: "self" }];
+    ds.champions.ranger!.stats.hp = 100000;
+    ds.champions.ranger!.stats.damage = 1;
+    ds.champions.ranger!.ability.canCast = false;
+    addAugment(ds, "Celestial", { kind: "celestialBlessing", omnivamp: 0.12, healOverflowShieldCap: 200 });
+  });
+  const record = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 7 },
+    { name: "Ranger", team: 1, col: 3, row: 4 },
+  ], { augments: [["Celestial"], []], maxTime: 2 });
+  const shield = record.ev.find((event) => event.k === "shield" && event.tgt === 1);
+  assert.ok(shield);
+  assert.ok((shield.v ?? 0) > 190 && (shield.v ?? 0) <= 200.01, `shield ${shield.v}`);
+});
+
+test("Spirit of Redemption heals nearby allies every 5 seconds; Submit to the Pit ramps front row", () => {
+  const data = datasetWith((ds) => {
+    ds.champions.duelist!.traits = [];
+    ds.champions.ranger!.traits = [];
+    ds.champions.duelist!.stats.hp = 100000;
+    ds.champions.ranger!.stats.hp = 100000;
+    ds.champions.duelist!.stats.damage = 1;
+    ds.champions.ranger!.stats.damage = 100;
+    ds.champions.duelist!.ability.canCast = false;
+    ds.champions.ranger!.ability.canCast = false;
+    ds.items.SpiritVisage = item("SpiritVisage", { stats: {} });
+    addAugment(ds, "Spirit", { kind: "spiritOfRedemption", interval: 5, healPercent: 0.08 });
+    addAugment(ds, "Pit", { kind: "submitToThePit", perSecond: 0.03 });
+  });
+  const spirit = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 5, items: ["SpiritVisage"] },
+    { name: "Ranger", team: 0, col: 4, row: 5 },
+    { name: "Ranger", team: 1, col: 3, row: 3 },
+  ], { augments: [["Spirit"], []], maxTime: 6 });
+  assert.ok(spirit.ev.some((event) => event.k === "heal" && event.tag === "spirit of redemption" && event.tgt === 1));
+
+  const pit = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 5 },
+    { name: "Ranger", team: 0, col: 4, row: 7 },
+    { name: "Duelist", team: 1, col: 3, row: 4 },
+  ], { augments: [["Pit"], []], maxTime: 2 });
+  const latePit = pit.frames.find((frame) => frame.t >= 2.1)!.u;
+  assert.ok(Math.abs((latePit["1"]![10] ?? 0) - 1.06) < 0.01);
+  assert.equal(latePit["2"]![10], 100);
+  assert.equal(latePit["3"]![10], 1);
+});

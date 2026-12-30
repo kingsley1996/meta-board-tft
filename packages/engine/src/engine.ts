@@ -2903,10 +2903,29 @@ const omnivamp = omnivampHealAmount(source, healthDamage);
       target.stats.hp - target.hp,
       roundDamage(amount * woundMultiplier * (1 + itemMultiplier) * this.healingShieldMultiplier()),
     );
-    if (healed <= 0) return;
+    if (healed <= 0) {
+      this.applyOverhealShield(source, target, amount * woundMultiplier * (1 + itemMultiplier) * this.healingShieldMultiplier());
+      return;
+    }
     target.hp += healed;
     target.championState.healingShieldReceived = (target.championState.healingShieldReceived ?? 0) + healed;
     this.events.push({ k: "heal", t: this.time, src: source.id, tgt: target.id, amount: healed, ...(tag ? { tag } : {}) });
+    this.applyOverhealShield(source, target, amount * woundMultiplier * (1 + itemMultiplier) * this.healingShieldMultiplier() - healed);
+  }
+
+  private applyOverhealShield(source: UnitRuntime, target: UnitRuntime, excess: number): void {
+    if (!this.options.traits && !this.options.augments[target.team]?.length) return;
+    if (excess <= 0) return;
+    const augment = this.options.augments[target.team]
+      .map((id) => this.dataset.augments[id])
+      .find((entry) => entry?.mechanics?.kind === "celestialBlessing");
+    if (!augment) return;
+    const cap = Number(augment.mechanics?.healOverflowShieldCap ?? 200);
+    const used = target.championState["celestial:shieldUsed"] ?? 0;
+    const add = Math.min(Math.max(1e-9, cap - used), excess);
+    if (add <= 1e-9) return;
+    target.championState["celestial:shieldUsed"] = used + add;
+    this.shield(source, target, add, 5);
   }
 
   private shield(source: UnitRuntime, target: UnitRuntime, amount: number, duration = 4): void {
