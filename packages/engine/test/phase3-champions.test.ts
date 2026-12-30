@@ -3,7 +3,11 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { briarBehavior } from "../src/champions/briar.ts";
 import { camilleBehavior } from "../src/champions/camille.ts";
+import { jannaBehavior } from "../src/champions/janna.ts";
 import { karthusBehavior } from "../src/champions/karthus.ts";
+import { mordekaiserBehavior } from "../src/champions/mordekaiser.ts";
+import { nunuBehavior } from "../src/champions/nunu.ts";
+import { yasuoBehavior } from "../src/champions/yasuo.ts";
 import { threshBehavior } from "../src/champions/thresh.ts";
 import { drMundoBehavior } from "../src/champions/dr-mundo.ts";
 import { gwenBehavior } from "../src/champions/gwen.ts";
@@ -154,4 +158,54 @@ test("Thresh passive Captivates the farthest non-Captivated enemy every 6 second
     applyStatus: (target, type, _sourceId, duration) => applied.push({ target: target.id, type, duration: duration ?? 0 }),
   });
   assert.equal(applied.length, 1);
+});
+
+
+test("Janna triggers Heaven's Gale on the 4th cast and on the first cast at 3-star", () => {
+  const unit = championUnit("DA_Janna19", 2);
+  for (let cast = 1; cast <= 3; cast += 1) {
+    assert.deepEqual(jannaBehavior.abilityEffectsForCast!(unit), []);
+  }
+  const storm = jannaBehavior.abilityEffectsForCast!(unit);
+  assert.equal(storm.length, 1);
+  assert.equal(storm[0]?.kind, "damageOverTime");
+  assert.equal(storm[0]?.amount, 3000);
+  assert.equal(storm[0]?.duration, 45);
+
+  const threeStar = championUnit("DA_Janna19", 3);
+  const first = jannaBehavior.abilityEffectsForCast!(threeStar);
+  assert.equal(first.length, 1);
+  assert.equal(first[0]?.amount, 9000);
+});
+
+test("Yasuo every third cast adds knockup and slam damage", () => {
+  const unit = championUnit("DA_Yasuo19", 2);
+  assert.deepEqual(yasuoBehavior.abilityEffectsForCast!(unit), []);
+  assert.deepEqual(yasuoBehavior.abilityEffectsForCast!(unit), []);
+  const third = yasuoBehavior.abilityEffectsForCast!(unit);
+  assert.equal(third.find((effect) => effect.effectTag === "Knockup")?.amount, 600);
+  assert.ok(third.some((effect) => effect.kind === "stun"));
+  assert.equal(third.find((effect) => effect.effectTag === "slam")?.amount, 270 + 45);
+  assert.equal(third.find((effect) => effect.effectTag === "slam")?.radius, 1);
+
+  const threeStar = championUnit("DA_Yasuo19", 3);
+  yasuoBehavior.abilityEffectsForCast!(threeStar);
+  yasuoBehavior.abilityEffectsForCast!(threeStar);
+  const thirdThreeStar = yasuoBehavior.abilityEffectsForCast!(threeStar);
+  assert.equal(thirdThreeStar.find((effect) => effect.effectTag === "slam")?.radius, 2);
+});
+
+test("Nunu gains passive Mana Regen and Mordekaiser gains Durability plus range on cast", () => {
+  const nunu = championUnit("DA_Nunu19", 2);
+  nunu.stats.manaRegen = 0;
+  nunuBehavior.onCombatStart!(nunu);
+  assert.equal(nunu.stats.manaRegen, 10);
+
+  const morde = championUnit("DA_Mordekaiser19", 2);
+  const startRange = morde.stats.range;
+  mordekaiserBehavior.onCastComplete!(morde, () => {});
+  mordekaiserBehavior.onCastComplete!(morde, () => {});
+  assert.equal(morde.stats.range, startRange + 1);
+  const hand = dataset.champions.DA_Mordekaiser19!.ability.castStartEffects?.find((effect) => effect.statusName === "Hand of Doom");
+  assert.deepEqual(hand?.statusModifiers, { damageReduction: 0.4 });
 });

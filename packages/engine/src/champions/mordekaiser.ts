@@ -7,8 +7,12 @@ import type { ChampionBehavior } from "./types.ts";
 export const mordekaiserBehavior: ChampionBehavior = {
   onCastComplete(unit) {
     unit.championState.slam = 1;
-    // "For the rest of combat, gain 20% Omnivamp."
+    // "For the rest of combat, gain 20% Omnivamp and +1 Attack Range."
     unit.stats.omnivamp = 0.2;
+    if (!unit.championState.mordeRange) {
+      unit.championState.mordeRange = 1;
+      unit.stats.range += 1;
+    }
   },
   modifyBasicAttack(unit, attack) {
     if (!unit.championState.slam) return attack;

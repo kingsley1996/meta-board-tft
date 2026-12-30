@@ -1696,7 +1696,9 @@ const observedAbilityOverrides = {
   DA_Mordekaiser19(unit) {
     return {
       status: "partial",
-      castStartEffects: [abilityStatus("Hand of Doom", 5, "self")],
+      castStartEffects: [abilityStatus("Hand of Doom", 5, "self", {
+        statusModifiers: { damageReduction: starValues(unit, "TFTCalculationAttributes.DurabilityCalc1")?.[0] ?? 0.4 },
+      })],
       effects: [
         // Slam target/circle and the post-cast omnivamp are implemented in
         // champions/mordekaiser.ts; the dataset only needs the cast claw.

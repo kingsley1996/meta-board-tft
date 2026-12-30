@@ -8,7 +8,10 @@ import { karthusBehavior } from "./karthus.ts";
 import { threshBehavior } from "./thresh.ts";
 import { drMundoBehavior } from "./dr-mundo.ts";
 import { gragasBehavior } from "./gragas.ts";
+import { jannaBehavior } from "./janna.ts";
 import { jhinBehavior } from "./jhin.ts";
+import { nunuBehavior } from "./nunu.ts";
+import { yasuoBehavior } from "./yasuo.ts";
 import { kennenBehavior } from "./kennen.ts";
 import { kayleBehavior } from "./kayle.ts";
 import { swainBehavior } from "./swain.ts";
@@ -45,6 +48,9 @@ const championBehaviors: Readonly<Record<string, ChampionBehavior>> = {
   DA_Gragas19: gragasBehavior,
   DA_Graves19: gravesBehavior,
   DA_Gwen19: gwenBehavior,
+  DA_Janna19: jannaBehavior,
+  DA_Nunu19: nunuBehavior,
+  DA_Yasuo19: yasuoBehavior,
   DA_Rell19: rellBehavior,
   DA_Taliyah19: taliyahBehavior,
   DA_Kaisa19: kaisaBehavior,

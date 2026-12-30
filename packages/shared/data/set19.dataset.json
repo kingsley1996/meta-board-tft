@@ -12386,7 +12386,10 @@
             "statusName": "Hand of Doom",
             "displayName": "Hand of Doom",
             "duration": 5,
-            "targets": "self"
+            "targets": "self",
+            "statusModifiers": {
+              "damageReduction": 0.4
+            }
           },
           {
             "kind": "visual",

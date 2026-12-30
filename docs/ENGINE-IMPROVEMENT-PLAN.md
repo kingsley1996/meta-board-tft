@@ -163,6 +163,14 @@ Với mỗi trait: lấy số từ catalog/lookup, đưa vào overlay nếu look
 - **Thresh**: passive mỗi 6s Captivate enemy xa nhất chưa bị Captivate trong 12s; active thêm self `Dark Passage` 15% Durability khi drain.
 - Test engine **184 pass** (thêm test Karthus/Camille/Senna/Thresh behavior).
 
+### Phase 3.3 — Thêm behavior Janna/Yasuo/Nunu/Mordekaiser (commit tiếp theo)
+
+- **Janna**: `abilityEffectsForCast` kích hoạt Heaven's Gale sau 4/4/1 cast, DoT toàn địch 45s theo `MagicDamageCalc1`.
+- **Yasuo**: mỗi cast thứ 3 thêm knockup damage `PhysicalDamageCalc2`, stun 1s và slam AoE `GenericCalc1 + GenericCalc2` (bán kính 1/2 theo 3★).
+- **Nunu & Willump**: passive `ManaRegen` 10/10/40 cộng vào stats lúc combat start.
+- **Mordekaiser**: Hand of Doom có 40% Durability (`DurabilityCalc1`), cast xong cộng +1 Attack Range (không cộng dồn khi recast).
+- Test engine **187 pass**.
+
 ### Phase 3 — Champion abilities (94/94)
 
 Quy trình từng tướng:
