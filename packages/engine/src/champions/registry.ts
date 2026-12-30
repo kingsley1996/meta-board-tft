@@ -11,6 +11,7 @@ import { braumBehavior } from "./braum.ts";
 import { briarBehavior } from "./briar.ts";
 import { camilleBehavior } from "./camille.ts";
 import { karthusBehavior } from "./karthus.ts";
+import { kaynBehavior } from "./kayn.ts";
 import { kobukoBehavior } from "./kobuko.ts";
 import { leonaBehavior } from "./leona.ts";
 import { ksanteBehavior } from "./ksante.ts";
@@ -23,6 +24,7 @@ import { gragasBehavior } from "./gragas.ts";
 import { jannaBehavior } from "./janna.ts";
 import { jaxBehavior } from "./jax.ts";
 import { jhinBehavior } from "./jhin.ts";
+import { neekoBehavior } from "./neeko.ts";
 import { nidaleeBehavior } from "./nidalee.ts";
 import { nunuBehavior } from "./nunu.ts";
 import { yasuoBehavior } from "./yasuo.ts";
@@ -56,6 +58,7 @@ import { yunaraBehavior } from "./yunara.ts";
 import { zoeBehavior } from "./zoe.ts";
 import { vayneBehavior } from "./vayne.ts";
 import { viBehavior } from "./vi.ts";
+import { varusBehavior } from "./varus.ts";
 import { vladimirBehavior } from "./vladimir.ts";
 import type { ChampionBehavior } from "./types.ts";
 
@@ -71,6 +74,7 @@ const championBehaviors: Readonly<Record<string, ChampionBehavior>> = {
   DA_Camille19: camilleBehavior,
   DA_DrMundo19: drMundoBehavior,
   DA_Karthus19: karthusBehavior,
+  DA_Kayn19: kaynBehavior,
   DA_KSante19: ksanteBehavior,
   DA_Kobuko19: kobukoBehavior,
   DA_Leona19: leonaBehavior,
@@ -86,6 +90,7 @@ const championBehaviors: Readonly<Record<string, ChampionBehavior>> = {
   DA_Gwen19: gwenBehavior,
   DA_Janna19: jannaBehavior,
   DA_Jax19: jaxBehavior,
+  DA_Neeko19: neekoBehavior,
   DA_Nidalee19: nidaleeBehavior,
   DA_Nunu19: nunuBehavior,
   DA_Yasuo19: yasuoBehavior,
@@ -117,6 +122,7 @@ const championBehaviors: Readonly<Record<string, ChampionBehavior>> = {
   DA_Yone19: yoneBehavior,
   DA_Yunara19: yunaraBehavior,
   DA_Vayne19: vayneBehavior,
+  DA_Varus19: varusBehavior,
   DA_Vi19: viBehavior,
   DA_Vladimir19: vladimirBehavior,
 };

@@ -5,6 +5,7 @@ import { ahriBehavior } from "../src/champions/ahri.ts";
 import { akaliKdaBehavior } from "../src/champions/akali-kda.ts";
 import { akaliTrueDamageBehavior } from "../src/champions/akali-true-damage.ts";
 import { aluneBehavior } from "../src/champions/alune.ts";
+import { neekoBehavior } from "../src/champions/neeko.ts";
 import { nidaleeBehavior } from "../src/champions/nidalee.ts";
 import { alistarBehavior } from "../src/champions/alistar.ts";
 import { braumBehavior } from "../src/champions/braum.ts";
@@ -14,6 +15,7 @@ import { camilleBehavior } from "../src/champions/camille.ts";
 import { jannaBehavior } from "../src/champions/janna.ts";
 import { jaxBehavior } from "../src/champions/jax.ts";
 import { karthusBehavior } from "../src/champions/karthus.ts";
+import { kaynBehavior } from "../src/champions/kayn.ts";
 import { kobukoBehavior } from "../src/champions/kobuko.ts";
 import { ksanteBehavior } from "../src/champions/ksante.ts";
 import { leonaBehavior } from "../src/champions/leona.ts";
@@ -32,6 +34,7 @@ import { yasuoBehavior } from "../src/champions/yasuo.ts";
 import { threshBehavior } from "../src/champions/thresh.ts";
 import { vayneBehavior } from "../src/champions/vayne.ts";
 import { viBehavior } from "../src/champions/vi.ts";
+import { varusBehavior } from "../src/champions/varus.ts";
 import { vladimirBehavior } from "../src/champions/vladimir.ts";
 import { xayahBehavior } from "../src/champions/xayah.ts";
 import { zoeBehavior } from "../src/champions/zoe.ts";
@@ -607,4 +610,37 @@ test("Wukong and Seraphine dataset effects carry expected combat values", () => 
   assert.equal(seraphine?.duration, 2.5);
   assert.equal(seraphine?.statusName, "Stream");
   assert.deepEqual(seraphine?.amount, [520, 780, 1150]);
+});
+
+
+test("Neeko gains 1% Ability Power on kills and Varus slows target plus adjacent enemies", () => {
+  const neeko = championUnit("DA_Neeko19", 2);
+  neeko.stats.abilityPower = 100;
+  neekoBehavior.onKill!(neeko, neeko);
+  assert.equal(neeko.stats.abilityPower, 101);
+
+  const varus = championUnit("DA_Varus19", 2);
+  const effects = varusBehavior.abilityEffectsForCast!(varus);
+  assert.equal(effects.length, 2);
+  assert.equal(effects[0]?.statusName, "Slow");
+  assert.equal(effects[0]?.duration, 4);
+  assert.deepEqual(effects[0]?.statusModifiers, { percent: { attackSpeed: -0.2 } });
+  assert.equal(effects[1]?.targets, "adjacentEnemies");
+});
+
+test("Kayn becomes Shadow Assassin at 70% Health when Heartsteel bias is active", () => {
+  const kayn = championUnit("DA_Kayn19", 2);
+  kayn.stats.hp = 1000;
+  kayn.hp = 800;
+  kaynBehavior.onDamageTaken!(kayn, kayn, 100, false, 0);
+  assert.equal(kayn.championState.shadowAssassin, undefined);
+  (kayn as unknown as { engineRef: { units: unknown[] } }).engineRef = {
+    units: [kayn, { team: 0, traits: ["Heartsteel"] }, { team: 0, traits: ["Heartsteel"] }],
+  };
+  kayn.hp = 650;
+  kaynBehavior.onDamageTaken!(kayn, kayn, 100, false, 0.1);
+  assert.equal(kayn.championState.shadowAssassin, 1);
+  assert.equal(kayn.stats.damageAmp, 0.35);
+  kaynBehavior.onDamageTaken!(kayn, kayn, 100, false, 0.2);
+  assert.equal(kayn.stats.damageAmp, 0.35, "transform should only apply once");
 });

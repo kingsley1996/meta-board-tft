@@ -277,6 +277,13 @@ Với mỗi trait: lấy số từ catalog/lookup, đưa vào overlay nếu look
 - Test Wukong data effects (heal [508,608,2108], resist steal −5/−5) và Seraphine Stream DOT (2.5s, [520,780,1150]).
 - Test engine **215 pass**.
 
+### Phase 3.17 — Neeko, Varus, Kayn behavior (commit tiếp theo)
+
+- **Neeko**: `onKill` cộng 1% Ability Power vĩnh viễn (`APGain`).
+- **Varus**: cast thêm Slow 20%/4s lên target và kẻ địch kề (`SlowLevel`, `SlowDuration`, `AOEHexRange`).
+- **Kayn**: Heartsteel upgrade — tại 70% Health với >=3 Heartsteel, chuyển Shadow Assassin, cộng 35% damageAmp (`HeartsteelStan_MagicDamagePostTransform`), chỉ kích hoạt một lần.
+- Test engine **217 pass**.
+
 ### Phase 3 — Champion abilities (94/94)
 
 Quy trình từng tướng:
