@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-02T08:50:31.802Z",
+  "generatedAt": "2026-12-30T13:32:14.873Z",
   "inputs": [
     {
       "path": "/Users/samuel/ai-projects/tft-comps/packages/shared/data/set19.json",
-      "sha256": "d9c14111dd5bfbd8abb45fde5ab756b5ead35745e1e1b9448276209cd220eb97",
-      "bytes": 423990
+      "sha256": "1ebb70870742c0fcc23a736a392b01d6aabc08475e5fbbd452fa6951e527f665",
+      "bytes": 429880
     },
     {
       "path": "/Users/samuel/ai-projects/tft-comps-crawler/.cache/set19-refresh-2026-11-29/metatft/lookup-en.json",

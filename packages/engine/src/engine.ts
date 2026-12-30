@@ -1240,17 +1240,21 @@ export class CombatEngine {
       if (duration <= 0 || !effect.tickInterval || !effect.effectTag || !effect.statusName) {
         throw new Error(`Incomplete damage-over-time effect for ${source.name}'s ${this.championById.get(source.id)?.ability.name ?? "ability"}`);
       }
+      const stacks = Math.max(1, Math.floor(effect.stacks ?? 1));
       for (const target of this.effectTargets(source, effect)) {
-        this.createDamageOverTime(source, target, {
-          amount,
-          duration,
-          tickInterval: effect.tickInterval,
-          damageType: effect.damageType ?? "magic",
-          effectTag: effect.effectTag,
-          statusName: effect.statusName,
-          ...(effect.visuals ? { hitVisuals: effect.visuals } : {}),
-          ...(effect.amountMode ? { amountMode: effect.amountMode } : {}),
-        });
+        for (let stack = 0; stack < stacks; stack += 1) {
+          this.createDamageOverTime(source, target, {
+            amount,
+            duration,
+            tickInterval: effect.tickInterval,
+            damageType: effect.damageType ?? "magic",
+            effectTag: effect.effectTag,
+            statusName: effect.statusName,
+            ...(effect.visuals ? { hitVisuals: effect.visuals } : {}),
+            ...(effect.amountMode ? { amountMode: effect.amountMode } : {}),
+            ...(stacks > 1 ? { keySuffix: String(stack) } : {}),
+          });
+        }
       }
       return;
     }
@@ -1840,6 +1844,7 @@ export class CombatEngine {
       statusName: string;
       hitVisuals?: AbilityEffect["visuals"];
       amountMode?: "perTick" | "total";
+      keySuffix?: string;
     },
   ): void {
     if (!Number.isFinite(effect.amount) || effect.amount < 0 || !Number.isFinite(effect.duration) || effect.duration <= 0) {
@@ -1848,7 +1853,7 @@ export class CombatEngine {
     if (!Number.isFinite(effect.tickInterval) || effect.tickInterval <= 0) {
       throw new Error("Damage-over-time tick interval must be a finite number greater than zero");
     }
-    const key = `${source.id}:${target.id}:${effect.effectTag}`;
+    const key = `${source.id}:${target.id}:${effect.effectTag}${effect.keySuffix ? `:${effect.keySuffix}` : ""}`;
     const active = this.activeDamageOverTime.find((candidate) => candidate.key === key);
     const status = target.statuses.find((candidate) => candidate.effectType === effect.statusName);
     if (active) {
@@ -2055,6 +2060,7 @@ export class CombatEngine {
       const center = effect.center === "target" && current && current.team !== source.team ? current : source;
       const targets = this.units
         .filter((unit) => unit.team !== source.team && isTargetable(unit) && distance(center.position, unit.position) <= (effect.radius ?? 1))
+        .filter((unit) => effect.includeCenter || unit.id !== center.id)
         .sort((a, b) => distance(center.position, a.position) - distance(center.position, b.position) || a.id.localeCompare(b.id));
       if (effect.includeCenter && center.team !== source.team && isTargetable(center) && !targets.includes(center)) {
         targets.unshift(center);
@@ -2075,7 +2081,7 @@ export class CombatEngine {
     }
     if (selector === "nearestToCurrent" && current) {
       return this.units
-        .filter((unit) => unit.team !== source.team && isTargetable(unit))
+        .filter((unit) => unit.team !== source.team && isTargetable(unit) && unit.id !== current.id)
         .sort((a, b) => distance(current.position, a.position) - distance(current.position, b.position) || a.id.localeCompare(b.id))
         .slice(0, effect.count ?? 1);
     }
@@ -2446,8 +2452,10 @@ const omnivamp = omnivampHealAmount(source, healthDamage);
       ...(overrides.damageAmp === undefined ? {} : { damageAmp: overrides.damageAmp }),
     };
     let spawnPosition = position ? { ...position } : { ...source.position };
-    if (this.isOccupied(spawnPosition, source.id)) {
-      const free = tilesInRadius(source.position, 1).find((candidate) => !this.isOccupied(candidate, source.id));
+    // A summon cannot share a hex with anyone, including its source. Passing an
+    // empty exceptId makes the source's own occupied tile count as blocked.
+    if (this.isOccupied(spawnPosition, "")) {
+      const free = tilesInRadius(source.position, 1).find((candidate) => !this.isOccupied(candidate, ""));
       if (!free) return;
       spawnPosition = free;
     }

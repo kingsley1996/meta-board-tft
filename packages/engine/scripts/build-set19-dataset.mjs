@@ -687,15 +687,10 @@ const abilityOverrides = {
       effects: [],
     };
   },
-  DA_TwistedFate19(unit) {
-    return {
-      status: "partial",
-      effects: [
-        { kind: "attackSpeed", amount: 1, targets: "self" },
-        { kind: "damage", amount: starValues(unit, "TFTCalculationAttributes.MagicDamageCalc2"), damageType: "magic", targets: "current", effectTag: "card" },
-        { kind: "damage", amount: starValues(unit, "TFTCalculationAttributes.MagicDamageCalc1"), damageType: "magic", targets: "nearestEnemies", count: 3, effectTag: "card splash" },
-      ],
-    };
+  DA_TwistedFate19() {
+    // Card attacks, splash and temporary Attack Speed are implemented by the
+    // Twisted Fate champion hook so the five empowered attacks stay in sync.
+    return { status: "partial", effects: [] };
   },
   DA_Mel19(unit) {
     return {
@@ -910,22 +905,19 @@ const observedAbilityOverrides = {
           amount: starValues(unit, "TFTCalculationAttributes.MagicDamageCalc3"),
           duration: curveValue(unit, "ToxinDuration") ?? 15,
           tickInterval: 0.25,
+          stacks: 2,
           damageType: "magic",
-          amountMode: "perTick",
           targets: "current",
           effectTag: "Toxin",
           statusName: "Toxin",
         },
         {
           kind: "damageOverTime",
-          amount: [80, 120, 290],
+          amount: starValues(unit, "TFTCalculationAttributes.MagicDamageCalc3"),
           duration: curveValue(unit, "ToxinDuration") ?? 15,
           tickInterval: 0.25,
           damageType: "magic",
-          amountMode: "perTick",
-          targets: "adjacentEnemies",
-          radius: 1,
-          center: "target",
+          targets: "nearestToCurrent",
           count: 2,
           effectTag: "Toxin",
           statusName: "Toxin",
@@ -1107,6 +1099,7 @@ const observedAbilityOverrides = {
           amount: starValues(unit, "TFTCalculationAttributes.MagicDamageCalc2"),
           duration: 2,
           tickInterval: 0.5,
+          amountMode: "perTick",
           damageType: "magic",
           targets: "adjacentEnemies",
           radius: 1,
@@ -1232,6 +1225,7 @@ const observedAbilityOverrides = {
           mode: "blink",
           destination: "awayFromTarget",
           targetSelector: "current",
+          maxDistance: 4,
         },
         {
           trigger: "castStart",
@@ -1573,6 +1567,7 @@ const observedAbilityOverrides = {
           amount: starValues(unit, "TFTCalculationAttributes.MagicDamageCalc2"),
           duration: 5,
           tickInterval: 1,
+          amountMode: "perTick",
           damageType: "magic",
           radius: 2,
           targets: "allEnemies",
@@ -1637,12 +1632,9 @@ const observedAbilityOverrides = {
       status: "partial",
       castStartEffects: [abilityStatus("Hand of Doom", 5, "self")],
       effects: [
-        abilityDamage(unit, "MagicDamageCalc1", "magic", "nearestEnemies", { count: 3, effectTag: "claw" }),
-        abilityDamage(unit, "MagicDamageCalc2", "magic", "adjacentEnemies", {
-          radius: 2,
-          center: "source",
-          effectTag: "slam",
-        }),
+        // Slam target/circle and the post-cast omnivamp are implemented in
+        // champions/mordekaiser.ts; the dataset only needs the cast claw.
+        abilityDamage(unit, "MagicDamageCalc3", "magic", "nearestEnemies", { count: 7, effectTag: "claw" }),
       ],
     };
   },
@@ -2012,6 +2004,7 @@ for (const champion of catalog.champions) {
     damageByStar: stats.damageByStar?.slice(0, 3) ?? stats.damage,
     attackMana: attackManaOverrides[champion.apiName] ?? 10,
     damageTakenManaRate: noDamageTakenManaChampions.has(champion.apiName) || champion.apiName === "DA_TwistedFate19" ? 0 : DAMAGE_TAKEN_MANA_RATE,
+    ...(champion.apiName === "DA_Jax19" ? { maxChaseCycles: 999 } : {}),
     manaRegenOverride: manaRegenOverrides[champion.apiName],
     ability: {
       name: champion.ability.name,

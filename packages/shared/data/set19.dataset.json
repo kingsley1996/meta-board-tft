@@ -2288,8 +2288,8 @@
             ],
             "duration": 15,
             "tickInterval": 0.25,
+            "stacks": 2,
             "damageType": "magic",
-            "amountMode": "perTick",
             "targets": "current",
             "effectTag": "Toxin",
             "statusName": "Toxin"
@@ -2297,17 +2297,14 @@
           {
             "kind": "damageOverTime",
             "amount": [
-              80,
-              120,
-              290
+              160,
+              240,
+              580
             ],
             "duration": 15,
             "tickInterval": 0.25,
             "damageType": "magic",
-            "amountMode": "perTick",
-            "targets": "adjacentEnemies",
-            "radius": 1,
-            "center": "target",
+            "targets": "nearestToCurrent",
             "count": 2,
             "effectTag": "Toxin",
             "statusName": "Toxin"
@@ -3622,6 +3619,7 @@
             ],
             "duration": 2,
             "tickInterval": 0.5,
+            "amountMode": "perTick",
             "damageType": "magic",
             "targets": "adjacentEnemies",
             "radius": 1,
@@ -4395,7 +4393,8 @@
             "delay": 0.5666666666666667,
             "mode": "blink",
             "destination": "awayFromTarget",
-            "targetSelector": "current"
+            "targetSelector": "current",
+            "maxDistance": 4
           },
           {
             "trigger": "castStart",
@@ -6464,6 +6463,7 @@
             ],
             "duration": 5,
             "tickInterval": 1,
+            "amountMode": "perTick",
             "damageType": "magic",
             "radius": 2,
             "targets": "allEnemies",
@@ -6882,30 +6882,30 @@
             ]
           }
         ],
-"effects": [
-    {
-      "kind": "damage",
-      "amount": [
-        100,
-        150,
-        800
-      ],
-      "damageType": "magic",
-      "targets": "nearestEnemies",
-      "count": 7,
-      "effectTag": "claw",
-      "visuals": [
-        {
-          "kind": "slash",
-          "color": "toxic",
-          "anchor": "target",
-          "duration": 0.25,
-          "size": 0.7,
-          "_perHit": true
-        }
-      ]
-    }
-  ]
+        "effects": [
+          {
+            "kind": "damage",
+            "amount": [
+              100,
+              150,
+              800
+            ],
+            "damageType": "magic",
+            "targets": "nearestEnemies",
+            "count": 7,
+            "effectTag": "claw",
+            "visuals": [
+              {
+                "kind": "slash",
+                "color": "toxic",
+                "anchor": "target",
+                "duration": 0.25,
+                "size": 0.7,
+                "_perHit": true
+              }
+            ]
+          }
+        ]
       }
     },
     "DA_Nidalee19": {
@@ -7470,36 +7470,7 @@
         "description": "Passive: At Combat Start, draw a card for each champion in the shop. If your shop has refreshed this round, gain loot based on the cards drawn!1 or 2 of a Kind: 1/1/100 Gold3 of a Kind: Random champion4 of a Kind: Mystery Box5 of a Kind: Royale Mystery Box!Active: The next 5 attacks gain 100% Attack Speed and are replaced with cards that deal 110/165/2000 magic damage to the target and 30/45/1000 magic damage to 2 nearby enemies.Damage: 165 [110/165/2000]Secondary Damage: 45 [30/45/1000]",
         "castTime": 0.25,
         "status": "partial",
-        "effects": [
-          {
-            "kind": "attackSpeed",
-            "amount": 1,
-            "targets": "self"
-          },
-          {
-            "kind": "damage",
-            "amount": [
-              110,
-              165,
-              2000
-            ],
-            "damageType": "magic",
-            "targets": "current",
-            "effectTag": "card"
-          },
-          {
-            "kind": "damage",
-            "amount": [
-              30,
-              45,
-              1000
-            ],
-            "damageType": "magic",
-            "targets": "nearestEnemies",
-            "count": 3,
-            "effectTag": "card splash"
-          }
-        ],
+        "effects": [],
         "castStartEffects": [
           {
             "kind": "visual",

@@ -1,0 +1,207 @@
+# Kiểm toán Combat Engine — TFT Set 19 (patch 19.2b)
+Ngày kiểm tra: 2026-12-30. Phạm vi: `packages/engine`, `packages/shared/data/set19.dataset.json`, `set19.json`, patch notes Riot/MetaTFT dữ liệu hiện hành.
+## 1. Kết luận nhanh
+- Engine chạy đúng kỹ thuật: deterministic, 126 test pass (sau khi thêm test hồi quy trong lượt này), API/viewer ổn định.
+- **Chưa thể coi là mô phỏng đúng bản live 19.2b**: dữ liệu engine sinh từ MetaTFT lookup PBE 2026-11-29 (trước 19.1), nên 50/94 tướng còn giá trị cũ; trait/item cũng lệch; dataset `version` vẫn `19.1-pbe`.
+- Độ phủ ability: **94/94 đều `partial`**; trait: 2 implemented, 19 partial, 29 unsupported; item: 9 implemented, 124 partial, 26 not-simulated; augment: 25 partial, 347 empty.
+- So với 10 sample reference cũ (capture PBE trước launch): winner khớp 8/10, sai số thời lượng trung bình 3.10s, cast local 412 vs reference 345, spell damage event khớp 1687/2290, frame-health MAE 10s đầu ~134.6. Đây là bằng chứng engine chưa đạt parity đầy đủ ngay cả trên dữ liệu cũ.
+
+## 2. Patch mới nhất và sai lệch dữ liệu
+- Live hiện tại: **19.2 (2026-12-15) + mid-patch 19.2b (2026-12-18)**. 19.3 mới ở PBE, dự kiến 2027-01-06 (Locke heal, Karthus floor, Star Power trở lại) — không nên áp vào live.
+- 19.2b: Annie Shield 325/375/525 → **300/350/475**; Jax empowered attack 200/300/480 → **190/285/450**. Cả hai chưa có trong lookup/dataset.
+- 19.2 main thay đổi 50 tướng so với lookup engine đang dùng (chi tiết ở mục 5). Ví dụ: Lillia heal 305→330, Neeko 70/105→74/110, Varus mana 70→65, Ziggs passive 40/60/90→33/50/75, Jax EDM 50/75→42/63, Ashe/Graves on-hit effectiveness 60→45/40%, K'Sante shield 550→600, Jinx missile 49/74→51/77 (theo lookup), Dr Mundo armor/MR 60→65, Sona mana 220→240, ...
+- Trait 19.2 chưa áp vào `traitOverrides`/parser: Arcanist 6 (30/75→35/80%), Classical (heal 10→8%, 6-piece amp 35→38%), Heartsteel 7 (+120→+140%), Hitmaker 4 (40→45%), True Damage (penalty 20→10%, bling 20→22).
+- Item: lookup hiện tại đổi 13 item (Randuin AllyResists 33→40, Adaptive Helm tank 30→35, Blighting Jewel MR shred 3→2, Forbidden Idol shield conversion 40→50, Gold Collector gold chance 33→25, Lich Bane proc 200→175, RFC amp 105→108%, Seeker Armguard 10→15/omnivamp 20→25%, Dragon's Claw HP 6→9%, Nashor AS 10→15%, Steadfast HP 250→300...). Ngoài ra 19.1 đã đổi nhiều core item nhưng dataset vẫn dùng `itemStatOverrides` đo từ sample cũ.
+- `set19.json` / dataset `generatedAt` là 2026-11-29 (PBE), không phải dữ liệu live; `set19.dataset.json` chỉ được sửa các fix DOT/TF/Aurora trong lượt này, chưa regenerate toàn bộ theo 19.2.
+
+## 3. Đã sửa trong lượt kiểm tra này
+- **DOT `amountMode`**: sửa Renata Glasc (Toxin tổng chia đều theo tick, 2 stack lên target + 1 stack lên 2 mục tiêu gần nhất), Malzahar pulse (`perTick`), Dr. Mundo Big Business (`perTick`). Thêm hỗ trợ `stacks` cho DoT (khóa riêng từng stack, không ghi đè nhau).
+- **Target selector**: `adjacentEnemies` trước đây luôn gồm cả center dù `includeCenter` không bật; `nearestToCurrent` luôn gồm chính current target. Đã sửa (Renata/Qiyana hưởng lợi; first tick Renata khớp reference 4 event 5 damage: 2 stack target + 2 mục tiêu kề).
+- **Summon spawn**: `spawnSummon` trước đây coi ô của source là trống (loại trừ source khỏi check occupied) nên Boy Band clone 1 đè lên Rakan. Đã sửa; sample 7 clone hexes giờ khớp reference `(2,0)` và `(2.5,0.87)`.
+- **Twisted Fate**: bỏ double-count (dataset từng áp card/splash ngay khi cast + cộng 100% AS vĩnh viễn), chuyển sang module: 5 đòn card thay basic attack, splash 2 mục tiêu khác (không bắn vào bản thân), AS +100% tạm thời rồi trả lại, card có `ab` flag. Giá trị card vẫn dùng bảng cũ chờ update 19.2.
+- **Taliyah**: wave dùng `kind: "stun"` thật thay vì status tên "Stun" không có CC.
+- **Evelynn**: teleport behind target bị kẹp trong bàn (trước đây có thể ra ngoài board, gây lỗi path/occupancy).
+- **Aurora**: thêm `maxDistance: 4` cho blink away (19.2 giảm 10→4 hex).
+- Thêm `packages/engine/test/audit-fixes.test.ts` (7 test hồi quy cho các lỗi trên).
+
+## 4. Lỗi/cơ chế còn thiếu hoặc sai (ưu tiên cao)
+1. **Status không có hiệu lực số học**: engine chỉ lưu status; `statusValue` không được dùng. Các status đang vô tác dụng gồm `Weaken` (Lillia), `Shred` trên ability (Malzahar/Leona/Xayah), `Slow` (Yorick), durability (`Darkest Hour` Vayne, `Malice`/Evelynn), `Demon Form Damage Amp` (Swain), `Wukong Resist Steal`, `ezreal-mark`, `Senna Mark`, `Leona MR shred`, `Xayah shred`... Ngoài ra `Shred`/`Sunder` từ item chỉ chạy trên basic attack (`bounce===0 && tag==="attack"`), trong khi mô tả Void Staff/Last Whisper ghi "Attacks and Ability damage"; Tango chỉ trigger burn/wound trên attack chứ không trên ability damage.
+2. **Trait coverage quá thấp**: 29 trait unsupported, 19 partial. Các trait ảnh hưởng trực tiếp combat như K/DA, Heartsteel, True Damage, Juggernaut, Choreographer, EDM, Rock (Infernal Idol không được engine summon), Classical (Captivate chưa có tác dụng), Tango (chỉ một phần), Manager, Beach Pop (instruments bị strip khỏi request, không có buff/mana regen/kích hoạt vùng), ...). Boy Band chỉ spawn clone tĩnh, không copy item/giảm 70% damage đầy đủ; Disco thiếu Disco Fever; Swiftstriker thiếu ramp 2s; Hyperpop/Illbeats/Pentakill/Hitmaker/Renegade/Prodigy/Collab/Ionic Spark chỉ có một phần static modifier.
+3. **Item coverage**: 9 implemented (8 component + Last Whisper); 124 partial chủ yếu chỉ cộng stats tĩnh; 26 not-simulated. Thiếu gần hết passive quan trọng: Bloodthirster shield/omnivamp trigger, Crownguard trigger, Protector's Vow, Sterak, Edge of Night, Giant Slayer, Jeweled Gauntlet/Infinity Edge Precision (ability crit), Striker's Flail, Morellonomicon/Red Buff/Sunfire burn-wound, Bramble/Dragon's Claw, Warmog..., Radiant/Artifact effects. `itemStatOverrides` trong build script còn dùng số đo sample cũ, lệch 19.1/19.2.
+4. **Augment coverage**: 347/372 augment `empty`, 25 chỉ có static modifier; mọi augment combat phức tạp đều chỉ cảnh báo "not implemented".
+5. **Mana/targeting/timing là sample-calibrated, chưa live**: rules.version `19.1-pbe`; `rules.mana.manaPerAttackByRole` và `manaPerDamageTaken` không được engine dùng; tướng không có override dùng mặc định 10 mana/attack, 0.05 damage-taken, castTime 0.25s. Cast drift/over-cast: 412 vs 345 casts trên 10 sample; sample 8 và 9 sai winner.
+6. **Một số champion module hard-code số cũ hoặc sai**: Gwen (snip under-damage / formula lệch), Nunu (DOT all-enemy không mô phỏng banh lăn, 108 event vs 23 ref), Rell (module only mounted khi status infinite nhưng cast cho Mounted 4s → damage 0 trong samples), Dr Mundo (thiếu Pumped Up), Zoe/Lux/Briar/Camille/Karthus/Thresh/Senna... thiếu các nhánh ability; bảng chi tiết từng tướng ở mục 6.
+7. **Sai lệch thứ tự tấn công/target/position**: health MAE 10s đầu ~134.6, position MAE ~0.269; nhiều target hit khớp amount nhưng lệch target (spellDamage targetMatches 593/2290). Cần coi các con số này là sai số thực tế của engine hiện tại.
+
+## 5. 50 tướng có thay đổi số liệu giữa lookup engine (PBE 2026-11-29) và lookup 19.2 (2026-12-15)
+Đây là các giá trị cần đưa vào dataset/patch layer; Annie/Jax còn thêm thay đổi 19.2b tay (shield/empowered attack).
+
+- **Ahri** (`DA_19_Ahri`): MagicDamageCalc1 [28,42,400,680]→[27,40,400,680]
+- **Akali** (`DA_Akali_TrueDamage19`): MagicDamageCalc1 [520,780,9999,20000]→[550,835,9999,20000]; MagicDamageCalc2 [86.6667,130,1666.5,3333.3333]→[91.6667,139.1667,1666.5,3333.3333]; DurabilityCalc1 [1.25,1.25,1.25,1.25]→[1.3,1.3,1.3,1.3]
+- **Alune** (`DA_Alune19`): MagicDamageCalc2 [30,45,72,122]→[35,52,72,122]
+- **Aphelios** (`DA_Aphelios19`): AD 60→65; Mana đầu 40→50; PhysicalDamageCalc1 [375,565,3300,9500]→[375,565,8300,9500]; PhysicalDamageCalc2 [56.25,84.75,3300,9500]→[56.25,84.75,8300,9500]; PhysicalDamageCalc3 [7,10,200,300]→[9,14,200,300]
+- **Bard** (`DA_Bard19`): MagicDamageCalc1 [265,400,650,1105]→[265,400,690,1175]
+- **Briar** (`DA_Briar19`): PhysicalDamageCalc2 [80,120,190,340]→[83,125,210,355]
+- **Camille** (`DA_Camille19`): PhysicalDamageCalc1 [240,360,585,1030]→[255,380,610,1055]
+- **Dr. Mundo** (`DA_DrMundo19`): Armor 60→65; MR 60→65; HealthCalc2 [130,130,1300,1300]→[156,156,1300,1300]; GenericCalc1 [555,605,4300,5300]→[606,706,4300,5300]
+- **Evelynn** (`DA_Evelynn19`): GenericCalc1 [1.4,1.4,1.4,1.4]→[1.35,1.35,1.35,1.35]
+- **Ezreal** (`DA_Ezreal19`): PhysicalDamageCalc1 [220,330,510,870]→[230,345,530,905]; PhysicalDamageCalc2 [72.6,108.9,168.3,287.1]→[75.9,113.85,174.9,298.65]
+- **Galio** (`DA_Galio19`): ShieldCalc1 [435,510,660,810]→[410,460,660,810]
+- **Garen** (`DA_Garen19`): HealthCalc1 [506,556,2556,2156]→[531,591,1656,2156]; PhysicalDamageCalc1 [70,105,2800,1020]→[70,105,1500,2000]
+- **Gragas** (`DA_Gragas19`): HealthCalc1 [79,85,93,104]→[74,79,84,94]
+- **Gwen** (`DA_Gwen19`): GenericCalc1 [830,1300,8000,99999]→[870,1375,8000,99999]
+- **Jax** (`DA_Jax19`): MagicDamageCalc2 [50,75,115,200]→[42,63,100,170]
+- **Jinx** (`DA_Jinx19`): PhysicalDamageCalc1 [49,74,380,690]→[51,77,380,690]
+- **Kai'Sa** (`DA_Kaisa19`): PhysicalDamageCalc1 [39,59,95,160]→[41,62,100,170]
+- **Kayle** (`DA_Kayle19`): MagicDamageCalc1 [40,60,500,380]→[45,67,500,380]; MagicDamageCalc3 [42,63,480,800]→[45,68,480,800]
+- **K'Sante** (`DA_KSante19`): ShieldCalc1 [550,650,800,950]→[600,700,850,1000]
+- **Lee Sin** (`DA_LeeSin19`): HP 1200→1300; PhysicalDamageCalc1 [190,300,10560,10560]→[215,340,10560,10560]; PhysicalDamageCalc2 [256.5,405,14256,14256]→[290.25,459,14256,14256]; GenericCalc1 [85.5,135,4752,4752]→[96.75,153,4752,4752]; PhysicalDamageCalc3 [475,750,26400,26400]→[483.75,765,23760,23760]
+- **Leona** (`DA_Leona19`): ShieldCalc1 [600,750,2000,3500]→[625,775,1500,2500]
+- **Lillia** (`DA_Lillia19`): HealthCalc1 [305,375,575,775]→[330,400,600,800]
+- **Locke** (`DA_Locke19`): AS 0.9→0.85
+- **Malzahar** (`DA_Malzahar19`): MagicDamageCalc1 [260,390,625,1105]→[275,415,660,1122]
+- **Miss Fortune** (`DA_MissFortune19`): AD 80→85; AS 0.8→0.85
+- **Mordekaiser** (`DA_Mordekaiser19`): HP 1200→1250; MagicDamageCalc1 [300,480,3000,3000]→[315,500,3000,3000]
+- **Neeko** (`DA_Neeko19`): MagicDamageCalc1 [70,105,155,275]→[74,110,165,285]
+- **Nidalee** (`DA_Nidalee19`): MagicDamageCalc1 [360,540,3000,9999]→[360,540,8000,9999]; MagicDamageCalc2 [140,210,2000,3400]→[150,225,4000,4000]; HealthCalc1 [325,500,2000,5100]→[350,525,2000,5100]
+- **Pyke** (`DA_Pyke19`): PhysicalDamageCalc1 [320,515,4000,4000]→[300,470,8000,8000]; PhysicalDamageCalc2 [100,150,800,1360]→[90,135,1000,1360]
+- **Rakan** (`DA_Rakan19`): MagicDamageCalc1 [115,190,2400,6000]→[125,210,2400,6000]
+- **Renata Glasc** (`DA_RenataGlasc19`): MagicDamageCalc3 [160,240,580,985]→[175,260,600,1000]
+- **Seraphine** (`DA_Seraphine19_Indie`): MagicDamageCalc1 [550,825,1240,2110]→[520,780,1150,1955]
+- **Smeech** (`DA_Smeech19`): PhysicalDamageCalc3 [215,325,2600,3400]→[215,330,2600,3400]; PhysicalDamageCalc2 [12,18,350,500]→[10,15,350,500]; ShieldCalc1 [250,375,40000,40000]→[250,325,40000,40000]; PhysicalDamageCalc1 [100,150,4000,4000]→[225,350,6600,6600]
+- **Sona** (`DA_Sona19`): Mana tối đa 220→240; MagicDamageCalc1 [1650,2600,9999999,9999999]→[1750,2750,9999999,9999999]; ShieldCalc2 [250,500,99999,99999]→[300,650,99999,99999]
+- **Thresh** (`DA_Thresh19`): MagicDamageCalc1 [80,100,1000,1700]→[50,75,1000,1700]; HealthCalc1 [300,400,2000,2550]→[340,475,1500,2550]; GenericCalc1 [6.6667,8.3333,83.3333,141.6667]→[4.1667,6.25,83.3333,141.6667]
+- **Tristana** (`DA_Tristana19`): PhysicalDamageCalc1 [140,210,315,530]→[155,230,345,585]; PhysicalDamageCalc2 [280,420,630,1060]→[310,460,690,1170]
+- **Twisted Fate** (`DA_TwistedFate19`): MagicDamageCalc2 [110,165,2000,5000]→[125,190,2000,5000]
+- **Varus** (`DA_Varus19`): Mana tối đa 70→65
+- **Vayne** (`DA_Vayne19`): GenericCalc1 [0.25,0.25,0.25,0.25]→[0.2222,0.2222,0.2222,0.2222]; GenericCalc2 [2,2,2,2]→[1.8,1.8,1.8,1.8]; DurabilityCalc1 [0.75,0.75,0.75,0.75]→[0.7778,0.7778,0.7778,0.7778]
+- **Vi** (`DA_Vi19`): ShieldCalc1 [300,400,500,625]→[300,400,2500,625]; PhysicalDamageCalc1 [130,200,1000,1000]→[130,200,8000,1000]; PhysicalDamageCalc2 [35,55,400,680]→[35,55,500,680]
+- **Vladimir** (`DA_Vladimir19`): MagicDamageCalc1 [120,180,999,999]→[110,165,1500,2000]
+- **Wukong** (`DA_Wukong19`): HealthCalc1 [483,558,2108,2608]→[508,608,2108,2608]
+- **Xayah** (`DA_Xayah19`): PhysicalDamageCalc1 [25,38,166,282]→[26,40,166,282]
+- **Yone** (`DA_Yone19`): PhysicalDamageCalc1 [40,60,350,595]→[42,63,350,595]; PhysicalDamageCalc2 [185,280,1500,1500]→[235,350,1500,1500]; MagicDamageCalc1 [40,60,350,595]→[42,63,350,595]; MagicDamageCalc2 [185,280,1500,1500]→[235,350,1500,1500]; GenericCalc1 [1.25,1.25,1.25,1.25]→[1.3,1.3,1.3,1.3]
+- **Yorick** (`DA_Yorick19`): HealthCalc1 [544,629,2104,2104]→[579,669,1604,2104]
+- **Yunara** (`DA_Yunara19`): PhysicalDamageCalc1 [16,25,37,62]→[17,26,40,68]
+- **Yuumi** (`DA_Yuumi19`): MagicDamageCalc1 [195,295,1500,2550]→[200,300,1500,2550]
+- **Zac** (`DA_Zac19`): HealthCalc1 [631,681,2656,10155]→[631,681,1656,3156]
+- **Zeri** (`DA_Zeri19`): GenericCalc1 [1.4,1.4,1.4,1.4]→[1.35,1.35,1.35,1.35]
+- **Ziggs** (`DA_Ziggs19`): MagicDamageCalc3 [40,60,90,150]→[33,50,75,130]
+
+## 6. Kiểm tra từng tướng (94/94)
+Cột `Effect` là các effect data-driven hiện có trong dataset (không tính visual); `Hook` là module `champions/*.ts`. Tất cả 94 đều `status=partial`; các ghi chú nêu phần thiếu/rủi ro chính.
+
+| Tướng | Cost | Hook | Effect data-driven | Δ19.2 | Ghi chú kiểm tra |
+|---|---:|---|---|---|---|
+| **Elise** (`DA_Elise19`) | 1 | — | damage→current; stun→current | — | Stun + damage hiện tại; thiếu dạng nhện/đổi kỹ năng và một phần hiệu ứng. |
+| **Gnar** (`DA_Gnar19`) | 1 | gnarBehavior | — | — | Passive đòn thứ 3 (module) + +9% AS; giá trị module hard-code, chưa theo bảng 19.2. |
+| **Katarina** (`DA_Katarina19`) | 1 | — | damage→adjacentEnemies×2; damage→current; status:Captivate→adjacentEnemies; status:Captivate→current | — | 2 lần damage + Captivate; thiếu các nhánh hiệu ứng dao găm/điều kiện. |
+| **Kayn** (`DA_Kayn19`) | 1 | — | damage→nearestEnemies×2 | — | Dash + damage; thiếu dạng Shadow Assassin/Heartsteel upgrade. |
+| **Kennen** (`DA_Kennen19`) | 1 | kennenBehavior | — | — | Tick điện mỗi giây + giảm sát thương phẳng; giảm sát thương chưa scale AP; không cast (đúng passive). |
+| **Kobuko** (`DA_Kobuko19`) | 1 | — | status:Amp Up→self; healOverTime:Amp Up→self | — | HoT hard-code 50/60/75 (lookup hiện tại 42/52/67); thiếu passive Hype → max Health. |
+| **Lillia** (`DA_Lillia19`) | 1 | — | heal→self; damage→adjacentEnemies; status:Weaken→adjacentEnemies | có | Heal + damage + Weaken; Weaken chưa giảm Damage Amp; heal 305 chưa cập nhật 19.2 (330). |
+| **Neeko** (`DA_Neeko19`) | 1 | — | damage→current×3 | có | 3 hit hiện tại; thiếu cộng AP vĩnh viễn khi kill; damage 70/105/155 chưa cập nhật 19.2 (74/110/165). |
+| **Olaf** (`DA_Olaf19`) | 1 | olafBehavior | — | — | Attack heal + lethal revive/drain (module); thiếu mana/AS chuẩn theo patch nếu có khác. |
+| **Sett** (`DA_Sett19`) | 1 | — | heal→self; damage→current×2 | — | Heal + 2 hit; thiếu Heartsteel upgrade và passive heal mỗi 4s. |
+| **Taric** (`DA_Taric19`) | 1 | — | shield→self; shield→lowestHpAlly | — | Shield self + lowest HP ally; thiếu hiệu ứng/phụ thuộc khác. |
+| **Varus** (`DA_Varus19`) | 1 | — | damage→current; damage→adjacentEnemies | có | Damage chính + nổ phụ; mana 30/70 chưa cập nhật 19.2 (30/65); thiếu Slow 20%. |
+| **Yunara** (`DA_Yunara19`) | 1 | yunaraBehavior | status:Yunara Orb→self | có | Chỉ status đánh dấu; orb passive module nhận [16,25,37] chưa cập nhật 19.2 (17/26/40). |
+| **Ziggs** (`DA_Ziggs19`) | 1 | ziggsBehavior | damage→current; damage→adjacentEnemies | có | Bomb active data-driven; passive on-hit [40,60,90] trong module chưa cập nhật 19.2 (33/50/75). |
+| **Zoe** (`DA_Zoe19`) | 1 | — | damage→farthestEnemy | — | Damage farthest; passive spell drop chưa mô phỏng; values chưa cập nhật 19.2 nếu có. |
+| **Annie** (`DA_Annie19`) | 2 | — | shield→self; damage→nearestEnemies×2; status:burn→nearestEnemies×2; status:wound→nearestEnemies×2 | — | Shield 325/375/525 chưa cập nhật 19.2b (300/350/475); burn/wound có status nhưng Wound chỉ giảm heal 33% cứng khi có status. |
+| **Ashe** (`DA_Ashe19`) | 2 | asheBehavior | status:Feelin' Shot Shot Shot→self | — | Module 6 attack bắn 3 mũi; chưa mô phỏng on-hit effectiveness 45% của 19.2; giá trị arrow/chỉ số cũ. |
+| **Camille** (`DA_Camille19`) | 2 | — | damage→nearestEnemies×2 | có | Active 2 mục tiêu gần nhất; thiếu passive hookshot khi target chết; damage chưa cập nhật 19.2 (255/380/610). |
+| **Ezreal** (`DA_Ezreal19`) | 2 | — | status:ezreal-mark→current; damage→current; damage→adjacentEnemies | có | Hai damage + mark; thiếu nâng cấp Heartsteel; giá trị chưa cập nhật 19.2. |
+| **Gragas** (`DA_Gragas19`) | 2 | gragasBehavior | status:fan-clubbing→self; healOverTime:Fan Clubbing→self | có | Cast status + HoT hard-code 25/tick + bonus attack module [117,137,157]; heal chưa lấy từ lookup 19.2 (74/79/84), hiệu ứng K/DA 3★ chưa nhân. |
+| **Illaoi** (`DA_Illaoi19`) | 2 | — | heal→self; damage→current | — | Heal + damage; thiếu quest Fame/Platinum. |
+| **Jax** (`DA_Jax19`) | 2 | — | damage→current; attackSpeed→self; status:jax-as→self | có | Damage/AS buff; thiếu EDM laser beams; damage 200/300/480 chưa cập nhật 19.2b (190/285/450). |
+| **Karthus** (`DA_Karthus19`) | 2 | — | damage→current | — | Damage hiện tại; thiếu recast 70% khi target chết; giá trị damage chưa cập nhật 19.2. |
+| **Lucian** (`DA_Lucian19`) | 2 | — | damage→current; damage→current | — | Dash + 2 hit; thiếu một số hiệu ứng đòn/phụ. |
+| **Lulu** (`DA_Lulu19`) | 2 | luluBehavior | — | — | Module Whimsy/Wild Growth; attack speed [0.45,0.55,0.65] lệch lookup hiện tại [0.8,0.9,1]; on-hit effectiveness 19.2 chưa xử lý. |
+| **Lux** (`DA_Lux19`) | 2 | — | damage→current | — | Damage mục tiêu; thiếu damage lan sang mục tiêu phụ; giá trị chưa cập nhật 19.2. |
+| **Nasus** (`DA_Nasus19`) | 2 | — | zone:Art Guardian; healOverTime:Art Guardian→self; healOverTime:Art Guardian Ally→allAlliesExceptSelf; status:Captivate→nearestEnemies×4 | — | Zone + HoT self/ally + Captivate; giá trị/heal sample-derived, chưa theo lookup 19.2. |
+| **Qiyana** (`DA_Qiyana19`) | 2 | — | damage→current; damage→nearestToCurrent×2 | — | 2 damage (đã sửa nearestToCurrent loại current); thiếu 4 màu nguyên tố và passive. |
+| **Renata Glasc** (`DA_RenataGlasc19`) | 2 | — | damageOverTime:Toxin:Toxin→current; damageOverTime:Toxin:Toxin→nearestToCurrent×2; status:Captivate→current | có | Đã sửa DOT tổng thay vì perTick + 2 stack + 2 mục tiêu gần; values 19.2 chưa cập nhật; Classical/Captivate trait chưa mô phỏng. |
+| **Renekton** (`DA_Renekton19`) | 2 | — | status:Crocodile Rock→self; maxHealth→self; damage→adjacentEnemies×2 | — | Max Health + AoE 2 hit; thiếu scale theo máu/phụ thuộc. |
+| **Samira** (`DA_Samira19`) | 2 | — | damage→current×10 | — | 10 hit lên current; thiếu crit/Captivate và điều kiện. |
+| **Seraphine** (`DA_Seraphine19_Indie`) | 2 | — | damageOverTime:stream:Stream→current | có | Stream DOT tổng; thiếu Rising Star/Superstar; damage chưa cập nhật 19.2 (520/780/1150). |
+| **Tristana** (`DA_Tristana19`) | 2 | — | damage→nearestEnemies; damage→nearestEnemies; damage→nearestEnemies | có | 3 đợt nổ delayed; thiếu điều kiện split; damage chưa cập nhật 19.2 (155/230/345, 310/460/690). |
+| **Amumu** (`DA_Amumu19`) | 3 | — | heal→self; damage→nearestEnemies×4; stun→nearestEnemies×4 | — | Heal + damage + stun 4 mục tiêu; giá trị sample-derived. |
+| **Bard** (`DA_Bard19`) | 3 | — | damage:meep→current×7 | có | 7 meep damage; thiếu hiệu ứng đường đi/slow; giá trị chưa cập nhật 19.2. |
+| **Braum** (`DA_Braum19`) | 3 | — | shield→self; damage→adjacentEnemies; stun→adjacentEnemies; status:Knockup→adjacentEnemies | — | Shield + damage/stun/knockup; shield/damage chưa cập nhật nếu lookup đổi. |
+| **Briar** (`DA_Briar19`) | 3 | — | heal→self; status:Frenzy→self; attackSpeed→self; damage→adjacentEnemies | có | Heal + dash + 200% AS 3s + AoE; thiếu 3 đòn slash [80,120,190] và heal 19.2 [83,125,210] cho phần liên quan. |
+| **Draven** (`DA_Draven19`) | 3 | — | damage→current; zone:vortex | — | Hit + vortex zone; sample-derived, ít thay đổi. |
+| **Ekko** (`DA_Ekko19`) | 3 | ekkoBehavior | heal→self; damage→current | — | Passive rewind module + heal + damage; heal chưa cập nhật lookup nếu cần; 19.2 buffs. |
+| **Evelynn** (`DA_Evelynn19`) | 3 | evelynnBehavior | status:Malice→self; damage→current; damage→nearestEnemies×2 | có | Teleport (đã kẹp trong bàn) + untargetable + 2 damage; thiếu durability 50%, ignore 40% MR (1.35 mới), passive mất khi hết 15s chưa rõ. |
+| **Galio** (`DA_Galio19`) | 3 | — | shield→self; damage→current; stun→current | có | Shield + damage + stun; shield 435/510/660 chưa cập nhật 19.2 (410/460/660). |
+| **K'Sante** (`DA_KSante19`) | 3 | — | shield→self; damage→current; stun→current; status:Stun→current | có | Shield + dash + damage/stun; shield chưa cập nhật 19.2 (600/700/850/1000); thiếu taunt và Heartsteel upgrade. |
+| **Kai'Sa** (`DA_Kaisa19`) | 3 | kaisaBehavior | attackSpeed→self | có | AS buff + passive 3 đòn missile module [20,35,175]; values passive chưa theo lookup 19.2. |
+| **Malzahar** (`DA_Malzahar19`) | 3 | — | damageOverTime:beam:Shred→current; damageOverTime:pulse:Shred→adjacentEnemies; status:Shred→adjacentEnemies | có | Partial: chỉ các effect liệt kê; thiếu điều kiện/passive/scale phức tạp. |
+| **Senna** (`DA_Senna19`) | 3 | sennaBehavior | damage→current; status:Senna Mark→current | — | Partial: chỉ các effect liệt kê; thiếu điều kiện/passive/scale phức tạp. |
+| **Swain** (`DA_Swain19`) | 3 | swainBehavior | status:Demon Form→self; maxHealth→self; zone:Demon Form | — | Partial: chỉ các effect liệt kê; thiếu điều kiện/passive/scale phức tạp. |
+| **Syndra** (`DA_Syndra19`) | 3 | — | damage→current; damage→nearestEnemies | — | Partial: chỉ các effect liệt kê; thiếu điều kiện/passive/scale phức tạp. |
+| **Tibbers** (`DA_Tibbers19`) | 3 | — | shield→self | — | Chỉ shield self; ability còn lại chưa mô phỏng; base HP override 1000. |
+| **Viego** (`DA_Viego19`) | 3 | — | damage:sword→current×10 | — | Partial: chỉ các effect liệt kê; thiếu điều kiện/passive/scale phức tạp. |
+| **Ahri** (`DA_19_Ahri`) | 4 | — | status:Fox-Fire→self; damage:fox-fire→current×6 | có | Partial: chỉ các effect liệt kê; thiếu điều kiện/passive/scale phức tạp. |
+| **Alistar** (`DA_Alistar19`) | 4 | — | heal→self; damage→adjacentEnemies; stun→adjacentEnemies; status:Knockup→adjacentEnemies | — | Heal + damage/stun/knockup bán kính 3; sample-derived. |
+| **Alune** (`DA_Alune19`) | 4 | — | damage→current; damage→adjacentEnemies | có | Damage chính + nổ phụ split; damage phụ chưa cập nhật 19.2. |
+| **Aurora** (`DA_Aurora19`) | 4 | — | damage→highestHpEnemies×2×3 | — | Damage 2 mục tiêu highest-HP ×3; đã thêm maxDistance 4 (19.2); thiếu damage phụ 95/145/1500 cho phần còn lại và dùng tỉ lệ HP thay vì HP tuyệt đối. |
+| **Garen** (`DA_Garen19`) | 4 | — | heal→self; damage→nearestEnemies×4; status:Weaken→nearestEnemies×4 | có | Heal + damage nearest 4 + Weaken; heal hard-code lệch lookup 19.2; thiếu hiệu ứng khác. |
+| **Graves** (`DA_Graves19`) | 4 | gravesBehavior | status:Left Hand Free→self | — | Module 2 attack bullet 5 tia + AS; thiếu on-hit effectiveness 40% (19.2) và on-kill thêm attack; giá trị bullet có thể stale. |
+| **Jhin** (`DA_Jhin19`) | 4 | jhinBehavior | — | — | Passive đòn 4 + violin + Captivate; sample-derived, có thể lệch patch. |
+| **Jinx** (`DA_Jinx19`) | 4 | — | missiles:missile→nearestEnemies×3×16 | có | 16 missile × 3 mục tiêu; damage chưa cập nhật 19.2 (45/68). |
+| **Kayle** (`DA_Kayle19`) | 4 | kayleBehavior | status:Ascension→self; attackSpeed→self; damage:sword rain→adjacentEnemies | có | AS + sword rain delay 5.7; thiếu từng sword bonus [45,68] (19.1) và damage chưa cập nhật. |
+| **Leona** (`DA_Leona19`) | 4 | — | shield→self; missiles:light→nearestEnemies×3×7; status:Leona MR shred→nearestEnemies×3 | có | Shield + missiles + status shred; status shred không giảm MR; shield chưa cập nhật 19.2 (625/775/1500/2500). |
+| **Locke** (`DA_Locke19`) | 4 | — | damage→farthestEnemy×3; status:Locke Mark→nearestEnemies×3 | có | Dash + 3 damage farthest + mark; 19.2 AS 0.9→0.85 chưa cập nhật; 19.3 PBE heal chưa live. |
+| **Mel** (`DA_Mel19`) | 4 | — | missiles:Blues→nearestEnemies×3×30 | — | Missiles 30 lần + amp theo stack Blues; sample-derived. |
+| **Shyvana** (`DA_Shyvana19`) | 4 | — | shield→self | — | Chỉ shield self `{ap:4,maxHealth:0.1}`; thiếu phần lớn ability thật nếu có. |
+| **Thresh** (`DA_Thresh19`) | 4 | — | heal→self; status:Captivate→farthestEnemy; status:Dark Passage Drained→nearestEnemies×3 | có | Heal + Captivate + drain status; thiếu drain max HP thực, damage/heal theo 3 mục tiêu, durability 15%; giá trị chưa cập nhật 19.2. |
+| **Vayne** (`DA_Vayne19`) | 4 | — | status:Darkest Hour→self; damage→current×3; damage:Darkest Hour→current×3 | có | 3 physical + 3% max HP true + Darkest Hour status; durability chưa áp dụng; giá trị chưa cập nhật 19.2. |
+| **Wukong** (`DA_Wukong19`) | 4 | — | heal→self; heal→self; damage→nearestEnemies×3×2; status:Wukong Resist Steal→nearestEnemies×3 | có | 2 heal + damage + resist steal status; status resist steal chưa áp dụng; heal hard-code lệch lookup 19.2. |
+| **Xayah** (`DA_Xayah19`) | 4 | — | damage:feather→current×30; status:Xayah shred→current | có | 30 feather damage + shred status; shred không giảm MR; damage chưa cập nhật 19.2. |
+| **Yasuo** (`DA_Yasuo19`) | 4 | — | dash→current; damage→nearestEnemies×2 | — | Dash + damage 2 mục tiêu; thiếu passive/cộng dồn. |
+| **Yone** (`DA_Yone19`) | 4 | yoneBehavior | missiles:Yone strike→nearestEnemies×3×10; damage:final→current | có | 10 strike + final slash + passive module; giá trị 19.1/19.2 chưa cập nhật (42/63, 235/350). |
+| **Yorick** (`DA_Yorick19`) | 4 | — | heal→self; healOverTime:solo heal→self; zone:solo; damage:final note→adjacentEnemies; status:Slow→adjacentEnemies | có | Heal + HoT + zone + final note/slow; slow không giảm AS; heal/zone lệch lookup 19.2; status slow chưa dùng. |
+| **Yuumi** (`DA_Yuumi19`) | 4 | yuumiBehavior | damage→current; status:Yuumi Discs→current | có | Main damage + 2 pop module; thiếu stack disc MR shred/topple; values chưa cập nhật 19.2. |
+| **Zac** (`DA_Zac19`) | 4 | — | heal→self; healOverTime:charge heal→self; status:Charging→self; damage→adjacentEnemies; stun→adjacentEnemies; status:Knockup→adjacentEnemies | có | Heal + HoT + damage/stun/knockup; durability chưa áp dụng; heal 2★/3★ hard-code lệch lookup 19.2 (681/1656). |
+| **Akali (K/DA)** (`DA_AkaliKDA19`) | 5 | — | — | — | Movement dash qua đường dài + onContact damage/Painted; thiếu nhiều hiệu ứng K/DA passive; sample partial. |
+| **Akali** (`DA_Akali_TrueDamage19`) | 5 | — | status:Shroud→self; damage→current; damage→current×10 | có | Blink behind + shroud status + damage + repeat; durability/FreeStyle chưa mô phỏng; giá trị chưa cập nhật 19.2. |
+| **Aphelios** (`DA_Aphelios19`) | 5 | apheliosBehavior | damage:bolt→nearestEnemies×3; attackSpeed→self | có | Active bolt + AS module chakram [7,10,200]; chưa cập nhật 19.2 (AD 65, mana 50, chakram 9/14/200). |
+| **Dr. Mundo** (`DA_DrMundo19`) | 5 | — | status:Big Business→self; healOverTime:Big Business→self; damageOverTime:Big Business:Big Business→allEnemies | có | Đã sửa DoT perTick; passive Pumped Up (3000 HP → max HP/attack) chưa có; heal hard-code; stats 19.2 armor/MR 65 chưa cập nhật. |
+| **Gwen** (`DA_Gwen19`) | 5 | gwenBehavior | damage:snip→current | có | Passive Glimmer + snip hard-code [920,1435,12000]; lookup 19.2 GenericCalc1 [870,1375,8000] + MagicDamageCalc3/Calc2; under-damage lớn. |
+| **Janna** (`DA_Janna19`) | 5 | — | damage:dragon→nearestEnemies×3 | — | 3 missile dragon damage; thiếu shield/tornado/knockup và Windblessed. |
+| **Lee Sin** (`DA_LeeSin19`) | 5 | — | damage:Dragon Slam→current; damage:Tempest Spin→current; damage:aoe→adjacentEnemies | có | Bộ 3 damage delayed; thiếu shield/passive; HP/damage chưa cập nhật 19.2. |
+| **Miss Fortune** (`DA_MissFortune19`) | 5 | — | damage:pinball→current×12 | có | 12 pinball damage; thiếu bounce/execute; damage/AS chưa cập nhật 19.2. |
+| **Mordekaiser** (`DA_Mordekaiser19`) | 5 | mordekaiserBehavior | status:Hand of Doom→self; damage:claw→nearestEnemies×7 | có | Claw dataset + slam/omnivamp module; durability/pull/+range chưa có; module slam [300,480,3000] chưa cập nhật 19.2 (315/500). |
+| **Nidalee** (`DA_Nidalee19`) | 5 | — | damage:pounce→nearestEnemies×4 | có | Dash + pounce ×4; thiếu Mariachi biến hình và Dance of Life/Pounce Party; values 19.2 chưa cập nhật. |
+| **Nunu & Willump** (`DA_Nunu19`) | 5 | — | status:Disco Ball→self; damageOverTime:disco ball:Disco Ball→allEnemies | — | DOT allEnemies hard-code, không mô phỏng banh lăn/passive; lệch số lượng event lớn (local 108 vs ref 23 ở sample5); mana regen passive chưa có. |
+| **Pyke** (`DA_Pyke19`) | 5 | — | damage:X→current; damage:X→nearestEnemies×3 | có | 2 damage X; thiếu execute/reset/gold; damage chưa cập nhật 19.2. |
+| **Rell** (`DA_Rell19`) | 5 | rellBehavior | shield→self; status:Mounted→self | — | Shield + Mounted status; module mounted đòi status vô hạn nên 4s Mounted từ cast không kích hoạt; damage local =0 trong samples dù ref có; thiếu Beat Master đầy đủ. |
+| **Taliyah** (`DA_Taliyah19`) | 5 | taliyahBehavior | — | — | Đã sửa wave dùng stun thật; thiếu % max HP của wave; rocks/wave hard-code đúng lookup cũ. |
+| **Teemo** (`DA_Teemo19`) | 5 | teemoBehavior | damage→adjacentEnemies; damageOverTime:Viral:Viral→adjacentEnemies | — | Partial: chỉ các effect liệt kê; thiếu điều kiện/passive/scale phức tạp. |
+| **Twisted Fate** (`DA_TwistedFate19`) | 5 | twistedFateBehavior | — | có | Đã sửa: 5 đòn card + splash 2 mục tiêu + AS tạm thời (không còn cộng dồn vĩnh viễn/self splash); passive loot ngoài combat chưa có; values 19.2 chưa cập nhật. |
+| **Vi** (`DA_Vi19`) | 5 | — | shield→self; shield→nearestAllies×2; damage→current×5; damage:splash→adjacentEnemies×5 | có | Shield self/2 ally + 5 hit splash; shield/damage chưa cập nhật 19.2 (3★ shield 2500, damage 8000). |
+| **Vladimir** (`DA_Vladimir19`) | 5 | — | damage→nearestEnemies×3; status:Captivate→nearestEnemies×3 | có | Damage + Captivate; chưa cập nhật damage 19.2. |
+| **Zeri** (`DA_Zeri19`) | 5 | zeriBehavior | damage:laser→current×6 | có | Cast statuses + laser damage; status actionLock lên target (2.066s) cần kiểm chứng; values chưa cập nhật 19.2. |
+| **Baron Nashor** (`DA_BaronNashor19`) | 7 | — | stun→allEnemies; status:Knockup→allEnemies; damage:ensemble→allEnemies×3; damage:ensemble→allEnemies×3 | — | Stun/knockup all + ensemble lặp physical/magic; thiếu One Monster Band (2 slot, unstoppable, steal chỉ số) và durability; sample7 damage ref 42 vs local thấp. |
+| **Rakan** (`DA_Rakan19`) | 7 | — | missiles:feather→adjacentEnemies×8; stun→adjacentEnemies | có | Dash + feather missiles + stun; thiếu shield/copy item của Boy Band clones; giá trị chưa cập nhật 19.2. |
+| **Smeech** (`DA_Smeech19`) | 7 | — | shield→self; damage→adjacentEnemies; damage→current×4 | có | Shield + damage + repeat4; castInterval 4.5s; damage/shield chưa cập nhật 19.2 rất lớn (calc1 100→225, ...). |
+| **Sona** (`DA_Sona19`) | 7 | sonaBehavior | damage:sonic wave→allEnemies; stun→allEnemies; shield→allAlliesExceptSelf | có | Passive tick 3s + active allEnemies/stun/shield; Sona mana passive [30,30,100] lệch patch note 19.1 (30→22) và mana 220 chưa cập nhật 19.2 (240); shield active chưa cập nhật (300/650). |
+
+## 7. Trait coverage hiện tại
+
+- **Implemented (2)**: Arcanist (`Arcanist`), Encore (`Encore`)
+- **Partial (19)**: Disco (`Disco`), Boy Band (`Boy Band`), Beat Master (`Beat Master`), Indie (`Indie`), Bodyguard (`Bodyguard`), Collab (`Collab`), Frontman (`Frontman`), Hyperpop (`Hyperpop`), Hitmaker (`Hitmaker`), Illbeats (`Illbeats`), Ionic Spark (`Ionic Spark`), Jazz (`Jazz`), Manager (`Manager`), Slayer (`Slayer`), Beach Pop (`Beach Pop`), Pentakill (`Pentakill`), Prodigy (`Prodigy`), Renegade (`Renegade`), Swiftstriker (`Swiftstriker`)
+- **Unsupported (29)**: Freestyle (`Freestyle`), Country (`Country`), Emo (`Emo`), One Monster Band (`One Monster Band`), Record Mogul (`Record Mogul`), Synthwave (`Synthwave`), Melodic Heart (`Melodic Heart`), Windblessed (`Windblessed`), Composer (`Composer`), 8-Bit (`8-Bit`), Mariachi (`Mariachi`), Rising Star (`Rising Star`), Superstar (`Superstar`), Producer (`Producer`), Hype Man (`Hype Man`), Tango (`Tango`), Goth (`Goth`), Choreographer (`Choreographer`), Rock (`Rock`), EDM (`EDM`), Heartsteel (`Heartsteel`), Gu Feng (`Gu Feng`), Juggernaut (`Juggernaut`), K/DA (`K/DA`), Mystical Instrument (`Mystical Instrument`), R&B (`R&B`), Trickshot (`Trickshot`), True Damage (`True Damage`), Classical (`Classical`)
+
+## 8. Item & Augment coverage hiện tại
+
+- Items: {'partial': 124, 'not-simulated': 26, 'implemented': 9}. Implemented: B.F. Sword, Chain Vest, Giant's Belt, Needlessly Large Rod, Negatron Cloak, Recurve Bow, Sparring Gloves, Tear Of The Goddess, Last Whisper. Các item có hook động trong engine: các field `manaPerAttack` (Shojin), `attackSpeedPerSecondPercent` (Guinsoo), `armorPerMagicResistPerTargetingEnemy` (Gargoyle), `shieldPercent/healingShieldingMultiplier` (Crownguard), `shredPercent` (Void Staff), `sunderPercent` (Last Whisper), `Adaptive Helm` role branch. Còn lại là stats tĩnh hoặc chưa mô phỏng.
+- Augments: {'partial': 25, 'empty': 347}. Chỉ 25 augment có static modifiers, toàn bộ hiệu ứng đặc biệt/quest/điều kiện chưa có.
+
+## 9. Đề xuất thứ tự làm tiếp
+1. Tạo lớp patch 19.2 (và 19.2b) cho dataset/build script: cập nhật 50 tướng, trait levels 19.2, item stats; tách khỏi sample reference cũ hoặc regenerate lại sample nếu có quota.
+2. Làm trait combat trước: K/DA, Heartsteel, True Damage, Juggernaut, Classical, Tango, Choreographer, Rock/Beach Pop/Boy Band, Disco Fever, Manager; vì chúng ảnh hưởng cả đội.
+3. Hệ thống status: map status → stat modifier (Weaken/Shred/Slow/durability/amp/resist steal) và cho item shred/sunder/burn chạy đúng theo mô tả (attacks + abilities, không spam status mỗi tick).
+4. Item passives phổ biến: Bloodthirster/Protector/Sterak/Crownguard trigger, Giant Slayer, JG/IE Precision, Morello/Red Buff/Sunfire, Bramble/Dragon's Claw, Edge of Night.
+5. Sửa các champion hook hard-code/sai nặng: Gwen, Nunu, Rell, Dr Mundo, Zoe/Lux/Briar/Camille/Karthus/Thresh/Senna/TF/Sona; đưa số từ lookup/ability data thay vì hard-code.
+6. Mở rộng sample reference theo live 19.2b và đo lại parity trước khi coi engine là chuẩn; thêm test cho từng nhóm trait/item.

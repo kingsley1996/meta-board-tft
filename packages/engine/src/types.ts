@@ -72,6 +72,8 @@ export interface AbilityEffect {
   includeCenter?: boolean;
   count?: number;
   repeat?: number;
+  // Separate simultaneous instances of a damage-over-time effect (e.g. Renata's 2 Toxin stacks).
+  stacks?: number;
   center?: "source" | "target";
   primaryShare?: number;
   repeatDamageMultiplier?: number;

@@ -29,13 +29,10 @@ function wave(): AbilityEffect[] {
       effectTag: "wave",
     },
     {
-      kind: "status",
-      statusName: "Stun",
-      displayName: "Knock Up",
+      kind: "stun",
       duration: 0.5,
       targets: "nearestEnemies",
       count: 3,
-      statusValue: 1,
     },
   ];
 }

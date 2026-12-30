@@ -1,4 +1,5 @@
 import { distance } from "../hex.ts";
+import { starValue } from "../systems/damage.ts";
 import { isAlive } from "../systems/targeting.ts";
 import { hasStatus } from "../systems/status.ts";
 import type { ChampionBehavior } from "./types.ts";
@@ -21,18 +22,49 @@ export const twistedFateBehavior: ChampionBehavior = {
   modifyBasicAttack(unit, attack) {
     if (unit.cardAttacks <= 0) return attack;
     unit.cardAttacks -= 1;
+    if (unit.cardAttacks === 0 && unit.championState.tfAttackSpeedBuff === 1) {
+      unit.stats.attackSpeed /= 2;
+      unit.championState.tfAttackSpeedBuff = 0;
+    }
     unit.championState.tfCard = 1;
-    return { amount: unit.stats.abilityPower * 1.65, damageType: "magic" };
+    return {
+      amount: starValue([110, 165, 2000], unit.star),
+      damageType: "magic",
+      canCrit: false,
+      effectTag: "card",
+      abilityDamage: true,
+    };
+  },
+
+  onBasicAttackArea(unit, target, units) {
+    if (!unit.championState.tfCard) return [];
+    unit.championState.tfCard = 0;
+    const amount = starValue([30, 45, 1000], unit.star);
+    return units
+      .filter((other) => other.id !== unit.id && other.id !== target.id && other.team !== unit.team && other.hp > 0 && other.cc.untargetable <= 0)
+      .sort((a, b) => distance(target.position, a.position) - distance(target.position, b.position) || a.id.localeCompare(b.id))
+      .slice(0, 2)
+      .map((other) => ({
+        target: other,
+        amount,
+        damageType: "magic" as const,
+        effectTag: "card splash",
+        canCrit: false,
+        abilityDamage: true,
+      }));
   },
 
   onCastComplete(unit) {
     unit.cardAttacks = 5;
+    if (unit.championState.tfAttackSpeedBuff !== 1) {
+      unit.stats.attackSpeed *= 2;
+      unit.championState.tfAttackSpeedBuff = 1;
+    }
   },
 
   onPassiveFx(unit, trigger, _target, _units, emit) {
     if (trigger !== "attackHit") return;
     if (!unit.championState.tfCard) return;
-    unit.championState.tfCard = 0;
     emit({ kind: "beam", color: "gold", width: 0.04, duration: 0.15, anchor: "target" });
     emit({ kind: "burst", color: "gold", radius: 0.5, duration: 0.3, anchor: "target" });
   },
