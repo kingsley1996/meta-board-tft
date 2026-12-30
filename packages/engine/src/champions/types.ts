@@ -120,5 +120,6 @@ export interface ChampionBehavior {
   onKill?(unit: UnitRuntime, victim: UnitRuntime): AbilityEffect[] | void;
   executeThreshold?(unit: UnitRuntime): number;
   damageAmp?(unit: UnitRuntime, target: UnitRuntime): number;
+  onCrit?(unit: UnitRuntime, target: UnitRuntime, applyStatus: ChampionStatusApplier): void;
   onUpdate?(unit: UnitRuntime, now: number, api?: ChampionUpdateApi): void;
 }

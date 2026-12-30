@@ -1560,7 +1560,12 @@ const observedAbilityOverrides = {
         mode: "blink",
         destination: "behindTarget",
       }],
-      castStartEffects: [abilityStatus("Shroud", 3, "self")],
+      castStartEffects: [
+        abilityStatus("Shroud", curveValue(unit, "StrikeDuration") ?? 1, "self", {
+          statusModifiers: { damageReduction: curveValue(unit, "ShroudDurability") ?? 0.3 },
+        }),
+        { kind: "untargetable", duration: curveValue(unit, "StrikeDuration") ?? 1, targets: "self" },
+      ],
       effects: [
         abilityDamage(unit, "MagicDamageCalc1", "magic", "current"),
         abilityDamage(unit, "MagicDamageCalc2", "magic", "current", { repeat: 10, repeatInterval: 1.5 }),

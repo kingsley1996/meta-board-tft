@@ -240,6 +240,13 @@ Với mỗi trait: lấy số từ catalog/lookup, đưa vào overlay nếu look
 - **Ahri**: combat start 6 fox-fires; mỗi cast cộng `FoxFiresPerCast` tới `MaxFoxFires` 14; cast đầu bắn fox-fires × `MagicDamageCalc1`, các cast sau thêm heart `MagicDamageCalc2`.
 - Test engine **206 pass**.
 
+### Phase 3.11 — Samira, Akali True Damage (commit tiếp theo)
+
+- Thêm `ChampionBehavior.onCrit(unit, target, applyStatus)` và engine gọi khi crit damage resolve.
+- **Samira**: crit lên địch → Captivate 7s (`CaptivateDuration`).
+- **Akali (True Damage)**: damageAmp +50% lên Tank (`TankDamageIncrease`), Shroud cast-start có 30% Durability (`ShroudDurability`) và untargetable trong `StrikeDuration` 1s.
+- Test engine **207 pass**.
+
 ### Phase 3 — Champion abilities (94/94)
 
 Quy trình từng tướng:

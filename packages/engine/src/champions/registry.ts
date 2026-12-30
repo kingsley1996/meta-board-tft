@@ -3,6 +3,7 @@ import { asheBehavior } from "./ashe.ts";
 import { ekkoBehavior } from "./ekko.ts";
 import { gnarBehavior } from "./gnar.ts";
 import { ahriBehavior } from "./ahri.ts";
+import { akaliTrueDamageBehavior } from "./akali-true-damage.ts";
 import { akaliKdaBehavior } from "./akali-kda.ts";
 import { alistarBehavior } from "./alistar.ts";
 import { briarBehavior } from "./briar.ts";
@@ -38,6 +39,7 @@ import { taliyahBehavior } from "./taliyah.ts";
 import { kaisaBehavior } from "./kaisa.ts";
 import { yuumiBehavior } from "./yuumi.ts";
 import { pykeBehavior } from "./pyke.ts";
+import { samiraBehavior } from "./samira.ts";
 import { sennaBehavior } from "./senna.ts";
 import { shyvanaBehavior } from "./shyvana.ts";
 import { smeechBehavior } from "./smeech.ts";
@@ -54,6 +56,7 @@ const championBehaviors: Readonly<Record<string, ChampionBehavior>> = {
   DA_Aphelios19: apheliosBehavior,
   DA_19_Ahri: ahriBehavior,
   DA_AkaliKDA19: akaliKdaBehavior,
+  DA_Akali_TrueDamage19: akaliTrueDamageBehavior,
   DA_Alistar19: alistarBehavior,
   DA_Briar19: briarBehavior,
   DA_Camille19: camilleBehavior,
@@ -79,6 +82,7 @@ const championBehaviors: Readonly<Record<string, ChampionBehavior>> = {
   DA_Kaisa19: kaisaBehavior,
   DA_Yuumi19: yuumiBehavior,
   DA_Pyke19: pykeBehavior,
+  DA_Samira19: samiraBehavior,
   DA_Senna19: sennaBehavior,
   DA_Sett19: settBehavior,
   DA_Shyvana19: shyvanaBehavior,

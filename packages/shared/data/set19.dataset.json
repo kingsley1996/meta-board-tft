@@ -10890,7 +10890,15 @@
             "kind": "status",
             "statusName": "Shroud",
             "displayName": "Shroud",
-            "duration": 3,
+            "duration": 1,
+            "targets": "self",
+            "statusModifiers": {
+              "damageReduction": 0.3
+            }
+          },
+          {
+            "kind": "untargetable",
+            "duration": 1,
             "targets": "self"
           },
           {

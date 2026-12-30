@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { ahriBehavior } from "../src/champions/ahri.ts";
 import { akaliKdaBehavior } from "../src/champions/akali-kda.ts";
+import { akaliTrueDamageBehavior } from "../src/champions/akali-true-damage.ts";
 import { alistarBehavior } from "../src/champions/alistar.ts";
 import { briarBehavior } from "../src/champions/briar.ts";
 import { camilleBehavior } from "../src/champions/camille.ts";
@@ -14,6 +15,7 @@ import { missFortuneBehavior } from "../src/champions/miss-fortune.ts";
 import { mordekaiserBehavior } from "../src/champions/mordekaiser.ts";
 import { nunuBehavior } from "../src/champions/nunu.ts";
 import { pykeBehavior } from "../src/champions/pyke.ts";
+import { samiraBehavior } from "../src/champions/samira.ts";
 import { settBehavior } from "../src/champions/sett.ts";
 import { rellBehavior } from "../src/champions/rell.ts";
 import { shyvanaBehavior } from "../src/champions/shyvana.ts";
@@ -454,4 +456,23 @@ test("Ahri grows fox-fires up to the cap and casts a heart after the first cast"
   assert.equal(second[1]?.amount, 350);
   for (let cast = 0; cast < 10; cast += 1) ahriBehavior.abilityEffectsForCast!(ahri);
   assert.equal(ahri.championState.ahriFoxFires, 14);
+});
+
+
+test("Samira Captivates enemies on critical strikes and Akali True Damage amps Tanks", () => {
+  const samira = championUnit("DA_Samira19", 2);
+  const applied: Array<{ name: string; duration: number }> = [];
+  samiraBehavior.onCrit!(samira, samira, (_target, name, _source, duration) => {
+    applied.push({ name, duration: duration ?? 0 });
+  });
+  assert.deepEqual(applied, [{ name: "Captivate", duration: 7 }]);
+
+  const akali = championUnit("DA_Akali_TrueDamage19", 2);
+  assert.equal(akaliTrueDamageBehavior.damageAmp!(akali, { role: "Melee" } as never), 0);
+  assert.ok(Math.abs(akaliTrueDamageBehavior.damageAmp!(akali, { role: "Tank" } as never) - 0.5) < 1e-9);
+
+  const castStart = dataset.champions.DA_Akali_TrueDamage19!.ability.castStartEffects ?? [];
+  const shroud = castStart.find((effect) => effect.statusName === "Shroud");
+  assert.deepEqual(shroud?.statusModifiers, { damageReduction: 0.3 });
+  assert.ok(castStart.some((effect) => effect.kind === "untargetable" && effect.duration === 1));
 });

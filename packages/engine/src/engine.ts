@@ -2707,6 +2707,10 @@ export class CombatEngine {
         if (ally) this.heal(source, ally, healthDamage * allyHealRate, "item");
       }
     }
+    if (crit && bounce === 0 && isAlive(source) && isAlive(target)) {
+      championBehaviorFor(source.championId)?.onCrit?.(source, target, (statusTarget: UnitRuntime, effectType: string, sourceId: string | null, duration: number | null, value: number, options?: ChampionStatusOptions) =>
+        this.applyStatus(statusTarget, effectType, sourceId, duration, value, "refresh", undefined, options));
+    }
     if (bounce === 0) this.addItemCombatStacks(source, target, tag);
     if (bounce === 0 && tag === "attack" && isAlive(source) && isAlive(target)) this.triggerAttackItemEffects(source, target);
     if (bounce === 0 && (tag === "attack" || tag === "spell")) {
