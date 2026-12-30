@@ -15,6 +15,7 @@ import { jannaBehavior } from "../src/champions/janna.ts";
 import { jaxBehavior } from "../src/champions/jax.ts";
 import { karthusBehavior } from "../src/champions/karthus.ts";
 import { kobukoBehavior } from "../src/champions/kobuko.ts";
+import { ksanteBehavior } from "../src/champions/ksante.ts";
 import { leonaBehavior } from "../src/champions/leona.ts";
 import { lockeBehavior } from "../src/champions/locke.ts";
 import { missFortuneBehavior } from "../src/champions/miss-fortune.ts";
@@ -537,4 +538,30 @@ test("Braum and Galio shields include 10% max Health on top of AP", () => {
   assert.equal(galioShield, 350 + galio.stats.hp * 0.1);
   assert.equal(dataset.champions.DA_Braum19!.ability.castStartEffects?.some((effect) => effect.kind === "shield"), false);
   assert.equal(dataset.champions.DA_Galio19!.ability.castStartEffects?.some((effect) => effect.kind === "shield"), false);
+});
+
+
+test("K'Sante Heartsteel upgrade grants Armor/MR and bonus physical damage on attacks", () => {
+  const ksante = championUnit("DA_KSante19", 2);
+  ksante.traits = [];
+  ksanteBehavior.onCombatStart!(ksante);
+  assert.equal(ksanteBehavior.onBasicAttackHit!(ksante, ksante), undefined);
+  ksante.traits = ["Heartsteel"];
+  (ksante as unknown as { engineRef: { units: unknown[] } }).engineRef = {
+    units: [ksante, { team: 0, traits: ["Heartsteel"] }, { team: 0, traits: ["Heartsteel"] }],
+  };
+  const armor = ksante.stats.armor;
+  const mr = ksante.stats.magicResist;
+  ksanteBehavior.onCombatStart!(ksante);
+  assert.equal(ksante.stats.armor, armor + 25);
+  assert.equal(ksante.stats.magicResist, mr + 25);
+  const hit = ksanteBehavior.onBasicAttackHit!(ksante, ksante);
+  assert.ok(Math.abs((hit?.bonusDamage?.amount ?? 0) - (ksante.stats.armor + ksante.stats.magicResist) * 0.75) < 1e-9);
+  assert.equal(hit?.bonusDamage?.damageType, "physical");
+});
+
+test("Tristana throws three delayed bombs with doubled final blast", () => {
+  const effects = dataset.champions.DA_Tristana19!.ability.effects;
+  assert.equal(effects.length, 3);
+  assert.equal((effects[2]?.amount as number[])[1], (effects[0]?.amount as number[])[1]! * 2);
 });

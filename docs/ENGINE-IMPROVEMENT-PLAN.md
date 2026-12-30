@@ -265,6 +265,12 @@ Với mỗi trait: lấy số từ catalog/lookup, đưa vào overlay nếu look
 - **Braum** & **Galio**: shield = `ShieldAP` + 10% max Health (`ShieldHPPercent`), thay shield tĩnh trong dataset.
 - Test engine **211 pass**.
 
+### Phase 3.15 — K'Sante Heartsteel upgrade + Tristana test (commit tiếp theo)
+
+- **K'Sante**: khi có >=3 Heartsteel trong đội (Bias active), nhận +25 Armor/MR và đòn đánh cộng bonus physical = `(Armor + MR) × HeartsteelStan_ArmorMRPercentDamageOnAttack` (0.5/0.75/1.2).
+- Thêm regression test Tristana 3 delayed bombs, final blast = 2× normal.
+- Test engine **213 pass**.
+
 ### Phase 3 — Champion abilities (94/94)
 
 Quy trình từng tướng:
