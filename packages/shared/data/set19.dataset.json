@@ -3614,14 +3614,6 @@
             "radius": 2,
             "effectTag": "Art Guardian Ally",
             "targets": "allAlliesExceptSelf"
-          },
-          {
-            "kind": "status",
-            "statusName": "Captivate",
-            "displayName": "Captivate",
-            "duration": 5,
-            "targets": "nearestEnemies",
-            "count": 4
           }
         ],
         "castStartEffects": [

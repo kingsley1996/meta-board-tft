@@ -910,7 +910,7 @@ const observedAbilityOverrides = {
           effectTag: "Art Guardian Ally",
           targets: "allAlliesExceptSelf",
         },
-        abilityStatus("Captivate", 5, "nearestEnemies", { count: 4 }),
+        // Captivate is applied by the Nasus hook only to lower-max-Health enemies.
       ],
     };
   },

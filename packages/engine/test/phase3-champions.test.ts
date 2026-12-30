@@ -5,6 +5,7 @@ import { ahriBehavior } from "../src/champions/ahri.ts";
 import { akaliKdaBehavior } from "../src/champions/akali-kda.ts";
 import { akaliTrueDamageBehavior } from "../src/champions/akali-true-damage.ts";
 import { aluneBehavior } from "../src/champions/alune.ts";
+import { nasusBehavior } from "../src/champions/nasus.ts";
 import { neekoBehavior } from "../src/champions/neeko.ts";
 import { nidaleeBehavior } from "../src/champions/nidalee.ts";
 import { alistarBehavior } from "../src/champions/alistar.ts";
@@ -643,4 +644,31 @@ test("Kayn becomes Shadow Assassin at 70% Health when Heartsteel bias is active"
   assert.equal(kayn.stats.damageAmp, 0.35);
   kaynBehavior.onDamageTaken!(kayn, kayn, 100, false, 0.2);
   assert.equal(kayn.stats.damageAmp, 0.35, "transform should only apply once");
+});
+
+
+test("Nasus Captivates only enemies with lower max Health near the cast target", () => {
+  const nasus = championUnit("DA_Nasus19", 2);
+  nasus.stats.hp = 2000;
+  const target = { id: "t", team: 1, position: { col: 3, row: 3 }, deadAt: null, hp: 100, stats: { hp: 800 } } as never;
+  const low = { id: "l", team: 1, position: { col: 3, row: 4 }, deadAt: null, hp: 100, stats: { hp: 900 } } as never;
+  const high = { id: "h", team: 1, position: { col: 4, row: 3 }, deadAt: null, hp: 100, stats: { hp: 2500 } } as never;
+  const far = { id: "f", team: 1, position: { col: 0, row: 0 }, deadAt: null, hp: 100, stats: { hp: 500 } } as never;
+  (nasus as unknown as { engineRef: { units: unknown[] } }).engineRef = { units: [nasus, target, low, high, far] };
+  const applied: Array<{ id: string; duration: number }> = [];
+  nasusBehavior.onCastStart!(nasus, target as never, (statusTarget, _type, _src, duration) => {
+    applied.push({ id: statusTarget.id, duration: duration ?? 0 });
+  });
+  assert.deepEqual(applied.map((entry) => entry.id).sort(), ["l", "t"]);
+  assert.ok(applied.every((entry) => entry.duration === 5));
+  assert.equal(dataset.champions.DA_Nasus19!.ability.effects.some((effect) => effect.statusName === "Captivate"), false);
+});
+
+test("Lillia and Taric data effects carry expected combat values", () => {
+  const lillia = dataset.champions.DA_Lillia19!.ability.effects;
+  assert.deepEqual(lillia.find((effect) => effect.kind === "heal")?.amount, [330, 400, 600]);
+  assert.deepEqual(lillia.find((effect) => effect.statusName === "Weaken")?.statusModifiers, { damageAmp: -0.1 });
+  const taricShields = dataset.champions.DA_Taric19!.ability.castStartEffects?.filter((effect) => effect.kind === "shield") ?? [];
+  assert.equal(taricShields.length, 2);
+  assert.deepEqual(taricShields[0]?.amount, [275, 350, 500]);
 });

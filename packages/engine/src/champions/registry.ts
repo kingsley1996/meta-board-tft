@@ -24,6 +24,7 @@ import { gragasBehavior } from "./gragas.ts";
 import { jannaBehavior } from "./janna.ts";
 import { jaxBehavior } from "./jax.ts";
 import { jhinBehavior } from "./jhin.ts";
+import { nasusBehavior } from "./nasus.ts";
 import { neekoBehavior } from "./neeko.ts";
 import { nidaleeBehavior } from "./nidalee.ts";
 import { nunuBehavior } from "./nunu.ts";
@@ -90,6 +91,7 @@ const championBehaviors: Readonly<Record<string, ChampionBehavior>> = {
   DA_Gwen19: gwenBehavior,
   DA_Janna19: jannaBehavior,
   DA_Jax19: jaxBehavior,
+  DA_Nasus19: nasusBehavior,
   DA_Neeko19: neekoBehavior,
   DA_Nidalee19: nidaleeBehavior,
   DA_Nunu19: nunuBehavior,

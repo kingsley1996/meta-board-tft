@@ -284,6 +284,12 @@ Với mỗi trait: lấy số từ catalog/lookup, đưa vào overlay nếu look
 - **Kayn**: Heartsteel upgrade — tại 70% Health với >=3 Heartsteel, chuyển Shadow Assassin, cộng 35% damageAmp (`HeartsteelStan_MagicDamagePostTransform`), chỉ kích hoạt một lần.
 - Test engine **217 pass**.
 
+### Phase 3.18 — Nasus conditional Captivate + Lillia/Taric tests (commit tiếp theo)
+
+- **Nasus**: bỏ Captivate tĩnh khỏi dataset; hook chỉ Captivate kẻ địch trong field bán kính `FieldHexRange` có max Health thấp hơn Nasus (tối đa 4), duration `FieldDuration`.
+- Thêm regression test Lillia heal/Weaken và Taric 2 shield castStart.
+- Test engine **219 pass**.
+
 ### Phase 3 — Champion abilities (94/94)
 
 Quy trình từng tướng:
