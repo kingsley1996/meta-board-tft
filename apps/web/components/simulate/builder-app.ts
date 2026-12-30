@@ -661,15 +661,15 @@ $('team0').onclick = () => setTeam(0); $('team1').onclick = () => setTeam(1);
 function setAddStar(s) { addStar = s; for (const b of $('starSeg').children) b.classList.toggle('on', +b.dataset.star === s); saveOpts(); }
 $('starSeg').onclick = e => { const b = e.target.closest('[data-star]'); if (b) setAddStar(+b.dataset.star); };
 $('undo').onclick = undo;
-$('clear0').onclick = () => { if (champsOf(0).length) mutate(() => { setup = setup.filter(p => p.team !== 0); sel = null; flash('Đã xóa đội Xanh (Ctrl+Z để hoàn tác).'); }); };
-$('clear1').onclick = () => { if (champsOf(1).length) mutate(() => { setup = setup.filter(p => p.team !== 1); sel = null; flash('Đã xóa đội Đỏ (Ctrl+Z để hoàn tác).'); }); };
+$('clear0').onclick = () => { selectedComps[0] = null; openCompPicker = null; renderCompPickers(); if (champsOf(0).length) mutate(() => { setup = setup.filter(p => p.team !== 0); sel = null; flash('Đã xóa đội Xanh (Ctrl+Z để hoàn tác).'); }); };
+$('clear1').onclick = () => { selectedComps[1] = null; openCompPicker = null; renderCompPickers(); if (champsOf(1).length) mutate(() => { setup = setup.filter(p => p.team !== 1); sel = null; flash('Đã xóa đội Đỏ (Ctrl+Z để hoàn tác).'); }); };
 // Đội mẫu thật từ tier list Set 19 (packages/shared/data/set19-comps.json): hex + trang bị đúng.
 const SAMPLE_TEAMS = {"arcanist":{"label":"Arcanist Shyvana","setup":[{"name":"Annie","team":0,"col":3,"row":6,"star":2},{"name":"Braum","team":0,"col":4,"row":4,"star":2,"items":["Gargoyle Stoneplate","Spirit Visage","Warmog's Armor"]},{"name":"Galio","team":0,"col":2,"row":4,"star":2,"items":["Gargoyle Stoneplate","Spirit Visage","Warmog's Armor"]},{"name":"Jinx","team":0,"col":6,"row":7,"star":2,"items":["Guinsoo's Rageblade","Infinity Edge","Last Whisper"]},{"name":"Lucian","team":0,"col":4,"row":7,"star":2},{"name":"Mel","team":0,"col":0,"row":7,"star":2,"items":["Blue Buff","Morellonomicon","Void Staff"]},{"name":"Shyvana","team":0,"col":3,"row":4,"star":2,"items":["Gargoyle Stoneplate","Spirit Visage","Warmog's Armor"]},{"name":"Smeech","team":0,"col":2,"row":6,"star":2,"items":["Bloodthirster","Sterak's Gage","Titan's Resolve"]},{"name":"Yuumi","team":0,"col":1,"row":7,"star":2,"items":["Blue Buff","Jeweled Gauntlet","Striker's Flail"]},{"name":"Amumu","team":1,"col":3,"row":3,"star":3,"items":["Evenshroud","Gargoyle Stoneplate","Sunfire Cape"]},{"name":"Briar","team":1,"col":5,"row":1,"star":3,"items":["Bloodthirster","Sterak's Gage","Titan's Resolve"]},{"name":"Camille","team":1,"col":0,"row":0,"star":2},{"name":"Kayn","team":1,"col":6,"row":0,"star":2},{"name":"Viego","team":1,"col":6,"row":1,"star":3,"items":["Edge of Night","Hand Of Justice","Infinity Edge"]},{"name":"Yasuo","team":1,"col":1,"row":0,"star":2,"items":["Bloodthirster","Sterak's Gage","Titan's Resolve"]},{"name":"Yone","team":1,"col":5,"row":0,"star":2,"items":["Last Whisper","Sterak's Gage","Titan's Resolve"]}]},"slayer":{"label":"Slayer Viego Amumu","setup":[{"name":"Amumu","team":0,"col":3,"row":4,"star":3,"items":["Evenshroud","Gargoyle Stoneplate","Sunfire Cape"]},{"name":"Briar","team":0,"col":1,"row":6,"star":3,"items":["Bloodthirster","Sterak's Gage","Titan's Resolve"]},{"name":"Camille","team":0,"col":6,"row":7,"star":2},{"name":"Kayn","team":0,"col":0,"row":7,"star":2},{"name":"Viego","team":0,"col":0,"row":6,"star":3,"items":["Edge of Night","Hand Of Justice","Infinity Edge"]},{"name":"Yasuo","team":0,"col":5,"row":7,"star":2,"items":["Bloodthirster","Sterak's Gage","Titan's Resolve"]},{"name":"Yone","team":0,"col":1,"row":7,"star":2,"items":["Last Whisper","Sterak's Gage","Titan's Resolve"]},{"name":"Annie","team":1,"col":3,"row":1,"star":2},{"name":"Braum","team":1,"col":2,"row":3,"star":2,"items":["Gargoyle Stoneplate","Spirit Visage","Warmog's Armor"]},{"name":"Galio","team":1,"col":4,"row":3,"star":2,"items":["Gargoyle Stoneplate","Spirit Visage","Warmog's Armor"]},{"name":"Jinx","team":1,"col":0,"row":0,"star":2,"items":["Guinsoo's Rageblade","Infinity Edge","Last Whisper"]},{"name":"Lucian","team":1,"col":2,"row":0,"star":2},{"name":"Mel","team":1,"col":6,"row":0,"star":2,"items":["Blue Buff","Morellonomicon","Void Staff"]},{"name":"Shyvana","team":1,"col":3,"row":3,"star":2,"items":["Gargoyle Stoneplate","Spirit Visage","Warmog's Armor"]},{"name":"Smeech","team":1,"col":4,"row":1,"star":2,"items":["Bloodthirster","Sterak's Gage","Titan's Resolve"]},{"name":"Yuumi","team":1,"col":5,"row":0,"star":2,"items":["Blue Buff","Jeweled Gauntlet","Striker's Flail"]}]}};
 function loadSample(key) {
   const s = SAMPLE_TEAMS[key]; if (!s) return;
   mutate(() => {
     setup = s.setup.map(p => ({ ...p, items: p.items ? p.items.slice() : undefined }));
-    sel = null; syncPlants();
+    sel = null; selectedComps[0] = null; selectedComps[1] = null; openCompPicker = null; syncPlants(); renderCompPickers();
     flash(`Đã tải đội mẫu: ${s.label} (Ctrl+Z để hoàn tác).`);
   });
 }
@@ -690,14 +690,59 @@ function loadComp(team, id) {
     flash(`Đã nạp comp ${c.label} cho đội ${TEAM_VN[team]} (Ctrl+Z để hoàn tác).`);
   });
 }
-for (const [team, id] of [[0, 'comp0'], [1, 'comp1']]) {
-  $(id).innerHTML = '<option value="">— Chọn comp —</option>' + COMPS.map(c => `<option value="${esc(c.id)}">${esc(c.label)}</option>`).join('');
-  $(id).onchange = e => { if (e.target.value) loadComp(team, e.target.value); };
+// ---------- comp picker: hiển thị tên + danh sách tướng như danh sách comp ----------
+const compInfo = c => {
+  const m = String(c.label || '').match(/^([SABCX])\s*·\s*(.+)$/);
+  return {
+    tier: m ? m[1] : '',
+    name: m ? m[2] : (c.label || c.id),
+    units: [...new Set((c.units || []).map(u => u.name).filter(n => CH[n] && !BOARD_SUMMONS.has(n)))],
+  };
+};
+const compUnitChip = name => {
+  const d = CH[name] || {};
+  return `<span class="comp-unit"><span class="cu-ic" style="--cc:${COST_VAR(d.cost || 1)}">${iconOf(name) ? `<img src="${iconOf(name)}" alt="" draggable="false">` : `<i>${esc(name.slice(0, 2))}</i>`}</span><span class="cu-nm">${esc(name)}</span></span>`;
+};
+const compTitleHtml = info => `<span class="comp-title">${info.tier ? `<b class="tier t-${esc(info.tier)}">${esc(info.tier)}</b>` : ''}<span>${esc(info.name)}</span></span>`;
+const selectedComps = [null, null];
+let openCompPicker = null;
+function renderCompPicker(team) {
+  const el = $('compPick' + team); if (!el) return;
+  const cur = COMPS.find(c => c.id === selectedComps[team]);
+  const info = cur ? compInfo(cur) : null;
+  el.classList.toggle('comp-open', openCompPicker === team);
+  el.innerHTML = `<button type="button" class="comp-btn" aria-haspopup="listbox" aria-expanded="${openCompPicker === team}" title="Chọn comp cho đội ${TEAM_VN[team]}">` +
+    (info ? `<span class="comp-selected">${compTitleHtml(info)}<span class="comp-champs">${esc(info.units.join(' · '))}</span></span>`
+          : '<span class="comp-empty">— Chọn comp —</span>') +
+    '<span class="comp-caret">▾</span></button>' +
+    `<div class="comp-menu" role="listbox"${openCompPicker === team ? '' : ' hidden'}>` +
+      COMPS.map(c => {
+        const ci = compInfo(c);
+        return `<button type="button" role="option" aria-selected="${c.id === selectedComps[team]}" class="comp-opt ${c.id === selectedComps[team] ? 'on' : ''}" data-comp-id="${esc(c.id)}">${compTitleHtml(ci)}<span class="comp-units">${ci.units.map(compUnitChip).join('')}</span></button>`;
+      }).join('') +
+    '</div>';
+  el.querySelector('.comp-btn').onclick = e => { e.stopPropagation(); openCompPicker = openCompPicker === team ? null : team; renderCompPickers(); };
+  el.querySelectorAll('.comp-opt').forEach(opt => opt.onclick = e => {
+    e.stopPropagation();
+    const id = opt.dataset.compId;
+    selectedComps[team] = id; openCompPicker = null; renderCompPickers();
+    loadComp(team, id);
+  });
 }
+function renderCompPickers() { [0, 1].forEach(renderCompPicker); }
+document.addEventListener('click', e => {
+  if (openCompPicker !== null && !e.target.closest('.comp-picker')) { openCompPicker = null; renderCompPickers(); }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && openCompPicker !== null) { openCompPicker = null; renderCompPickers(); }
+});
+renderCompPickers();
 $('swapTeams').onclick = () => mutate(() => {
   const flip = lb => lb && (lb[0] === 'X' ? 'Đ' : 'X') + lb.slice(1);
   for (const p of setup) { const t = tileFromNumber(tileNumber(p.col, p.row), 1 - p.team); p.team = 1 - p.team; p.col = t.col; p.row = t.row;
     if (p.target) p.target = flip(p.target); if (p.goto) p.goto = flip(p.goto); }
+  [selectedComps[0], selectedComps[1]] = [selectedComps[1], selectedComps[0]];
+  openCompPicker = null; renderCompPickers();
   flash('Đã đổi đội Xanh ↔ Đỏ.');
 });
 $('champQ').oninput = renderChampPool;
