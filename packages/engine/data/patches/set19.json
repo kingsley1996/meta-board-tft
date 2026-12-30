@@ -1660,6 +1660,67 @@
         "attackSpeed": 0.3,
         "duration": 4
       }
+    },
+    "DA_FighterFlight": {
+      "status": "implemented",
+      "modifiers": {},
+      "mechanics": {
+        "kind": "fighterFlight",
+        "attackSpeed": 0.1
+      }
+    },
+    "DA_FighterFlightII": {
+      "status": "implemented",
+      "modifiers": {},
+      "mechanics": {
+        "kind": "fighterFlight",
+        "attackSpeed": 0.18
+      }
+    },
+    "DA_ClockworkAccelerator": {
+      "status": "implemented",
+      "modifiers": {},
+      "mechanics": {
+        "kind": "clockwork",
+        "attackSpeed": 0.12,
+        "interval": 3
+      }
+    },
+    "DA_Retribution": {
+      "status": "implemented",
+      "modifiers": {},
+      "mechanics": {
+        "kind": "retribution",
+        "critChance": 0.15
+      }
+    },
+    "DA_TonsOfStatsI": {
+      "status": "implemented",
+      "modifiers": {
+        "hp": 44,
+        "armor": 4,
+        "magicResist": 4,
+        "initialMana": 4,
+        "percent": {
+          "damage": 0.04,
+          "abilityPower": 0.04,
+          "attackSpeed": 0.04
+        }
+      }
+    },
+    "DA_TonsOfStatsII": {
+      "status": "implemented",
+      "modifiers": {
+        "hp": 88,
+        "armor": 8,
+        "magicResist": 8,
+        "initialMana": 8,
+        "percent": {
+          "damage": 0.08,
+          "abilityPower": 0.08,
+          "attackSpeed": 0.08
+        }
+      }
     }
   }
 }

@@ -460,6 +460,47 @@ const AUGMENT_HOOKS: Record<string, AugmentHook> = {
       void augment;
     },
   },
+  fighterFlight: {
+    onUpdate(augment, mechanics, ctx) {
+      const rate = Number(mechanics.attackSpeed ?? 0.1);
+      for (const unit of teamUnits(ctx)) {
+        if (!/Fighter|Assassin/i.test(unit.role)) continue;
+        const low = unit.hp <= unit.stats.hp * 0.5;
+        const key = `aug:${augment.id}:extra`;
+        const applied = unit.championState[key] ?? 0;
+        const target = low ? unit.baseAttackSpeed * rate * 2 : unit.baseAttackSpeed * rate;
+        if (Math.abs(target - applied) > 1e-9) {
+          unit.stats.attackSpeed += target - applied;
+          unit.championState[key] = target;
+        }
+      }
+    },
+  },
+  clockwork: {
+    onUpdate(augment, mechanics, ctx) {
+      const interval = Number(mechanics.interval ?? 3);
+      const ticks = Math.floor((ctx.time + 1e-9) / interval);
+      const key = `aug:${augment.id}:ticks`;
+      const applied = ctx.state.get(key) ?? 0;
+      if (ticks <= applied) return;
+      const rate = Number(mechanics.attackSpeed ?? 0.12);
+      for (const unit of teamUnits(ctx)) {
+        unit.stats.attackSpeed += unit.baseAttackSpeed * rate * (ticks - applied);
+      }
+      ctx.state.set(key, ticks);
+    },
+  },
+  retribution: {
+    statModifiers(_augment, mechanics, ctx) {
+      const modifier = { critChance: Number(mechanics.critChance ?? 0.15) };
+      return teamUnits(ctx)
+        .filter((unit) => unit.items.some((itemId) => /HandOfJustice/i.test(itemId)))
+        .map((unit) => ({ unit, modifier }));
+    },
+    precision(unit, _augment, _mechanics, ctx) {
+      return unit.team === ctx.team && unit.items.some((itemId) => /HandOfJustice/i.test(itemId));
+    },
+  },
   lightUpTheSky: {
     onUpdate(augment, mechanics, ctx) {
       const interval = Number(mechanics.interval ?? 3);

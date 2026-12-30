@@ -458,6 +458,14 @@ Nhóm ưu tiên sửa nặng trước:
 - **Challenger's Grace** (`implemented`): đầu combat toàn team +30% Attack Speed (`baseAttackSpeed * 0.3`) trong 4s, hết hạn trừ lại chính xác.
 - Augment coverage: **27 implemented / 41 partial / 304 empty**. Test engine **239 pass**.
 
+### Phase 4.8 — Thêm combat augments (commit tiếp theo)
+
+- **Fighter Flight I/II** (`implemented`): Fighter/Assassin +10%/+18% AS, gấp đôi khi dưới 50% HP.
+- **Clockwork Accelerator** (`implemented`): toàn team +12% AS mỗi 3s trong combat.
+- **Retribution** (`implemented`): chỉ ally cầm Hand of Justice nhận +15% crit và Precision.
+- **Tons of Stats! I/II** (`implemented`): bổ sung đủ HP/AD/AP/Armor/MR/AS/starting Mana.
+- Augment coverage: **33 implemented / 35 partial / 304 empty**. Test engine **244 pass**.
+
 ### Phase 4 — Item & Augment
 
 - Items: stats tự động từ lookup; passive theo trigger framework; ưu tiên core item (Bloodthirster, Blue Buff, Crownguard, Deathblade, Ionic Spark, Rabadon, Shojin, Last Whisper, Void Staff, Morello, Red Buff, Sunfire, Bramble, Dragon's Claw, Warmog, Protector, Sterak, Edge of Night, Giant Slayer, JG/IE, Striker's Flail, Adaptive Helm, Gargoyle, Guinsoo, Nashor, etc.) rồi artifact/radiant/emblem.

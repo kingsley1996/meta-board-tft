@@ -230,3 +230,56 @@ test("Group Hug grants adjacent allies Armor/MR and Challenger's Grace gives tem
   const later = grace.frames.find((frame) => frame.t >= 4.1)!.u["1"]![12];
   assert.ok(Math.abs((later ?? 0) - 1) < 0.02);
 });
+
+
+test("Fighter Flight gives Fighters/Assassins AS and doubles it below 50% Health", () => {
+  const data = datasetWith((ds) => {
+    ds.champions.duelist!.traits = [];
+    ds.champions.ranger!.traits = [];
+    ds.champions.duelist!.role = "Fighter";
+    ds.champions.duelist!.stats.hp = 500;
+    ds.champions.ranger!.role = "Marksman";
+    ds.champions.ranger!.stats.damage = 400;
+    ds.champions.duelist!.ability.canCast = false;
+    ds.champions.ranger!.ability.canCast = false;
+    addAugment(ds, "Flight", { kind: "fighterFlight", attackSpeed: 0.1 });
+  });
+  const record = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 5 },
+    { name: "Ranger", team: 1, col: 3, row: 4 },
+  ], { augments: [["Flight"], []] });
+  const start = record.frames.find((frame) => frame.t >= 0.1)!.u["1"]![12]!;
+  assert.ok(Math.abs(start - 1.1) < 1e-9);
+  const low = record.frames.find((frame) => frame.t >= 0.6)!;
+  assert.ok((low.u["1"]![12] ?? 0) > start);
+  assert.ok(Math.abs((low.u["1"]![12] ?? 0) - 1.2) < 0.02);
+});
+
+test("Clockwork Accelerator grants 12% Attack Speed every 3 seconds", () => {
+  const data = datasetWith((ds) => {
+    ds.champions.duelist!.traits = [];
+    ds.champions.ranger!.traits = [];
+    ds.champions.duelist!.stats.hp = 100000;
+    ds.champions.ranger!.stats.hp = 100000;
+    ds.champions.duelist!.stats.damage = 1;
+    ds.champions.ranger!.stats.damage = 1;
+    ds.champions.duelist!.ability.canCast = false;
+    ds.champions.ranger!.ability.canCast = false;
+    addAugment(ds, "Clock", { kind: "clockwork", attackSpeed: 0.12, interval: 3 });
+  });
+  const record = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 7 },
+    { name: "Ranger", team: 1, col: 3, row: 4 },
+  ], { augments: [["Clock"], []] });
+  assert.equal(record.frames[0]!.u["1"]![12], 1);
+  assert.ok(Math.abs((record.frames.find((frame) => frame.t >= 3.1)!.u["1"]![12] ?? 0) - 1.12) < 0.02);
+});
+
+test("Tons of Stats and Retribution definitions are wired", () => {
+  const tonsI = Object.values(dataset.augments).find((augment) => augment.name === "Tons of Stats!");
+  assert.equal(tonsI?.status, "implemented");
+  assert.deepEqual((tonsI?.modifiers as { armor?: number })?.armor, 4);
+  const retribution = Object.values(dataset.augments).find((augment) => augment.name === "Retribution");
+  assert.equal(retribution?.mechanics?.kind, "retribution");
+  assert.equal(retribution?.status, "implemented");
+});
