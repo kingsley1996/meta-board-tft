@@ -1280,6 +1280,75 @@
         "armor": 35,
         "magicResist": 35
       }
+    },
+    "DA_VerticalityIII": {
+      "status": "implemented",
+      "mechanics": {
+        "kind": "verticality",
+        "damage": 0.035,
+        "abilityPower": 0.035,
+        "armor": 3,
+        "magicResist": 3
+      }
+    },
+    "DA_StandUnited": {
+      "status": "implemented",
+      "mechanics": {
+        "kind": "standUnited",
+        "perTrait": 0.02
+      }
+    },
+    "DA_BronzeForLifeI": {
+      "status": "implemented",
+      "mechanics": {
+        "kind": "bronzeForLife",
+        "perTrait": 0.03
+      }
+    },
+    "DA_KnowYourEnemy": {
+      "status": "implemented",
+      "mechanics": {
+        "kind": "knowYourEnemy",
+        "damageAmp": 0.08,
+        "sharedDamageAmp": 0.15
+      }
+    },
+    "DA_WandOverflow": {
+      "status": "partial",
+      "mechanics": {
+        "kind": "wandOverflow",
+        "attackSpeedPerRod": 0.05
+      }
+    },
+    "DA_GlassCannon_Silver": {
+      "status": "partial",
+      "mechanics": {
+        "kind": "glassCannon",
+        "damageAmp": 0.16,
+        "startHealthPercent": 0.8
+      }
+    },
+    "DA_GlassCannon_Gold": {
+      "status": "partial",
+      "mechanics": {
+        "kind": "glassCannon",
+        "damageAmp": 0.25,
+        "startHealthPercent": 0.8
+      }
+    },
+    "DA_HealingOrbsI": {
+      "status": "implemented",
+      "mechanics": {
+        "kind": "healingOrbs",
+        "heal": 250
+      }
+    },
+    "DA_HealingOrbsII": {
+      "status": "implemented",
+      "mechanics": {
+        "kind": "healingOrbs",
+        "heal": 575
+      }
     }
   }
 }

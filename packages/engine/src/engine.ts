@@ -15,7 +15,7 @@ import { initializeUnits } from "./systems/modifiers.ts";
 import { absorbShieldDamage, addTimedShield, expireShields } from "./systems/shields.ts";
 import { applyStatus, hasStatus, isActionLocked, removedStatuses, syncCcFromStatuses, syncStatusFields } from "./systems/status.ts";
 import { resolveDamage, roundDamage, scalingAmount, starValue } from "./systems/damage.ts";
-import { augmentHasPrecision, updateAugmentMechanics } from "./augments/registry.ts";
+import { augmentHasPrecision, onAugmentUnitDeath, updateAugmentCombatStart, updateAugmentMechanics } from "./augments/registry.ts";
 import { updateDynamicItems } from "./systems/items.ts";
 import { activeTraitTier } from "./systems/traits.ts";
 import { forcedTarget, isAlive, isTargetable, selectTarget, unitsInRadius, effectiveRange } from "./systems/targeting.ts";
@@ -294,6 +294,9 @@ export class CombatEngine {
   run(): BattleRecord {
     this.spawnStartingClones();
     this.applyTraitCombatStart();
+    for (const team of [0, 1] as const) {
+      updateAugmentCombatStart(this.dataset, this.units, team, this.options.augments[team], this.options.level, this.traitState);
+    }
     for (const unit of this.units) {
       if (isAlive(unit)) championBehaviorFor(unit.championId)?.onCombatStart?.(unit);
     }
@@ -2743,6 +2746,15 @@ const omnivamp = omnivampHealAmount(source, healthDamage);
       if (!death) continue;
       const target = this.unitById.get(death.targetId);
       if (!target) continue;
+      for (const team of [0, 1] as const) {
+        onAugmentUnitDeath(this.dataset, this.units, target, team, this.options.augments[team], this.options.level, this.traitState, {
+          applyStatus: (statusTarget, effectType, sourceId, duration, value) =>
+            this.applyStatus(statusTarget, effectType, sourceId, duration, value, "strongest-or-longest"),
+          heal: (source, healTarget, amount, tag) => this.heal(source, healTarget, amount, tag),
+          damage: (source, damageTarget, amount, damageType, tag) =>
+            this.damage(source, damageTarget, amount, damageType, false, "passive", 0, new Set(), tag),
+        });
+      }
       for (const unit of this.units) {
         if (isAlive(unit) && unit.team !== target.team && unit.targetId === target.id) {
           this.scheduleMovementPhases(unit, "targetDeath", target.id);

@@ -133,3 +133,71 @@ test("live dataset exposes the new combat augment mechanics and counts", () => {
   assert.ok((counts.partial ?? 0) + (counts.implemented ?? 0) >= 50);
   assert.ok((counts.empty ?? 0) < 347);
 });
+
+test("Glass Cannon trades 20% starting Health for back-row Damage Amp", () => {
+  const data = datasetWith((ds) => {
+    ds.champions.duelist!.traits = [];
+    ds.champions.ranger!.traits = [];
+    ds.champions.ranger!.ability.canCast = false;
+    addAugment(ds, "Glass", { kind: "glassCannon", damageAmp: 0.16, startHealthPercent: 0.8 });
+  });
+  const setup = [
+    { name: "Ranger", team: 0 as const, col: 3, row: 7 },
+    { name: "Duelist", team: 1 as const, col: 3, row: 4 },
+  ];
+  const withAugment = run(data, setup, { augments: [["Glass"], []] });
+  const without = run(data, setup);
+  assert.equal(withAugment.frames[0]!.u["1"]![2], 720);
+  assert.equal(withAugment.frames[0]!.u["1"]![3], 900);
+  const hit = withAugment.ev.find((event) => event.k === "dmg" && event.src === 1 && event.atk)?.v ?? 0;
+  const baseHit = without.ev.find((event) => event.k === "dmg" && event.src === 1 && event.atk)?.v ?? 0;
+  assert.ok(hit > baseHit);
+});
+
+test("Stand United counts active non-unique traits for team Attack Damage and Ability Power", () => {
+  const data = datasetWith((ds) => {
+    ds.champions.duelist!.traits = ["Alpha"];
+    ds.champions.ranger!.traits = ["Alpha"];
+    ds.champions.ranger!.ability.canCast = false;
+    ds.traits.Alpha = { id: "Alpha", name: "Alpha", description: "", breakpoints: [2], levels: {}, status: "implemented" };
+    addAugment(ds, "United", { kind: "standUnited", perTrait: 0.02 });
+  });
+  const record = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 7 },
+    { name: "Ranger", team: 0, col: 4, row: 7 },
+    { name: "Duelist", team: 1, col: 3, row: 4 },
+  ], { augments: [["United"], []], traits: true });
+  assert.equal(record.frames[0]!.u["1"]![10], 102);
+  assert.equal(record.frames[0]!.u["1"]![11], 102);
+});
+
+test("Healing Orbs heals a nearby ally when an enemy dies", async () => {
+  const { onAugmentUnitDeath } = await import("../src/augments/registry.ts");
+  const data = datasetWith((ds) => {
+    addAugment(ds, "Orbs", { kind: "healingOrbs", heal: 250 });
+  });
+  const ally = { id: "a", team: 0, position: { col: 1, row: 7 }, deadAt: null, hp: 100, stats: { hp: 1000 } } as never;
+  const dead = { id: "d", team: 1, position: { col: 2, row: 7 }, deadAt: 1, hp: 0, stats: { hp: 1000 } } as never;
+  const heals: Array<[string, string, number]> = [];
+  onAugmentUnitDeath(data, [ally, dead] as never, dead, 0, ["Orbs"], 8, new Map(), {
+    heal: (source, target, amount) => heals.push([source.id, target.id, amount]),
+    applyStatus: () => {},
+    damage: () => {},
+  });
+  assert.deepEqual(heals, [["a", "a", 250]]);
+});
+
+test("dataset exposes additional combat augment mechanics", () => {
+  for (const [name, kind] of [
+    ["Verticality III", "verticality"],
+    ["Stand United", "standUnited"],
+    ["Bronze For Life", "bronzeForLife"],
+    ["Know Your Enemy", "knowYourEnemy"],
+    ["Wand Overflow", "wandOverflow"],
+    ["Glass Cannon", "glassCannon"],
+    ["Healing Orbs", "healingOrbs"],
+  ] as const) {
+    const augment = Object.values(dataset.augments).find((entry) => entry.name === name);
+    assert.equal(augment?.mechanics?.kind, kind, name);
+  }
+});

@@ -197,6 +197,12 @@ Nhóm ưu tiên sửa nặng trước:
 - Triển khai 33 augment combat: Boxing Lessons, Makeshift Armor I/II, Celestial Blessing I/II/III, Crit Rune, Bodyguard Training, Cybernetic Implants/Uplink, Find Your Center, Focused Fire, Partial Ascension/Ascension, Espresso, Cry Me A River, Early Learnings, Late Game Scaling, Gilded Steel, Jeweled Lotus (Precision), Legion of Threes, Plot Armor, Double Trouble, Solo Plate, Rock All Nite, Forever Burning Brighter, Corrosion, Arcane Viktor-y, The Drop I/II, Light up the Sky, Verticality I/II, Twin Guardians.
 - Augment coverage: **18 implemented / 40 partial / 314 empty** (58 augment có hiệu ứng, tăng 33 so với trước). Test engine **174 pass** (thêm `phase4-augments.test.ts`).
 
+### Phase 4.5 — Mở rộng augment combat hooks (commit tiếp theo)
+
+- Thêm hook `onCombatStart`, `onUnitDeath` và các mechanics: `glassCannon`, `standUnited`, `bronzeForLife`, `knowYourEnemy`, `wandOverflow`, `healingOrbs`, `Verticality III`.
+- Glass Cannon giảm 20% starting Health hàng sau để đổi lấy Damage Amp 16%/25%; Healing Orbs I/II heal ally gần nhất 250/575 khi địch chết; Stand United/Bronze For Life/Know Your Enemy đếm active traits; Wand Overflow +5% AS mỗi Needlessly Large Rod.
+- Augment coverage: **24 implemented / 43 partial / 305 empty** (67 augment có hiệu ứng, tăng 9 so với Phase 4.4). Test engine **178 pass**.
+
 ### Phase 4 — Item & Augment
 
 - Items: stats tự động từ lookup; passive theo trigger framework; ưu tiên core item (Bloodthirster, Blue Buff, Crownguard, Deathblade, Ionic Spark, Rabadon, Shojin, Last Whisper, Void Staff, Morello, Red Buff, Sunfire, Bramble, Dragon's Claw, Warmog, Protector, Sterak, Edge of Night, Giant Slayer, JG/IE, Striker's Flail, Adaptive Helm, Gargoyle, Guinsoo, Nashor, etc.) rồi artifact/radiant/emblem.

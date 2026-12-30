@@ -1,3 +1,4 @@
+import { distance } from "../hex.ts";
 import { isAlive } from "../systems/targeting.ts";
 import { isFrontTwoRows } from "../traits/choreographer.ts";
 import type { AugmentDefinition, EngineDataset, StatModifier, Team, TraitMechanics, UnitRuntime } from "../types.ts";
@@ -22,7 +23,32 @@ export interface AugmentStatGrant {
 export interface AugmentHook {
   statModifiers?(augment: AugmentDefinition, mechanics: TraitMechanics, ctx: AugmentHookContext): AugmentStatGrant[];
   precision?(unit: UnitRuntime, augment: AugmentDefinition, mechanics: TraitMechanics, ctx: AugmentHookContext): boolean;
+  onCombatStart?(augment: AugmentDefinition, mechanics: TraitMechanics, ctx: AugmentHookContext): void;
   onUpdate?(augment: AugmentDefinition, mechanics: TraitMechanics, ctx: AugmentHookContext): void;
+  onUnitDeath?(deadUnit: UnitRuntime, augment: AugmentDefinition, mechanics: TraitMechanics, ctx: AugmentHookContext): void;
+}
+
+function isBackRow(unit: UnitRuntime): boolean {
+  return unit.team === 0 ? unit.position.row === 7 : unit.position.row === 0;
+}
+
+function activeTraitIds(ctx: AugmentHookContext, bronzeOnly = false): string[] {
+  const roster = teamUnits(ctx);
+  const traitIds = new Set(roster.flatMap((unit) => unit.traits));
+  const active: string[] = [];
+  for (const traitId of traitIds) {
+    const trait = ctx.dataset.traits[traitId];
+    if (!trait || trait.unique) continue;
+    const members = roster.filter((unit) => unit.traits.includes(traitId));
+    const count = trait.countMode === "stars" ? members.reduce((total, unit) => total + unit.star, 0) : members.length;
+    if (count < (trait.breakpoints[0] ?? Number.POSITIVE_INFINITY)) continue;
+    let tier = 0;
+    for (let index = 0; index < trait.breakpoints.length; index += 1) {
+      if (count >= trait.breakpoints[index]!) tier = index;
+    }
+    if (!bronzeOnly || tier === 0) active.push(traitId);
+  }
+  return active;
 }
 
 function teamUnits(ctx: AugmentHookContext): UnitRuntime[] {
@@ -341,6 +367,61 @@ const AUGMENT_HOOKS: Record<string, AugmentHook> = {
       }
     },
   },
+  glassCannon: {
+    statModifiers(_augment, mechanics, ctx) {
+      const modifier: StatModifier = { damageAmp: Number(mechanics.damageAmp ?? 0.16) };
+      return teamUnits(ctx).filter(isBackRow).map((unit) => ({ unit, modifier }));
+    },
+    onCombatStart(_augment, mechanics, ctx) {
+      const ratio = Number(mechanics.startHealthPercent ?? 0.8);
+      for (const unit of teamUnits(ctx)) if (isBackRow(unit)) unit.hp = Math.round(unit.stats.hp * ratio);
+    },
+  },
+  standUnited: {
+    statModifiers(_augment, mechanics, ctx) {
+      const count = activeTraitIds(ctx).length;
+      const amount = Number(mechanics.perTrait ?? 0.02) * count;
+      return grantAll(ctx, { percent: { damage: amount, abilityPower: amount } });
+    },
+  },
+  bronzeForLife: {
+    statModifiers(_augment, mechanics, ctx) {
+      const count = activeTraitIds(ctx, true).length;
+      return grantAll(ctx, { damageAmp: Number(mechanics.perTrait ?? 0.03) * count });
+    },
+  },
+  knowYourEnemy: {
+    statModifiers(_augment, mechanics, ctx) {
+      const own = new Set(activeTraitIds(ctx));
+      const opponentRoster = faceOffUnits(ctx);
+      const opponentTraits = new Set(opponentRoster.flatMap((unit) => unit.traits));
+      const shared = [...own].some((traitId) => opponentTraits.has(traitId));
+      return grantAll(ctx, { damageAmp: Number(shared ? mechanics.sharedDamageAmp ?? 0.15 : mechanics.damageAmp ?? 0.08) });
+    },
+  },
+  wandOverflow: {
+    statModifiers(_augment, mechanics, ctx) {
+      const perRod = Number(mechanics.attackSpeedPerRod ?? 0.05);
+      return teamUnits(ctx)
+        .map((unit) => ({
+          unit,
+          rods: unit.items.filter((itemId) => ctx.dataset.items[itemId]?.name === "Needlessly Large Rod").length,
+        }))
+        .filter((entry) => entry.rods > 0)
+        .map((entry) => ({ unit: entry.unit, modifier: { percent: { attackSpeed: perRod * entry.rods } } }));
+    },
+  },
+  healingOrbs: {
+    onUnitDeath(deadUnit, _augment, mechanics, ctx) {
+      if (deadUnit.team === ctx.team) return;
+      const roster = teamUnits(ctx);
+      if (!roster.length) return;
+      const nearby = roster.filter((unit) => distance(unit.position, deadUnit.position) <= 2);
+      const pool = nearby.length ? nearby : roster;
+      const ally = pool.sort((a, b) => a.hp / a.stats.hp - b.hp / b.stats.hp || distance(a.position, deadUnit.position) - distance(b.position, deadUnit.position) || a.id.localeCompare(b.id))[0];
+      if (ally) ctx.heal?.(ally, ally, Number(mechanics.heal ?? 250), "augment");
+    },
+  },
   lightUpTheSky: {
     onUpdate(augment, mechanics, ctx) {
       const interval = Number(mechanics.interval ?? 3);
@@ -411,6 +492,38 @@ export function augmentHasPrecision(
     if (entry.hook.precision(unit, entry.augment, entry.mechanics, ctx)) return true;
   }
   return false;
+}
+
+export function updateAugmentCombatStart(
+  dataset: EngineDataset,
+  units: readonly UnitRuntime[],
+  team: Team,
+  augmentIds: readonly string[],
+  playerLevel: number,
+  state: Map<string, number>,
+): void {
+  for (const augmentId of augmentIds) {
+    const entry = mechanicsFor(dataset, augmentId);
+    if (!entry?.hook.onCombatStart) continue;
+    entry.hook.onCombatStart(entry.augment, entry.mechanics, contextFor(dataset, units, team, playerLevel, 0, state));
+  }
+}
+
+export function onAugmentUnitDeath(
+  dataset: EngineDataset,
+  units: readonly UnitRuntime[],
+  deadUnit: UnitRuntime,
+  team: Team,
+  augmentIds: readonly string[],
+  playerLevel: number,
+  state: Map<string, number>,
+  callbacks: Pick<AugmentHookContext, "applyStatus" | "heal" | "damage">,
+): void {
+  for (const augmentId of augmentIds) {
+    const entry = mechanicsFor(dataset, augmentId);
+    if (!entry?.hook.onUnitDeath) continue;
+    entry.hook.onUnitDeath(deadUnit, entry.augment, entry.mechanics, contextFor(dataset, units, team, playerLevel, 0, state, callbacks));
+  }
 }
 
 export function updateAugmentMechanics(
