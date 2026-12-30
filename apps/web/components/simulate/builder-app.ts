@@ -61,6 +61,11 @@ const champImg = (n, cls = '') => ICONS.champions[n] ? `<img src="${ICONS.champi
 const itemCat = n => { const c = IT[n] && IT[n].category; return c === 'radiant' || c === 'artifact' ? ` data-icat="${c}"` : ''; };
 const itemImg = (n, attrs = '') => ICONS.items[n] ? `<img src="${ICONS.items[n]}" alt="" draggable="false"${itemCat(n)} ${attrs}>`
   : `<div class="ph"${itemCat(n)} ${attrs}>${esc(n.replace(/^Radiant /, '').split(/\s+/).map(w => w[0]).join('').slice(0, 3))}</div>`;
+const unitItemImg = (n, attrs = '') => {
+  const inner = ICONS.items[n] ? `<img src="${ICONS.items[n]}" alt="" draggable="false">`
+    : `<div class="ph">${esc(n.replace(/^Radiant /, '').split(/\s+/).map(w => w[0]).join('').slice(0, 3))}</div>`;
+  return `<span ${attrs}><span class="ihx-ring"></span><span class="ihx-face">${inner}</span></span>`;
+};
 
 // ---------- state ----------
 let setup = loadSetup(), sel = null, addTeam = 0, addStar = 1, activeTab = 'artifact';
@@ -312,10 +317,11 @@ function renderBoard() {
     html += `<div class="cell s${sideOf(r)}" data-c="${c}" data-r="${r}" style="left:${left}cqw;top:${top}cqw"><div class="bg"></div><div class="no">${tileNumber(c, r)}</div>`;
     if (p) {
       const cost = p.plant ? 1 : CH[p.name].cost, okItems = p.plant ? [] : validateItems(p.name, p.items || []).ok;
-      html += `<div class="u ${p.plant ? 'plant' : ''} ${p === sel ? 'sel' : ''}" data-drag="unit" data-c="${c}" data-r="${r}" data-tip="unit" style="--cc:${COST_VAR(cost)}">` +
+      const items = p.items || [];
+      html += `<div class="u ${p.plant ? 'plant' : ''} ${p === sel ? 'sel' : ''}" data-drag="unit" data-c="${c}" data-r="${r}" data-tip="unit" aria-label="${esc(p.name)}" style="--cc:${COST_VAR(cost)}">` +
         `<div class="hx ring"></div><div class="hx face">${p.plant ? `<span class="pt">${PLANT_ICON[p.plant] || '🌱'}</span>` : ICONS.champions[p.name] ? `<img src="${ICONS.champions[p.name]}" alt="">` : ''}</div>` +
-        `<div class="stars s${p.star}">${'★'.repeat(p.star || 1)}</div><div class="nm">${esc(p.name)}</div>` + markBadges(p, MK) +
-        `<div class="uit">${(p.items || []).map((n, k) => itemImg(n, `data-drag="uitem" data-c="${c}" data-r="${r}" data-k="${k}" data-tip="item" data-name="${esc(n)}" class="${okItems.includes(n) ? '' : 'bad'}"`)).join('')}</div></div>`;
+        (p.star >= 3 ? `<div class="stars s3">${'★'.repeat(p.star)}</div>` : '') + markBadges(p, MK) +
+        `<div class="uit">${items.map((n, k) => unitItemImg(n, `class="ihx ${okItems.includes(n) ? '' : 'bad'}${items.length === 3 && k === 1 ? ' low' : ''}" data-drag="uitem" data-c="${c}" data-r="${r}" data-k="${k}" data-tip="item" data-name="${esc(n)}"`)).join('')}</div></div>`;
     }
     const lb = tileLabel(c, r), going = setup.filter(q => !q.plant && q.goto === lb);
     if (going.length) html += `<div class="gt ${going.includes(sel) ? 'on' : ''}">📍${going.map(q => esc(q.name)).join(', ')}</div>`;
