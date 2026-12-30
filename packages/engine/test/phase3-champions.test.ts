@@ -6,13 +6,16 @@ import { briarBehavior } from "../src/champions/briar.ts";
 import { camilleBehavior } from "../src/champions/camille.ts";
 import { jannaBehavior } from "../src/champions/janna.ts";
 import { karthusBehavior } from "../src/champions/karthus.ts";
+import { leonaBehavior } from "../src/champions/leona.ts";
 import { lockeBehavior } from "../src/champions/locke.ts";
 import { missFortuneBehavior } from "../src/champions/miss-fortune.ts";
 import { mordekaiserBehavior } from "../src/champions/mordekaiser.ts";
 import { nunuBehavior } from "../src/champions/nunu.ts";
 import { pykeBehavior } from "../src/champions/pyke.ts";
 import { settBehavior } from "../src/champions/sett.ts";
+import { rellBehavior } from "../src/champions/rell.ts";
 import { shyvanaBehavior } from "../src/champions/shyvana.ts";
+import { smeechBehavior } from "../src/champions/smeech.ts";
 import { yasuoBehavior } from "../src/champions/yasuo.ts";
 import { threshBehavior } from "../src/champions/thresh.ts";
 import { vayneBehavior } from "../src/champions/vayne.ts";
@@ -376,8 +379,45 @@ test("Zoe ricochets stored kill overkill damage to the next enemy", () => {
 });
 
 test("Leona, Xayah and Wukong data-driven status effects carry expected modifiers", () => {
-  const leonaShred = dataset.champions.DA_Leona19!.ability.effects.find((effect) => effect.statusName === "Leona MR shred");
+  const leonaShred = leonaBehavior.abilityEffectsForCast!(championUnit("DA_Leona19", 2)).find((effect) => effect.statusName === "Leona MR shred");
   assert.deepEqual(leonaShred?.statusModifiers, { magicResist: -4 });
   const wukong = dataset.champions.DA_Wukong19!.ability.effects.map((effect) => effect.statusName).filter(Boolean);
   assert.deepEqual(wukong, ["Wukong Resist Steal", "Wukong Stolen Defenses"]);
+});
+
+
+test("Leona scales lasers by star and Smeech strikes scale with stored Beats", () => {
+  const leona1 = leonaBehavior.abilityEffectsForCast!(championUnit("DA_Leona19", 1));
+  assert.equal(leona1[0]?.repeat, 7);
+  assert.deepEqual(leona1[1]?.statusModifiers, { magicResist: -4 });
+  const leona3 = leonaBehavior.abilityEffectsForCast!(championUnit("DA_Leona19", 3));
+  assert.equal(leona3[0]?.repeat, 25);
+
+  const smeech = championUnit("DA_Smeech19", 2);
+  for (let index = 0; index < 4; index += 1) {
+    smeech.attackCount = index;
+    smeechBehavior.onBasicAttackHit!(smeech as never, smeech);
+  }
+  const strikes = smeechBehavior.abilityEffectsForCast!(smeech);
+  assert.equal(strikes.length, 4);
+  const beats = smeech.championState.smeechBeats ?? 0;
+  assert.equal(beats, 1 + 2 + 3 + 4);
+  assert.equal(strikes[0]?.amount, 330 + 15 * beats);
+});
+
+test("Rell's mounted attacks trigger Metal Pony Club bonus and split damage", () => {
+  const rell = championUnit("DA_Rell19", 2);
+  const unmountedHit = rellBehavior.onBasicAttackHit!(rell, rell, undefined);
+  assert.equal(unmountedHit, undefined);
+  rell.statuses = [{ effectType: "Mounted" } as never];
+  let third;
+  for (let index = 0; index < 3; index += 1) third = rellBehavior.onBasicAttackHit!(rell, rell, undefined);
+  assert.ok(third?.bonusDamage);
+  assert.equal(third?.bonusDamage?.effectTag, "Metal Pony Club");
+  const target = { id: "t", team: 1, position: { col: 3, row: 3 }, hp: 100, deadAt: null } as unknown as UnitRuntime;
+  const near = { id: "n", team: 1, position: { col: 3, row: 4 }, hp: 100, deadAt: null } as unknown as UnitRuntime;
+  const far = { id: "f", team: 1, position: { col: 0, row: 0 }, hp: 100, deadAt: null } as unknown as UnitRuntime;
+  const area = rellBehavior.onBasicAttackArea!(rell, target, [target, near, far]);
+  assert.equal(area.length, 1);
+  assert.equal(area[0]?.target.id, "n");
 });

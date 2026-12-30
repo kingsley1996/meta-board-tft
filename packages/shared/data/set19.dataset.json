@@ -8448,51 +8448,28 @@
             ],
             "duration": 4,
             "targets": "self"
-          }
-        ],
-        "effects": [
+          },
           {
-            "kind": "missiles",
-            "amount": [
-              50,
-              75,
-              1500
-            ],
-            "damageType": "magic",
-            "targets": "nearestEnemies",
-            "count": 3,
-            "repeat": 7,
-            "effectTag": "light",
+            "kind": "visual",
+            "targets": "current",
             "visuals": [
               {
                 "kind": "rain",
                 "color": "gold",
                 "anchor": "target",
-                "duration": 0.3,
-                "_perHit": true
+                "duration": 0.3
               },
               {
                 "kind": "burst",
                 "color": "gold",
                 "anchor": "target",
                 "duration": 0.25,
-                "radius": 0.4,
-                "_perHit": true
+                "radius": 0.4
               }
             ]
-          },
-          {
-            "kind": "status",
-            "statusName": "Leona MR shred",
-            "displayName": "Leona MR shred",
-            "duration": 4,
-            "targets": "nearestEnemies",
-            "count": 3,
-            "statusModifiers": {
-              "magicResist": -4
-            }
           }
-        ]
+        ],
+        "effects": []
       }
     },
     "DA_Locke19": {
@@ -14800,17 +14777,6 @@
                 "_perHit": true
               }
             ]
-          },
-          {
-            "kind": "damage",
-            "amount": [
-              215,
-              330,
-              2600
-            ],
-            "damageType": "physical",
-            "targets": "current",
-            "repeat": 4
           }
         ]
       }

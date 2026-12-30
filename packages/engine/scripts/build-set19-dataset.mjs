@@ -1338,21 +1338,8 @@ const observedAbilityOverrides = {
           targets: "self",
         },
       ],
-      effects: [
-        {
-          kind: "missiles",
-          amount: starValues(unit, "TFTCalculationAttributes.MagicDamageCalc1"),
-          damageType: "magic",
-          targets: "nearestEnemies",
-          count: 3,
-          repeat: curveValue(unit, "NumLasers") ?? 7,
-          effectTag: "light",
-        },
-        abilityStatus("Leona MR shred", 4, "nearestEnemies", {
-          count: 3,
-          statusModifiers: { magicResist: -(curveValue(unit, "MRShred") ?? 4) },
-        }),
-      ],
+      // Beams/repeat scale by star in the Leona hook.
+      effects: [],
     };
   },
   DA_Locke19(unit) {
@@ -1843,7 +1830,7 @@ const observedAbilityOverrides = {
           center: "source",
           includeCenter: true,
         }),
-        abilityDamage(unit, "PhysicalDamageCalc3", "physical", "current", { repeat: 4 }),
+        // Beat-scaled strikes are emitted by the Smeech hook.
       ],
     };
   },

@@ -227,6 +227,13 @@ Với mỗi trait: lấy số từ catalog/lookup, đưa vào overlay nếu look
 - **Zoe**: engine lưu `lastOverkill` khi kill; Zoe `onKill` ném phần overkill sang kẻ địch gần nhất (ricochet).
 - Thêm regression test cho data-driven Leona/Wukong; test engine **202 pass**.
 
+### Phase 3.9 — Leona, Smeech, Rell behavior (commit tiếp theo)
+
+- **Leona**: hook sinh missile theo star `NumLasers` 7/7/25 và MR shred `MRShred`; giữ shield trong dataset.
+- **Smeech**: đòn đánh tích Beats (deterministic cycle trong BeatGainMin..Max), cast strike 4 lần với damage = `BaseDamagePerStrike + DamagePerBeat × Beats`; AoE vẫn từ dataset.
+- **Rell**: test regression mounted attack lần 3 (Metal Pony Club center + split damage trong bán kính 2).
+- Test engine **204 pass**.
+
 ### Phase 3 — Champion abilities (94/94)
 
 Quy trình từng tướng:

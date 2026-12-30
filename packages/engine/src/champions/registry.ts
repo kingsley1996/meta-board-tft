@@ -6,6 +6,7 @@ import { alistarBehavior } from "./alistar.ts";
 import { briarBehavior } from "./briar.ts";
 import { camilleBehavior } from "./camille.ts";
 import { karthusBehavior } from "./karthus.ts";
+import { leonaBehavior } from "./leona.ts";
 import { lockeBehavior } from "./locke.ts";
 import { missFortuneBehavior } from "./miss-fortune.ts";
 import { threshBehavior } from "./thresh.ts";
@@ -37,6 +38,7 @@ import { yuumiBehavior } from "./yuumi.ts";
 import { pykeBehavior } from "./pyke.ts";
 import { sennaBehavior } from "./senna.ts";
 import { shyvanaBehavior } from "./shyvana.ts";
+import { smeechBehavior } from "./smeech.ts";
 import { yoneBehavior } from "./yone.ts";
 import { xayahBehavior } from "./xayah.ts";
 import { yunaraBehavior } from "./yunara.ts";
@@ -53,6 +55,7 @@ const championBehaviors: Readonly<Record<string, ChampionBehavior>> = {
   DA_Camille19: camilleBehavior,
   DA_DrMundo19: drMundoBehavior,
   DA_Karthus19: karthusBehavior,
+  DA_Leona19: leonaBehavior,
   DA_Locke19: lockeBehavior,
   DA_MissFortune19: missFortuneBehavior,
   DA_Thresh19: threshBehavior,
@@ -75,6 +78,7 @@ const championBehaviors: Readonly<Record<string, ChampionBehavior>> = {
   DA_Senna19: sennaBehavior,
   DA_Sett19: settBehavior,
   DA_Shyvana19: shyvanaBehavior,
+  DA_Smeech19: smeechBehavior,
   DA_Jhin19: jhinBehavior,
   DA_Kennen19: kennenBehavior,
   DA_Kayle19: kayleBehavior,

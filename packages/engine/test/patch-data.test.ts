@@ -50,8 +50,8 @@ test("dataset merges lookup curve rows with ability attributes for hooks and pat
 });
 
 test("dataset status effects carry patch-sensitive stat modifiers", () => {
-  const leona = dataset.champions.DA_Leona19!.ability.effects.find((effect) => effect.statusName === "Leona MR shred");
-  assert.deepEqual(leona?.statusModifiers, { magicResist: -4 });
+  // Leona's star-scaled beams now come from the champion hook.
+  assert.deepEqual(dataset.champions.DA_Leona19!.ability.effects, []);
   // Xayah's star-scaled feathers and shred now come from the champion hook.
   assert.deepEqual(dataset.champions.DA_Xayah19!.ability.effects, []);
   const wukong = dataset.champions.DA_Wukong19!.ability.effects.find((effect) => effect.statusName === "Wukong Stolen Defenses");
