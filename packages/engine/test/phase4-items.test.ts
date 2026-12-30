@@ -390,3 +390,56 @@ test("new artifact hooks and emblems are marked on the live dataset", () => {
   assert.equal(dataset.items.DA_Arcanist19_Emblem?.status, "implemented");
   assert.equal(dataset.items.DA_TrueDamage19_Emblem?.status, "implemented");
 });
+
+
+test("Silvermere Dawn locks Attack Speed, grants stun immunity and stuns on attack", () => {
+  const data = datasetWith((ds) => {
+    ds.items.Silver = item("Silver", {
+      stats: { armor: 30, magicResist: 30, percent: { damage: 1.5 } },
+      stunImmune: true,
+      attackStunDuration: 0.8,
+      attackSpeedCap: 0.5,
+    });
+    ds.champions.duelist!.ability.canCast = false;
+    ds.champions.ranger!.ability.canCast = false;
+    ds.champions.ranger!.stats.initialMana = 100;
+    ds.champions.ranger!.stats.mana = 100;
+    ds.champions.ranger!.ability.castTime = 0;
+    ds.champions.ranger!.ability.effects = [{ kind: "stun", duration: 2, targets: "current" }];
+  });
+  const record = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 5, items: ["Silver"] },
+    { name: "Ranger", team: 1, col: 3, row: 4 },
+  ]);
+  assert.equal(record.frames[0]!.u["1"]![12], 0.5);
+  assert.equal(record.ev.some((event) => event.k === "st" && event.tgt === 1), false);
+  assert.ok(record.ev.some((event) => event.k === "st" && event.name === "stun" && event.tgt === 2));
+});
+
+test("Manazane grants 110 Mana over 5 seconds after the first cast", () => {
+  const data = datasetWith((ds) => {
+    ds.items.Mana = item("Mana", { firstCastMana: { total: 110, duration: 5 } });
+    ds.champions.duelist!.stats.initialMana = 1000;
+    ds.champions.duelist!.stats.mana = 1000;
+    ds.champions.duelist!.stats.hp = 100000;
+    ds.champions.duelist!.ability.castTime = 0;
+    ds.champions.duelist!.ability.effects = [];
+    ds.champions.ranger!.stats.hp = 100000;
+    ds.champions.ranger!.stats.damage = 1;
+    ds.champions.ranger!.ability.canCast = false;
+    ds.champions.duelist!.stats.damage = 1;
+  });
+  const record = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 7, items: ["Mana"] },
+    { name: "Ranger", team: 1, col: 3, row: 4 },
+  ], { maxTime: 8 });
+  const baseline = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 7 },
+    { name: "Ranger", team: 1, col: 3, row: 4 },
+  ], { maxTime: 8 });
+  const manaAt = (rec: typeof record, t: number) => rec.frames.find((frame) => frame.t >= t)!.u["1"]![4] ?? 0;
+  const delta = manaAt(record, 5.2) - manaAt(baseline, 5.2);
+  assert.ok(Math.abs(delta - 110) <= 5, `expected ~110 bonus mana, got ${delta}`);
+  assert.equal(dataset.items.DA_Artifact_SilvermereDawn?.status, "implemented");
+  assert.equal(dataset.items.DA_Artifact_Manazane?.status, "implemented");
+});

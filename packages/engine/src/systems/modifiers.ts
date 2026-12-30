@@ -362,6 +362,10 @@ export function initializeUnits(
     finalizeStats(unit.stats, percentages.get(unit.id) ?? {});
     const champion = dataset.champions[unit.championId];
     if (champion?.manaRegenOverride !== undefined) unit.stats.manaRegen = champion.manaRegenOverride;
+    for (const itemId of unit.items) {
+      const cap = dataset.items[itemId]?.attackSpeedCap;
+      if (cap !== undefined) unit.stats.attackSpeed = cap;
+    }
     unit.hp = unit.stats.hp;
     unit.mana = champion?.ability.canCast === false
       ? unit.stats.initialMana

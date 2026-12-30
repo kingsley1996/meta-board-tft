@@ -929,6 +929,7 @@ export class CombatEngine {
 
   private applyCc(unit: UnitRuntime, flag: CcFlag, duration: number): void {
     if (this.unitIsCcImmune(unit)) return;
+    if (flag === "stun" && unit.items.some((itemId) => this.dataset.items[itemId]?.stunImmune)) return;
     this.applyStatus(unit, flag, unit.id, duration, 1, "strongest-or-longest");
     if (flag === "stun") this.interruptCast(unit);
   }
@@ -1386,6 +1387,13 @@ export class CombatEngine {
     const overflow = Math.max(0, unit.mana - unit.stats.mana);
     unit.mana = this.rules.mana.overflow === "carry" ? overflow + this.rules.mana.resetOnCast : this.rules.mana.resetOnCast;
     unit.cc.manaLock = this.rules.mana.manaLockDuration;
+    for (const itemId of unit.items) {
+      if (!this.dataset.items[itemId]?.firstCastMana) continue;
+      const key = `item:${itemId}:cast`;
+      if (unit.championState[key]) continue;
+      unit.championState[key] = 1;
+      unit.championState[`item:${itemId}:start`] = this.time;
+    }
     for (const source of this.units) {
       if (source.team === unit.team || !isAlive(source)) continue;
       const percent = source.items.reduce(
@@ -2472,6 +2480,19 @@ export class CombatEngine {
       if (!isAlive(unit)) continue;
       for (const itemId of unit.items) {
         const item = this.dataset.items[itemId];
+        const firstCast = item?.firstCastMana;
+        if (firstCast && unit.championState[`item:${itemId}:cast`]) {
+          if (unit.championState[`item:${itemId}:granted`] === undefined) unit.championState[`item:${itemId}:granted`] = 0;
+          const start = unit.championState[`item:${itemId}:start`] ?? this.time;
+          const elapsed = Math.max(0, Math.min(firstCast.duration, this.time - start));
+          const target = firstCast.total * (elapsed / Math.max(0.1, firstCast.duration));
+          const granted = unit.championState[`item:${itemId}:granted`];
+          if (target > granted + 1e-9) {
+            unit.mana = Math.min(unit.stats.mana, unit.mana + (target - granted));
+            unit.championState[`item:${itemId}:granted`] = target;
+          }
+          continue;
+        }
         const pct = item?.periodicAllyShieldResistPercent;
         if (!pct) continue;
         const interval = item.periodicAllyShieldInterval ?? 3;
@@ -2752,7 +2773,11 @@ export class CombatEngine {
         this.applyStatus(statusTarget, effectType, sourceId, duration, value, "refresh", undefined, options));
     }
     if (bounce === 0) this.addItemCombatStacks(source, target, tag);
-    if (bounce === 0 && tag === "attack" && isAlive(source) && isAlive(target)) this.triggerAttackItemEffects(source, target);
+    if (bounce === 0 && tag === "attack" && isAlive(source) && isAlive(target)) {
+      this.triggerAttackItemEffects(source, target);
+      const stunDuration = source.items.reduce((max, itemId) => Math.max(max, this.dataset.items[itemId]?.attackStunDuration ?? 0), 0);
+      if (stunDuration > 0 && isAlive(target)) this.applyCc(target, "stun", stunDuration);
+    }
     if (bounce === 0 && (tag === "attack" || tag === "spell")) {
       this.applyVoidShred(source, target);
       this.applySunder(source, target);

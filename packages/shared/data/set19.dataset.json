@@ -16870,7 +16870,11 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented",
+      "firstCastMana": {
+        "total": 110,
+        "duration": 5
+      }
     },
     "DA_Artifact_Mittens": {
       "id": "DA_Artifact_Mittens",
@@ -16972,11 +16976,15 @@
         "magicResist": 30,
         "percent": {
           "damage": 1.5
-        }
+        },
+        "omnivamp": 0.3
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented",
+      "stunImmune": true,
+      "attackStunDuration": 0.8,
+      "attackSpeedCap": 0.5
     },
     "DA_Artifact_SnipersFocus": {
       "id": "DA_Artifact_SnipersFocus",

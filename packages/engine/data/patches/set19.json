@@ -1320,6 +1320,22 @@
         "magicResist": 1,
         "hp": 3
       }
+    },
+    "DA_Artifact_SilvermereDawn": {
+      "status": "implemented",
+      "stunImmune": true,
+      "attackStunDuration": 0.8,
+      "attackSpeedCap": 0.5,
+      "stats": {
+        "omnivamp": 0.3
+      }
+    },
+    "DA_Artifact_Manazane": {
+      "status": "implemented",
+      "firstCastMana": {
+        "total": 110,
+        "duration": 5
+      }
     }
   },
   "augments": {

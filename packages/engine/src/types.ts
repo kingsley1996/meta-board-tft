@@ -245,6 +245,10 @@ export interface ItemDefinition {
   timedResistBuff?: { armor: number; magicResist: number; duration: number };
   enemyCastDamageManaPercent?: number;
   executeThreshold?: number;
+  stunImmune?: boolean;
+  attackStunDuration?: number;
+  attackSpeedCap?: number;
+  firstCastMana?: { total: number; duration: number };
   attackMaxHealthPercentDamage?: number;
   missingHealthAttackSpeedScale?: number;
   isolatedBonus?: { hp: number; damagePercent: number; abilityPowerPercent: number };

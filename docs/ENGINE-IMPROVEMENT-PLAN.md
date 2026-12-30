@@ -496,6 +496,12 @@ Nhóm ưu tiên sửa nặng trước:
 - **The Golden Dragon** (`implemented`): holder Mogul's Mail cộng +600 HP và 15% Durability (bỏ qua giới hạn +1 team slot).
 - Augment coverage: **44 implemented / 35 partial / 293 empty**. Test engine **250 pass**.
 
+### Phase 4.11 — Silvermere Dawn + Manazane artifact passives (commit tiếp theo)
+
+- **Silvermere Dawn** (`implemented`): stun immunity, Attack Speed lock `0.5`, đòn đánh stun target `0.8s`, cộng `omnivamp 0.3` từ lookup.
+- **Manazane** (`implemented`): sau cast đầu tiên nhận `110` Mana rải đều trong `5s` (dùng accumulator theo thời gian).
+- Test engine **252 pass**.
+
 ### Phase 4 — Item & Augment
 
 - Items: stats tự động từ lookup; passive theo trigger framework; ưu tiên core item (Bloodthirster, Blue Buff, Crownguard, Deathblade, Ionic Spark, Rabadon, Shojin, Last Whisper, Void Staff, Morello, Red Buff, Sunfire, Bramble, Dragon's Claw, Warmog, Protector, Sterak, Edge of Night, Giant Slayer, JG/IE, Striker's Flail, Adaptive Helm, Gargoyle, Guinsoo, Nashor, etc.) rồi artifact/radiant/emblem.
