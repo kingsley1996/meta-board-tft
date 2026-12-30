@@ -15257,7 +15257,11 @@
       "levels": {},
       "unique": true,
       "countMode": "units",
-      "status": "unsupported"
+      "mechanics": {
+        "kind": "goth",
+        "stealPercent": 0.08
+      },
+      "status": "implemented"
     },
     "Arcanist": {
       "id": "Arcanist",
@@ -16166,9 +16170,13 @@
         2
       ],
       "levels": {},
-      "unique": true,
+      "unique": false,
       "countMode": "units",
-      "status": "unsupported"
+      "mechanics": {
+        "kind": "rnb",
+        "abilityReduction": 0.06
+      },
+      "status": "partial"
     },
     "Swiftstriker": {
       "id": "Swiftstriker",

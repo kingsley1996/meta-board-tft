@@ -10,6 +10,7 @@ import { countryHook } from "./country.ts";
 import { discoHook } from "./disco.ts";
 import { emoHook } from "./emo.ts";
 import { frontmanHook } from "./frontman.ts";
+import { gothHook } from "./goth.ts";
 import { guFengHook } from "./gufeng.ts";
 import { heartsteelHook } from "./heartsteel.ts";
 import { hitmakerHook } from "./hitmaker.ts";
@@ -18,6 +19,7 @@ import { kdaHook } from "./kda.ts";
 import { managerHook } from "./manager.ts";
 import { pentakillHook } from "./pentakill.ts";
 import { renegadeHook } from "./renegade.ts";
+import { rnbHook } from "./rnb.ts";
 import { rockHook } from "./rock.ts";
 import { slayerHook } from "./slayer.ts";
 import { trueDamageHook } from "./true-damage.ts";
@@ -61,6 +63,7 @@ export interface TraitHook {
   statModifiers?(mechanics: TraitMechanics, tier: number, ctx: TraitHookContext): TraitStatModifierGrant[];
   precision?(unit: UnitRuntime, mechanics: TraitMechanics, tier: number, ctx: TraitHookContext): boolean;
   onTeamUpdate?(mechanics: TraitMechanics, tier: number, ctx: TraitHookContext): void;
+  abilityDamageReduction?(unit: UnitRuntime, mechanics: TraitMechanics, tier: number, ctx: TraitHookContext): number;
   postDamage?(source: UnitRuntime, target: UnitRuntime, healthDamage: number, tag: string, ctx: TraitHookContext): void;
   postDamageTaken?(target: UnitRuntime, source: UnitRuntime, healthDamage: number, tag: string, ctx: TraitHookContext): void;
 }
@@ -81,6 +84,8 @@ const TRAIT_HOOKS: Record<string, TraitHook> = {
   collab: collabHook,
   beachPop: beachPopHook,
   rock: rockHook,
+  rnb: rnbHook,
+  goth: gothHook,
   country: countryHook,
   renegade: renegadeHook,
   gufeng: guFengHook,
@@ -293,6 +298,22 @@ export function onTraitDamageTaken(
     if (tier < 0) continue;
     entry.hook.postDamageTaken(target, source, healthDamage, tag, contextFor(dataset, units, target.team, tier, time, state, 1, entry.mechanics, callbacks.damage, undefined, callbacks.heal));
   }
+}
+
+export function traitAbilityDamageReduction(
+  dataset: EngineDataset,
+  units: readonly UnitRuntime[],
+  unit: UnitRuntime,
+): number {
+  let total = 0;
+  for (const traitId of teamTraitIds(units, unit.team)) {
+    const entry = mechanicsFor(dataset, traitId);
+    if (!entry?.hook.abilityDamageReduction) continue;
+    const tier = activeTraitTier(dataset, units, unit.team, traitId);
+    if (tier < 0) continue;
+    total += entry.hook.abilityDamageReduction(unit, entry.mechanics, tier, contextFor(dataset, units, unit.team, tier, 0, new Map()));
+  }
+  return total;
 }
 
 export function traitIncomingDamagePenalty(

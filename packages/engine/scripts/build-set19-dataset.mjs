@@ -2146,7 +2146,7 @@ for (const trait of lookup.traits) {
     description: plainText(localized?.desc ?? trait.desc),
     breakpoints,
     levels: parsedLevels,
-    unique: trait.type === "unique",
+    unique: override?.unique !== undefined ? override.unique : trait.type === "unique",
     countMode: trait.name === "K/DA" ? "stars" : trait.name === "Jazz" ? "activeTraits" : "units",
     ...(override?.startClones ? { startClones: override.startClones } : {}),
     ...(override?.mechanics ? { mechanics: override.mechanics } : {}),

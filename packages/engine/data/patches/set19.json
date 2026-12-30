@@ -513,6 +513,21 @@
         "kind": "rock",
         "healPercent": 0.1
       }
+    },
+    "R&B": {
+      "status": "partial",
+      "unique": false,
+      "mechanics": {
+        "kind": "rnb",
+        "abilityReduction": 0.06
+      }
+    },
+    "Goth": {
+      "status": "implemented",
+      "mechanics": {
+        "kind": "goth",
+        "stealPercent": 0.08
+      }
     }
   },
   "items": {

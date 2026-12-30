@@ -767,3 +767,20 @@ test("Collab inspiration, Beach Pop regen and Rock heal hooks fire with shared c
   } as never);
   assert.deepEqual(rockHeals, [{ target: "r1", amount: 10 }]);
 });
+
+
+test("Goth steals Attack Damage once per combat and R&B reduces ability damage", async () => {
+  const { gothHook } = await import("../src/traits/goth.ts");
+  const { rnbHook } = await import("../src/traits/rnb.ts");
+  const source = { id: "g", traits: ["Goth"], championState: {}, stats: { damage: 100 } };
+  const target = { id: "t", traits: [], championState: {}, stats: { damage: 100 } };
+  const ctx = { mechanics: { kind: "goth", stealPercent: 0.08 } };
+  gothHook.postDamage!(source as never, target as never, 50, "attack", ctx as never);
+  assert.equal(target.stats.damage, 92);
+  assert.equal(source.stats.damage, 108);
+  gothHook.postDamage!(source as never, target as never, 50, "attack", ctx as never);
+  assert.equal(source.stats.damage, 108, "Goth should only steal once");
+
+  const reduction = rnbHook.abilityDamageReduction!(target as never, { kind: "rnb", abilityReduction: 0.06 } as never, 0, ctx as never);
+  assert.equal(reduction, 0.06);
+});

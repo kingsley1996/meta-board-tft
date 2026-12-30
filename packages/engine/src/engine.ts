@@ -22,7 +22,7 @@ import { forcedTarget, isAlive, isTargetable, selectTarget, unitsInRadius, effec
 import { BEAT_MASTER_HEAL_INTERVAL, BEAT_MASTER_HEAL_TICKS, beatMasterHealPerTick } from "./traits/beat-master.ts";
 import { discoHeals } from "./traits/disco.ts";
 import { resolveTrickshotProc } from "./traits/trickshot.ts";
-import { onTraitCast, onTraitDamage, onTraitDamageTaken, traitCombatStartEffects, traitDamageReduction, traitHasPrecision, traitIncomingDamagePenalty, traitOutgoingDamageAmp, updateTraitMechanics } from "./traits/registry.ts";
+import { onTraitCast, onTraitDamage, onTraitDamageTaken, traitAbilityDamageReduction, traitCombatStartEffects, traitDamageReduction, traitHasPrecision, traitIncomingDamagePenalty, traitOutgoingDamageAmp, updateTraitMechanics } from "./traits/registry.ts";
 import { resolveEncoreProc } from "./traits/encore.ts";
 import { omnivampHeal as omnivampHealAmount } from "./traits/slayer.ts";
 import type {
@@ -2553,12 +2553,16 @@ export class CombatEngine {
     const attackDamageReduction = tag === "attack"
       ? target.items.reduce((total, itemId) => total + (this.dataset.items[itemId]?.attackDamageReduction ?? 0), 0)
       : 0;
+    const abilityReduction = (tag === "spell" || abilityDamage) && this.options.traits
+      ? traitAbilityDamageReduction(this.dataset, this.units, target)
+      : 0;
     const resolved = resolveDamage(rawAmount, damageType, source.stats, target.stats, critApplied, {
       damageAmp: (source.stats.damageAmp ?? 0) + tankAmp + traitAmp + distanceAmp + behaviorAmp,
       damageReductionSources: [
         target.stats.damageReduction ?? 0,
         ...(this.options.traits ? [traitDamageReduction(this.dataset, this.units, target)] : []),
         ...(attackDamageReduction > 0 ? [attackDamageReduction] : []),
+        ...(abilityReduction > 0 ? [abilityReduction] : []),
         ...target.damageReductionSources,
       ],
       flatDamageReduction: championBehaviorFor(target.championId)?.flatDamageReduction?.(target) ?? 0,

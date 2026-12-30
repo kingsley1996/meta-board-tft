@@ -149,6 +149,13 @@ Mục tiêu: mọi trait/item/status/champion dùng các primitive chung, không
 - **Rock** (`partial`): tier 4+ heal 10% damage dealt cho Rock champions; thiếu Infernal Idol summon/blast.
 - Trait coverage: **18 implemented / 15 partial / 17 unsupported**. Test engine **234 pass**.
 
+### Phase 2.8 — R&B + Goth (commit tiếp theo)
+
+- Thêm `TraitHook.abilityDamageReduction` + engine trừ damage từ spell/ability.
+- **R&B** (`partial`): bỏ unique để tier 1/2 đếm đúng; team nhận 6% giảm damage từ Ability (`AbilityDamageBlocked`); tier soul-link Mel/Rell chưa mô phỏng.
+- **Goth** (`implemented`): lần đầu Zeri damage enemy mỗi combat, steal 8% AD của target và cộng cho Zeri.
+- Coverage trait: **19 implemented / 16 partial / 15 unsupported**. Test engine **235 pass**.
+
 ### Phase 2 — Trait coverage (ưu tiên theo ảnh hưởng combat)
 
 Thứ tự triển khai:
