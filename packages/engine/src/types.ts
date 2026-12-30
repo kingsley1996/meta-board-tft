@@ -232,6 +232,11 @@ export interface ItemDefinition {
   armorPerTargetingEnemy?: number;
   magicResistPerTargetingEnemy?: number;
   attackDamageReduction?: number;
+  manaGainMultiplier?: number;
+  ccImmuneDuration?: number;
+  adaptiveRoleBonus?: { tankFighter: { armor: number; magicResist: number }; other: { damage: number; abilityPower: number } };
+  krakenStacks?: { maxStacks: number; damagePerStackPercent: number; bonusAttackSpeedPercent: number };
+  titanResolve?: { maxStacks: number; adapPerStackPercent: number; maxHealthMultiplier: number };
   aura?: { radius: number; sameRow?: boolean; includeHolder?: boolean; modifier: StatModifier };
   abilityPowerPercentPerInterval?: number;
   abilityPowerInterval?: number;

@@ -191,13 +191,14 @@ export function initializeUnits(
     for (const itemId of items) {
       const item = dataset.items[itemId];
       applyModifier(stats, item?.stats, percent);
-      if (item?.id === "DA_AdaptiveHelm") {
+      if (item?.adaptiveRoleBonus) {
+        const bonus = item.adaptiveRoleBonus;
         if (/Tank|Fighter/i.test(champion.role)) {
-          stats.armor += 80;
-          stats.magicResist += 80;
+          stats.armor += bonus.tankFighter.armor;
+          stats.magicResist += bonus.tankFighter.magicResist;
         } else {
-          percent.damage = (percent.damage ?? 0) + 0.1;
-          percent.abilityPower = (percent.abilityPower ?? 0) + 0.1;
+          percent.damage = (percent.damage ?? 0) + bonus.other.damage;
+          percent.abilityPower = (percent.abilityPower ?? 0) + bonus.other.abilityPower;
         }
       }
     }

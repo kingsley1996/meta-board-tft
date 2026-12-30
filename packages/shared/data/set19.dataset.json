@@ -16560,7 +16560,18 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented",
+      "manaGainMultiplier": 0.15,
+      "adaptiveRoleBonus": {
+        "tankFighter": {
+          "armor": 35,
+          "magicResist": 35
+        },
+        "other": {
+          "damage": 0.1,
+          "abilityPower": 0.1
+        }
+      }
     },
     "DA_AdaptiveHelm_Radiant": {
       "id": "DA_AdaptiveHelm_Radiant",
@@ -16569,10 +16580,24 @@
       "category": "radiant",
       "composition": [],
       "slots": 1,
-      "stats": {},
+      "stats": {
+        "magicResist": 40,
+        "manaRegen": 6
+      },
       "traits": [],
       "unique": false,
-      "status": "not-simulated"
+      "status": "implemented",
+      "manaGainMultiplier": 0.3,
+      "adaptiveRoleBonus": {
+        "tankFighter": {
+          "armor": 85,
+          "magicResist": 85
+        },
+        "other": {
+          "damage": 0.35,
+          "abilityPower": 0.35
+        }
+      }
     },
     "DA_ArchangelsStaff": {
       "id": "DA_ArchangelsStaff",
@@ -18047,7 +18072,12 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented",
+      "krakenStacks": {
+        "maxStacks": 15,
+        "damagePerStackPercent": 0.035,
+        "bonusAttackSpeedPercent": 0.15
+      }
     },
     "DA_KrakensFury_Radiant": {
       "id": "DA_KrakensFury_Radiant",
@@ -18064,7 +18094,12 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented",
+      "krakenStacks": {
+        "maxStacks": 15,
+        "damagePerStackPercent": 0.07,
+        "bonusAttackSpeedPercent": 0.3
+      }
     },
     "DA_LastWhisper": {
       "id": "DA_LastWhisper",
@@ -18307,11 +18342,14 @@
         "magicResist": 20,
         "percent": {
           "attackSpeed": 0.1499999999999999
-        }
+        },
+        "critChance": 0.2
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "attackSpeedPerSecondPercent": 0.03,
+      "status": "implemented",
+      "ccImmuneDuration": 18
     },
     "DA_QuicksilverRadiant": {
       "id": "DA_QuicksilverRadiant",
@@ -18324,11 +18362,14 @@
         "magicResist": 40,
         "percent": {
           "attackSpeed": 0.3999999999999999
-        }
+        },
+        "critChance": 0.4
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "attackSpeedPerSecondPercent": 0.06,
+      "status": "implemented",
+      "ccImmuneDuration": 45
     },
     "DA_RabadonsDeathcap": {
       "id": "DA_RabadonsDeathcap",
@@ -18803,7 +18844,12 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented",
+      "titanResolve": {
+        "maxStacks": 25,
+        "adapPerStackPercent": 0.02,
+        "maxHealthMultiplier": 1.15
+      }
     },
     "DA_TitansResolve_Radiant": {
       "id": "DA_TitansResolve_Radiant",
@@ -18819,7 +18865,12 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented",
+      "titanResolve": {
+        "maxStacks": 25,
+        "adapPerStackPercent": 0.04,
+        "maxHealthMultiplier": 1.3
+      }
     },
     "DA_VoidStaff": {
       "id": "DA_VoidStaff",

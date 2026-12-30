@@ -7,7 +7,7 @@ export function updateDynamicItems(units: readonly UnitRuntime[], dataset: Engin
   for (const unit of units) {
     if (!isAlive(unit)) continue;
     const guinsooRate = unit.items.reduce(
-      (max, itemId) => Math.max(max, dataset.items[itemId]?.attackSpeedPerSecondPercent ?? 0),
+      (total, itemId) => total + (dataset.items[itemId]?.attackSpeedPerSecondPercent ?? 0),
       0,
     );
     if (guinsooRate > 0) {

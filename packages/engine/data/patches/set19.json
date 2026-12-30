@@ -865,6 +865,90 @@
           }
         }
       }
+    },
+    "DA_AdaptiveHelm": {
+      "status": "implemented",
+      "manaGainMultiplier": 0.15,
+      "adaptiveRoleBonus": {
+        "tankFighter": {
+          "armor": 35,
+          "magicResist": 35
+        },
+        "other": {
+          "damage": 0.1,
+          "abilityPower": 0.1
+        }
+      },
+      "stats": {
+        "magicResist": 20,
+        "manaRegen": 3
+      }
+    },
+    "DA_AdaptiveHelm_Radiant": {
+      "status": "implemented",
+      "manaGainMultiplier": 0.3,
+      "adaptiveRoleBonus": {
+        "tankFighter": {
+          "armor": 85,
+          "magicResist": 85
+        },
+        "other": {
+          "damage": 0.35,
+          "abilityPower": 0.35
+        }
+      },
+      "stats": {
+        "magicResist": 40,
+        "manaRegen": 6
+      }
+    },
+    "DA_Quicksilver": {
+      "status": "implemented",
+      "ccImmuneDuration": 18,
+      "attackSpeedPerSecondPercent": 0.03,
+      "stats": {
+        "critChance": 0.2
+      }
+    },
+    "DA_QuicksilverRadiant": {
+      "status": "implemented",
+      "ccImmuneDuration": 45,
+      "attackSpeedPerSecondPercent": 0.06,
+      "stats": {
+        "critChance": 0.4
+      }
+    },
+    "DA_KrakensFury": {
+      "status": "implemented",
+      "krakenStacks": {
+        "maxStacks": 15,
+        "damagePerStackPercent": 0.035,
+        "bonusAttackSpeedPercent": 0.15
+      }
+    },
+    "DA_KrakensFury_Radiant": {
+      "status": "implemented",
+      "krakenStacks": {
+        "maxStacks": 15,
+        "damagePerStackPercent": 0.07,
+        "bonusAttackSpeedPercent": 0.3
+      }
+    },
+    "DA_TitansResolve": {
+      "status": "implemented",
+      "titanResolve": {
+        "maxStacks": 25,
+        "adapPerStackPercent": 0.02,
+        "maxHealthMultiplier": 1.15
+      }
+    },
+    "DA_TitansResolve_Radiant": {
+      "status": "implemented",
+      "titanResolve": {
+        "maxStacks": 25,
+        "adapPerStackPercent": 0.04,
+        "maxHealthMultiplier": 1.3
+      }
     }
   }
 }

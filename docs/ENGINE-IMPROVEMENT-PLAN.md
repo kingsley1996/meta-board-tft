@@ -174,6 +174,15 @@ Nhóm ưu tiên sửa nặng trước:
 - Implement thêm: Spirit Visage regen missing HP 2%/4% mỗi giây, Archangel +20%/40% AP mỗi 5s, Hextech Gunblade heal lowest-HP ally 20%/40% damage dealt, Nashor's Tooth +2/+4 mana on attack (+crit bonus), Steadfast Heart durability threshold 5→15% / 10→30%, Hand of Justice dynamic double AD/AP hoặc Omnivamp, aura Chalice/Randuin/Zeke.
 - Item coverage: core **30 implemented / 11 partial / 16 not-simulated (chủ yếu consumable/quest/tactician)**, radiant **27 implemented / 8 partial / 2 not-simulated**; tổng **65 implemented / 70 partial / 24 not-simulated**. Test engine **162 pass** (thêm `phase4-items.test.ts`).
 
+### Phase 4.2 — Remaining core item passives (commit tiếp theo)
+
+- **Adaptive Helm** (`implemented` core+radiant): nhân mana từ mọi nguồn 15%/30%, role bonus lấy từ data (35/85 Armor-MR cho Tank/Fighter hoặc 10%/35% AD-AP cho role khác), stats radiant MR40 + Mana Regen 6.
+- **Quicksilver** (`implemented` core+radiant): CC immunity 18s/45s qua `ccImmuneDuration`, stacking AS 3%/6% mỗi giây, thêm critChance 20%/40% theo lookup.
+- **Kraken's Fury** (`implemented` core+radiant): 15 stack AD (3.5%/7% mỗi đòn), đủ stack cộng 15%/30% AS.
+- **Titan's Resolve** (`implemented` core+radiant): stack 2%/4% AD-AP khi đánh hoặc bị đánh (tối đa 25), đủ stack tăng max Health 15%/30% và Unstoppable.
+- Hỗ trợ `unitIsCcImmune` chung cho item/status Unstoppable; `addMana` nhân mana gain theo item.
+- Item coverage: core **34 implemented / 7 partial / 16 not-simulated**, radiant **31 implemented / 5 partial / 1 not-simulated**. Test engine **166 pass**.
+
 ### Phase 4 — Item & Augment
 
 - Items: stats tự động từ lookup; passive theo trigger framework; ưu tiên core item (Bloodthirster, Blue Buff, Crownguard, Deathblade, Ionic Spark, Rabadon, Shojin, Last Whisper, Void Staff, Morello, Red Buff, Sunfire, Bramble, Dragon's Claw, Warmog, Protector, Sterak, Edge of Night, Giant Slayer, JG/IE, Striker's Flail, Adaptive Helm, Gargoyle, Guinsoo, Nashor, etc.) rồi artifact/radiant/emblem.

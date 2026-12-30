@@ -181,9 +181,13 @@ interface EngineState {
   warnings: string[];
 }
 
-function addMana(unit: UnitRuntime, amount: number, rules: GameRules["mana"]): void {
+function addMana(unit: UnitRuntime, amount: number, rules: GameRules["mana"], dataset?: EngineDataset): void {
   if (unit.cc.manaLock > 0 || unit.cc.stun > 0 || unit.deadAt !== null) return;
   if (amount <= 0) return;
+  if (dataset) {
+    const bonus = unit.items.reduce((total, itemId) => total + (dataset.items[itemId]?.manaGainMultiplier ?? 0), 0);
+    amount *= 1 + bonus;
+  }
   unit.mana += amount;
   const manaRules = rules as GameRules["mana"] & { overflow?: "clamp" | "carry" };
   if (manaRules.overflow === "clamp") {
@@ -437,7 +441,7 @@ export class CombatEngine {
       if (targetValid || this.rules.attack.manaOnCancelledAttack === "grant") {
         const champion = this.championById.get(source.id);
         const attackMana = champion?.attackMana ?? 10;
-        addMana(source, attackMana + itemMana, this.rules.mana);
+        addMana(source, attackMana + itemMana, this.rules.mana, this.dataset);
       }
       if (!targetValid || !target) continue;
       if (this.rng.chance(target.stats.dodgeChance ?? 0)) {
@@ -472,7 +476,7 @@ export class CombatEngine {
       }
       while (nextTick <= this.time + 1e-9) {
         const mana = behavior.passiveManaPerTick?.(unit) ?? 0;
-        if (mana > 0) addMana(unit, mana, this.rules.mana);
+        if (mana > 0) addMana(unit, mana, this.rules.mana, this.dataset);
         this.emitPassiveFx(unit, "passiveTick", undefined);
         for (const effect of behavior.onPassiveTick(unit, this.units)) {
           this.damage(unit, effect.target, effect.amount, effect.damageType, false, effect.damageTag ?? "passive", 0, new Set(), effect.effectTag);
@@ -681,7 +685,7 @@ export class CombatEngine {
     }
     unit.attackCooldown = Math.max(0, unit.attackCooldown - this.dt);
     unit.moveCooldown = Math.max(0, unit.moveCooldown - this.dt);
-    addMana(unit, unit.stats.manaRegen * this.dt, this.rules.mana);
+    addMana(unit, unit.stats.manaRegen * this.dt, this.rules.mana, this.dataset);
 
     if (unit.castRemaining > 0) {
       unit.castRemaining = Math.max(0, unit.castRemaining - this.dt);
@@ -766,7 +770,58 @@ export class CombatEngine {
     this.moveToward(unit, target.position, true);
   }
 
+  private unitIsCcImmune(unit: UnitRuntime): boolean {
+    if (this.isCcImmune() || championBehaviorFor(unit.championId)?.ccImmune === true) return true;
+    if (unit.statuses.some((status) => status.effectType === "unstoppable")) return true;
+    return unit.items.some((itemId) => {
+      const duration = this.dataset.items[itemId]?.ccImmuneDuration;
+      return duration !== undefined && this.time < duration;
+    });
+  }
+
+  private addItemCombatStacks(source: UnitRuntime, target: UnitRuntime, tag: string): void {
+    if (tag === "attack" && isAlive(source)) {
+      const kraken = source.items.map((itemId) => this.dataset.items[itemId]).find((item) => item?.krakenStacks)?.krakenStacks;
+      if (kraken) {
+        const stacks = (source.championState["kraken:stacks"] ?? 0) + 1;
+        if (stacks <= kraken.maxStacks) {
+          const baseDamage = source.championState["kraken:baseDamage"] ?? source.stats.damage;
+          source.championState["kraken:baseDamage"] = baseDamage;
+          source.championState["kraken:stacks"] = stacks;
+          source.stats.damage += baseDamage * kraken.damagePerStackPercent;
+          if (stacks === kraken.maxStacks && !source.championState["kraken:asBonus"]) {
+            source.championState["kraken:asBonus"] = 1;
+            source.stats.attackSpeed += source.baseAttackSpeed * kraken.bonusAttackSpeedPercent;
+          }
+        }
+      }
+    }
+    const titanUnits = [source, target].filter((unit, index) => index === 0 || unit.id !== source.id);
+    for (const unit of titanUnits) {
+      if (tag !== "attack" && unit.id === source.id) continue;
+      const titan = unit.items.map((itemId) => this.dataset.items[itemId]).find((item) => item?.titanResolve)?.titanResolve;
+      if (!titan || !isAlive(unit)) continue;
+      const stacks = unit.championState["titan:stacks"] ?? 0;
+      if (stacks >= titan.maxStacks) continue;
+      const baseDamage = unit.championState["titan:baseDamage"] ?? unit.stats.damage;
+      const baseAp = unit.championState["titan:baseAp"] ?? unit.stats.abilityPower;
+      unit.championState["titan:baseDamage"] = baseDamage;
+      unit.championState["titan:baseAp"] = baseAp;
+      unit.championState["titan:stacks"] = stacks + 1;
+      unit.stats.damage += baseDamage * titan.adapPerStackPercent;
+      unit.stats.abilityPower += baseAp * titan.adapPerStackPercent;
+      if (stacks + 1 === titan.maxStacks) {
+        const nextMaxHp = Math.round(unit.stats.hp * titan.maxHealthMultiplier);
+        const gain = nextMaxHp - unit.stats.hp;
+        unit.stats.hp = nextMaxHp;
+        unit.hp += gain;
+        this.applyStatus(unit, "unstoppable", unit.id, null, 1, "refresh");
+      }
+    }
+  }
+
   private applyCc(unit: UnitRuntime, flag: CcFlag, duration: number): void {
+    if (this.unitIsCcImmune(unit)) return;
     this.applyStatus(unit, flag, unit.id, duration, 1, "strongest-or-longest");
     if (flag === "stun") this.interruptCast(unit);
   }
@@ -1506,7 +1561,7 @@ export class CombatEngine {
           this.shield(source, target, this.effectAmount(source, effect) / targetDivisor, effect.duration ? starValue(effect.duration, source.star) : 4);
         } else if (effect.kind === "stun" || effect.kind === "root" || effect.kind === "silence" || effect.kind === "disarm" || effect.kind === "untargetable") {
           const duration = starValue(effect.duration, source.star) * this.ccDurationMultiplier();
-          if (!this.isCcImmune() && championBehaviorFor(target.championId)?.ccImmune !== true) {
+          if (!this.unitIsCcImmune(target)) {
             this.applyCc(target, effect.kind, duration);
             this.events.push({ k: "cc", t: this.time, src: source.id, tgt: target.id, cc: effect.kind, duration });
           }
@@ -2268,7 +2323,7 @@ export class CombatEngine {
         }
         if (trigger.untargetableDuration) this.applyStatus(unit, "untargetable", unit.id, trigger.untargetableDuration, 1, "refresh");
         if (trigger.healMissingPercent) this.heal(unit, unit, Math.max(0, unit.stats.hp - unit.hp) * trigger.healMissingPercent, "item");
-        if (trigger.mana) addMana(unit, trigger.mana, this.rules.mana);
+        if (trigger.mana) addMana(unit, trigger.mana, this.rules.mana, this.dataset);
         if (trigger.omnivamp) unit.stats.omnivamp = (unit.stats.omnivamp ?? 0) + trigger.omnivamp;
         if (trigger.shieldPercentMaxHealth) {
           this.shield(unit, unit, unit.stats.hp * trigger.shieldPercentMaxHealth, trigger.shieldDuration ?? Number.POSITIVE_INFINITY);
@@ -2454,7 +2509,7 @@ export class CombatEngine {
     const targetChampion = this.championById.get(target.id);
     const takenManaRate = targetChampion?.damageTakenManaRate ?? this.rules.mana.defaultDamageTakenRate;
     const rate = takenManaRate * (tag === "attack" ? 1 : NON_ATTACK_DAMAGE_MANA_MULTIPLIER);
-    if (rate > 0) addMana(target, Math.round(damage * rate), this.rules.mana);
+    if (rate > 0) addMana(target, Math.round(damage * rate), this.rules.mana, this.dataset);
     const previousHp = target.hp;
     const absorbed = absorbShieldDamage(target, damage);
     const healthDamage = Math.min(target.hp, damage - absorbed);
@@ -2509,6 +2564,7 @@ export class CombatEngine {
         if (ally) this.heal(source, ally, healthDamage * allyHealRate, "item");
       }
     }
+    if (bounce === 0) this.addItemCombatStacks(source, target, tag);
     if (bounce === 0 && (tag === "attack" || tag === "spell")) {
       this.applyVoidShred(source, target);
       this.applySunder(source, target);

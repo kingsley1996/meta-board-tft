@@ -182,3 +182,87 @@ test("Spirit Visage, Steadfast Heart and Hand of Justice dataset definitions are
   assert.equal(dataset.items.DA_HandOfJusticeRadiant?.status, "implemented");
   assert.equal(dataset.items.DA_ChaliceOfPower?.status, "implemented");
 });
+
+test("Adaptive Helm multiplies all mana gains and applies role bonuses", () => {
+  const data = datasetWith((ds) => {
+    ds.items.Adaptive = item("Adaptive", {
+      stats: { magicResist: 20, manaRegen: 3 },
+      manaGainMultiplier: 0.15,
+      adaptiveRoleBonus: { tankFighter: { armor: 35, magicResist: 35 }, other: { damage: 0.1, abilityPower: 0.1 } },
+    });
+    ds.champions.duelist!.stats.initialMana = 0;
+    ds.champions.duelist!.stats.mana = 100;
+    ds.champions.ranger!.ability.canCast = false;
+  });
+  const record = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 7, items: ["Adaptive"] },
+    { name: "Ranger", team: 1, col: 3, row: 4 },
+  ]);
+  assert.equal(record.frames[0]!.u["1"]![11], 110);
+  const two = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 7, items: ["Adaptive"] },
+    { name: "Ranger", team: 0, col: 4, row: 7 },
+    { name: "Duelist", team: 1, col: 3, row: 4 },
+  ]);
+  const attack = two.ev.find((event) => event.k === "attack" && event.u === 1);
+  assert.ok(attack);
+  const later = two.frames.find((frame) => frame.t >= 1)!.u["1"]![4] ?? 0;
+  assert.ok(later > 7, "Adaptive Helm should amplify attack and regen mana");
+});
+
+test("Quicksilver blocks CC for its duration and stacks Attack Speed", () => {
+  const data = datasetWith((ds) => {
+    ds.items.Quick = item("Quick", { ccImmuneDuration: 5, attackSpeedPerSecondPercent: 0.03, stats: { magicResist: 20 } });
+    ds.champions.duelist!.ability.canCast = false;
+    const ranger = ds.champions.ranger!;
+    ranger.stats.initialMana = 100;
+    ranger.stats.mana = 100;
+    ranger.ability.castTime = 0;
+    ranger.ability.effects = [{ kind: "stun", duration: 2, targets: "current" }];
+  });
+  const setup = [
+    { name: "Duelist", team: 0 as const, col: 3, row: 5, items: ["Quick"] },
+    { name: "Ranger", team: 1 as const, col: 3, row: 4 },
+  ];
+  const protectedRun = run(data, setup);
+  const unprotected = run(data, [{ ...setup[0]!, items: [] }, setup[1]!]);
+  const earlyStun = (record: typeof protectedRun) =>
+    record.ev.some((event) => event.k === "status" && event.tgt === 1 && event.name === "Stun" && event.t < 5);
+  assert.equal(earlyStun(protectedRun), false);
+  assert.ok(earlyStun(unprotected));
+  const early = protectedRun.frames.find((frame) => frame.t >= 0.1)!.u["1"]![12]!;
+  const late = protectedRun.frames.find((frame) => frame.t >= 3)!.u["1"]![12]!;
+  assert.ok(late > early);
+});
+
+test("Kraken's Fury and Titan's Resolve stack on attacks and at full stacks", () => {
+  const data = datasetWith((ds) => {
+    ds.items.Kraken = item("Kraken", {
+      stats: { magicResist: 20, percent: { attackSpeed: 0.1, damage: 0.1 } },
+      krakenStacks: { maxStacks: 15, damagePerStackPercent: 0.035, bonusAttackSpeedPercent: 0.15 },
+    });
+    ds.items.Titan = item("Titan", {
+      stats: { armor: 20, percent: { attackSpeed: 0.1 } },
+      titanResolve: { maxStacks: 25, adapPerStackPercent: 0.02, maxHealthMultiplier: 1.15 },
+    });
+    ds.champions.ranger!.ability.canCast = false;
+  });
+  const record = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 6, items: ["Kraken", "Titan"] },
+    { name: "Ranger", team: 1, col: 3, row: 4 },
+  ]);
+  const attacks = record.ev.filter((event) => event.k === "attack" && event.u === 1).length;
+  assert.ok(attacks > 0);
+  const first = record.ev.find((event) => event.k === "attack" && event.u === 1)!;
+  const after = record.frames.find((frame) => frame.t >= first.t + 0.5)!;
+  assert.ok(after.u["1"]![10]! > record.frames[0]!.u["1"]![10]!);
+  assert.ok(after.u["1"]![11]! > record.frames[0]!.u["1"]![11]!);
+});
+
+test("new item fields are present on the live dataset", () => {
+  assert.equal(dataset.items.DA_AdaptiveHelm?.manaGainMultiplier, 0.15);
+  assert.equal(dataset.items.DA_AdaptiveHelm_Radiant?.adaptiveRoleBonus?.other.damage, 0.35);
+  assert.equal(dataset.items.DA_Quicksilver?.ccImmuneDuration, 18);
+  assert.equal(dataset.items.DA_KrakensFury?.krakenStacks?.maxStacks, 15);
+  assert.deepEqual(dataset.items.DA_TitansResolve?.titanResolve, { maxStacks: 25, adapPerStackPercent: 0.02, maxHealthMultiplier: 1.15 });
+});
