@@ -10,7 +10,9 @@ import { alistarBehavior } from "../src/champions/alistar.ts";
 import { briarBehavior } from "../src/champions/briar.ts";
 import { camilleBehavior } from "../src/champions/camille.ts";
 import { jannaBehavior } from "../src/champions/janna.ts";
+import { jaxBehavior } from "../src/champions/jax.ts";
 import { karthusBehavior } from "../src/champions/karthus.ts";
+import { kobukoBehavior } from "../src/champions/kobuko.ts";
 import { leonaBehavior } from "../src/champions/leona.ts";
 import { lockeBehavior } from "../src/champions/locke.ts";
 import { missFortuneBehavior } from "../src/champions/miss-fortune.ts";
@@ -495,4 +497,30 @@ test("Nidalee pounces escalate and Alune splits kill overkill between two target
   assert.equal(effects[0]?.count, 2);
   assert.equal(effects[0]?.effectTag, "Alune excess");
   assert.deepEqual(aluneBehavior.onKill!(alune, alune), []);
+});
+
+
+test("Jax fires EDM beams at the two nearest enemies", () => {
+  const jax = championUnit("DA_Jax19", 2);
+  jax.traits = [];
+  assert.deepEqual(jaxBehavior.abilityEffectsForCast!(jax), []);
+  jax.traits = ["EDM"];
+  const beams = jaxBehavior.abilityEffectsForCast!(jax);
+  assert.equal(beams.length, 1);
+  assert.equal(beams[0]?.count, 2);
+  assert.equal(beams[0]?.amount, 63);
+  assert.equal(beams[0]?.effectTag, "EDM beam");
+});
+
+test("Kobuko gains 75% of Hyperpop Hype as bonus Health at combat start", () => {
+  const kobuko = championUnit("DA_Kobuko19", 2);
+  (kobuko as unknown as { engineRef: { options: { hype: number } } }).engineRef = { options: { hype: 100 } };
+  const before = kobuko.stats.hp;
+  kobukoBehavior.onCombatStart!(kobuko);
+  assert.equal(kobuko.stats.hp, before + 75);
+  const noHype = championUnit("DA_Kobuko19", 2);
+  (noHype as unknown as { engineRef: { options: { hype: number } } }).engineRef = { options: { hype: 0 } };
+  const beforeNoHype = noHype.stats.hp;
+  kobukoBehavior.onCombatStart!(noHype);
+  assert.equal(noHype.stats.hp, beforeNoHype);
 });

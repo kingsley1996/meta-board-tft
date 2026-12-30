@@ -253,6 +253,12 @@ Với mỗi trait: lấy số từ catalog/lookup, đưa vào overlay nếu look
 - **Alune**: `onKill` chia `lastOverkill` cho 2 kẻ địch gần nhất (`OverkillNumTargets`).
 - Test engine **208 pass**.
 
+### Phase 3.13 — Jax EDM, Kobuko Hype passive (commit tiếp theo)
+
+- **Jax**: khi có trait EDM, cast bắn beam vào 2 kẻ địch gần nhất (`EDM_NumBeams`, `EDM_APDamage`).
+- **Kobuko**: onCombatStart cộng max Health bằng 75% Hyperpop Hype (`HealthPerHype`, đọc `options.hype`).
+- Test engine **210 pass**.
+
 ### Phase 3 — Champion abilities (94/94)
 
 Quy trình từng tướng:

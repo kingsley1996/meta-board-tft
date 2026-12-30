@@ -10,6 +10,7 @@ import { aluneBehavior } from "./alune.ts";
 import { briarBehavior } from "./briar.ts";
 import { camilleBehavior } from "./camille.ts";
 import { karthusBehavior } from "./karthus.ts";
+import { kobukoBehavior } from "./kobuko.ts";
 import { leonaBehavior } from "./leona.ts";
 import { lockeBehavior } from "./locke.ts";
 import { missFortuneBehavior } from "./miss-fortune.ts";
@@ -17,6 +18,7 @@ import { threshBehavior } from "./thresh.ts";
 import { drMundoBehavior } from "./dr-mundo.ts";
 import { gragasBehavior } from "./gragas.ts";
 import { jannaBehavior } from "./janna.ts";
+import { jaxBehavior } from "./jax.ts";
 import { jhinBehavior } from "./jhin.ts";
 import { nidaleeBehavior } from "./nidalee.ts";
 import { nunuBehavior } from "./nunu.ts";
@@ -65,6 +67,7 @@ const championBehaviors: Readonly<Record<string, ChampionBehavior>> = {
   DA_Camille19: camilleBehavior,
   DA_DrMundo19: drMundoBehavior,
   DA_Karthus19: karthusBehavior,
+  DA_Kobuko19: kobukoBehavior,
   DA_Leona19: leonaBehavior,
   DA_Locke19: lockeBehavior,
   DA_MissFortune19: missFortuneBehavior,
@@ -76,6 +79,7 @@ const championBehaviors: Readonly<Record<string, ChampionBehavior>> = {
   DA_Graves19: gravesBehavior,
   DA_Gwen19: gwenBehavior,
   DA_Janna19: jannaBehavior,
+  DA_Jax19: jaxBehavior,
   DA_Nidalee19: nidaleeBehavior,
   DA_Nunu19: nunuBehavior,
   DA_Yasuo19: yasuoBehavior,
