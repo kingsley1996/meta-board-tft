@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { compTile } from '../components/simulate/comp-position.ts';
 import { compStar, simulateComps } from './simulate-comps.ts';
 
 test('simulateComps maps the live comp list into fieldable setups', () => {
@@ -32,4 +33,26 @@ test('compStar defaults to 2 stars and keeps 3-star reroll units', () => {
   assert.equal(compStar(null), 2);
   assert.equal(compStar(2), 2);
   assert.equal(compStar(3), 3);
+});
+
+test('compTile preserves the comp hex layout on both teams', () => {
+  const HR = Math.sqrt(3) / 2;
+  const world = (tile: { col: number; row: number }) => ({ x: tile.col + (tile.row & 1 ? 0.5 : 0), y: tile.row * HR });
+  const dist = (a: { col: number; row: number }, b: { col: number; row: number }) => {
+    const p = world(a), q = world(b);
+    return Math.hypot(p.x - q.x, p.y - q.y);
+  };
+  for (const comp of simulateComps('vi')) {
+    for (const team of [0, 1] as const) {
+      const placed = comp.units.map((unit) => compTile(team, unit));
+      for (let i = 0; i < comp.units.length; i++) {
+        const tile = compTile(team, comp.units[i]);
+        assert.ok(tile.row >= (team === 0 ? 4 : 0) && tile.row <= (team === 0 ? 7 : 3));
+        assert.ok(tile.col >= 0 && tile.col <= 6);
+        for (let j = i + 1; j < comp.units.length; j++) {
+          assert.ok(Math.abs(dist(placed[i], placed[j]) - dist(comp.units[i], comp.units[j])) < 1e-9, `${comp.id} team ${team}: hex layout shifted`);
+        }
+      }
+    }
+  }
 });
