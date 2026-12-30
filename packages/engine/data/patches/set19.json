@@ -137,6 +137,144 @@
     },
     "Tango": {
       "status": "implemented"
+    },
+    "Choreographer": {
+      "status": "implemented",
+      "mechanics": {
+        "kind": "choreographer",
+        "shields": [
+          150,
+          225,
+          375,
+          550
+        ],
+        "damageAmp": [
+          0.06,
+          0.09,
+          0.13,
+          0.18
+        ],
+        "shieldDuration": 999
+      }
+    },
+    "Heartsteel": {
+      "status": "partial",
+      "mechanics": {
+        "kind": "heartsteel",
+        "extraBonus": 1.2,
+        "bonuses": {
+          "DA_Sett19": {
+            "hp": 75
+          },
+          "DA_Kayn19": {
+            "percent": {
+              "damage": 0.07
+            }
+          },
+          "DA_Ezreal19": {
+            "critChance": 0.1
+          },
+          "DA_KSante19": {
+            "armor": 8,
+            "magicResist": 8
+          },
+          "DA_Alune19": {
+            "percent": {
+              "abilityPower": 0.07
+            }
+          },
+          "DA_Yone19": {
+            "omnivamp": 0.05
+          },
+          "DA_Aphelios19": {
+            "percent": {
+              "attackSpeed": 0.06
+            }
+          }
+        }
+      }
+    },
+    "K/DA": {
+      "status": "partial",
+      "mechanics": {
+        "kind": "kda",
+        "shieldPercent": 0.12,
+        "shieldDuration": 8,
+        "asBonus": 0.45,
+        "asDuration": 8,
+        "boost": 0.25,
+        "stunDuration": 0.8
+      },
+      "levels": {
+        "3": {
+          "memberModifiers": {
+            "percent": {
+              "mana": -0.08
+            }
+          }
+        },
+        "5": {
+          "memberModifiers": {
+            "percent": {
+              "mana": -0.08
+            }
+          }
+        },
+        "7": {
+          "memberModifiers": {
+            "percent": {
+              "mana": -0.08
+            }
+          }
+        },
+        "10": {
+          "memberModifiers": {
+            "percent": {
+              "mana": -0.1
+            }
+          }
+        },
+        "13": {
+          "memberModifiers": {
+            "percent": {
+              "mana": -0.1
+            }
+          }
+        },
+        "15": {
+          "memberModifiers": {
+            "percent": {
+              "mana": -0.1
+            }
+          }
+        },
+        "21": {
+          "memberModifiers": {
+            "percent": {
+              "mana": -0.1
+            }
+          }
+        }
+      }
+    },
+    "Emo": {
+      "status": "implemented",
+      "mechanics": {
+        "kind": "emo",
+        "armorByStar": [
+          25,
+          40,
+          55
+        ]
+      }
+    },
+    "Country": {
+      "status": "implemented",
+      "mechanics": {
+        "kind": "country",
+        "bonusHealthThreshold": 450,
+        "durability": 0.15
+      }
     }
   },
   "items": {

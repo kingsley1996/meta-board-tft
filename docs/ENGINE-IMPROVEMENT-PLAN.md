@@ -1,6 +1,6 @@
 # Kế hoạch cải thiện toàn diện Combat Engine (Set 19)
 
-Ngày lập: 2026-12-30. Trạng thái: **đang triển khai** — Phase 0 xong; Phase 1 hoàn tất nền tảng (status modifier, item trigger, trait hook, migrate toàn bộ hard-code champion còn lại).
+Ngày lập: 2026-12-30. Trạng thái: **đang triển khai** — Phase 0/1 xong; Phase 2 bắt đầu (8 trait implemented).
 
 Mục tiêu: đưa `@tftiq/engine` từ mức sample-calibrated/partial lên engine có thể tin cậy cho mọi comp Set 19, đồng thời **mỗi patch mới chỉ cần cập nhật dữ liệu, không sửa code chính**.
 
@@ -108,6 +108,16 @@ Mục tiêu: mọi trait/item/status/champion dùng các primitive chung, không
    - Cho hook đọc `abilityValue`, `statusApplier`, event trigger; bỏ toàn bộ mảng số hard-code còn lại (Graves, Kai'Sa, Rell, Senna, Sona mana, Gwen, Nunu...).
    - Bổ sung test cho `abilityValue` fallback + patch overlay.
 
+### Phase 2 đã triển khai (commit tiếp theo sau Phase 1.4)
+
+- Mở rộng `TraitHook` với `combatStartEffects` (shield/status), `statModifiers` (team stat grants) và sửa registry để hook team-wide chạy cho mọi trait active của team (không chỉ unit sở hữu trait); gate toàn bộ trait hooks/disco/beat-master theo `opts.traits`.
+- **Choreographer** (`implemented`): shield front 2 rows (150/225/375/550), Damage Amp cho các hàng sau (6/9/13/18%), Choreographer nhận gấp đôi.
+- **Heartsteel** (`partial`): bonus team-wide từ từng thành viên (Sett +75 HP, Kayn +7% AD, Ezreal +10% crit, K'Sante +8 Armor/MR, Alune +7% AP, Yone +5% Omnivamp, Aphelios +6% AS), mốc 7 nhân thêm 120%; thiếu chọn Bias (3/5) nên để partial.
+- **K/DA** (`partial`): giảm mana cost 8% (10% ở mốc 10★), shield 12% max HP / 8s ở 5★, decaying AS 45% / 8s ở 7★, boost 25% ở 10★, stun 0.8s toàn địch ở 13★; thiếu DOT 15★ và 4-star 21★.
+- **Emo** (`implemented`): Amumu +25/40/55 Armor/MR theo star nếu không có đồng minh kề; bỏ hard-code khỏi `modifiers.ts`.
+- **Country** (`implemented`): Alistar mạnh nhất nhận 15% Durability nếu bonus Health > 450.
+- Coverage trait hiện tại: **8 implemented / 21 partial / 21 unsupported**; test engine **142 pass** (thêm test Choreographer, Heartsteel, K/DA, Emo, Country; cập nhật test sample cũ cho Heartsteel delta).
+
 ### Phase 2 — Trait coverage (ưu tiên theo ảnh hưởng combat)
 
 Thứ tự triển khai:
@@ -151,7 +161,7 @@ Nhóm ưu tiên sửa nặng trước:
 
 ## 5. Tiêu chí hoàn thành từng phase
 
-- **Phase 1**: status modifiers có test restore/stack; item trigger framework chạy ít nhất 10 item passive; trait framework có ít nhất 4 trait mới; không còn hard-code số kỹ năng trong module hook (0 mảng số literal cho damage/heal).
+- **Phase 1**: status modifiers có test restore/stack; item trigger framework chạy ít nhất 10 item passive; trait framework có ít nhất 4 trait mới; không còn hard-code số kỹ năng trong module hook (0 mảng số literal cho damage/heal). **Đạt.**
 - **Phase 2**: ít nhất 80% trait combat cốt lõi `implemented`; warning chỉ còn cho hiệu ứng ngoài combat không ảnh hưởng mô phỏng.
 - **Phase 3**: 94/94 tướng có test cast/passive riêng; `status` implemented cho kỹ năng chính; chỉ còn partial ở phần có điều kiện đặc biệt chưa có bằng chứng.
 - **Phase 4**: core items + ít nhất 70% augment combat có hiệu ứng; stats tự động theo lookup + overlay.

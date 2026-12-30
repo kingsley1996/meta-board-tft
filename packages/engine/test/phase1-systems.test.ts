@@ -242,3 +242,170 @@ test("per-star statusModifiers pick the caster's star level and restore on expir
   assert.equal(record.frames.find((frame) => frame.t >= 0.1)!.u["2"]![13], 20);
   assert.equal(record.frames.find((frame) => frame.t >= 0.7)!.u["2"]![13], 50);
 });
+
+test("Choreographer shields front-row allies and gives back-row allies Damage Amp with double for members", () => {
+  const data = datasetWith((dataset) => {
+    dataset.champions.duelist!.traits = ["Choreographer"];
+    dataset.champions.ranger!.traits = [];
+    dataset.traits.Choreographer = trait("Choreographer", {
+      breakpoints: [2],
+      mechanics: { kind: "choreographer", shields: [150, 225], damageAmp: [0.1, 0.15], shieldDuration: 999 },
+    });
+    dataset.champions.ranger!.ability.canCast = false;
+  });
+  const setup = [
+    { name: "Duelist", team: 0 as const, col: 2, row: 4 },
+    { name: "Duelist", team: 0 as const, col: 4, row: 5 },
+    { name: "Ranger", team: 0 as const, col: 3, row: 7 },
+    { name: "Duelist", team: 1 as const, col: 3, row: 4 },
+  ];
+  const record = run(data, setup);
+  assert.equal(record.frames[0]!.u["1"]![6], 300);
+  assert.equal(record.frames[0]!.u["2"]![6], 300);
+  assert.equal(record.frames[0]!.u["3"]![6], 0);
+  const baseline = run(data, setup, { traits: false });
+  const boostedHit = record.ev.find((event) => event.k === "dmg" && event.src === 3 && event.atk);
+  const baselineHit = baseline.ev.find((event) => event.k === "dmg" && event.src === 3 && event.atk);
+  assert.ok((boostedHit?.v ?? 0) > (baselineHit?.v ?? 0));
+});
+
+test("Heartsteel grants team bonuses from each member and boosts members by 120% at seven members", () => {
+  const data = datasetWith((dataset) => {
+    dataset.champions.duelist!.traits = ["Heartsteel"];
+    dataset.champions.ranger!.traits = ["Heartsteel"];
+    dataset.champions.ranger!.ability.canCast = false;
+    dataset.traits.Heartsteel = trait("Heartsteel", {
+      breakpoints: [1, 3, 5, 7, 7],
+      mechanics: {
+        kind: "heartsteel",
+        extraBonus: 1.2,
+        bonuses: {
+          duelist: { hp: 75 },
+          ranger: { percent: { damage: 0.07 } },
+        },
+      },
+    });
+  });
+  const pair = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 7 },
+    { name: "Ranger", team: 0, col: 4, row: 7 },
+    { name: "Duelist", team: 1, col: 3, row: 4 },
+  ]);
+  assert.equal(pair.frames[0]!.u["1"]![3], 1075);
+  assert.equal(pair.frames[0]!.u["1"]![10], 107);
+  assert.equal(pair.frames[0]!.u["2"]![3], 975);
+  assert.equal(pair.frames[0]!.u["2"]![10], 96);
+
+  const sevenSetup = Array.from({ length: 8 }, (_, index) => ({
+    name: "Duelist",
+    team: (index === 7 ? 1 : 0) as 0 | 1,
+    col: index === 7 ? 3 : index % 4,
+    row: index === 7 ? 4 : index < 4 ? 7 : 6,
+    star: 1 as const,
+  }));
+  const seven = run(data, sevenSetup, { level: 8 });
+  assert.equal(seven.frames[0]!.u["1"]![3], 2155);
+});
+
+test("K/DA reduces mana cost, shields members at five stars and ramps decaying attack speed at seven stars", () => {
+  const data = datasetWith((dataset) => {
+    dataset.champions.duelist!.traits = ["K/DA"];
+    dataset.champions.ranger!.traits = ["K/DA"];
+    dataset.champions.ranger!.ability.canCast = false;
+    dataset.traits["K/DA"] = trait("K/DA", {
+      breakpoints: [3, 5, 7],
+      countMode: "stars",
+      levels: {
+        3: { memberModifiers: { percent: { mana: -0.08 } } },
+        5: { memberModifiers: { percent: { mana: -0.08 } } },
+        7: { memberModifiers: { percent: { mana: -0.08 } } },
+      },
+      mechanics: {
+        kind: "kda",
+        shieldPercent: 0.12,
+        shieldDuration: 8,
+        asBonus: 0.45,
+        asDuration: 8,
+        boost: 0.25,
+        stunDuration: 0.8,
+      },
+    });
+  });
+  const five = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 7, star: 3 },
+    { name: "Ranger", team: 0, col: 4, row: 7, star: 2 },
+    { name: "Duelist", team: 1, col: 3, row: 4 },
+  ]);
+  assert.equal(five.frames[0]!.u["1"]![5], 92);
+  assert.equal(five.frames[0]!.u["2"]![5], 92);
+  assert.ok(Math.abs((five.frames[0]!.u["1"]![6] ?? 0) - five.frames[0]!.u["1"]![3]! * 0.12) < 1e-6);
+  assert.ok(Math.abs((five.frames[0]!.u["2"]![6] ?? 0) - five.frames[0]!.u["2"]![3]! * 0.12) < 1e-6);
+
+  const seven = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 7, star: 3 },
+    { name: "Ranger", team: 0, col: 4, row: 7, star: 3 },
+    { name: "Ranger", team: 0, col: 5, row: 7, star: 1 },
+    { name: "Duelist", team: 1, col: 3, row: 4 },
+  ]);
+  const baseAs = seven.frames.find((frame) => frame.t >= 0.1)!.u["1"]![12]!;
+  assert.ok(baseAs > 1, "seven-star K/DA should have decaying attack speed at combat start");
+  assert.ok(baseAs < 1.45 + 1e-6);
+});
+
+test("Emo grants bonus resistances only without adjacent allies and Country grants Alistar durability over the bonus HP threshold", () => {
+  const data = datasetWith((dataset) => {
+    dataset.champions.duelist!.traits = ["Emo"];
+    dataset.champions.ranger!.traits = [];
+    dataset.champions.ranger!.ability.canCast = false;
+    dataset.traits.Emo = trait("Emo", {
+      unique: true,
+      mechanics: { kind: "emo", armorByStar: [25, 40, 55] },
+    });
+  });
+  const alone = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 7, star: 2 },
+    { name: "Ranger", team: 1, col: 3, row: 4 },
+  ]);
+  assert.equal(alone.frames[0]!.u["1"]![13], 90);
+  const adjacent = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 7, star: 2 },
+    { name: "Ranger", team: 0, col: 4, row: 7, star: 1 },
+    { name: "Ranger", team: 1, col: 3, row: 4 },
+  ]);
+  assert.equal(adjacent.frames[0]!.u["1"]![13], 50);
+});
+
+test("Country damage reduction only applies to the strongest Alistar above the threshold", async () => {
+  const { countryHook } = await import("../src/traits/country.ts");
+  const makeUnit = (id: string, hp: number, star: 1 | 2 | 3 = 1) => ({
+    id,
+    championId: "DA_Alistar19",
+    team: 0 as const,
+    star,
+    traits: ["Country"],
+    stats: { hp },
+    hp,
+    position: { col: 0, row: 4 },
+    deadAt: null,
+  });
+  const unit = makeUnit("u1", 1900);
+  const ctx = {
+    dataset: { champions: { DA_Alistar19: { stats: { hp: 1400 } } } },
+    units: [unit],
+    team: 0 as const,
+    tier: 0,
+    time: 0,
+    state: new Map<string, number>(),
+    activeTier: () => 0,
+  };
+  const mechanics = { kind: "country", bonusHealthThreshold: 450, durability: 0.15 };
+  assert.equal(
+    countryHook.damageReduction!(unit as never, mechanics, 0, ctx as never),
+    0.15,
+  );
+  const low = makeUnit("u1", 1800);
+  assert.equal(
+    countryHook.damageReduction!(low as never, mechanics, 0, { ...ctx, units: [low] } as never),
+    0,
+  );
+});

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T14:32:40.601Z",
+  "generatedAt": "2026-12-30T14:36:15.759Z",
   "patch": {
     "livePatch": "19.2b",
     "lookupPatch": "19.2",
@@ -18,8 +18,8 @@
     },
     {
       "path": "data/patches/set19.json",
-      "sha256": "4c1fa7da4b56eb7feea5eb44ff712381efb9182abf6a6a98aad032713ff2c858",
-      "bytes": 5172
+      "sha256": "5ba85b840f9055b2b550210f0ad6b58ea3114afaf53e2fcb3b23eb17812f8dca",
+      "bytes": 7899
     }
   ],
   "counts": {
@@ -33,9 +33,9 @@
       "partial": 94
     },
     "traits": {
-      "unsupported": 26,
-      "partial": 19,
-      "implemented": 5
+      "unsupported": 21,
+      "implemented": 8,
+      "partial": 21
     },
     "items": {
       "partial": 124,

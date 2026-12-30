@@ -1,9 +1,14 @@
 import { activeTraitTier } from "../systems/traits.ts";
 import { isAlive } from "../systems/targeting.ts";
-import type { EngineDataset, Team, TraitMechanics, UnitRuntime } from "../types.ts";
+import type { EngineDataset, StatModifier, Team, TraitMechanics, UnitRuntime } from "../types.ts";
+import { choreographerHook } from "./choreographer.ts";
 import { classicalHook } from "./classical.ts";
+import { countryHook } from "./country.ts";
 import { discoHook } from "./disco.ts";
+import { emoHook } from "./emo.ts";
+import { heartsteelHook } from "./heartsteel.ts";
 import { juggernautHook } from "./juggernaut.ts";
+import { kdaHook } from "./kda.ts";
 import { swiftstrikerHook } from "./swiftstriker.ts";
 
 export interface TraitHookContext {
@@ -16,11 +21,27 @@ export interface TraitHookContext {
   activeTier(traitId: string): number;
 }
 
+export interface TraitCombatStartEffect {
+  kind: "shield" | "status";
+  target: UnitRuntime;
+  amount?: number;
+  duration: number;
+  effectType?: string;
+  value?: number;
+}
+
+export interface TraitStatModifierGrant {
+  unit: UnitRuntime;
+  modifier: StatModifier;
+}
+
 export interface TraitHook {
   damageReduction?(unit: UnitRuntime, mechanics: TraitMechanics, tier: number, ctx: TraitHookContext): number;
   outgoingDamageAmp?(unit: UnitRuntime, mechanics: TraitMechanics, tier: number, ctx: TraitHookContext): number;
   onUpdate?(unit: UnitRuntime, mechanics: TraitMechanics, tier: number, ctx: TraitHookContext): void;
   onCast?(caster: UnitRuntime, mechanics: TraitMechanics, tier: number, ctx: TraitHookContext): void;
+  combatStartEffects?(mechanics: TraitMechanics, tier: number, ctx: TraitHookContext): TraitCombatStartEffect[];
+  statModifiers?(mechanics: TraitMechanics, tier: number, ctx: TraitHookContext): TraitStatModifierGrant[];
 }
 
 const TRAIT_HOOKS: Record<string, TraitHook> = {
@@ -28,6 +49,11 @@ const TRAIT_HOOKS: Record<string, TraitHook> = {
   classical: classicalHook,
   swiftstriker: swiftstrikerHook,
   disco: discoHook,
+  heartsteel: heartsteelHook,
+  choreographer: choreographerHook,
+  kda: kdaHook,
+  emo: emoHook,
+  country: countryHook,
 };
 
 function mechanicsFor(dataset: EngineDataset, traitId: string): { mechanics: TraitMechanics; hook: TraitHook; tier: number } | null {
@@ -42,13 +68,17 @@ function contextFor(dataset: EngineDataset, units: readonly UnitRuntime[], team:
   return { dataset, units, team, tier, time, state, activeTier: (traitId) => activeTraitTier(dataset, units, team, traitId) };
 }
 
+function teamTraitIds(units: readonly UnitRuntime[], team: Team): Set<string> {
+  return new Set(units.filter((unit) => unit.team === team).flatMap((unit) => unit.traits));
+}
+
 export function traitDamageReduction(
   dataset: EngineDataset,
   units: readonly UnitRuntime[],
   unit: UnitRuntime,
 ): number {
   let total = 0;
-  for (const traitId of unit.traits) {
+  for (const traitId of teamTraitIds(units, unit.team)) {
     const entry = mechanicsFor(dataset, traitId);
     if (!entry?.hook.damageReduction) continue;
     const tier = activeTraitTier(dataset, units, unit.team, traitId);
@@ -66,7 +96,7 @@ export function traitOutgoingDamageAmp(
   state: Map<string, number>,
 ): number {
   let total = 0;
-  for (const traitId of unit.traits) {
+  for (const traitId of teamTraitIds(units, unit.team)) {
     const entry = mechanicsFor(dataset, traitId);
     if (!entry?.hook.outgoingDamageAmp) continue;
     const tier = activeTraitTier(dataset, units, unit.team, traitId);
@@ -74,6 +104,36 @@ export function traitOutgoingDamageAmp(
     total += entry.hook.outgoingDamageAmp(unit, entry.mechanics, tier, contextFor(dataset, units, unit.team, tier, time, state));
   }
   return total;
+}
+
+export function traitCombatStartEffects(dataset: EngineDataset, units: readonly UnitRuntime[]): TraitCombatStartEffect[] {
+  const effects: TraitCombatStartEffect[] = [];
+  for (const team of [0, 1] as const) {
+    for (const traitId of teamTraitIds(units, team)) {
+      const entry = mechanicsFor(dataset, traitId);
+      if (!entry?.hook.combatStartEffects) continue;
+      const tier = activeTraitTier(dataset, units, team, traitId);
+      if (tier < 0) continue;
+      effects.push(...entry.hook.combatStartEffects(entry.mechanics, tier, contextFor(dataset, units, team, tier, 0, new Map())));
+    }
+  }
+  return effects;
+}
+
+export function traitStatModifiers(
+  dataset: EngineDataset,
+  units: readonly UnitRuntime[],
+  team: Team,
+): TraitStatModifierGrant[] {
+  const grants: TraitStatModifierGrant[] = [];
+  for (const traitId of teamTraitIds(units, team)) {
+    const entry = mechanicsFor(dataset, traitId);
+    if (!entry?.hook.statModifiers) continue;
+    const tier = activeTraitTier(dataset, units, team, traitId);
+    if (tier < 0) continue;
+    grants.push(...entry.hook.statModifiers(entry.mechanics, tier, contextFor(dataset, units, team, tier, 0, new Map())));
+  }
+  return grants;
 }
 
 export function updateTraitMechanics(
@@ -84,7 +144,7 @@ export function updateTraitMechanics(
 ): void {
   for (const unit of units) {
     if (!isAlive(unit)) continue;
-    for (const traitId of unit.traits) {
+    for (const traitId of teamTraitIds(units, unit.team)) {
       const entry = mechanicsFor(dataset, traitId);
       if (!entry?.hook.onUpdate) continue;
       const tier = activeTraitTier(dataset, units, unit.team, traitId);
@@ -101,7 +161,7 @@ export function onTraitCast(
   time: number,
   state: Map<string, number>,
 ): void {
-  const teamTraits = new Set(units.filter((unit) => unit.team === caster.team).flatMap((unit) => unit.traits));
+  const teamTraits = teamTraitIds(units, caster.team);
   for (const traitId of teamTraits) {
     const entry = mechanicsFor(dataset, traitId);
     if (!entry?.hook.onCast) continue;

@@ -4,6 +4,7 @@ import type { TraitHook } from "./registry.ts";
 // breakthrough's full-health value and its missing-health maximum.
 export const juggernautHook: TraitHook = {
   damageReduction(unit, mechanics, tier) {
+    if (!unit.traits.includes("Juggernaut")) return 0;
     const tiers = mechanics.tiers as number[][] | undefined;
     const range = tiers?.[tier];
     if (!range) return 0;

@@ -21,7 +21,7 @@ import { forcedTarget, isAlive, isTargetable, selectTarget, unitsInRadius, effec
 import { BEAT_MASTER_HEAL_INTERVAL, BEAT_MASTER_HEAL_TICKS, beatMasterHealPerTick } from "./traits/beat-master.ts";
 import { discoHeals } from "./traits/disco.ts";
 import { resolveTrickshotProc } from "./traits/trickshot.ts";
-import { onTraitCast, traitDamageReduction, traitIncomingDamagePenalty, traitOutgoingDamageAmp, updateTraitMechanics } from "./traits/registry.ts";
+import { onTraitCast, traitCombatStartEffects, traitDamageReduction, traitIncomingDamagePenalty, traitOutgoingDamageAmp, updateTraitMechanics } from "./traits/registry.ts";
 import { resolveEncoreProc } from "./traits/encore.ts";
 import { omnivampHeal as omnivampHealAmount } from "./traits/slayer.ts";
 import type {
@@ -288,6 +288,7 @@ export class CombatEngine {
 
   run(): BattleRecord {
     this.spawnStartingClones();
+    this.applyTraitCombatStart();
     this.captureFrame();
     const totalTicks = Math.round(this.maxTime / this.dt);
     let winner: 0 | 1 | -1 = -1;
@@ -570,7 +571,7 @@ export class CombatEngine {
   }
 
   private updateDiscoHealing(): void {
-    if (!this.units.some((unit) => unit.traits.includes("Disco"))) return;
+    if (!this.options.traits || !this.units.some((unit) => unit.traits.includes("Disco"))) return;
     let nextTick = this.nextDiscoHealAt ?? 1 + this.dt;
     while (nextTick <= this.time + 1e-9) {
       for (const team of [0, 1] as const) {
@@ -608,7 +609,7 @@ export class CombatEngine {
   }
 
   private startBeatMasterHealing(unit: UnitRuntime, previousHp: number): void {
-    if (!unit.traits.includes("Beat Master") || this.triggeredBeatMasterHeals.has(unit.id)) return;
+    if (!this.options.traits || !unit.traits.includes("Beat Master") || this.triggeredBeatMasterHeals.has(unit.id)) return;
     if (previousHp <= unit.stats.hp * 0.5 || unit.hp > unit.stats.hp * 0.5) return;
     this.triggeredBeatMasterHeals.add(unit.id);
     this.activeBeatMasterHeals.set(unit.id, {
@@ -642,6 +643,7 @@ export class CombatEngine {
   }
 
   private updateTraitMechanics(): void {
+    if (!this.options.traits) return;
     updateTraitMechanics(this.dataset, this.units, this.time, this.traitState);
   }
 
@@ -1219,7 +1221,7 @@ export class CombatEngine {
     );
     unit.state = this.isAbilityDashing(unit) ? "DASH" : "IDLE";
     this.events.push({ k: "cast", t: this.time, src: unit.id, ...(unit.targetId ? { tgt: unit.targetId } : {}), ability: champion.ability.name });
-    onTraitCast(this.dataset, this.units, unit, this.time, this.traitState);
+    if (this.options.traits) onTraitCast(this.dataset, this.units, unit, this.time, this.traitState);
     this.scheduleMovementPhases(unit, "castComplete", unit.targetId);
     this.log("cast", `${unit.name} dùng ${champion.ability.name}`);
     const castEffects = this.castEffectsByUnit.get(unit.id) ?? champion.ability.effects;
@@ -2311,13 +2313,15 @@ export class CombatEngine {
     const tankAmp = /Tank/i.test(target.role)
       ? this.itemTriggers(source, "tankDamageAmp").reduce((total, entry) => total + (entry.trigger.amount ?? 0), 0)
       : 0;
-    const traitAmp = traitOutgoingDamageAmp(this.dataset, this.units, source, this.time, this.traitState)
-      + traitIncomingDamagePenalty(this.dataset, this.units, source);
+    const traitAmp = this.options.traits
+      ? traitOutgoingDamageAmp(this.dataset, this.units, source, this.time, this.traitState)
+        + traitIncomingDamagePenalty(this.dataset, this.units, source)
+      : 0;
     const resolved = resolveDamage(rawAmount, damageType, source.stats, target.stats, critApplied, {
       damageAmp: (source.stats.damageAmp ?? 0) + tankAmp + traitAmp,
       damageReductionSources: [
         target.stats.damageReduction ?? 0,
-        traitDamageReduction(this.dataset, this.units, target),
+        ...(this.options.traits ? [traitDamageReduction(this.dataset, this.units, target)] : []),
         ...target.damageReductionSources,
       ],
       flatDamageReduction: championBehaviorFor(target.championId)?.flatDamageReduction?.(target) ?? 0,
@@ -2724,6 +2728,17 @@ const omnivamp = omnivampHealAmount(source, healthDamage);
     if (!overrides.silent) {
       this.events.push({ k: "summon", t: this.time, src: source.id, tgt: id });
       this.log("system", `${source.name} triệu hồi ${champion.name}`);
+    }
+  }
+
+  private applyTraitCombatStart(): void {
+    if (!this.options.traits) return;
+    for (const effect of traitCombatStartEffects(this.dataset, this.units)) {
+      if (effect.kind === "shield") {
+        this.shield(effect.target, effect.target, effect.amount ?? 0, effect.duration);
+      } else if (effect.effectType) {
+        this.applyStatus(effect.target, effect.effectType, effect.target.id, effect.duration, effect.value ?? 1, "refresh");
+      }
     }
   }
 

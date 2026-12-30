@@ -1,4 +1,5 @@
 import { distance, inBounds, key } from "../hex.ts";
+import { traitStatModifiers } from "../traits/registry.ts";
 import { addTimedShield } from "./shields.ts";
 import type {
   ChampionDefinition,
@@ -305,11 +306,9 @@ export function initializeUnits(
             : trait.levels[level]?.modifiers;
           applyModifier(unit.stats, modifier, percent);
         }
-        if (unit.traits.includes("Emo") && !teamUnits.some((ally) => ally.id !== unit.id && distance(unit.position, ally.position) <= 1)) {
-          const bonus = [25, 40, 55][unit.star - 1] ?? 55;
-          unit.stats.armor += bonus;
-          unit.stats.magicResist += bonus;
-        }
+      }
+      for (const grant of traitStatModifiers(dataset, units, team)) {
+        applyModifier(grant.unit.stats, grant.modifier, percentages.get(grant.unit.id) ?? {});
       }
       const twistedFate = teamUnits.find((unit) => unit.championId === "DA_TwistedFate19");
       if (twistedFate) {
