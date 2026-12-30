@@ -19853,11 +19853,12 @@
       "name": "Group Hug",
       "tier": "Silver",
       "description": "Combat start: Allies grant other adjacent allies 7 Armor and Magic Resist. This effect stacks.",
-      "modifiers": {
-        "armor": 7,
-        "magicResist": 7
-      },
-      "status": "partial"
+      "modifiers": {},
+      "status": "implemented",
+      "mechanics": {
+        "kind": "groupHug",
+        "amount": 7
+      }
     },
     "DA_Kennen19_HeroAugment::He's Electric::1": {
       "id": "DA_Kennen19_HeroAugment::He's Electric::1",
@@ -21001,11 +21002,12 @@
       "name": "Group Hug II",
       "tier": "Gold",
       "description": "Combat start: Allies grant other adjacent allies 10 Armor and Magic Resist. This effect stacks.",
-      "modifiers": {
-        "armor": 10,
-        "magicResist": 10
-      },
-      "status": "partial"
+      "modifiers": {},
+      "status": "implemented",
+      "mechanics": {
+        "kind": "groupHug",
+        "amount": 10
+      }
     },
     "DA_HardBargain::Hard Bargain::1": {
       "id": "DA_HardBargain::Hard Bargain::1",
@@ -22920,7 +22922,12 @@
       "tier": "Gold",
       "description": "At the start of combat, allies gain 30% Attack Speed for 4 seconds. On takedown, allies dash to their next target and gain this bonus again.",
       "modifiers": {},
-      "status": "empty"
+      "status": "implemented",
+      "mechanics": {
+        "kind": "challengerGrace",
+        "attackSpeed": 0.3,
+        "duration": 4
+      }
     },
     "DA_ClockworkAccelerator::Clockwork Accelerator::1": {
       "id": "DA_ClockworkAccelerator::Clockwork Accelerator::1",

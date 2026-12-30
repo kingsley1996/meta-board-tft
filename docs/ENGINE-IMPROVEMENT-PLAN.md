@@ -445,6 +445,12 @@ Nhóm ưu tiên sửa nặng trước:
 - Toàn bộ 22 emblem được đánh dấu `implemented` (engine đã cộng trait từ item).
 - Artifact/emblem coverage tăng; test engine **181 pass**.
 
+### Phase 4.7 — Group Hug I/II + Challenger's Grace augment hooks (commit tiếp theo)
+
+- **Group Hug I/II** (`implemented`): thay static modifier bằng stack Armor/MR +7/+10 cho mỗi đồng minh kề.
+- **Challenger's Grace** (`implemented`): đầu combat toàn team +30% Attack Speed (`baseAttackSpeed * 0.3`) trong 4s, hết hạn trừ lại chính xác.
+- Augment coverage: **27 implemented / 41 partial / 304 empty**. Test engine **239 pass**.
+
 ### Phase 4 — Item & Augment
 
 - Items: stats tự động từ lookup; passive theo trigger framework; ưu tiên core item (Bloodthirster, Blue Buff, Crownguard, Deathblade, Ionic Spark, Rabadon, Shojin, Last Whisper, Void Staff, Morello, Red Buff, Sunfire, Bramble, Dragon's Claw, Warmog, Protector, Sterak, Edge of Night, Giant Slayer, JG/IE, Striker's Flail, Adaptive Helm, Gargoyle, Guinsoo, Nashor, etc.) rồi artifact/radiant/emblem.

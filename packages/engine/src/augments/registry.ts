@@ -422,6 +422,44 @@ const AUGMENT_HOOKS: Record<string, AugmentHook> = {
       if (ally) ctx.heal?.(ally, ally, Number(mechanics.heal ?? 250), "augment");
     },
   },
+  groupHug: {
+    statModifiers(_augment, mechanics, ctx) {
+      const roster = ctx.units.filter((unit) => unit.team === ctx.team && isAlive(unit));
+      const amount = Number(mechanics.amount ?? 7);
+      const grants: AugmentStatGrant[] = [];
+      for (const unit of roster) {
+        const adjacent = roster.filter((other) => other.id !== unit.id && distance(unit.position, other.position) <= 1).length;
+        if (adjacent === 0) continue;
+        grants.push({ unit, modifier: { armor: amount * adjacent, magicResist: amount * adjacent } });
+      }
+      return grants;
+    },
+  },
+  challengerGrace: {
+    onCombatStart(_augment, mechanics, ctx) {
+      const bonus = Number(mechanics.attackSpeed ?? 0.3);
+      for (const unit of ctx.units) {
+        if (unit.team !== ctx.team || !isAlive(unit)) continue;
+        const gain = unit.baseAttackSpeed * bonus;
+        unit.stats.attackSpeed += gain;
+        unit.championState["augment:challengerGrace:gain"] = gain;
+      }
+      ctx.state.set(`augment:challengerGrace:${ctx.team}:expires`, Number(mechanics.duration ?? 4));
+    },
+    onUpdate(augment, _mechanics, ctx) {
+      const key = `augment:challengerGrace:${ctx.team}:expired`;
+      if (ctx.state.get(key)) return;
+      const expires = ctx.state.get(`augment:challengerGrace:${ctx.team}:expires`) ?? Infinity;
+      if (ctx.time + 1e-9 < expires) return;
+      ctx.state.set(key, 1);
+      for (const unit of ctx.units) {
+        if (unit.team !== ctx.team) continue;
+        const gain = unit.championState["augment:challengerGrace:gain"] ?? 0;
+        unit.stats.attackSpeed = Math.max(0.1, unit.stats.attackSpeed - gain);
+      }
+      void augment;
+    },
+  },
   lightUpTheSky: {
     onUpdate(augment, mechanics, ctx) {
       const interval = Number(mechanics.interval ?? 3);

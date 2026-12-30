@@ -198,7 +198,7 @@ Cột `Effect` là các effect data-driven hiện có trong dataset (không tín
 ## 8. Item & Augment coverage hiện tại
 
 - Items: **77 implemented / 59 partial / 23 not-simulated** (core 36/5/16 chủ yếu consumable/quest; radiant 33/3/1). Đã wire combat-start mana, low-health shields, burn/wound, precision + extra crit damage, periodic heal/burn, missing-health regen, Archangel AP intervals, Gunblade ally heal, Nashor mana, Steadfast durability, Hand of Justice dynamic stats, auras Chalice/Randuin/Zeke, Guinsoo per-item rate, Adaptive Helm mana amp + role bonus, Quicksilver CC immunity + AS stack, Kraken's Fury stacks, Titan's Resolve stacks. Evenshroud/Ionic Spark aura shred/sunder + cast proc đã thêm ở Phase 4.3. Còn partial: Deathblade/Rabadon scaling, Thief's Gloves, Scroll quest, artifact/emblem effects.
-- Augments: **24 implemented / 43 partial / 305 empty**. Đã có framework hook combat (stat modifiers, precision, onUpdate callbacks) + 33 augment combat được wire; phần empty còn lại chủ yếu là econ/quest/champion-specific/out-of-combat.
+- Augments: **27 implemented / 41 partial / 304 empty**. Đã có framework hook combat (stat modifiers, precision, onUpdate callbacks) + 33 augment combat được wire; phần empty còn lại chủ yếu là econ/quest/champion-specific/out-of-combat.
 
 ## 9. Đề xuất thứ tự làm tiếp
 1. Hoàn thiện lớp patch: migrate các override legacy/hard-code còn lại (Graves, Kai'Sa, Rell, Senna, Gwen, Sona mana, build-script hard-coded heals) sang ability attributes/overlay; regenerate/ký reference samples 19.2b.

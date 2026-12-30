@@ -1637,6 +1637,30 @@
         "kind": "healingOrbs",
         "heal": 575
       }
+    },
+    "DA_GroupHugI": {
+      "status": "implemented",
+      "modifiers": {},
+      "mechanics": {
+        "kind": "groupHug",
+        "amount": 7
+      }
+    },
+    "DA_GroupHugII": {
+      "status": "implemented",
+      "modifiers": {},
+      "mechanics": {
+        "kind": "groupHug",
+        "amount": 10
+      }
+    },
+    "DA_ChallengersGrace": {
+      "status": "implemented",
+      "mechanics": {
+        "kind": "challengerGrace",
+        "attackSpeed": 0.3,
+        "duration": 4
+      }
     }
   }
 }

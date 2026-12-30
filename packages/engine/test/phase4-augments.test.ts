@@ -201,3 +201,32 @@ test("dataset exposes additional combat augment mechanics", () => {
     assert.equal(augment?.mechanics?.kind, kind, name);
   }
 });
+
+
+test("Group Hug grants adjacent allies Armor/MR and Challenger's Grace gives temporary Attack Speed", () => {
+  const data = datasetWith((ds) => {
+    ds.champions.duelist!.traits = [];
+    ds.champions.ranger!.traits = [];
+    ds.champions.duelist!.ability.canCast = false;
+    ds.champions.ranger!.ability.canCast = false;
+    addAugment(ds, "Hug", { kind: "groupHug", amount: 7 });
+    addAugment(ds, "Grace", { kind: "challengerGrace", attackSpeed: 0.3, duration: 4 });
+  });
+  const hug = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 7 },
+    { name: "Ranger", team: 0, col: 4, row: 7 },
+    { name: "Duelist", team: 1, col: 3, row: 4 },
+  ], { augments: [["Hug"], []] });
+  assert.equal(hug.frames[0]!.u["1"]![13], 57);
+  assert.equal(hug.frames[0]!.u["1"]![14], 32);
+  assert.equal(hug.frames[0]!.u["2"]![13], 57);
+
+  const grace = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 7 },
+    { name: "Ranger", team: 0, col: 4, row: 7 },
+    { name: "Duelist", team: 1, col: 3, row: 4 },
+  ], { augments: [["Grace"], []] });
+  assert.equal(grace.frames[0]!.u["1"]![12], 1.3);
+  const later = grace.frames.find((frame) => frame.t >= 4.1)!.u["1"]![12];
+  assert.ok(Math.abs((later ?? 0) - 1) < 0.02);
+});
