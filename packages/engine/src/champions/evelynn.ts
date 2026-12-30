@@ -1,5 +1,6 @@
 import { inBounds } from "../hex.ts";
 import { abilityValue } from "../systems/damage.ts";
+import type { UnitRuntime } from "../types.ts";
 import type { ChampionBehavior } from "./types.ts";
 
 export const evelynnBehavior: ChampionBehavior = {
@@ -16,8 +17,14 @@ export const evelynnBehavior: ChampionBehavior = {
     const duration = abilityValue(unit, "PassiveDuration", 15);
     const durability = abilityValue(unit, "PassiveDurability", 0.5);
     applyStatus(unit, "untargetable", unit.id, duration, 1, { actionLockDuration: 0 });
-    applyStatus(unit, "durability", unit.id, duration, 1, {
-      statModifiers: { damageReduction: durability },
-    });
+    const engine = (unit as UnitRuntime & { engineRef?: { units?: readonly UnitRuntime[] } }).engineRef;
+    const livingAllies = engine?.units
+      ? engine.units.filter((ally) => ally.id !== unit.id && ally.team === unit.team && ally.deadAt === null).length
+      : Number(abilityValue(unit, "PassiveNumAllies", 3));
+    if (livingAllies >= abilityValue(unit, "PassiveNumAllies", 3)) {
+      applyStatus(unit, "durability", unit.id, duration, 1, {
+        statModifiers: { damageReduction: durability },
+      });
+    }
   },
 };

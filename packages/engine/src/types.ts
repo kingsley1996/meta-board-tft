@@ -69,6 +69,7 @@ export interface AbilityEffect {
   // An array supplies per-star values.
   statusModifiers?: StatModifier | StatModifier[];
   armorPenetration?: number;
+  magicResistPenetration?: number;
   falloffPerHex?: number;
   falloffPerTarget?: number;
   minimumFalloff?: number;

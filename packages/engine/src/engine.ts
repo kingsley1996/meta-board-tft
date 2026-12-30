@@ -1694,6 +1694,8 @@ export class CombatEngine {
             effect.effectTag,
             effect.armorPenetration,
             effect.emitHitEvent ?? true,
+            false,
+            effect.magicResistPenetration ?? 0,
           );
           if (effect.targets === "current") this.applyEncoreDamage(source, target, base, effect);
           if (this.events.length > eventCount) this.emitAbilityVisuals(source, target, effect.visuals);
@@ -1739,6 +1741,8 @@ export class CombatEngine {
       effect.effectTag,
       effect.armorPenetration,
       effect.emitHitEvent ?? true,
+      false,
+      effect.magicResistPenetration ?? 0,
     );
     this.applyEncoreDamage(source, target, amount, effect);
     if (this.events.length > eventCount) this.emitAbilityVisuals(source, target, effect.visuals);
@@ -1761,6 +1765,8 @@ export class CombatEngine {
         "Encore",
         effect.armorPenetration,
         effect.emitHitEvent ?? true,
+        false,
+        effect.magicResistPenetration ?? 0,
       );
     }
   }
@@ -2569,6 +2575,7 @@ export class CombatEngine {
     armorPenetration = 0,
     emitHitEvent = true,
     abilityDamage = false,
+    magicResistPenetration = 0,
   ): void {
     if (!isAlive(target) || target.cc.invulnerable > 0 || this.isInLethalRecovery(target) || rawAmount <= 0) return;
     const critApplied = this.options.critAvg ? false : crit;
@@ -2610,6 +2617,7 @@ export class CombatEngine {
       flatDamageReduction: championBehaviorFor(target.championId)?.flatDamageReduction?.(target) ?? 0,
       vulnerable: target.stats.vulnerable ?? 0,
       armorPenetration,
+      magicResistPenetration,
       ampEligible: tag === "attack" || tag === "spell",
       roundTo: this.rules.damage.roundTo,
       negativeResistance: this.rules.damage.negativeResistance,
@@ -2718,7 +2726,9 @@ export class CombatEngine {
     let healthDamage = Math.min(target.hp, damage - absorbed);
     target.hp -= healthDamage;
     let killed = target.hp <= 0;
-    if (killed) source.championState.lastOverkill = Math.max(0, damage - absorbed - previousHp);
+    source.championState.lastOverkill = killed && (tag === "spell" || abilityDamage)
+      ? Math.max(0, damage - absorbed - previousHp)
+      : 0;
     if (!killed) {
       const executeThreshold = Math.max(
         source.items.reduce((max, itemId) => Math.max(max, this.dataset.items[itemId]?.executeThreshold ?? 0), 0),
@@ -2728,6 +2738,7 @@ export class CombatEngine {
         healthDamage += target.hp;
         target.hp = 0;
         killed = true;
+        source.championState.lastOverkill = 0;
       }
     }
     let lethalPassive: ChampionLethalPassive | undefined;
@@ -2746,6 +2757,7 @@ export class CombatEngine {
         });
         this.emitPassiveFx(target, "lethal", undefined);
         killed = false;
+        source.championState.lastOverkill = 0;
       }
     }
     this.events.push({
@@ -2878,6 +2890,11 @@ const omnivamp = omnivampHealAmount(source, healthDamage);
         source,
         target,
       );
+      const killEffects = championBehaviorFor(source.championId)?.onKill?.(source, target) ?? [];
+      for (const effect of killEffects) {
+        if (!isAlive(source)) break;
+        this.applyEffect(source, effect);
+      }
     }
     if (bounce > 0 || (tag !== "attack" && tag !== "spell")) return;
     const proc = resolveTrickshotProc(

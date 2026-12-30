@@ -47,6 +47,7 @@ export interface DamageModifiers {
   flatDamageReduction?: number;
   vulnerable?: number;
   armorPenetration?: number;
+  magicResistPenetration?: number;
   ampEligible?: boolean;
   roundTo?: number;
   negativeResistance?: "full-damage" | "increased-damage";
@@ -73,7 +74,12 @@ export function resolveDamage(
   const critDamage = crit ? amount * attacker.critMultiplier : amount;
   const amplifiedDamage = modifiers.ampEligible === false ? critDamage : critDamage * (1 + (modifiers.damageAmp ?? 0));
   const armorPenetration = Math.max(0, Math.min(1, modifiers.armorPenetration ?? 0));
-  const resistance = damageType === "physical" ? defender.armor * (1 - armorPenetration) : defender.magicResist;
+  const magicResistPenetration = Math.max(0, Math.min(1, modifiers.magicResistPenetration ?? 0));
+  const resistance = damageType === "physical"
+    ? defender.armor * (1 - armorPenetration)
+    : damageType === "magic"
+      ? defender.magicResist * (1 - magicResistPenetration)
+      : defender.magicResist;
   const damageAfterResistance = damageType === "true"
     ? amplifiedDamage
     : amplifiedDamage * mitigation(amplifiedDamage, resistance, modifiers.negativeResistance);

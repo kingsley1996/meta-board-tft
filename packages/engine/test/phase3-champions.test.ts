@@ -53,6 +53,16 @@ import { eliseBehavior } from "../src/champions/elise.ts";
 import { ezrealBehavior } from "../src/champions/ezreal.ts";
 import { gwenBehavior } from "../src/champions/gwen.ts";
 import { sennaBehavior } from "../src/champions/senna.ts";
+import { yunaraBehavior } from "../src/champions/yunara.ts";
+import { gragasBehavior } from "../src/champions/gragas.ts";
+import { evelynnBehavior } from "../src/champions/evelynn.ts";
+import { gravesBehavior } from "../src/champions/graves.ts";
+import { jhinBehavior } from "../src/champions/jhin.ts";
+import { kayleBehavior } from "../src/champions/kayle.ts";
+import { apheliosBehavior } from "../src/champions/aphelios.ts";
+import { teemoBehavior } from "../src/champions/teemo.ts";
+import { zeriBehavior } from "../src/champions/zeri.ts";
+import { resolveDamage } from "../src/systems/damage.ts";
 import { simulateRequest } from "../src/contracts.ts";
 import type { EngineDataset, UnitRuntime } from "../src/types.ts";
 import { fixtureDataset } from "./fixtures.ts";
@@ -925,4 +935,186 @@ test("Remaining data-driven champions expose expected key effects", () => {
 
   const malzahar = dataset.champions.DA_Malzahar19!.ability.effects;
   assert.equal(malzahar.filter((effect) => effect.kind === "damageOverTime").length, 2);
+});
+
+
+test("Yunara fires her orb only after casting and reads physical damage from attributes", () => {
+  const unit = championUnit("DA_Yunara19", 2);
+  assert.equal(yunaraBehavior.onBasicAttackHit!(unit, unit), undefined);
+  yunaraBehavior.onCastComplete!(unit, () => {});
+  const hit = yunaraBehavior.onBasicAttackHit!(unit, unit);
+  assert.equal(hit?.bonusDamage?.amount, 26);
+  assert.equal(hit?.bonusDamage?.damageType, "physical");
+  assert.equal(hit?.bonusDamage?.canCrit, false);
+  assert.equal(hit?.bonusDamage?.effectTag, "orb");
+});
+
+test("Gragas Fan Clubbing attacks gain bonus damage and K/DA 3-star ally amplification", () => {
+  const unit = championUnit("DA_Gragas19", 2);
+  assert.equal(gragasBehavior.onBasicAttackHit!(unit, unit), undefined);
+  unit.statuses = [{ effectType: "fan-clubbing" } as never];
+  assert.equal(gragasBehavior.onBasicAttackHit!(unit, unit)?.bonusDamage?.amount, 137);
+  const allies = [
+    unit,
+    { id: "ally1", team: 0, star: 3, traits: ["K/DA"], deadAt: null },
+    { id: "ally2", team: 0, star: 3, traits: ["K/DA"], deadAt: null },
+  ];
+  (unit as unknown as { engineRef: { units: unknown[] } }).engineRef = { units: allies };
+  const boosted = gragasBehavior.onBasicAttackHit!(unit, unit)?.bonusDamage?.amount ?? 0;
+  assert.ok(Math.abs(boosted - 137 * 1.24) < 1e-9);
+  assert.equal(dataset.champions.DA_Gragas19!.ability.castStartEffects?.some((effect) => effect.effectTag === "Fan Clubbing"), true);
+});
+
+test("Evelynn teleports behind her first target and gains durability only with 3 living allies", () => {
+  const unit = championUnit("DA_Evelynn19", 2);
+  unit.position = { col: 3, row: 4 };
+  const target = { id: "target", team: 1, position: { col: 3, row: 2 }, deadAt: null } as unknown as UnitRuntime;
+  const statuses: Array<{ target: string; effectType: string; duration: number | null; options?: { statModifiers?: { damageReduction?: number } } }> = [];
+  const apply = (statusTarget: UnitRuntime, effectType: string, _sourceId: string | null, duration: number | null, _value: number, options?: { statModifiers?: { damageReduction?: number } }) => {
+    statuses.push({ target: statusTarget.id, effectType, duration, ...(options ? { options } : {}) });
+  };
+  (unit as unknown as { engineRef: { units: unknown[] } }).engineRef = {
+    units: [unit, { id: "a1", team: 0, deadAt: null }, { id: "a2", team: 0, deadAt: null }, { id: "a3", team: 0, deadAt: null }],
+  };
+  evelynnBehavior.onFirstTargetAcquired!(unit, target, apply as never);
+  assert.deepEqual(unit.position, { col: 3, row: 0 });
+  assert.equal(statuses.some((status) => status.effectType === "untargetable" && status.duration === 15), true);
+  const durability = statuses.find((status) => status.effectType === "durability");
+  assert.equal(durability?.options?.statModifiers?.damageReduction, 0.5);
+
+  const lonely = championUnit("DA_Evelynn19", 2);
+  const lonelyStatuses: string[] = [];
+  (lonely as unknown as { engineRef: { units: unknown[] } }).engineRef = {
+    units: [lonely, { id: "a1", team: 0, deadAt: null }],
+  };
+  evelynnBehavior.onFirstTargetAcquired!(lonely, target, (_target, effectType) => { lonelyStatuses.push(effectType); });
+  assert.deepEqual(lonelyStatuses, ["untargetable"]);
+});
+
+test("Evelynn abilities ignore 35% of enemy Magic Resist", () => {
+  for (const effect of dataset.champions.DA_Evelynn19!.ability.effects) {
+    assert.equal(effect.magicResistPenetration, 0.35);
+  }
+  const attacker = { critChance: 0, critMultiplier: 1.5 };
+  const defender = { armor: 0, magicResist: 100 };
+  const normal = resolveDamage(100, "magic", attacker, defender, false).mitigatedDamage;
+  const penetrates = resolveDamage(100, "magic", attacker, defender, false, { magicResistPenetration: 0.35 }).mitigatedDamage;
+  assert.ok(penetrates > normal, `${penetrates} should exceed ${normal}`);
+});
+
+test("Graves replaces attacks with 5 bullets, boosts Attack Speed, and extends the window on kills", () => {
+  const unit = championUnit("DA_Graves19", 2);
+  const baseSpeed = unit.stats.attackSpeed;
+  assert.equal(gravesBehavior.modifyBasicAttack!(unit, { amount: 100, damageType: "physical" }).amount, 100);
+  gravesBehavior.onCastComplete!(unit, () => {});
+  assert.equal(unit.championState.gravesAttacksRemaining, 2);
+  assert.ok(unit.stats.attackSpeed > baseSpeed);
+  const shot = gravesBehavior.modifyBasicAttack!(unit, { amount: 100, damageType: "physical" });
+  assert.equal(shot.amount, 70);
+  assert.equal(shot.effectTag, "bullet");
+  assert.equal(unit.championState.gravesAttacksRemaining, 1);
+  gravesBehavior.onKill!(unit, unit);
+  assert.equal(unit.championState.gravesAttacksRemaining, 2);
+  const hit = gravesBehavior.onBasicAttackHit!(unit, unit, "bullet");
+  assert.equal(hit?.additionalDamage?.length, 4);
+  assert.equal(hit?.additionalDamage?.[0]?.amount, 70);
+});
+
+test("Jhin empowers every 4th attack and adds violin damage with Captivate", () => {
+  const unit = championUnit("DA_Jhin19", 2);
+  unit.attackCount = 4;
+  const fourth = jhinBehavior.modifyBasicAttack!(unit, { amount: 100, damageType: "physical" });
+  assert.equal(fourth.amount, 141);
+  assert.equal(fourth.effectTag, "4th shot");
+  assert.equal(fourth.canCrit, false);
+  unit.attackCount = 5;
+  assert.equal(jhinBehavior.modifyBasicAttack!(unit, { amount: 100, damageType: "physical" }).amount, 100);
+  const hit = jhinBehavior.onBasicAttackHit!(unit, unit);
+  assert.equal(hit?.bonusDamage?.amount, 38);
+  assert.equal(hit?.status?.name, "Captivate");
+  assert.equal(hit?.status?.duration, 4);
+});
+
+test("Kayle passive adds magic damage and Ascension exposes attack speed plus delayed sword rain", () => {
+  const unit = championUnit("DA_Kayle19", 2);
+  const hit = kayleBehavior.onBasicAttackHit!(unit, unit);
+  assert.equal(hit?.bonusDamage?.amount, 67);
+  assert.equal(hit?.bonusDamage?.damageType, "magic");
+  const ability = dataset.champions.DA_Kayle19!.ability;
+  assert.equal(ability.effects.some((effect) => effect.kind === "attackSpeed" && effect.duration === 4), true);
+  const rain = ability.effects.find((effect) => effect.effectTag === "sword rain");
+  assert.equal(rain?.delay, 5.7);
+  assert.deepEqual(rain?.amount, [180, 270, 2000]);
+});
+
+test("Aphelios gains chakram damage every 4 attacks up to 15 and marks BANG BANG on cast", () => {
+  const unit = championUnit("DA_Aphelios19", 2);
+  unit.attackCount = 4;
+  assert.equal(apheliosBehavior.modifyBasicAttack!(unit, { amount: 100, damageType: "physical" }).amount, 100);
+  unit.attackCount = 5;
+  assert.equal(apheliosBehavior.modifyBasicAttack!(unit, { amount: 100, damageType: "physical" }).amount, 114);
+  unit.attackCount = 61;
+  const capped = apheliosBehavior.modifyBasicAttack!(unit, { amount: 100, damageType: "physical" });
+  assert.equal(capped.amount, 100 + 15 * 14);
+  const statuses: Array<{ name: string; duration: number | null }> = [];
+  apheliosBehavior.onCastComplete!(unit, (_target, effectType, _sourceId, duration) => { statuses.push({ name: effectType, duration }); });
+  assert.deepEqual(statuses, [{ name: "BANG BANG", duration: 4 }]);
+});
+
+test("Teemo attacks and mushrooms apply Viral with attribute damage and radius falloff", () => {
+  const unit = championUnit("DA_Teemo19", 2);
+  const hit = teemoBehavior.onBasicAttackHit!(unit, unit);
+  assert.equal(hit?.damageOverTime?.amount, 130);
+  assert.equal(hit?.damageOverTime?.duration, 15);
+  assert.equal(hit?.damageOverTime?.tickInterval, 0.5);
+  assert.equal(hit?.damageOverTime?.statusName, "Viral");
+  const effects = dataset.champions.DA_Teemo19!.ability.effects;
+  const mushroom = effects.find((effect) => effect.kind === "damage");
+  assert.equal(mushroom?.radius, 3);
+  assert.equal(mushroom?.falloffPerHex, 0.2);
+  assert.deepEqual(mushroom?.amount, [460, 725, 13337]);
+});
+
+test("Zeri cast applies her laser statuses and fires six armor-penetrating lasers", () => {
+  const unit = championUnit("DA_Zeri19", 2);
+  const target = { id: "target" } as UnitRuntime;
+  const statuses: Array<{ target: string; name: string; duration: number | null; lock?: number }> = [];
+  const apply = (statusTarget: UnitRuntime, name: string, _src: string | null, duration: number | null, _value: number, options?: { actionLockDuration?: number }) => {
+    statuses.push({ target: statusTarget.id, name, duration, ...(options?.actionLockDuration !== undefined ? { lock: options.actionLockDuration } : {}) });
+  };
+  zeriBehavior.onCastStart!(unit, target, apply as never);
+  assert.equal(statuses.some((status) => status.name === "Lasers After Midnight" && status.target === "u1" && status.duration === 2), true);
+  const mark = statuses.find((status) => status.name === "Zeri: tâm laser");
+  assert.equal(mark?.target, "target");
+  assert.ok(Math.abs((mark?.lock ?? 0) - 2.0666666666666664) < 1e-9);
+  zeriBehavior.onCastImpact!(unit, target, apply as never);
+  assert.equal(statuses.some((status) => status.name === "Zeri pen" && status.duration === null), true);
+  const laser = dataset.champions.DA_Zeri19!.ability.effects[0];
+  assert.equal(laser?.repeat, 6);
+  assert.equal(laser?.armorPenetration, 0.35);
+});
+
+test("engine invokes champion onKill hooks: Karthus recasts onto the next enemy", () => {
+  const data = structuredClone(dataset);
+  const amumu = data.champions.DA_Amumu19!;
+  amumu.ability.canCast = false;
+  amumu.stats.hp = 400;
+  amumu.stats.damage = 1;
+  amumu.stats.armor = 0;
+  amumu.stats.magicResist = 0;
+  amumu.stats.attackSpeed = 0.5;
+  const karthus = data.champions.DA_Karthus19!;
+  karthus.stats.hp = 5000;
+  karthus.stats.magicResist = 0;
+  const rec = simulateRequest(data, {
+    setup: [
+      { name: "Karthus", team: 0, col: 3, row: 7, star: 2 },
+      { name: "Amumu", team: 1, col: 3, row: 4, star: 1 },
+      { name: "Amumu", team: 1, col: 4, row: 4, star: 1 },
+    ],
+    opts: { seed: 1, traits: false, critAvg: true, targeting: "euclidean", level: 8 },
+  }).rec;
+  const recasts = rec.ev.filter((event) => event.k === "dmg" && event.tag === "Karthus recast");
+  assert.ok(recasts.length >= 1, "expected Karthus recast damage event");
+  assert.equal(rec.winner, 0);
 });

@@ -1033,12 +1033,13 @@ const observedAbilityOverrides = {
     };
   },
   DA_Evelynn19(unit) {
+    const mrPen = curveValue(unit, "MRPercentIgnore") ?? 0.35;
     return {
       status: "partial",
       castStartEffects: [abilityStatus("Malice", curveValue(unit, "PassiveDuration") ?? 15, "self")],
       effects: [
-        abilityDamage(unit, "MagicDamageCalc1", "magic", "current"),
-        abilityDamage(unit, "MagicDamageCalc2", "magic", "nearestEnemies", { count: 2 }),
+        { ...abilityDamage(unit, "MagicDamageCalc1", "magic", "current"), magicResistPenetration: mrPen },
+        { ...abilityDamage(unit, "MagicDamageCalc2", "magic", "nearestEnemies", { count: 2 }), magicResistPenetration: mrPen },
       ],
     };
   },

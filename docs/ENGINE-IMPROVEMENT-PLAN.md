@@ -528,6 +528,16 @@ Nhóm ưu tiên sửa nặng trước:
 - **Battle of the Bands** (`implemented`): có ≥2 active Bands thì team +18% AD/AP.
 - Augment coverage: **74 implemented / 16 partial / 282 empty**. Test engine **261 pass**.
 
+### Phase 3.30 — Wire champion onKill + dedicated tests cho 9 tướng còn lại (commit tiếp theo)
+
+- **Engine**: gọi `ChampionBehavior.onKill` thực sự trong combat, áp dụng hiệu ứng trả về (Karthus recast, Camille hookshot, Senna mark, Zoe/Alune overkill, Neeko AP, Lux mana, Viego sword stacks); `lastOverkill` chỉ ghi nhận damage ability/spell và reset đúng khi execute/lethal passive.
+- **Magic resist penetration**: thêm `AbilityEffect.magicResistPenetration`, `resolveDamage` dùng cho damage magic; Evelynn lấy `MRPercentIgnore=0.35` từ lookup.
+- **Gragas**: passive attack trong Fan Clubbing nhân thêm 12% cho mỗi K/DA ally 3★.
+- **Evelynn**: durability 50% chỉ áp dụng khi còn ≥3 ally sống (`PassiveNumAllies`).
+- **Graves**: kill trong cửa sổ Left Hand Free cộng thêm attack (`ExtraAttackPerKill`).
+- **Dedicated behavior tests** cho 9 tướng trước đây chưa có: Yunara, Gragas, Evelynn, Graves, Jhin, Kayle, Aphelios, Teemo, Zeri; cộng integration test Karthus onKill recast.
+- Direct champion test coverage: **94/94**. Test engine **275 pass**.
+
 ### Phase 4 — Item & Augment
 
 - Items: stats tự động từ lookup; passive theo trigger framework; ưu tiên core item (Bloodthirster, Blue Buff, Crownguard, Deathblade, Ionic Spark, Rabadon, Shojin, Last Whisper, Void Staff, Morello, Red Buff, Sunfire, Bramble, Dragon's Claw, Warmog, Protector, Sterak, Edge of Night, Giant Slayer, JG/IE, Striker's Flail, Adaptive Helm, Gargoyle, Guinsoo, Nashor, etc.) rồi artifact/radiant/emblem.

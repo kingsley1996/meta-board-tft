@@ -207,3 +207,6 @@ Cột `Effect` là các effect data-driven hiện có trong dataset (không tín
 4. Item passives phổ biến: Bloodthirster/Protector/Sterak/Crownguard trigger, Giant Slayer, JG/IE Precision, Morello/Red Buff/Sunfire, Bramble/Dragon's Claw, Edge of Night.
 5. Sửa các champion hook hard-code/sai nặng: Gwen, Nunu, Rell, Dr Mundo, Zoe/Lux/Briar/Camille/Karthus/Thresh/Senna/TF/Sona; đưa số từ lookup/ability data thay vì hard-code.
 6. Mở rộng sample reference theo live 19.2b và đo lại parity trước khi coi engine là chuẩn; thêm test cho từng nhóm trait/item.
+
+
+- Champion direct tests: 94/94 (Phase 3.30 bổ sung 9 tướng còn thiếu; engine đã wire `onKill`).

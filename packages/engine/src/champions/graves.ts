@@ -28,6 +28,12 @@ export const gravesBehavior: ChampionBehavior = {
     unit.championState.gravesAttacksRemaining = Math.max(1, Math.round(abilityValue(unit, "NumAttacks", 2)));
   },
 
+  onKill(unit) {
+    const remaining = unit.championState.gravesAttacksRemaining ?? 0;
+    if (remaining <= 0) return;
+    unit.championState.gravesAttacksRemaining = remaining + Math.max(1, Math.round(abilityValue(unit, "ExtraAttackPerKill", 1)));
+  },
+
   onBasicAttackHit(unit, _target, effectTag) {
     if (effectTag !== "bullet") return;
     const amount = abilityValue(unit, "PhysicalDamageCalc1", [47, 70, 360]);

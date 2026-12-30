@@ -5564,7 +5564,8 @@
               550
             ],
             "damageType": "magic",
-            "targets": "current"
+            "targets": "current",
+            "magicResistPenetration": 0.35
           },
           {
             "kind": "damage",
@@ -5575,7 +5576,8 @@
             ],
             "damageType": "magic",
             "targets": "nearestEnemies",
-            "count": 2
+            "count": 2,
+            "magicResistPenetration": 0.35
           }
         ]
       }
