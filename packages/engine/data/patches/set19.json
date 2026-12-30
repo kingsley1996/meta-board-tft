@@ -372,6 +372,19 @@
       "mechanics": {
         "kind": "bodyguard"
       }
+    },
+    "Pentakill": {
+      "status": "partial",
+      "mechanics": {
+        "kind": "pentakill",
+        "threshold": 0.1,
+        "executions": [
+          2,
+          3,
+          4,
+          4
+        ]
+      }
     }
   },
   "items": {

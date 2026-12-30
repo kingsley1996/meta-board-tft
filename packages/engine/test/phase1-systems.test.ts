@@ -616,3 +616,26 @@ test("Bodyguard bonuses are removed when all Bodyguards die and restored when on
   updateTraitMechanics(data, units as never, 0.3, state);
   assert.deepEqual(units.map((unit) => unit.stats.armor), [87, 87, 65]);
 });
+
+test("Pentakill executes enemies dropped below 10% Health", () => {
+  const data = datasetWith((dataset) => {
+    dataset.champions.duelist!.traits = ["Pentakill"];
+    dataset.champions.ranger!.traits = [];
+    dataset.champions.duelist!.stats.damage = 70;
+    dataset.champions.ranger!.stats.hp = 50;
+    dataset.champions.ranger!.ability.canCast = false;
+    dataset.traits.Pentakill = trait("Pentakill", {
+      breakpoints: [3],
+      mechanics: { kind: "pentakill", threshold: 0.1, executions: [2, 3, 4, 4] },
+    });
+  });
+  const record = run(data, [
+    { name: "Duelist", team: 0, col: 2, row: 5 },
+    { name: "Duelist", team: 0, col: 4, row: 5 },
+    { name: "Duelist", team: 0, col: 0, row: 5 },
+    { name: "Ranger", team: 1, col: 3, row: 4 },
+  ]);
+  const execute = record.ev.find((event) => event.k === "dmg" && event.src === 1 && event.tag === "Pentakill");
+  assert.ok(execute);
+  assert.equal(execute?.killed, true);
+});

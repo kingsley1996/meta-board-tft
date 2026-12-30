@@ -22,7 +22,7 @@ import { forcedTarget, isAlive, isTargetable, selectTarget, unitsInRadius, effec
 import { BEAT_MASTER_HEAL_INTERVAL, BEAT_MASTER_HEAL_TICKS, beatMasterHealPerTick } from "./traits/beat-master.ts";
 import { discoHeals } from "./traits/disco.ts";
 import { resolveTrickshotProc } from "./traits/trickshot.ts";
-import { onTraitCast, traitCombatStartEffects, traitDamageReduction, traitHasPrecision, traitIncomingDamagePenalty, traitOutgoingDamageAmp, updateTraitMechanics } from "./traits/registry.ts";
+import { onTraitCast, onTraitDamage, traitCombatStartEffects, traitDamageReduction, traitHasPrecision, traitIncomingDamagePenalty, traitOutgoingDamageAmp, updateTraitMechanics } from "./traits/registry.ts";
 import { resolveEncoreProc } from "./traits/encore.ts";
 import { omnivampHeal as omnivampHealAmount } from "./traits/slayer.ts";
 import type {
@@ -2745,6 +2745,12 @@ const omnivamp = omnivampHealAmount(source, healthDamage);
     if (lethalPassive) {
       this.applyStatus(target, lethalPassive.recoveryStatusName, target.id, lethalPassive.recoveryDuration, 1, "refresh");
       this.applyStatus(target, lethalPassive.statusName, target.id, null, 1, "refresh");
+    }
+    if (!killed && healthDamage > 0 && this.options.traits) {
+      onTraitDamage(this.dataset, this.units, source, target, healthDamage, this.time, this.traitState, {
+        damage: (damageSource, damageTarget, amount, damageType, tag) =>
+          this.damage(damageSource, damageTarget, amount, damageType, false, "passive", 0, new Set(), tag),
+      });
     }
     if (!killed && healthDamage > 0) this.triggerLowHealthItems(target, previousHp);
     if (!killed && healthDamage > 0) this.scheduleMovementPhases(target, "damageTaken", source.id);

@@ -13,6 +13,7 @@ import { heartsteelHook } from "./heartsteel.ts";
 import { hitmakerHook } from "./hitmaker.ts";
 import { juggernautHook } from "./juggernaut.ts";
 import { kdaHook } from "./kda.ts";
+import { pentakillHook } from "./pentakill.ts";
 import { renegadeHook } from "./renegade.ts";
 import { slayerHook } from "./slayer.ts";
 import { swiftstrikerHook } from "./swiftstriker.ts";
@@ -25,7 +26,9 @@ export interface TraitHookContext {
   time: number;
   state: Map<string, number>;
   playerLevel: number;
+  mechanics?: TraitMechanics;
   activeTier(traitId: string): number;
+  damage?(source: UnitRuntime, target: UnitRuntime, amount: number, damageType: "physical" | "magic" | "true", tag?: string): void;
 }
 
 export interface TraitCombatStartEffect {
@@ -51,6 +54,7 @@ export interface TraitHook {
   statModifiers?(mechanics: TraitMechanics, tier: number, ctx: TraitHookContext): TraitStatModifierGrant[];
   precision?(unit: UnitRuntime, mechanics: TraitMechanics, tier: number, ctx: TraitHookContext): boolean;
   onTeamUpdate?(mechanics: TraitMechanics, tier: number, ctx: TraitHookContext): void;
+  postDamage?(source: UnitRuntime, target: UnitRuntime, healthDamage: number, ctx: TraitHookContext): void;
 }
 
 const TRAIT_HOOKS: Record<string, TraitHook> = {
@@ -63,6 +67,7 @@ const TRAIT_HOOKS: Record<string, TraitHook> = {
   kda: kdaHook,
   emo: emoHook,
   bodyguard: bodyguardHook,
+  pentakill: pentakillHook,
   country: countryHook,
   renegade: renegadeHook,
   gufeng: guFengHook,
@@ -79,7 +84,17 @@ function mechanicsFor(dataset: EngineDataset, traitId: string): { mechanics: Tra
   return { mechanics, hook, tier: -1 };
 }
 
-function contextFor(dataset: EngineDataset, units: readonly UnitRuntime[], team: Team, tier: number, time: number, state: Map<string, number>, playerLevel = 1): TraitHookContext {
+function contextFor(
+  dataset: EngineDataset,
+  units: readonly UnitRuntime[],
+  team: Team,
+  tier: number,
+  time: number,
+  state: Map<string, number>,
+  playerLevel = 1,
+  mechanics?: TraitMechanics,
+  damage?: TraitHookContext["damage"],
+): TraitHookContext {
   return {
     dataset,
     units,
@@ -88,6 +103,8 @@ function contextFor(dataset: EngineDataset, units: readonly UnitRuntime[], team:
     time,
     state,
     playerLevel,
+    ...(mechanics ? { mechanics } : {}),
+    ...(damage ? { damage } : {}),
     activeTier: (traitId) => activeTraitTier(dataset, units, team, traitId),
   };
 }
@@ -217,6 +234,25 @@ export function onTraitCast(
     const tier = activeTraitTier(dataset, units, caster.team, traitId);
     if (tier < 0) continue;
     entry.hook.onCast(caster, entry.mechanics, tier, contextFor(dataset, units, caster.team, tier, time, state));
+  }
+}
+
+export function onTraitDamage(
+  dataset: EngineDataset,
+  units: readonly UnitRuntime[],
+  source: UnitRuntime,
+  target: UnitRuntime,
+  healthDamage: number,
+  time: number,
+  state: Map<string, number>,
+  callbacks: { damage: NonNullable<TraitHookContext["damage"]> },
+): void {
+  for (const traitId of teamTraitIds(units, source.team)) {
+    const entry = mechanicsFor(dataset, traitId);
+    if (!entry?.hook.postDamage) continue;
+    const tier = activeTraitTier(dataset, units, source.team, traitId);
+    if (tier < 0) continue;
+    entry.hook.postDamage(source, target, healthDamage, contextFor(dataset, units, source.team, tier, time, state, 1, entry.mechanics, callbacks.damage));
   }
 }
 

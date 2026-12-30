@@ -123,6 +123,12 @@ Mục tiêu: mọi trait/item/status/champion dùng các primitive chung, không
 - Thêm `TraitHook.onTeamUpdate` (chạy team-level mỗi tick) + `bodyguard` hook: khi không còn Bodyguard sống thì trừ bonus Armor/MR khỏi toàn team/bodyguard, nếu một Bodyguard sống lại thì cộng lại chính xác.
 - Bodyguard chuyển sang `implemented`; trait coverage **14 implemented / 17 partial / 19 unsupported**. Test engine **188 pass**.
 
+### Phase 2.4 — Pentakill execute (commit tiếp theo)
+
+- Thêm `TraitHook.postDamage` + callback `damage` trong context; engine gọi sau mỗi damage event khi target còn sống.
+- **Pentakill** (`partial`): khi enemy tụt dưới 10% Health sẽ bị execute (true damage bằng HP + shield còn lại), giới hạn 2/3/4 enemy theo tier; `target` được guard để không execute lặp. Còn thiếu summon ghoul.
+- Test engine **189 pass**.
+
 ### Phase 2 — Trait coverage (ưu tiên theo ảnh hưởng combat)
 
 Thứ tự triển khai:

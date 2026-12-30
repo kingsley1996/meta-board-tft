@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T14:55:50.177Z",
+  "generatedAt": "2026-12-30T14:56:45.161Z",
   "patch": {
     "livePatch": "19.2b",
     "lookupPatch": "19.2",
@@ -18,8 +18,8 @@
     },
     {
       "path": "data/patches/set19.json",
-      "sha256": "b42982026a8a541d9d92be68c2a2dfa1da51eac68590b2e2ff1202659b377243",
-      "bytes": 30936
+      "sha256": "eaeda3da85f6d36d4dddc081102e17205f4aa28868cd7dbd65e19474092caf5f",
+      "bytes": 31158
     }
   ],
   "counts": {
