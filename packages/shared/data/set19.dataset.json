@@ -21677,7 +21677,12 @@
       "tier": "Gold",
       "description": "Gain a Mogul's Mail. Champions holding Mogul's Mail take up +1 team slot but gain 600 Health and 15% Durability.Mogul's Mail gives gold as well as combat power.Dragonlands Championship, 2022",
       "modifiers": {},
-      "status": "empty"
+      "status": "implemented",
+      "mechanics": {
+        "kind": "goldenDragon",
+        "hp": 600,
+        "durability": 0.15
+      }
     },
     "DA_Annie19_HeroAugment::Tibbers! I Can't See the Stage::1": {
       "id": "DA_Annie19_HeroAugment::Tibbers! I Can't See the Stage::1",
@@ -21883,7 +21888,11 @@
       "tier": "Prismatic",
       "description": "Gain a random Tank item. After 8 seconds of combat, your team gains 4% bonus Attack Damage and Ability Power every second for the rest of combat.TFT Paris Open, 2025",
       "modifiers": {},
-      "status": "empty"
+      "status": "implemented",
+      "mechanics": {
+        "kind": "baronsLair",
+        "perSecond": 0.04
+      }
     },
     "DA_19_OceanSongCirclet::Beach Pop Circlet::1": {
       "id": "DA_19_OceanSongCirclet::Beach Pop Circlet::1",
@@ -21910,7 +21919,13 @@
       "tier": "Prismatic",
       "description": "Gain 4 Giant's Belts. Your Giant's Belts grant +85 bonus Health.",
       "modifiers": {},
-      "status": "empty"
+      "status": "implemented",
+      "mechanics": {
+        "kind": "itemOverflow",
+        "mode": "health",
+        "itemPattern": "GiantsBelt",
+        "amount": 85
+      }
     },
     "DA_BirthdayPresent::Birthday Present::1": {
       "id": "DA_BirthdayPresent::Birthday Present::1",
@@ -22738,7 +22753,11 @@
       "tier": "Prismatic",
       "description": "Gain an Artifact anvil. Your team gains 16 Health for each item equipped on champions.",
       "modifiers": {},
-      "status": "empty"
+      "status": "implemented",
+      "mechanics": {
+        "kind": "sweetTreats",
+        "hpPerItem": 16
+      }
     },
     "DA_19_SwiftstrikerCirclet::Swiftstriker Circlet::1": {
       "id": "DA_19_SwiftstrikerCirclet::Swiftstriker Circlet::1",
@@ -22765,7 +22784,13 @@
       "tier": "Prismatic",
       "description": "Gain 4 BF Swords. Your BF Swords grant +4% Attack Speed.",
       "modifiers": {},
-      "status": "empty"
+      "status": "implemented",
+      "mechanics": {
+        "kind": "itemOverflow",
+        "mode": "attackSpeed",
+        "itemPattern": "BFSword",
+        "amount": 0.04
+      }
     },
     "DA_TonsOfStatsII::TONS of Stats!::1": {
       "id": "DA_TonsOfStatsII::TONS of Stats!::1",

@@ -487,6 +487,15 @@ Nhóm ưu tiên sửa nặng trước:
 - **Strange Duet I/II/III** (`implemented`): ally tạo thành cặp tách biệt (component kề size 2) nhận 3/5/8% Durability và 5/8/14% Damage Amp.
 - Augment coverage: **39 implemented / 35 partial / 298 empty**. Test engine **248 pass**.
 
+### Phase 4.10 — Sweet Treats, Overflow, Baron's Lair, Golden Dragon (commit tiếp theo)
+
+- **Sweet Treats** (`implemented`): team +16 HP cho mỗi item đang equip trên các champion.
+- **Belt Overflow** (`implemented`): mỗi Giant's Belt cộng +85 HP cho holder.
+- **Sword Overflow** (`implemented`): mỗi B.F. Sword cộng +4% Attack Speed cho holder.
+- **Baron's Lair** (`implemented`): sau 8s, team +4% AD/AP mỗi giây.
+- **The Golden Dragon** (`implemented`): holder Mogul's Mail cộng +600 HP và 15% Durability (bỏ qua giới hạn +1 team slot).
+- Augment coverage: **44 implemented / 35 partial / 293 empty**. Test engine **250 pass**.
+
 ### Phase 4 — Item & Augment
 
 - Items: stats tự động từ lookup; passive theo trigger framework; ưu tiên core item (Bloodthirster, Blue Buff, Crownguard, Deathblade, Ionic Spark, Rabadon, Shojin, Last Whisper, Void Staff, Morello, Red Buff, Sunfire, Bramble, Dragon's Claw, Warmog, Protector, Sterak, Edge of Night, Giant Slayer, JG/IE, Striker's Flail, Adaptive Helm, Gargoyle, Guinsoo, Nashor, etc.) rồi artifact/radiant/emblem.

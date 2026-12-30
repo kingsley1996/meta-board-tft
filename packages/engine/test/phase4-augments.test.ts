@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { simulateRequest } from "../src/contracts.ts";
-import type { EngineDataset } from "../src/types.ts";
+import type { EngineDataset, ItemDefinition } from "../src/types.ts";
 import { fixtureDataset } from "./fixtures.ts";
 
 const dataset = JSON.parse(
@@ -22,6 +22,10 @@ function datasetWith(mutator: (data: EngineDataset) => void): EngineDataset {
 
 function addAugment(data: EngineDataset, id: string, mechanics: Record<string, unknown>, status: "implemented" | "partial" = "implemented") {
   data.augments[id] = { id, name: id, tier: "Silver", description: "", status, mechanics: mechanics as never };
+}
+
+function item(id: string, overrides: Partial<ItemDefinition> = {}): ItemDefinition {
+  return { id, name: id, description: "", category: "component", status: "implemented", ...overrides };
 }
 
 function run(data: EngineDataset, setup: Array<{ name: string; team: 0 | 1; col: number; row: number; star?: 1 | 2 | 3; items?: string[] }>, opts: Record<string, unknown> = {}) {
@@ -337,4 +341,60 @@ test("Soul Awakening ramps AD/AP each second and Giant and Mighty adds Health", 
     const augment = Object.values(dataset.augments).find((entry) => entry.name === name);
     assert.equal(augment?.status, "implemented", name);
   }
+});
+
+
+test("Sweet Treats, item Overflow and Golden Dragon apply item-based bonuses", () => {
+  const data = datasetWith((ds) => {
+    ds.champions.duelist!.traits = [];
+    ds.champions.ranger!.traits = [];
+    ds.champions.ranger!.ability.canCast = false;
+    ds.items.Belt = item("Belt", { stats: { hp: 195 } });
+    ds.items.BF = item("BF", { stats: { percent: { damage: 0.1 } } });
+    ds.items.DA_Artifact_MogulsMail = item("DA_Artifact_MogulsMail", { stats: { hp: 390 } });
+    addAugment(ds, "Treats", { kind: "sweetTreats", hpPerItem: 16 });
+    addAugment(ds, "BeltOverflow", { kind: "itemOverflow", mode: "health", itemPattern: "Belt", amount: 85 });
+    addAugment(ds, "SwordOverflow", { kind: "itemOverflow", mode: "attackSpeed", itemPattern: "BF", amount: 0.04 });
+    addAugment(ds, "Golden", { kind: "goldenDragon", hp: 600, durability: 0.15 });
+  });
+  const treats = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 7, items: ["Belt"] },
+    { name: "Ranger", team: 0, col: 4, row: 7 },
+    { name: "Duelist", team: 1, col: 3, row: 4 },
+  ], { augments: [["Treats"], []] });
+  assert.equal(treats.frames[0]!.u["1"]![3], 1000 + 195 + 16);
+  assert.equal(treats.frames[0]!.u["2"]![3], 900 + 16);
+
+  const overflow = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 7, items: ["Belt", "BF"] },
+    { name: "Ranger", team: 1, col: 3, row: 4 },
+  ], { augments: [["BeltOverflow", "SwordOverflow"], []] });
+  assert.equal(overflow.frames[0]!.u["1"]![3], 1000 + 195 + 85);
+  assert.ok(Math.abs((overflow.frames[0]!.u["1"]![12] ?? 0) - 1.04) < 1e-9);
+
+  const golden = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 7, items: ["DA_Artifact_MogulsMail"] },
+    { name: "Ranger", team: 1, col: 3, row: 4 },
+  ], { augments: [["Golden"], []] });
+  assert.equal(golden.frames[0]!.u["1"]![3], 1000 + 390 + 600);
+});
+
+test("Baron's Lair ramps team AD/AP every second after 8 seconds", () => {
+  const data = datasetWith((ds) => {
+    ds.champions.duelist!.traits = [];
+    ds.champions.ranger!.traits = [];
+    ds.champions.duelist!.stats.hp = 100000;
+    ds.champions.ranger!.stats.hp = 100000;
+    ds.champions.duelist!.stats.damage = 100;
+    ds.champions.ranger!.stats.damage = 100;
+    ds.champions.duelist!.ability.canCast = false;
+    ds.champions.ranger!.ability.canCast = false;
+    addAugment(ds, "Lair", { kind: "baronsLair", perSecond: 0.04 });
+  });
+  const record = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 7 },
+    { name: "Ranger", team: 1, col: 3, row: 4 },
+  ], { augments: [["Lair"], []] });
+  assert.ok(Math.abs((record.frames.find((frame) => frame.t >= 8.1)!.u["1"]![10] ?? 0) - 104) < 0.01);
+  assert.ok(Math.abs((record.frames.find((frame) => frame.t >= 9.1)!.u["1"]![10] ?? 0) - 108) < 0.01);
 });

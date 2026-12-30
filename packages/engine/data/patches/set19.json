@@ -1809,6 +1809,51 @@
         "durability": 0.08,
         "damageAmp": 0.14
       }
+    },
+    "DA_SweetTreats": {
+      "status": "implemented",
+      "modifiers": {},
+      "mechanics": {
+        "kind": "sweetTreats",
+        "hpPerItem": 16
+      }
+    },
+    "DA_BeltOverflow": {
+      "status": "implemented",
+      "modifiers": {},
+      "mechanics": {
+        "kind": "itemOverflow",
+        "mode": "health",
+        "itemPattern": "GiantsBelt",
+        "amount": 85
+      }
+    },
+    "DA_SwordOverflow": {
+      "status": "implemented",
+      "modifiers": {},
+      "mechanics": {
+        "kind": "itemOverflow",
+        "mode": "attackSpeed",
+        "itemPattern": "BFSword",
+        "amount": 0.04
+      }
+    },
+    "DA_BaronsLair": {
+      "status": "implemented",
+      "modifiers": {},
+      "mechanics": {
+        "kind": "baronsLair",
+        "perSecond": 0.04
+      }
+    },
+    "DA_TheGoldenDragon": {
+      "status": "implemented",
+      "modifiers": {},
+      "mechanics": {
+        "kind": "goldenDragon",
+        "hp": 600,
+        "durability": 0.15
+      }
     }
   }
 }

@@ -576,6 +576,71 @@ const AUGMENT_HOOKS: Record<string, AugmentHook> = {
       return roster.filter((unit) => pairIds.has(unit.id)).map((unit) => ({ unit, modifier }));
     },
   },
+  sweetTreats: {
+    statModifiers(_augment, mechanics, ctx) {
+      const items = teamUnits(ctx).reduce((total, unit) => total + unit.items.length, 0);
+      const bonus = Number(mechanics.hpPerItem ?? 16) * items;
+      if (bonus <= 0) return [];
+      return teamUnits(ctx).map((unit) => ({ unit, modifier: { hp: bonus } }));
+    },
+  },
+  itemOverflow: {
+    statModifiers(_augment, mechanics, ctx) {
+      const itemPattern = new RegExp(String(mechanics.itemPattern ?? "BFSword"));
+      const modifier = mechanics.mode === "health"
+        ? { hp: Number(mechanics.amount ?? 85) }
+        : { percent: { attackSpeed: Number(mechanics.amount ?? 0.04) } };
+      const grants: AugmentStatGrant[] = [];
+      for (const unit of teamUnits(ctx)) {
+        const count = unit.items.filter((itemId) => itemPattern.test(itemId)).length;
+        if (count <= 0) continue;
+        const scaled = mechanics.mode === "health"
+          ? { hp: Number(mechanics.amount ?? 85) * count }
+          : { percent: { attackSpeed: Number(mechanics.amount ?? 0.04) * count } };
+        grants.push({ unit, modifier: scaled as StatModifier });
+      }
+      void modifier;
+      return grants;
+    },
+  },
+  baronsLair: {
+    onUpdate(augment, mechanics, ctx) {
+      if (ctx.time + 1e-9 < 8) return;
+      const stacks = Math.floor(ctx.time - 8 + 1e-9) + 1;
+      const key = `aug:${augment.id}:stacks:${ctx.team}`;
+      const applied = ctx.state.get(key) ?? 0;
+      if (stacks <= applied) return;
+      const rate = Number(mechanics.perSecond ?? 0.04);
+      for (const unit of teamUnits(ctx)) {
+        const baseKey = `aug:${augment.id}:base:${unit.id}`;
+        const baseDamage = unit.championState[baseKey] ?? unit.stats.damage;
+        const baseApKey = `${baseKey}:ap`;
+        const baseAp = unit.championState[baseApKey] ?? unit.stats.abilityPower;
+        unit.championState[baseKey] = baseDamage;
+        unit.championState[baseApKey] = baseAp;
+        const prev = unit.championState[`aug:${augment.id}:applied:${unit.id}`] ?? 0;
+        const next = rate * stacks;
+        unit.stats.damage += baseDamage * (next - prev);
+        unit.stats.abilityPower += baseAp * (next - prev);
+        unit.championState[`aug:${augment.id}:applied:${unit.id}`] = next;
+      }
+      ctx.state.set(key, stacks);
+    },
+  },
+  goldenDragon: {
+    statModifiers(_augment, mechanics, ctx) {
+      // The +1 team slot is a setup constraint; combat stats are modeled.
+      return teamUnits(ctx)
+        .filter((unit) => unit.items.some((itemId) => /MogulsMail/.test(itemId)))
+        .map((unit) => ({
+          unit,
+          modifier: {
+            hp: Number(mechanics.hp ?? 600),
+            damageReduction: Number(mechanics.durability ?? 0.15),
+          },
+        }));
+    },
+  },
   lightUpTheSky: {
     onUpdate(augment, mechanics, ctx) {
       const interval = Number(mechanics.interval ?? 3);
