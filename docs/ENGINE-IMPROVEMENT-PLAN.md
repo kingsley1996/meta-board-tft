@@ -300,6 +300,11 @@ Với mỗi trait: lấy số từ catalog/lookup, đưa vào overlay nếu look
 - **Tibbers**: tại 30% Health (`EnrageThreshold`), enrage lần duy nhất: cộng `EnrageHealth`, +100% AD (`EnrageAD`), +200% AS (`EnrageAS`); shield active vẫn từ dataset.
 - Test engine **221 pass**.
 
+### Phase 3.21 — Regression tests Annie/Katarina/Illaoi/Lucian/Ezreal (commit tiếp theo)
+
+- Test dataset effects: Annie shield 300/350/475 + burn/wound; Katarina 2 Captivate 8s; Illaoi heal [300,350,550] + damage; Lucian 2 delayed shots; Ezreal main + AoE bán kính 1.
+- Test engine **222 pass**.
+
 ### Phase 3 — Champion abilities (94/94)
 
 Quy trình từng tướng:

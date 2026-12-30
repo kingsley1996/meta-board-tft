@@ -713,3 +713,28 @@ test("Tibbers enrages at 30% Health gaining Health, AD and Attack Speed once", (
   tibbersBehavior.onDamageTaken!(tibbers, tibbers, 100, false, 0.2);
   assert.equal(tibbers.stats.hp, 1500, "enrage should apply only once");
 });
+
+
+test("Annie, Katarina, Illaoi, Lucian and Ezreal dataset effects match tooltips", () => {
+  const annie = dataset.champions.DA_Annie19!.ability;
+  assert.deepEqual(annie.castStartEffects?.find((effect) => effect.kind === "shield")?.amount, [300, 350, 475]);
+  assert.deepEqual(annie.effects.find((effect) => effect.kind === "damage")?.amount, [80, 120, 180]);
+  assert.equal(annie.effects.filter((effect) => effect.statusName === "burn" || effect.statusName === "wound").length, 2);
+
+  const katarina = dataset.champions.DA_Katarina19!.ability.effects;
+  assert.equal(katarina.filter((effect) => effect.statusName === "Captivate").length, 2);
+  assert.equal(katarina.find((effect) => effect.kind === "status" && effect.statusName === "Captivate")?.duration, 8);
+
+  const illaoi = dataset.champions.DA_Illaoi19!.ability;
+  assert.deepEqual(illaoi.castStartEffects?.find((effect) => effect.kind === "heal")?.amount, [300, 350, 550]);
+  assert.deepEqual(illaoi.effects.find((effect) => effect.kind === "damage")?.amount, [120, 180, 270]);
+
+  const lucian = dataset.champions.DA_Lucian19!.ability.effects;
+  assert.equal(lucian.length, 2);
+  assert.deepEqual(lucian.map((effect) => effect.delay), [0.5, 0.7]);
+
+  const ezreal = dataset.champions.DA_Ezreal19!.ability.effects;
+  assert.equal(ezreal.length, 2);
+  assert.equal(ezreal[1]?.radius, 1);
+  assert.equal(ezreal[1]?.center, "target");
+});
