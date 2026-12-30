@@ -1,4 +1,4 @@
-import type { AbilityEffect, AbilityVisualEffect, UnitRuntime } from "../types.ts";
+import type { AbilityEffect, AbilityVisualEffect, StatModifier, UnitRuntime } from "../types.ts";
 
 export type PassiveFxTrigger = "combatStart" | "attackProc" | "attackHit" | "passiveTick" | "lethal";
 export type PassiveFxEmit = (visual: AbilityVisualEffect, at?: UnitRuntime) => void;
@@ -56,6 +56,7 @@ export interface ChampionLethalPassive {
 
 export interface ChampionStatusOptions {
   actionLockDuration?: number;
+  statModifiers?: StatModifier;
 }
 
 export type ChampionStatusApplier = (

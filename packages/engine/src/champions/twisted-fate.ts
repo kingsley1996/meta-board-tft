@@ -70,7 +70,7 @@ export const twistedFateBehavior: ChampionBehavior = {
   },
 
   onTeamAllyDamage(leader, source, target, teammates, applyStatus, now: number) {
-    const partner = getPartner(leader, teammates);
+    const partner = leader.partnerId ? { id: leader.partnerId } : getPartner(leader, teammates);
     if (partner?.id !== source.id) return;
     
     const leaderTargets = tangoBurnedTargets.get(leader.id) ?? new Map();

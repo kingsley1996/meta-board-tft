@@ -793,6 +793,7 @@ const observedAbilityOverrides = {
           radius: 1,
           center: "target",
           includeCenter: true,
+          statusModifiers: { damageAmp: -0.1 },
         }),
       ],
     };
@@ -1112,6 +1113,7 @@ const observedAbilityOverrides = {
           radius: 1,
           center: "target",
           includeCenter: true,
+          statusModifiers: { percent: { magicResist: -0.3 } },
         }),
       ],
     };
@@ -1245,7 +1247,10 @@ const observedAbilityOverrides = {
       effects: [
         { kind: "heal", amount: [506, 681, 2905], targets: "self", delay: 0.03333333333333333 },
         abilityDamage(unit, "PhysicalDamageCalc1", "physical", "nearestEnemies", { count: 4 }),
-        abilityStatus("Weaken", curveValue(unit, "WeakenDuration") ?? 4, "nearestEnemies", { count: 4 }),
+        abilityStatus("Weaken", curveValue(unit, "WeakenDuration") ?? 4, "nearestEnemies", {
+          count: 4,
+          statusModifiers: { damageAmp: -0.1 },
+        }),
       ],
     };
   },
@@ -1355,9 +1360,12 @@ const observedAbilityOverrides = {
     };
   },
   DA_Vayne19(unit) {
+    const durability = 1 - (starValues(unit, "TFTCalculationAttributes.DurabilityCalc1")?.[0] ?? 0.5);
     return {
       status: "partial",
-      castStartEffects: [abilityStatus("Darkest Hour", curveValue(unit, "DurabilityDuration") ?? 2, "self")],
+      castStartEffects: [abilityStatus("Darkest Hour", curveValue(unit, "DurabilityDuration") ?? 2, "self", {
+        statusModifiers: { damageReduction: durability },
+      })],
       effects: [
         abilityDamage(unit, "PhysicalDamageCalc1", "physical", "current", { repeat: 3 }),
         {
@@ -1471,6 +1479,7 @@ const observedAbilityOverrides = {
           center: "target",
           includeCenter: true,
           delay: 4.5,
+          statusModifiers: { percent: { attackSpeed: -0.2 } },
         }),
       ],
     };
@@ -2117,6 +2126,7 @@ for (const trait of lookup.traits) {
     unique: trait.type === "unique",
     countMode: trait.name === "K/DA" ? "stars" : trait.name === "Jazz" ? "activeTraits" : "units",
     ...(override?.startClones ? { startClones: override.startClones } : {}),
+    ...(override?.mechanics ? { mechanics: override.mechanics } : {}),
     status: override?.status ?? (Object.keys(parsedLevels).length ? "partial" : "unsupported"),
   };
 }

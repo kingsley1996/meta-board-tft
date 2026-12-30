@@ -1,6 +1,6 @@
 # Kế hoạch cải thiện toàn diện Combat Engine (Set 19)
 
-Ngày lập: 2026-12-30. Trạng thái: **đang triển khai** — Phase 0 đã xong nền tảng, Phase 1 bắt đầu.
+Ngày lập: 2026-12-30. Trạng thái: **đang triển khai** — Phase 0 xong; Phase 1 đã xong các nền tảng chính (status modifier, item trigger, trait hook, migrate module).
 
 Mục tiêu: đưa `@tftiq/engine` từ mức sample-calibrated/partial lên engine có thể tin cậy cho mọi comp Set 19, đồng thời **mỗi patch mới chỉ cần cập nhật dữ liệu, không sửa code chính**.
 
@@ -69,6 +69,13 @@ Lưu ý: `dataset:sync` đã gồm `sync-live-lookup` + build + patch-fx. Snapsh
 - Migrate module hook sang đọc attributes: Aphelios, Ashe, Ekko, Gnar, Gragas, Gwen (passive), Jhin, Kayle, Kennen, Lulu (Health/zone), Mordekaiser, Olaf AS, Sona passive/shield, Teemo, Twisted Fate, Yone, Yunara, Ziggs.
 - Đã sửa các lỗi nền tảng trước đó: DOT amountMode/stacks, target selector center, summon spawn, Twisted Fate, Taliyah stun, Evelynn bounds, Aurora max range; 126 test cũ pass + thêm test `patch-data.test.ts` (tổng 128 test khi hoàn tất Phase 0).
 - Báo cáo kiểm toán chi tiết và bảng 94 tướng: `docs/COMBAT-AUDIT.md`.
+
+### Phase 1 đã bắt đầu (commit tiếp theo sau Phase 0)
+
+- **Status modifiers**: thêm `AbilityEffect.statusModifiers` + `ActiveStatus.statDeltas`; engine áp stat khi status bật, hoàn nguyên chính xác khi hết hạn/revive. Đã gắn số liệu cho: Lillia/Garen `Weaken` (-10% Damage Amp), Malzahar `Shred` (-30% MR), Yorick `Slow` (-20% AS), Vayne `Darkest Hour` (durability theo `DurabilityCalc1`).
+- **Item trigger framework**: thêm `ItemDefinition.triggers` (`lowHealth`, `burnOnDamage`, `periodicHeal`, `periodicBurn`, `thorns`, `precision`, `tankDamageAmp`, `critAmpStack`). Đã cấu hình qua overlay cho: Bloodthirster, Protector's Vow, Sterak's Gage, Edge of Night, Giant Slayer, Jeweled Gauntlet, Infinity Edge, Morellonomicon, Red Buff, Sunfire Cape, Bramble Vest, Dragon's Claw, Striker's Flail. Sửa dedupe shred/sunder (không spam status) và trigger item/Tango trên cả spell (không chỉ attack).
+- **Trait hook framework**: thêm `TraitDefinition.mechanics` + `src/traits/registry.ts` + hook files: `juggernaut`, `classical`, `swiftstriker`, `disco`; overlay cấu hình tiers. Đã triển khai Juggernaut durability theo missing HP, Classical Damage Amp theo captivated, Swiftstriker stack AS mỗi 2s, Disco Fever sau 6 cast, Tango partner cố định + burn/wound từ attack/ability.
+- **Test**: thêm `test/phase1-systems.test.ts` (status restore, item passives, trait hooks); tổng 133 test engine pass.
 
 ## 4. Lộ trình chi tiết
 

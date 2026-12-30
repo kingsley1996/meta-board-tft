@@ -65,6 +65,8 @@ export interface AbilityEffect {
   statusName?: string;
   statusValue?: number;
   statusActionLockDuration?: number;
+  // Stat changes granted while this status is active; removed/reverted when it expires.
+  statusModifiers?: StatModifier;
   armorPenetration?: number;
   falloffPerHex?: number;
   canCrit?: boolean;
@@ -166,6 +168,12 @@ export interface TraitLevel {
   effects?: AbilityEffect[];
 }
 
+export interface TraitMechanics {
+  kind: string;
+  tiers?: number[] | number[][];
+  [key: string]: unknown;
+}
+
 export interface TraitDefinition {
   id: string;
   name: string;
@@ -177,9 +185,32 @@ export interface TraitDefinition {
   startClones?: { count: number; hpPercent: number; damageAmp?: number };
   countMode?: "units" | "stars" | "activeTraits";
   status?: "implemented" | "partial" | "unsupported";
+  mechanics?: TraitMechanics;
 }
 
 export type ItemCategory = "component" | "core" | "radiant" | "artifact" | "emblem";
+
+export interface ItemTrigger {
+  type: "burnOnDamage" | "lowHealth" | "periodicHeal" | "periodicBurn" | "thorns" | "precision" | "tankDamageAmp" | "critAmpStack";
+  interval?: number;
+  cooldown?: number;
+  hpRatio?: number;
+  oncePerCombat?: boolean;
+  duration?: number;
+  radius?: number;
+  percentMaxHealth?: number;
+  woundPercent?: number;
+  shieldPercentMaxHealth?: number;
+  shieldDuration?: number;
+  mana?: number;
+  healMissingPercent?: number;
+  cleanse?: boolean;
+  untargetableDuration?: number;
+  omnivamp?: number;
+  damage?: number;
+  amount?: number;
+  maxStacks?: number;
+}
 
 export interface ItemDefinition {
   id: string;
@@ -203,6 +234,7 @@ export interface ItemDefinition {
   sunderPercent?: number;
   sunderDuration?: number;
   onDeath?: AbilityEffect[];
+  triggers?: ItemTrigger[];
   status?: "implemented" | "partial" | "not-simulated";
 }
 
@@ -277,6 +309,9 @@ export interface ActiveStatus {
   expiresAt: number;
   stacks: number;
   params: Record<string, number | string | boolean>;
+  // Internal runtime bookkeeping for statusModifiers; never serialized.
+  statModifiers?: StatModifier;
+  statDeltas?: Partial<CombatStats>;
 }
 
 export interface ActiveShield {
@@ -332,6 +367,7 @@ export interface UnitRuntime {
   deadAt: number | null;
   final: UnitFrameTuple | null;
   chaseCount: number;
+  partnerId?: string;
 }
 
 export type UnitFrameTuple = [

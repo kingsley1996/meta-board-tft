@@ -21,6 +21,7 @@ import { forcedTarget, isAlive, isTargetable, selectTarget, unitsInRadius, effec
 import { BEAT_MASTER_HEAL_INTERVAL, BEAT_MASTER_HEAL_TICKS, beatMasterHealPerTick } from "./traits/beat-master.ts";
 import { discoHeals } from "./traits/disco.ts";
 import { resolveTrickshotProc } from "./traits/trickshot.ts";
+import { onTraitCast, traitDamageReduction, traitIncomingDamagePenalty, traitOutgoingDamageAmp, updateTraitMechanics } from "./traits/registry.ts";
 import { resolveEncoreProc } from "./traits/encore.ts";
 import { omnivampHeal as omnivampHealAmount } from "./traits/slayer.ts";
 import type {
@@ -31,16 +32,19 @@ import type {
   BattleInput,
   BattleRecord,
   ChampionDefinition,
+  CombatStats,
   CcFlag,
   EngineDataset,
   FrameSnapshot,
   HexPosition,
+  ItemTrigger,
   RecordedProjectile,
   RecordedUnit,
   UnitFrameTuple,
   UnitRuntime,
   VisualEffect,
   StatScaling,
+  StatModifier,
   StarScalar,
 } from "./types.ts";
 
@@ -238,6 +242,7 @@ export class CombatEngine {
   private readonly activeLethalPassives = new Map<string, ActiveLethalPassive>();
   private readonly activeBeatMasterHeals = new Map<string, ActiveBeatMasterHeal>();
   private readonly triggeredBeatMasterHeals = new Set<string>();
+  private readonly traitState = new Map<string, number>();
   private nextDiscoHealAt: number | null = null;
   private readonly projectiles = new Map<string, RecordedProjectile>();
   private readonly events: BattleEvent[] = [];
@@ -390,8 +395,10 @@ export class CombatEngine {
     this.updateDamageOverTime();
     this.updateHealOverTime();
     this.updateDiscoHealing();
+    this.updateTraitMechanics();
     this.updateBeatMasterHealing();
     this.updateBurn();
+    this.updateItemPeriodics();
     this.updateProjectiles();
     this.updateChampionPassiveTicks();
     this.updateLethalPassives();
@@ -634,6 +641,10 @@ export class CombatEngine {
     }
   }
 
+  private updateTraitMechanics(): void {
+    updateTraitMechanics(this.dataset, this.units, this.time, this.traitState);
+  }
+
   private updateDynamicItems(): void {
     updateDynamicItems(this.units, this.dataset, this.time);
   }
@@ -762,6 +773,32 @@ export class CombatEngine {
     }
   }
 
+  private revertStatusDeltas(unit: UnitRuntime, deltas: Partial<CombatStats> | undefined): void {
+    if (!deltas) return;
+    for (const [key, delta] of Object.entries(deltas)) {
+      if (typeof delta !== "number" || delta === 0) continue;
+      const stat = key as keyof CombatStats;
+      unit.stats[stat] = (unit.stats[stat] ?? 0) - delta;
+    }
+  }
+
+  private statusDeltasFor(unit: UnitRuntime, modifier: StatModifier): Partial<CombatStats> {
+    const deltas: Partial<CombatStats> = {};
+    const add = (key: keyof CombatStats, delta: number) => {
+      deltas[key] = (deltas[key] ?? 0) + delta;
+    };
+    for (const [key, value] of Object.entries(modifier)) {
+      if (key === "percent") continue;
+      if (typeof value === "number" && value !== 0) add(key as keyof CombatStats, value);
+    }
+    for (const [key, percentage] of Object.entries(modifier.percent ?? {})) {
+      if (typeof percentage !== "number" || percentage === 0) continue;
+      const stat = key as keyof CombatStats;
+      add(stat, (unit.stats[stat] ?? 0) * percentage);
+    }
+    return deltas;
+  }
+
   private applyStatus(
     unit: UnitRuntime,
     effectType: string,
@@ -777,6 +814,10 @@ export class CombatEngine {
     if (actionLockDuration !== undefined && (!Number.isFinite(actionLockDuration) || actionLockDuration < 0)) {
       throw new Error(`Invalid action lock duration for ${effectType}`);
     }
+    const statModifiers = statusOptions?.statModifiers;
+    const existing = unit.statuses.find((candidate) => candidate.effectType === effectType);
+    const previousModifiers = existing?.statModifiers;
+    if (existing?.statDeltas) this.revertStatusDeltas(unit, existing.statDeltas);
     const status = applyStatus(unit, {
       sourceId,
       effectType,
@@ -788,6 +829,20 @@ export class CombatEngine {
         ...(actionLockDuration !== undefined ? { actionLockDuration } : {}),
       },
     }, policy, this.time);
+    const effectiveModifiers = statModifiers ?? (status === existing ? previousModifiers : undefined);
+    if (effectiveModifiers) {
+      const deltas = this.statusDeltasFor(unit, effectiveModifiers);
+      for (const [key, delta] of Object.entries(deltas)) {
+        if (typeof delta !== "number" || delta === 0) continue;
+        const stat = key as keyof CombatStats;
+        unit.stats[stat] = (unit.stats[stat] ?? 0) + delta;
+      }
+      status.statModifiers = effectiveModifiers;
+      status.statDeltas = deltas;
+    } else if (status.statDeltas) {
+      delete status.statDeltas;
+      delete status.statModifiers;
+    }
     syncCcFromStatuses(unit, this.time);
     syncStatusFields(unit, this.time);
     this.events.push({
@@ -803,6 +858,7 @@ export class CombatEngine {
   private updateCc(unit: UnitRuntime): void {
     const expired = removedStatuses(unit, this.time);
     for (const status of expired) {
+      if (status.statDeltas) this.revertStatusDeltas(unit, status.statDeltas);
       if (status.effectType === "shred") unit.stats.magicResist += Number(status.params.amount ?? 0);
       if (status.effectType === "sunder") unit.stats.armor += Number(status.params.amount ?? 0);
       this.events.push({ k: "statusRemoved", t: this.time, ...(status.sourceId ? { src: status.sourceId } : {}), tgt: unit.id, name: status.effectType });
@@ -1163,6 +1219,7 @@ export class CombatEngine {
     );
     unit.state = this.isAbilityDashing(unit) ? "DASH" : "IDLE";
     this.events.push({ k: "cast", t: this.time, src: unit.id, ...(unit.targetId ? { tgt: unit.targetId } : {}), ability: champion.ability.name });
+    onTraitCast(this.dataset, this.units, unit, this.time, this.traitState);
     this.scheduleMovementPhases(unit, "castComplete", unit.targetId);
     this.log("cast", `${unit.name} dùng ${champion.ability.name}`);
     const castEffects = this.castEffectsByUnit.get(unit.id) ?? champion.ability.effects;
@@ -1226,9 +1283,12 @@ export class CombatEngine {
           effect.statusValue ?? 1,
           "refresh",
           undefined,
-          effect.statusActionLockDuration === undefined
+          effect.statusActionLockDuration === undefined && effect.statusModifiers === undefined
             ? undefined
-            : { actionLockDuration: effect.statusActionLockDuration },
+            : {
+                ...(effect.statusActionLockDuration !== undefined ? { actionLockDuration: effect.statusActionLockDuration } : {}),
+                ...(effect.statusModifiers !== undefined ? { statModifiers: effect.statusModifiers } : {}),
+              },
           effect.displayName,
         );
       }
@@ -1392,7 +1452,7 @@ export class CombatEngine {
           const falloff = Math.max(0, 1 - (effect.falloffPerHex ?? 0) * distance(center.position, target.position));
           const base = this.effectAmount(source, effect) * falloff / targetDivisor;
           const type = effect.damageType ?? "magic";
-          const crit = type === "physical" && effect.canCrit !== false ? this.rollCrit(source) : false;
+          const crit = (type === "physical" || this.hasItemTrigger(source, "precision")) && effect.canCrit !== false ? this.rollCrit(source) : false;
           const targetHpBefore = target.hp;
           const eventCount = this.events.length;
           this.damage(
@@ -1439,12 +1499,13 @@ export class CombatEngine {
     }
     const baseAmount = amount;
     amount = championBehaviorFor(source.championId)?.modifyMissileDamage?.(source, target, effect, baseAmount) ?? baseAmount;
+    const crit = this.hasItemTrigger(source, "precision") && effect.canCrit !== false ? this.rollCrit(source) : false;
     this.damage(
       source,
       target,
       amount,
       effect.damageType ?? "magic",
-      false,
+      crit,
       "spell",
       0,
       new Set(),
@@ -2129,6 +2190,97 @@ export class CombatEngine {
     source.state = "DASH";
   }
 
+  private itemTriggers(unit: UnitRuntime, type: ItemTrigger["type"]): { itemId: string; trigger: ItemTrigger; index: number }[] {
+    const found: { itemId: string; trigger: ItemTrigger; index: number }[] = [];
+    for (const itemId of unit.items) {
+      const triggers = this.dataset.items[itemId]?.triggers;
+      if (!triggers) continue;
+      triggers.forEach((trigger, index) => {
+        if (trigger.type === type) found.push({ itemId, trigger, index });
+      });
+    }
+    return found;
+  }
+
+  private hasItemTrigger(unit: UnitRuntime, type: ItemTrigger["type"]): boolean {
+    return this.itemTriggers(unit, type).length > 0;
+  }
+
+  private applyBurnWound(source: UnitRuntime, target: UnitRuntime, duration: number, percentMaxHealth = 0.01, woundPercent = 0.33): void {
+    if (!isAlive(target)) return;
+    const existingBurn = target.statuses.find((status) => status.effectType === "burn");
+    if (existingBurn) existingBurn.expiresAt = Math.max(existingBurn.expiresAt, this.time + duration);
+    else this.applyStatus(target, "burn", source.id, duration, percentMaxHealth, "refresh");
+    const existingWound = target.statuses.find((status) => status.effectType === "wound");
+    if (existingWound) existingWound.expiresAt = Math.max(existingWound.expiresAt, this.time + duration);
+    else this.applyStatus(target, "wound", source.id, duration, woundPercent, "refresh");
+    syncStatusFields(target, this.time);
+  }
+
+  private triggerLowHealthItems(unit: UnitRuntime, previousHp: number): void {
+    const ratio = unit.stats.hp > 0 ? unit.hp / unit.stats.hp : 0;
+    for (const { itemId, trigger, index } of this.itemTriggers(unit, "lowHealth")) {
+      const threshold = trigger.hpRatio ?? 0.4;
+      if (previousHp > unit.stats.hp * threshold + 1e-9 && ratio <= threshold) {
+        const key = `item:${itemId}:${index}:used`;
+        if (trigger.oncePerCombat && unit.championState[key]) continue;
+        if (trigger.oncePerCombat) unit.championState[key] = 1;
+        if (trigger.cleanse) {
+          const negative = new Set(["stun", "root", "silence", "disarm", "burn", "wound", "shred", "sunder", "Slow", "Weaken", "Shred", "Shred", "Vulnerable"]);
+          for (const status of unit.statuses) if (negative.has(status.effectType)) {
+            if (status.statDeltas) this.revertStatusDeltas(unit, status.statDeltas);
+          }
+          unit.statuses = unit.statuses.filter((status) => !negative.has(status.effectType));
+          syncCcFromStatuses(unit, this.time);
+          syncStatusFields(unit, this.time);
+        }
+        if (trigger.untargetableDuration) this.applyStatus(unit, "untargetable", unit.id, trigger.untargetableDuration, 1, "refresh");
+        if (trigger.healMissingPercent) this.heal(unit, unit, Math.max(0, unit.stats.hp - unit.hp) * trigger.healMissingPercent, "item");
+        if (trigger.mana) addMana(unit, trigger.mana, this.rules.mana);
+        if (trigger.omnivamp) unit.stats.omnivamp = (unit.stats.omnivamp ?? 0) + trigger.omnivamp;
+        if (trigger.shieldPercentMaxHealth) {
+          this.shield(unit, unit, unit.stats.hp * trigger.shieldPercentMaxHealth, trigger.shieldDuration ?? Number.POSITIVE_INFINITY);
+        }
+      }
+    }
+  }
+
+  private updateItemPeriodics(): void {
+    for (const unit of this.units) {
+      if (!isAlive(unit)) continue;
+      for (const { itemId, trigger, index } of this.itemTriggers(unit, "critAmpStack")) {
+        const stackKey = `item:${itemId}:${index}:stacks`;
+        const expiresKey = `item:${itemId}:${index}:expires`;
+        const expires = unit.championState[expiresKey];
+        if (expires !== undefined && expires <= this.time + 1e-9) {
+          const stacks = unit.championState[stackKey] ?? 0;
+          unit.stats.damageAmp = (unit.stats.damageAmp ?? 0) - stacks * (trigger.amount ?? 0.05);
+          unit.championState[stackKey] = 0;
+          unit.championState[expiresKey] = Number.POSITIVE_INFINITY;
+        }
+      }
+      for (const { itemId, trigger, index } of [...this.itemTriggers(unit, "periodicHeal"), ...this.itemTriggers(unit, "periodicBurn")]) {
+        if (!trigger.interval || trigger.interval <= 0) continue;
+        const key = `item:${itemId}:${index}:next`;
+        let next = unit.championState[key];
+        if (next === undefined) { next = trigger.interval; unit.championState[key] = next; }
+        while (next <= this.time + 1e-9) {
+          if (trigger.type === "periodicHeal") {
+            this.heal(unit, unit, unit.stats.hp * (trigger.percentMaxHealth ?? 0.03), "item");
+          } else {
+            const radius = trigger.radius ?? 2;
+            const target = this.units
+              .filter((candidate) => candidate.team !== unit.team && isTargetable(candidate) && distance(unit.position, candidate.position) <= radius)
+              .sort((a, b) => distance(unit.position, a.position) - distance(unit.position, b.position) || a.id.localeCompare(b.id))[0];
+            if (target) this.applyBurnWound(unit, target, trigger.duration ?? 10, trigger.percentMaxHealth ?? 0.01, trigger.woundPercent ?? 0.33);
+          }
+          next += trigger.interval;
+        }
+        unit.championState[key] = next;
+      }
+    }
+  }
+
   private damage(
     source: UnitRuntime,
     target: UnitRuntime,
@@ -2153,9 +2305,18 @@ export class CombatEngine {
     if (hitEffect?.healAmount) {
       this.heal(source, source, roundDamage(hitEffect.healAmount, this.rules.damage.roundTo), "on-hit");
     }
+    const tankAmp = /Tank/i.test(target.role)
+      ? this.itemTriggers(source, "tankDamageAmp").reduce((total, entry) => total + (entry.trigger.amount ?? 0), 0)
+      : 0;
+    const traitAmp = traitOutgoingDamageAmp(this.dataset, this.units, source, this.time, this.traitState)
+      + traitIncomingDamagePenalty(this.dataset, this.units, source);
     const resolved = resolveDamage(rawAmount, damageType, source.stats, target.stats, critApplied, {
-      damageAmp: source.stats.damageAmp ?? 0,
-      damageReductionSources: [target.stats.damageReduction ?? 0, ...target.damageReductionSources],
+      damageAmp: (source.stats.damageAmp ?? 0) + tankAmp + traitAmp,
+      damageReductionSources: [
+        target.stats.damageReduction ?? 0,
+        traitDamageReduction(this.dataset, this.units, target),
+        ...target.damageReductionSources,
+      ],
       flatDamageReduction: championBehaviorFor(target.championId)?.flatDamageReduction?.(target) ?? 0,
       vulnerable: target.stats.vulnerable ?? 0,
       armorPenetration,
@@ -2297,10 +2458,41 @@ export class CombatEngine {
       const targetBehavior = championBehaviorFor(target.championId);
       targetBehavior?.onDamageTaken?.(target, source, healthDamage, tag === "spell" || abilityDamage);
     }
-    if (bounce === 0 && tag === "attack") {
+    if (bounce === 0 && (tag === "attack" || tag === "spell")) {
       this.applyVoidShred(source, target);
       this.applySunder(source, target);
       this.applyChampionTeamDamage(source, target);
+      if (isAlive(target)) {
+        for (const { trigger } of this.itemTriggers(source, "burnOnDamage")) {
+          this.applyBurnWound(source, target, trigger.duration ?? 5, trigger.percentMaxHealth ?? 0.01, trigger.woundPercent ?? 0.33);
+        }
+      }
+    }
+    if (crit && bounce === 0 && isAlive(source)) {
+      for (const { itemId, trigger, index } of this.itemTriggers(source, "critAmpStack")) {
+        const stackKey = `item:${itemId}:${index}:stacks`;
+        const expiresKey = `item:${itemId}:${index}:expires`;
+        const amount = trigger.amount ?? 0.05;
+        const maxStacks = trigger.maxStacks ?? 4;
+        const currentStacks = source.championState[stackKey] ?? 0;
+        if (currentStacks < maxStacks) {
+          source.championState[stackKey] = currentStacks + 1;
+          source.stats.damageAmp = (source.stats.damageAmp ?? 0) + amount;
+        }
+        source.championState[expiresKey] = this.time + (trigger.duration ?? 5);
+      }
+    }
+    if (tag === "attack" && bounce === 0 && !killed) {
+      for (const { itemId, trigger, index } of this.itemTriggers(target, "thorns")) {
+        const key = `item:${itemId}:${index}:cooldown`;
+        if ((target.championState[key] ?? -Infinity) > this.time + 1e-9) continue;
+        target.championState[key] = this.time + (trigger.cooldown ?? 2);
+        const victims = this.units.filter((candidate) =>
+          candidate.team !== target.team && isTargetable(candidate) && distance(target.position, candidate.position) <= (trigger.radius ?? 1));
+        for (const victim of victims) {
+          this.damage(target, victim, trigger.damage ?? 100, "magic", false, "passive", 1, new Set([target.id]));
+        }
+      }
     }
 const omnivamp = omnivampHealAmount(source, healthDamage);
     if (omnivamp > 0 && isAlive(source)) {
@@ -2310,6 +2502,7 @@ const omnivamp = omnivampHealAmount(source, healthDamage);
       this.applyStatus(target, lethalPassive.recoveryStatusName, target.id, lethalPassive.recoveryDuration, 1, "refresh");
       this.applyStatus(target, lethalPassive.statusName, target.id, null, 1, "refresh");
     }
+    if (!killed && healthDamage > 0) this.triggerLowHealthItems(target, previousHp);
     if (!killed && healthDamage > 0) this.scheduleMovementPhases(target, "damageTaken", source.id);
     if (!killed && healthDamage > 0) this.startBeatMasterHealing(target, previousHp);
     if (killed) this.kill(target, source);
@@ -2352,7 +2545,9 @@ const omnivamp = omnivampHealAmount(source, healthDamage);
     const currentShred = target.mrdShredAmount;
     const desired = Math.round(((target.stats.magicResist + currentShred) * item.shredPercent) / 5) * 5;
     target.stats.magicResist = Math.max(0, target.stats.magicResist + currentShred - desired);
-    this.applyStatus(target, "shred", source.id, item.shredDuration ?? 5, item.shredPercent, "strongest-or-longest", desired);
+    const existing = target.statuses.find((status) => status.effectType === "shred");
+    if (existing) existing.expiresAt = Math.max(existing.expiresAt, this.time + (item.shredDuration ?? 5));
+    else this.applyStatus(target, "shred", source.id, item.shredDuration ?? 5, item.shredPercent, "strongest-or-longest", desired);
     target.mrdShredAmount = desired;
     target.mrdShredUntil = this.time + (item.shredDuration ?? 5);
   }
@@ -2363,7 +2558,9 @@ const omnivamp = omnivampHealAmount(source, healthDamage);
     const current = target.championState.sunderAmount ?? 0;
     const desired = Math.round(((target.stats.armor + current) * item.sunderPercent) / 5) * 5;
     target.stats.armor = Math.max(0, target.stats.armor + current - desired);
-    this.applyStatus(target, "sunder", source.id, item.sunderDuration ?? 3, item.sunderPercent, "strongest-or-longest", desired);
+    const existing = target.statuses.find((status) => status.effectType === "sunder");
+    if (existing) existing.expiresAt = Math.max(existing.expiresAt, this.time + (item.sunderDuration ?? 3));
+    else this.applyStatus(target, "sunder", source.id, item.sunderDuration ?? 3, item.sunderPercent, "strongest-or-longest", desired);
     target.championState.sunderAmount = desired;
   }
 
@@ -2418,6 +2615,7 @@ const omnivamp = omnivampHealAmount(source, healthDamage);
     target.mana = target.stats.initialMana;
     target.shield = 0;
     target.shields = [];
+    for (const status of target.statuses) if (status.statDeltas) this.revertStatusDeltas(target, status.statDeltas);
     target.statuses = [];
     target.deadAt = null;
     target.final = null;

@@ -317,6 +317,7 @@ export function initializeUnits(
           .filter((unit) => unit.id !== twistedFate.id)
           .sort((a, b) => distance(twistedFate.position, a.position) - distance(twistedFate.position, b.position) || a.id.localeCompare(b.id))[0];
         if (partner) {
+          twistedFate.partnerId = partner.id;
           const percent = percentages.get(partner.id) ?? {};
           percent.attackSpeed = (percent.attackSpeed ?? 0) + 0.15;
         }
