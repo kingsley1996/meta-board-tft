@@ -2,7 +2,7 @@
 import { SET_DATA, SET_TRAITS, SET_ITEMS, SET_AUGMENTS, CHAMPION_DEFS, TRAIT_DEFS, ITEM_DEFS, MANAGER, ILLBEATS_PER_DB, RULES, HEX_ROW_H, Hex, hasAbility, _traitsData, traitsOf, countTraits, traitStatus, hasTrait, _itemsData, validateItems, tileNumber, tileFromNumber, TEAM_NAMES, SETUP_FLAGS, SETUP_REFS, variantsOf, AUTO_VARIANT, variantOf, champData, GOTO_GIVEUP, COLLAB_MAX, collabList, collabTraitsOf, tileLabel, parseTileLabel, remapSetupRefs, PLANT_RULES, setupToText, textToSetup, traitVarAt, PRODUCER_BANDS, MIX_KEYS, SETUP_PROPS, parseProp, propText, propsFor, setupExtraTraits, _augData, AUGMENT_MAX, augName, parseAugParam, augmentList, augmentsOpt, parseAugmentLine, augText, REC_FLAGS, REC_STATES, REC_F } from './legacy-shared';
 import { SET_ICONS } from './legacy-icons';
 import { compTile } from './comp-position';
-import { SUMMON_ICONS } from './summon-icons';
+import { BOARD_SUMMONS, SUMMON_ICONS } from './summon-icons';
 
 export function initBuilder({ viewerUrl, comps = [] }: { viewerUrl: string; comps?: any[] }) {
   const listeners = [];
@@ -114,13 +114,9 @@ function flash(msg, kind = '') {
 
 // ---------- vật đặt trên bàn (giống sim.html) ----------
 const champsOf = tm => setup.filter(p => p.team === tm && !p.plant);
-// Beach Pop rules create two generic Instrument plants; show the two instrument
-// summons (Maracas, Ukelele) instead of repeating one image.
-function plantIcon(p) {
-  if (p.plant !== 'Instrument') return iconOf(p.plant);
-  const same = setup.filter(q => q.plant === 'Instrument' && q.team === p.team);
-  return same.indexOf(p) === 1 ? SUMMON_ICONS.Ukelele : SUMMON_ICONS.Maracas;
-}
+// Beach Pop instruments are stored under their own names (Maracas/Ukelele) so
+// the board matches the comp list art and placement.
+function plantIcon(p) { return iconOf(p.plant === 'Instrument' ? 'Maracas' : p.plant); }
 const at = (c, r) => setup.find(p => p.col === c && p.row === r);
 function teamTraits(tm) {
   return traitStatus(champsOf(tm).map(p => ({ name: p.name, star: p.star || 1, data: champData(p.name, variantOf(p, setup)), extraTraits: setupExtraTraits(p, collab),
@@ -133,15 +129,16 @@ function freeTile(tm, front = false) {
   for (const r of rows) for (const c of [3, 2, 4, 1, 5, 0, 6]) if (!at(c, r)) return { col: c, row: r };
   return null;
 }
+const INSTRUMENTS = ['Maracas', 'Ukelele'];
 function syncPlants() {
   for (const tm of [0, 1]) {
     const want = [], tt = teamTraits(tm);
     for (const R of PLANT_RULES) { const tr = tt.find(x => x.name === R.trait), tier = tr ? tr.tier : -1;
-      for (let i = 0; i < R.count(tier); i++) want.push({ n: R.name, star: R.star ? R.star(tier) : 1, front: !!R.front }); }
+      for (let i = 0; i < R.count(tier); i++) want.push({ n: R.name === 'Instrument' ? (INSTRUMENTS[i] || INSTRUMENTS[0]) : R.name, star: R.star ? R.star(tier) : 1, front: !!R.front }); }
     const have = setup.filter(p => p.team === tm && p.plant), keep = [];
     for (const w of want) { let p = have.find(q => q.plant === w.n && !keep.includes(q));
       if (!p) { const tile = freeTile(tm, w.front); if (!tile) continue; p = { plant: w.n, name: w.n, team: tm, ...tile }; setup.push(p); }
-      p.star = w.star; keep.push(p); }
+      p.name = w.n; p.star = w.star; keep.push(p); }
     for (const p of have) if (!keep.includes(p)) { setup.splice(setup.indexOf(p), 1); if (sel === p) sel = null; }
   }
 }
@@ -370,7 +367,7 @@ function renderDetail() {
   }
   if (p.plant) {
     const pIcon = plantIcon(p);
-    $('detail').innerHTML = `<div class="nmL">${pIcon ? `<img src="${pIcon}" alt="" style="width:28px;height:28px;vertical-align:middle;border-radius:4px;margin-right:6px;object-fit:cover">` : (PLANT_ICON[p.plant] || '')} ${esc(p.plant)} · ${p.star}★</div><div class="desc">Vật đặt trên bàn (do tộc/hệ tạo): không phải tướng, không tính tộc/hệ, không gắn trang bị. Đội ${TEAM_VN[p.team]}, tự thêm/bớt theo mốc tộc/hệ. Kéo để đổi chỗ trong sân nhà.${p.plant === 'Instrument' ? '\nNhạc cụ Beach Pop: tăng sức mạnh cho đồng minh đứng kề (≤1 ô).' : p.plant === 'Infernal Idol' ? '\nThần Tượng Hỏa Ngục (Rock): vào trận được triệu hồi tại ô này và đánh như một tướng.' : ''}</div>`;
+    $('detail').innerHTML = `<div class="nmL">${pIcon ? `<img src="${pIcon}" alt="" style="width:28px;height:28px;vertical-align:middle;border-radius:4px;margin-right:6px;object-fit:cover">` : (PLANT_ICON[p.plant] || '')} ${esc(p.plant)} · ${p.star}★</div><div class="desc">Vật đặt trên bàn (do tộc/hệ tạo): không phải tướng, không tính tộc/hệ, không gắn trang bị. Đội ${TEAM_VN[p.team]}, tự thêm/bớt theo mốc tộc/hệ. Kéo để đổi chỗ trong sân nhà.${/^(Instrument|Maracas|Ukelele)$/.test(p.plant || '') ? '\nNhạc cụ Beach Pop: tăng sức mạnh cho đồng minh đứng kề (≤1 ô).' : p.plant === 'Infernal Idol' ? '\nThần Tượng Hỏa Ngục (Rock): vào trận được triệu hồi tại ô này và đánh như một tướng.' : p.plant === 'Rakan Clone' ? '\nRakan Clone (Boy Band): bản sao của Rakan, đánh và nhận trang bị như Rakan.' : ''}</div>`;
     return;
   }
   const d = CH[p.name], def = CHAMPION_DEFS[p.name], items = p.items || [], v = validateItems(p.name, items);
@@ -682,7 +679,9 @@ function loadComp(team, id) {
   const c = COMPS.find(x => x.id === id); if (!c) return;
   mutate(() => {
     const units = c.units.map(u => {
-      const tile = compTile(team, u), items = (u.items || []).filter(n => IT[n]);
+      const tile = compTile(team, u);
+      if (BOARD_SUMMONS.has(u.name)) return { plant: u.name, name: u.name, team, col: tile.col, row: tile.row, star: 1 };
+      const items = (u.items || []).filter(n => IT[n]);
       return { name: u.name, team, col: tile.col, row: tile.row, star: u.star || 2,
         ...(items.length ? { items: items.slice() } : {}) };
     });

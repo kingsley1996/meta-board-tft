@@ -17,11 +17,16 @@ test('simulateComps maps the live comp list into fieldable setups', () => {
   assert.equal(jax.units.find((unit) => unit.name === 'K\'Sante')?.star, 2);
 
   const allUnits = comps.flatMap((comp) => comp.units.map((unit) => unit.name));
-  assert.ok(!allUnits.includes('Infernal Idol'));
-  assert.ok(!allUnits.includes('Maracas'));
-  assert.ok(!allUnits.includes('Ukelele'));
+  assert.ok(allUnits.includes('Infernal Idol'));
+  assert.ok(allUnits.includes('Maracas'));
+  assert.ok(allUnits.includes('Ukelele'));
   assert.ok(!allUnits.includes('Akali (True Damage)'));
   assert.ok(allUnits.includes('Akali'));
+
+  const locke = comps.find((comp) => comp.id === 'locke-aurora');
+  assert.deepEqual(locke?.units.find((unit) => unit.name === 'Infernal Idol'), { name: 'Infernal Idol', row: 3, col: 2, star: 2, items: [] });
+  const beach = comps.find((comp) => comp.id === 'beach-pop-illbeats-encore-graves');
+  assert.deepEqual(beach?.units.filter((unit) => /Maracas|Ukelele/.test(unit.name)).map((unit) => [unit.name, unit.row, unit.col]), [['Maracas', 2, 1], ['Ukelele', 1, 3]]);
 
   for (const comp of comps) {
     for (const unit of comp.units) {
