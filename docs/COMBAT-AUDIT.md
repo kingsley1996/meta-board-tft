@@ -3,7 +3,7 @@ Ngày kiểm tra: 2026-12-30 (cập nhật sau Phase 0 của `docs/ENGINE-IMPROV
 ## 1. Kết luận nhanh
 - Engine chạy đúng kỹ thuật: deterministic, 128 test pass (sau khi thêm test hồi quy + patch-data), API/viewer ổn định.
 - **Dữ liệu đã cập nhật live 19.2b** qua lookup MetaTFT 19.2 + overlay `data/patches/set19.json` (50 tướng, Arcanist 6, Annie/Jax mid-patch). Tuy nhiên một số override legacy trong build script/module vẫn sample-derived hoặc hard-code (Gwen, Nunu, Rell, Graves, Kai'Sa, Senna, Sona mana...), nên chưa thể coi toàn bộ là đúng live.
-- Độ phủ ability: **94/94 đều `partial`**; trait sau Phase 2.10: 21 implemented (Arcanist, Choreographer, Country, Emo, Encore, Frontman, Hitmaker, Juggernaut, Renegade, Slayer, Swiftstriker, Tango, Trickshot), 18 partial, 19 unsupported; item: 9 implemented, 124 partial, 26 not-simulated; augment: 25 partial, 347 empty.
+- Độ phủ ability: **94/94 đều `partial`**; trait sau Phase 2.11: 23 implemented (Arcanist, Choreographer, Country, Emo, Encore, Frontman, Hitmaker, Juggernaut, Renegade, Slayer, Swiftstriker, Tango, Trickshot), 18 partial, 19 unsupported; item: 9 implemented, 124 partial, 26 not-simulated; augment: 25 partial, 347 empty.
 - So với 10 sample reference cũ (capture PBE trước launch): winner khớp 8/10, sai số thời lượng trung bình 3.10s, cast local 412 vs reference 345, spell damage event khớp 1687/2290, frame-health MAE 10s đầu ~134.6. Đây là bằng chứng engine chưa đạt parity đầy đủ ngay cả trên dữ liệu cũ.
 
 ## 2. Patch mới nhất và sai lệch dữ liệu

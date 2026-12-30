@@ -330,6 +330,9 @@ test("Pyke execute threshold scales by star and Vi adds an EDM slam", () => {
   vi.traits = [];
   assert.deepEqual(viBehavior.abilityEffectsForCast!(vi), []);
   vi.traits = ["EDM"];
+  (vi as unknown as { engineRef: { units: unknown[] } }).engineRef = {
+    units: [vi, { team: 0, traits: ["EDM"] }],
+  };
   const slams = viBehavior.abilityEffectsForCast!(vi);
   assert.equal(slams.length, 1);
   assert.equal(slams[0]?.healPercentDamage, 0.15);
@@ -524,6 +527,9 @@ test("Jax fires EDM beams at the two nearest enemies", () => {
   jax.traits = [];
   assert.deepEqual(jaxBehavior.abilityEffectsForCast!(jax), []);
   jax.traits = ["EDM"];
+  (jax as unknown as { engineRef: { units: unknown[] } }).engineRef = {
+    units: [jax, { team: 0, traits: ["EDM"] }],
+  };
   const beams = jaxBehavior.abilityEffectsForCast!(jax);
   assert.equal(beams.length, 1);
   assert.equal(beams[0]?.count, 2);

@@ -858,3 +858,32 @@ test("Synthwave, Melodic Heart and Windblessed trait hooks apply their combat ef
   assert.equal(tornado[0]?.effectType, "stun");
   assert.ok(tornado.every((effect) => effect.duration === 1.75));
 });
+
+
+test("One Monster Band makes Baron unstoppable and steals stats on first cast", async () => {
+  const { oneMonsterBandHook } = await import("../src/traits/one-monster-band.ts");
+  const baron = {
+    id: "baron", team: 0, star: 2, traits: ["One Monster Band"], deadAt: null, hp: 100,
+    stats: { damage: 100, abilityPower: 100, attackSpeed: 1, critChance: 0.25 },
+  };
+  const enemy = {
+    id: "e", team: 1, star: 1, traits: [], deadAt: null, hp: 100,
+    stats: { damage: 100, abilityPower: 100, attackSpeed: 1, critChance: 0.25 },
+  };
+  const startEffects = oneMonsterBandHook.combatStartEffects!({ kind: "oneMonsterBand" }, 0, { team: 0, units: [baron, enemy] } as never);
+  assert.equal(startEffects[0]?.effectType, "unstoppable");
+  assert.equal(startEffects[0]?.target, baron);
+
+  const state = new Map<string, number>();
+  oneMonsterBandHook.onCast!(baron as never, { kind: "oneMonsterBand", stealByStar: [0.05, 0.3, 0.3] }, 0, {
+    team: 0, units: [baron, enemy], state,
+  } as never);
+  assert.equal(enemy.stats.damage, 70);
+  assert.equal(Math.round(baron.stats.damage), 130);
+  assert.equal(Math.round(enemy.stats.attackSpeed * 100), 70);
+  assert.equal(Math.round(baron.stats.critChance * 100), 33);
+  oneMonsterBandHook.onCast!(baron as never, { kind: "oneMonsterBand", stealByStar: [0.05, 0.3, 0.3] }, 0, {
+    team: 0, units: [baron, enemy], state,
+  } as never);
+  assert.equal(enemy.stats.damage, 70, "stat steal only happens once");
+});

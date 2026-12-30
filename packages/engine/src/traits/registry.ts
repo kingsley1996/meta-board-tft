@@ -18,6 +18,7 @@ import { juggernautHook } from "./juggernaut.ts";
 import { kdaHook } from "./kda.ts";
 import { melodicHeartHook } from "./melodic-heart.ts";
 import { managerHook } from "./manager.ts";
+import { oneMonsterBandHook } from "./one-monster-band.ts";
 import { pentakillHook } from "./pentakill.ts";
 import { renegadeHook } from "./renegade.ts";
 import { rnbHook } from "./rnb.ts";
@@ -94,6 +95,7 @@ const TRAIT_HOOKS: Record<string, TraitHook> = {
   synthwave: synthwaveHook,
   melodicHeart: melodicHeartHook,
   windblessed: windblessedHook,
+  oneMonsterBand: oneMonsterBandHook,
   country: countryHook,
   renegade: renegadeHook,
   gufeng: guFengHook,

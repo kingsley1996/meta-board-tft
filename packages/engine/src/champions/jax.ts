@@ -6,6 +6,9 @@ import type { ChampionBehavior } from "./types.ts";
 export const jaxBehavior: ChampionBehavior = {
   abilityEffectsForCast(unit: UnitRuntime): AbilityEffect[] {
     if (!unit.traits.includes("EDM")) return [];
+    const engine = (unit as unknown as { engineRef?: { units?: readonly UnitRuntime[] } }).engineRef;
+    const edmAllies = (engine?.units ?? []).filter((ally) => ally.team === unit.team && ally.traits.includes("EDM"));
+    if (edmAllies.length < 2) return [];
     return [{
       kind: "damage",
       amount: abilityValue(unit, "EDM_APDamage", [42, 63, 100]),

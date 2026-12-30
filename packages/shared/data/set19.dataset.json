@@ -15037,7 +15037,15 @@
       "levels": {},
       "unique": true,
       "countMode": "units",
-      "status": "unsupported"
+      "mechanics": {
+        "kind": "oneMonsterBand",
+        "stealByStar": [
+          0.05,
+          0.3,
+          0.3
+        ]
+      },
+      "status": "implemented"
     },
     "Record Mogul": {
       "id": "Record Mogul",
@@ -15461,7 +15469,10 @@
       "levels": {},
       "unique": false,
       "countMode": "units",
-      "status": "unsupported"
+      "mechanics": {
+        "kind": "edm"
+      },
+      "status": "implemented"
     },
     "Encore": {
       "id": "Encore",

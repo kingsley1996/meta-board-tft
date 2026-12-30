@@ -169,6 +169,12 @@ Mục tiêu: mọi trait/item/status/champion dùng các primitive chung, không
 - **Windblessed** (`partial`): Janna thả tornado đầu combat, stun 3 enemy gần nhất duration 1.25/1.75/99 theo star (xấp xỉ đường đi).
 - Coverage trait: **21 implemented / 17 partial / 13 unsupported**. Test engine **237 pass**.
 
+### Phase 2.11 — One Monster Band + EDM activation (commit tiếp theo)
+
+- **One Monster Band** (`implemented`): Baron unstoppable suốt combat; lần cast đầu steal `5%/30%/30%` AD/AP/AS/Crit từ toàn bộ enemy và cộng cho Baron (một lần).
+- **EDM** (`implemented`): Jax/Vi chỉ nhận upgrade khi có >=2 EDM ally (trait active), không kích hoạt khi chỉ có 1.
+- Coverage trait: **23 implemented / 17 partial / 10 unsupported**. Test engine **238 pass**.
+
 ### Phase 2 — Trait coverage (ưu tiên theo ảnh hưởng combat)
 
 Thứ tự triển khai:
