@@ -1,5 +1,5 @@
 import { distance } from "../hex.ts";
-import { starValue } from "../systems/damage.ts";
+import { abilityValue, starValue } from "../systems/damage.ts";
 import { isAlive, isTargetable } from "../systems/targeting.ts";
 import type { ChampionBehavior } from "./types.ts";
 
@@ -20,7 +20,7 @@ export const sonaBehavior: ChampionBehavior = {
       .slice(0, 2)
       .map((target) => ({
         target,
-        amount: starValue([40, 65, 9999], unit.star),
+        amount: abilityValue(unit, "ShieldCalc1", [40, 65, 9999]),
         duration: starValue([3, 3, 10], unit.star),
       }));
   },
@@ -32,7 +32,7 @@ export const sonaBehavior: ChampionBehavior = {
       .slice(0, 3)
       .map((target) => ({
         target,
-        amount: starValue([120, 180, 1000], unit.star),
+        amount: abilityValue(unit, "MagicDamageCalc2", [120, 180, 1000]),
         damageType: "magic" as const,
         damageTag: "spell" as const,
         effectTag: "passive",

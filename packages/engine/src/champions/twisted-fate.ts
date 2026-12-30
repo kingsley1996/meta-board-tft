@@ -1,5 +1,5 @@
 import { distance } from "../hex.ts";
-import { starValue } from "../systems/damage.ts";
+import { abilityValue } from "../systems/damage.ts";
 import { isAlive } from "../systems/targeting.ts";
 import { hasStatus } from "../systems/status.ts";
 import type { ChampionBehavior } from "./types.ts";
@@ -23,12 +23,12 @@ export const twistedFateBehavior: ChampionBehavior = {
     if (unit.cardAttacks <= 0) return attack;
     unit.cardAttacks -= 1;
     if (unit.cardAttacks === 0 && unit.championState.tfAttackSpeedBuff === 1) {
-      unit.stats.attackSpeed /= 2;
+      unit.stats.attackSpeed /= 1 + abilityValue(unit, "AttackSpeedCalc1", [1, 1, 1]);
       unit.championState.tfAttackSpeedBuff = 0;
     }
     unit.championState.tfCard = 1;
     return {
-      amount: starValue([110, 165, 2000], unit.star),
+      amount: abilityValue(unit, "MagicDamageCalc2", [125, 190, 2000]),
       damageType: "magic",
       canCrit: false,
       effectTag: "card",
@@ -39,7 +39,7 @@ export const twistedFateBehavior: ChampionBehavior = {
   onBasicAttackArea(unit, target, units) {
     if (!unit.championState.tfCard) return [];
     unit.championState.tfCard = 0;
-    const amount = starValue([30, 45, 1000], unit.star);
+    const amount = abilityValue(unit, "MagicDamageCalc1", [30, 45, 1000]);
     return units
       .filter((other) => other.id !== unit.id && other.id !== target.id && other.team !== unit.team && other.hp > 0 && other.cc.untargetable <= 0)
       .sort((a, b) => distance(target.position, a.position) - distance(target.position, b.position) || a.id.localeCompare(b.id))
@@ -57,7 +57,7 @@ export const twistedFateBehavior: ChampionBehavior = {
   onCastComplete(unit) {
     unit.cardAttacks = 5;
     if (unit.championState.tfAttackSpeedBuff !== 1) {
-      unit.stats.attackSpeed *= 2;
+      unit.stats.attackSpeed *= 1 + abilityValue(unit, "AttackSpeedCalc1", [1, 1, 1]);
       unit.championState.tfAttackSpeedBuff = 1;
     }
   },

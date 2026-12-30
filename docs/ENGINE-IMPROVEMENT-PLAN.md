@@ -1,0 +1,151 @@
+# Kế hoạch cải thiện toàn diện Combat Engine (Set 19)
+
+Ngày lập: 2026-12-30. Trạng thái: **đang triển khai** — Phase 0 đã xong nền tảng, Phase 1 bắt đầu.
+
+Mục tiêu: đưa `@tftiq/engine` từ mức sample-calibrated/partial lên engine có thể tin cậy cho mọi comp Set 19, đồng thời **mỗi patch mới chỉ cần cập nhật dữ liệu, không sửa code chính**.
+
+## 1. Nguyên tắc kiến trúc
+
+1. **Tách số liệu khỏi code**:
+   - `packages/engine/data/lookup/metatft-set19-latest.json`: snapshot MetaTFT lookup (stats tướng, attributeValues, curveTable item/trait/augment).
+   - `packages/engine/data/patches/set19.json`: overlay delta của patch đang live (mid-patch server-side, trait override, item hook/stat override, version/source). Chỉ chứa ngoại lệ, không chứa lại toàn bộ bảng.
+   - `packages/shared/data/set19.json`: catalog tên/mô tả/icon (dùng cho UI và description; không dùng để tính combat).
+   - `packages/shared/data/set19.dataset.json`: output sinh tự động từ 3 nguồn trên — **không sửa tay**.
+   - `packages/engine/scripts/patch-fx.mjs`: pass cuối chỉ thêm visuals, idempotent.
+2. **Champion hook đọc số liệu từ dataset**: mọi hệ số/kỹ năng phải lấy từ `ability.attributes` (`attributeValues` của lookup) hoặc hiệu ứng data-driven; không hard-code mảng số trong `src/champions/*`.
+3. **Cơ chế dùng chung đi qua hệ thống chung**: status, stat modifier, item trigger, trait hook, summon, damage/ heal/ shield, targeting đều tập trung ở `src/systems/` + `src/engine.ts`.
+4. **Bằng chứng và coverage trung thực**: coverage `implemented/partial/unsupported` phải khớp thực tế; mỗi cơ chế mới có test và warning nếu còn thiếu.
+
+## 2. Quy trình cập nhật khi ra patch mới
+
+```bash
+cd packages/engine
+npm run dataset:sync     # tải lookup MetaTFT mới nhất -> data/lookup/...latest.json
+# sửa data/patches/set19.json: livePatch, lookupPatch, version,
+# thêm mid-patch champion overrides / trait levels / item deltas
+npm run dataset          # build dataset + provenance (overlay merge)
+npm run dataset:fx       # hoặc chạy đúng chuỗi sync: node scripts/patch-fx.mjs
+npm test                 # gồm patch-data.test + audit hồi quy
+```
+
+Lưu ý: `dataset:sync` đã gồm `sync-live-lookup` + build + patch-fx. Snapshot lookup được commit để build offline reproducible; provenance lưu sha256 của catalog, lookup và overlay cùng `livePatch`, `lookupPatch`, `lookupRelease`.
+
+### Overlay schema (`data/patches/set19.json`)
+
+```jsonc
+{
+  "schema": 1,
+  "set": "TFTSet19",
+  "livePatch": "19.2b",
+  "lookupPatch": "19.2",
+  "version": "19.2b",
+  "source": "...",
+  "champions": {
+    "DA_Annie19": {
+      "stats": { /* patch stat nếu riêng */ },
+      "abilityValues": { "TFTCalculationAttributes.ShieldCalc1": [300, 350, 475, 700] }
+    }
+  },
+  "traits": {
+    "Arcanist": { "levels": { "6": { "modifiers": {}, "memberModifiers": {} } } }
+  },
+  "items": {
+    "DA_Example": { "stats": { "armor": 40 }, "percent": { "abilityPower": 0.1 }, "status": "partial" }
+  }
+}
+```
+
+- `champions.*.abilityValues` được áp vào lookup trước khi build override/effects nên các effect data-driven tự đổi theo (chỉ cần path/champion dùng `starValues(unit, row)`).
+- `champions.*.stats` áp vào lookup stats.
+- `traits.*` merge sâu `levels` với `traitOverrides` hiện có.
+- `items.*` merge field vào item sinh ra (stats/percent/hook/status).
+- Module hook đọc `unit.abilityAttributes` qua helper `abilityValue(unit, key, fallback)`; fallback chỉ để tránh crash nếu thiếu row, không phải nguồn số liệu chính.
+
+## 3. Hiện trạng sau Phase 0 (đã làm trong lượt này)
+
+- Dataset đã lên **19.2b**: Annie shield `[300,350,475]`, Jax damage `[190,285,450]`, Lillia heal `[330,400,600]`, Arcanist 6 `35%/80%`, 50 tướng đổi số theo lookup 19.2, item curves 19.2.
+- Thêm lookup snapshot `data/lookup/metatft-set19-latest.json`, overlay `data/patches/set19.json`, script `sync-live-lookup.mjs`, npm `dataset:sync`.
+- Thêm `ability.attributes` vào dataset runtime + `abilityAttributes` trên `UnitRuntime` + helper `abilityValue`.
+- Migrate module hook sang đọc attributes: Aphelios, Ashe, Ekko, Gnar, Gragas, Gwen (passive), Jhin, Kayle, Kennen, Lulu (Health/zone), Mordekaiser, Olaf AS, Sona passive/shield, Teemo, Twisted Fate, Yone, Yunara, Ziggs.
+- Đã sửa các lỗi nền tảng trước đó: DOT amountMode/stacks, target selector center, summon spawn, Twisted Fate, Taliyah stun, Evelynn bounds, Aurora max range; 126 test cũ pass + thêm test `patch-data.test.ts` (tổng 128 test khi hoàn tất Phase 0).
+- Báo cáo kiểm toán chi tiết và bảng 94 tướng: `docs/COMBAT-AUDIT.md`.
+
+## 4. Lộ trình chi tiết
+
+### Phase 1 — Nền tảng cơ chế (ưu tiên cao nhất)
+
+Mục tiêu: mọi trait/item/status/champion dùng các primitive chung, không viết logic chồng chéo.
+
+1. **Status stat modifiers**
+   - Chuẩn hoá status có hiệu lực số học: `Weaken` (giảm Damage Amp đang có), `Shred` (% MR), `Sunder` (% Armor), `Slow` (% Attack Speed), `Durability` (% giảm damage), `Damage Amp` buff, `Resist Steal`.
+   - Lưu snapshot stat gốc + source/stack; restore chính xác khi hết hạn; hỗ trợ nhiều nguồn không cộng dồn sai.
+   - Bổ sung `statusValue` cho các override ability (Lillia Weaken 10%, Malzahar Shred 30%, Leona/Xayah shred, Yorick slow, Swain amp, Vayne durability...).
+   - Test: unit test restore stat sau expiry, stacking policy, damage trước/sau khi có status.
+2. **Item trigger framework**
+   - Lifecycle hooks: `onEquip/combatStart`, `onAttack`, `onBasicHit`, `onSpellDamage`, `onDamageTaken`, `onKill`, `onDeath`, `onPeriodic(interval/condition)`, `onThreshold(hpRatio)`.
+   - Item definitions trong dataset/overlay khai báo hook + tham số; engine xử lý chung, cooldown/once-per-combat, có event chuẩn.
+   - Sửa bug đang biết: Void Staff/Last Whisper/Tango chỉ trigger trên basic attack (cần trigger đúng attacks + abilities nhưng không spam status log mỗi tick; dedupe refresh).
+   - Test sample cho các item priority: Bloodthirster, Crownguard, Protector's Vow, Sterak, Edge of Night, Giant Slayer, JG/IE, Morello/Red/ Sunfire, Bramble/Dragon's Claw.
+3. **Trait hook framework**
+   - Trait definition có `type`/`params`/`hooks` (static modifiers, periodic, threshold, stack, team buff, summon, on-hit conversion...), registry trong `src/traits/` + `systems/traits.ts`.
+   - Không nhét luật trait riêng vào engine.ts; chỉ primitive dùng chung.
+4. **Champion hook API mở rộng**
+   - Cho hook đọc `abilityValue`, `statusApplier`, event trigger; bỏ toàn bộ mảng số hard-code còn lại (Graves, Kai'Sa, Rell, Senna, Sona mana, Gwen, Nunu...).
+   - Bổ sung test cho `abilityValue` fallback + patch overlay.
+
+### Phase 2 — Trait coverage (ưu tiên theo ảnh hưởng combat)
+
+Thứ tự triển khai:
+1. `K/DA` (star tổng, song buffs theo mốc 3/5/7/10...)
+2. `Heartsteel` (Bias, mốc 1/3/5/7, enhanced effect)
+3. `True Damage` (A/B side, Bling, stat bonus, penalty loss)
+4. `Juggernaut` (Durability theo missing health)
+5. `Classical` (Captivate, Damage Amp tăng mỗi 6s)
+6. `Tango` (partner cố định, 15% AS, burn/wound từ damage)
+7. `Choreographer` (shield front 2 rows, damage amp còn lại, double cho Choreographer)
+8. `Rock`, `Beach Pop`, `Boy Band` (triệu hồi/đặt vật, buff kề, mana/AS regen, clone copy item)
+9. `Disco` (Disco Fever sau 6 cast, 125% AS)
+10. `Manager`, `Swiftstriker`, `Hyperpop`, `Illbeats`, `Pentakill`, `Hitmaker`, `Renegade`, `Prodigy`, `Collab`, `Ionic Spark`, `Emo`, `Country`, `Melodic Heart`, `Windblessed`, `Goth`, `Synthwave`, `Hype Man`, `One Monster Band`, `Record Mogul`, `Mariachi`, `Composer`, `8-Bit`, `Producer`, `Freestyle`, `Mystical Instrument`.
+Với mỗi trait: lấy số từ catalog/lookup, đưa vào overlay nếu lookup thiếu; test 1v1 + comp sample; cập nhật `status` implemented khi đủ các nhánh chính.
+
+### Phase 3 — Champion abilities (94/94)
+
+Quy trình từng tướng:
+1. Đọc description hiện tại + lookup attributes/curveTable + patch notes.
+2. Đối chiếu effect data-driven/hook hiện tại; ghi thiếu ở `COMBAT-AUDIT.md`.
+3. Migrate số hard-code sang `abilityValue`/dataset attributes.
+4. Bổ sung hiệu ứng thiếu bằng primitive Phase 1 (không thêm logic ad-hoc vào engine).
+5. Test 1v1 có kiểm tra cast time, số hit, damage/heal/shield, status, target, mana, death/recast.
+
+Nhóm ưu tiên sửa nặng trước:
+- Gwen, Nunu, Rell, Dr. Mundo, Karthus, Lux, Briar, Camille, Senna, Thresh, Zoe, Swain, Yorick, Wukong, Vayne, Sona, Twisted Fate, Taliyah, Aurora, Evelynn, Jax (EDM), Ashe/Graves (on-hit effectiveness), Lulu (on-hit effectiveness + AS), Kai'Sa, Graves.
+- Sau đó rà 94 tướng còn lại; mục tiêu coverage implemented cho toàn bộ kỹ năng chính, partial chỉ còn hiệu ứng phụ chưa có bằng chứng.
+
+### Phase 4 — Item & Augment
+
+- Items: stats tự động từ lookup; passive theo trigger framework; ưu tiên core item (Bloodthirster, Blue Buff, Crownguard, Deathblade, Ionic Spark, Rabadon, Shojin, Last Whisper, Void Staff, Morello, Red Buff, Sunfire, Bramble, Dragon's Claw, Warmog, Protector, Sterak, Edge of Night, Giant Slayer, JG/IE, Striker's Flail, Adaptive Helm, Gargoyle, Guinsoo, Nashor, etc.) rồi artifact/radiant/emblem.
+- Augments: static modifiers tự động + script combat cho các augment ảnh hưởng trực tiếp; overlay cho thay đổi patch; coverage empty giảm dần.
+- Test theo từng nhóm; cập nhật `status` và warnings chính xác.
+
+### Phase 5 — Độ chính xác, hiệu năng, CI
+
+- Tạo bộ capture reference mới cho 19.2b (nếu có quota/API) gồm 1v1 toàn tướng + comp thật + item probes; lưu dưới `samples/current-19.2b/`.
+- Script compare: winner, duration delta, cast timing/target match, heal/shield/status/event parity, frame health/position MAE, FX; ngưỡng CI hồi quy.
+- Benchmark: thời gian simulate < 200ms/trận, gzip record ổn định; kiểm tra memory rò rỉ status/zone/DOT.
+- Test property: determinism, finite numbers, no orphan status, no unit ngoài board, no negative stat.
+
+## 5. Tiêu chí hoàn thành từng phase
+
+- **Phase 1**: status modifiers có test restore/stack; item trigger framework chạy ít nhất 10 item passive; trait framework có ít nhất 4 trait mới; không còn hard-code số kỹ năng trong module hook (0 mảng số literal cho damage/heal).
+- **Phase 2**: ít nhất 80% trait combat cốt lõi `implemented`; warning chỉ còn cho hiệu ứng ngoài combat không ảnh hưởng mô phỏng.
+- **Phase 3**: 94/94 tướng có test cast/passive riêng; `status` implemented cho kỹ năng chính; chỉ còn partial ở phần có điều kiện đặc biệt chưa có bằng chứng.
+- **Phase 4**: core items + ít nhất 70% augment combat có hiệu ứng; stats tự động theo lookup + overlay.
+- **Phase 5**: reference 19.2b winner ≥ 90%, duration MAE ≤ 2s, cast count error ≤ 10%, health MAE 10s ≤ 100; CI chạy toàn bộ.
+
+## 6. Việc bắt đầu ngay sau Phase 0
+
+1. Phase 1.1 — Status stat modifiers + set `statusValue` cho Lillia/Malzahar/Leona/Xayah/Yorick/Swain/Vayne; test restore.
+2. Phase 1.2 — Item trigger framework + sửa trigger shred/sunder/Tango và implement nhóm item passive ưu tiên.
+3. Phase 1.3 — Trait registry + K/DA, Heartsteel, Juggernaut, Classical, True Damage.
+4. Phase 3.1 — Sửa Gwen, Nunu, Rell, Dr. Mundo, Karthus, Lux, Briar, Camille, Senna, TF/Sona.
+5. Mỗi bước commit nhỏ kèm test; cập nhật `COMBAT-AUDIT.md` và coverage trong provenance.

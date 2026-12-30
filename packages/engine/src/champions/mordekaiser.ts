@@ -1,4 +1,4 @@
-import { starValue } from "../systems/damage.ts";
+import { abilityValue } from "../systems/damage.ts";
 import { distance as hexDistance } from "../hex.ts";
 import type { ChampionBehavior } from "./types.ts";
 
@@ -13,7 +13,7 @@ export const mordekaiserBehavior: ChampionBehavior = {
   modifyBasicAttack(unit, attack) {
     if (!unit.championState.slam) return attack;
     return {
-      amount: starValue([300, 480, 3000], unit.star),
+      amount: abilityValue(unit, "MagicDamageCalc1", [315, 500, 3000]),
       damageType: "magic",
       canCrit: false,
       effectTag: "slam",
@@ -21,7 +21,7 @@ export const mordekaiserBehavior: ChampionBehavior = {
   },
   onBasicAttackArea(unit, target, units) {
     if (!unit.championState.slam) return [];
-    const amount = starValue([70, 105, 1500], unit.star);
+    const amount = abilityValue(unit, "MagicDamageCalc2", [70, 105, 1500]);
     return units
       .filter((other) => other.id !== target.id && other.team !== unit.team && other.hp > 0 && hexDistance(unit.position, other.position) <= 2)
       .map((other) => ({ target: other, amount, damageType: "magic" as const, effectTag: "slam", canCrit: false }));

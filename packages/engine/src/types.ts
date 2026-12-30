@@ -127,6 +127,9 @@ export interface StatScaling {
 export interface AbilityDefinition {
   name: string;
   description: string;
+  // Raw MetaTFT curve/attribute rows preserved so champion hooks can read
+  // patch-sensitive numbers without hard-coding them.
+  attributes?: Record<string, readonly number[]>;
   castTime: number;
   canCast?: boolean;
   // Some champions cast on a fixed cooldown instead of mana (Smeech: "every 4 seconds, cast").
@@ -312,6 +315,7 @@ export interface UnitRuntime {
   woundUntil: number;
   statuses: ActiveStatus[];
   championState: Record<string, number>;
+  abilityAttributes?: Record<string, readonly number[]>;
   state: UnitState;
   targetId: string | null;
   targetPosition: HexPosition | null;

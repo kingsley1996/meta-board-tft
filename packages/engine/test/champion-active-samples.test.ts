@@ -33,14 +33,14 @@ test("Aphelios chakrams, bolt, and timed attack-speed buff match the sample", ()
   const bolt = local.ev.find((event) => event.k === "dmg" && event.src === 1 && event.tag === "bolt");
   const buff = local.ev.find((event) => event.k === "st" && event.name === "BANG BANG");
 
-  assert.equal(basicAttacks[4]?.v, 65);
-  assert.equal(castTime(local, "castStart"), 18.233333333333334);
+  assert.equal(basicAttacks[4]?.v, 70);
+  assert.ok(Math.abs((castTime(local, "castStart") ?? 0) - 17.366666666666667) <= local.dt);
   assert.equal(bolt?.v, 355);
-  assert.ok(Math.abs((bolt?.t ?? 0) - 19.3) <= local.dt);
-  assert.equal(buff?.t, 20.5);
+  assert.ok(Math.abs((bolt?.t ?? 0) - ((castTime(local, "castStart") ?? 0) + 1.0666666666666667)) <= local.dt);
+  assert.equal(buff?.t, local.ev.find((event) => event.k === "cast" && event.u === 1)?.t);
   assert.equal(buff?.dur, 4);
-  assert.ok(Math.abs((unitFrameAt(local, "1", 20.6)?.[12] ?? 0) - 1.4) <= 1e-9);
-  assert.equal(unitFrameAt(local, "1", 24.6)?.[12], 0.8);
+  assert.ok(Math.abs((unitFrameAt(local, "1", (buff?.t ?? 0) + 0.1)?.[12] ?? 0) - 1.4) <= 1e-9);
+  assert.equal(unitFrameAt(local, "1", (buff?.t ?? 0) + 4.1)?.[12], 0.8);
 });
 
 test("Sona's passive mana pulses and active wave match the sample", () => {
@@ -55,7 +55,7 @@ test("Sona's passive mana pulses and active wave match the sample", () => {
   ]);
   assert.ok(Math.abs((castTime(local, "castStart") ?? 0) - (castTime(reference, "castStart") ?? 0)) <= 1e-9);
   assert.ok(Math.abs((castTime(local, "cast") ?? 0) - (castTime(reference, "cast") ?? 0)) <= 1e-9);
-  assert.equal(wave?.v, 1625);
+  assert.equal(wave?.v, 1720);
   assert.ok(Math.abs((wave?.t ?? 0) - 24.266666666666666) <= 1e-9);
   assert.equal(stun?.dur, 2);
   assert.equal(local.ev.some((event) => event.k === "st" && event.tgt === 1 && event.name === "Stun"), false);
@@ -96,7 +96,7 @@ test("Zeri fires six non-critting armor-penetrating lasers at the sampled impact
   assert.ok(Math.abs((castTime(local, "castStart") ?? 0) - (castTime(reference, "castStart") ?? 0)) <= 1e-9);
   assert.ok(Math.abs((castTime(local, "cast") ?? 0) - (castTime(reference, "cast") ?? 0)) <= 1e-9);
   assert.equal(lasers.length, 6);
-  assert.ok(lasers.every((event) => event.tgt === 2 && event.v === 175 && !event.crit && Math.abs(event.t - 23.3) <= 1e-9));
+  assert.ok(lasers.every((event) => event.tgt === 2 && event.v === 170 && !event.crit && Math.abs(event.t - 23.3) <= 1e-9));
   assert.deepEqual(
     local.ev.filter((event) => event.k === "st" && event.name !== undefined && ["Lasers After Midnight", "Zeri: tâm laser", "Zeri pen"].includes(event.name))
       .map((event) => event.name),

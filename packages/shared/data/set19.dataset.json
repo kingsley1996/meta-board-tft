@@ -1,7 +1,7 @@
 {
   "set": "TFTSet19",
-  "version": "19.1-pbe-1ab9e13d",
-  "source": "tft-comps/set19.json + MetaTFT TFTSet19 PBE lookup",
+  "version": "19.2b",
+  "source": "tft-comps/set19.json + MetaTFT TFTSet19 19.2 lookup + patch overlay 19.2b",
   "champions": {
     "DA_Elise19": {
       "id": "DA_Elise19",
@@ -36,6 +36,26 @@
       "ability": {
         "name": "Cocoon",
         "description": "Transform into Spider Form, gaining 280/330/400/470 Health. Then, fire webbing at the enemy that dealt the most damage this round, Stunning the first enemy hit for 1.5 seconds and dealing 90/135/200/345 magic damage.Subsequent casts heal 230/300/350/400 , then fire webbing.Bonus Health: 330 [280/330/400/470]Damage: 135 [90/135/200/345]Heal: 300 [230/300/350/400]",
+        "attributes": {
+          "TFTCalculationAttributes.HealthCalc1": [
+            230,
+            300,
+            350,
+            400
+          ],
+          "TFTCalculationAttributes.HealthCalc2": [
+            280,
+            330,
+            400,
+            470
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            90,
+            135,
+            200,
+            345
+          ]
+        },
         "castTime": 0.25,
         "status": "partial",
         "effects": [
@@ -124,6 +144,20 @@
       "ability": {
         "name": "Hard Rock",
         "description": "Passive: Every 3rd attack is replaced with a rock that deals 120/180/270/460 physical damage and grants Gnar 9% Attack Speed.Damage: 180 [120/180/270/460]Attack Speed: 9% [0.09/0.09/0.09/0.09]",
+        "attributes": {
+          "TFTCalculationAttributes.PhysicalDamageCalc1": [
+            120,
+            180,
+            270,
+            460
+          ],
+          "TFTCalculationAttributes.AttackSpeedCalc1": [
+            1.09,
+            1.09,
+            1.09,
+            1.09
+          ]
+        },
         "castTime": 0.25,
         "canCast": false,
         "status": "partial",
@@ -163,6 +197,20 @@
       "ability": {
         "name": "Blade Sonata",
         "description": "Twirl, slashing adjacent enemies for 120/180/285/485 magic damage. Then, eviscerate the current target, dealing 240/360/610/1040 magic damage to them. Enemies hit are Captivated for 8 seconds. Captivated enemies grant bonuses to Classical champions.Twirl Damage: 180 [120/180/285/485]Damage: 360 [240/360/610/1040]",
+        "attributes": {
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            120,
+            180,
+            285,
+            485
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc2": [
+            240,
+            360,
+            610,
+            1040
+          ]
+        },
         "castTime": 1.5,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 0.1,
@@ -273,6 +321,26 @@
       "ability": {
         "name": "Shadow of the Night",
         "description": "Dash and swipe, dealing 105/160/240/410 + 15/25/45/75 physical damage to enemies in a 2 hex line.Heartsteel Upgrade: At 70% Health, turn into the Shadow Assassin, briefly becoming untargetable and dealing 35% bonus magic damage for the rest of combat.Damage [15/25/45/75]Damage: 160 + 25 = 160 + 25 [105/160/240/410]",
+        "attributes": {
+          "TFTCalculationAttributes.PhysicalDamageCalc1": [
+            120,
+            185,
+            285,
+            485
+          ],
+          "TFTCalculationAttributes.GenericCalc1": [
+            105,
+            160,
+            240,
+            410
+          ],
+          "TFTCalculationAttributes.GenericCalc2": [
+            15,
+            25,
+            45,
+            75
+          ]
+        },
         "castTime": 1.5,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 0.8,
@@ -351,6 +419,20 @@
       "ability": {
         "name": "Electric Shock",
         "description": "Passive: Reduce all incoming damage by 7 + 6/9/14/17 . Every second, zap adjacent enemies, dealing 12/18/30/50 magic damage.Damage Reduction: 7 + 9 = 7 + 9 [6/9/14/17]Damage: 18 [12/18/30/50]",
+        "attributes": {
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            12,
+            18,
+            30,
+            50
+          ],
+          "TFTCalculationAttributes.GenericCalc2": [
+            13,
+            16,
+            21,
+            24
+          ]
+        },
         "castTime": 0.25,
         "canCast": false,
         "status": "partial",
@@ -390,6 +472,20 @@
       "ability": {
         "name": "Pump It Up!",
         "description": "Passive: Your strongest Kobuko gains bonus Health equal to 75% of your Hyperpop Hype.Active: Amp Up for 8 seconds, healing 7/13/23/33 + 35/45/60/85 each second. Heal: 45 + 13 = 1% + 45 [35/45/60/85]",
+        "attributes": {
+          "TFTCalculationAttributes.HealthCalc1": [
+            42,
+            52,
+            67,
+            92
+          ],
+          "TFTCalculationAttributes.GenericCalc1": [
+            336,
+            416,
+            536,
+            736
+          ]
+        },
         "castTime": 0.26666666666666666,
         "sampleCoverage": "first-cast-observed",
         "status": "partial",
@@ -476,6 +572,20 @@
       "ability": {
         "name": "We Love You K/DA",
         "description": "Heal 305/375/575/775 Health and strike the target, dealing 120/180/270/460 magic damage to enemies in a 1 hex radius and 10% Weakening them for 5 seconds. Weaken: reduce Damage AmpHeal: 375 [305/375/575/775]Damage: 180 [120/180/270/460]",
+        "attributes": {
+          "TFTCalculationAttributes.HealthCalc1": [
+            330,
+            400,
+            600,
+            800
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            120,
+            180,
+            270,
+            460
+          ]
+        },
         "castTime": 1.0333333333333332,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 0.8,
@@ -484,9 +594,9 @@
           {
             "kind": "heal",
             "amount": [
-              305,
-              375,
-              575
+              330,
+              400,
+              600
             ],
             "targets": "self",
             "delay": 0.1
@@ -580,15 +690,23 @@
       "ability": {
         "name": "K/DA Fan Club",
         "description": "Convene the K/DA fan club, throwing 3 confetti streams at the target that each deal 70/105/155/275 magic damage. If they kill, permanently gain 1% Ability Power.Damage: 105 [70/105/155/275]",
+        "attributes": {
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            74,
+            110,
+            165,
+            285
+          ]
+        },
         "castTime": 0.25,
         "status": "partial",
         "effects": [
           {
             "kind": "damage",
             "amount": [
-              70,
-              105,
-              155
+              74,
+              110,
+              165
             ],
             "damageType": "magic",
             "targets": "current",
@@ -660,6 +778,26 @@
       "ability": {
         "name": "Ragnarok 'n' Roll",
         "description": "Passive: On attack, heal 6.5/12/21/30 + 12/16/25/34 . On death, instead heal to full and gain 100% Attack Speed, but continuously lose 22% max Health each second.Heal: 16 + 12 = 1% + 16 [12/16/25/34]",
+        "attributes": {
+          "TFTCalculationAttributes.HealthCalc1": [
+            18.5,
+            22.5,
+            31.5,
+            40.5
+          ],
+          "TFTCalculationAttributes.PhysicalDamageCalc1": [
+            40,
+            40,
+            40,
+            40
+          ],
+          "TFTCalculationAttributes.AttackSpeedCalc1": [
+            2,
+            2,
+            2,
+            2
+          ]
+        },
         "castTime": 0.25,
         "canCast": false,
         "status": "partial",
@@ -699,6 +837,32 @@
       "ability": {
         "name": "Live My Life",
         "description": "Passive: Gain 30% more max Health from all sources.Active: Heal 200/210/220/230 + 28/50/91/131 . Strike the target twice, dealing 49/88/159/229 physical damage on each hit.Heartsteel Upgrade: Every 4 seconds, heal 4% max Health, increased by up to 100% based on missing Health.Heal: 210 + 50 = 4% + 210 [200/210/220/230]Damage: 88 = 7% [0.07/0.07/0.07/0.07]",
+        "attributes": {
+          "TFTCalculationAttributes.PhysicalDamageCalc1": [
+            49,
+            49,
+            49,
+            49
+          ],
+          "TFTCalculationAttributes.GenericCalc1": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "TFTCalculationAttributes.HealthCalc1": [
+            228,
+            238,
+            248,
+            258
+          ],
+          "TFTCalculationAttributes.HealthCalc2": [
+            28,
+            28,
+            28,
+            28
+          ]
+        },
         "castTime": 0.25,
         "status": "partial",
         "effects": [
@@ -780,6 +944,14 @@
       "ability": {
         "name": "Good Reverberations",
         "description": "Grant 275/350/500/650 Shield to Taric and a nearby damaged ally for 4 seconds.Shield: 350 [275/350/500/650]",
+        "attributes": {
+          "TFTCalculationAttributes.ShieldCalc1": [
+            275,
+            350,
+            500,
+            650
+          ]
+        },
         "castTime": 0.26666666666666666,
         "sampleCoverage": "first-cast-observed",
         "status": "partial",
@@ -847,7 +1019,7 @@
         "critChance": 0.25,
         "critMultiplier": 1.4,
         "initialMana": 30,
-        "mana": 70,
+        "mana": 65,
         "abilityPower": 100,
         "manaRegen": 0
       },
@@ -862,6 +1034,20 @@
       "ability": {
         "name": "One Thousand Arrows",
         "description": "Fire a hail of arrows, dealing 245/370/590/1000 + 30/45/70/115 physical damage to the target and 122.5/185/295/500 + 15/22.5/35/57.5 damage to adjacent enemies. 20% Slow them for 4 seconds.Slow: Reduce Attack SpeedDamage [30/45/70/115]Damage: 45 + 370 = 370 + 45 [245/370/590/1000]Secondary Damage: 22.5 + 185 = 50% of 45 + 370 [0.5/0.5/0.5/0.5]",
+        "attributes": {
+          "TFTCalculationAttributes.PhysicalDamageCalc1": [
+            275,
+            415,
+            660,
+            1115
+          ],
+          "TFTCalculationAttributes.PhysicalDamageCalc2": [
+            137.5,
+            207.5,
+            330,
+            557.5
+          ]
+        },
         "castTime": 0.25,
         "status": "partial",
         "effects": [
@@ -943,6 +1129,14 @@
       "ability": {
         "name": "Cultivation of Teen Spirit",
         "description": "For the rest of combat, attacks fire an additional orb that deals 13/20/30/50 + 3/5/7/12 physical damage.Damage [3/5/7/12]Damage: 20 + 5 = 20 + 5 [13/20/30/50]",
+        "attributes": {
+          "TFTCalculationAttributes.PhysicalDamageCalc1": [
+            17,
+            26,
+            40,
+            68
+          ]
+        },
         "castTime": 0,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 0.3333333333333333,
@@ -1019,6 +1213,26 @@
       "ability": {
         "name": "GlitterBOM3S",
         "description": "Passive: Attacks deal 40/60/90/150 bonus magic damage.Active: Throw a bomb at the target that deals 155/235/355/600 magic damage to them and 70/105/160/275 magic damage to adjacent enemies.Damage on Attack: 60 [40/60/90/150]Primary Damage: 235 [155/235/355/600]Secondary Damage: 105 [70/105/160/275]",
+        "attributes": {
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            155,
+            235,
+            355,
+            600
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc2": [
+            70,
+            105,
+            160,
+            275
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc3": [
+            33,
+            50,
+            75,
+            130
+          ]
+        },
         "castTime": 0.25,
         "status": "partial",
         "effects": [
@@ -1102,6 +1316,14 @@
       "ability": {
         "name": "Paddle Ball",
         "description": "Fire a paddle ball backwards and redirect it towards the farthest enemy, dealing 470/705/1200/2000 magic damage to the first enemy hit. If they die, the ball ricochets, dealing excess damage to the next enemy hit.Damage: 705 [470/705/1200/2000]",
+        "attributes": {
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            470,
+            705,
+            1200,
+            2000
+          ]
+        },
         "castTime": 2,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 1.8666666666666667,
@@ -1169,6 +1391,20 @@
       "ability": {
         "name": "We DID Start the Fire",
         "description": "Gain 325/375/525 Shield for 4 seconds. Unleash a cone of fire, dealing 80/120/180 magic damage to enemies. 1% Burn and Wound them for 4 seconds.Shield: 375 [325/375/525]Damage: 120 [80/120/180]",
+        "attributes": {
+          "TFTCalculationAttributes.ShieldCalc1": [
+            300,
+            350,
+            475,
+            700
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            80,
+            120,
+            180,
+            305
+          ]
+        },
         "castTime": 1.0333333333333332,
         "impactDelay": 0.4,
         "status": "partial",
@@ -1176,9 +1412,9 @@
           {
             "kind": "shield",
             "amount": [
-              325,
-              375,
-              525
+              300,
+              350,
+              475
             ],
             "duration": 4,
             "targets": "self"
@@ -1268,6 +1504,20 @@
       "ability": {
         "name": "Feelin' Shot Shot Shot",
         "description": "The next 6 attacks have 30% + 20% Attack Speed and are replaced with flurries of 3 arrows. Each arrow deals 35/53/80 physical damage.Attack Speed: 30% + 20% = 30% + 20%[0.2/0.2/0.2]Damage Per Arrow: 53 [35/53/80]",
+        "attributes": {
+          "TFTCalculationAttributes.AttackSpeedCalc1": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "TFTCalculationAttributes.PhysicalDamageCalc1": [
+            35,
+            53,
+            80,
+            135
+          ]
+        },
         "castTime": 0,
         "status": "partial",
         "castStartEffects": [
@@ -1326,6 +1576,20 @@
       "ability": {
         "name": "Hookshot Through the Heart",
         "description": "Passive: When the target dies, hookshot to the next one and deal 90/135/210 physical damage to them.Active: Do a sweeping kick, dealing 180/270/450 + 60/90/135 physical damage in a cone.Passive Damage: 135 [90/135/210]Damage [60/90/135]Damage: 270 + 90 = 270 () + 90 ()[180/270/450]",
+        "attributes": {
+          "TFTCalculationAttributes.PhysicalDamageCalc1": [
+            255,
+            380,
+            610,
+            1055
+          ],
+          "TFTCalculationAttributes.PhysicalDamageCalc2": [
+            90,
+            135,
+            210,
+            355
+          ]
+        },
         "castTime": 1.0333333333333332,
         "impactDelay": 0.5,
         "status": "partial",
@@ -1333,9 +1597,9 @@
           {
             "kind": "damage",
             "amount": [
-              240,
-              360,
-              585
+              255,
+              380,
+              610
             ],
             "damageType": "physical",
             "targets": "nearestEnemies",
@@ -1400,6 +1664,20 @@
       "ability": {
         "name": "Bite the Bullet",
         "description": "Fire a missile that marks the target, then fire a second blast that detonates it. The explosion deals 190/285/440 + 30/45/70 physical damage to the target and 62.7/94.05/145.2 + 9.9/14.85/23.1 physical damage to enemies within 1 hex.Heartsteel Upgrade: Detonation deals 25% more damage. Every 3rd cast hits enemies in a 2 hex radius instead.Damage [30/45/70]Damage: 285 + 45 = 285 + 45 [190/285/440]Secondary Damage: 94.05 + 14.85 = 33% of 285 + 45 [0.33/0.33/0.33]",
+        "attributes": {
+          "TFTCalculationAttributes.PhysicalDamageCalc1": [
+            230,
+            345,
+            530,
+            905
+          ],
+          "TFTCalculationAttributes.PhysicalDamageCalc2": [
+            75.9,
+            113.85,
+            174.9,
+            298.65
+          ]
+        },
         "castTime": 1.0333333333333332,
         "impactDelay": 1.0666666666666667,
         "status": "partial",
@@ -1449,9 +1727,9 @@
           {
             "kind": "damage",
             "amount": [
-              220,
-              330,
-              510
+              230,
+              345,
+              530
             ],
             "damageType": "physical",
             "targets": "current"
@@ -1459,9 +1737,9 @@
           {
             "kind": "damage",
             "amount": [
-              72.6,
-              108.9,
-              168.3
+              75.9,
+              113.85,
+              174.9
             ],
             "damageType": "physical",
             "targets": "adjacentEnemies",
@@ -1504,6 +1782,20 @@
       "ability": {
         "name": "Fan Clubbing",
         "description": "Become boisterous for 5 seconds, restoring 19/34/62 + 60/66/74 Health per second and dealing 57/103/185 + 60/80/100 bonus magic damage on attack.For every 3-star K/DA ally, increase both effects by 12%.Heal: 34 + 66 = 2% + 66 [60/66/74]Bonus Damage: 103 + 80 = 6% + 80 [60/80/100]",
+        "attributes": {
+          "TFTCalculationAttributes.HealthCalc1": [
+            74,
+            79,
+            84,
+            94
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            117,
+            137,
+            157,
+            227
+          ]
+        },
         "castTime": 0.5333333333333333,
         "status": "partial",
         "castStartEffects": [
@@ -1578,6 +1870,26 @@
       "ability": {
         "name": "Smash-Hit Royalties",
         "description": "Active: Heal 300/350/550 and deal 120/180/270 magic damage in a 2 hex line.Quest: On cast during player combat, Illaoi gains 2 Fame + 1 more for every 10g you have, up to 70g. At 185 Fame, Illaoi goes Platinum, gaining 15% Durability and dropping 1 gold on cast instead. Illaoi has gone PlaHeal: 350 [300/350/550]Damage: 180 [120/180/270]",
+        "attributes": {
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            120,
+            180,
+            270,
+            460
+          ],
+          "TFTCalculationAttributes.HealthCalc1": [
+            300,
+            350,
+            550,
+            900
+          ],
+          "TFTCalculationAttributes.DurabilityCalc1": [
+            1.15,
+            1.15,
+            1.15,
+            1.15
+          ]
+        },
         "castTime": 1.5,
         "impactDelay": 0.8666666666666667,
         "status": "partial",
@@ -1654,15 +1966,29 @@
       "ability": {
         "name": "Instant Crush",
         "description": "Bash the current target, dealing 200/300/480 magic damage and healing for 20% of damage dealt. Gain 15% Attack Speed for the rest of combat.EDM Upgrade: Fire beams at the 2 nearest enemies that deal 50/75/115 magic damage, reduced by 40% for each enemy they pass through. Damage: 300 [200/300/480]Laser Damage: 75 [50/75/115]",
+        "attributes": {
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            190,
+            285,
+            450,
+            816
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc2": [
+            42,
+            63,
+            100,
+            170
+          ]
+        },
         "castTime": 0.43333333333333335,
         "status": "partial",
         "effects": [
           {
             "kind": "damage",
             "amount": [
-              200,
-              300,
-              480
+              190,
+              285,
+              450
             ],
             "damageType": "magic",
             "healPercentDamage": 0.2,
@@ -1738,6 +2064,14 @@
       "ability": {
         "name": "Requiem",
         "description": "After a brief delay, deal 440/660/1000 magic damage to the current target. If they die, recast this ability at 70% effectiveness.Damage: 660 [440/660/1000]",
+        "attributes": {
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            440,
+            660,
+            1000,
+            1700
+          ]
+        },
         "castTime": 1.5,
         "impactDelay": 1,
         "status": "partial",
@@ -1817,6 +2151,14 @@
       "ability": {
         "name": "Relentless Pursuit",
         "description": "Dash to a nearby hex, then fire 2 shots at target that each deal 90/135/205 + 8/12/18 physical damage.Damage [8/12/18]Damage: 135 + 12 = 135 + 12 [90/135/205]",
+        "attributes": {
+          "TFTCalculationAttributes.PhysicalDamageCalc1": [
+            98,
+            147,
+            223,
+            381
+          ]
+        },
         "castTime": 1.2,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 0.5,
@@ -1907,6 +2249,44 @@
       "ability": {
         "name": "Hype Girl",
         "description": "Rotate between 2 effects:Whimsy!: Grant an ally 45%/55%/65% + 35% decaying Attack Speed and 20/30/45 magic damage on hit for 5 seconds. Wild Growth: Increase an ally's Health by 175/260/395 for 5 seconds. While active, adjacent enemies take 20/30/45 magic damage each second.Attack Speed: 55% + 35% = 35% + 55%[0.45/0.55/0.65]Whimsy Bonus Damage: 30 [20/30/45]Health: 260 [175/260/395]Wild Growth Damage: 30 [20/30/45]",
+        "attributes": {
+          "TFTCalculationAttributes.AttackSpeedCalc1": [
+            0.8,
+            0.9,
+            1,
+            1.2
+          ],
+          "TFTCalculationAttributes.HealthCalc1": [
+            175,
+            260,
+            395,
+            670
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            400,
+            600,
+            900,
+            1200
+          ],
+          "TFTCalculationAttributes.GenericCalc1": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc2": [
+            20,
+            30,
+            45,
+            75
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc3": [
+            20,
+            30,
+            45,
+            75
+          ]
+        },
         "castTime": 1.0333333333333332,
         "sampleCoverage": "first-cast-observed",
         "status": "partial",
@@ -2002,6 +2382,20 @@
       "ability": {
         "name": "Lux Lux Beam!",
         "description": "Toss a prism into the air, then blast it with a beam of light. The beam splits, dealing 300/450/675 magic damage to the target, and 160/240/360 to another nearby enemy. For each one that dies, gain 8 Mana.Damage: 450 [300/450/675]Secondary Damage: 240 [160/240/360]",
+        "attributes": {
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            300,
+            450,
+            675,
+            1150
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc2": [
+            160,
+            240,
+            360,
+            610
+          ]
+        },
         "castTime": 0.25,
         "status": "partial",
         "effects": [
@@ -2073,6 +2467,56 @@
       "ability": {
         "name": "Patron of the Arts",
         "description": "Create a magnificent 2 hex field that lasts 5 seconds. While active, heal 100/130/225 each second and allies within the field heal 20/30/50 . Enemies take 30/45/70 magic damage and are Captivated if they have less max Health than Nasus.Captivated enemies grant bonuses to Classical champions.Heal: 130 [100/130/225]Ally Heal: 30 [20/30/50]Damage: 45 [30/45/70]",
+        "attributes": {
+          "TFTCalculationAttributes.HealthCalc1": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "TFTCalculationAttributes.HealthCalc2": [
+            20,
+            30,
+            50,
+            75
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            30,
+            45,
+            70,
+            120
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc2": [
+            150,
+            225,
+            350,
+            600
+          ],
+          "TFTCalculationAttributes.HealthCalc3": [
+            100,
+            150,
+            250,
+            375
+          ],
+          "TFTCalculationAttributes.DurabilityCalc1": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "TFTCalculationAttributes.GenericCalc1": [
+            100,
+            130,
+            225,
+            335
+          ],
+          "TFTCalculationAttributes.GenericCalc2": [
+            500,
+            650,
+            1125,
+            1675
+          ]
+        },
         "castTime": 2,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 1.0333333333333332,
@@ -2177,6 +2621,20 @@
       "ability": {
         "name": "Shuffled Playlist",
         "description": "Passive: Qiyana's ring changes color periodically, giving her Ability bonus effects.Active: Dash to strike enemies in a line, dealing 210/315/475 + 30/45/70 physical damage to the target and 105/157.5/237.5 + 15/22.5/35 to other enemies hit.Red: Deal 20% bonus damage.Green: Heal for 20% of damage dealt.Blue: Refund 10 Mana.Gold: Gain 1 gold and randomly use another effect.Damage [30/45/70]Damage: 45 + 315 = 315 + 45 [210/315/475]Secondary Damage: 22.5 + 157.5 = 50% of 45 + 315 [0.5/0.5/0.5]",
+        "attributes": {
+          "TFTCalculationAttributes.PhysicalDamageCalc1": [
+            240,
+            360,
+            545,
+            925
+          ],
+          "TFTCalculationAttributes.PhysicalDamageCalc2": [
+            120,
+            180,
+            272.5,
+            462.5
+          ]
+        },
         "castTime": 1.0333333333333332,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 0.5,
@@ -2274,6 +2732,26 @@
       "ability": {
         "name": "Hostile Measures",
         "description": "Fire a musical bar at the target, applying 2 stacks of Toxin. Toxin stacks deal 160/240/580 magic damage over 15 seconds. Additionally, apply 1 stack of Toxin to 2 nearby enemies, prioritizing unpoisoned enemies. Enemies are Captivated for 3 seconds upon Toxin application, increased to 6 seconds if their star level is less than Renata's.Captivated enemies grant bonuses to Classical champions.Damage: 240 [160/240/580]",
+        "attributes": {
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc2": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc3": [
+            175,
+            260,
+            600,
+            1000
+          ]
+        },
         "castTime": 1.5,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 1.2666666666666666,
@@ -2282,9 +2760,9 @@
           {
             "kind": "damageOverTime",
             "amount": [
-              160,
-              240,
-              580
+              175,
+              260,
+              600
             ],
             "duration": 15,
             "tickInterval": 0.25,
@@ -2297,9 +2775,9 @@
           {
             "kind": "damageOverTime",
             "amount": [
-              160,
-              240,
-              580
+              175,
+              260,
+              600
             ],
             "duration": 15,
             "tickInterval": 0.25,
@@ -2374,6 +2852,20 @@
       "ability": {
         "name": "Crocodile Rock",
         "description": "Grow larger, gaining 180/230/325 max Health for the rest of combat. Then spin, dealing 76/137/246 + 100/145/240 physical damage to adjacent enemies.Heal: 230 [180/230/325]Damage: 137 + 145 = 8% + 145 [100/145/240]",
+        "attributes": {
+          "TFTCalculationAttributes.HealthCalc1": [
+            180,
+            230,
+            325,
+            475
+          ],
+          "TFTCalculationAttributes.PhysicalDamageCalc1": [
+            176,
+            221,
+            316,
+            376
+          ]
+        },
         "castTime": 2,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 1.0333333333333332,
@@ -2472,6 +2964,14 @@
       "ability": {
         "name": "Bullets N' Roses",
         "description": "Passive: When Samira critically strikes an enemy, they become Captivated for 7 seconds.Active: Fire 10 bullets at the current target, each dealing 31/47/70 + 4/6/9 damage.Captivated enemies grant bonuses to Classical champions.Damage [4/6/9]Damage: 6 + 47 = 47 + 6 [31/47/70]",
+        "attributes": {
+          "TFTCalculationAttributes.PhysicalDamageCalc1": [
+            35,
+            53,
+            79,
+            134
+          ]
+        },
         "castTime": 1.5,
         "status": "partial",
         "effects": [
@@ -2522,6 +3022,44 @@
       "ability": {
         "name": "Livestream of Note",
         "description": "Indie: Release a stream of notes at the target while posing for the fans, dealing 550/825/1240 magic damage over 2.5 seconds.Rising Star: Release bonus notes at nearby enemies.Superstar: Toss high notes at every enemy.Damage: 825 [550/825/1240]Bonus Note Damage: 30 [20/30/45]High Note Damage: 68 [45/68/100]",
+        "attributes": {
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            520,
+            780,
+            1150,
+            1955
+          ],
+          "TFTCalculationAttributes.HealthCalc1": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "TFTCalculationAttributes.ShieldCalc1": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc2": [
+            20,
+            30,
+            45,
+            75
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc3": [
+            45,
+            68,
+            100,
+            170
+          ],
+          "TFTCalculationAttributes.GenericCalc1": [
+            6,
+            6,
+            6,
+            6
+          ]
+        },
         "castTime": 3.033333333333333,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 1.2333333333333334,
@@ -2530,9 +3068,9 @@
           {
             "kind": "damageOverTime",
             "amount": [
-              550,
-              825,
-              1240
+              520,
+              780,
+              1150
             ],
             "duration": 2.5,
             "tickInterval": 0.1,
@@ -2593,6 +3131,20 @@
       "ability": {
         "name": "Head Banger",
         "description": "Throw bombs at 3 nearby enemies and detonate them, each dealing 125/190/285 + 15/20/30 physical damage. The final blast deals 250/380/570 + 30/40/60 damage instead.Damage [15/20/30]Damage: 190 + 20 = 190 + 20 [125/190/285]Final Damage: 380 + 40 = 200% of 190 + 20 [2/2/2]",
+        "attributes": {
+          "TFTCalculationAttributes.PhysicalDamageCalc1": [
+            155,
+            230,
+            345,
+            585
+          ],
+          "TFTCalculationAttributes.PhysicalDamageCalc2": [
+            310,
+            460,
+            690,
+            1170
+          ]
+        },
         "castTime": 0.6333333333333333,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 1.2666666666666666,
@@ -2601,9 +3153,9 @@
           {
             "kind": "damage",
             "amount": [
-              140,
-              210,
-              315
+              155,
+              230,
+              345
             ],
             "damageType": "physical",
             "targets": "nearestEnemies",
@@ -2612,9 +3164,9 @@
           {
             "kind": "damage",
             "amount": [
-              140,
-              210,
-              315
+              155,
+              230,
+              345
             ],
             "damageType": "physical",
             "targets": "nearestEnemies",
@@ -2623,9 +3175,9 @@
           {
             "kind": "damage",
             "amount": [
-              280,
-              420,
-              630
+              310,
+              460,
+              690
             ],
             "damageType": "physical",
             "targets": "nearestEnemies",
@@ -2687,6 +3239,20 @@
       "ability": {
         "name": "So Sad and Lorn",
         "description": "Heal 450/575/725 . Toss bandages at the 4 nearest enemies, dealing 100/150/240 magic damage and Stunning them for 1.25/1.5/1.75 seconds.Heal: 575 [450/575/725]Damage: 150 [100/150/240]Stun Duration[1.25/1.5/1.75]",
+        "attributes": {
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            100,
+            150,
+            240,
+            410
+          ],
+          "TFTCalculationAttributes.HealthCalc1": [
+            450,
+            575,
+            725,
+            850
+          ]
+        },
         "castTime": 1.5,
         "impactDelay": 0.5666666666666667,
         "status": "partial",
@@ -2779,6 +3345,20 @@
       "ability": {
         "name": "Come Chime With Me",
         "description": "Passive: Gain the Horn of the Traveler. While equipped, casts generate XP and attacks grant bonus Mana.Active: Summon a wave of meeps that deal 265/400/650 magic damage to enemies hit, reduced by 30% for each one it passes through (minimum 30%).Damage: 400 [265/400/650]",
+        "attributes": {
+          "TFTCalculationAttributes.ManaCalc1": [
+            2,
+            7,
+            20,
+            35
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            265,
+            400,
+            690,
+            1175
+          ]
+        },
         "castTime": 1.5,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 0.9,
@@ -2789,7 +3369,7 @@
             "amount": [
               265,
               400,
-              650
+              690
             ],
             "damageType": "magic",
             "targets": "current",
@@ -2832,6 +3412,20 @@
       "ability": {
         "name": "Percussive Slam",
         "description": "Gain 275/325/375 + 110/198/356 Shield for 4 seconds. Then slam the ground, dealing 120/180/300 magic damage to adjacent enemies and Stunning them for 1.5 seconds.Shield: 325 + 198 = 10% + 325 [275/325/375]Damage: 180 [120/180/300]",
+        "attributes": {
+          "TFTCalculationAttributes.ShieldCalc1": [
+            385,
+            435,
+            485,
+            610
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            120,
+            180,
+            300,
+            510
+          ]
+        },
         "castTime": 1.0333333333333332,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 0.6666666666666666,
@@ -2889,7 +3483,7 @@
           },
           {
             "kind": "stun",
-            "duration": 1.5,
+            "duration": 1,
             "targets": "adjacentEnemies",
             "radius": 1,
             "center": "source"
@@ -2898,7 +3492,7 @@
             "kind": "status",
             "statusName": "Knockup",
             "displayName": "Knockup",
-            "duration": 1.5,
+            "duration": 1,
             "targets": "adjacentEnemies",
             "radius": 1,
             "center": "source"
@@ -2939,6 +3533,26 @@
       "ability": {
         "name": "Snack Attack",
         "description": "Heal 80/120/160 and kick a snack at the furthest enemy within 3 hexes. Dash toward it, dealing 95/145/230 physical damage in a 1 hex area.Then chow down, gaining 200% Attack Speed for the next 3 attacks and replacing them with slashes that deal 80/120/190 physical damage.Heal: 120 [80/120/160]Damage: 145 [95/145/230]Slash Damage: 120 [80/120/190]",
+        "attributes": {
+          "TFTCalculationAttributes.PhysicalDamageCalc1": [
+            95,
+            145,
+            230,
+            405
+          ],
+          "TFTCalculationAttributes.PhysicalDamageCalc2": [
+            83,
+            125,
+            210,
+            355
+          ],
+          "TFTCalculationAttributes.HealthCalc1": [
+            80,
+            120,
+            160,
+            200
+          ]
+        },
         "castTime": 1.3333333333333333,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 1,
@@ -3055,6 +3669,32 @@
       "ability": {
         "name": "You Spin Me Round (Like An Axe)",
         "description": "Throw a massive spinning record at the target, dealing 155/235/370 physical damage. The record leaves behind a vortex that lasts 3 seconds and deals 125/190/300 + 15/25/35 physical damage per second split amongst enemies within 1 hex.Damage: 235 [155/235/370]Vortex Damage [15/25/35]Vortex Damage: 25 + 190 = 190 + 25 [125/190/300]",
+        "attributes": {
+          "TFTCalculationAttributes.PhysicalDamageCalc1": [
+            155,
+            235,
+            370,
+            630
+          ],
+          "TFTCalculationAttributes.GenericCalc1": [
+            125,
+            190,
+            300,
+            510
+          ],
+          "TFTCalculationAttributes.GenericCalc2": [
+            15,
+            25,
+            35,
+            60
+          ],
+          "TFTCalculationAttributes.PhysicalDamageCalc2": [
+            140,
+            215,
+            335,
+            570
+          ]
+        },
         "castTime": 1.7666666666666666,
         "impactDelay": 1.3666666666666667,
         "status": "partial",
@@ -3138,6 +3778,20 @@
       "ability": {
         "name": "Turn Back Time",
         "description": "Passive: Rewind 30% of damage taken over 4 seconds.Active: Instantly heal all damage being rewinded + 125/150/200 Health. Then whack the current target for 230/345/675 magic damage.Heal: 150 [125/150/200]Damage: 345 [230/345/675]",
+        "attributes": {
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            230,
+            345,
+            675,
+            1150
+          ],
+          "TFTCalculationAttributes.HealthCalc1": [
+            125,
+            150,
+            200,
+            250
+          ]
+        },
         "castTime": 1.0333333333333332,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 0.4666666666666667,
@@ -3227,6 +3881,26 @@
       "ability": {
         "name": "Villainous",
         "description": "Passive: At combat start, teleport behind the current target, then become enshrouded for 15 seconds. While enshrouded, become untargetable to attacks and gain 50% Durability if at least 3 other allies are alive.Active: Deal 230/345/550 magic damage to the current target and 90/135/215 magic damage to other enemies in a semicircle. Ignore 40% of enemy Magic Resist.Damage: 345 [230/345/550]Secondary Damage: 135 [90/135/215]",
+        "attributes": {
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            230,
+            345,
+            550,
+            980
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc2": [
+            90,
+            135,
+            215,
+            385
+          ],
+          "TFTCalculationAttributes.GenericCalc1": [
+            1.35,
+            1.35,
+            1.35,
+            1.35
+          ]
+        },
         "castTime": 0.5333333333333333,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 0.26666666666666666,
@@ -3311,6 +3985,20 @@
       "ability": {
         "name": "Blow Up a Storm",
         "description": "Gain 110/198/356 + 325/400/550 Shield for 4 seconds. Stun for 1 second and deal 120/180/300 magic damage to the enemy that's dealt the most damage this combat.Shield: 400 + 198 = 10% + 400 [325/400/550]Damage: 180 [120/180/300]",
+        "attributes": {
+          "TFTCalculationAttributes.ShieldCalc1": [
+            410,
+            460,
+            660,
+            810
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            120,
+            180,
+            300,
+            500
+          ]
+        },
         "castTime": 2.5,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 1.5,
@@ -3319,8 +4007,8 @@
           {
             "kind": "shield",
             "amount": [
-              435,
-              510,
+              410,
+              460,
               660
             ],
             "duration": 4,
@@ -3406,6 +4094,26 @@
       "ability": {
         "name": "In Your House!",
         "description": "Gain 550/650/800 Shield for 4 seconds. Charge and push the target, Stunning them and other enemies hit for 1.25 seconds. Then slam them, dealing 150/225/360 physical damage. After charging, Taunt nearby enemies.Heartsteel Upgrade: Gain 25 Armor and Magic Resist and deal 0.5/0.75/1.2 + 0.5/0.75/1.2 bonus physical damage on attack. Shield: 650 [550/650/800]Damage: 225 [150/225/360]ALL OUT Damage: 0.75 + 0.75 = 75% + 75% [0.5/0.75/1.2]",
+        "attributes": {
+          "TFTCalculationAttributes.ShieldCalc1": [
+            600,
+            700,
+            850,
+            1000
+          ],
+          "TFTCalculationAttributes.PhysicalDamageCalc1": [
+            150,
+            225,
+            360,
+            615
+          ],
+          "TFTCalculationAttributes.PhysicalDamageCalc2": [
+            50,
+            75,
+            120,
+            205
+          ]
+        },
         "castTime": 1.7,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 1.2,
@@ -3414,9 +4122,9 @@
           {
             "kind": "shield",
             "amount": [
-              550,
-              650,
-              800
+              600,
+              700,
+              850
             ],
             "duration": 4,
             "targets": "self"
@@ -3525,6 +4233,14 @@
       "ability": {
         "name": "Make it Rain",
         "description": "Passive: Every 3 attacks, fire 3 missiles that deal 33/50/80 + 6/9/15 physical damage. Active: Gain 15% Attack Speed for the rest of combat.Damage [6/9/15]Damage: 50 + 9 = 50 + 9 [33/50/80]",
+        "attributes": {
+          "TFTCalculationAttributes.PhysicalDamageCalc1": [
+            41,
+            62,
+            100,
+            170
+          ]
+        },
         "castTime": 0,
         "status": "partial",
         "effects": [
@@ -3591,6 +4307,20 @@
       "ability": {
         "name": "Forbidden Cacophony",
         "description": "Fire a beam at the target for 2 seconds, dealing 260/390/625 magic damage. The energy rhythmically explodes 4 times, 30% Shredding enemies in a 1 hex area for 4 seconds, and dealing 36/54/86 magic damage each time.Shred: reduce Magic ResistDamage: 390 [260/390/625]Area Damage: 54 [36/54/86]",
+        "attributes": {
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            275,
+            415,
+            660,
+            1122
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc2": [
+            36,
+            54,
+            86,
+            153
+          ]
+        },
         "castTime": 2.4,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 0.4666666666666667,
@@ -3599,9 +4329,9 @@
           {
             "kind": "damageOverTime",
             "amount": [
-              260,
-              390,
-              625
+              275,
+              415,
+              660
             ],
             "duration": 2,
             "tickInterval": 0.16666666666666666,
@@ -3701,6 +4431,20 @@
       "ability": {
         "name": "Reverberation Devastation",
         "description": "Blast the target, dealing 175/265/450 + 25/35/60 physical damage and marking them. If they are marked, detonate it instead, dealing 262.5/397.5/675 + 37.5/52.5/90 damage.On detonation or killing a marked enemy, gain 8% Damage Amp until the end of combat.Damage [25/35/60]Damage: 265 + 35 = 265 + 35 [175/265/450]Detonation Damage: 397.5 + 52.5 = 150% of 265 + 35 [1.5/1.5/1.5]",
+        "attributes": {
+          "TFTCalculationAttributes.PhysicalDamageCalc1": [
+            200,
+            300,
+            510,
+            865
+          ],
+          "TFTCalculationAttributes.PhysicalDamageCalc2": [
+            300,
+            450,
+            765,
+            1297.5
+          ]
+        },
         "castTime": 1.2,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 0.9666666666666667,
@@ -3782,6 +4526,32 @@
       "ability": {
         "name": "A Cruel Devil's Thesis",
         "description": "Enter Demon Form, gaining 220/275/400 max Health and dealing 20/30/48 magic damage to adjacent enemies every second. Subsequent casts heal 275/350/475 and increase damage by 5/8/12 .Max Health: 275 [220/275/400]Damage: 30 [20/30/48]Heal: 350 [275/350/475]Damage Increase: 8 [5/8/12]",
+        "attributes": {
+          "TFTCalculationAttributes.HealthCalc1": [
+            220,
+            275,
+            400,
+            500
+          ],
+          "TFTCalculationAttributes.HealthCalc2": [
+            275,
+            350,
+            475,
+            600
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            20,
+            30,
+            48,
+            80
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc2": [
+            5,
+            8,
+            12,
+            20
+          ]
+        },
         "castTime": 1.5,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 0.6666666666666666,
@@ -3891,6 +4661,20 @@
       "ability": {
         "name": "Serve's Up",
         "description": "Spike a volleyball at target, dealing 350/525/850 magic damage. It bounces to an enemy behind them with the least items, dealing 110/165/265 magic damage.Damage: 525 [350/525/850]Secondary Damage: 165 [110/165/265]",
+        "attributes": {
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            350,
+            525,
+            850,
+            1445
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc2": [
+            110,
+            165,
+            265,
+            450
+          ]
+        },
         "castTime": 2,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 1.5666666666666667,
@@ -3968,6 +4752,20 @@
       "ability": {
         "name": "Girl's Best Friend",
         "description": "Passive: At 30% Health or when your strongest Annie dies, become enraged, gaining 300/500/800 max Health, 100% Attack Damage, and 200% Attack Speed that decays over 6 seconds.Active: Gain 550/650/800 Shield for 4 seconds. If enraged, refresh the decaying Attack Speed.Health[300/500/800]Shield: 650 [550/650/800]",
+        "attributes": {
+          "TFTCalculationAttributes.ShieldCalc1": [
+            550,
+            650,
+            800,
+            1000
+          ],
+          "TFTCalculationAttributes.AttackSpeedCalc1": [
+            3,
+            3,
+            3,
+            3
+          ]
+        },
         "castTime": 0.7666666666666667,
         "sampleCoverage": "first-cast-observed",
         "status": "partial",
@@ -4052,6 +4850,14 @@
       "ability": {
         "name": "Singled Out",
         "description": "Summon 10 swords around the target. After a brief delay, impale them, dealing 26/40/63 + 3/5/7 physical damage per sword.Every 8 takedowns, gain a permanent sword.Damage [3/5/7]Damage: 40 + 5 = 40 + 5 [26/40/63]",
+        "attributes": {
+          "TFTCalculationAttributes.PhysicalDamageCalc1": [
+            29,
+            45,
+            70,
+            120
+          ]
+        },
         "castTime": 1.9,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 1.3333333333333333,
@@ -4106,6 +4912,20 @@
       "ability": {
         "name": "Burn it Down",
         "description": "Passive: Start combat with 6 fox-fires and gain 2/2/4 after casting, up to 14. Then enter a flow state, moving faster and empowering subsequent casts.Active: Launch all fox-fires at the target, each dealing 28/42/400 magic damage. If in the flow, instead launch a heart at the target that deals 235/350/2000 magic damage and split the fox-fires among all enemies within 2 hexes of them.Damage: 42 [28/42/400]Secondary Damage: 350 [235/350/2000]",
+        "attributes": {
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            27,
+            40,
+            400,
+            680
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc2": [
+            235,
+            350,
+            2000,
+            2720
+          ]
+        },
         "castTime": 1.5,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 1.1333333333333333,
@@ -4135,8 +4955,8 @@
           {
             "kind": "damage",
             "amount": [
-              28,
-              42,
+              27,
+              40,
               400
             ],
             "damageType": "magic",
@@ -4179,6 +4999,32 @@
       "ability": {
         "name": "Blue Cow Crying in the Rain",
         "description": "Heal 285/320/2000 , increased by up to 100% based on missing Health. Then slam the target, knocking up enemies within 3 hexes of them for 1.5/1.75/8 seconds and dealing 100/150/2500 magic damage to all enemies hit.Heal: 320 [285/320/2000]Stun Duration[1.5/1.75/8]Damage: 150 [100/150/2500]",
+        "attributes": {
+          "TFTCalculationAttributes.HealthCalc1": [
+            285,
+            320,
+            2000,
+            3000
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            100,
+            150,
+            2500,
+            1500
+          ],
+          "TFTCalculationAttributes.GenericCalc1": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "TFTCalculationAttributes.DurabilityCalc1": [
+            1.15,
+            1.15,
+            1.15,
+            1.15
+          ]
+        },
         "castTime": 1.2,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 0.7,
@@ -4291,6 +5137,26 @@
       "ability": {
         "name": "Spotlight",
         "description": "Call down a spotlight on the target, dealing 315/475/2250 magic damage. All enemies within 2 hexes of them split 340/510/2750 magic damage. If the target dies, split excess damage between the 2 nearest enemies.Heartsteel Upgrade: Fire 5 blasts at target that deal 30/45/72 magic damage. Damage: 475 [315/475/2250]Split Damage: 510 [340/510/2750]Heartsteel Upgrade Damage: 45 [30/45/72]",
+        "attributes": {
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            315,
+            475,
+            2250,
+            3825
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc2": [
+            35,
+            52,
+            72,
+            122
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc3": [
+            340,
+            510,
+            2750,
+            4250
+          ]
+        },
         "castTime": 1.5,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 0.9666666666666667,
@@ -4383,6 +5249,20 @@
       "ability": {
         "name": "Between Worlds Apart",
         "description": "Blink away and fire a blast through the best line. The blast deals 320/480/2000 magic damage to the 2 highest Health enemies, and 95/145/1500 magic damage to the rest. Then, blink back.Damage: 480 [320/480/2000]Secondary Damage: 145 [95/145/1500]",
+        "attributes": {
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            95,
+            145,
+            1500,
+            840
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc2": [
+            320,
+            480,
+            2000,
+            3400
+          ]
+        },
         "castTime": 2,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 1,
@@ -4476,6 +5356,20 @@
       "ability": {
         "name": "Sword of Truth",
         "description": "Heal 156/281/505 + 350/400/2400 , then fire a wave towards the current target, dealing 70/105/2800 physical damage to enemies hit and 10% Weakening them for 4 seconds. Weaken: Reduce Damage DealtHeal: 400 + 281 = 12% + 400 [350/400/2400]Damage: 105 [70/105/2800]",
+        "attributes": {
+          "TFTCalculationAttributes.HealthCalc1": [
+            531,
+            591,
+            1656,
+            2156
+          ],
+          "TFTCalculationAttributes.PhysicalDamageCalc1": [
+            70,
+            105,
+            1500,
+            2000
+          ]
+        },
         "castTime": 1.8,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 1.2333333333333334,
@@ -4496,7 +5390,7 @@
             "amount": [
               70,
               105,
-              2800
+              1500
             ],
             "damageType": "physical",
             "targets": "nearestEnemies",
@@ -4568,6 +5462,20 @@
       "ability": {
         "name": "Left Hand Free",
         "description": "For the next 2 attacks, gain 125% Attack Speed, dash to targets, and replace attacks with a cone of 5 bullets that deal 42/63/325 + 5/7/35 physical damage each. On kill, empower an additional attack.Damage [5/7/35]Damage: 63 + 7 = 63 + 7 [42/63/325]",
+        "attributes": {
+          "TFTCalculationAttributes.PhysicalDamageCalc1": [
+            47,
+            70,
+            360,
+            585
+          ],
+          "TFTCalculationAttributes.AttackSpeedCalc1": [
+            2.25,
+            2.25,
+            2.25,
+            2.25
+          ]
+        },
         "castTime": 0,
         "sampleCoverage": "first-cast-observed",
         "status": "partial",
@@ -4641,6 +5549,20 @@
       "ability": {
         "name": "String Quartet",
         "description": "Passive: Convert 1% bonus Attack Speed into 0.8% Attack Damage.Attacks summon violins that attack in unison, dealing 25/38/124 physical damage and Captivating the target for 4 seconds. Every 4th attack is empowered, dealing 80/120/744 + 14/21/104 physical damage and resetting the violins.On the 4th sequence onwards, all violins remain out, Jhin gains infinite range, and attacks pierce, dealing 60% reduced damage for each target hit.Violin Damage: 38 [25/38/124]Damage [14/21/104]Damage: 120 + 21 = 120 + 21 [80/120/744]",
+        "attributes": {
+          "TFTCalculationAttributes.PhysicalDamageCalc1": [
+            25,
+            38,
+            124,
+            210
+          ],
+          "TFTCalculationAttributes.PhysicalDamageCalc2": [
+            94,
+            141,
+            848,
+            2618
+          ]
+        },
         "castTime": 0.25,
         "canCast": false,
         "status": "partial",
@@ -4680,6 +5602,14 @@
       "ability": {
         "name": "Boom Boom POW POW",
         "description": "Rapidly fire 16 missiles at nearby enemies, each dealing 43/65/350 + 6/9/30 physical damage.Number of Missiles: 16 = 16 + 1 per 35% bonus [16/16/16]Damage [6/9/30]Damage: 65 + 9 = 65 + 9 [43/65/350]",
+        "attributes": {
+          "TFTCalculationAttributes.PhysicalDamageCalc1": [
+            51,
+            77,
+            380,
+            690
+          ]
+        },
         "castTime": 2.3,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 1.4666666666666666,
@@ -4688,8 +5618,8 @@
           {
             "kind": "missiles",
             "amount": [
-              49,
-              74,
+              51,
+              77,
               380
             ],
             "damageType": "physical",
@@ -4746,6 +5676,32 @@
       "ability": {
         "name": "Stairway to Hell",
         "description": "Passive: Attacks deal 40/60/500 bonus magic damage.Active: For 4 seconds, gain 80% Attack Speed, infinite range, and summon a sword with each attack. Afterwards, rain swords on the target, dealing 180/270/2000 to all enemies within 2 hexes, plus 42/63/480 magic damage to the target for each sword.Passive Damage: 60 [40/60/500]Area Damage: 270 [180/270/2000]Sword Damage: 63 [42/63/480]",
+        "attributes": {
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            45,
+            67,
+            500,
+            380
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc2": [
+            180,
+            270,
+            2000,
+            2450
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc3": [
+            45,
+            68,
+            480,
+            800
+          ],
+          "TFTCalculationAttributes.AttackSpeedCalc1": [
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
         "castTime": 0.7,
         "sampleCoverage": "first-cast-observed",
         "status": "partial",
@@ -4848,6 +5804,20 @@
       "ability": {
         "name": "Coordinated Light Show",
         "description": "Gain 600/750/2000 Shield for 4 seconds. Call down 7/7/25 beams of light on nearby enemies, each dealing 50/75/1500 magic damage and reducing their target's Magic Resist by 4.Shield: 750 [600/750/2000]Damage: 75 [50/75/1500]",
+        "attributes": {
+          "TFTCalculationAttributes.ShieldCalc1": [
+            625,
+            775,
+            1500,
+            2500
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            50,
+            75,
+            1500,
+            2550
+          ]
+        },
         "castTime": 3.533333333333333,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 0.7666666666666666,
@@ -4856,9 +5826,9 @@
           {
             "kind": "shield",
             "amount": [
-              600,
-              750,
-              2000
+              625,
+              775,
+              1500
             ],
             "duration": 4,
             "targets": "self"
@@ -4918,7 +5888,7 @@
       "stats": {
         "hp": 1000,
         "damage": 10,
-        "attackSpeed": 0.9,
+        "attackSpeed": 0.85,
         "armor": 65,
         "magicResist": 65,
         "range": 1,
@@ -4939,6 +5909,26 @@
       "ability": {
         "name": "Pursue Sin (The Soul Nail Song)",
         "description": "Passive: Attacks deal 50/75/500 bonus magic damage. All damage Locke deals to enemies is increased by 15% for each mark he has applied to them.Active: Hurl 3 Soul Nails at the furthest enemy within 4 hexes, each dealing 15/22/400 magic damage and marking all enemies hit. Then, teleport to the enemy and deal 125/185/2500 magic damage.Damage on Attack: 75 [50/75/500]Nail Damage: 22 [15/22/400]Final Damage: 185 [125/185/2500]",
+        "attributes": {
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            15,
+            22,
+            400,
+            680
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc2": [
+            50,
+            75,
+            500,
+            850
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc3": [
+            125,
+            185,
+            2500,
+            4250
+          ]
+        },
         "castTime": 2,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 0.7666666666666666,
@@ -5050,6 +6040,20 @@
       "ability": {
         "name": "Chain of Blues",
         "description": "Fire 30/30/60 missiles split between the 3 closest enemies that each deal 19/29/200 magic damage and apply a stack of Blues. For every 3 stacks of Blues, enemies take 5% more damage from this Ability.Missile Count[30/30/60]Damage: 29 [19/29/200]",
+        "attributes": {
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            19,
+            29,
+            200,
+            340
+          ],
+          "TFTCalculationAttributes.GenericCalc1": [
+            0.0167,
+            0.0167,
+            0.0167,
+            0.0167
+          ]
+        },
         "castTime": 2.3,
         "status": "partial",
         "effects": [
@@ -5117,6 +6121,20 @@
       "ability": {
         "name": "Dragon Force",
         "description": "Passive: At 70%/70%/95% Health, transform into Dragon Form. While transformed, gain 250/450/3000 max Health, 150%/150%/250% Attack Speed, and every 3rd attacks deals 100/150/3000 bonus magic damage in a 1 hex area.Active: Gain 10% + 350/400/1000 Shield for 4 seconds.Health[250/450/3000]Damage: 150 [100/150/3000]Shield: 400 + 10% = 10% + 400 [350/400/1000]",
+        "attributes": {
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            100,
+            150,
+            3000,
+            1800
+          ],
+          "TFTCalculationAttributes.AttackSpeedCalc1": [
+            2.5,
+            2.5,
+            3.5,
+            2.5
+          ]
+        },
         "castTime": 0.26666666666666666,
         "status": "partial",
         "effects": [
@@ -5211,6 +6229,32 @@
       "ability": {
         "name": "Dark Passage (Reprise)",
         "description": "Passive: Every 6 seconds, Captivate the farthest enemy who is not already Captivated for 12 seconds.Active: Heal 300/400/2000 . Then drain 80/100/1000 max Health from up to 3 nearby enemies over 3 seconds. While draining, gain 15% Durability.Captivated enemies grant bonuses to Classical champions.Heal: 400 [300/400/2000]Health Drain: 100 [80/100/1000]",
+        "attributes": {
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            50,
+            75,
+            1000,
+            1700
+          ],
+          "TFTCalculationAttributes.HealthCalc1": [
+            340,
+            475,
+            1500,
+            2550
+          ],
+          "TFTCalculationAttributes.GenericCalc1": [
+            4.1667,
+            6.25,
+            83.3333,
+            141.6667
+          ],
+          "TFTCalculationAttributes.DurabilityCalc1": [
+            1.15,
+            1.15,
+            1.15,
+            1.15
+          ]
+        },
         "castTime": 3.033333333333333,
         "sampleCoverage": "first-cast-observed",
         "status": "partial",
@@ -5218,9 +6262,9 @@
           {
             "kind": "heal",
             "amount": [
-              300,
-              400,
-              2000
+              340,
+              475,
+              1500
             ],
             "targets": "self"
           },
@@ -5297,6 +6341,38 @@
       "ability": {
         "name": "Darkest Hour",
         "description": "Passive: On cast or when hit, tumble and gain 50% Durability for 2 seconds. (4 second cooldown)Active: Gain demonic power, enhancing the next 3 attacks to deal 175/265/2400 physical damage + 1.5%/2.5%/20% of the target's max Health as true damage.Durability: 50% [0.5/0.5/0.5]Damage: 265 [175/265/2400]Max Health Damage[0.015/0.025/0.2]",
+        "attributes": {
+          "TFTCalculationAttributes.GenericCalc1": [
+            0.2222,
+            0.2222,
+            0.2222,
+            0.2222
+          ],
+          "TFTCalculationAttributes.GenericCalc2": [
+            1.8,
+            1.8,
+            1.8,
+            1.8
+          ],
+          "TFTCalculationAttributes.DurabilityCalc1": [
+            0.7778,
+            0.7778,
+            0.7778,
+            0.7778
+          ],
+          "TFTCalculationAttributes.PhysicalDamageCalc1": [
+            175,
+            265,
+            2400,
+            3000
+          ],
+          "TFTCalculationAttributes.GenericCalc3": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
         "castTime": 0.26666666666666666,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 1.3,
@@ -5400,6 +6476,20 @@
       "ability": {
         "name": "The Tricks of the Many Mythical Tricksters",
         "description": "Heal 108/194/350 + 375/450/2000 and send out 6 clones in a 2 Hex circle that quickly return. Clones steal 5 Armor and Magic Resist from enemies they pass through and deal 30/45/2500 physical damage. When they return, Wukong gains the stolen defenses.Heal: 450 + 194 = 8% + 450 [375/450/2000]Damage: 45 [30/45/2500]",
+        "attributes": {
+          "TFTCalculationAttributes.HealthCalc1": [
+            508,
+            608,
+            2108,
+            2608
+          ],
+          "TFTCalculationAttributes.PhysicalDamageCalc1": [
+            30,
+            45,
+            2500,
+            4250
+          ]
+        },
         "castTime": 1.5,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 0.5,
@@ -5408,8 +6498,8 @@
           {
             "kind": "heal",
             "amount": [
-              483,
-              558,
+              508,
+              608,
               2108
             ],
             "targets": "self"
@@ -5521,6 +6611,32 @@
       "ability": {
         "name": "Feathers Flying Like Leaves on the Wind",
         "description": "Summon 30/30/60 feathers that strike the target, each dealing 22/33/150 + 3/5/16 physical damage and reducing Armor by 1.Damage [3/5/16]Damage: 33 + 5 = 33 + 5 [22/33/150]",
+        "attributes": {
+          "TFTCalculationAttributes.PhysicalDamageCalc1": [
+            26,
+            40,
+            166,
+            282
+          ],
+          "TFTCalculationAttributes.PhysicalDamageCalc2": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "TFTCalculationAttributes.PhysicalDamageCalc3": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "TFTCalculationAttributes.GenericCalc1": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
         "castTime": 2.4,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 1.9333333333333333,
@@ -5529,8 +6645,8 @@
           {
             "kind": "damage",
             "amount": [
-              25,
-              38,
+              26,
+              40,
               166
             ],
             "damageType": "physical",
@@ -5606,6 +6722,38 @@
       "ability": {
         "name": "Last Breath",
         "description": "Dash and thrust forward, dealing 180/270/1400 physical damage to enemies in a line.Every 3rd cast, knock up the target and deal 400/600/2500 physical damage. Then slam them down, dealing 180/270/2000 + 30/45/200 physical damage to enemies within 1/1/2 Hex.Damage: 270 [180/270/1400]Knockup Damage: 600 [400/600/2500]Slam Damage [30/45/200]Slam Damage: 270 + 45 = 270 + 45 [180/270/2000]",
+        "attributes": {
+          "TFTCalculationAttributes.PhysicalDamageCalc1": [
+            180,
+            270,
+            1400,
+            2380
+          ],
+          "TFTCalculationAttributes.PhysicalDamageCalc2": [
+            400,
+            600,
+            2500,
+            4250
+          ],
+          "TFTCalculationAttributes.GenericCalc1": [
+            180,
+            270,
+            2000,
+            3400
+          ],
+          "TFTCalculationAttributes.GenericCalc2": [
+            30,
+            45,
+            200,
+            340
+          ],
+          "TFTCalculationAttributes.PhysicalDamageCalc3": [
+            210,
+            315,
+            2200,
+            3740
+          ]
+        },
         "castTime": 1,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 0.3,
@@ -5702,6 +6850,50 @@
       "ability": {
         "name": "Two Sides",
         "description": "Passive: This ability scales Attack Damage or Ability Power, whichever is higher. Attacks deal 58/87/130.5 physical damage.Active: Rapidly strike the target and up to 2 nearby enemies 10/10/30 times, each dealing 40/60/350 physical damage. After the assault, unleash a massive slash that deals 185/280/1500 physical damage to target.Heartsteel Upgrade: Casts strike 2 more times and ignore 25% of Armor. Passive Damage: 87 [58/87/130.5]Strike Damage: 60 [40/60/350]Final Damage: 280 [185/280/1500]",
+        "attributes": {
+          "TFTCalculationAttributes.PhysicalDamageCalc1": [
+            42,
+            63,
+            350,
+            595
+          ],
+          "TFTCalculationAttributes.PhysicalDamageCalc2": [
+            235,
+            350,
+            1500,
+            1500
+          ],
+          "TFTCalculationAttributes.PhysicalDamageCalc3": [
+            58,
+            87,
+            130.5,
+            175
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            42,
+            63,
+            350,
+            595
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc2": [
+            235,
+            350,
+            1500,
+            1500
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc3": [
+            58,
+            87,
+            130.5,
+            175
+          ],
+          "TFTCalculationAttributes.GenericCalc1": [
+            1.3,
+            1.3,
+            1.3,
+            1.3
+          ]
+        },
         "castTime": 1.7,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 0.6666666666666666,
@@ -5710,8 +6902,8 @@
           {
             "kind": "missiles",
             "amount": [
-              40,
-              60,
+              42,
+              63,
               350
             ],
             "damageType": "physical",
@@ -5733,8 +6925,8 @@
           {
             "kind": "damage",
             "amount": [
-              185,
-              280,
+              235,
+              350,
               1500
             ],
             "damageType": "physical",
@@ -5793,6 +6985,26 @@
       "ability": {
         "name": "Danse Macabre",
         "description": "Play an epic solo, restoring 104/187/337 + 440/525/2000 Health and creating a 2 Hex zone that deals 25/40/1250 magic damage each second to enemies. The final note deals 100/150/2400 damage to enemies within and 20% Slows them for 4 seconds.Slow: Reduce Attack SpeedHeal: 525 + 187 = 8% + 525 [440/525/2000]Damage: 40 [25/40/1250]Final Damage: 150 [100/150/2400]",
+        "attributes": {
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            100,
+            150,
+            2400,
+            3000
+          ],
+          "TFTCalculationAttributes.HealthCalc1": [
+            579,
+            669,
+            1604,
+            2104
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc2": [
+            25,
+            40,
+            1250,
+            1000
+          ]
+        },
         "castTime": 0.26666666666666666,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 0.5333333333333333,
@@ -5917,6 +7129,38 @@
       "ability": {
         "name": "Girl, Put Your Records On (Your Head)",
         "description": "Throw a spinning disc that deals 195/295/1500 magic damage and stacks on the target's head, reducing their Magic Resist by 1 every second. When they have 5 discs, the stack topples over, dealing 40% of the stacked discs' total damage to the target and another 40% split among 4 nearby enemies.If an enemy dies with a disc, it passes to another enemy.Damage: 295 [195/295/1500]",
+        "attributes": {
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            200,
+            300,
+            1500,
+            2550
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc2": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "TFTCalculationAttributes.GenericCalc1": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "TFTCalculationAttributes.GenericCalc2": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "TFTCalculationAttributes.GenericCalc3": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
         "castTime": 1.7,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 1.3333333333333333,
@@ -5925,8 +7169,8 @@
           {
             "kind": "damage",
             "amount": [
-              195,
-              295,
+              200,
+              300,
               1500
             ],
             "damageType": "magic",
@@ -5995,6 +7239,26 @@
       "ability": {
         "name": "Cannonball!",
         "description": "Charge up for 2/2/1 seconds, gaining 15%/15%/50% Durability and healing for 475/525/2500 + 156/281/505 . Then leap and crash on the target, dealing 250/375/3500 magic damage to adjacent enemies and briefly knocking them up.Heal: 281 + 525 = 12% + 525 [475/525/2500]Damage: 375 [250/375/3500]",
+        "attributes": {
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            250,
+            375,
+            3500,
+            9999
+          ],
+          "TFTCalculationAttributes.HealthCalc1": [
+            631,
+            681,
+            1656,
+            3156
+          ],
+          "TFTCalculationAttributes.DurabilityCalc1": [
+            1.15,
+            1.15,
+            1.5,
+            1.5
+          ]
+        },
         "castTime": 3.333333333333333,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 2,
@@ -6123,6 +7387,26 @@
       "ability": {
         "name": "Sk8er Gurl",
         "description": "Skateboard through the longest line of unpainted enemies, dealing 70/105/5000 + 10/15/999 physical damage to enemies hit and spray-painting them and any hexes along the path. Enemies covered in paint or standing in painted hexes are 10% Vulnerable.After every 3rd cast, ignite the paint, dealing 227.5/341.25/16250 + 32.5/48.75/3246.75 physical damage to all enemies who are painted or are standing in a painted hex.Vulnerable: Increase Damage TakenDamage [10/15/999]Damage: 105 + 15 = 105 + 15 [70/105/5000]Ignite Damage: 341.25 + 48.75 = 325% of 105 + 15 [3.25/3.25/3.25]",
+        "attributes": {
+          "TFTCalculationAttributes.PhysicalDamageCalc1": [
+            80,
+            120,
+            5999,
+            12000
+          ],
+          "TFTCalculationAttributes.PhysicalDamageCalc2": [
+            80,
+            120,
+            5999,
+            12000
+          ],
+          "TFTCalculationAttributes.PhysicalDamageCalc3": [
+            260,
+            390,
+            19496.75,
+            39000
+          ]
+        },
         "castTime": 0.7333333333333333,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 0.23333333333333334,
@@ -6212,6 +7496,32 @@
       "ability": {
         "name": "Killin' Like Domino",
         "description": "B-Side Passive: After every 4 takedowns, gain 1/1/10 Player Health.Active: Rapidly slash through the current target, dealing 520/780/9999 magic damage, increased by 50% against Tanks. While casting, gain 25% Durability and become untargetable by attacks. Afterwards, blink over the target and throw a bomb that deals 560/875/9999 magic damage split amongst all enemies within 2/2/8 hexes.Damage: 780 [520/780/9999]Explosion Damage: 875 [560/875/9999]",
+        "attributes": {
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            550,
+            835,
+            9999,
+            20000
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc2": [
+            91.6667,
+            139.1667,
+            1666.5,
+            3333.3333
+          ],
+          "TFTCalculationAttributes.DurabilityCalc1": [
+            1.3,
+            1.3,
+            1.3,
+            1.3
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc3": [
+            560,
+            875,
+            9999,
+            20000
+          ]
+        },
         "castTime": 3.433333333333333,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 0.3,
@@ -6276,8 +7586,8 @@
           {
             "kind": "damage",
             "amount": [
-              520,
-              780,
+              550,
+              835,
               9999
             ],
             "damageType": "magic",
@@ -6286,8 +7596,8 @@
           {
             "kind": "damage",
             "amount": [
-              86.6667,
-              130,
+              91.6667,
+              139.1667,
               1666.5
             ],
             "damageType": "magic",
@@ -6308,28 +7618,60 @@
       "role": "Attack Marksman",
       "stats": {
         "hp": 900,
-        "damage": 60,
+        "damage": 65,
         "attackSpeed": 0.8,
         "armor": 45,
         "magicResist": 45,
         "range": 5,
         "critChance": 0.25,
         "critMultiplier": 1.4,
-        "initialMana": 40,
+        "initialMana": 50,
         "mana": 180,
         "abilityPower": 100,
         "manaRegen": 0
       },
       "damageByStar": [
-        60,
-        90,
-        135
+        65,
+        97.5,
+        146.25
       ],
       "attackMana": 10,
       "damageTakenManaRate": 0,
       "ability": {
         "name": "BANG BANG BANGERS",
         "description": "Passive: Gain a Chakram every 4 attacks, up to 15. Attacks deal 7/10/200 bonus physical damage for every Chakram equipped. After collecting 15, gain 30%/30%/500% Attack Damage and infinite range.Active: Fire bolts at the 3 nearest enemies that deal 315/475/3000 + 60/90/300 physical damage, then split into 16 bolts that deal 47.25/71.25/3000 + 9/13.5/300 physical damage to enemies they pass through. Gain 75% Attack Speed for 4 seconds.Heartsteel Upgrade: Start combat with 5 Chakrams equipped.Chakram Damage: 10 [7/10/200]Damage [60/90/300]Damage: 475 + 90 = 475 + 90 [315/475/3000]Bolt Damage: 71.25 + 13.5 = 15% of 475 + 90 [0.15/0.15/1]",
+        "attributes": {
+          "TFTCalculationAttributes.PhysicalDamageCalc1": [
+            375,
+            565,
+            8300,
+            9500
+          ],
+          "TFTCalculationAttributes.PhysicalDamageCalc2": [
+            56.25,
+            84.75,
+            8300,
+            9500
+          ],
+          "TFTCalculationAttributes.PhysicalDamageCalc3": [
+            9,
+            14,
+            200,
+            300
+          ],
+          "TFTCalculationAttributes.AttackSpeedCalc1": [
+            1.75,
+            1.75,
+            1.75,
+            1.75
+          ],
+          "TFTCalculationAttributes.GenericCalc1": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
         "castTime": 2.2666666666666666,
         "impactDelay": 1.0666666666666667,
         "status": "partial",
@@ -6339,7 +7681,7 @@
             "amount": [
               375,
               565,
-              3300
+              8300
             ],
             "damageType": "physical",
             "targets": "nearestEnemies",
@@ -6391,8 +7733,8 @@
         "hp": 1300,
         "damage": 80,
         "attackSpeed": 0.6,
-        "armor": 60,
-        "magicResist": 60,
+        "armor": 65,
+        "magicResist": 65,
         "range": 1,
         "critChance": 0.25,
         "critMultiplier": 1.4,
@@ -6411,6 +7753,44 @@
       "ability": {
         "name": "Big Business",
         "description": "Passive: While Dr. Mundo has 3000 max Health or more, he becomes Pumped Up, gaining 25%/25%/300% max Health and causing attacks to deal an additional 39/70/4212 + 50/75/1000 magic damage.Active: Restore 130/234/4212 + 425/475/3000 Health over 5/5/3.5 seconds and deal 13/23/168 + 12/16/50 magic damage each second to all enemies within 2/2/5 hexes.Pumped Up Damage: 70 + 75 = 3% + 75[50/75/1000]Heal: 234 + 475 = 10% + 475[425/475/3000]Damage: 23 + 16 = 1% + 16 [12/16/50]",
+        "attributes": {
+          "TFTCalculationAttributes.HealthCalc1": [
+            39,
+            39,
+            1300,
+            1300
+          ],
+          "TFTCalculationAttributes.HealthCalc2": [
+            156,
+            156,
+            1300,
+            1300
+          ],
+          "TFTCalculationAttributes.HealthCalc3": [
+            13,
+            13,
+            52,
+            52
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            89,
+            114,
+            2300,
+            3300
+          ],
+          "TFTCalculationAttributes.GenericCalc1": [
+            606,
+            706,
+            4300,
+            5300
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc2": [
+            25,
+            29,
+            102,
+            102
+          ]
+        },
         "castTime": 0.26666666666666666,
         "sampleCoverage": "first-cast-observed",
         "status": "partial",
@@ -6506,6 +7886,32 @@
       "ability": {
         "name": "Glimmer in the Night",
         "description": "Passive: Attacks deal 60/90/1000 bonus magic damage to the target and 22/35/500 to other enemies in a cone. Dash to new targets.Active: Summon a massive pair of scissors over the battlefield. After a short delay, snip a horizontal line on the target, dealing 90/135/4000 magic damage to all enemies hit + 830/1300/8000 split between them. If 1 or fewer enemies are hit, refund 50/50/200 Mana.Bonus Damage: 90 [60/90/1000]Cone Damage: 35 [22/35/500]Row Damage: 135 [90/135/4000]Split Damage: 1300 [830/1300/8000]",
+        "attributes": {
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            60,
+            90,
+            1000,
+            9999
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc2": [
+            22,
+            35,
+            500,
+            9999
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc3": [
+            90,
+            135,
+            4000,
+            99999
+          ],
+          "TFTCalculationAttributes.GenericCalc1": [
+            870,
+            1375,
+            8000,
+            99999
+          ]
+        },
         "castTime": 2,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 0.06666666666666667,
@@ -6580,6 +7986,20 @@
       "ability": {
         "name": "Hymn of the Heaven's Gale",
         "description": "Fire celestial dragons at up to 3 nearby enemies, each dealing 155/250/9999 magic damage.After 4/4/1 casts, the arena is enveloped by the Heaven's Gale, dealing 1950/3000/9000 magic damage to every enemy over 45 seconds.Damage: 250 [155/250/9999]Storm Damage: 3000 [1950/3000/9000]",
+        "attributes": {
+          "TFTCalculationAttributes.MagicDamageCalc2": [
+            155,
+            250,
+            9999,
+            20000
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            1950,
+            3000,
+            9000,
+            9000
+          ]
+        },
         "castTime": 1.5,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 1.6666666666666667,
@@ -6620,7 +8040,7 @@
       ],
       "role": "Attack Fighter",
       "stats": {
-        "hp": 1200,
+        "hp": 1300,
         "damage": 60,
         "attackSpeed": 0.85,
         "armor": 70,
@@ -6643,6 +8063,38 @@
       "ability": {
         "name": "Celestial Combo To Impress The Heavens",
         "description": "Unleash a devastating 2/2/99-part combo attack, starting from Dragon Slam and performing moves in sequence. Subsequent casts increase the length of the combo.Dragon Slam: Deal 175/280/9900 + 15/20/660 physical damage to the target. Other enemies within 2 hexes take 40% of the damage.Tempest Spin: Deal 236.25/378/13365 + 20.25/27/891 physical damage to the target, knocking them up for 1/1/10 second. Other enemies within 1 hex take 50% of the damage.Celestial Punch: Deal 437.5/700/24750 + 37.5/50/1650 physical damage to the target and mark them. If they are already marked, the punch strikes their core, dealing 400% bonus true damage.Damage [15/20/660]Damage: 280 + 20 = 280 + 20 [175/280/9900]Spin Damage: 378 + 27 = 135% of 280 + 20 [1.35/1.35/1.35]Punch Damage: 700 + 50 = 250% of 280 + 20 [2.5/2.5/2.5]",
+        "attributes": {
+          "TFTCalculationAttributes.PhysicalDamageCalc1": [
+            215,
+            340,
+            10560,
+            10560
+          ],
+          "TFTCalculationAttributes.PhysicalDamageCalc2": [
+            290.25,
+            459,
+            14256,
+            14256
+          ],
+          "TFTCalculationAttributes.GenericCalc1": [
+            96.75,
+            153,
+            4752,
+            4752
+          ],
+          "TFTCalculationAttributes.PhysicalDamageCalc3": [
+            483.75,
+            765,
+            23760,
+            23760
+          ],
+          "TFTCalculationAttributes.GenericCalc2": [
+            2,
+            2,
+            99,
+            99
+          ]
+        },
         "castTime": 1.5,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 0.3666666666666667,
@@ -6651,8 +8103,8 @@
           {
             "kind": "damage",
             "amount": [
-              190,
-              300,
+              215,
+              340,
               10560
             ],
             "damageType": "physical",
@@ -6663,8 +8115,8 @@
           {
             "kind": "damage",
             "amount": [
-              256.5,
-              405,
+              290.25,
+              459,
               14256
             ],
             "damageType": "physical",
@@ -6675,9 +8127,9 @@
           {
             "kind": "damage",
             "amount": [
-              475,
-              750,
-              26400
+              483.75,
+              765,
+              23760
             ],
             "damageType": "physical",
             "targets": "adjacentEnemies",
@@ -6749,8 +8201,8 @@
       "role": "Attack Caster",
       "stats": {
         "hp": 900,
-        "damage": 80,
-        "attackSpeed": 0.8,
+        "damage": 85,
+        "attackSpeed": 0.85,
         "armor": 45,
         "magicResist": 45,
         "range": 4,
@@ -6762,15 +8214,23 @@
         "manaRegen": 0
       },
       "damageByStar": [
-        80,
-        120,
-        180
+        85,
+        127.5,
+        190
       ],
       "attackMana": 10,
       "damageTakenManaRate": 0.05,
       "ability": {
         "name": "Pinball Wizard",
         "description": "Fire a pinball towards the target, dealing 150/225/1337 + 15/25/908 physical damage. After hitting an enemy, it continues bouncing until damaging enemies 12 times, reducing its damage by 30% each hit. (Minimum damage: 20%)Damage [15/25/908]Damage: 225 + 25 = 225 () + 25 ()[150/225/1337]",
+        "attributes": {
+          "TFTCalculationAttributes.PhysicalDamageCalc1": [
+            165,
+            250,
+            2245,
+            10907
+          ]
+        },
         "castTime": 1.0333333333333332,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 2.433333333333333,
@@ -6815,7 +8275,7 @@
       ],
       "role": "Magic Fighter",
       "stats": {
-        "hp": 1200,
+        "hp": 1250,
         "damage": 75,
         "attackSpeed": 0.5,
         "armor": 65,
@@ -6838,6 +8298,32 @@
       "ability": {
         "name": "Hand of Doom",
         "description": "Briefly gain 40% Durability. Summon a claw that deals 100/150/800 magic damage in a massive line. The 4 closest enemies take 25% more damage and are pulled towards Mordekaiser.For the rest of combat, gain 20% Omnivamp, +1 Attack Range, and replace attacks with a slam that deals 300/480/3000 magic damage to the target and 70/105/1500 damage to other enemies within 2 hexes.Claw Damage: 150 [100/150/800]Slam Target Damage: 480 [300/480/3000]Slam Circle Damage: 105 [70/105/1500]",
+        "attributes": {
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            315,
+            500,
+            3000,
+            3000
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc2": [
+            70,
+            105,
+            1500,
+            1500
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc3": [
+            100,
+            150,
+            800,
+            800
+          ],
+          "TFTCalculationAttributes.DurabilityCalc1": [
+            0.4,
+            0.4,
+            0.4,
+            0.4
+          ]
+        },
         "castTime": 1.5,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 1.0666666666666667,
@@ -6941,6 +8427,38 @@
       "ability": {
         "name": "Pounce Party/Dance of Life",
         "description": "Pounce Party: Pounce 4/4/99 times on enemies, dealing 140/210/2000 magic damage, increased by 40%/40%/75% each pounce.Dance of Life: Heal 325/500/2000 . Hurl a javelin at the target, dealing 360/540/3000 magic damage and scattering 3 flowers around them. Flowers deal 80/120/500 magic damage to enemies in a 1 Hex radius after a brief delay.Casts Pounce Party in Cougar Form and Dance of Life in Human form.Heal: 500 [325/500/2000]Spear Damage: 540 [360/540/3000]Flower Damage: 120 [80/120/500]Pounce Damage: 210 [140/210/2000]",
+        "attributes": {
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            360,
+            540,
+            8000,
+            9999
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc2": [
+            150,
+            225,
+            4000,
+            4000
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc3": [
+            80,
+            120,
+            500,
+            850
+          ],
+          "TFTCalculationAttributes.DurabilityCalc1": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "TFTCalculationAttributes.HealthCalc1": [
+            350,
+            525,
+            2000,
+            5100
+          ]
+        },
         "castTime": 1.8666666666666667,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 0.3666666666666667,
@@ -6961,9 +8479,9 @@
           {
             "kind": "damage",
             "amount": [
-              140,
-              210,
-              2000
+              150,
+              225,
+              4000
             ],
             "damageType": "magic",
             "targets": "nearestEnemies",
@@ -7043,6 +8561,14 @@
       "ability": {
         "name": "It's the Time to Disco!",
         "description": "Passive: Gain 10/10/40 Mana Regen. Slowly roll around a disco ball, dealing 120/180/1500 magic damage to all enemies it passes through.Active: For the rest of combat, move faster and increase the size and damage of the disco ball by 30%/30%/200%.DA_Nunu19_details_0[120/180/1500]",
+        "attributes": {
+          "TFTCalculationAttributes.MagicDamageCalc3": [
+            2000,
+            2000,
+            2000,
+            3400
+          ]
+        },
         "castTime": 0,
         "sampleCoverage": "first-cast-observed",
         "status": "partial",
@@ -7140,6 +8666,32 @@
       "ability": {
         "name": "Execute Gon' Give it to Ya",
         "description": "Passive: Whenever an enemy drops below 8% + 2%/2%/85% max Health, instantly cast on them, then dash back to the current target.Active: Deal 320/515/4000 physical damage to the target and 100/150/800 to all other enemies in an X shape. Execute any enemies below 8% + 2%/2%/85% Health.Execute Threshold: 8% + 2% = 8% + 2% [0.02/0.02/0.85]Primary Damage: 515 [320/515/4000]Secondary Damage: 150 [100/150/800]",
+        "attributes": {
+          "TFTCalculationAttributes.PhysicalDamageCalc1": [
+            300,
+            470,
+            8000,
+            8000
+          ],
+          "TFTCalculationAttributes.PhysicalDamageCalc2": [
+            90,
+            135,
+            1000,
+            1360
+          ],
+          "TFTCalculationAttributes.PhysicalDamageCalc3": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "TFTCalculationAttributes.GenericCalc1": [
+            0.1,
+            0.1,
+            0.93,
+            0.93
+          ]
+        },
         "castTime": 0.7333333333333333,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 0.6333333333333333,
@@ -7148,9 +8700,9 @@
           {
             "kind": "damage",
             "amount": [
-              320,
-              515,
-              4000
+              300,
+              470,
+              8000
             ],
             "damageType": "physical",
             "targets": "current",
@@ -7159,9 +8711,9 @@
           {
             "kind": "damage",
             "amount": [
-              100,
-              150,
-              800
+              90,
+              135,
+              1000
             ],
             "damageType": "physical",
             "targets": "nearestEnemies",
@@ -7219,6 +8771,38 @@
       "ability": {
         "name": "Rhythm Blaster / Metal Pony Club",
         "description": "Rhythm Blaster: For 4 seconds, gain 650/800/2000 Shield and summon 3 speakers. Each second, they blast a wave of sound, dealing 0.8/1.2/15 + 0.8/1.2/15 magic damage to enemies hit.Metal Pony Club: Slam into a crowd of enemies, dealing 0.96/1.44/300 + 0.96/1.44/300 magic damage to the center enemy and 1.44/2.16/300 + 1.44/2.16/300 damage split among enemies within 2 hexes.Casts Rhythm Blaster while unmounted and Metal Pony Club while mounted.Shield: 800 [650/800/2000]Wave Damage: 1.2 + 1.2 = 120% + 120% [0.8/1.2/15]Slam Center Damage: 1.44 + 1.44 = 120% of 1.2 + 1.2 [1.8/1.8/20]Slam Split Damage: 2.16 + 2.16 = 180% of 1.2 + 1.2 [1.8/1.8/20]",
+        "attributes": {
+          "TFTCalculationAttributes.ShieldCalc1": [
+            650,
+            800,
+            2000,
+            2000
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            104,
+            156,
+            1950,
+            1950
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc2": [
+            187.2,
+            280.8,
+            39000,
+            39000
+          ],
+          "TFTCalculationAttributes.GenericCalc1": [
+            2100,
+            2100,
+            2100,
+            2100
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc3": [
+            124.8,
+            187.2,
+            39000,
+            39000
+          ]
+        },
         "castTime": 0.26666666666666666,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 1.3,
@@ -7323,6 +8907,26 @@
       "ability": {
         "name": "Crowd Surfing",
         "description": "Throw 3 rocks at the target, each dealing 200/300/2000 magic damage.Every 3/3/1rd cast, quickly reposition and surf in a line instead. Enemies hit take 160/240/2000 + 3%/4%/50% max Health magic damage and are briefly knocked up.Damage: 300 [200/300/2000]Wave Damage: 240 [160/240/2000]Max Health Damage: 4% [0.03/0.04/0.5]",
+        "attributes": {
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            160,
+            240,
+            2000,
+            9999
+          ],
+          "TFTCalculationAttributes.GenericCalc1": [
+            0.03,
+            0.04,
+            0.5,
+            0.5
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc2": [
+            200,
+            300,
+            2000,
+            999
+          ]
+        },
         "castTime": 0.25,
         "status": "partial",
         "effects": [],
@@ -7376,6 +8980,26 @@
       "ability": {
         "name": "Going Viral",
         "description": "Passive: Attacks apply Viral, dealing 85/130/1337 magic damage over 15 seconds. Infected enemies become zombies on death, seeking out unaffected enemies and exploding, dealing 70/105/800 damage to adjacent enemies and applying Viral.Active: Launch a mushroom that applies Viral to enemies in a 3 hex radius and deals 460/725/13337 magic damage, reduced by 20% per hex away from the center.Viral Damage: 130 [85/130/1337]Zombie Damage: 105 [70/105/800]Mushroom Damage: 725 [460/725/13337]",
+        "attributes": {
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            85,
+            130,
+            1337,
+            31337
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc2": [
+            70,
+            105,
+            800,
+            1360
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc3": [
+            460,
+            725,
+            13337,
+            33337
+          ]
+        },
         "castTime": 2,
         "impactDelay": 1.4666666666666668,
         "status": "partial",
@@ -7468,6 +9092,32 @@
       "ability": {
         "name": "Wildcard Cortado",
         "description": "Passive: At Combat Start, draw a card for each champion in the shop. If your shop has refreshed this round, gain loot based on the cards drawn!1 or 2 of a Kind: 1/1/100 Gold3 of a Kind: Random champion4 of a Kind: Mystery Box5 of a Kind: Royale Mystery Box!Active: The next 5 attacks gain 100% Attack Speed and are replaced with cards that deal 110/165/2000 magic damage to the target and 30/45/1000 magic damage to 2 nearby enemies.Damage: 165 [110/165/2000]Secondary Damage: 45 [30/45/1000]",
+        "attributes": {
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            30,
+            45,
+            1000,
+            2500
+          ],
+          "TFTCalculationAttributes.AttackSpeedCalc1": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc2": [
+            125,
+            190,
+            2000,
+            5000
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc3": [
+            100,
+            150,
+            2000,
+            5000
+          ]
+        },
         "castTime": 0.25,
         "status": "partial",
         "effects": [],
@@ -7528,6 +9178,32 @@
       "ability": {
         "name": "Drop the Beatdown",
         "description": "Summon 2 giant hologram fists. Gain 300/400/500 Shield for 2 seconds and grant 125/165/215 Shield to 2/2/10 nearby allies. Slam the target 5/5/40 times, each dealing 130/200/1000 physical damage to them and 35/55/400 damage to all other enemies within 2 hexes.EDM Upgrade: Slam one more time and heal 15% of damage dealt by this ability.Shield: 400 [300/400/500]Ally Shield: 165 [125/165/215]Damage: 200 [130/200/1000]Secondary Damage: 55 [35/55/400]",
+        "attributes": {
+          "TFTCalculationAttributes.ShieldCalc1": [
+            300,
+            400,
+            2500,
+            625
+          ],
+          "TFTCalculationAttributes.ShieldCalc2": [
+            125,
+            165,
+            215,
+            315
+          ],
+          "TFTCalculationAttributes.PhysicalDamageCalc1": [
+            130,
+            200,
+            8000,
+            1000
+          ],
+          "TFTCalculationAttributes.PhysicalDamageCalc2": [
+            35,
+            55,
+            500,
+            680
+          ]
+        },
         "castTime": 0.26666666666666666,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 0.3,
@@ -7538,7 +9214,7 @@
             "amount": [
               300,
               400,
-              500
+              2500
             ],
             "duration": 2,
             "targets": "self"
@@ -7574,7 +9250,7 @@
             "amount": [
               130,
               200,
-              1000
+              8000
             ],
             "damageType": "physical",
             "targets": "current",
@@ -7649,6 +9325,20 @@
       "ability": {
         "name": "The Opera Phantom",
         "description": "Passive: Gain 30%/30%/100% Omnivamp. Debuffed enemies are Captivated.Active: Deal 120/180/999 magic damage to the 3 nearest enemies and Captivate them for 3 seconds. Every 5/5/1th cast, drop a chandelier on the board. It deals 400/640/9999 magic damage to all enemies, reduced by 10% per hex they are away from the epicenter.Debuffs: Burn, Wound, Shred, Sunder, Mana Reave, Weaken, Slow, VunerableDamage: 180 [120/180/999]Chandelier Damage: 640 [400/640/9999]",
+        "attributes": {
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            110,
+            165,
+            1500,
+            2000
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc2": [
+            400,
+            640,
+            9999,
+            9999
+          ]
+        },
         "castTime": 0.7666666666666667,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 0.4,
@@ -7657,9 +9347,9 @@
           {
             "kind": "damage",
             "amount": [
-              120,
-              180,
-              999
+              110,
+              165,
+              1500
             ],
             "damageType": "magic",
             "targets": "nearestEnemies",
@@ -7734,6 +9424,20 @@
       "ability": {
         "name": "Lasers After Midnight",
         "description": "Quickly dash around the arena, aiming 6 lasers at the current target. Lasers fire in rapid succession, each dealing 125/190/1000 + 30/45/500 physical damage to enemies hit and ignoring 40% of their Armor.Damage [30/45/500]Damage: 45 + 190 = 190 + 45 [125/190/1000]",
+        "attributes": {
+          "TFTCalculationAttributes.PhysicalDamageCalc1": [
+            155,
+            235,
+            1500,
+            10849
+          ],
+          "TFTCalculationAttributes.GenericCalc1": [
+            1.35,
+            1.35,
+            1.35,
+            1.35
+          ]
+        },
         "castTime": 3.033333333333333,
         "impactDelay": 2.533333333333333,
         "status": "partial",
@@ -7748,7 +9452,7 @@
             "damageType": "physical",
             "targets": "current",
             "repeat": 6,
-            "armorPenetration": 0.4,
+            "armorPenetration": 0.35,
             "effectTag": "laser",
             "canCrit": false
           }
@@ -7815,6 +9519,38 @@
       "ability": {
         "name": "Assemble the Ensemble",
         "description": "Summon an 8-man orchestra and a Riff Herald, knocking up all enemies for 1 seconds. Deal 550/825/2475 physical damage and 650/1000/3000 magic damage split among all enemies.Each minion attacks 4 times, with each attack dealing 35/55/250 physical damage.Slam Physical Damage: 825 [550/825/2475]Slam Magic Damage: 1000 [650/1000/3000]Minion Damage: 55 [35/55/250]",
+        "attributes": {
+          "TFTCalculationAttributes.PhysicalDamageCalc1": [
+            35,
+            55,
+            250,
+            250
+          ],
+          "TFTCalculationAttributes.PhysicalDamageCalc2": [
+            550,
+            825,
+            2475,
+            2475
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            650,
+            1000,
+            3000,
+            3000
+          ],
+          "TFTCalculationAttributes.GenericCalc1": [
+            1.05,
+            1.05,
+            1.3,
+            1.3
+          ],
+          "TFTCalculationAttributes.GenericCalc2": [
+            1.05,
+            1.05,
+            1.3,
+            1.3
+          ]
+        },
         "castTime": 1.7,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 1.5666666666666667,
@@ -7930,6 +9666,14 @@
       "ability": {
         "name": "Fly like a Peacock",
         "description": "Dash to a nearby group of enemies, then fling 8/8/32 feathers split amongst enemies within 1 hex, each dealing 115/190/2400 magic damage.The main Rakan hits enemies within 2 hexes and briefly knocks up them up.Damage: 190 [115/190/2400]",
+        "attributes": {
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            125,
+            210,
+            2400,
+            6000
+          ]
+        },
         "castTime": 1.5,
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 1.5666666666666667,
@@ -7949,8 +9693,8 @@
           {
             "kind": "missiles",
             "amount": [
-              115,
-              190,
+              125,
+              210,
               2400
             ],
             "damageType": "magic",
@@ -8038,6 +9782,50 @@
       "ability": {
         "name": "Upswing",
         "description": "Passive: Gain between 1/1/4 and 4/4/10 Beats per attack. Every 4 seconds, cast.Active: Gain 250/375/40000 Shield for 3/3/10 seconds and deal 100/150/4000 physical damage to all enemies within 2 hexes. Then strike the current target 4 times, each dealing 215/325/2600 physical damage + 12/18/350 per Beat.After unleashing 15 Beats, gain an emblem of a trait you don't have active and increase the number of Beats required.Shield: 375 [250/375/40000]Circle Damage: 150 [100/150/4000]Strike Damage: 325 [215/325/2600]Damage per Beat: 18 [12/18/350]",
+        "attributes": {
+          "TFTCalculationAttributes.PhysicalDamageCalc3": [
+            215,
+            330,
+            2600,
+            3400
+          ],
+          "TFTCalculationAttributes.PhysicalDamageCalc2": [
+            10,
+            15,
+            350,
+            500
+          ],
+          "TFTCalculationAttributes.GenericCalc1": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "TFTCalculationAttributes.GenericCalc3": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "TFTCalculationAttributes.ShieldCalc1": [
+            250,
+            325,
+            40000,
+            40000
+          ],
+          "TFTCalculationAttributes.PhysicalDamageCalc1": [
+            225,
+            350,
+            6600,
+            6600
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc3": [
+            7000,
+            7000,
+            7000,
+            10000
+          ]
+        },
         "castTime": 0.26666666666666666,
         "castInterval": 4.5,
         "sampleCoverage": "first-cast-observed",
@@ -8048,7 +9836,7 @@
             "kind": "shield",
             "amount": [
               250,
-              375,
+              325,
               40000
             ],
             "duration": 3,
@@ -8084,9 +9872,9 @@
           {
             "kind": "damage",
             "amount": [
-              100,
-              150,
-              4000
+              225,
+              350,
+              6600
             ],
             "damageType": "physical",
             "targets": "adjacentEnemies",
@@ -8108,7 +9896,7 @@
             "kind": "damage",
             "amount": [
               215,
-              325,
+              330,
               2600
             ],
             "damageType": "physical",
@@ -8137,7 +9925,7 @@
         "critChance": 0.25,
         "critMultiplier": 1.4,
         "initialMana": 0,
-        "mana": 220,
+        "mana": 240,
         "abilityPower": 100,
         "manaRegen": 0
       },
@@ -8150,14 +9938,46 @@
       "ability": {
         "name": "feat. Sona",
         "description": "Passive: Cannot attack, instead every 3 seconds, gain 30/30/100 + 1 ManaPerAttack Mana, deal 120/180/1000 magic damage to the 3/3/10 nearest enemies, and 2/2/5 allies gain 40/65/9999 Shield for 3/3/10 seconds. Sona is Unstoppable.Active: Unleash a sonic wave across the battlefield, dealing 1650/2600/9999999 magic damage split between all enemies and Stunning them for 2/2/30 seconds. Allies gain 250/500/99999 Shield split amongst allies for 5/5/10 seconds.Passive Shield: 65 [40/65/9999]Passive Damage: 180 [120/180/1000]Wave Shield: 500 [250/500/99999]Wave Damage: 2600 [1650/2600/9999999]",
+        "attributes": {
+          "TFTCalculationAttributes.ShieldCalc1": [
+            40,
+            65,
+            9999,
+            9999
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc2": [
+            120,
+            180,
+            1000,
+            1000
+          ],
+          "TFTCalculationAttributes.AttackSpeedCalc1": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "TFTCalculationAttributes.MagicDamageCalc1": [
+            1750,
+            2750,
+            9999999,
+            9999999
+          ],
+          "TFTCalculationAttributes.ShieldCalc2": [
+            300,
+            650,
+            99999,
+            99999
+          ]
+        },
         "castTime": 0.25,
         "status": "partial",
         "effects": [
           {
             "kind": "damage",
             "amount": [
-              1650,
-              2600,
+              1750,
+              2750,
               9999999
             ],
             "damageType": "magic",
@@ -8191,8 +10011,8 @@
           {
             "kind": "shield",
             "amount": [
-              250,
-              500,
+              300,
+              650,
               99999
             ],
             "duration": 5,
@@ -8532,12 +10352,12 @@
         "6": {
           "modifiers": {
             "percent": {
-              "abilityPower": 0.3
+              "abilityPower": 0.35
             }
           },
           "memberModifiers": {
             "percent": {
-              "abilityPower": 0.75
+              "abilityPower": 0.8
             }
           }
         }
@@ -9138,7 +10958,7 @@
         2
       ],
       "levels": {},
-      "unique": false,
+      "unique": true,
       "countMode": "units",
       "status": "unsupported"
     },
@@ -9727,8 +11547,8 @@
       "composition": [],
       "slots": 1,
       "stats": {
-        "armor": 10,
-        "magicResist": 10,
+        "armor": 15,
+        "magicResist": 15,
         "percent": {
           "abilityPower": 0.25
         }
@@ -10162,7 +11982,7 @@
     },
     "DA_CrownguardRadiant": {
       "id": "DA_CrownguardRadiant",
-      "name": "Prismatic Crownguard",
+      "name": "Radiant Crownguard",
       "description": "Combat start: Gain a 30% max Health Shield for 8 seconds. All healing and shielding applied to the holder is increased by 50%.",
       "category": "radiant",
       "composition": [],
@@ -11033,7 +12853,7 @@
       ],
       "slots": 1,
       "stats": {
-        "hp": 325
+        "hp": 390
       },
       "traits": [],
       "unique": false,
@@ -13193,7 +15013,7 @@
       "tier": "Gold",
       "description": "Gain a random 4-cost champion. For each item equipped to that champion, your team gains 100 health.",
       "modifiers": {
-        "hp": 100
+        "hp": 120
       },
       "status": "partial"
     },
@@ -13494,8 +15314,8 @@
       "tier": "Gold",
       "description": "Champions without items equipped gain 50 Armor and Magic Resist.",
       "modifiers": {
-        "magicResist": 50,
-        "armor": 50
+        "magicResist": 55,
+        "armor": 55
       },
       "status": "partial"
     },
@@ -14705,7 +16525,7 @@
     "DA_PandorasBox::Pandora's Box::1": {
       "id": "DA_PandorasBox::Pandora's Box::1",
       "apiName": "DA_PandorasBox",
-      "name": "Pandora's Box",
+      "name": "Supercombobulator",
       "tier": "Prismatic",
       "description": "Champions on your board permanently transform into random champions 1 cost tier higher (max 5). Then reforge all of your items, gain a random gold augment, and gain a random completed item.",
       "modifiers": {},

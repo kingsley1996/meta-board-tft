@@ -233,6 +233,7 @@ export function initializeUnits(
       woundUntil: 0,
       statuses: [],
       championState: {},
+      abilityAttributes: champion.ability.attributes ?? {},
       state: "IDLE",
       targetId: null,
       targetPosition: unitSetup.target ? { ...unitSetup.target } : null,

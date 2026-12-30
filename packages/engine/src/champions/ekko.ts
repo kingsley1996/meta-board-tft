@@ -1,4 +1,4 @@
-import { starValue } from "../systems/damage.ts";
+import { abilityValue } from "../systems/damage.ts";
 import type { ChampionBehavior } from "./types.ts";
 import type { UnitRuntime } from "../types.ts";
 
@@ -49,7 +49,7 @@ export const ekkoBehavior: ChampionBehavior = {
     if (rewindDamage <= 0 || now - lastDamageTime > 4) {
       return [];
     }
-    const flatHeal = starValue([125, 150, 200], unit.star);
+    const flatHeal = abilityValue(unit, "HealthCalc1", [125, 150, 200]);
     const totalHeal = Math.round(rewindDamage + flatHeal);
     unit.championState.ekkoRewindDamage = 0;
     unit.championState.ekkoLastDamageTime = 0;

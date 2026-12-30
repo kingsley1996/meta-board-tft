@@ -1,4 +1,4 @@
-import { starValue } from "../systems/damage.ts";
+import { abilityValue } from "../systems/damage.ts";
 import type { ChampionBehavior } from "./types.ts";
 
 // Gwen — "Glimmer in the Night" passive: every basic attack deals bonus magic
@@ -9,7 +9,7 @@ export const gwenBehavior: ChampionBehavior = {
   onBasicAttackHit(unit) {
     return {
       bonusDamage: {
-        amount: starValue([60, 90, 1000], unit.star),
+        amount: abilityValue(unit, "MagicDamageCalc1", [60, 90, 1000]),
         damageType: "magic",
         canCrit: false,
         effectTag: "Glimmer",

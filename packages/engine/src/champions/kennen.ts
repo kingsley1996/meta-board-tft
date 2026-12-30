@@ -1,6 +1,6 @@
 import { isTargetable } from "../systems/targeting.ts";
 import { unitsInRadius } from "../systems/targeting.ts";
-import { starValue } from "../systems/damage.ts";
+import { abilityValue } from "../systems/damage.ts";
 import type { ChampionBehavior } from "./types.ts";
 
 export const kennenBehavior: ChampionBehavior = {
@@ -9,7 +9,7 @@ export const kennenBehavior: ChampionBehavior = {
   onPassiveTick(unit, units) {
     return unitsInRadius(units, unit, 1, false).map((target) => ({
       target,
-      amount: starValue([12, 18, 30], unit.star),
+      amount: abilityValue(unit, "MagicDamageCalc1", [12, 18, 30]),
       damageType: "magic",
       damageTag: "spell",
       effectTag: "zap",
@@ -27,6 +27,6 @@ export const kennenBehavior: ChampionBehavior = {
   },
 
   flatDamageReduction(unit) {
-    return 7 + starValue([6, 9, 14], unit.star);
+    return abilityValue(unit, "GenericCalc2", [13, 16, 21]);
   },
 };

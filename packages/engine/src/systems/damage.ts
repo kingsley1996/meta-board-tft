@@ -1,8 +1,18 @@
-import type { CombatStats, DamageType, StatScaling, StarLevel, StarScalar } from "../types.ts";
+import type { CombatStats, DamageType, StatScaling, StarLevel, StarScalar, UnitRuntime } from "../types.ts";
 
 export function starValue(value: StarScalar | undefined, star: StarLevel, fallback = 0): number {
   if (value === undefined) return fallback;
   return typeof value === "number" ? value : value[star - 1] ?? fallback;
+}
+
+export function abilityValue(
+  unit: Pick<UnitRuntime, "abilityAttributes" | "star">,
+  key: string,
+  fallback: StarScalar,
+): number {
+  const fullKey = key.includes(".") ? key : `TFTCalculationAttributes.${key}`;
+  const row = unit.abilityAttributes?.[fullKey] as StarScalar | undefined;
+  return starValue(row ?? fallback, unit.star);
 }
 
 export function scalingAmount(scaling: StatScaling | undefined, stats: CombatStats): number {

@@ -1,4 +1,4 @@
-import { starValue } from "../systems/damage.ts";
+import { abilityValue, starValue } from "../systems/damage.ts";
 import type { ChampionBehavior } from "./types.ts";
 
 export const olafBehavior: ChampionBehavior = {
@@ -6,10 +6,10 @@ export const olafBehavior: ChampionBehavior = {
     return { healAmount: unit.stats.hp * 0.01 + starValue([12, 16, 25], unit.star) };
   },
 
-  onLethalDamage() {
+  onLethalDamage(unit) {
     return {
       recoveryDuration: 0.8,
-      attackSpeedMultiplier: 2,
+      attackSpeedMultiplier: abilityValue(unit, "AttackSpeedCalc1", [2, 2, 2]),
       healthDrainPercent: 0.22,
       recoveryStatusName: "Ragnarok 'n' Roll: hồi sinh",
       statusName: "Ragnarok 'n' Roll",

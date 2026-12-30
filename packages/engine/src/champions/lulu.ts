@@ -1,3 +1,4 @@
+import { abilityValue } from "../systems/damage.ts";
 import type { ChampionBehavior } from "./types.ts";
 
 export const luluBehavior: ChampionBehavior = {
@@ -26,13 +27,13 @@ export const luluBehavior: ChampionBehavior = {
       },
       {
         kind: "maxHealth",
-        amount: [175, 260, 395],
+        amount: abilityValue(unit, "HealthCalc1", [175, 260, 395]),
         duration: 5,
         targets: "lowestHpAlly",
       },
       {
         kind: "zone",
-        zoneDamagePerSecond: [20, 30, 45],
+        zoneDamagePerSecond: abilityValue(unit, "MagicDamageCalc3", [20, 30, 45]),
         damageType: "magic",
         radius: 1,
         duration: 5,

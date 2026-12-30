@@ -1,4 +1,4 @@
-import { starValue } from "../systems/damage.ts";
+import { abilityValue } from "../systems/damage.ts";
 import type { ChampionBehavior } from "./types.ts";
 
 export const apheliosBehavior: ChampionBehavior = {
@@ -7,7 +7,7 @@ export const apheliosBehavior: ChampionBehavior = {
     if (chakrams === 0) return attack;
     return {
       ...attack,
-      amount: attack.amount + chakrams * starValue([7, 10, 200], unit.star),
+      amount: attack.amount + chakrams * abilityValue(unit, "PhysicalDamageCalc3", [9, 14, 200]),
     };
   },
 

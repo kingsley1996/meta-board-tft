@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "set": "TFTSet19",
+  "livePatch": "19.2b",
+  "lookupPatch": "19.2",
+  "version": "19.2b",
+  "source": "tft-comps/set19.json + MetaTFT TFTSet19 19.2 lookup + patch overlay 19.2b",
+  "notes": "Mid-patch values applied on top of the 19.2 MetaTFT lookup. Add new patches here instead of editing generated dataset by hand.",
+  "champions": {
+    "DA_Annie19": {
+      "abilityValues": {
+        "TFTCalculationAttributes.ShieldCalc1": [300, 350, 475, 700]
+      }
+    },
+    "DA_Jax19": {
+      "abilityValues": {
+        "TFTCalculationAttributes.MagicDamageCalc1": [190, 285, 450, 816]
+      }
+    }
+  },
+  "traits": {
+    "Arcanist": {
+      "levels": {
+        "6": {
+          "modifiers": { "percent": { "abilityPower": 0.35 } },
+          "memberModifiers": { "percent": { "abilityPower": 0.8 } }
+        }
+      }
+    }
+  },
+  "items": {}
+}

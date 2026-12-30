@@ -1,4 +1,4 @@
-import { starValue } from "../systems/damage.ts";
+import { abilityValue } from "../systems/damage.ts";
 import type { ChampionBehavior } from "./types.ts";
 
 export const yunaraBehavior: ChampionBehavior = {
@@ -10,7 +10,7 @@ export const yunaraBehavior: ChampionBehavior = {
     if (unit.championState.yunaraOrbsEnabled !== 1) return;
     return {
       bonusDamage: {
-        amount: starValue([16, 25, 37], unit.star),
+        amount: abilityValue(unit, "PhysicalDamageCalc1", [17, 26, 40]),
         damageType: "physical",
         canCrit: false,
         effectTag: "orb",

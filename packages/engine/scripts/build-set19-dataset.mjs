@@ -1961,15 +1961,36 @@ function itemCategory(item) {
 const catalogPath = argument("--catalog", path.join(projectRoot, "../shared/data/set19.json"));
 const lookupPath = argument("--lookup", null);
 if (!lookupPath) {
-  console.error("Usage: npm run dataset -- --lookup <metatft lookup-en.json> [--catalog <set19.json>] [--out <dataset.json>]");
+  console.error("Usage: npm run dataset -- --lookup <metatft lookup-en.json> [--catalog <set19.json>] [--patch <set19.json>] [--out <dataset.json>]");
   process.exit(1);
 }
+const overlayPath = argument("--patch", path.join(projectRoot, "data/patches/set19.json"));
 const outputPath = argument("--out", path.join(projectRoot, "../shared/data/set19.dataset.json"));
 const provenancePath = argument("--provenance", path.join(projectRoot, "../shared/data/set19.provenance.json"));
 
-const [catalogBuffer, lookupBuffer] = await Promise.all([readFile(catalogPath), readFile(lookupPath)]);
+const [catalogBuffer, lookupBuffer, overlayBuffer] = await Promise.all([
+  readFile(catalogPath),
+  readFile(lookupPath),
+  readFile(overlayPath),
+]);
 const catalog = JSON.parse(catalogBuffer.toString("utf8"));
 const lookup = JSON.parse(lookupBuffer.toString("utf8"));
+const patchOverlay = JSON.parse(overlayBuffer.toString("utf8"));
+// A patch overlay carries only deltas (mid-patch serverside buffs/nerfs and
+// manual overrides) on top of the lookup snapshot, so a new public patch is
+// just: sync lookup -> add deltas here -> regenerate dataset.
+for (const [apiName, patch] of Object.entries(patchOverlay.champions ?? {})) {
+  const unit = lookup.units.find((candidate) => candidate.apiName === apiName);
+  if (!unit) throw new Error(`Patch overlay references unknown champion ${apiName}`);
+  if (patch.stats) Object.assign(unit.stats, patch.stats);
+  if (patch.abilityValues) {
+    unit.ability ??= {};
+    unit.ability.attributeValues ??= {};
+    for (const [key, values] of Object.entries(patch.abilityValues)) {
+      unit.ability.attributeValues[key.startsWith("TFT") ? key : `TFTCalculationAttributes.${key}`] = values;
+    }
+  }
+}
 const lookupUnits = new Map(lookup.units.filter((unit) => unit.shopUnit).map((unit) => [unit.apiName, unit]));
 const lookupItems = new Map(lookup.items.map((item) => [item.apiName, item]));
 const catalogTraits = new Map(catalog.traits.map((trait) => [trait.apiName, trait]));
@@ -2009,6 +2030,7 @@ for (const champion of catalog.champions) {
     ability: {
       name: champion.ability.name,
       description: plainText(champion.ability.desc),
+      attributes: unit.ability?.attributeValues ?? {},
       castTime: castTimeOverrides[champion.apiName] ?? 0.25,
       ...(castIntervalOverrides[champion.apiName] === undefined ? {} : { castInterval: castIntervalOverrides[champion.apiName] }),
       ...(passiveOnlyChampions.has(champion.apiName) ? { canCast: false } : {}),
@@ -2074,7 +2096,17 @@ for (const trait of lookup.traits) {
   const breakpoints = localized?.breakpoints?.length
     ? localized.breakpoints.map((entry) => entry.count)
     : [...new Set((trait.effects ?? []).map((effect) => effect.minUnits).filter(Number.isFinite))].sort((a, b) => a - b);
-  const override = traitOverrides[trait.name];
+  const baseOverride = traitOverrides[trait.name];
+  const patchOverride = patchOverlay.traits?.[trait.name];
+  const override = baseOverride || patchOverride
+    ? {
+        ...baseOverride,
+        ...patchOverride,
+        ...(baseOverride?.levels || patchOverride?.levels
+          ? { levels: { ...(baseOverride?.levels ?? {}), ...(patchOverride?.levels ?? {}) } }
+          : {}),
+      }
+    : undefined;
   const parsedLevels = override?.levels ?? parseTraitLevels(localized);
   traits[trait.name] = {
     id: trait.name,
@@ -2158,6 +2190,18 @@ for (const localized of catalog.items) {
     sunderDuration: item.apiName === "DA_LastWhisper" ? 3 : undefined,
     status,
   };
+  const itemPatch = patchOverlay.items?.[item.apiName];
+  if (itemPatch) {
+    const { stats: patchStats, percent: patchPercent, ...rest } = itemPatch;
+    Object.assign(items[item.apiName], rest);
+    if (patchStats || patchPercent) {
+      items[item.apiName].stats = {
+        ...(items[item.apiName].stats ?? {}),
+        ...(patchStats ?? {}),
+        ...(patchPercent ? { percent: { ...(items[item.apiName].stats?.percent ?? {}), ...patchPercent } } : {}),
+      };
+    }
+  }
 }
 
 const augments = {};
@@ -2192,8 +2236,8 @@ function statusCounts(rows, selector) {
 
 const dataset = {
   set: "TFTSet19",
-  version: `${catalog.set.patch}-pbe-${String(lookup._metadata.coreHash).slice(0, 8)}`,
-  source: "tft-comps/set19.json + MetaTFT TFTSet19 PBE lookup",
+  version: patchOverlay.version ?? `${catalog.set.patch}-pbe-${String(lookup._metadata.coreHash).slice(0, 8)}`,
+  source: patchOverlay.source ?? "tft-comps/set19.json + MetaTFT TFTSet19 PBE lookup",
   champions,
   traits,
   items,
@@ -2202,9 +2246,15 @@ const dataset = {
 
 const provenance = {
   generatedAt: new Date().toISOString(),
+  patch: {
+    livePatch: patchOverlay.livePatch ?? null,
+    lookupPatch: patchOverlay.lookupPatch ?? null,
+    lookupRelease: lookup._metadata?.release ?? null,
+  },
   inputs: [
     { path: catalogPath, sha256: digest(catalogBuffer), bytes: catalogBuffer.length },
     { path: lookupPath, sha256: digest(lookupBuffer), bytes: lookupBuffer.length },
+    { path: overlayPath, sha256: digest(overlayBuffer), bytes: overlayBuffer.length },
   ],
   counts: {
     champions: Object.keys(champions).length,

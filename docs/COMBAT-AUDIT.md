@@ -1,18 +1,18 @@
 # Kiểm toán Combat Engine — TFT Set 19 (patch 19.2b)
-Ngày kiểm tra: 2026-12-30. Phạm vi: `packages/engine`, `packages/shared/data/set19.dataset.json`, `set19.json`, patch notes Riot/MetaTFT dữ liệu hiện hành.
+Ngày kiểm tra: 2026-12-30 (cập nhật sau Phase 0 của `docs/ENGINE-IMPROVEMENT-PLAN.md`). Phạm vi: `packages/engine`, `packages/shared/data/set19.dataset.json`, `set19.json`, patch notes Riot/MetaTFT dữ liệu hiện hành.
 ## 1. Kết luận nhanh
-- Engine chạy đúng kỹ thuật: deterministic, 126 test pass (sau khi thêm test hồi quy trong lượt này), API/viewer ổn định.
-- **Chưa thể coi là mô phỏng đúng bản live 19.2b**: dữ liệu engine sinh từ MetaTFT lookup PBE 2026-11-29 (trước 19.1), nên 50/94 tướng còn giá trị cũ; trait/item cũng lệch; dataset `version` vẫn `19.1-pbe`.
+- Engine chạy đúng kỹ thuật: deterministic, 128 test pass (sau khi thêm test hồi quy + patch-data), API/viewer ổn định.
+- **Dữ liệu đã cập nhật live 19.2b** qua lookup MetaTFT 19.2 + overlay `data/patches/set19.json` (50 tướng, Arcanist 6, Annie/Jax mid-patch). Tuy nhiên một số override legacy trong build script/module vẫn sample-derived hoặc hard-code (Gwen, Nunu, Rell, Graves, Kai'Sa, Senna, Sona mana...), nên chưa thể coi toàn bộ là đúng live.
 - Độ phủ ability: **94/94 đều `partial`**; trait: 2 implemented, 19 partial, 29 unsupported; item: 9 implemented, 124 partial, 26 not-simulated; augment: 25 partial, 347 empty.
 - So với 10 sample reference cũ (capture PBE trước launch): winner khớp 8/10, sai số thời lượng trung bình 3.10s, cast local 412 vs reference 345, spell damage event khớp 1687/2290, frame-health MAE 10s đầu ~134.6. Đây là bằng chứng engine chưa đạt parity đầy đủ ngay cả trên dữ liệu cũ.
 
 ## 2. Patch mới nhất và sai lệch dữ liệu
 - Live hiện tại: **19.2 (2026-12-15) + mid-patch 19.2b (2026-12-18)**. 19.3 mới ở PBE, dự kiến 2027-01-06 (Locke heal, Karthus floor, Star Power trở lại) — không nên áp vào live.
-- 19.2b: Annie Shield 325/375/525 → **300/350/475**; Jax empowered attack 200/300/480 → **190/285/450**. Cả hai chưa có trong lookup/dataset.
-- 19.2 main thay đổi 50 tướng so với lookup engine đang dùng (chi tiết ở mục 5). Ví dụ: Lillia heal 305→330, Neeko 70/105→74/110, Varus mana 70→65, Ziggs passive 40/60/90→33/50/75, Jax EDM 50/75→42/63, Ashe/Graves on-hit effectiveness 60→45/40%, K'Sante shield 550→600, Jinx missile 49/74→51/77 (theo lookup), Dr Mundo armor/MR 60→65, Sona mana 220→240, ...
-- Trait 19.2 chưa áp vào `traitOverrides`/parser: Arcanist 6 (30/75→35/80%), Classical (heal 10→8%, 6-piece amp 35→38%), Heartsteel 7 (+120→+140%), Hitmaker 4 (40→45%), True Damage (penalty 20→10%, bling 20→22).
-- Item: lookup hiện tại đổi 13 item (Randuin AllyResists 33→40, Adaptive Helm tank 30→35, Blighting Jewel MR shred 3→2, Forbidden Idol shield conversion 40→50, Gold Collector gold chance 33→25, Lich Bane proc 200→175, RFC amp 105→108%, Seeker Armguard 10→15/omnivamp 20→25%, Dragon's Claw HP 6→9%, Nashor AS 10→15%, Steadfast HP 250→300...). Ngoài ra 19.1 đã đổi nhiều core item nhưng dataset vẫn dùng `itemStatOverrides` đo từ sample cũ.
-- `set19.json` / dataset `generatedAt` là 2026-11-29 (PBE), không phải dữ liệu live; `set19.dataset.json` chỉ được sửa các fix DOT/TF/Aurora trong lượt này, chưa regenerate toàn bộ theo 19.2.
+- 19.2b: Annie Shield 325/375/525 → **300/350/475**; Jax empowered attack 200/300/480 → **190/285/450**. Đã đưa vào overlay và dataset 19.2b.
+- 19.2 main thay đổi 50 tướng so với lookup engine cũ; Phase 0 đã regenerate dataset theo lookup 19.2 (chi tiết ở mục 5). Ví dụ: Lillia heal 305→330, Neeko 70/105→74/110, Varus mana 70→65, Ziggs passive 40/60/90→33/50/75, Jax EDM 50/75→42/63, Ashe/Graves on-hit effectiveness 60→45/40%, K'Sante shield 550→600, Jinx missile 49/74→51/77 (theo lookup), Dr Mundo armor/MR 60→65, Sona mana 220→240, ...
+- Trait 19.2: Arcanist 6 (30/75→35/80%) đã đưa vào overlay; Classical/Heartsteel/Hitmaker/True Damage vẫn chưa có cơ chế engine (dù text data có thể đã đổi).
+- Item: lookup 19.2 đổi 13 item (Randuin AllyResists 33→40, Adaptive Helm tank 30→35, Blighting Jewel MR shred 3→2, Forbidden Idol shield conversion 40→50, Gold Collector gold chance 33→25, Lich Bane proc 200→175, RFC amp 105→108%, Seeker Armguard 10→15/omnivamp 20→25%, Dragon's Claw HP 6→9%, Nashor AS 10→15%, Steadfast HP 250→300...). Ngoài ra 19.1 đã đổi nhiều core item nhưng dataset vẫn dùng `itemStatOverrides` đo từ sample cũ.
+- `set19.json` catalog vẫn là snapshot 2026-11-29 (tên/mô tả/icon), nhưng `set19.dataset.json` đã regenerate từ lookup 19.2 + overlay 19.2b; lần cập nhật patch sau chạy `cd packages/engine && npm run dataset:sync` rồi thêm delta vào `data/patches/set19.json`.
 
 ## 3. Đã sửa trong lượt kiểm tra này
 - **DOT `amountMode`**: sửa Renata Glasc (Toxin tổng chia đều theo tick, 2 stack lên target + 1 stack lên 2 mục tiêu gần nhất), Malzahar pulse (`perTick`), Dr. Mundo Big Business (`perTick`). Thêm hỗ trợ `stacks` cho DoT (khóa riêng từng stack, không ghi đè nhau).
@@ -23,6 +23,7 @@ Ngày kiểm tra: 2026-12-30. Phạm vi: `packages/engine`, `packages/shared/dat
 - **Evelynn**: teleport behind target bị kẹp trong bàn (trước đây có thể ra ngoài board, gây lỗi path/occupancy).
 - **Aurora**: thêm `maxDistance: 4` cho blink away (19.2 giảm 10→4 hex).
 - Thêm `packages/engine/test/audit-fixes.test.ts` (7 test hồi quy cho các lỗi trên).
+- **Phase 0 patch pipeline**: thêm `data/lookup/metatft-set19-latest.json`, overlay `data/patches/set19.json`, script `sync-live-lookup.mjs`, npm `dataset:sync`; dataset có `ability.attributes`, `UnitRuntime.abilityAttributes`, helper `abilityValue`; đã migrate 18 module hook sang đọc số liệu từ dataset (Aphelios, Ashe, Ekko, Gnar, Gragas, Gwen, Jhin, Kayle, Kennen, Lulu, Mordekaiser, Olaf, Sona, Teemo, Twisted Fate, Yone, Yunara, Ziggs); thêm `patch-data.test.ts`.
 
 ## 4. Lỗi/cơ chế còn thiếu hoặc sai (ưu tiên cao)
 1. **Status không có hiệu lực số học**: engine chỉ lưu status; `statusValue` không được dùng. Các status đang vô tác dụng gồm `Weaken` (Lillia), `Shred` trên ability (Malzahar/Leona/Xayah), `Slow` (Yorick), durability (`Darkest Hour` Vayne, `Malice`/Evelynn), `Demon Form Damage Amp` (Swain), `Wukong Resist Steal`, `ezreal-mark`, `Senna Mark`, `Leona MR shred`, `Xayah shred`... Ngoài ra `Shred`/`Sunder` từ item chỉ chạy trên basic attack (`bounce===0 && tag==="attack"`), trong khi mô tả Void Staff/Last Whisper ghi "Attacks and Ability damage"; Tango chỉ trigger burn/wound trên attack chứ không trên ability damage.
@@ -199,7 +200,7 @@ Cột `Effect` là các effect data-driven hiện có trong dataset (không tín
 - Augments: {'partial': 25, 'empty': 347}. Chỉ 25 augment có static modifiers, toàn bộ hiệu ứng đặc biệt/quest/điều kiện chưa có.
 
 ## 9. Đề xuất thứ tự làm tiếp
-1. Tạo lớp patch 19.2 (và 19.2b) cho dataset/build script: cập nhật 50 tướng, trait levels 19.2, item stats; tách khỏi sample reference cũ hoặc regenerate lại sample nếu có quota.
+1. Hoàn thiện lớp patch: migrate các override legacy/hard-code còn lại (Graves, Kai'Sa, Rell, Senna, Gwen, Sona mana, build-script hard-coded heals) sang ability attributes/overlay; regenerate/ký reference samples 19.2b.
 2. Làm trait combat trước: K/DA, Heartsteel, True Damage, Juggernaut, Classical, Tango, Choreographer, Rock/Beach Pop/Boy Band, Disco Fever, Manager; vì chúng ảnh hưởng cả đội.
 3. Hệ thống status: map status → stat modifier (Weaken/Shred/Slow/durability/amp/resist steal) và cho item shred/sunder/burn chạy đúng theo mô tả (attacks + abilities, không spam status mỗi tick).
 4. Item passives phổ biến: Bloodthirster/Protector/Sterak/Crownguard trigger, Giant Slayer, JG/IE Precision, Morello/Red Buff/Sunfire, Bramble/Dragon's Claw, Edge of Night.

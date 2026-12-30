@@ -1,11 +1,11 @@
-import { starValue } from "../systems/damage.ts";
+import { abilityValue } from "../systems/damage.ts";
 import type { ChampionBehavior } from "./types.ts";
 
 export const kayleBehavior: ChampionBehavior = {
   onBasicAttackHit(unit) {
     return {
       bonusDamage: {
-        amount: starValue([40, 60, 500], unit.star),
+        amount: abilityValue(unit, "MagicDamageCalc1", [45, 67, 500]),
         damageType: "magic",
         canCrit: false,
         effectTag: "Kayle passive",

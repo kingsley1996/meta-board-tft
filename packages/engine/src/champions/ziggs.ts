@@ -1,11 +1,11 @@
-import { starValue } from "../systems/damage.ts";
+import { abilityValue } from "../systems/damage.ts";
 import type { ChampionBehavior } from "./types.ts";
 
 export const ziggsBehavior: ChampionBehavior = {
   onBasicAttackHit(unit) {
     return {
       bonusDamage: {
-        amount: starValue([40, 60, 90], unit.star),
+        amount: abilityValue(unit, "MagicDamageCalc3", [33, 50, 75]),
         damageType: "magic",
         canCrit: false,
         effectTag: "GlitterBOM3S",

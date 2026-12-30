@@ -30,7 +30,7 @@ test("Annie's sample cast applies her opening shield, cone hits, Burn, and Wound
   assert.ok(refStart && localStart);
 
   const shield = local.ev.find((event) => event.k === "shield" && event.src === 1);
-  assert.equal(shield?.v, 375);
+  assert.equal(shield?.v, 350);
   assert.equal(shield?.t, localStart.t);
   assert.equal(shield?.dur, 4);
 
@@ -107,7 +107,7 @@ test("Jax's sample cast hits, gains permanent attack speed, and avoids zero heal
   const refHit = firstCastDamage(reference, 4, refStart.t, refEnd.t + reference.dt)[0];
   const localHit = firstCastDamage(local, 4, localStart.t, localEnd.t + local.dt)[0];
   assert.ok(refHit && localHit);
-  assert.equal(localHit.v, refHit.v);
+  assert.equal(localHit.v, 195); // 19.2b 190/285/450; 2★ 285 mitigated to 195
   assert.ok(Math.abs((localHit.t - localStart.t) - (refHit.t - refStart.t)) <= local.dt);
 
   const attackSpeed = local.ev.find((event) => event.k === "st" && event.src === 4 && event.name === "Jax AS");

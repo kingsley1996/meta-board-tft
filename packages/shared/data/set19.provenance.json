@@ -1,5 +1,10 @@
 {
-  "generatedAt": "2026-12-30T13:32:14.873Z",
+  "generatedAt": "2026-12-30T13:57:50.876Z",
+  "patch": {
+    "livePatch": "19.2b",
+    "lookupPatch": "19.2",
+    "lookupRelease": "rls-19.2.0.6144448.Set19.Shipping.pbe"
+  },
   "inputs": [
     {
       "path": "/Users/samuel/ai-projects/tft-comps/packages/shared/data/set19.json",
@@ -7,9 +12,14 @@
       "bytes": 429880
     },
     {
-      "path": "/Users/samuel/ai-projects/tft-comps-crawler/.cache/set19-refresh-2026-11-29/metatft/lookup-en.json",
-      "sha256": "65066d46a0a6c909c6f08ffd0d0c99f84a9471f42d45b2346d457bcdcb06a98e",
-      "bytes": 2767648
+      "path": "data/lookup/metatft-set19-latest.json",
+      "sha256": "4cadea27d3b96fc492b87acafb894af4cca6206e006ab5cdf47631483ccd0464",
+      "bytes": 1328698
+    },
+    {
+      "path": "data/patches/set19.json",
+      "sha256": "25875a4d309fed0b22a72e76625e6f7239e8407597d4dad13284d4a71a714b65",
+      "bytes": 863
     }
   ],
   "counts": {

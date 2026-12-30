@@ -1,11 +1,11 @@
-import { starValue } from "../systems/damage.ts";
+import { abilityValue } from "../systems/damage.ts";
 import type { ChampionBehavior } from "./types.ts";
 
 export const jhinBehavior: ChampionBehavior = {
   modifyBasicAttack(unit, attack) {
     if (unit.attackCount % 4 !== 0) return attack;
     return {
-      amount: starValue([80, 120, 744], unit.star) + starValue([14, 21, 104], unit.star),
+      amount: abilityValue(unit, "PhysicalDamageCalc2", [94, 141, 848]),
       damageType: "physical",
       canCrit: false,
       effectTag: "4th shot",
@@ -16,7 +16,7 @@ export const jhinBehavior: ChampionBehavior = {
   onBasicAttackHit(unit) {
     return {
       bonusDamage: {
-        amount: starValue([25, 38, 124], unit.star),
+        amount: abilityValue(unit, "PhysicalDamageCalc1", [25, 38, 124]),
         damageType: "physical",
         canCrit: false,
         effectTag: "violin",
