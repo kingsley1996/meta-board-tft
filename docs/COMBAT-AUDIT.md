@@ -119,7 +119,7 @@ Cột `Effect` là các effect data-driven hiện có trong dataset (không tín
 | **Karthus** (`DA_Karthus19`) | 2 | — | damage→current | — | Damage hiện tại; thiếu recast 70% khi target chết; giá trị damage chưa cập nhật 19.2. |
 | **Lucian** (`DA_Lucian19`) | 2 | — | damage→current; damage→current | — | Dash + 2 hit; thiếu một số hiệu ứng đòn/phụ. |
 | **Lulu** (`DA_Lulu19`) | 2 | luluBehavior | — | — | Module Whimsy/Wild Growth; attack speed [0.45,0.55,0.65] lệch lookup hiện tại [0.8,0.9,1]; on-hit effectiveness 19.2 chưa xử lý. |
-| **Lux** (`DA_Lux19`) | 2 | — | damage→current | — | Damage mục tiêu; thiếu damage lan sang mục tiêu phụ; giá trị chưa cập nhật 19.2. |
+| **Lux** (`DA_Lux19`) | 2 | — | damage→current; damage→nearestToCurrent | — | Phase 3.1 thêm beam phụ MagicDamageCalc2 lên mục tiêu gần target; thiếu mana refund on kill. |
 | **Nasus** (`DA_Nasus19`) | 2 | — | zone:Art Guardian; healOverTime:Art Guardian→self; healOverTime:Art Guardian Ally→allAlliesExceptSelf; status:Captivate→nearestEnemies×4 | — | Zone + HoT self/ally + Captivate; giá trị/heal sample-derived, chưa theo lookup 19.2. |
 | **Qiyana** (`DA_Qiyana19`) | 2 | — | damage→current; damage→nearestToCurrent×2 | — | 2 damage (đã sửa nearestToCurrent loại current); thiếu 4 màu nguyên tố và passive. |
 | **Renata Glasc** (`DA_RenataGlasc19`) | 2 | — | damageOverTime:Toxin:Toxin→current; damageOverTime:Toxin:Toxin→nearestToCurrent×2; status:Captivate→current | có | Đã sửa DOT tổng thay vì perTick + 2 stack + 2 mục tiêu gần; values 19.2 chưa cập nhật; Classical/Captivate trait chưa mô phỏng. |
@@ -130,7 +130,7 @@ Cột `Effect` là các effect data-driven hiện có trong dataset (không tín
 | **Amumu** (`DA_Amumu19`) | 3 | — | heal→self; damage→nearestEnemies×4; stun→nearestEnemies×4 | — | Heal + damage + stun 4 mục tiêu; giá trị sample-derived. |
 | **Bard** (`DA_Bard19`) | 3 | — | damage:meep→current×7 | có | 7 meep damage; thiếu hiệu ứng đường đi/slow; giá trị chưa cập nhật 19.2. |
 | **Braum** (`DA_Braum19`) | 3 | — | shield→self; damage→adjacentEnemies; stun→adjacentEnemies; status:Knockup→adjacentEnemies | — | Shield + damage/stun/knockup; shield/damage chưa cập nhật nếu lookup đổi. |
-| **Briar** (`DA_Briar19`) | 3 | — | heal→self; status:Frenzy→self; attackSpeed→self; damage→adjacentEnemies | có | Heal + dash + 200% AS 3s + AoE; thiếu 3 đòn slash [80,120,190] và heal 19.2 [83,125,210] cho phần liên quan. |
+| **Briar** (`DA_Briar19`) | 3 | briarBehavior | heal→self; status:Frenzy→self; attackSpeed→self; damage→adjacentEnemies | có | Heal + dash + AS + AoE; Phase 3.1 thêm 3 Frenzy slash dùng PhysicalDamageCalc2 lookup 19.2. |
 | **Draven** (`DA_Draven19`) | 3 | — | damage→current; zone:vortex | — | Hit + vortex zone; sample-derived, ít thay đổi. |
 | **Ekko** (`DA_Ekko19`) | 3 | ekkoBehavior | heal→self; damage→current | — | Passive rewind module + heal + damage; heal chưa cập nhật lookup nếu cần; 19.2 buffs. |
 | **Evelynn** (`DA_Evelynn19`) | 3 | evelynnBehavior | status:Malice→self; damage→current; damage→nearestEnemies×2 | có | Teleport (đã kẹp trong bàn) + untargetable + 2 damage; thiếu durability 50%, ignore 40% MR (1.35 mới), passive mất khi hết 15s chưa rõ. |
@@ -138,7 +138,7 @@ Cột `Effect` là các effect data-driven hiện có trong dataset (không tín
 | **K'Sante** (`DA_KSante19`) | 3 | — | shield→self; damage→current; stun→current; status:Stun→current | có | Shield + dash + damage/stun; shield chưa cập nhật 19.2 (600/700/850/1000); thiếu taunt và Heartsteel upgrade. |
 | **Kai'Sa** (`DA_Kaisa19`) | 3 | kaisaBehavior | attackSpeed→self | có | AS buff + passive 3 đòn missile module [20,35,175]; values passive chưa theo lookup 19.2. |
 | **Malzahar** (`DA_Malzahar19`) | 3 | — | damageOverTime:beam:Shred→current; damageOverTime:pulse:Shred→adjacentEnemies; status:Shred→adjacentEnemies | có | Partial: chỉ các effect liệt kê; thiếu điều kiện/passive/scale phức tạp. |
-| **Senna** (`DA_Senna19`) | 3 | sennaBehavior | damage→current; status:Senna Mark→current | — | Partial: chỉ các effect liệt kê; thiếu điều kiện/passive/scale phức tạp. |
+| **Senna** (`DA_Senna19`) | 3 | sennaBehavior | hook: blast/mark/detonate | — | Phase 3.1: blast + mark 10s, detonate 150% damage khi target đã mark, xóa mark và +8% Damage Amp; thiếu nhánh on-kill marked. |
 | **Swain** (`DA_Swain19`) | 3 | swainBehavior | status:Demon Form→self; maxHealth→self; zone:Demon Form | — | Partial: chỉ các effect liệt kê; thiếu điều kiện/passive/scale phức tạp. |
 | **Syndra** (`DA_Syndra19`) | 3 | — | damage→current; damage→nearestEnemies | — | Partial: chỉ các effect liệt kê; thiếu điều kiện/passive/scale phức tạp. |
 | **Tibbers** (`DA_Tibbers19`) | 3 | — | shield→self | — | Chỉ shield self; ability còn lại chưa mô phỏng; base HP override 1000. |
@@ -168,8 +168,8 @@ Cột `Effect` là các effect data-driven hiện có trong dataset (không tín
 | **Akali (K/DA)** (`DA_AkaliKDA19`) | 5 | — | — | — | Movement dash qua đường dài + onContact damage/Painted; thiếu nhiều hiệu ứng K/DA passive; sample partial. |
 | **Akali** (`DA_Akali_TrueDamage19`) | 5 | — | status:Shroud→self; damage→current; damage→current×10 | có | Blink behind + shroud status + damage + repeat; durability/FreeStyle chưa mô phỏng; giá trị chưa cập nhật 19.2. |
 | **Aphelios** (`DA_Aphelios19`) | 5 | apheliosBehavior | damage:bolt→nearestEnemies×3; attackSpeed→self | có | Active bolt + AS module chakram [7,10,200]; chưa cập nhật 19.2 (AD 65, mana 50, chakram 9/14/200). |
-| **Dr. Mundo** (`DA_DrMundo19`) | 5 | — | status:Big Business→self; healOverTime:Big Business→self; damageOverTime:Big Business:Big Business→allEnemies | có | Đã sửa DoT perTick; passive Pumped Up (3000 HP → max HP/attack) chưa có; heal hard-code; stats 19.2 armor/MR 65 chưa cập nhật. |
-| **Gwen** (`DA_Gwen19`) | 5 | gwenBehavior | damage:snip→current | có | Passive Glimmer + snip hard-code [920,1435,12000]; lookup 19.2 GenericCalc1 [870,1375,8000] + MagicDamageCalc3/Calc2; under-damage lớn. |
+| **Dr. Mundo** (`DA_DrMundo19`) | 5 | drMundoBehavior | status:Big Business→self; healOverTime:Big Business→self; damageOverTime:Big Business:Big Business→allEnemies | có | Đã sửa DoT perTick + durations lookup; Pumped Up passive (3000 max HP → max Health multiplier + %HP/flat magic on-hit) đã thêm ở Phase 3.1. |
+| **Gwen** (`DA_Gwen19`) | 5 | gwenBehavior | damage:snip→current | có | Active snip = MagicDamageCalc3 + GenericCalc1 lookup 19.2; passive Glimmer + cone MagicDamageCalc2 đã thêm ở Phase 3.1. |
 | **Janna** (`DA_Janna19`) | 5 | — | damage:dragon→nearestEnemies×3 | — | 3 missile dragon damage; thiếu shield/tornado/knockup và Windblessed. |
 | **Lee Sin** (`DA_LeeSin19`) | 5 | — | damage:Dragon Slam→current; damage:Tempest Spin→current; damage:aoe→adjacentEnemies | có | Bộ 3 damage delayed; thiếu shield/passive; HP/damage chưa cập nhật 19.2. |
 | **Miss Fortune** (`DA_MissFortune19`) | 5 | — | damage:pinball→current×12 | có | 12 pinball damage; thiếu bounce/execute; damage/AS chưa cập nhật 19.2. |

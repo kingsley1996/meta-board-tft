@@ -2,6 +2,8 @@ import { apheliosBehavior } from "./aphelios.ts";
 import { asheBehavior } from "./ashe.ts";
 import { ekkoBehavior } from "./ekko.ts";
 import { gnarBehavior } from "./gnar.ts";
+import { briarBehavior } from "./briar.ts";
+import { drMundoBehavior } from "./dr-mundo.ts";
 import { gragasBehavior } from "./gragas.ts";
 import { jhinBehavior } from "./jhin.ts";
 import { kennenBehavior } from "./kennen.ts";
@@ -29,6 +31,8 @@ import type { ChampionBehavior } from "./types.ts";
 
 const championBehaviors: Readonly<Record<string, ChampionBehavior>> = {
   DA_Aphelios19: apheliosBehavior,
+  DA_Briar19: briarBehavior,
+  DA_DrMundo19: drMundoBehavior,
   DA_Ashe19: asheBehavior,
   DA_Ekko19: ekkoBehavior,
   DA_Gnar19: gnarBehavior,

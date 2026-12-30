@@ -687,6 +687,7 @@ const abilityOverrides = {
       status: "partial",
       effects: [
         { kind: "damage", amount: starValues(unit, "TFTCalculationAttributes.MagicDamageCalc1"), damageType: "magic", targets: "current" },
+        abilityDamage(unit, "MagicDamageCalc2", "magic", "nearestToCurrent", { count: 1 }),
       ],
     };
   },
@@ -1143,14 +1144,9 @@ const observedAbilityOverrides = {
       ],
     };
   },
-  DA_Senna19(unit) {
-    return {
-      status: "partial",
-      effects: [
-        abilityDamage(unit, "PhysicalDamageCalc1", "physical", "current"),
-        abilityStatus("Senna Mark", 5, "current"),
-      ],
-    };
+  DA_Senna19() {
+    // Blast/mark and detonation are emitted by the Senna champion hook.
+    return { status: "partial", effects: [] };
   },
   DA_Swain19(unit) {
     return {
@@ -1613,7 +1609,7 @@ const observedAbilityOverrides = {
     return {
       status: "partial",
       castStartEffects: [
-        abilityStatus("Big Business", 5, "self"),
+        abilityStatus("Big Business", curveRowValues(unit, "Duration") ?? [5, 5, 3.5], "self"),
         {
           kind: "healOverTime",
           amount: starValues(unit, "TFTCalculationAttributes.GenericCalc1"),
@@ -1628,7 +1624,7 @@ const observedAbilityOverrides = {
         {
           kind: "damageOverTime",
           amount: starValues(unit, "TFTCalculationAttributes.MagicDamageCalc2"),
-          duration: 5,
+          duration: curveRowValues(unit, "Duration") ?? [5, 5, 3.5],
           tickInterval: 1,
           amountMode: "perTick",
           damageType: "magic",

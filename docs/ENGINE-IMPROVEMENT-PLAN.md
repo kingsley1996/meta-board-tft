@@ -1,6 +1,6 @@
 # Kế hoạch cải thiện toàn diện Combat Engine (Set 19)
 
-Ngày lập: 2026-12-30. Trạng thái: **đang triển khai** — Phase 0/1 xong; Phase 2 bắt đầu (8 trait implemented).
+Ngày lập: 2026-12-30. Trạng thái: **đang triển khai** — Phase 0/1 xong; Phase 2 đã có 8 trait implemented; Phase 3 bắt đầu.
 
 Mục tiêu: đưa `@tftiq/engine` từ mức sample-calibrated/partial lên engine có thể tin cậy cho mọi comp Set 19, đồng thời **mỗi patch mới chỉ cần cập nhật dữ liệu, không sửa code chính**.
 
@@ -132,6 +132,16 @@ Thứ tự triển khai:
 9. `Disco` (Disco Fever sau 6 cast, 125% AS)
 10. `Manager`, `Swiftstriker`, `Hyperpop`, `Illbeats`, `Pentakill`, `Hitmaker`, `Renegade`, `Prodigy`, `Collab`, `Ionic Spark`, `Emo`, `Country`, `Melodic Heart`, `Windblessed`, `Goth`, `Synthwave`, `Hype Man`, `One Monster Band`, `Record Mogul`, `Mariachi`, `Composer`, `8-Bit`, `Producer`, `Freestyle`, `Mystical Instrument`.
 Với mỗi trait: lấy số từ catalog/lookup, đưa vào overlay nếu lookup thiếu; test 1v1 + comp sample; cập nhật `status` implemented khi đủ các nhánh chính.
+
+### Phase 3.1 đã triển khai (commit tiếp theo sau Phase 2)
+
+- Thêm `ChampionBehavior.onCombatStart` và effect `removeStatus` (xóa status, revert stat delta/amount, phát `statusRemoved`).
+- **Dr. Mundo**: Pumped Up passive — đạt 3000 max Health thì nhân max Health theo curve `PumpedUp_PercentHealthGain`, attack cộng thêm `PumpedUp_DamagePercentHealth` × max Health + `PumpedUp_FlatDamage` magic damage; duration Big Business/DoT lấy theo curve `Duration`.
+- **Gwen**: passive Glimmer thêm cone damage `MagicDamageCalc2` lên kẻ địch kề target; active snip đã là row + split lookup 19.2.
+- **Lux**: beam chính + damage phụ `MagicDamageCalc2` lên kẻ địch gần target nhất (`nearestToCurrent`).
+- **Briar**: 3 đòn Frenzy sau cast thay đổi attack thường thành slash `PhysicalDamageCalc2` (magic/physical theo data) với `NumFrenzyAttacks`.
+- **Senna**: chuyển blast/mark và detonate sang hook — cast lên target chưa mark thì blast `PhysicalDamageCalc1` + mark 10s; cast lên target đã mark thì detonate `PhysicalDamageCalc2`, xóa mark và nhận status +8% Damage Amp (`BonusDA`).
+- Test: thêm `test/phase3-champions.test.ts`; tổng **147 test engine pass**.
 
 ### Phase 3 — Champion abilities (94/94)
 

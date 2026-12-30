@@ -79,6 +79,7 @@ export interface ChampionAreaDamage {
 
 export interface ChampionBehavior {
   canBasicAttack?: boolean;
+  onCombatStart?(unit: UnitRuntime): void;
   ccImmune?: boolean;
   canCast?(unit: UnitRuntime): boolean;
   modifyBasicAttack?(unit: UnitRuntime, attack: BasicAttack): BasicAttack;

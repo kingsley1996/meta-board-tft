@@ -1,4 +1,5 @@
 import { abilityValue } from "../systems/damage.ts";
+import { distance as hexDistance } from "../hex.ts";
 import type { ChampionBehavior } from "./types.ts";
 
 // Gwen — "Glimmer in the Night" passive: every basic attack deals bonus magic
@@ -6,6 +7,20 @@ import type { ChampionBehavior } from "./types.ts";
 // 40/55/625 because Amumu has 60 magic resist). The active "snip" line damage
 // (row + split, raw 920/1435/12000) is modeled by the dataset ability effect.
 export const gwenBehavior: ChampionBehavior = {
+  onBasicAttackArea(unit, target, units) {
+    const amount = abilityValue(unit, "MagicDamageCalc2", [22, 35, 500]);
+    return units
+      .filter((other) => other.id !== target.id && other.team !== unit.team && other.hp > 0 && other.cc.untargetable <= 0 && hexDistance(target.position, other.position) <= 1)
+      .map((other) => ({
+        target: other,
+        amount,
+        damageType: "magic" as const,
+        effectTag: "Glimmer cone",
+        canCrit: false,
+        abilityDamage: true,
+      }));
+  },
+
   onBasicAttackHit(unit) {
     return {
       bonusDamage: {

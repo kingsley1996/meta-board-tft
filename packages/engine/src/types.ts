@@ -49,7 +49,7 @@ export interface ZoneSlashVisual {
 }
 
 export interface AbilityEffect {
-  kind: "damage" | "damageOverTime" | "healOverTime" | "heal" | "shield" | "status" | "stun" | "root" | "silence" | "disarm" | "untargetable" | "dash" | "attackSpeed" | "maxHealth" | "missiles" | "summon" | "revive" | "zone" | "visual";
+  kind: "damage" | "damageOverTime" | "healOverTime" | "heal" | "shield" | "status" | "removeStatus" | "stun" | "root" | "silence" | "disarm" | "untargetable" | "dash" | "attackSpeed" | "maxHealth" | "missiles" | "summon" | "revive" | "zone" | "visual";
   amount?: StarScalar | StatScaling;
   amountMode?: "perTick" | "total";
   zoneDamagePerSecond?: StarScalar | StatScaling;

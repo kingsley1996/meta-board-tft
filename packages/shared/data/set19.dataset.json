@@ -3383,6 +3383,17 @@
             ],
             "damageType": "magic",
             "targets": "current"
+          },
+          {
+            "kind": "damage",
+            "amount": [
+              160,
+              240,
+              360
+            ],
+            "damageType": "magic",
+            "targets": "nearestToCurrent",
+            "count": 1
           }
         ],
         "castStartEffects": [
@@ -6377,25 +6388,7 @@
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 0.9666666666666667,
         "status": "partial",
-        "effects": [
-          {
-            "kind": "damage",
-            "amount": [
-              200,
-              300,
-              510
-            ],
-            "damageType": "physical",
-            "targets": "current"
-          },
-          {
-            "kind": "status",
-            "statusName": "Senna Mark",
-            "displayName": "Senna Mark",
-            "duration": 5,
-            "targets": "current"
-          }
-        ],
+        "effects": [],
         "castStartEffects": [
           {
             "kind": "visual",
@@ -11474,7 +11467,11 @@
             "kind": "status",
             "statusName": "Big Business",
             "displayName": "Big Business",
-            "duration": 5,
+            "duration": [
+              5,
+              5,
+              3.5
+            ],
             "targets": "self"
           },
           {
@@ -11516,7 +11513,11 @@
               29,
               102
             ],
-            "duration": 5,
+            "duration": [
+              5,
+              5,
+              3.5
+            ],
             "tickInterval": 1,
             "amountMode": "perTick",
             "damageType": "magic",

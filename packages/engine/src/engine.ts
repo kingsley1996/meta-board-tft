@@ -289,6 +289,9 @@ export class CombatEngine {
   run(): BattleRecord {
     this.spawnStartingClones();
     this.applyTraitCombatStart();
+    for (const unit of this.units) {
+      if (isAlive(unit)) championBehaviorFor(unit.championId)?.onCombatStart?.(unit);
+    }
     this.captureFrame();
     const totalTicks = Math.round(this.maxTime / this.dt);
     let winner: 0 | 1 | -1 = -1;
@@ -1249,6 +1252,22 @@ export class CombatEngine {
       const targets = this.effectTargets(source, effect);
       if (targets.length === 0) this.emitAbilityVisuals(source, source, effect.visuals);
       else for (const target of targets) this.emitAbilityVisuals(source, target, effect.visuals);
+      return;
+    }
+    if (effect.kind === "removeStatus") {
+      if (!effect.statusName) throw new Error(`Missing status name for ${source.name}'s ability`);
+      for (const target of this.effectTargets(source, effect)) {
+        const index = target.statuses.findIndex((status) => status.effectType === effect.statusName);
+        if (index < 0) continue;
+        const [status] = target.statuses.splice(index, 1);
+        if (!status) continue;
+        if (status.statDeltas) this.revertStatusDeltas(target, status.statDeltas);
+        if (status.effectType === "shred") target.stats.magicResist += Number(status.params.amount ?? 0);
+        if (status.effectType === "sunder") target.stats.armor += Number(status.params.amount ?? 0);
+        this.events.push({ k: "statusRemoved", t: this.time, ...(status.sourceId ? { src: status.sourceId } : {}), tgt: target.id, name: status.effectType });
+        syncCcFromStatuses(target, this.time);
+        syncStatusFields(target, this.time);
+      }
       return;
     }
     if (effect.kind === "healOverTime") {
