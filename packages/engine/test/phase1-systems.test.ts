@@ -923,3 +923,30 @@ test("Beat Master Rell reduces max Mana by 45 when mounting at 50% Health", () =
   const later = record.frames.find((frame) => frame.t >= 1)!;
   assert.equal(later.u["1"]![5], 55);
 });
+
+
+test("Ionic Spark gifts heal and grant Attack Speed every 4s and boost personalized stat at 5 members", async () => {
+  const { ionicSparkHook } = await import("../src/traits/ionic-spark.ts");
+  const attackMember = {
+    id: "i1", team: 0, traits: ["Ionic Spark"], role: "Attack Fighter", deadAt: null, hp: 100,
+    baseAttackSpeed: 1, stats: { hp: 1000, damage: 100, abilityPower: 100, attackSpeed: 1 }, championState: {},
+  };
+  const magicMember = {
+    id: "i2", team: 0, traits: ["Ionic Spark"], role: "Magic Caster", deadAt: null, hp: 100,
+    baseAttackSpeed: 1, stats: { hp: 1000, damage: 100, abilityPower: 100, attackSpeed: 1 }, championState: {},
+  };
+  const state = new Map<string, number>();
+  const heals: Array<{ id: string; amount: number }> = [];
+  const ctx = {
+    team: 0, time: 4, units: [attackMember, magicMember], state,
+    heal: (_s: unknown, target: { id: string }, amount: number) => heals.push({ id: target.id, amount }),
+  };
+  const mechanics = { kind: "ionicSpark", giftPercent: 0.22, letterHealPercent: 0.02, letterAsGain: 0.07, interval: 4 };
+  ionicSparkHook.onUpdate!(attackMember as never, mechanics as never, 1, ctx as never);
+  assert.equal(attackMember.stats.damage, 122);
+  assert.equal(magicMember.stats.abilityPower, 122);
+  assert.deepEqual(heals, [{ id: "i1", amount: 20 }, { id: "i2", amount: 20 }]);
+  assert.ok(Math.abs(attackMember.stats.attackSpeed - 1.07) < 1e-9);
+  ionicSparkHook.onUpdate!(attackMember as never, mechanics as never, 1, ctx as never);
+  assert.equal(attackMember.stats.damage, 122, "personalized gift only once");
+});

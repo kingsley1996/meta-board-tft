@@ -14,6 +14,7 @@ import { gothHook } from "./goth.ts";
 import { guFengHook } from "./gufeng.ts";
 import { heartsteelHook } from "./heartsteel.ts";
 import { hitmakerHook } from "./hitmaker.ts";
+import { ionicSparkHook } from "./ionic-spark.ts";
 import { juggernautHook } from "./juggernaut.ts";
 import { kdaHook } from "./kda.ts";
 import { melodicHeartHook } from "./melodic-heart.ts";
@@ -96,6 +97,7 @@ const TRAIT_HOOKS: Record<string, TraitHook> = {
   melodicHeart: melodicHeartHook,
   windblessed: windblessedHook,
   oneMonsterBand: oneMonsterBandHook,
+  ionicSpark: ionicSparkHook,
   country: countryHook,
   renegade: renegadeHook,
   gufeng: guFengHook,

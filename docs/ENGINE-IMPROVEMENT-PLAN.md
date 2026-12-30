@@ -182,6 +182,12 @@ Mục tiêu: mọi trait/item/status/champion dùng các primitive chung, không
 - **Beat Master** (`implemented`): Rell mount tại 50% HP, giảm max Mana 45, heal 1.5s, mở khóa Metal Pony Club; cập nhật test.
 - Coverage trait: **26 implemented / 14 partial / 10 unsupported**. Test engine **241 pass**.
 
+### Phase 2.13 — Ionic Spark gifts + Illbeats tiers (commit tiếp theo)
+
+- **Ionic Spark** (`implemented`): mỗi 4s Ionic Spark members heal 2% max HP và +7% Attack Speed; từ 5 members nhận personalized gift +22% AD (Attack role) hoặc AP (role khác) một lần.
+- **Illbeats**: bổ sung levels 3/4 (ước lượng theo curve Remix/StatMult), vẫn partial vì chưa có mixer lựa chọn.
+- Coverage trait: **27 implemented / 13 partial / 10 unsupported**. Test engine **245 pass**.
+
 ### Phase 2 — Trait coverage (ưu tiên theo ảnh hưởng combat)
 
 Thứ tự triển khai:

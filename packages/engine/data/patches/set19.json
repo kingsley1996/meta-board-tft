@@ -570,6 +570,44 @@
     },
     "Beat Master": {
       "status": "implemented"
+    },
+    "Ionic Spark": {
+      "status": "implemented",
+      "mechanics": {
+        "kind": "ionicSpark",
+        "giftPercent": 0.22,
+        "letterHealPercent": 0.02,
+        "letterAsGain": 0.07,
+        "interval": 4
+      }
+    },
+    "Illbeats": {
+      "levels": {
+        "2": {
+          "modifiers": {
+            "abilityPower": 8
+          },
+          "memberModifiers": {
+            "abilityPower": 16
+          }
+        },
+        "3": {
+          "modifiers": {
+            "abilityPower": 12.8
+          },
+          "memberModifiers": {
+            "abilityPower": 25.6
+          }
+        },
+        "4": {
+          "modifiers": {
+            "abilityPower": 21.6
+          },
+          "memberModifiers": {
+            "abilityPower": 43.2
+          }
+        }
+      }
     }
   },
   "items": {
