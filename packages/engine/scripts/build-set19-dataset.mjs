@@ -1160,11 +1160,9 @@ const observedAbilityOverrides = {
       effects: [],
     };
   },
-  DA_Viego19(unit) {
-    return {
-      status: "partial",
-      effects: [abilityDamage(unit, "PhysicalDamageCalc1", "physical", "current", { repeat: 10, effectTag: "sword" })],
-    };
+  DA_Viego19() {
+    // Sword count and kill-scaled stacks are emitted by the Viego hook.
+    return { status: "partial", effects: [] };
   },
   DA_19_Ahri() {
     // Fox-fire count growth and heart casts are emitted by the Ahri hook.

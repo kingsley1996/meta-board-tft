@@ -66,6 +66,7 @@ import { zoeBehavior } from "./zoe.ts";
 import { vayneBehavior } from "./vayne.ts";
 import { viBehavior } from "./vi.ts";
 import { varusBehavior } from "./varus.ts";
+import { viegoBehavior } from "./viego.ts";
 import { vladimirBehavior } from "./vladimir.ts";
 import type { ChampionBehavior } from "./types.ts";
 
@@ -138,6 +139,7 @@ const championBehaviors: Readonly<Record<string, ChampionBehavior>> = {
   DA_Vayne19: vayneBehavior,
   DA_Varus19: varusBehavior,
   DA_Vi19: viBehavior,
+  DA_Viego19: viegoBehavior,
   DA_Vladimir19: vladimirBehavior,
 };
 

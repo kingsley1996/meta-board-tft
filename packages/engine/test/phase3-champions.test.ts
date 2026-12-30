@@ -40,6 +40,7 @@ import { tibbersBehavior } from "../src/champions/tibbers.ts";
 import { vayneBehavior } from "../src/champions/vayne.ts";
 import { viBehavior } from "../src/champions/vi.ts";
 import { varusBehavior } from "../src/champions/varus.ts";
+import { viegoBehavior } from "../src/champions/viego.ts";
 import { vladimirBehavior } from "../src/champions/vladimir.ts";
 import { xayahBehavior } from "../src/champions/xayah.ts";
 import { zoeBehavior } from "../src/champions/zoe.ts";
@@ -762,7 +763,7 @@ test("Qiyana, Syndra, Bard, Seraphine and Viego dataset effects match tooltips",
   assert.equal(bard?.effectTag, "meep");
   const seraphine = dataset.champions.DA_Seraphine19_Indie!.ability.effects[0];
   assert.equal(seraphine?.tickInterval, 0.1);
-  const viego = dataset.champions.DA_Viego19!.ability.effects[0];
+  const viego = viegoBehavior.abilityEffectsForCast!(championUnit("DA_Viego19", 2))[0];
   assert.equal(viego?.repeat, 10);
   assert.equal(viego?.effectTag, "sword");
 });
@@ -822,4 +823,24 @@ test("Qiyana ring cycles every 1.5s and grants Red/Green/Blue bonuses", () => {
   qiyanaBehavior.onUpdate!(qiyana, 4.5);
   assert.equal(qiyanaRingColor(qiyana), "Gold");
   assert.equal(qiyanaBehavior.damageAmp!(qiyana, qiyana), 0);
+});
+
+
+test("Viego gains a permanent sword stack every 8 kills", () => {
+  const viego = championUnit("DA_Viego19", 2);
+  for (let index = 0; index < 7; index += 1) viegoBehavior.onKill!(viego, viego);
+  assert.equal(viegoBehavior.abilityEffectsForCast!(viego)[0]?.repeat, 10);
+  viegoBehavior.onKill!(viego, viego);
+  assert.equal(viegoBehavior.abilityEffectsForCast!(viego)[0]?.repeat, 11);
+  assert.equal(dataset.champions.DA_Viego19!.ability.effects.length, 0);
+});
+
+test("Mel and Renekton data effects expose expected missile/stack values", () => {
+  const mel = dataset.champions.DA_Mel19!.ability.effects[0];
+  assert.equal(mel?.kind, "missiles");
+  assert.equal(3 / 3, 1);
+  assert.equal((mel as { ampPerStacks?: number }).ampPerStacks, 0.05);
+  const rene = dataset.champions.DA_Renekton19!.ability.effects;
+  assert.equal(rene.some((effect) => effect.kind === "maxHealth"), true);
+  assert.equal(rene.find((effect) => effect.kind === "damage")?.repeat, 2);
 });

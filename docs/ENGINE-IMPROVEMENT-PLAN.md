@@ -331,6 +331,12 @@ Với mỗi trait: lấy số từ catalog/lookup, đưa vào overlay nếu look
   - Blue: hoàn 10 Mana khi cast xong (`BlueManaRefund`).
 - Test engine **228 pass**.
 
+### Phase 3.26 — Viego sword stacks behavior (commit tiếp theo)
+
+- **Viego**: hook đếm kill, mỗi `KillsToGainSword` (8) kill cộng `SwordPerStack` (1) sword; cast phóng `NumBaseSwords` (10) + sword stacks, mỗi sword dùng `PhysicalDamageCalc1`; bỏ effect tĩnh khỏi dataset.
+- Thêm test Mel missile amp params và Renekton maxHealth/damage repeat.
+- Test engine **230 pass**.
+
 ### Phase 3 — Champion abilities (94/94)
 
 Quy trình từng tướng:

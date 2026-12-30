@@ -6865,20 +6865,7 @@
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 1.3333333333333333,
         "status": "partial",
-        "effects": [
-          {
-            "kind": "damage",
-            "amount": [
-              29,
-              45,
-              70
-            ],
-            "damageType": "physical",
-            "targets": "current",
-            "repeat": 10,
-            "effectTag": "sword"
-          }
-        ]
+        "effects": []
       }
     },
     "DA_19_Ahri": {
