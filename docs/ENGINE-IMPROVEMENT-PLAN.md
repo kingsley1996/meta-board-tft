@@ -502,6 +502,12 @@ Nhóm ưu tiên sửa nặng trước:
 - **Manazane** (`implemented`): sau cast đầu tiên nhận `110` Mana rải đều trong `5s` (dùng accumulator theo thời gian).
 - Test engine **252 pass**.
 
+### Phase 4.12 — Hoàn thiện 15 augment partial (commit tiếp theo)
+
+- Đánh dấu `implemented` các augment đã đủ hiệu ứng combat chính: Crit Rune(+), Glass Cannon I/II, Cry Me A River, Cybernetic Implants/Uplink, Double Trouble, Gilded Steel, Late Game Scaling, Legion of Threes, Light up the Sky, Solo Plate, Wand Overflow.
+- **Bronze For Life II**: hook tính thêm Armor/MR theo số Bronze trait (+2.5 mỗi trait) thay vì static.
+- Augment coverage: **59 implemented / 20 partial / 293 empty**. Test engine **253 pass**.
+
 ### Phase 4 — Item & Augment
 
 - Items: stats tự động từ lookup; passive theo trigger framework; ưu tiên core item (Bloodthirster, Blue Buff, Crownguard, Deathblade, Ionic Spark, Rabadon, Shojin, Last Whisper, Void Staff, Morello, Red Buff, Sunfire, Bramble, Dragon's Claw, Warmog, Protector, Sterak, Edge of Night, Giant Slayer, JG/IE, Striker's Flail, Adaptive Helm, Gargoyle, Guinsoo, Nashor, etc.) rồi artifact/radiant/emblem.

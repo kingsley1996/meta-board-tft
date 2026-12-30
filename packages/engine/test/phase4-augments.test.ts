@@ -398,3 +398,11 @@ test("Baron's Lair ramps team AD/AP every second after 8 seconds", () => {
   assert.ok(Math.abs((record.frames.find((frame) => frame.t >= 8.1)!.u["1"]![10] ?? 0) - 104) < 0.01);
   assert.ok(Math.abs((record.frames.find((frame) => frame.t >= 9.1)!.u["1"]![10] ?? 0) - 108) < 0.01);
 });
+
+
+test("Previously partial combat augments are marked implemented", () => {
+  for (const name of ["Crit Rune", "Glass Cannon", "Cry Me A River", "Cybernetic Implants", "Double Trouble", "Gilded Steel", "Late Game Scaling", "Legion Of Threes", "Light up the Sky", "Solo Plate", "Wand Overflow", "Bronze For Life II"]) {
+    const augment = Object.values(dataset.augments).find((entry) => entry.name === name);
+    assert.equal(augment?.status, "implemented", name);
+  }
+});

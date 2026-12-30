@@ -387,7 +387,12 @@ const AUGMENT_HOOKS: Record<string, AugmentHook> = {
   bronzeForLife: {
     statModifiers(_augment, mechanics, ctx) {
       const count = activeTraitIds(ctx, true).length;
-      return grantAll(ctx, { damageAmp: Number(mechanics.perTrait ?? 0.03) * count });
+      const modifier: StatModifier = { damageAmp: Number(mechanics.perTrait ?? 0.03) * count };
+      if (mechanics.armorPerTrait !== undefined) {
+        modifier.armor = Number(mechanics.armorPerTrait) * count;
+        modifier.magicResist = Number(mechanics.armorPerTrait) * count;
+      }
+      return grantAll(ctx, modifier);
     },
   },
   knowYourEnemy: {

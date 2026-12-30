@@ -2486,7 +2486,7 @@ export class CombatEngine {
           const start = unit.championState[`item:${itemId}:start`] ?? this.time;
           const elapsed = Math.max(0, Math.min(firstCast.duration, this.time - start));
           const target = firstCast.total * (elapsed / Math.max(0.1, firstCast.duration));
-          const granted = unit.championState[`item:${itemId}:granted`];
+          const granted = unit.championState[`item:${itemId}:granted`] ?? 0;
           if (target > granted + 1e-9) {
             unit.mana = Math.min(unit.stats.mana, unit.mana + (target - granted));
             unit.championState[`item:${itemId}:granted`] = target;

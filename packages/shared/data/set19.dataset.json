@@ -19693,7 +19693,7 @@
       "tier": "Silver",
       "description": "Gain 8 gold. Your team gains 1% Critical Strike Chance.",
       "modifiers": {},
-      "status": "partial",
+      "status": "implemented",
       "mechanics": {
         "kind": "critRune",
         "critChance": 0.01
@@ -19706,7 +19706,7 @@
       "tier": "Silver",
       "description": "Gain 14 gold. Your team gains 1% Critical Strike Chance.",
       "modifiers": {},
-      "status": "partial",
+      "status": "implemented",
       "mechanics": {
         "kind": "critRune",
         "critChance": 0.01
@@ -19860,7 +19860,7 @@
       "tier": "Silver",
       "description": "Allies that start combat in the back row begin combat at 80% Health but gain 16% Damage Amp.",
       "modifiers": {},
-      "status": "partial",
+      "status": "implemented",
       "mechanics": {
         "kind": "glassCannon",
         "damageAmp": 0.16,
@@ -20730,7 +20730,7 @@
       "tier": "Gold",
       "description": "Gain a Tear of the Goddess. Your team gains 1 Mana Regen. After 12 seconds in combat, increase this to 3.",
       "modifiers": {},
-      "status": "partial",
+      "status": "implemented",
       "mechanics": {
         "kind": "cryMeARiver",
         "manaRegen": 1,
@@ -20745,7 +20745,7 @@
       "tier": "Gold",
       "description": "Your champions holding an item gain 100 Health and 15% Attack Damage. Gain a B.F. Sword.",
       "modifiers": {},
-      "status": "partial",
+      "status": "implemented",
       "mechanics": {
         "kind": "cyberneticImplants",
         "hp": 100,
@@ -20759,7 +20759,7 @@
       "tier": "Gold",
       "description": "Your champions holding an item gain 100 Health and 2 Mana Regen. Gain a Tear of the Goddess.",
       "modifiers": {},
-      "status": "partial",
+      "status": "implemented",
       "mechanics": {
         "kind": "cyberneticUplink",
         "hp": 100,
@@ -20809,7 +20809,7 @@
       "tier": "Gold",
       "description": "When you field exactly 2 copies of a champion, they both gain 30% Attack Damage and Ability Power and 30 Armor, and Magic Resist. When you 3-star, gain a 2-star copy.",
       "modifiers": {},
-      "status": "partial",
+      "status": "implemented",
       "mechanics": {
         "kind": "doubleTrouble",
         "damage": 0.3,
@@ -20983,7 +20983,7 @@
       "tier": "Gold",
       "description": "Gain two 5-cost champions. If you field at least one 5-cost champion, your 1 to 4-cost champions gain 8% Durability.K.O. Coliseum Tactician's Crown, 2025",
       "modifiers": {},
-      "status": "partial",
+      "status": "implemented",
       "mechanics": {
         "kind": "gildedSteel",
         "damageReduction": 0.08
@@ -20996,7 +20996,7 @@
       "tier": "Gold",
       "description": "Allies that start combat in the back row begin combat at 80% Health but gain 25% Damage Amp.",
       "modifiers": {},
-      "status": "partial",
+      "status": "implemented",
       "mechanics": {
         "kind": "glassCannon",
         "damageAmp": 0.25,
@@ -21188,7 +21188,7 @@
       "tier": "Gold",
       "description": "Gain 2 XP at the start of player combat rounds. Your 5-cost champions gain 12% Health and 12% Attack Speed.Cyber City Tactician's Crown, 2025",
       "modifiers": {},
-      "status": "partial",
+      "status": "implemented",
       "mechanics": {
         "kind": "lateGameScaling",
         "hpPercent": 0.12,
@@ -21202,7 +21202,7 @@
       "tier": "Gold",
       "description": "Gain a random Emblem. Your 3-cost champions and all allies equipped with an Emblem gain 150 Health and 12% Attack Speed.Reckoning Championship, 2021",
       "modifiers": {},
-      "status": "partial",
+      "status": "implemented",
       "mechanics": {
         "kind": "legionOfThrees",
         "hp": 150,
@@ -21225,7 +21225,7 @@
       "tier": "Gold",
       "description": "Every 3 seconds, the 3 highest Health enemies take 5% max Health magic damage + 1% for every Ionic Spark champion you have fielded. Gain an Elise, a Yunara, and an Annie.",
       "modifiers": {},
-      "status": "partial",
+      "status": "implemented",
       "mechanics": {
         "kind": "lightUpTheSky",
         "interval": 3,
@@ -21544,7 +21544,7 @@
       "tier": "Gold",
       "description": "Gain a Gargoyle Stoneplate. Allies holding Gargoyle Stoneplate gain 17% max Health if they start combat alone in their row.",
       "modifiers": {},
-      "status": "partial",
+      "status": "implemented",
       "mechanics": {
         "kind": "soloPlate",
         "maxHealthPercent": 0.17
@@ -22959,7 +22959,7 @@
       "tier": "Prismatic",
       "description": "Gain 4 Needlessly Large Rods. Your Needlessly Large Rods grant +5% Attack Speed.",
       "modifiers": {},
-      "status": "partial",
+      "status": "implemented",
       "mechanics": {
         "kind": "wandOverflow",
         "attackSpeedPerRod": 0.05
@@ -23002,11 +23002,13 @@
       "name": "Bronze For Life II",
       "tier": "Prismatic",
       "description": "Your team gains 3% Damage Amp and 2.5 Armor and Magic Resist for each Bronze-tier trait.",
-      "modifiers": {
-        "armor": 2.5,
-        "magicResist": 2.5
-      },
-      "status": "partial"
+      "modifiers": {},
+      "status": "implemented",
+      "mechanics": {
+        "kind": "bronzeForLife",
+        "perTrait": 0.03,
+        "armorPerTrait": 2.5
+      }
     },
     "DA_ChallengersGrace::Challenger's Grace::1": {
       "id": "DA_ChallengersGrace::Challenger's Grace::1",
