@@ -15,6 +15,7 @@ import { initializeUnits } from "./systems/modifiers.ts";
 import { absorbShieldDamage, addTimedShield, expireShields } from "./systems/shields.ts";
 import { applyStatus, hasStatus, isActionLocked, removedStatuses, syncCcFromStatuses, syncStatusFields } from "./systems/status.ts";
 import { resolveDamage, roundDamage, scalingAmount, starValue } from "./systems/damage.ts";
+import { augmentHasPrecision, updateAugmentMechanics } from "./augments/registry.ts";
 import { updateDynamicItems } from "./systems/items.ts";
 import { activeTraitTier } from "./systems/traits.ts";
 import { forcedTarget, isAlive, isTargetable, selectTarget, unitsInRadius, effectiveRange } from "./systems/targeting.ts";
@@ -404,6 +405,7 @@ export class CombatEngine {
     this.updateHealOverTime();
     this.updateDiscoHealing();
     this.updateTraitMechanics();
+    this.updateAugmentMechanics();
     this.updateBeatMasterHealing();
     this.updateBurn();
     this.updateItemAuras();
@@ -656,6 +658,18 @@ export class CombatEngine {
   private updateTraitMechanics(): void {
     if (!this.options.traits) return;
     updateTraitMechanics(this.dataset, this.units, this.time, this.traitState);
+  }
+
+  private updateAugmentMechanics(): void {
+    for (const team of [0, 1] as const) {
+      updateAugmentMechanics(this.dataset, this.units, team, this.options.augments[team], this.options.level, this.time, this.traitState, {
+        applyStatus: (target, effectType, sourceId, duration, value) =>
+          this.applyStatus(target, effectType, sourceId, duration, value, "strongest-or-longest"),
+        heal: (source, target, amount, tag) => this.heal(source, target, amount, tag),
+        damage: (source, target, amount, damageType, tag) =>
+          this.damage(source, target, amount, damageType, false, "passive", 0, new Set(), tag),
+      });
+    }
   }
 
   private updateDynamicItems(): void {
@@ -2318,6 +2332,7 @@ export class CombatEngine {
 
   private hasPrecision(unit: UnitRuntime): boolean {
     return this.hasItemTrigger(unit, "precision")
+      || augmentHasPrecision(this.dataset, this.units, unit, this.options.augments[unit.team])
       || (this.options.traits && traitHasPrecision(this.dataset, this.units, unit));
   }
 

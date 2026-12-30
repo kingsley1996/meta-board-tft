@@ -19584,7 +19584,11 @@
       "tier": "Silver",
       "description": "Your team gains 30 Health for each ally that starts combat in the front row.",
       "modifiers": {},
-      "status": "empty"
+      "status": "implemented",
+      "mechanics": {
+        "kind": "boxingLessons",
+        "hpPerFrontRow": 30
+      }
     },
     "DA_BranchingOut::Branching Out::1": {
       "id": "DA_BranchingOut::Branching Out::1",
@@ -19665,7 +19669,11 @@
       "tier": "Silver",
       "description": "Your team gains 12% Omnivamp. Excess healing is converted to a shield up to 200 Health.",
       "modifiers": {},
-      "status": "empty"
+      "status": "partial",
+      "mechanics": {
+        "kind": "celestialBlessing",
+        "omnivamp": 0.12
+      }
     },
     "DA_ChampDelivery::Champ Delivery::1": {
       "id": "DA_ChampDelivery::Champ Delivery::1",
@@ -19710,7 +19718,12 @@
       "tier": "Silver",
       "description": "Enemies in the first two rows lose 3 Armor and Magic Resist every 2 seconds.",
       "modifiers": {},
-      "status": "empty"
+      "status": "implemented",
+      "mechanics": {
+        "kind": "corrosion",
+        "amount": 3,
+        "interval": 2
+      }
     },
     "DA_CraftedCrafting::Crafted Crafting::1": {
       "id": "DA_CraftedCrafting::Crafted Crafting::1",
@@ -19728,7 +19741,11 @@
       "tier": "Silver",
       "description": "Gain 8 gold. Your team gains 1% Critical Strike Chance.",
       "modifiers": {},
-      "status": "empty"
+      "status": "partial",
+      "mechanics": {
+        "kind": "critRune",
+        "critChance": 0.01
+      }
     },
     "DA_CritQuintessence::Crit Rune+::1": {
       "id": "DA_CritQuintessence::Crit Rune+::1",
@@ -19737,7 +19754,11 @@
       "tier": "Silver",
       "description": "Gain 14 gold. Your team gains 1% Critical Strike Chance.",
       "modifiers": {},
-      "status": "empty"
+      "status": "partial",
+      "mechanics": {
+        "kind": "critRune",
+        "critChance": 0.01
+      }
     },
     "DA_Lillia19_HeroAugment::Dancin' n' Prancin'::1": {
       "id": "DA_Lillia19_HeroAugment::Dancin' n' Prancin'::1",
@@ -19831,7 +19852,12 @@
       "tier": "Silver",
       "description": "Your champion that starts combat in the center of the front row gains 15% Damage Amp and 25% max Health.",
       "modifiers": {},
-      "status": "empty"
+      "status": "implemented",
+      "mechanics": {
+        "kind": "findYourCenter",
+        "damageAmp": 0.15,
+        "maxHealthPercent": 0.25
+      }
     },
     "DA_FlowingTears::Flowing Tears::1": {
       "id": "DA_FlowingTears::Flowing Tears::1",
@@ -19849,7 +19875,13 @@
       "tier": "Silver",
       "description": "Your team gains 10% Attack Damage. Every 5 seconds, they gain 4% more.",
       "modifiers": {},
-      "status": "empty"
+      "status": "implemented",
+      "mechanics": {
+        "kind": "focusedFire",
+        "damage": 0.1,
+        "perInterval": 0.04,
+        "interval": 5
+      }
     },
     "DA_ForgeAFriend::Forge A Friend::1": {
       "id": "DA_ForgeAFriend::Forge A Friend::1",
@@ -19995,11 +20027,13 @@
       "name": "Makeshift Armor",
       "tier": "Silver",
       "description": "Champions without items equipped gain 30 Armor and Magic Resist.",
-      "modifiers": {
+      "modifiers": {},
+      "status": "implemented",
+      "mechanics": {
+        "kind": "makeshiftArmor",
         "armor": 30,
         "magicResist": 30
-      },
-      "status": "partial"
+      }
     },
     "DA_MarksmanApprentice::Marksman Apprentice::1": {
       "id": "DA_MarksmanApprentice::Marksman Apprentice::1",
@@ -20062,7 +20096,12 @@
       "tier": "Silver",
       "description": "After 12 seconds of combat, your units gain 20% Damage Amp.",
       "modifiers": {},
-      "status": "empty"
+      "status": "implemented",
+      "mechanics": {
+        "kind": "delayedDamageAmp",
+        "delay": 12,
+        "damageAmp": 0.2
+      }
     },
     "DA_PatienceIsAVirtue::Patience Is A Virtue::1": {
       "id": "DA_PatienceIsAVirtue::Patience Is A Virtue::1",
@@ -20305,7 +20344,13 @@
       "tier": "Silver",
       "description": "After 12 seconds of combat, your team heals 12% max Health and enemies take 8% max Health true damage.",
       "modifiers": {},
-      "status": "empty"
+      "status": "implemented",
+      "mechanics": {
+        "kind": "theDrop",
+        "delay": 12,
+        "healPercent": 0.12,
+        "enemyDamagePercent": 0.08
+      }
     },
     "DA_TheTower::The Tower::1": {
       "id": "DA_TheTower::The Tower::1",
@@ -20323,7 +20368,13 @@
       "tier": "Silver",
       "description": "If you have exactly 2 allies in your first row, grant them 100 Health, 35 Armor, and 35 Magic Resist.",
       "modifiers": {},
-      "status": "empty"
+      "status": "implemented",
+      "mechanics": {
+        "kind": "twinGuardians",
+        "hp": 100,
+        "armor": 35,
+        "magicResist": 35
+      }
     },
     "DA_VerticalityI::Verticality::1": {
       "id": "DA_VerticalityI::Verticality::1",
@@ -20332,7 +20383,14 @@
       "tier": "Silver",
       "description": "Champions gain 1% Attack Damage, 1% Ability Power, 1.5 Armor, and 1.5 Magic Resist for each ally that shares a trait with them.",
       "modifiers": {},
-      "status": "empty"
+      "status": "implemented",
+      "mechanics": {
+        "kind": "verticality",
+        "damage": 0.01,
+        "abilityPower": 0.01,
+        "armor": 1.5,
+        "magicResist": 1.5
+      }
     },
     "DA_WorldTour::World Tour::1": {
       "id": "DA_WorldTour::World Tour::1",
@@ -20404,7 +20462,13 @@
       "tier": "Gold",
       "description": "After 8 seconds of combat, stun the enemy team for 1.5 seconds. Repeat this after 18 seconds of combat.TFT Macao Open, 2024",
       "modifiers": {},
-      "status": "empty"
+      "status": "implemented",
+      "mechanics": {
+        "kind": "arcaneViktory",
+        "firstDelay": 8,
+        "secondDelay": 18,
+        "stunDuration": 1.5
+      }
     },
     "DA_ArmedAndGenerous::Armed and Generous::1": {
       "id": "DA_ArmedAndGenerous::Armed and Generous::1",
@@ -20431,7 +20495,12 @@
       "tier": "Gold",
       "description": "After 12 seconds of combat, your units gain 35% Damage Amp.",
       "modifiers": {},
-      "status": "empty"
+      "status": "implemented",
+      "mechanics": {
+        "kind": "delayedDamageAmp",
+        "delay": 12,
+        "damageAmp": 0.35
+      }
     },
     "DA_BacklineBlueprint::Backline Blueprint::1": {
       "id": "DA_BacklineBlueprint::Backline Blueprint::1",
@@ -20512,7 +20581,12 @@
       "tier": "Gold",
       "description": "Allies gain 15 Armor and Magic Resist, increased by 2 per player level.Gizmos & Gadgets Championship, 2022",
       "modifiers": {},
-      "status": "empty"
+      "status": "implemented",
+      "mechanics": {
+        "kind": "bodyguardTraining",
+        "base": 15,
+        "perLevel": 2
+      }
     },
     "DA_BonusGift::Bonus Gifts::1": {
       "id": "DA_BonusGift::Bonus Gifts::1",
@@ -20602,7 +20676,11 @@
       "tier": "Gold",
       "description": "Your team gains 18% Omnivamp. Excess healing is converted to a shield up to 400 Health.",
       "modifiers": {},
-      "status": "empty"
+      "status": "partial",
+      "mechanics": {
+        "kind": "celestialBlessing",
+        "omnivamp": 0.18
+      }
     },
     "DA_ChaliceOfPowerAugment::Chalice of Power::1": {
       "id": "DA_ChaliceOfPowerAugment::Chalice of Power::1",
@@ -20685,7 +20763,13 @@
       "tier": "Gold",
       "description": "Gain a Tear of the Goddess. Your team gains 1 Mana Regen. After 12 seconds in combat, increase this to 3.",
       "modifiers": {},
-      "status": "empty"
+      "status": "partial",
+      "mechanics": {
+        "kind": "cryMeARiver",
+        "manaRegen": 1,
+        "extraAfterDelay": 2,
+        "delay": 12
+      }
     },
     "DA_CyberneticImplants_Gold::Cybernetic Implants::1": {
       "id": "DA_CyberneticImplants_Gold::Cybernetic Implants::1",
@@ -20694,7 +20778,12 @@
       "tier": "Gold",
       "description": "Your champions holding an item gain 100 Health and 15% Attack Damage. Gain a B.F. Sword.",
       "modifiers": {},
-      "status": "empty"
+      "status": "partial",
+      "mechanics": {
+        "kind": "cyberneticImplants",
+        "hp": 100,
+        "damage": 0.15
+      }
     },
     "DA_CyberneticUplink_Gold::Cybernetic Uplink::1": {
       "id": "DA_CyberneticUplink_Gold::Cybernetic Uplink::1",
@@ -20703,7 +20792,12 @@
       "tier": "Gold",
       "description": "Your champions holding an item gain 100 Health and 2 Mana Regen. Gain a Tear of the Goddess.",
       "modifiers": {},
-      "status": "empty"
+      "status": "partial",
+      "mechanics": {
+        "kind": "cyberneticUplink",
+        "hp": 100,
+        "manaRegen": 2
+      }
     },
     "DA_Choreographer19_DanceParty::Dance Party::1": {
       "id": "DA_Choreographer19_DanceParty::Dance Party::1",
@@ -20748,7 +20842,14 @@
       "tier": "Gold",
       "description": "When you field exactly 2 copies of a champion, they both gain 30% Attack Damage and Ability Power and 30 Armor, and Magic Resist. When you 3-star, gain a 2-star copy.",
       "modifiers": {},
-      "status": "empty"
+      "status": "partial",
+      "mechanics": {
+        "kind": "doubleTrouble",
+        "damage": 0.3,
+        "abilityPower": 0.3,
+        "armor": 30,
+        "magicResist": 30
+      }
     },
     "DA_DuoQueue::Duo Queue::1": {
       "id": "DA_DuoQueue::Duo Queue::1",
@@ -20766,7 +20867,12 @@
       "tier": "Gold",
       "description": "Your team gains 3% Attack Damage & Ability Power. This increases by 1% after each player combat. 1-cost champions gain double.",
       "modifiers": {},
-      "status": "empty"
+      "status": "partial",
+      "mechanics": {
+        "kind": "earlyLearnings",
+        "damage": 0.03,
+        "abilityPower": 0.03
+      }
     },
     "DA_ElectrochargeII::Electrocharge II::1": {
       "id": "DA_ElectrochargeII::Electrocharge II::1",
@@ -20811,7 +20917,13 @@
       "tier": "Gold",
       "description": "Gain a Recurve Bow. Your team gains 10% Attack Speed. After 12 seconds of combat, increase this to 30%.",
       "modifiers": {},
-      "status": "empty"
+      "status": "implemented",
+      "mechanics": {
+        "kind": "espresso",
+        "attackSpeed": 0.1,
+        "bonusAfterDelay": 0.2,
+        "delay": 12
+      }
     },
     "DA_ExclusiveCustomization::Exclusive Customization::1": {
       "id": "DA_ExclusiveCustomization::Exclusive Customization::1",
@@ -20853,7 +20965,13 @@
       "tier": "Gold",
       "description": "Your Ionic Spark champions gain 5% Attack Damage and Ability Power, increased permanently by 1% for every 50 gifts given by fans. Gain an Elise, a Yunara, and an Annie.",
       "modifiers": {},
-      "status": "empty"
+      "status": "partial",
+      "mechanics": {
+        "kind": "traitMemberStats",
+        "trait": "Ionic Spark",
+        "damage": 0.05,
+        "abilityPower": 0.05
+      }
     },
     "DA_FrontlineFoundation::Frontline Foundation::1": {
       "id": "DA_FrontlineFoundation::Frontline Foundation::1",
@@ -20898,7 +21016,11 @@
       "tier": "Gold",
       "description": "Gain two 5-cost champions. If you field at least one 5-cost champion, your 1 to 4-cost champions gain 8% Durability.K.O. Coliseum Tactician's Crown, 2025",
       "modifiers": {},
-      "status": "empty"
+      "status": "partial",
+      "mechanics": {
+        "kind": "gildedSteel",
+        "damageReduction": 0.08
+      }
     },
     "DA_GlassCannon_Gold::Glass Cannon II::1": {
       "id": "DA_GlassCannon_Gold::Glass Cannon II::1",
@@ -21067,7 +21189,11 @@
       "tier": "Gold",
       "description": "Your team gains 15% Critical Strike Chance and Precision.Precision: Ability damage can critically strike. Additional Precision grants 10% Critical Strike Damage.",
       "modifiers": {},
-      "status": "empty"
+      "status": "implemented",
+      "mechanics": {
+        "kind": "jeweledLotus",
+        "critChance": 0.15
+      }
     },
     "DA_GainGold::Knowledge Download II::1": {
       "id": "DA_GainGold::Knowledge Download II::1",
@@ -21085,7 +21211,12 @@
       "tier": "Gold",
       "description": "Gain 2 XP at the start of player combat rounds. Your 5-cost champions gain 12% Health and 12% Attack Speed.Cyber City Tactician's Crown, 2025",
       "modifiers": {},
-      "status": "empty"
+      "status": "partial",
+      "mechanics": {
+        "kind": "lateGameScaling",
+        "hpPercent": 0.12,
+        "attackSpeed": 0.12
+      }
     },
     "DA_LegionOfThrees::Legion Of Threes::1": {
       "id": "DA_LegionOfThrees::Legion Of Threes::1",
@@ -21094,7 +21225,12 @@
       "tier": "Gold",
       "description": "Gain a random Emblem. Your 3-cost champions and all allies equipped with an Emblem gain 150 Health and 12% Attack Speed.Reckoning Championship, 2021",
       "modifiers": {},
-      "status": "empty"
+      "status": "partial",
+      "mechanics": {
+        "kind": "legionOfThrees",
+        "hp": 150,
+        "attackSpeed": 0.12
+      }
     },
     "DA_Renekton19_HeroAugment::Lifeguard on Duty::1": {
       "id": "DA_Renekton19_HeroAugment::Lifeguard on Duty::1",
@@ -21112,7 +21248,14 @@
       "tier": "Gold",
       "description": "Every 3 seconds, the 3 highest Health enemies take 5% max Health magic damage + 1% for every Ionic Spark champion you have fielded. Gain an Elise, a Yunara, and an Annie.",
       "modifiers": {},
-      "status": "empty"
+      "status": "partial",
+      "mechanics": {
+        "kind": "lightUpTheSky",
+        "interval": 3,
+        "basePercent": 0.05,
+        "perIonic": 0.01,
+        "targets": 3
+      }
     },
     "DA_MagicRoll::Magic Roll::1": {
       "id": "DA_MagicRoll::Magic Roll::1",
@@ -21129,11 +21272,13 @@
       "name": "Makeshift Armor II",
       "tier": "Gold",
       "description": "Champions without items equipped gain 50 Armor and Magic Resist.",
-      "modifiers": {
-        "magicResist": 55,
-        "armor": 55
-      },
-      "status": "partial"
+      "modifiers": {},
+      "status": "implemented",
+      "mechanics": {
+        "kind": "makeshiftArmor",
+        "armor": 50,
+        "magicResist": 50
+      }
     },
     "DA_MaxBuild::Max Build::1": {
       "id": "DA_MaxBuild::Max Build::1",
@@ -21241,7 +21386,14 @@
       "tier": "Gold",
       "description": "Your team gains 10 Armor and Magic Resist. After falling below 50% Health, increase this to 40 for the rest of combat.",
       "modifiers": {},
-      "status": "empty"
+      "status": "implemented",
+      "mechanics": {
+        "kind": "plotArmor",
+        "baseArmor": 10,
+        "baseMagicResist": 10,
+        "bonusArmor": 30,
+        "bonusMagicResist": 30
+      }
     },
     "DA_PortableForge::Portable Forge::1": {
       "id": "DA_PortableForge::Portable Forge::1",
@@ -21311,7 +21463,13 @@
       "tier": "Gold",
       "description": "Rock champions gain 10% Attack Damage and Ability Power. Every 2 seconds the Infernal Idol lives, they gain 1% more. Gain a Varus, an Olaf, and a Camille.",
       "modifiers": {},
-      "status": "empty"
+      "status": "partial",
+      "mechanics": {
+        "kind": "traitMemberStats",
+        "trait": "Rock",
+        "damage": 0.1,
+        "abilityPower": 0.1
+      }
     },
     "DA_KDA19_RunningWild::Running Wild::1": {
       "id": "DA_KDA19_RunningWild::Running Wild::1",
@@ -21409,7 +21567,11 @@
       "tier": "Gold",
       "description": "Gain a Gargoyle Stoneplate. Allies holding Gargoyle Stoneplate gain 17% max Health if they start combat alone in their row.",
       "modifiers": {},
-      "status": "empty"
+      "status": "partial",
+      "mechanics": {
+        "kind": "soloPlate",
+        "maxHealthPercent": 0.17
+      }
     },
     "DA_SpeedyDoubleKill::Speedy Double Kill::1": {
       "id": "DA_SpeedyDoubleKill::Speedy Double Kill::1",
@@ -21526,7 +21688,13 @@
       "tier": "Gold",
       "description": "After 12 seconds of combat, your team heals 16% max Health and enemies take 12% max Health true damage.",
       "modifiers": {},
-      "status": "empty"
+      "status": "implemented",
+      "mechanics": {
+        "kind": "theDrop",
+        "delay": 12,
+        "healPercent": 0.16,
+        "enemyDamagePercent": 0.12
+      }
     },
     "DA_TheGoldenDragon::The Golden Dragon::1": {
       "id": "DA_TheGoldenDragon::The Golden Dragon::1",
@@ -21608,7 +21776,14 @@
       "tier": "Gold",
       "description": "Champions gain 2% Attack Damage, 2% Ability Power, 2 Armor, and 2 Magic Resist for each ally that shares a trait with them.",
       "modifiers": {},
-      "status": "empty"
+      "status": "implemented",
+      "mechanics": {
+        "kind": "verticality",
+        "damage": 0.02,
+        "abilityPower": 0.02,
+        "armor": 2,
+        "magicResist": 2
+      }
     },
     "DA_Warpath::Warpath::1": {
       "id": "DA_Warpath::Warpath::1",
@@ -21810,7 +21985,11 @@
       "tier": "Prismatic",
       "description": "Your team gains 25% Omnivamp. Excess healing is converted to a shield up to 1000 Health.",
       "modifiers": {},
-      "status": "empty"
+      "status": "partial",
+      "mechanics": {
+        "kind": "celestialBlessing",
+        "omnivamp": 0.25
+      }
     },
     "DA_CheatCodePrismatic::Cheat Code III::1": {
       "id": "DA_CheatCodePrismatic::Cheat Code III::1",

@@ -2331,6 +2331,9 @@ for (const localized of catalog.augments) {
     modifiers: asStatModifier(modifier),
     status: Object.keys(modifier).length ? "partial" : "empty",
   };
+  const patchAugment = patchOverlay.augments?.[`${augment.apiName}::${augment.name}`]
+    ?? patchOverlay.augments?.[augment.apiName];
+  if (patchAugment) Object.assign(augments[id], patchAugment);
 }
 
 function statusCounts(rows, selector) {

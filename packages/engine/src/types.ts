@@ -264,6 +264,7 @@ export interface AugmentDefinition {
   tier: "Silver" | "Gold" | "Prismatic";
   description: string;
   modifiers?: StatModifier;
+  mechanics?: TraitMechanics;
   status: "implemented" | "partial" | "empty";
 }
 

@@ -1,0 +1,431 @@
+import { isAlive } from "../systems/targeting.ts";
+import { isFrontTwoRows } from "../traits/choreographer.ts";
+import type { AugmentDefinition, EngineDataset, StatModifier, Team, TraitMechanics, UnitRuntime } from "../types.ts";
+
+export interface AugmentHookContext {
+  dataset: EngineDataset;
+  units: readonly UnitRuntime[];
+  team: Team;
+  time: number;
+  state: Map<string, number>;
+  playerLevel: number;
+  applyStatus?(target: UnitRuntime, effectType: string, sourceId: string | null, duration: number, value: number): void;
+  heal?(source: UnitRuntime, target: UnitRuntime, amount: number, tag?: string): void;
+  damage?(source: UnitRuntime, target: UnitRuntime, amount: number, damageType: "physical" | "magic" | "true", tag?: string): void;
+}
+
+export interface AugmentStatGrant {
+  unit: UnitRuntime;
+  modifier: StatModifier;
+}
+
+export interface AugmentHook {
+  statModifiers?(augment: AugmentDefinition, mechanics: TraitMechanics, ctx: AugmentHookContext): AugmentStatGrant[];
+  precision?(unit: UnitRuntime, augment: AugmentDefinition, mechanics: TraitMechanics, ctx: AugmentHookContext): boolean;
+  onUpdate?(augment: AugmentDefinition, mechanics: TraitMechanics, ctx: AugmentHookContext): void;
+}
+
+function teamUnits(ctx: AugmentHookContext): UnitRuntime[] {
+  return ctx.units.filter((unit) => unit.team === ctx.team && isAlive(unit));
+}
+
+function faceOffUnits(ctx: AugmentHookContext): UnitRuntime[] {
+  return ctx.units.filter((unit) => unit.team !== ctx.team && isAlive(unit));
+}
+
+function grantAll(ctx: AugmentHookContext, modifier: StatModifier): AugmentStatGrant[] {
+  return teamUnits(ctx).map((unit) => ({ unit, modifier }));
+}
+
+function once(ctx: AugmentHookContext, key: string): boolean {
+  if (ctx.state.get(key)) return false;
+  ctx.state.set(key, 1);
+  return true;
+}
+
+function frontRowCount(ctx: AugmentHookContext): number {
+  return teamUnits(ctx).filter((unit) => isFrontTwoRows(unit)).length;
+}
+
+function aloneInRow(unit: UnitRuntime, units: readonly UnitRuntime[]): boolean {
+  return !units.some((other) => other.id !== unit.id && other.team === unit.team && isAlive(other) && other.position.row === unit.position.row);
+}
+
+function isCenterFront(unit: UnitRuntime): boolean {
+  if (unit.team === 0) return unit.position.row === 4 && unit.position.col === 3;
+  return unit.position.row === 3 && unit.position.col === 3;
+}
+
+function hasEmblem(unit: UnitRuntime, dataset: EngineDataset): boolean {
+  return unit.items.some((itemId) => dataset.items[itemId]?.category === "emblem");
+}
+
+const AUGMENT_HOOKS: Record<string, AugmentHook> = {
+  boxingLessons: {
+    statModifiers(_augment, mechanics, ctx) {
+      const count = frontRowCount(ctx);
+      return grantAll(ctx, { hp: Number(mechanics.hpPerFrontRow ?? 30) * count });
+    },
+  },
+  makeshiftArmor: {
+    statModifiers(_augment, mechanics, ctx) {
+      const modifier: StatModifier = {
+        armor: Number(mechanics.armor ?? 30),
+        magicResist: Number(mechanics.magicResist ?? 30),
+      };
+      return teamUnits(ctx).filter((unit) => unit.items.length === 0).map((unit) => ({ unit, modifier }));
+    },
+  },
+  celestialBlessing: {
+    statModifiers(_augment, mechanics, ctx) {
+      return grantAll(ctx, { omnivamp: Number(mechanics.omnivamp ?? 0.12) });
+    },
+  },
+  critRune: {
+    statModifiers(_augment, mechanics, ctx) {
+      return grantAll(ctx, { critChance: Number(mechanics.critChance ?? 0.01) });
+    },
+  },
+  bodyguardTraining: {
+    statModifiers(_augment, mechanics, ctx) {
+      const amount = Number(mechanics.base ?? 15) + Number(mechanics.perLevel ?? 2) * ctx.playerLevel;
+      return grantAll(ctx, { armor: amount, magicResist: amount });
+    },
+  },
+  cyberneticImplants: {
+    statModifiers(_augment, mechanics, ctx) {
+      const modifier: StatModifier = {
+        hp: Number(mechanics.hp ?? 100),
+        percent: { damage: Number(mechanics.damage ?? 0.15) },
+      };
+      return teamUnits(ctx).filter((unit) => unit.items.length > 0).map((unit) => ({ unit, modifier }));
+    },
+  },
+  cyberneticUplink: {
+    statModifiers(_augment, mechanics, ctx) {
+      const modifier: StatModifier = { hp: Number(mechanics.hp ?? 100), manaRegen: Number(mechanics.manaRegen ?? 2) };
+      return teamUnits(ctx).filter((unit) => unit.items.length > 0).map((unit) => ({ unit, modifier }));
+    },
+  },
+  findYourCenter: {
+    statModifiers(_augment, mechanics, ctx) {
+      const modifier: StatModifier = {
+        damageAmp: Number(mechanics.damageAmp ?? 0.15),
+        percent: { hp: Number(mechanics.maxHealthPercent ?? 0.25) },
+      };
+      return teamUnits(ctx).filter(isCenterFront).map((unit) => ({ unit, modifier }));
+    },
+  },
+  twinGuardians: {
+    statModifiers(_augment, mechanics, ctx) {
+      const front = teamUnits(ctx).filter(isFrontTwoRows);
+      if (front.length !== 2) return [];
+      const modifier: StatModifier = {
+        hp: Number(mechanics.hp ?? 100),
+        armor: Number(mechanics.armor ?? 35),
+        magicResist: Number(mechanics.magicResist ?? 35),
+      };
+      return front.map((unit) => ({ unit, modifier }));
+    },
+  },
+  verticality: {
+    statModifiers(_augment, mechanics, ctx) {
+      const roster = teamUnits(ctx);
+      return roster.map((unit) => {
+        const shared = roster.filter((other) => other.id !== unit.id && other.traits.some((trait) => unit.traits.includes(trait))).length;
+        return {
+          unit,
+          modifier: {
+            armor: Number(mechanics.armor ?? 1.5) * shared,
+            magicResist: Number(mechanics.magicResist ?? 1.5) * shared,
+            percent: {
+              damage: Number(mechanics.damage ?? 0.01) * shared,
+              abilityPower: Number(mechanics.abilityPower ?? 0.01) * shared,
+            },
+          },
+        };
+      });
+    },
+  },
+  focusedFire: {
+    statModifiers(_augment, mechanics, ctx) {
+      return grantAll(ctx, { percent: { damage: Number(mechanics.damage ?? 0.1) } });
+    },
+    onUpdate(augment, mechanics, ctx) {
+      const interval = Number(mechanics.interval ?? 5);
+      const stacks = Math.floor((ctx.time + 1e-9) / interval);
+      const key = `aug:${augment.id}:focused`;
+      const applied = ctx.state.get(key) ?? 0;
+      if (stacks <= applied) return;
+      const rate = Number(mechanics.perInterval ?? 0.04);
+      for (const unit of teamUnits(ctx)) {
+        const base = unit.championState[`aug:${augment.id}:baseDamage`] ?? unit.stats.damage;
+        unit.championState[`aug:${augment.id}:baseDamage`] = base;
+        unit.stats.damage += base * rate * (stacks - applied);
+      }
+      ctx.state.set(key, stacks);
+    },
+  },
+  delayedDamageAmp: {
+    onUpdate(augment, mechanics, ctx) {
+      if (ctx.time + 1e-9 < Number(mechanics.delay ?? 12)) return;
+      if (!once(ctx, `aug:${augment.id}:fired`)) return;
+      const amount = Number(mechanics.damageAmp ?? 0.2);
+      for (const unit of teamUnits(ctx)) unit.stats.damageAmp = (unit.stats.damageAmp ?? 0) + amount;
+    },
+  },
+  espresso: {
+    statModifiers(_augment, mechanics, ctx) {
+      return grantAll(ctx, { percent: { attackSpeed: Number(mechanics.attackSpeed ?? 0.1) } });
+    },
+    onUpdate(augment, mechanics, ctx) {
+      if (ctx.time + 1e-9 < Number(mechanics.delay ?? 12)) return;
+      if (!once(ctx, `aug:${augment.id}:fired`)) return;
+      const bonus = Number(mechanics.bonusAfterDelay ?? 0.2);
+      for (const unit of teamUnits(ctx)) unit.stats.attackSpeed += unit.baseAttackSpeed * bonus;
+    },
+  },
+  cryMeARiver: {
+    statModifiers(_augment, mechanics, ctx) {
+      return grantAll(ctx, { manaRegen: Number(mechanics.manaRegen ?? 1) });
+    },
+    onUpdate(augment, mechanics, ctx) {
+      if (ctx.time + 1e-9 < Number(mechanics.delay ?? 12)) return;
+      if (!once(ctx, `aug:${augment.id}:fired`)) return;
+      const extra = Number(mechanics.extraAfterDelay ?? 2);
+      for (const unit of teamUnits(ctx)) unit.stats.manaRegen += extra;
+    },
+  },
+  earlyLearnings: {
+    statModifiers(_augment, mechanics, ctx) {
+      return teamUnits(ctx).map((unit) => {
+        const double = ctx.dataset.champions[unit.championId]?.cost === 1;
+        const factor = double ? 2 : 1;
+        return {
+          unit,
+          modifier: {
+            percent: {
+              damage: Number(mechanics.damage ?? 0.03) * factor,
+              abilityPower: Number(mechanics.abilityPower ?? 0.03) * factor,
+            },
+          },
+        };
+      });
+    },
+  },
+  lateGameScaling: {
+    statModifiers(_augment, mechanics, ctx) {
+      const modifier: StatModifier = {
+        percent: { hp: Number(mechanics.hpPercent ?? 0.12), attackSpeed: Number(mechanics.attackSpeed ?? 0.12) },
+      };
+      return teamUnits(ctx).filter((unit) => ctx.dataset.champions[unit.championId]?.cost === 5).map((unit) => ({ unit, modifier }));
+    },
+  },
+  gildedSteel: {
+    statModifiers(_augment, mechanics, ctx) {
+      const roster = teamUnits(ctx);
+      if (!roster.some((unit) => ctx.dataset.champions[unit.championId]?.cost === 5)) return [];
+      return roster
+        .filter((unit) => (ctx.dataset.champions[unit.championId]?.cost ?? 5) <= 4)
+        .map((unit) => ({ unit, modifier: { damageReduction: Number(mechanics.damageReduction ?? 0.08) } }));
+    },
+  },
+  jeweledLotus: {
+    statModifiers(_augment, mechanics, ctx) {
+      return grantAll(ctx, { critChance: Number(mechanics.critChance ?? 0.15) });
+    },
+    precision(unit, _augment, _mechanics, ctx) {
+      return unit.team === ctx.team;
+    },
+  },
+  legionOfThrees: {
+    statModifiers(_augment, mechanics, ctx) {
+      const modifier: StatModifier = {
+        hp: Number(mechanics.hp ?? 150),
+        percent: { attackSpeed: Number(mechanics.attackSpeed ?? 0.12) },
+      };
+      return teamUnits(ctx)
+        .filter((unit) => ctx.dataset.champions[unit.championId]?.cost === 3 || hasEmblem(unit, ctx.dataset))
+        .map((unit) => ({ unit, modifier }));
+    },
+  },
+  plotArmor: {
+    statModifiers(_augment, mechanics, ctx) {
+      const modifier: StatModifier = {
+        armor: Number(mechanics.baseArmor ?? 10),
+        magicResist: Number(mechanics.baseMagicResist ?? 10),
+      };
+      return grantAll(ctx, modifier);
+    },
+    onUpdate(augment, mechanics, ctx) {
+      for (const unit of teamUnits(ctx)) {
+        if (unit.hp > unit.stats.hp * 0.5) continue;
+        const key = `aug:${augment.id}:${unit.id}:toggled`;
+        if (ctx.state.get(key)) continue;
+        ctx.state.set(key, 1);
+        unit.stats.armor += Number(mechanics.bonusArmor ?? 30);
+        unit.stats.magicResist += Number(mechanics.bonusMagicResist ?? 30);
+      }
+    },
+  },
+  doubleTrouble: {
+    statModifiers(_augment, mechanics, ctx) {
+      const roster = teamUnits(ctx);
+      const counts = new Map<string, number>();
+      for (const unit of roster) counts.set(unit.championId, (counts.get(unit.championId) ?? 0) + 1);
+      const modifier: StatModifier = {
+        armor: Number(mechanics.armor ?? 30),
+        magicResist: Number(mechanics.magicResist ?? 30),
+        percent: { damage: Number(mechanics.damage ?? 0.3), abilityPower: Number(mechanics.abilityPower ?? 0.3) },
+      };
+      return roster.filter((unit) => counts.get(unit.championId) === 2).map((unit) => ({ unit, modifier }));
+    },
+  },
+  soloPlate: {
+    statModifiers(_augment, mechanics, ctx) {
+      const roster = teamUnits(ctx);
+      return roster
+        .filter((unit) => unit.items.some((itemId) => ctx.dataset.items[itemId]?.armorPerTargetingEnemy) && aloneInRow(unit, roster))
+        .map((unit) => ({ unit, modifier: { percent: { hp: Number(mechanics.maxHealthPercent ?? 0.17) } } }));
+    },
+  },
+  traitMemberStats: {
+    statModifiers(_augment, mechanics, ctx) {
+      const trait = String(mechanics.trait ?? "");
+      const modifier: StatModifier = {
+        percent: { damage: Number(mechanics.damage ?? 0), abilityPower: Number(mechanics.abilityPower ?? 0) },
+      };
+      return teamUnits(ctx).filter((unit) => unit.traits.includes(trait)).map((unit) => ({ unit, modifier }));
+    },
+  },
+  corrosion: {
+    onUpdate(augment, mechanics, ctx) {
+      const interval = Number(mechanics.interval ?? 2);
+      const ticks = Math.floor((ctx.time + 1e-9) / interval);
+      const key = `aug:${augment.id}:ticks`;
+      const applied = ctx.state.get(key) ?? 0;
+      if (ticks <= applied) return;
+      const amount = Number(mechanics.amount ?? 3) * (ticks - applied);
+      for (const enemy of faceOffUnits(ctx)) {
+        if (!isFrontTwoRows(enemy)) continue;
+        enemy.stats.armor = Math.max(0, enemy.stats.armor - amount);
+        enemy.stats.magicResist = Math.max(0, enemy.stats.magicResist - amount);
+      }
+      ctx.state.set(key, ticks);
+    },
+  },
+  arcaneViktory: {
+    onUpdate(augment, mechanics, ctx) {
+      const first = Number(mechanics.firstDelay ?? 8);
+      const second = Number(mechanics.secondDelay ?? 18);
+      const duration = Number(mechanics.stunDuration ?? 1.5);
+      for (const [tag, delay] of [["first", first], ["second", second]] as const) {
+        if (ctx.time + 1e-9 < delay) continue;
+        if (!once(ctx, `aug:${augment.id}:${tag}`)) continue;
+        for (const enemy of faceOffUnits(ctx)) ctx.applyStatus?.(enemy, "stun", null, duration, 1);
+      }
+    },
+  },
+  theDrop: {
+    onUpdate(augment, mechanics, ctx) {
+      if (ctx.time + 1e-9 < Number(mechanics.delay ?? 12)) return;
+      if (!once(ctx, `aug:${augment.id}:fired`)) return;
+      const roster = teamUnits(ctx);
+      const source = roster[0];
+      if (!source) return;
+      const healPercent = Number(mechanics.healPercent ?? 0.12);
+      for (const unit of roster) ctx.heal?.(unit, unit, unit.stats.hp * healPercent, "augment");
+      const damagePercent = Number(mechanics.enemyDamagePercent ?? 0.08);
+      for (const enemy of faceOffUnits(ctx)) {
+        ctx.damage?.(source, enemy, enemy.stats.hp * damagePercent, "true", "The Drop");
+      }
+    },
+  },
+  lightUpTheSky: {
+    onUpdate(augment, mechanics, ctx) {
+      const interval = Number(mechanics.interval ?? 3);
+      const ticks = Math.floor((ctx.time + 1e-9) / interval);
+      const key = `aug:${augment.id}:ticks`;
+      const applied = ctx.state.get(key) ?? 0;
+      if (ticks <= applied) return;
+      const source = teamUnits(ctx)[0];
+      if (!source) return;
+      const ionicCount = teamUnits(ctx).filter((unit) => unit.traits.includes("Ionic Spark")).length;
+      const percent = Number(mechanics.basePercent ?? 0.05) + Number(mechanics.perIonic ?? 0.01) * ionicCount;
+      const targets = faceOffUnits(ctx).sort((a, b) => b.stats.hp - a.stats.hp || a.id.localeCompare(b.id)).slice(0, Number(mechanics.targets ?? 3));
+      for (let tick = applied; tick < ticks; tick += 1) {
+        for (const enemy of targets) ctx.damage?.(source, enemy, enemy.stats.hp * percent, "magic", "Light up the Sky");
+      }
+      ctx.state.set(key, ticks);
+    },
+  },
+};
+
+function mechanicsFor(dataset: EngineDataset, augmentId: string): { augment: AugmentDefinition; mechanics: TraitMechanics; hook: AugmentHook } | null {
+  const augment = dataset.augments[augmentId];
+  const mechanics = augment?.mechanics;
+  if (!mechanics) return null;
+  const hook = AUGMENT_HOOKS[mechanics.kind];
+  if (!hook) return null;
+  return { augment, mechanics, hook };
+}
+
+function contextFor(
+  dataset: EngineDataset,
+  units: readonly UnitRuntime[],
+  team: Team,
+  playerLevel: number,
+  time: number,
+  state: Map<string, number>,
+  callbacks?: Pick<AugmentHookContext, "applyStatus" | "heal" | "damage">,
+): AugmentHookContext {
+  return { dataset, units, team, time, state, playerLevel, ...callbacks };
+}
+
+export function augmentStatModifiers(
+  dataset: EngineDataset,
+  units: readonly UnitRuntime[],
+  team: Team,
+  augmentIds: readonly string[],
+  playerLevel: number,
+): AugmentStatGrant[] {
+  const grants: AugmentStatGrant[] = [];
+  for (const augmentId of augmentIds) {
+    const entry = mechanicsFor(dataset, augmentId);
+    if (!entry?.hook.statModifiers) continue;
+    grants.push(...entry.hook.statModifiers(entry.augment, entry.mechanics, contextFor(dataset, units, team, playerLevel, 0, new Map())));
+  }
+  return grants;
+}
+
+export function augmentHasPrecision(
+  dataset: EngineDataset,
+  units: readonly UnitRuntime[],
+  unit: UnitRuntime,
+  augmentIds: readonly string[],
+): boolean {
+  for (const augmentId of augmentIds) {
+    const entry = mechanicsFor(dataset, augmentId);
+    if (!entry?.hook.precision) continue;
+    const ctx = contextFor(dataset, units, unit.team, 1, 0, new Map());
+    if (entry.hook.precision(unit, entry.augment, entry.mechanics, ctx)) return true;
+  }
+  return false;
+}
+
+export function updateAugmentMechanics(
+  dataset: EngineDataset,
+  units: readonly UnitRuntime[],
+  team: Team,
+  augmentIds: readonly string[],
+  playerLevel: number,
+  time: number,
+  state: Map<string, number>,
+  callbacks: Pick<AugmentHookContext, "applyStatus" | "heal" | "damage">,
+): void {
+  for (const augmentId of augmentIds) {
+    const entry = mechanicsFor(dataset, augmentId);
+    if (!entry?.hook.onUpdate) continue;
+    entry.hook.onUpdate(entry.augment, entry.mechanics, contextFor(dataset, units, team, playerLevel, time, state, callbacks));
+  }
+}

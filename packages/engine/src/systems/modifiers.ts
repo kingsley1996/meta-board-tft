@@ -1,4 +1,5 @@
 import { distance, inBounds, key } from "../hex.ts";
+import { augmentStatModifiers } from "../augments/registry.ts";
 import { traitStatModifiers } from "../traits/registry.ts";
 import { addTimedShield } from "./shields.ts";
 import type {
@@ -338,6 +339,12 @@ export function initializeUnits(
         if (distance(holder.position, target.position) > aura.radius) continue;
         applyModifier(target.stats, aura.modifier, percentages.get(target.id) ?? {});
       }
+    }
+  }
+
+  for (const team of [0, 1] as const) {
+    for (const grant of augmentStatModifiers(dataset, units, team, options.augments[team], options.level)) {
+      applyModifier(grant.unit.stats, grant.modifier, percentages.get(grant.unit.id) ?? {});
     }
   }
 

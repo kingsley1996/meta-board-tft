@@ -994,5 +994,292 @@
       "auraRadius": 2,
       "enemyCastDamageManaPercent": 3
     }
+  },
+  "augments": {
+    "DA_BoxingLessons": {
+      "status": "implemented",
+      "mechanics": {
+        "kind": "boxingLessons",
+        "hpPerFrontRow": 30
+      }
+    },
+    "DA_MakeshiftArmorI": {
+      "status": "implemented",
+      "modifiers": {},
+      "mechanics": {
+        "kind": "makeshiftArmor",
+        "armor": 30,
+        "magicResist": 30
+      }
+    },
+    "DA_MakeshiftArmorII": {
+      "status": "implemented",
+      "modifiers": {},
+      "mechanics": {
+        "kind": "makeshiftArmor",
+        "armor": 50,
+        "magicResist": 50
+      }
+    },
+    "DA_CelestialBlessingI": {
+      "status": "partial",
+      "mechanics": {
+        "kind": "celestialBlessing",
+        "omnivamp": 0.12
+      }
+    },
+    "DA_CelestialBlessingII": {
+      "status": "partial",
+      "mechanics": {
+        "kind": "celestialBlessing",
+        "omnivamp": 0.18
+      }
+    },
+    "DA_CelestialBlessingIII": {
+      "status": "partial",
+      "mechanics": {
+        "kind": "celestialBlessing",
+        "omnivamp": 0.25
+      }
+    },
+    "DA_CritQuintessence": {
+      "status": "partial",
+      "mechanics": {
+        "kind": "critRune",
+        "critChance": 0.01
+      }
+    },
+    "DA_BodyguardTraining": {
+      "status": "implemented",
+      "mechanics": {
+        "kind": "bodyguardTraining",
+        "base": 15,
+        "perLevel": 2
+      }
+    },
+    "DA_CyberneticImplants_Gold": {
+      "status": "partial",
+      "mechanics": {
+        "kind": "cyberneticImplants",
+        "hp": 100,
+        "damage": 0.15
+      }
+    },
+    "DA_CyberneticUplink_Gold": {
+      "status": "partial",
+      "mechanics": {
+        "kind": "cyberneticUplink",
+        "hp": 100,
+        "manaRegen": 2
+      }
+    },
+    "DA_FindYourCenter": {
+      "status": "implemented",
+      "mechanics": {
+        "kind": "findYourCenter",
+        "damageAmp": 0.15,
+        "maxHealthPercent": 0.25
+      }
+    },
+    "DA_FocusedFire": {
+      "status": "implemented",
+      "mechanics": {
+        "kind": "focusedFire",
+        "damage": 0.1,
+        "perInterval": 0.04,
+        "interval": 5
+      }
+    },
+    "DA_PartialAscension": {
+      "status": "implemented",
+      "mechanics": {
+        "kind": "delayedDamageAmp",
+        "delay": 12,
+        "damageAmp": 0.2
+      }
+    },
+    "DA_Ascension": {
+      "status": "implemented",
+      "mechanics": {
+        "kind": "delayedDamageAmp",
+        "delay": 12,
+        "damageAmp": 0.35
+      }
+    },
+    "DA_ThatsThatEspresso": {
+      "status": "implemented",
+      "mechanics": {
+        "kind": "espresso",
+        "attackSpeed": 0.1,
+        "bonusAfterDelay": 0.2,
+        "delay": 12
+      }
+    },
+    "DA_CryMeARiver": {
+      "status": "partial",
+      "mechanics": {
+        "kind": "cryMeARiver",
+        "manaRegen": 1,
+        "extraAfterDelay": 2,
+        "delay": 12
+      }
+    },
+    "DA_EarlyLearnings": {
+      "status": "partial",
+      "mechanics": {
+        "kind": "earlyLearnings",
+        "damage": 0.03,
+        "abilityPower": 0.03
+      }
+    },
+    "DA_LateGameScaling": {
+      "status": "partial",
+      "mechanics": {
+        "kind": "lateGameScaling",
+        "hpPercent": 0.12,
+        "attackSpeed": 0.12
+      }
+    },
+    "DA_GildedSteel": {
+      "status": "partial",
+      "mechanics": {
+        "kind": "gildedSteel",
+        "damageReduction": 0.08
+      }
+    },
+    "DA_JeweledLotus_I": {
+      "status": "implemented",
+      "mechanics": {
+        "kind": "jeweledLotus",
+        "critChance": 0.15
+      }
+    },
+    "DA_LegionOfThrees": {
+      "status": "partial",
+      "mechanics": {
+        "kind": "legionOfThrees",
+        "hp": 150,
+        "attackSpeed": 0.12
+      }
+    },
+    "DA_PlotArmor": {
+      "status": "implemented",
+      "mechanics": {
+        "kind": "plotArmor",
+        "baseArmor": 10,
+        "baseMagicResist": 10,
+        "bonusArmor": 30,
+        "bonusMagicResist": 30
+      }
+    },
+    "DA_DoubleTrouble": {
+      "status": "partial",
+      "mechanics": {
+        "kind": "doubleTrouble",
+        "damage": 0.3,
+        "abilityPower": 0.3,
+        "armor": 30,
+        "magicResist": 30
+      }
+    },
+    "DA_SoloPlate": {
+      "status": "partial",
+      "mechanics": {
+        "kind": "soloPlate",
+        "maxHealthPercent": 0.17
+      }
+    },
+    "DA_DemonVision19_RockAllNite": {
+      "status": "partial",
+      "mechanics": {
+        "kind": "traitMemberStats",
+        "trait": "Rock",
+        "damage": 0.1,
+        "abilityPower": 0.1
+      }
+    },
+    "DA_IonicSpark19_ForeverBurningBrighter": {
+      "status": "partial",
+      "mechanics": {
+        "kind": "traitMemberStats",
+        "trait": "Ionic Spark",
+        "damage": 0.05,
+        "abilityPower": 0.05
+      }
+    },
+    "DA_Corrosion": {
+      "status": "implemented",
+      "mechanics": {
+        "kind": "corrosion",
+        "amount": 3,
+        "interval": 2
+      }
+    },
+    "DA_ArcaneViktory": {
+      "status": "implemented",
+      "mechanics": {
+        "kind": "arcaneViktory",
+        "firstDelay": 8,
+        "secondDelay": 18,
+        "stunDuration": 1.5
+      }
+    },
+    "DA_TheDrop": {
+      "status": "implemented",
+      "mechanics": {
+        "kind": "theDrop",
+        "delay": 12,
+        "healPercent": 0.12,
+        "enemyDamagePercent": 0.08
+      }
+    },
+    "DA_TheDropGold": {
+      "status": "implemented",
+      "mechanics": {
+        "kind": "theDrop",
+        "delay": 12,
+        "healPercent": 0.16,
+        "enemyDamagePercent": 0.12
+      }
+    },
+    "DA_IonicSpark19_LightUpTheSky": {
+      "status": "partial",
+      "mechanics": {
+        "kind": "lightUpTheSky",
+        "interval": 3,
+        "basePercent": 0.05,
+        "perIonic": 0.01,
+        "targets": 3
+      }
+    },
+    "DA_VerticalityI": {
+      "status": "implemented",
+      "mechanics": {
+        "kind": "verticality",
+        "damage": 0.01,
+        "abilityPower": 0.01,
+        "armor": 1.5,
+        "magicResist": 1.5
+      }
+    },
+    "DA_VerticalityII": {
+      "status": "implemented",
+      "mechanics": {
+        "kind": "verticality",
+        "damage": 0.02,
+        "abilityPower": 0.02,
+        "armor": 2,
+        "magicResist": 2
+      }
+    },
+    "DA_TwinGuardians": {
+      "status": "implemented",
+      "mechanics": {
+        "kind": "twinGuardians",
+        "hp": 100,
+        "armor": 35,
+        "magicResist": 35
+      }
+    }
   }
 }
