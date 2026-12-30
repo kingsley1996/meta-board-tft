@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { ahriBehavior } from "../src/champions/ahri.ts";
+import { akaliKdaBehavior } from "../src/champions/akali-kda.ts";
 import { alistarBehavior } from "../src/champions/alistar.ts";
 import { briarBehavior } from "../src/champions/briar.ts";
 import { camilleBehavior } from "../src/champions/camille.ts";
@@ -420,4 +422,36 @@ test("Rell's mounted attacks trigger Metal Pony Club bonus and split damage", ()
   const area = rellBehavior.onBasicAttackArea!(rell, target, [target, near, far]);
   assert.equal(area.length, 1);
   assert.equal(area[0]?.target.id, "n");
+});
+
+
+test("Akali (K/DA) ignites painted enemies every third cast", () => {
+  const akali = championUnit("DA_AkaliKDA19", 2);
+  assert.deepEqual(akaliKdaBehavior.abilityEffectsForCast!(akali), []);
+  assert.deepEqual(akaliKdaBehavior.abilityEffectsForCast!(akali), []);
+  const ignite = akaliKdaBehavior.abilityEffectsForCast!(akali);
+  assert.equal(ignite.length, 1);
+  assert.equal(ignite[0]?.effectTag, "ignite");
+  assert.equal(ignite[0]?.amount, 390);
+  assert.equal(ignite[0]?.targets, "allEnemies");
+
+  const painted = dataset.champions.DA_AkaliKDA19!.ability.movementPhases?.[0]?.onContact?.find((effect) => effect.statusName === "Painted");
+  assert.deepEqual(painted?.statusModifiers, { vulnerable: 0.08 });
+});
+
+test("Ahri grows fox-fires up to the cap and casts a heart after the first cast", () => {
+  const ahri = championUnit("DA_19_Ahri", 2);
+  ahriBehavior.onCombatStart!(ahri);
+  assert.equal(ahri.championState.ahriFoxFires, 6);
+  const first = ahriBehavior.abilityEffectsForCast!(ahri);
+  assert.equal(first.length, 1);
+  assert.equal(first[0]?.repeat, 8);
+  assert.equal(ahri.championState.ahriFoxFires, 8);
+  const second = ahriBehavior.abilityEffectsForCast!(ahri);
+  assert.equal(second.length, 2);
+  assert.equal(second[0]?.repeat, 10);
+  assert.equal(second[1]?.effectTag, "heart");
+  assert.equal(second[1]?.amount, 350);
+  for (let cast = 0; cast < 10; cast += 1) ahriBehavior.abilityEffectsForCast!(ahri);
+  assert.equal(ahri.championState.ahriFoxFires, 14);
 });

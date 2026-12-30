@@ -234,6 +234,12 @@ Với mỗi trait: lấy số từ catalog/lookup, đưa vào overlay nếu look
 - **Rell**: test regression mounted attack lần 3 (Metal Pony Club center + split damage trong bán kính 2).
 - Test engine **204 pass**.
 
+### Phase 3.10 — Akali (K/DA), Ahri behavior (commit tiếp theo)
+
+- **Akali (K/DA)**: `abilityEffectsForCast` đếm cast, mỗi cast thứ 3 (`NumCastsForMegaCast`) gây ignite `PhysicalDamageCalc3` lên allEnemies; Painted status có `vulnerable` (`VunerablePercent`/100).
+- **Ahri**: combat start 6 fox-fires; mỗi cast cộng `FoxFiresPerCast` tới `MaxFoxFires` 14; cast đầu bắn fox-fires × `MagicDamageCalc1`, các cast sau thêm heart `MagicDamageCalc2`.
+- Test engine **206 pass**.
+
 ### Phase 3 — Champion abilities (94/94)
 
 Quy trình từng tướng:

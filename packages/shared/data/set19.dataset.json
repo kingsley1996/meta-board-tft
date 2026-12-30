@@ -7082,20 +7082,7 @@
             ]
           }
         ],
-        "effects": [
-          {
-            "kind": "damage",
-            "amount": [
-              27,
-              40,
-              400
-            ],
-            "damageType": "magic",
-            "targets": "current",
-            "repeat": 6,
-            "effectTag": "fox-fire"
-          }
-        ]
+        "effects": []
       }
     },
     "DA_Alistar19": {
@@ -10695,7 +10682,10 @@
                 "kind": "status",
                 "statusName": "Painted",
                 "displayName": "Painted",
-                "targets": "current"
+                "targets": "current",
+                "statusModifiers": {
+                  "vulnerable": 0.08
+                }
               }
             ]
           }

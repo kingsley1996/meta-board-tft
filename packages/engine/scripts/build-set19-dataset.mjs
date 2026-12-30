@@ -1196,13 +1196,12 @@ const observedAbilityOverrides = {
       effects: [abilityDamage(unit, "PhysicalDamageCalc1", "physical", "current", { repeat: 10, effectTag: "sword" })],
     };
   },
-  DA_19_Ahri(unit) {
+  DA_19_Ahri() {
+    // Fox-fire count growth and heart casts are emitted by the Ahri hook.
     return {
       status: "partial",
       castStartEffects: [abilityStatus("Fox-Fire", null, "self")],
-      effects: [
-        abilityDamage(unit, "MagicDamageCalc1", "magic", "current", { repeat: 6, effectTag: "fox-fire" }),
-      ],
+      effects: [],
     };
   },
   DA_Alistar19(unit) {
@@ -1543,7 +1542,9 @@ const observedAbilityOverrides = {
         speed: 5,
         onContact: [
           abilityDamage(unit, "PhysicalDamageCalc1", "physical", "current", { effectTag: "skate" }),
-          abilityStatus("Painted", null, "current"),
+          abilityStatus("Painted", null, "current", {
+            statusModifiers: { vulnerable: curveValue(unit, "VunerablePercent") !== undefined ? curveValue(unit, "VunerablePercent") / 100 : 0.08 },
+          }),
         ],
       }],
       effects: [],
