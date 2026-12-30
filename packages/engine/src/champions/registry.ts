@@ -38,7 +38,9 @@ import { pykeBehavior } from "./pyke.ts";
 import { sennaBehavior } from "./senna.ts";
 import { shyvanaBehavior } from "./shyvana.ts";
 import { yoneBehavior } from "./yone.ts";
+import { xayahBehavior } from "./xayah.ts";
 import { yunaraBehavior } from "./yunara.ts";
+import { zoeBehavior } from "./zoe.ts";
 import { vayneBehavior } from "./vayne.ts";
 import { viBehavior } from "./vi.ts";
 import { vladimirBehavior } from "./vladimir.ts";
@@ -63,6 +65,8 @@ const championBehaviors: Readonly<Record<string, ChampionBehavior>> = {
   DA_Janna19: jannaBehavior,
   DA_Nunu19: nunuBehavior,
   DA_Yasuo19: yasuoBehavior,
+  DA_Xayah19: xayahBehavior,
+  DA_Zoe19: zoeBehavior,
   DA_Rell19: rellBehavior,
   DA_Taliyah19: taliyahBehavior,
   DA_Kaisa19: kaisaBehavior,

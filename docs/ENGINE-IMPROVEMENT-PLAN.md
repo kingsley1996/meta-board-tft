@@ -221,6 +221,12 @@ Với mỗi trait: lấy số từ catalog/lookup, đưa vào overlay nếu look
 - **Vladimir**: passive cộng Omnivamp 30%/30%/100% lúc combat start; mỗi cast thứ 5 (3★: mọi cast) thả chandelier damage toàn địch có falloff 10%/hex từ target (`MagicDamageCalc2`).
 - Test engine **199 pass**.
 
+### Phase 3.8 — Xayah, Zoe behavior + overkill tracking (commit tiếp theo)
+
+- **Xayah**: hook tự sinh feather theo star (`NumFeathers` 30/30/60), Armor shred = `ArmorReduction × feathers` (−30/−30/−60), thay dataset effect cũ.
+- **Zoe**: engine lưu `lastOverkill` khi kill; Zoe `onKill` ném phần overkill sang kẻ địch gần nhất (ricochet).
+- Thêm regression test cho data-driven Leona/Wukong; test engine **202 pass**.
+
 ### Phase 3 — Champion abilities (94/94)
 
 Quy trình từng tướng:

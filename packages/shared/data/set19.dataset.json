@@ -9577,48 +9577,7 @@
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 1.9333333333333333,
         "status": "partial",
-        "effects": [
-          {
-            "kind": "damage",
-            "amount": [
-              26,
-              40,
-              166
-            ],
-            "damageType": "physical",
-            "targets": "current",
-            "repeat": 30,
-            "effectTag": "feather",
-            "visuals": [
-              {
-                "kind": "burst",
-                "color": "arcane",
-                "anchor": "target",
-                "duration": 0.2,
-                "radius": 0.3,
-                "_perHit": true
-              }
-            ]
-          },
-          {
-            "kind": "status",
-            "statusName": "Xayah shred",
-            "displayName": "Xayah shred",
-            "duration": 5,
-            "targets": "current",
-            "statusModifiers": [
-              {
-                "armor": -30
-              },
-              {
-                "armor": -30
-              },
-              {
-                "armor": -60
-              }
-            ]
-          }
-        ],
+        "effects": [],
         "castStartEffects": [
           {
             "kind": "visual",
@@ -9630,6 +9589,13 @@
                 "anchor": "source",
                 "duration": 1.2,
                 "radius": 0.6
+              },
+              {
+                "kind": "burst",
+                "color": "arcane",
+                "anchor": "target",
+                "duration": 0.2,
+                "radius": 0.3
               }
             ]
           }

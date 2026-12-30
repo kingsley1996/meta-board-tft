@@ -2646,6 +2646,7 @@ export class CombatEngine {
     let healthDamage = Math.min(target.hp, damage - absorbed);
     target.hp -= healthDamage;
     let killed = target.hp <= 0;
+    if (killed) source.championState.lastOverkill = Math.max(0, damage - absorbed - previousHp);
     if (!killed) {
       const executeThreshold = Math.max(
         source.items.reduce((max, itemId) => Math.max(max, this.dataset.items[itemId]?.executeThreshold ?? 0), 0),

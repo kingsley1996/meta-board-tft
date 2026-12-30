@@ -18,6 +18,8 @@ import { threshBehavior } from "../src/champions/thresh.ts";
 import { vayneBehavior } from "../src/champions/vayne.ts";
 import { viBehavior } from "../src/champions/vi.ts";
 import { vladimirBehavior } from "../src/champions/vladimir.ts";
+import { xayahBehavior } from "../src/champions/xayah.ts";
+import { zoeBehavior } from "../src/champions/zoe.ts";
 import { drMundoBehavior } from "../src/champions/dr-mundo.ts";
 import { gwenBehavior } from "../src/champions/gwen.ts";
 import { sennaBehavior } from "../src/champions/senna.ts";
@@ -347,4 +349,35 @@ test("Vladimir gains passive Omnivamp and drops a chandelier every 5th cast", ()
   const threeStar = championUnit("DA_Vladimir19", 3);
   const first = vladimirBehavior.abilityEffectsForCast!(threeStar);
   assert.equal(first.length, 1);
+});
+
+
+test("Xayah scales feather count and Armor shred by star", () => {
+  const one = xayahBehavior.abilityEffectsForCast!(championUnit("DA_Xayah19", 1));
+  assert.equal(one[0]?.repeat, 30);
+  assert.deepEqual(one[1]?.statusModifiers, { armor: -30 });
+  const two = xayahBehavior.abilityEffectsForCast!(championUnit("DA_Xayah19", 2));
+  assert.equal(two[0]?.repeat, 30);
+  const three = xayahBehavior.abilityEffectsForCast!(championUnit("DA_Xayah19", 3));
+  assert.equal(three[0]?.repeat, 60);
+  assert.deepEqual(three[1]?.statusModifiers, { armor: -60 });
+});
+
+test("Zoe ricochets stored kill overkill damage to the next enemy", () => {
+  const zoe = championUnit("DA_Zoe19", 2);
+  const victim = zoe;
+  zoe.championState.lastOverkill = 350;
+  const effects = zoeBehavior.onKill!(zoe, victim as UnitRuntime) as Array<{ amount?: number; effectTag?: string; targets?: string }>;
+  assert.equal(effects.length, 1);
+  assert.equal(effects[0]?.amount, 350);
+  assert.equal(effects[0]?.effectTag, "Zoe ricochet");
+  assert.equal(zoe.championState.lastOverkill, 0);
+  assert.deepEqual(zoeBehavior.onKill!(zoe, victim as UnitRuntime), []);
+});
+
+test("Leona, Xayah and Wukong data-driven status effects carry expected modifiers", () => {
+  const leonaShred = dataset.champions.DA_Leona19!.ability.effects.find((effect) => effect.statusName === "Leona MR shred");
+  assert.deepEqual(leonaShred?.statusModifiers, { magicResist: -4 });
+  const wukong = dataset.champions.DA_Wukong19!.ability.effects.map((effect) => effect.statusName).filter(Boolean);
+  assert.deepEqual(wukong, ["Wukong Resist Steal", "Wukong Stolen Defenses"]);
 });

@@ -1416,23 +1416,9 @@ const observedAbilityOverrides = {
       ],
     };
   },
-  DA_Xayah19(unit) {
-    const armorPerFeather = curveRowValues(unit, "ArmorReduction") ?? [1, 1, 1];
-    const feathers = curveRowValues(unit, "NumFeathers") ?? [30, 30, 60];
-    return {
-      status: "partial",
-      effects: [
-        abilityDamage(unit, "PhysicalDamageCalc1", "physical", "current", {
-          repeat: curveValue(unit, "NumFeathers") ?? 30,
-          effectTag: "feather",
-        }),
-        abilityStatus("Xayah shred", 5, "current", {
-          statusModifiers: armorPerFeather.map((reduction, index) => ({
-            armor: -(reduction * (feathers[index] ?? feathers[0] ?? 30)),
-          })),
-        }),
-      ],
-    };
+  DA_Xayah19() {
+    // Feather count (30/30/60) and Armor shred scale by star in the Xayah hook.
+    return { status: "partial", effects: [] };
   },
   DA_Yasuo19(unit) {
     return {
