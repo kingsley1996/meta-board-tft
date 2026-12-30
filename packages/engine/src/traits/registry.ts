@@ -16,13 +16,16 @@ import { heartsteelHook } from "./heartsteel.ts";
 import { hitmakerHook } from "./hitmaker.ts";
 import { juggernautHook } from "./juggernaut.ts";
 import { kdaHook } from "./kda.ts";
+import { melodicHeartHook } from "./melodic-heart.ts";
 import { managerHook } from "./manager.ts";
 import { pentakillHook } from "./pentakill.ts";
 import { renegadeHook } from "./renegade.ts";
 import { rnbHook } from "./rnb.ts";
 import { rockHook } from "./rock.ts";
 import { slayerHook } from "./slayer.ts";
+import { synthwaveHook } from "./synthwave.ts";
 import { trueDamageHook } from "./true-damage.ts";
+import { windblessedHook } from "./windblessed.ts";
 import { swiftstrikerHook } from "./swiftstriker.ts";
 
 export interface TraitHookContext {
@@ -38,6 +41,7 @@ export interface TraitHookContext {
   damage?(source: UnitRuntime, target: UnitRuntime, amount: number, damageType: "physical" | "magic" | "true", tag?: string): void;
   addMana?(unit: UnitRuntime, amount: number): void;
   heal?(source: UnitRuntime, target: UnitRuntime, amount: number, tag?: string): void;
+  shield?(source: UnitRuntime, target: UnitRuntime, amount: number, duration: number): void;
 }
 
 export interface TraitCombatStartEffect {
@@ -47,6 +51,7 @@ export interface TraitCombatStartEffect {
   duration: number;
   effectType?: string;
   value?: number;
+  statModifiers?: StatModifier;
 }
 
 export interface TraitStatModifierGrant {
@@ -86,6 +91,9 @@ const TRAIT_HOOKS: Record<string, TraitHook> = {
   rock: rockHook,
   rnb: rnbHook,
   goth: gothHook,
+  synthwave: synthwaveHook,
+  melodicHeart: melodicHeartHook,
+  windblessed: windblessedHook,
   country: countryHook,
   renegade: renegadeHook,
   gufeng: guFengHook,
@@ -114,6 +122,7 @@ function contextFor(
   damage?: TraitHookContext["damage"],
   addMana?: TraitHookContext["addMana"],
   heal?: TraitHookContext["heal"],
+  shield?: TraitHookContext["shield"],
 ): TraitHookContext {
   return {
     dataset,
@@ -127,6 +136,7 @@ function contextFor(
     ...(damage ? { damage } : {}),
     ...(addMana ? { addMana } : {}),
     ...(heal ? { heal } : {}),
+    ...(shield ? { shield } : {}),
     activeTier: (traitId) => activeTraitTier(dataset, units, team, traitId),
   };
 }
@@ -220,7 +230,7 @@ export function updateTraitMechanics(
   units: readonly UnitRuntime[],
   time: number,
   state: Map<string, number>,
-  callbacks: { addMana?: TraitHookContext["addMana"]; damage?: TraitHookContext["damage"]; heal?: TraitHookContext["heal"] } = {},
+  callbacks: { addMana?: TraitHookContext["addMana"]; damage?: TraitHookContext["damage"]; heal?: TraitHookContext["heal"]; shield?: TraitHookContext["shield"] } = {},
 ): void {
   for (const unit of units) {
     if (!isAlive(unit)) continue;
@@ -229,7 +239,7 @@ export function updateTraitMechanics(
       if (!entry?.hook.onUpdate) continue;
       const tier = activeTraitTier(dataset, units, unit.team, traitId);
       if (tier < 0) continue;
-      entry.hook.onUpdate(unit, entry.mechanics, tier, contextFor(dataset, units, unit.team, tier, time, state, 1, undefined, callbacks.damage, callbacks.addMana, callbacks.heal));
+      entry.hook.onUpdate(unit, entry.mechanics, tier, contextFor(dataset, units, unit.team, tier, time, state, 1, undefined, callbacks.damage, callbacks.addMana, callbacks.heal, callbacks.shield));
     }
   }
   for (const team of [0, 1] as const) {
@@ -238,7 +248,7 @@ export function updateTraitMechanics(
       if (!entry?.hook.onTeamUpdate) continue;
       const tier = activeTraitTier(dataset, units, team, traitId);
       if (tier < 0) continue;
-      entry.hook.onTeamUpdate(entry.mechanics, tier, contextFor(dataset, units, team, tier, time, state));
+      entry.hook.onTeamUpdate(entry.mechanics, tier, contextFor(dataset, units, team, tier, time, state, 1, undefined, callbacks.damage, callbacks.addMana, callbacks.heal, callbacks.shield));
     }
   }
 }

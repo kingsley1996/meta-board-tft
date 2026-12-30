@@ -814,3 +814,47 @@ test("R&B soul-link redirects Mel damage to Rell and heals Rell from Mel damage"
   } as never);
   assert.deepEqual(heals, [{ target: "rell", amount: 25 }]);
 });
+
+
+test("Synthwave, Melodic Heart and Windblessed trait hooks apply their combat effects", async () => {
+  const { synthwaveHook } = await import("../src/traits/synthwave.ts");
+  const { melodicHeartHook } = await import("../src/traits/melodic-heart.ts");
+  const { windblessedHook } = await import("../src/traits/windblessed.ts");
+
+  const zeri = { id: "z", team: 0, traits: ["Synthwave"], hp: 30, stats: { hp: 100 }, deadAt: null, championState: { healingShieldReceived: 200 } };
+  const shields: Array<{ amount: number; duration: number }> = [];
+  synthwaveHook.onTeamUpdate!({ kind: "synthwave" }, 0, {
+    team: 0,
+    units: [zeri],
+    shield: (_s: unknown, _t: unknown, amount: number, duration: number) => shields.push({ amount, duration }),
+  } as never);
+  assert.deepEqual(shields, [{ amount: 100, duration: 6 }]);
+  synthwaveHook.onTeamUpdate!({ kind: "synthwave" }, 0, {
+    team: 0,
+    units: [zeri],
+    shield: (_s: unknown, _t: unknown, amount: number, duration: number) => shields.push({ amount, duration }),
+  } as never);
+  assert.equal(shields.length, 1);
+
+  const gwen = { id: "g", team: 0, star: 2, traits: ["Melodic Heart"], hp: 100, stats: { hp: 100 }, position: { col: 3, row: 4 }, deadAt: null };
+  const near = { id: "n", team: 0, star: 1, traits: [], hp: 100, stats: { hp: 100 }, position: { col: 4, row: 4 }, deadAt: null };
+  const far = { id: "f", team: 0, star: 1, traits: [], hp: 100, stats: { hp: 100 }, position: { col: 0, row: 0 }, deadAt: null };
+  const enemy = { id: "e", team: 1, star: 1, traits: [], hp: 100, stats: { hp: 100 }, position: { col: 3, row: 3 }, deadAt: null };
+  const melEffects = melodicHeartHook.combatStartEffects!({ kind: "melodicHeart" }, 0, { team: 0, units: [gwen, near, far, enemy] } as never);
+  assert.deepEqual(melEffects.map((effect) => effect.target.id), ["g", "n"]);
+  assert.deepEqual(melEffects[0]?.statModifiers, { dodgeChance: 1 });
+  assert.deepEqual(melEffects[1]?.statModifiers, { damageReduction: 0.1 });
+  assert.ok(melEffects.every((effect) => effect.duration === 12));
+
+  const janna = { id: "j", team: 0, star: 2, traits: ["Windblessed"], hp: 100, stats: { hp: 100 }, position: { col: 0, row: 0 }, deadAt: null };
+  const enemies = Array.from({ length: 4 }, (_, index) => ({
+    id: `e${index}`, team: 1, star: 1, traits: [], hp: 100, stats: { hp: 100 }, position: { col: index + 1, row: 0 }, deadAt: null,
+  }));
+  const tornado = windblessedHook.combatStartEffects!({ kind: "windblessed", knockupByStar: [1.25, 1.75, 99] }, 0, {
+    team: 0,
+    units: [janna, ...enemies],
+  } as never);
+  assert.equal(tornado.length, 3);
+  assert.equal(tornado[0]?.effectType, "stun");
+  assert.ok(tornado.every((effect) => effect.duration === 1.75));
+});

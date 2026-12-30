@@ -664,6 +664,7 @@ export class CombatEngine {
     updateTraitMechanics(this.dataset, this.units, this.time, this.traitState, {
       addMana: (unit, amount) => addMana(unit, amount, this.rules.mana, this.dataset),
       heal: (source, target, amount, tag) => this.heal(source, target, amount, tag),
+      shield: (source, target, amount, duration) => this.shield(source, target, amount, duration),
     });
   }
 
@@ -2872,6 +2873,7 @@ const omnivamp = omnivampHealAmount(source, healthDamage);
     );
     if (healed <= 0) return;
     target.hp += healed;
+    target.championState.healingShieldReceived = (target.championState.healingShieldReceived ?? 0) + healed;
     this.events.push({ k: "heal", t: this.time, src: source.id, tgt: target.id, amount: healed, ...(tag ? { tag } : {}) });
   }
 
@@ -2880,6 +2882,7 @@ const omnivamp = omnivampHealAmount(source, healthDamage);
     const multiplier = target.items.reduce((total, itemId) => total + (this.dataset.items[itemId]?.healingShieldingMultiplier ?? 0), 0);
     const shielded = amount * (1 + multiplier) * this.healingShieldMultiplier();
     addTimedShield(target, source.id, shielded, this.time + duration);
+    target.championState.healingShieldReceived = (target.championState.healingShieldReceived ?? 0) + shielded;
     this.events.push({ k: "shield", t: this.time, src: source.id, tgt: target.id, amount: shielded, duration });
   }
 
@@ -3044,7 +3047,16 @@ const omnivamp = omnivampHealAmount(source, healthDamage);
       if (effect.kind === "shield") {
         this.shield(effect.target, effect.target, effect.amount ?? 0, effect.duration);
       } else if (effect.effectType) {
-        this.applyStatus(effect.target, effect.effectType, effect.target.id, effect.duration, effect.value ?? 1, "refresh");
+        this.applyStatus(
+          effect.target,
+          effect.effectType,
+          effect.target.id,
+          effect.duration,
+          effect.value ?? 1,
+          "refresh",
+          undefined,
+          effect.statModifiers ? { statModifiers: effect.statModifiers } : undefined,
+        );
       }
     }
   }

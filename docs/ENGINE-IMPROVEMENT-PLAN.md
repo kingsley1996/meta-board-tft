@@ -161,6 +161,14 @@ Mục tiêu: mọi trait/item/status/champion dùng các primitive chung, không
 - **R&B** (`implemented`): tier 2 Mel + Rell — 70% damage Mel nhận được redirect sang Rell (engine `applyDirectDamage` dùng `traitDamageRedirect`), Rell hồi 25% damage Mel gây; tier 1 vẫn giảm 6% ability damage.
 - Coverage trait: **20 implemented / 15 partial / 15 unsupported**. Test engine **236 pass**.
 
+### Phase 2.10 — Synthwave, Melodic Heart, Windblessed (commit tiếp theo)
+
+- Thêm `shield` callback vào trait context/engine; tracking `healingShieldReceived` trong heal/shield; hỗ trợ `statModifiers` trong `TraitCombatStartEffect`.
+- **Synthwave** (`implemented`): tại 35% Health, shield = 50% tổng Healing/Shielding đã nhận trong combat, duration 6s, một lần.
+- **Melodic Heart** (`partial`): strongest Gwen có Mist 12s (`dodgeChance 100%`, không bị attack target), ally trong bán kính 2 nhận 10% Durability.
+- **Windblessed** (`partial`): Janna thả tornado đầu combat, stun 3 enemy gần nhất duration 1.25/1.75/99 theo star (xấp xỉ đường đi).
+- Coverage trait: **21 implemented / 17 partial / 13 unsupported**. Test engine **237 pass**.
+
 ### Phase 2 — Trait coverage (ưu tiên theo ảnh hưởng combat)
 
 Thứ tự triển khai:

@@ -530,6 +530,30 @@
         "kind": "goth",
         "stealPercent": 0.08
       }
+    },
+    "Synthwave": {
+      "status": "implemented",
+      "mechanics": {
+        "kind": "synthwave",
+        "percent": 0.5
+      }
+    },
+    "Melodic Heart": {
+      "status": "partial",
+      "mechanics": {
+        "kind": "melodicHeart"
+      }
+    },
+    "Windblessed": {
+      "status": "partial",
+      "mechanics": {
+        "kind": "windblessed",
+        "knockupByStar": [
+          1.25,
+          1.75,
+          99
+        ]
+      }
     }
   },
   "items": {

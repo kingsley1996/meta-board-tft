@@ -15061,7 +15061,11 @@
       "levels": {},
       "unique": true,
       "countMode": "units",
-      "status": "unsupported"
+      "mechanics": {
+        "kind": "synthwave",
+        "percent": 0.5
+      },
+      "status": "implemented"
     },
     "Melodic Heart": {
       "id": "Melodic Heart",
@@ -15073,7 +15077,10 @@
       "levels": {},
       "unique": true,
       "countMode": "units",
-      "status": "unsupported"
+      "mechanics": {
+        "kind": "melodicHeart"
+      },
+      "status": "partial"
     },
     "Windblessed": {
       "id": "Windblessed",
@@ -15085,7 +15092,15 @@
       "levels": {},
       "unique": true,
       "countMode": "units",
-      "status": "unsupported"
+      "mechanics": {
+        "kind": "windblessed",
+        "knockupByStar": [
+          1.25,
+          1.75,
+          99
+        ]
+      },
+      "status": "partial"
     },
     "Composer": {
       "id": "Composer",
