@@ -633,6 +633,11 @@ export class CombatEngine {
       nextTickAt: this.time + BEAT_MASTER_HEAL_INTERVAL,
       ticksRemaining: BEAT_MASTER_HEAL_TICKS,
     });
+    if (!unit.championState.beatMasterManaReduced) {
+      unit.championState.beatMasterManaReduced = 1;
+      unit.stats.mana = Math.max(0, unit.stats.mana - 45);
+      unit.mana = Math.min(unit.mana, unit.stats.mana);
+    }
     this.applyStatus(unit, "Mounted", unit.id, null, 1, "refresh");
   }
 

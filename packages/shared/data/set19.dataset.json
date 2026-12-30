@@ -15156,12 +15156,7 @@
       "levels": {},
       "unique": true,
       "countMode": "units",
-      "mechanics": {
-        "kind": "disco",
-        "castsToFever": 6,
-        "attackSpeedBonus": 1.25
-      },
-      "status": "partial"
+      "status": "implemented"
     },
     "Boy Band": {
       "id": "Boy Band",
@@ -15190,7 +15185,7 @@
       "levels": {},
       "unique": true,
       "countMode": "units",
-      "status": "partial"
+      "status": "implemented"
     },
     "Indie": {
       "id": "Indie",
@@ -16331,10 +16326,11 @@
         "tiers": [
           0.08,
           0.2,
-          0.38
-        ]
+          0.35
+        ],
+        "roseHealPercent": 0.1
       },
-      "status": "partial"
+      "status": "implemented"
     }
   },
   "items": {

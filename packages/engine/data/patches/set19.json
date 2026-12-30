@@ -75,14 +75,15 @@
       }
     },
     "Classical": {
-      "status": "partial",
+      "status": "implemented",
       "mechanics": {
         "kind": "classical",
         "tiers": [
           0.08,
           0.2,
-          0.38
-        ]
+          0.35
+        ],
+        "roseHealPercent": 0.1
       }
     },
     "Swiftstriker": {
@@ -128,12 +129,7 @@
       }
     },
     "Disco": {
-      "status": "partial",
-      "mechanics": {
-        "kind": "disco",
-        "castsToFever": 6,
-        "attackSpeedBonus": 1.25
-      }
+      "status": "implemented"
     },
     "Tango": {
       "status": "implemented"
@@ -571,6 +567,9 @@
           0.3
         ]
       }
+    },
+    "Beat Master": {
+      "status": "implemented"
     }
   },
   "items": {

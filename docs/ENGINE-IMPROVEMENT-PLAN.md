@@ -175,6 +175,13 @@ Mục tiêu: mọi trait/item/status/champion dùng các primitive chung, không
 - **EDM** (`implemented`): Jax/Vi chỉ nhận upgrade khi có >=2 EDM ally (trait active), không kích hoạt khi chỉ có 1.
 - Coverage trait: **23 implemented / 17 partial / 10 unsupported**. Test engine **238 pass**.
 
+### Phase 2.12 — Classical roses, Disco/Beat Master complete (commit tiếp theo)
+
+- **Classical** (`implemented`): tiers 8/20/35% Damage Amp + captured DR 10%; từ 4 Classical, Captivated enemy chết heal Classical mạnh nhất 10% max Health.
+- **Disco** (`implemented`): team heal 0.8% max HP/s và Fever sau 6 cast (+125% AS) đã đủ.
+- **Beat Master** (`implemented`): Rell mount tại 50% HP, giảm max Mana 45, heal 1.5s, mở khóa Metal Pony Club; cập nhật test.
+- Coverage trait: **26 implemented / 14 partial / 10 unsupported**. Test engine **241 pass**.
+
 ### Phase 2 — Trait coverage (ưu tiên theo ảnh hưởng combat)
 
 Thứ tự triển khai:

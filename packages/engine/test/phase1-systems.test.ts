@@ -887,3 +887,39 @@ test("One Monster Band makes Baron unstoppable and steals stats on first cast", 
   } as never);
   assert.equal(enemy.stats.damage, 70, "stat steal only happens once");
 });
+
+
+test("Classical roses heal a Classical ally when a Captivated enemy dies", async () => {
+  const { classicalHook } = await import("../src/traits/classical.ts");
+  const ally = { id: "c1", team: 0, traits: ["Classical"], star: 2, stats: { hp: 1000 }, deadAt: null, hp: 500 };
+  const target = { id: "e1", team: 1, traits: [], hp: 0, deadAt: null, statuses: [{ effectType: "Captivate" }] };
+  const heals: Array<{ id: string; amount: number }> = [];
+  classicalHook.postDamage!(ally as never, target as never, 100, "spell", {
+    team: 0,
+    tier: 1,
+    mechanics: { kind: "classical", roseHealPercent: 0.1 },
+    units: [ally, target],
+    heal: (_source: unknown, healTarget: { id: string }, amount: number) => heals.push({ id: healTarget.id, amount }),
+  } as never);
+  assert.deepEqual(heals, [{ id: "c1", amount: 100 }]);
+});
+
+test("Beat Master Rell reduces max Mana by 45 when mounting at 50% Health", () => {
+  const data = datasetWith((dataset) => {
+    dataset.champions.duelist!.traits = ["Beat Master"];
+    dataset.champions.ranger!.traits = [];
+    dataset.champions.duelist!.stats.hp = 500;
+    dataset.champions.duelist!.stats.mana = 100;
+    dataset.champions.duelist!.stats.initialMana = 0;
+    dataset.champions.duelist!.ability.canCast = false;
+    dataset.champions.ranger!.stats.damage = 400;
+    dataset.champions.ranger!.ability.canCast = false;
+    dataset.traits["Beat Master"] = trait("Beat Master", { unique: true, breakpoints: [1], mechanics: { kind: "beatMaster" } });
+  });
+  const record = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 5, star: 1 },
+    { name: "Ranger", team: 1, col: 3, row: 4, star: 1 },
+  ]);
+  const later = record.frames.find((frame) => frame.t >= 1)!;
+  assert.equal(later.u["1"]![5], 55);
+});
