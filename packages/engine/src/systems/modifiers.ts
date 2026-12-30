@@ -378,6 +378,16 @@ export function initializeUnits(
         unit.stats.magicResist += item.timedResistBuff.magicResist;
         unit.championState[`timedResist:${itemId}:applied`] = 1;
       }
+      if (item?.isolatedBonus) {
+        const isolated = !units.some((ally) => ally.id !== unit.id && ally.team === unit.team && distance(unit.position, ally.position) <= 1);
+        if (isolated) {
+          const bonus = item.isolatedBonus;
+          unit.stats.hp += bonus.hp;
+          unit.hp += bonus.hp;
+          unit.stats.damage = Math.round(unit.stats.damage * (1 + bonus.damagePercent));
+          unit.stats.abilityPower = Math.round(unit.stats.abilityPower * (1 + bonus.abilityPowerPercent));
+        }
+      }
     }
   }
 

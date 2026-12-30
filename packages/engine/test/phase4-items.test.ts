@@ -326,3 +326,67 @@ test("Evenshroud and Ionic Spark radiant fields are wired in the dataset", () =>
   assert.equal(dataset.items.DA_IonicSpark?.enemyCastDamageManaPercent, 1.5);
   assert.equal(dataset.items.DA_IonicSparkRadiant?.enemyCastDamageManaPercent, 3);
 });
+
+test("Hullcrusher isolated bonus applies when no adjacent ally exists", () => {
+  const data = datasetWith((ds) => {
+    ds.champions.duelist!.traits = [];
+    ds.champions.ranger!.traits = [];
+    ds.champions.duelist!.ability.canCast = false;
+    ds.champions.ranger!.ability.canCast = false;
+    ds.items.Hull = item("Hull", {
+      stats: { armor: 60, hp: 650 },
+      isolatedBonus: { hp: 500, damagePercent: 0.15, abilityPowerPercent: 0.15 },
+    });
+  });
+  const isolated = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 7, items: ["Hull"] },
+    { name: "Ranger", team: 1, col: 3, row: 4 },
+  ]);
+  assert.equal(isolated.frames[0]!.u["1"]![3], 2150);
+  assert.equal(isolated.frames[0]!.u["1"]![10], 115);
+  assert.equal(isolated.frames[0]!.u["1"]![11], 115);
+  const adjacent = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 7, items: ["Hull"] },
+    { name: "Ranger", team: 0, col: 4, row: 7 },
+    { name: "Ranger", team: 1, col: 3, row: 4 },
+  ]);
+  assert.equal(adjacent.frames[0]!.u["1"]![3], 1650);
+});
+
+test("Statikk Shiv and Titanic Hydra add their attack proc damage", () => {
+  const data = datasetWith((ds) => {
+    ds.champions.duelist!.traits = [];
+    ds.champions.ranger!.traits = [];
+    ds.champions.duelist!.ability.canCast = false;
+    ds.champions.ranger!.ability.canCast = false;
+    ds.items.Shiv = item("Shiv", {
+      stats: { percent: { attackSpeed: 0.4, abilityPower: 0.25 } },
+      everyNthAttackMagic: { every: 1, flat: 50, apPercent: 0, targets: 1 },
+    });
+    ds.items.Hydra = item("Hydra", {
+      stats: { hp: 390, percent: { damage: 0.2, attackSpeed: 0.2 } },
+      attackCleave: { maxHealthPercent: 0.02, damagePercent: 0.04 },
+    });
+  });
+  const shiv = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 7, items: ["Shiv"] },
+    { name: "Ranger", team: 1, col: 3, row: 4 },
+  ]);
+  assert.ok(shiv.ev.some((event) => event.k === "dmg" && event.src === 1 && event.tag === "Statikk Shiv"));
+  const hydra = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 7, items: ["Hydra"] },
+    { name: "Ranger", team: 1, col: 3, row: 4 },
+  ]);
+  assert.ok(hydra.ev.some((event) => event.k === "dmg" && event.src === 1 && event.tag === "Titanic Hydra"));
+});
+
+test("new artifact hooks and emblems are marked on the live dataset", () => {
+  assert.equal(dataset.items.DA_Artifact_InfinityForce?.status, "implemented");
+  assert.equal(dataset.items.DA_Artifact_Hullcrusher?.isolatedBonus?.hp, 500);
+  assert.equal(dataset.items.DA_Artifact_StatikkShiv?.everyNthAttackMagic?.every, 3);
+  assert.equal(dataset.items.DA_Artifact_TitanicHydra?.attackCleave?.maxHealthPercent, 0.02);
+  assert.equal(dataset.items.DA_Artifact_ZhonyasParadox?.triggers?.[0]?.invulnerableDuration, 3);
+  assert.equal(dataset.items.DA_Artifact_SnipersFocus?.distanceDamageAmp?.amp, 0.4);
+  assert.equal(dataset.items.DA_Arcanist19_Emblem?.status, "implemented");
+  assert.equal(dataset.items.DA_TrueDamage19_Emblem?.status, "implemented");
+});

@@ -208,6 +208,7 @@ export interface ItemTrigger {
   missingHealthPercent?: number;
   cleanse?: boolean;
   untargetableDuration?: number;
+  invulnerableDuration?: number;
   omnivamp?: number;
   damage?: number;
   amount?: number;
@@ -240,6 +241,19 @@ export interface ItemDefinition {
   auraRadius?: number;
   timedResistBuff?: { armor: number; magicResist: number; duration: number };
   enemyCastDamageManaPercent?: number;
+  executeThreshold?: number;
+  attackMaxHealthPercentDamage?: number;
+  missingHealthAttackSpeedScale?: number;
+  isolatedBonus?: { hp: number; damagePercent: number; abilityPowerPercent: number };
+  periodicAllyShieldResistPercent?: number;
+  periodicAllyShieldInterval?: number;
+  periodicAllyShieldDuration?: number;
+  onDeathAllyShieldResistPercent?: number;
+  everyNthAttackMagic?: { every: number; flat: number; apPercent: number; targets: number };
+  attackCleave?: { maxHealthPercent: number; damagePercent: number };
+  flickerblades?: { attackSpeedPercent: number; every: number; adapPercent: number };
+  distanceDamageAmp?: { minDistance: number; amp: number };
+  mogulsMail?: { maxStacks: number; armor: number; magicResist: number; hp: number };
   krakenStacks?: { maxStacks: number; damagePerStackPercent: number; bonusAttackSpeedPercent: number };
   titanResolve?: { maxStacks: number; adapPerStackPercent: number; maxHealthMultiplier: number };
   aura?: { radius: number; sameRow?: boolean; includeHolder?: boolean; modifier: StatModifier };

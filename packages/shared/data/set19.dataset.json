@@ -16817,7 +16817,8 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "partial",
+      "executeThreshold": 0.12
     },
     "DA_Artifact_HellfireHatchet": {
       "id": "DA_Artifact_HellfireHatchet",
@@ -16831,7 +16832,9 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "partial",
+      "attackMaxHealthPercentDamage": 0.03,
+      "missingHealthAttackSpeedScale": 2
     },
     "DA_Artifact_HorizonFocus": {
       "id": "DA_Artifact_HorizonFocus",
@@ -16860,13 +16863,18 @@
         "armor": 60,
         "hp": 650,
         "percent": {
-          "damage": 0.15,
-          "abilityPower": 0.15
+          "damage": 0,
+          "abilityPower": 0
         }
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented",
+      "isolatedBonus": {
+        "hp": 500,
+        "damagePercent": 0.15,
+        "abilityPowerPercent": 0.15
+      }
     },
     "DA_Artifact_InfinityForce": {
       "id": "DA_Artifact_InfinityForce",
@@ -16887,7 +16895,7 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented"
     },
     "DA_Artifact_LichBane": {
       "id": "DA_Artifact_LichBane",
@@ -16919,7 +16927,11 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented",
+      "periodicAllyShieldResistPercent": 0.7,
+      "periodicAllyShieldInterval": 3,
+      "periodicAllyShieldDuration": 5,
+      "onDeathAllyShieldResistPercent": 0.7
     },
     "DA_Artifact_LudensTempest": {
       "id": "DA_Artifact_LudensTempest",
@@ -16985,7 +16997,13 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "partial",
+      "mogulsMail": {
+        "maxStacks": 35,
+        "armor": 1,
+        "magicResist": 1,
+        "hp": 3
+      }
     },
     "DA_Artifact_NavoriFlickerblade": {
       "id": "DA_Artifact_NavoriFlickerblade",
@@ -17075,7 +17093,11 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented",
+      "distanceDamageAmp": {
+        "minDistance": 4,
+        "amp": 0.4
+      }
     },
     "DA_Artifact_StatikkShiv": {
       "id": "DA_Artifact_StatikkShiv",
@@ -17092,7 +17114,13 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented",
+      "everyNthAttackMagic": {
+        "every": 3,
+        "flat": 15,
+        "apPercent": 0.35,
+        "targets": 6
+      }
     },
     "DA_Item_Artifact_TalismanOfAscension": {
       "id": "DA_Item_Artifact_TalismanOfAscension",
@@ -17134,7 +17162,11 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented",
+      "attackCleave": {
+        "maxHealthPercent": 0.02,
+        "damagePercent": 0.04
+      }
     },
     "DA_Artifact_VoidGauntlet": {
       "id": "DA_Artifact_VoidGauntlet",
@@ -17183,7 +17215,16 @@
       },
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented",
+      "triggers": [
+        {
+          "type": "lowHealth",
+          "hpRatio": 0.4,
+          "oncePerCombat": true,
+          "untargetableDuration": 3,
+          "invulnerableDuration": 3
+        }
+      ]
     },
     "DA_Bloodthirster": {
       "id": "DA_Bloodthirster",
@@ -19019,7 +19060,7 @@
         "Arcanist"
       ],
       "unique": false,
-      "status": "partial"
+      "status": "implemented"
     },
     "DA_Bodyguard19_Emblem": {
       "id": "DA_Bodyguard19_Emblem",
@@ -19036,7 +19077,7 @@
         "Bodyguard"
       ],
       "unique": false,
-      "status": "partial"
+      "status": "implemented"
     },
     "DA_Choreographer19_Emblem": {
       "id": "DA_Choreographer19_Emblem",
@@ -19050,7 +19091,7 @@
         "Choreographer"
       ],
       "unique": false,
-      "status": "partial"
+      "status": "implemented"
     },
     "DA_DemonVision19_Emblem": {
       "id": "DA_DemonVision19_Emblem",
@@ -19067,7 +19108,7 @@
         "Rock"
       ],
       "unique": false,
-      "status": "partial"
+      "status": "implemented"
     },
     "DA_Frontman19_Emblem": {
       "id": "DA_Frontman19_Emblem",
@@ -19084,7 +19125,7 @@
         "Frontman"
       ],
       "unique": false,
-      "status": "partial"
+      "status": "implemented"
     },
     "DA_GlitterBomb19_Emblem": {
       "id": "DA_GlitterBomb19_Emblem",
@@ -19098,7 +19139,7 @@
         "Hyperpop"
       ],
       "unique": false,
-      "status": "partial"
+      "status": "implemented"
     },
     "DA_Heartsteel19_Emblem": {
       "id": "DA_Heartsteel19_Emblem",
@@ -19115,7 +19156,7 @@
         "Heartsteel"
       ],
       "unique": false,
-      "status": "partial"
+      "status": "implemented"
     },
     "DA_Heartsteel19_PrismaticQuestItem": {
       "id": "DA_Heartsteel19_PrismaticQuestItem",
@@ -19196,7 +19237,7 @@
         "Hitmaker"
       ],
       "unique": false,
-      "status": "partial"
+      "status": "implemented"
     },
     "DA_IllBeats19_Emblem": {
       "id": "DA_IllBeats19_Emblem",
@@ -19213,7 +19254,7 @@
         "Illbeats"
       ],
       "unique": false,
-      "status": "partial"
+      "status": "implemented"
     },
     "DA_IonicSpark19_Emblem": {
       "id": "DA_IonicSpark19_Emblem",
@@ -19230,7 +19271,7 @@
         "Ionic Spark"
       ],
       "unique": false,
-      "status": "partial"
+      "status": "implemented"
     },
     "DA_IonicSpark19_PrismaticQuestItem": {
       "id": "DA_IonicSpark19_PrismaticQuestItem",
@@ -19256,7 +19297,7 @@
         "Jazz"
       ],
       "unique": false,
-      "status": "partial"
+      "status": "implemented"
     },
     "DA_Juggernaut19_Emblem": {
       "id": "DA_Juggernaut19_Emblem",
@@ -19270,7 +19311,7 @@
         "Juggernaut"
       ],
       "unique": false,
-      "status": "partial"
+      "status": "implemented"
     },
     "DA_KDA19_Emblem": {
       "id": "DA_KDA19_Emblem",
@@ -19287,7 +19328,7 @@
         "K/DA"
       ],
       "unique": false,
-      "status": "partial"
+      "status": "implemented"
     },
     "DA_KDA19_PrismaticQuestItem": {
       "id": "DA_KDA19_PrismaticQuestItem",
@@ -19313,7 +19354,7 @@
         "Manager"
       ],
       "unique": false,
-      "status": "partial"
+      "status": "implemented"
     },
     "DA_Mosher19_Emblem": {
       "id": "DA_Mosher19_Emblem",
@@ -19330,7 +19371,7 @@
         "Slayer"
       ],
       "unique": false,
-      "status": "partial"
+      "status": "implemented"
     },
     "DA_Oceansong19_Emblem": {
       "id": "DA_Oceansong19_Emblem",
@@ -19347,7 +19388,7 @@
         "Beach Pop"
       ],
       "unique": false,
-      "status": "partial"
+      "status": "implemented"
     },
     "DA_Pentakill19_Emblem": {
       "id": "DA_Pentakill19_Emblem",
@@ -19364,7 +19405,7 @@
         "Pentakill"
       ],
       "unique": false,
-      "status": "partial"
+      "status": "implemented"
     },
     "DA_Pentakill19_PrismaticQuestItem": {
       "id": "DA_Pentakill19_PrismaticQuestItem",
@@ -19393,7 +19434,7 @@
         "Prodigy"
       ],
       "unique": false,
-      "status": "partial"
+      "status": "implemented"
     },
     "DA_Renegade19_Emblem": {
       "id": "DA_Renegade19_Emblem",
@@ -19410,7 +19451,7 @@
         "Renegade"
       ],
       "unique": false,
-      "status": "partial"
+      "status": "implemented"
     },
     "DA_Swiftstriker19_Emblem": {
       "id": "DA_Swiftstriker19_Emblem",
@@ -19427,7 +19468,7 @@
         "Swiftstriker"
       ],
       "unique": false,
-      "status": "partial"
+      "status": "implemented"
     },
     "DA_TrueDamage19_Emblem": {
       "id": "DA_TrueDamage19_Emblem",
@@ -19441,7 +19482,7 @@
         "True Damage"
       ],
       "unique": false,
-      "status": "partial"
+      "status": "implemented"
     },
     "DA_TrueDamage19_PrismaticQuestItem": {
       "id": "DA_TrueDamage19_PrismaticQuestItem",
@@ -19470,7 +19511,7 @@
         "Classical"
       ],
       "unique": false,
-      "status": "partial"
+      "status": "implemented"
     }
   },
   "augments": {

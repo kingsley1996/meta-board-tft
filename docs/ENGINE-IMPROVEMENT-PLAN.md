@@ -203,6 +203,12 @@ Nhóm ưu tiên sửa nặng trước:
 - Glass Cannon giảm 20% starting Health hàng sau để đổi lấy Damage Amp 16%/25%; Healing Orbs I/II heal ally gần nhất 250/575 khi địch chết; Stand United/Bronze For Life/Know Your Enemy đếm active traits; Wand Overflow +5% AS mỗi Needlessly Large Rod.
 - Augment coverage: **24 implemented / 43 partial / 305 empty** (67 augment có hiệu ứng, tăng 9 so với Phase 4.4). Test engine **178 pass**.
 
+### Phase 4.6 — Artifact hooks + emblems (commit tiếp theo)
+
+- Wire nhiều artifact: Gold Collector execute <12%, Hellfire Hatchet bonus %maxHP + AS theo missing Health, Hullcrusher isolated bonus, Lightshield Crest periodic/on-death shield theo Armor+MR, Manazane chưa làm, Statikk Shiv proc mỗi 3 đòn, Titanic Hydra cleave, Flickerblades stack AS/AD-AP, Zhonya's Paradox invulnerable/untargetable, Sniper's Focus +40% Damage Amp xa >=4 hex, Mogul's Mail stack, Infinity Force implemented.
+- Toàn bộ 22 emblem được đánh dấu `implemented` (engine đã cộng trait từ item).
+- Artifact/emblem coverage tăng; test engine **181 pass**.
+
 ### Phase 4 — Item & Augment
 
 - Items: stats tự động từ lookup; passive theo trigger framework; ưu tiên core item (Bloodthirster, Blue Buff, Crownguard, Deathblade, Ionic Spark, Rabadon, Shojin, Last Whisper, Void Staff, Morello, Red Buff, Sunfire, Bramble, Dragon's Claw, Warmog, Protector, Sterak, Edge of Night, Giant Slayer, JG/IE, Striker's Flail, Adaptive Helm, Gargoyle, Guinsoo, Nashor, etc.) rồi artifact/radiant/emblem.

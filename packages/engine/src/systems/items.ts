@@ -70,6 +70,17 @@ export function updateDynamicItems(units: readonly UnitRuntime[], dataset: Engin
     }
     for (const itemId of unit.items) {
       const item = dataset.items[itemId];
+      const scale = item?.missingHealthAttackSpeedScale;
+      if (scale) {
+        const missing = unit.stats.hp > 0 ? Math.max(0, Math.min(1, 1 - unit.hp / unit.stats.hp)) : 0;
+        const target = unit.baseAttackSpeed * scale * missing;
+        const key = `item:${itemId}:missingAs`;
+        const applied = unit.championState[key] ?? 0;
+        if (Math.abs(target - applied) > 1e-9) {
+          unit.stats.attackSpeed += target - applied;
+          unit.championState[key] = target;
+        }
+      }
       const buff = item?.timedResistBuff;
       if (!buff) continue;
       const key = `timedResist:${itemId}:applied`;

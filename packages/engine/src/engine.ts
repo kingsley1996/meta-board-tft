@@ -853,6 +853,66 @@ export class CombatEngine {
         this.applyStatus(unit, "unstoppable", unit.id, null, 1, "refresh");
       }
     }
+    for (const itemId of target.items) {
+      const item = this.dataset.items[itemId];
+      const mogul = item?.mogulsMail;
+      if (!mogul) continue;
+      const key = `item:${itemId}:mogulStacks`;
+      const stacks = target.championState[key] ?? 0;
+      if (stacks >= mogul.maxStacks) continue;
+      target.championState[key] = stacks + 1;
+      target.stats.armor += mogul.armor;
+      target.stats.magicResist += mogul.magicResist;
+      target.stats.hp += mogul.hp;
+      target.hp += mogul.hp;
+    }
+  }
+
+  private triggerAttackItemEffects(source: UnitRuntime, target: UnitRuntime): void {
+    for (const itemId of source.items) {
+      const item = this.dataset.items[itemId];
+      if (!item) continue;
+      if (item.attackMaxHealthPercentDamage) {
+        this.damage(source, target, source.stats.hp * item.attackMaxHealthPercentDamage, "physical", false, "passive", 1, new Set([source.id]), "item");
+      }
+      if (item.everyNthAttackMagic) {
+        const stackKey = `item:${itemId}:attackCount`;
+        const count = (source.championState[stackKey] ?? 0) + 1;
+        source.championState[stackKey] = count;
+        if (count % item.everyNthAttackMagic.every === 0) {
+          const victims = this.units
+            .filter((unit) => unit.team !== source.team && isTargetable(unit))
+            .sort((a, b) => distance(source.position, a.position) - distance(source.position, b.position) || a.id.localeCompare(b.id))
+            .slice(0, item.everyNthAttackMagic.targets);
+          const amount = item.everyNthAttackMagic.flat + source.stats.abilityPower * item.everyNthAttackMagic.apPercent;
+          for (const victim of victims) {
+            this.damage(source, victim, amount, "magic", false, "passive", 1, new Set([source.id]), "Statikk Shiv");
+          }
+        }
+      }
+      if (item.attackCleave) {
+        const amount = source.stats.hp * item.attackCleave.maxHealthPercent + source.stats.damage * item.attackCleave.damagePercent;
+        const victims = [target, ...this.units.filter((unit) =>
+          unit.id !== target.id && unit.team !== source.team && isTargetable(unit) && distance(target.position, unit.position) <= 1)];
+        for (const victim of victims) {
+          this.damage(source, victim, amount, "physical", false, "passive", 1, new Set([source.id]), "Titanic Hydra");
+        }
+      }
+      if (item.flickerblades) {
+        const stackKey = `item:${itemId}:attackCount`;
+        const count = (source.championState[stackKey] ?? 0) + 1;
+        source.championState[stackKey] = count;
+        source.stats.attackSpeed += source.baseAttackSpeed * item.flickerblades.attackSpeedPercent;
+        if (count % item.flickerblades.every === 0) {
+          const baseDamage = source.championState[`item:${itemId}:baseDamage`] ?? source.stats.damage;
+          const baseAp = source.championState[`item:${itemId}:baseAp`] ?? source.stats.abilityPower;
+          source.championState[`item:${itemId}:baseDamage`] = baseDamage;
+          source.championState[`item:${itemId}:baseAp`] = baseAp;
+          source.stats.damage += baseDamage * item.flickerblades.adapPercent;
+          source.stats.abilityPower += baseAp * item.flickerblades.adapPercent;
+        }
+      }
+    }
   }
 
   private applyCc(unit: UnitRuntime, flag: CcFlag, duration: number): void {
@@ -2368,6 +2428,7 @@ export class CombatEngine {
           syncStatusFields(unit, this.time);
         }
         if (trigger.untargetableDuration) this.applyStatus(unit, "untargetable", unit.id, trigger.untargetableDuration, 1, "refresh");
+        if (trigger.invulnerableDuration) this.applyStatus(unit, "invulnerable", unit.id, trigger.invulnerableDuration, 1, "refresh");
         if (trigger.healMissingPercent) this.heal(unit, unit, Math.max(0, unit.stats.hp - unit.hp) * trigger.healMissingPercent, "item");
         if (trigger.mana) addMana(unit, trigger.mana, this.rules.mana, this.dataset);
         if (trigger.omnivamp) unit.stats.omnivamp = (unit.stats.omnivamp ?? 0) + trigger.omnivamp;
@@ -2381,6 +2442,23 @@ export class CombatEngine {
   private updateItemPeriodics(): void {
     for (const unit of this.units) {
       if (!isAlive(unit)) continue;
+      for (const itemId of unit.items) {
+        const item = this.dataset.items[itemId];
+        const pct = item?.periodicAllyShieldResistPercent;
+        if (!pct) continue;
+        const interval = item.periodicAllyShieldInterval ?? 3;
+        const key = `item:${itemId}:allyShieldNext`;
+        let next = unit.championState[key];
+        if (next === undefined) { next = interval; unit.championState[key] = next; }
+        while (next <= this.time + 1e-9) {
+          const ally = this.units
+            .filter((candidate) => candidate.team === unit.team && isAlive(candidate))
+            .sort((a, b) => a.hp / a.stats.hp - b.hp / b.stats.hp || a.id.localeCompare(b.id))[0];
+          if (ally) this.shield(unit, ally, (unit.stats.armor + unit.stats.magicResist) * pct, item.periodicAllyShieldDuration ?? 5);
+          next += interval;
+        }
+        unit.championState[key] = next;
+      }
       for (const { itemId, trigger, index } of this.itemTriggers(unit, "critAmpStack")) {
         const stackKey = `item:${itemId}:${index}:stacks`;
         const expiresKey = `item:${itemId}:${index}:expires`;
@@ -2448,11 +2526,15 @@ export class CombatEngine {
       ? traitOutgoingDamageAmp(this.dataset, this.units, source, this.time, this.traitState)
         + traitIncomingDamagePenalty(this.dataset, this.units, source)
       : 0;
+    const distanceAmp = source.items.reduce((total, itemId) => {
+      const spec = this.dataset.items[itemId]?.distanceDamageAmp;
+      return spec && distance(source.position, target.position) >= spec.minDistance ? total + spec.amp : total;
+    }, 0);
     const attackDamageReduction = tag === "attack"
       ? target.items.reduce((total, itemId) => total + (this.dataset.items[itemId]?.attackDamageReduction ?? 0), 0)
       : 0;
     const resolved = resolveDamage(rawAmount, damageType, source.stats, target.stats, critApplied, {
-      damageAmp: (source.stats.damageAmp ?? 0) + tankAmp + traitAmp,
+      damageAmp: (source.stats.damageAmp ?? 0) + tankAmp + traitAmp + distanceAmp,
       damageReductionSources: [
         target.stats.damageReduction ?? 0,
         ...(this.options.traits ? [traitDamageReduction(this.dataset, this.units, target)] : []),
@@ -2558,9 +2640,17 @@ export class CombatEngine {
     if (rate > 0) addMana(target, Math.round(damage * rate), this.rules.mana, this.dataset);
     const previousHp = target.hp;
     const absorbed = absorbShieldDamage(target, damage);
-    const healthDamage = Math.min(target.hp, damage - absorbed);
+    let healthDamage = Math.min(target.hp, damage - absorbed);
     target.hp -= healthDamage;
     let killed = target.hp <= 0;
+    if (!killed) {
+      const executeThreshold = source.items.reduce((max, itemId) => Math.max(max, this.dataset.items[itemId]?.executeThreshold ?? 0), 0);
+      if (executeThreshold > 0 && target.hp <= target.stats.hp * executeThreshold) {
+        healthDamage += target.hp;
+        target.hp = 0;
+        killed = true;
+      }
+    }
     let lethalPassive: ChampionLethalPassive | undefined;
     if (killed && !this.activeLethalPassives.has(target.id)) {
       lethalPassive = championBehaviorFor(target.championId)?.onLethalDamage?.(target);
@@ -2611,6 +2701,7 @@ export class CombatEngine {
       }
     }
     if (bounce === 0) this.addItemCombatStacks(source, target, tag);
+    if (bounce === 0 && tag === "attack" && isAlive(source) && isAlive(target)) this.triggerAttackItemEffects(source, target);
     if (bounce === 0 && (tag === "attack" || tag === "spell")) {
       this.applyVoidShred(source, target);
       this.applySunder(source, target);
@@ -2758,6 +2849,14 @@ const omnivamp = omnivampHealAmount(source, healthDamage);
       for (const unit of this.units) {
         if (isAlive(unit) && unit.team !== target.team && unit.targetId === target.id) {
           this.scheduleMovementPhases(unit, "targetDeath", target.id);
+        }
+      }
+      for (const itemId of target.items) {
+        const pct = this.dataset.items[itemId]?.onDeathAllyShieldResistPercent;
+        if (!pct) continue;
+        for (const ally of this.units) {
+          if (ally.team !== target.team || !isAlive(ally)) continue;
+          this.shield(target, ally, (target.stats.armor + target.stats.magicResist) * pct, 5);
         }
       }
       const champion = this.championById.get(target.id);

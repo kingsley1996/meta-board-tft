@@ -993,6 +993,89 @@
       "shredAura": true,
       "auraRadius": 2,
       "enemyCastDamageManaPercent": 3
+    },
+    "DA_Artifact_InfinityForce": {
+      "status": "implemented"
+    },
+    "DA_Artifact_GoldCollector": {
+      "status": "partial",
+      "executeThreshold": 0.12
+    },
+    "DA_Artifact_HellfireHatchet": {
+      "status": "partial",
+      "attackMaxHealthPercentDamage": 0.03,
+      "missingHealthAttackSpeedScale": 2
+    },
+    "DA_Artifact_Hullcrusher": {
+      "status": "implemented",
+      "isolatedBonus": {
+        "hp": 500,
+        "damagePercent": 0.15,
+        "abilityPowerPercent": 0.15
+      },
+      "percent": {
+        "damage": 0,
+        "abilityPower": 0
+      }
+    },
+    "DA_Artifact_LightshieldCrest": {
+      "status": "implemented",
+      "periodicAllyShieldResistPercent": 0.7,
+      "periodicAllyShieldInterval": 3,
+      "periodicAllyShieldDuration": 5,
+      "onDeathAllyShieldResistPercent": 0.7
+    },
+    "DA_Artifact_StatikkShiv": {
+      "status": "implemented",
+      "everyNthAttackMagic": {
+        "every": 3,
+        "flat": 15,
+        "apPercent": 0.35,
+        "targets": 6
+      }
+    },
+    "DA_Artifact_TitanicHydra": {
+      "status": "implemented",
+      "attackCleave": {
+        "maxHealthPercent": 0.02,
+        "damagePercent": 0.04
+      }
+    },
+    "DA_Artifact_Flickerblades": {
+      "status": "implemented",
+      "flickerblades": {
+        "attackSpeedPercent": 0.04,
+        "every": 3,
+        "adapPercent": 0.02
+      }
+    },
+    "DA_Artifact_ZhonyasParadox": {
+      "status": "implemented",
+      "triggers": [
+        {
+          "type": "lowHealth",
+          "hpRatio": 0.4,
+          "oncePerCombat": true,
+          "untargetableDuration": 3,
+          "invulnerableDuration": 3
+        }
+      ]
+    },
+    "DA_Artifact_SnipersFocus": {
+      "status": "implemented",
+      "distanceDamageAmp": {
+        "minDistance": 4,
+        "amp": 0.4
+      }
+    },
+    "DA_Artifact_MogulsMail": {
+      "status": "partial",
+      "mogulsMail": {
+        "maxStacks": 35,
+        "armor": 1,
+        "magicResist": 1,
+        "hp": 3
+      }
     }
   },
   "augments": {

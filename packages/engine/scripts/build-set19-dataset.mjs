@@ -2270,7 +2270,7 @@ for (const localized of catalog.items) {
     : category === "component" && Object.keys(modifier).length
       ? "implemented"
       : category === "emblem" && itemTraits.length
-        ? "partial"
+        ? "implemented"
         : Object.keys(modifier).length
           ? "partial"
           : "not-simulated";
