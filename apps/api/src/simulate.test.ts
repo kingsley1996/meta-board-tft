@@ -68,7 +68,7 @@ test('rejects a malformed body with 400', async (t) => {
   const base = await withServer(t);
   const res = await post(base, { setup: [VALID.setup[0]] });
   assert.equal(res.status, 400);
-  assert.match(String(res.body.error), /2 to 24/);
+  assert.match(String(res.body.error), /2 to 56/);
 });
 
 test('rate limits a burst from one IP with 429 and retryAfter', async (t) => {

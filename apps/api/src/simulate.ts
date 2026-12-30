@@ -12,7 +12,7 @@ const dataset = JSON.parse(readFileSync(sharedDataPath('set19.dataset.json'), 'u
 // for the whole process, roughly one battle per second at full load.
 const IP_PER_WINDOW = 12;
 const ALL_PER_WINDOW = 60;
-const MAX_SETUP = 24;
+const MAX_SETUP = 56;
 
 export const simulateRouter = Router();
 
@@ -20,7 +20,7 @@ function checkShape(body: unknown): string | null {
   if (typeof body !== 'object' || body === null) return 'request body must be a JSON object';
   const setup = (body as { setup?: unknown }).setup;
   if (!Array.isArray(setup) || setup.length < 2 || setup.length > MAX_SETUP) {
-    return 'setup must be an array of 2 to 24 units';
+    return 'setup must be an array of 2 to 56 units';
   }
   for (const entry of setup) {
     if (typeof entry !== 'object' || entry === null) return 'each unit must be an object';

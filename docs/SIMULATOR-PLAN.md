@@ -1,7 +1,9 @@
 # Plan tích hợp bộ mô phỏng trận đấu vào TFTIQ
 
 Ngày lập: 2026-12-30.
-Trạng thái: chưa triển khai.
+Trạng thái: v1 đã triển khai; v2 thay UI React bằng Builder/Viewer của `tft-set19-engine`.
+
+> **Cập nhật v2:** `/[lang]/simulate` chuyển hướng tới `/simulate/builder.html`. Hai trang tĩnh `builder.html` và `viewer.html` của repo cũ được đặt tại `apps/web/public/simulate/` (đã sửa đường dẫn script/nút quay lại), `remote-local.js` gọi `POST /api/simulate` thay vì bundle engine trong trình duyệt. Các mục 6.2–6.4 mô tả UI React v1 đã bỏ; phần engine, dataset và API giữ nguyên.
 
 Bộ mô phỏng là repo `tft-set19-engine`. File này có một bản sao y hệt tại `tft-set19-engine/docs/SIMULATOR-PLAN.md`. Bản gốc là bản trong tft-comps; sau khi sửa, copy sang repo kia.
 
@@ -91,8 +93,8 @@ Engine nhận dataset làm tham số (`simulateBattle(dataset, input)`), không 
 
 | Chuyển sang tft-comps | Ở lại hoặc bỏ |
 |---|---|
-| `src/` (trừ `web-server.ts`) → `packages/engine/src/` | `web-server.ts`: trang React thay thế |
-| `test/` → `packages/engine/test/` | `web/`, `web-src/`, `scripts/build-web.mjs`: bản sao chỉnh sửa của trang bên thứ ba |
+| `src/` (trừ `web-server.ts`) → `packages/engine/src/` | `web-server.ts`: Next.js phục vụ file tĩnh |
+| `test/` → `packages/engine/test/` | `scripts/build-web.mjs`; `web/` và `web-src/remote-local.js` → `apps/web/public/simulate/` (bản v2) |
 | `tsconfig.json` → `packages/engine/tsconfig.json` | `tsconfig.build.json`, `dist/`: monorepo dùng mã nguồn |
 | `data/set19.dataset.json`, `set19.provenance.json`, `champion-fx.json` → `packages/shared/data/` | `records/`, `scripts/_report.html`, `Root-cause per-champion sample9.html` |
 | `data/example-*.json`, `sample-board-request.json` → `packages/engine/data/` | `docs/research/`, `RULES_COMPARISON.md` |

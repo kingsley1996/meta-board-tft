@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import set19Comps from '@tftiq/shared/data/set19-comps.json' with { type: 'json' };
 import { Builder } from '@/components/builder';
 import { itemOptions, units } from '@/lib/data';
 import type { Lang } from '@/lib/i18n';
@@ -16,7 +15,7 @@ export default async function BuilderPage({ params, searchParams }: { params: Pr
   return (
     <div className="flex flex-col gap-6">
       <p className="max-w-3xl text-sm leading-relaxed text-mist">{messages[lang].builder.sub}</p>
-      <Builder lang={lang} champions={units.map((unit) => ({ ...unit, traits: unit.traits }))} items={itemOptions} initial={b} opponent={String(set19Comps.comps[0].id)} />
+      <Builder lang={lang} champions={units.map((unit) => ({ ...unit, traits: unit.traits }))} items={itemOptions} initial={b} />
     </div>
   );
 }
