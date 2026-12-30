@@ -884,3 +884,39 @@ test("Aurora adds secondary blast to other enemies and Lux refunds Mana on kill"
   luxBehavior.onKill!(lux, lux);
   assert.equal(lux.mana, 18);
 });
+
+
+test("Remaining data-driven champions expose expected key effects", () => {
+  const yorick = dataset.champions.DA_Yorick19!.ability.effects;
+  assert.equal(yorick.some((effect) => effect.kind === "zone" && effect.radius === 2), true);
+  assert.equal(yorick.some((effect) => effect.kind === "healOverTime" && effect.amountMode === "total"), true);
+
+  const zac = dataset.champions.DA_Zac19!.ability;
+  const charging = zac.castStartEffects?.find((effect) => effect.statusName === "Charging");
+  assert.ok(Array.isArray(charging?.statusModifiers));
+  assert.equal(zac.effects.find((effect) => effect.kind === "damage")?.radius, 1);
+
+  const lee = dataset.champions.DA_LeeSin19!.ability.effects;
+  assert.deepEqual(lee.map((effect) => effect.effectTag), ["Dragon Slam", "Tempest Spin", "aoe"]);
+
+  const rakan = dataset.champions.DA_Rakan19!.ability.effects;
+  assert.equal(rakan.find((effect) => effect.kind === "missiles")?.repeat, 8);
+  assert.equal(rakan.find((effect) => effect.kind === "stun")?.duration, 0.75);
+
+  const amumu = dataset.champions.DA_Amumu19!.ability.effects;
+  assert.equal(amumu.filter((effect) => effect.kind === "stun").length, 1);
+  assert.deepEqual(amumu.find((effect) => effect.kind === "stun")?.duration, [1.25, 1.5, 1.75]);
+
+  const garen = dataset.champions.DA_Garen19!.ability.effects;
+  assert.deepEqual(garen.find((effect) => effect.statusName === "Weaken")?.statusModifiers, { damageAmp: -0.1 });
+
+  const jinx = dataset.champions.DA_Jinx19!.ability.effects[0];
+  assert.equal(jinx?.kind, "missiles");
+  assert.equal(jinx?.repeat, 16);
+
+  const baron = dataset.champions.DA_BaronNashor19!.ability.effects;
+  assert.equal(baron.some((effect) => effect.kind === "stun" && effect.targets === "allEnemies"), true);
+
+  const malzahar = dataset.champions.DA_Malzahar19!.ability.effects;
+  assert.equal(malzahar.filter((effect) => effect.kind === "damageOverTime").length, 2);
+});

@@ -351,6 +351,11 @@ Với mỗi trait: lấy số từ catalog/lookup, đưa vào overlay nếu look
 - **Lux**: `onKill` hoàn `ManaRefundOnKill` (8) Mana.
 - Test engine **232 pass**.
 
+### Phase 3.29 — Regression tests nhóm data-driven còn lại (commit tiếp theo)
+
+- Thêm test cho Yorick (zone/HoT total), Zac (Charging durability, AoE radius), Lee Sin (3 combo tag), Rakan (8 feather, knockup 0.75s), Amumu (stun 1.25/1.5/1.75), Garen (Weaken -10% amp), Jinx (16 missiles), Baron (AoE stun allEnemies), Malzahar (2 DOT).
+- Test engine **233 pass**.
+
 ### Phase 3 — Champion abilities (94/94)
 
 Quy trình từng tướng:
