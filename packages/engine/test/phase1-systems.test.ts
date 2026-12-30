@@ -662,3 +662,56 @@ test("True Damage members add bonus true damage based on damage dealt", () => {
   assert.equal(bonus?.type, "true");
   assert.ok((bonus?.v ?? 0) > 0);
 });
+
+test("Jazz grants team Health and Damage Amp, with extra for Jazz members at tier 4", () => {
+  const data = datasetWith((dataset) => {
+    dataset.champions.duelist!.traits = ["Jazz", "Alpha"];
+    dataset.champions.ranger!.traits = ["Alpha", "Beta"];
+    dataset.champions.ranger!.ability.canCast = false;
+    dataset.traits.Alpha = trait("Alpha", { breakpoints: [1], status: "implemented" });
+    dataset.traits.Beta = trait("Beta", { breakpoints: [1], status: "implemented" });
+    dataset.traits.Jazz = {
+      id: "Jazz",
+      name: "Jazz",
+      description: "",
+      breakpoints: [2, 3, 4],
+      countMode: "activeTraits",
+      levels: {
+        2: { modifiers: { damageAmp: 0.01, percent: { hp: 0.015 } }, memberModifiers: { damageAmp: 0.01, percent: { hp: 0.015 } } },
+        4: { modifiers: { damageAmp: 0.02, percent: { hp: 0.03 } }, memberModifiers: { damageAmp: 0.03, percent: { hp: 0.045 } } },
+      },
+      status: "implemented",
+    };
+  });
+  const two = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 7 },
+    { name: "Ranger", team: 0, col: 4, row: 7 },
+    { name: "Duelist", team: 1, col: 3, row: 4 },
+  ], { traits: true });
+  assert.equal(two.frames[0]!.u["1"]![3], 1015);
+  assert.equal(two.frames[0]!.u["2"]![3], 913);
+});
+
+test("Manager boosts the spotlight ally and grants Mana every 5 seconds at tier 2", () => {
+  const data = datasetWith((dataset) => {
+    dataset.champions.duelist!.traits = ["Manager"];
+    dataset.champions.duelist!.stats.initialMana = 0;
+    dataset.champions.duelist!.stats.mana = 100;
+    dataset.champions.duelist!.ability.canCast = false;
+    dataset.champions.ranger!.traits = ["Manager"];
+    dataset.champions.ranger!.ability.canCast = false;
+    dataset.traits.Manager = trait("Manager", {
+      breakpoints: [2, 3],
+      mechanics: { kind: "manager", adap: 0.06, mana: 8, interval: 5 },
+    });
+  });
+  const record = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 4 },
+    { name: "Ranger", team: 0, col: 5, row: 7 },
+    { name: "Duelist", team: 1, col: 3, row: 3 },
+  ]);
+  assert.equal(record.frames[0]!.u["1"]![10], 106);
+  assert.equal(record.frames[0]!.u["1"]![11], 106);
+  assert.equal(record.frames[0]!.u["2"]![10], 90);
+  assert.ok((record.frames.find((frame) => frame.t >= 5.1)!.u["1"]![4] ?? 0) >= 8);
+});

@@ -660,7 +660,9 @@ export class CombatEngine {
 
   private updateTraitMechanics(): void {
     if (!this.options.traits) return;
-    updateTraitMechanics(this.dataset, this.units, this.time, this.traitState);
+    updateTraitMechanics(this.dataset, this.units, this.time, this.traitState, {
+      addMana: (unit, amount) => addMana(unit, amount, this.rules.mana, this.dataset),
+    });
   }
 
   private updateAugmentMechanics(): void {

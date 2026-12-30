@@ -399,6 +399,66 @@
           0.3
         ]
       }
+    },
+    "Jazz": {
+      "status": "implemented",
+      "levels": {
+        "2": {
+          "modifiers": {
+            "damageAmp": 0.01,
+            "percent": {
+              "hp": 0.015
+            }
+          },
+          "memberModifiers": {
+            "damageAmp": 0.01,
+            "percent": {
+              "hp": 0.015
+            }
+          }
+        },
+        "3": {
+          "modifiers": {
+            "damageAmp": 0.015,
+            "percent": {
+              "hp": 0.045
+            }
+          },
+          "memberModifiers": {
+            "damageAmp": 0.015,
+            "percent": {
+              "hp": 0.045
+            }
+          }
+        },
+        "4": {
+          "modifiers": {
+            "damageAmp": 0.02,
+            "percent": {
+              "hp": 0.03
+            }
+          },
+          "memberModifiers": {
+            "damageAmp": 0.03,
+            "percent": {
+              "hp": 0.045
+            }
+          }
+        }
+      }
+    },
+    "Manager": {
+      "status": "implemented",
+      "levels": {},
+      "mechanics": {
+        "kind": "manager",
+        "adap": 0.06,
+        "mana": 8,
+        "interval": 5
+      }
+    },
+    "Hyperpop": {
+      "status": "implemented"
     }
   },
   "items": {

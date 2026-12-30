@@ -13,6 +13,7 @@ import { heartsteelHook } from "./heartsteel.ts";
 import { hitmakerHook } from "./hitmaker.ts";
 import { juggernautHook } from "./juggernaut.ts";
 import { kdaHook } from "./kda.ts";
+import { managerHook } from "./manager.ts";
 import { pentakillHook } from "./pentakill.ts";
 import { renegadeHook } from "./renegade.ts";
 import { slayerHook } from "./slayer.ts";
@@ -30,6 +31,7 @@ export interface TraitHookContext {
   mechanics?: TraitMechanics;
   activeTier(traitId: string): number;
   damage?(source: UnitRuntime, target: UnitRuntime, amount: number, damageType: "physical" | "magic" | "true", tag?: string): void;
+  addMana?(unit: UnitRuntime, amount: number): void;
 }
 
 export interface TraitCombatStartEffect {
@@ -70,6 +72,7 @@ const TRAIT_HOOKS: Record<string, TraitHook> = {
   bodyguard: bodyguardHook,
   pentakill: pentakillHook,
   trueDamage: trueDamageHook,
+  manager: managerHook,
   country: countryHook,
   renegade: renegadeHook,
   gufeng: guFengHook,
@@ -96,6 +99,7 @@ function contextFor(
   playerLevel = 1,
   mechanics?: TraitMechanics,
   damage?: TraitHookContext["damage"],
+  addMana?: TraitHookContext["addMana"],
 ): TraitHookContext {
   return {
     dataset,
@@ -107,6 +111,7 @@ function contextFor(
     playerLevel,
     ...(mechanics ? { mechanics } : {}),
     ...(damage ? { damage } : {}),
+    ...(addMana ? { addMana } : {}),
     activeTier: (traitId) => activeTraitTier(dataset, units, team, traitId),
   };
 }
@@ -200,6 +205,7 @@ export function updateTraitMechanics(
   units: readonly UnitRuntime[],
   time: number,
   state: Map<string, number>,
+  callbacks: { addMana?: TraitHookContext["addMana"]; damage?: TraitHookContext["damage"] } = {},
 ): void {
   for (const unit of units) {
     if (!isAlive(unit)) continue;
@@ -208,7 +214,7 @@ export function updateTraitMechanics(
       if (!entry?.hook.onUpdate) continue;
       const tier = activeTraitTier(dataset, units, unit.team, traitId);
       if (tier < 0) continue;
-      entry.hook.onUpdate(unit, entry.mechanics, tier, contextFor(dataset, units, unit.team, tier, time, state));
+      entry.hook.onUpdate(unit, entry.mechanics, tier, contextFor(dataset, units, unit.team, tier, time, state, 1, undefined, callbacks.damage, callbacks.addMana));
     }
   }
   for (const team of [0, 1] as const) {

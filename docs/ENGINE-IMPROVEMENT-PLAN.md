@@ -134,6 +134,13 @@ Mục tiêu: mọi trait/item/status/champion dùng các primitive chung, không
 - Thêm `TraitHook.postDamage` nhận thêm `tag`; **True Damage** (`partial`): A-Side members gây thêm true damage bằng `18%/30%/67%` (theo tier) của damage đã gây, không retrigger từ damage passive; B-Side/Bling ngoài combat chưa mô phỏng.
 - Trait coverage: **14 implemented / 18 partial / 18 unsupported**. Test engine **190 pass**.
 
+### Phase 2.6 — Jazz đầy đủ + Manager + Hyperpop (commit tiếp theo)
+
+- **Jazz** (`implemented`): đủ levels 2/3/4 cho Health% và Damage Amp, tier 4 Jazz members nhận 50% thêm; giữ giá trị tier 3 khớp sample reference.
+- **Manager** (`implemented`): spotlight ally (gần tâm hàng trước nhất) nhận +6% AD/AP; tier 3 cộng 8 Mana mỗi 5 giây; manager hook `statModifiers` + `onUpdate` có callback `addMana`.
+- **Hyperpop** (`implemented`): phần combat (Health + Attack Speed theo tier 2-5) đã đủ, Hype/reward ngoài combat bỏ qua.
+- Trait coverage: **17 implemented / 15 partial / 18 unsupported**. Test engine **192 pass**.
+
 ### Phase 2 — Trait coverage (ưu tiên theo ảnh hưởng combat)
 
 Thứ tự triển khai:

@@ -15800,7 +15800,7 @@
       },
       "unique": false,
       "countMode": "units",
-      "status": "partial"
+      "status": "implemented"
     },
     "Heartsteel": {
       "id": "Heartsteel",
@@ -15976,8 +15976,43 @@
         4
       ],
       "levels": {
+        "2": {
+          "modifiers": {
+            "damageAmp": 0.01,
+            "percent": {
+              "hp": 0.015
+            }
+          },
+          "memberModifiers": {
+            "damageAmp": 0.01,
+            "percent": {
+              "hp": 0.015
+            }
+          }
+        },
         "3": {
           "modifiers": {
+            "damageAmp": 0.015,
+            "percent": {
+              "hp": 0.045
+            }
+          },
+          "memberModifiers": {
+            "damageAmp": 0.015,
+            "percent": {
+              "hp": 0.045
+            }
+          }
+        },
+        "4": {
+          "modifiers": {
+            "damageAmp": 0.02,
+            "percent": {
+              "hp": 0.03
+            }
+          },
+          "memberModifiers": {
+            "damageAmp": 0.03,
             "percent": {
               "hp": 0.045
             }
@@ -15986,7 +16021,7 @@
       },
       "unique": false,
       "countMode": "activeTraits",
-      "status": "partial"
+      "status": "implemented"
     },
     "Juggernaut": {
       "id": "Juggernaut",
@@ -16104,19 +16139,16 @@
         2,
         3
       ],
-      "levels": {
-        "2": {
-          "memberModifiers": {
-            "percent": {
-              "damage": 0.06,
-              "abilityPower": 0.06
-            }
-          }
-        }
-      },
+      "levels": {},
       "unique": false,
       "countMode": "units",
-      "status": "partial"
+      "mechanics": {
+        "kind": "manager",
+        "adap": 0.06,
+        "mana": 8,
+        "interval": 5
+      },
+      "status": "implemented"
     },
     "Slayer": {
       "id": "Slayer",
