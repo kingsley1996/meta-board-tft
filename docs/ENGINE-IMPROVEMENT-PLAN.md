@@ -118,6 +118,11 @@ Mục tiêu: mọi trait/item/status/champion dùng các primitive chung, không
 - **Country** (`implemented`): Alistar mạnh nhất nhận 15% Durability nếu bonus Health > 450.
 - Coverage trait hiện tại: **8 implemented / 21 partial / 21 unsupported**; test engine **142 pass** (thêm test Choreographer, Heartsteel, K/DA, Emo, Country; cập nhật test sample cũ cho Heartsteel delta).
 
+### Phase 2.3 — Bodyguard alive condition (commit tiếp theo)
+
+- Thêm `TraitHook.onTeamUpdate` (chạy team-level mỗi tick) + `bodyguard` hook: khi không còn Bodyguard sống thì trừ bonus Armor/MR khỏi toàn team/bodyguard, nếu một Bodyguard sống lại thì cộng lại chính xác.
+- Bodyguard chuyển sang `implemented`; trait coverage **14 implemented / 17 partial / 19 unsupported**. Test engine **188 pass**.
+
 ### Phase 2 — Trait coverage (ưu tiên theo ảnh hưởng combat)
 
 Thứ tự triển khai:

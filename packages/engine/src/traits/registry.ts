@@ -1,6 +1,7 @@
 import { activeTraitTier } from "../systems/traits.ts";
 import { isAlive } from "../systems/targeting.ts";
 import type { EngineDataset, StatModifier, Team, TraitMechanics, UnitRuntime } from "../types.ts";
+import { bodyguardHook } from "./bodyguard.ts";
 import { choreographerHook } from "./choreographer.ts";
 import { classicalHook } from "./classical.ts";
 import { countryHook } from "./country.ts";
@@ -49,6 +50,7 @@ export interface TraitHook {
   combatStartEffects?(mechanics: TraitMechanics, tier: number, ctx: TraitHookContext): TraitCombatStartEffect[];
   statModifiers?(mechanics: TraitMechanics, tier: number, ctx: TraitHookContext): TraitStatModifierGrant[];
   precision?(unit: UnitRuntime, mechanics: TraitMechanics, tier: number, ctx: TraitHookContext): boolean;
+  onTeamUpdate?(mechanics: TraitMechanics, tier: number, ctx: TraitHookContext): void;
 }
 
 const TRAIT_HOOKS: Record<string, TraitHook> = {
@@ -60,6 +62,7 @@ const TRAIT_HOOKS: Record<string, TraitHook> = {
   choreographer: choreographerHook,
   kda: kdaHook,
   emo: emoHook,
+  bodyguard: bodyguardHook,
   country: countryHook,
   renegade: renegadeHook,
   gufeng: guFengHook,
@@ -187,6 +190,15 @@ export function updateTraitMechanics(
       const tier = activeTraitTier(dataset, units, unit.team, traitId);
       if (tier < 0) continue;
       entry.hook.onUpdate(unit, entry.mechanics, tier, contextFor(dataset, units, unit.team, tier, time, state));
+    }
+  }
+  for (const team of [0, 1] as const) {
+    for (const traitId of teamTraitIds(units, team)) {
+      const entry = mechanicsFor(dataset, traitId);
+      if (!entry?.hook.onTeamUpdate) continue;
+      const tier = activeTraitTier(dataset, units, team, traitId);
+      if (tier < 0) continue;
+      entry.hook.onTeamUpdate(entry.mechanics, tier, contextFor(dataset, units, team, tier, time, state));
     }
   }
 }

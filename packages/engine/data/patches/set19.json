@@ -366,6 +366,12 @@
           }
         }
       }
+    },
+    "Bodyguard": {
+      "status": "implemented",
+      "mechanics": {
+        "kind": "bodyguard"
+      }
     }
   },
   "items": {

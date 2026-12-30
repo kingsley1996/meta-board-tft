@@ -15587,7 +15587,10 @@
       },
       "unique": false,
       "countMode": "units",
-      "status": "partial"
+      "mechanics": {
+        "kind": "bodyguard"
+      },
+      "status": "implemented"
     },
     "Choreographer": {
       "id": "Choreographer",

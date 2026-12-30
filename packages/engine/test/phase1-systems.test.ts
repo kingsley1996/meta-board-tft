@@ -568,3 +568,51 @@ test("Hitmaker gives base Attack Damage to members and extra to item-heavy Big S
   assert.equal(record.frames[0]!.u["1"]![10], 112);
   assert.equal(record.frames[0]!.u["2"]![10], 119);
 });
+
+test("Bodyguard bonuses are removed when all Bodyguards die and restored when one returns", async () => {
+  const { updateTraitMechanics } = await import("../src/traits/registry.ts");
+  const data = structuredClone(fixtureDataset);
+  data.traits.Bodyguard = {
+    id: "Bodyguard",
+    name: "Bodyguard",
+    description: "",
+    breakpoints: [2],
+    levels: {
+      2: {
+        modifiers: { armor: 15, magicResist: 15 },
+        memberModifiers: { armor: 37, magicResist: 37 },
+      },
+    },
+    status: "implemented",
+    mechanics: { kind: "bodyguard" },
+  };
+  const makeUnit = (id: string, traits: string[], armor: number, magicResist: number) => ({
+    id,
+    team: 0 as const,
+    traits,
+    position: { col: 0, row: 0 },
+    deadAt: null as number | null,
+    hp: 100,
+    stats: { armor, magicResist },
+  });
+  const guardA = makeUnit("a", ["Bodyguard"], 87, 87);
+  const guardB = makeUnit("b", ["Bodyguard"], 87, 87);
+  const ally = makeUnit("c", [], 65, 65);
+  const units = [guardA, guardB, ally];
+  const state = new Map<string, number>();
+  updateTraitMechanics(data, units as never, 0, state);
+  assert.deepEqual(units.map((unit) => unit.stats.armor), [87, 87, 65]);
+  guardA.deadAt = 1;
+  guardA.hp = 0;
+  updateTraitMechanics(data, units as never, 0.1, state);
+  assert.deepEqual(units.map((unit) => unit.stats.armor), [87, 87, 65]);
+  guardB.deadAt = 1.2;
+  guardB.hp = 0;
+  updateTraitMechanics(data, units as never, 0.2, state);
+  assert.deepEqual(units.map((unit) => unit.stats.armor), [50, 50, 50]);
+  assert.deepEqual(units.map((unit) => unit.stats.magicResist), [50, 50, 50]);
+  guardB.deadAt = null;
+  guardB.hp = 100;
+  updateTraitMechanics(data, units as never, 0.3, state);
+  assert.deepEqual(units.map((unit) => unit.stats.armor), [87, 87, 65]);
+});
