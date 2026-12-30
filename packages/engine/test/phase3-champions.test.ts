@@ -4,6 +4,8 @@ import test from "node:test";
 import { ahriBehavior } from "../src/champions/ahri.ts";
 import { akaliKdaBehavior } from "../src/champions/akali-kda.ts";
 import { akaliTrueDamageBehavior } from "../src/champions/akali-true-damage.ts";
+import { aluneBehavior } from "../src/champions/alune.ts";
+import { nidaleeBehavior } from "../src/champions/nidalee.ts";
 import { alistarBehavior } from "../src/champions/alistar.ts";
 import { briarBehavior } from "../src/champions/briar.ts";
 import { camilleBehavior } from "../src/champions/camille.ts";
@@ -475,4 +477,22 @@ test("Samira Captivates enemies on critical strikes and Akali True Damage amps T
   const shroud = castStart.find((effect) => effect.statusName === "Shroud");
   assert.deepEqual(shroud?.statusModifiers, { damageReduction: 0.3 });
   assert.ok(castStart.some((effect) => effect.kind === "untargetable" && effect.duration === 1));
+});
+
+
+test("Nidalee pounces escalate and Alune splits kill overkill between two targets", () => {
+  const nidalee = championUnit("DA_Nidalee19", 2);
+  const pounce = nidaleeBehavior.abilityEffectsForCast!(nidalee)[0];
+  assert.equal(pounce?.repeat, 4);
+  assert.ok(Math.abs((pounce?.repeatDamageMultiplier ?? 0) - 1.4) < 1e-9);
+  const nidalee3 = championUnit("DA_Nidalee19", 3);
+  assert.equal(nidaleeBehavior.abilityEffectsForCast!(nidalee3)[0]?.repeat, 99);
+
+  const alune = championUnit("DA_Alune19", 2);
+  alune.championState.lastOverkill = 400;
+  const effects = aluneBehavior.onKill!(alune, alune) as Array<{ amount?: number; count?: number; effectTag?: string }>;
+  assert.equal(effects[0]?.amount, 200);
+  assert.equal(effects[0]?.count, 2);
+  assert.equal(effects[0]?.effectTag, "Alune excess");
+  assert.deepEqual(aluneBehavior.onKill!(alune, alune), []);
 });

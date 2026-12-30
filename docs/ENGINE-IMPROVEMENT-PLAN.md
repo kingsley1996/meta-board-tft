@@ -247,6 +247,12 @@ Với mỗi trait: lấy số từ catalog/lookup, đưa vào overlay nếu look
 - **Akali (True Damage)**: damageAmp +50% lên Tank (`TankDamageIncrease`), Shroud cast-start có 30% Durability (`ShroudDurability`) và untargetable trong `StrikeDuration` 1s.
 - Test engine **207 pass**.
 
+### Phase 3.12 — Nidalee, Alune behavior (commit tiếp theo)
+
+- **Nidalee** (`partial`): Pounce Party emit repeat `NumPounces` (4/4/99) với `repeatDamageMultiplier = 1 + ExtraDamagePercentPerPounce` (1.4/1.75) và interval 0.1s; thiếu nhánh Dance of Life/Mariachi.
+- **Alune**: `onKill` chia `lastOverkill` cho 2 kẻ địch gần nhất (`OverkillNumTargets`).
+- Test engine **208 pass**.
+
 ### Phase 3 — Champion abilities (94/94)
 
 Quy trình từng tướng:

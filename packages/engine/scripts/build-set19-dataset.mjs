@@ -1663,7 +1663,8 @@ const observedAbilityOverrides = {
       ],
     };
   },
-  DA_Nidalee19(unit) {
+  DA_Nidalee19() {
+    // Escalating pounces are emitted by the Nidalee hook.
     return {
       status: "partial",
       movementPhases: [{
@@ -1676,12 +1677,7 @@ const observedAbilityOverrides = {
         speed: 18,
         oncePerBattle: true,
       }],
-      effects: [
-        abilityDamage(unit, "MagicDamageCalc2", "magic", "nearestEnemies", {
-          repeat: curveValue(unit, "NumPounces") ?? 4,
-          effectTag: "pounce",
-        }),
-      ],
+      effects: [],
     };
   },
   DA_Nunu19(unit) {

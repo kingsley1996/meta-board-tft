@@ -6,6 +6,7 @@ import { ahriBehavior } from "./ahri.ts";
 import { akaliTrueDamageBehavior } from "./akali-true-damage.ts";
 import { akaliKdaBehavior } from "./akali-kda.ts";
 import { alistarBehavior } from "./alistar.ts";
+import { aluneBehavior } from "./alune.ts";
 import { briarBehavior } from "./briar.ts";
 import { camilleBehavior } from "./camille.ts";
 import { karthusBehavior } from "./karthus.ts";
@@ -17,6 +18,7 @@ import { drMundoBehavior } from "./dr-mundo.ts";
 import { gragasBehavior } from "./gragas.ts";
 import { jannaBehavior } from "./janna.ts";
 import { jhinBehavior } from "./jhin.ts";
+import { nidaleeBehavior } from "./nidalee.ts";
 import { nunuBehavior } from "./nunu.ts";
 import { yasuoBehavior } from "./yasuo.ts";
 import { kennenBehavior } from "./kennen.ts";
@@ -58,6 +60,7 @@ const championBehaviors: Readonly<Record<string, ChampionBehavior>> = {
   DA_AkaliKDA19: akaliKdaBehavior,
   DA_Akali_TrueDamage19: akaliTrueDamageBehavior,
   DA_Alistar19: alistarBehavior,
+  DA_Alune19: aluneBehavior,
   DA_Briar19: briarBehavior,
   DA_Camille19: camilleBehavior,
   DA_DrMundo19: drMundoBehavior,
@@ -73,6 +76,7 @@ const championBehaviors: Readonly<Record<string, ChampionBehavior>> = {
   DA_Graves19: gravesBehavior,
   DA_Gwen19: gwenBehavior,
   DA_Janna19: jannaBehavior,
+  DA_Nidalee19: nidaleeBehavior,
   DA_Nunu19: nunuBehavior,
   DA_Yasuo19: yasuoBehavior,
   DA_Xayah19: xayahBehavior,

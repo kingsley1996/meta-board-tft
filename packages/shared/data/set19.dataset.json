@@ -12530,30 +12530,7 @@
             "oncePerBattle": true
           }
         ],
-        "effects": [
-          {
-            "kind": "damage",
-            "amount": [
-              150,
-              225,
-              4000
-            ],
-            "damageType": "magic",
-            "targets": "nearestEnemies",
-            "repeat": 4,
-            "effectTag": "pounce",
-            "visuals": [
-              {
-                "kind": "slash",
-                "color": "physical",
-                "anchor": "target",
-                "duration": 0.25,
-                "size": 0.6,
-                "_perHit": true
-              }
-            ]
-          }
-        ],
+        "effects": [],
         "castStartEffects": [
           {
             "kind": "visual",
@@ -12577,6 +12554,13 @@
                 "anchor": "target",
                 "duration": 0.3,
                 "width": 0.12
+              },
+              {
+                "kind": "slash",
+                "color": "physical",
+                "anchor": "target",
+                "duration": 0.25,
+                "size": 0.6
               }
             ]
           }
