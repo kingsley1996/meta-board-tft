@@ -133,7 +133,7 @@ function buildFloor() {
   g.fillStyle = '#04070c'; g.beginPath(); g.roundRect(bx0, by0 + 0.19 * sx, bx1 - bx0, by1 - by0, 54); g.fill(); g.restore();
   // slab top surface
   const slab = g.createLinearGradient(0, by0, 0, by1);
-  slab.addColorStop(0, '#202b3c'); slab.addColorStop(0.45, '#131c29'); slab.addColorStop(1, '#0b111a');
+  slab.addColorStop(0, '#2c3e56'); slab.addColorStop(0.45, '#1a283b'); slab.addColorStop(1, '#101a29');
   g.fillStyle = slab; g.beginPath(); g.roundRect(bx0, by0, bx1 - bx0, by1 - by0, 54); g.fill();
   g.strokeStyle = 'rgba(214,176,96,.74)'; g.lineWidth = 6; g.stroke();
   g.strokeStyle = 'rgba(255,231,170,.20)'; g.lineWidth = 2; g.beginPath(); g.roundRect(bx0 + 12, by0 + 12, bx1 - bx0 - 24, by1 - by0 - 24, 44); g.stroke();
@@ -142,24 +142,37 @@ function buildFloor() {
     const tint = own ? [255, 107, 107] : [77, 156, 255];
     // hex side/extrusion
     g.save(); g.translate(0, 0.07 * sx); hexPath(cx, cy, R); g.fillStyle = '#04070b'; g.fill(); g.restore();
-    // gold rim
+    // metallic gold rim
     hexPath(cx, cy, R);
     const rim = g.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
-    rim.addColorStop(0, '#d1ad63'); rim.addColorStop(0.42, '#866534'); rim.addColorStop(1, '#2c2111');
+    rim.addColorStop(0, '#f8e1a5'); rim.addColorStop(0.2, '#d4ad64'); rim.addColorStop(0.48, '#8b6a35');
+    rim.addColorStop(0.72, '#c9a35b'); rim.addColorStop(0.88, '#5b4522'); rim.addColorStop(1, '#2c2111');
     g.fillStyle = rim; g.fill();
     g.strokeStyle = 'rgba(3,6,10,.8)'; g.lineWidth = 2; g.stroke();
-    // dark inset tile
+    // lighter metallic inset tile
     const Ri = R - 7;
     hexPath(cx, cy, Ri);
     const hg = g.createLinearGradient(cx - Ri, cy - Ri, cx + Ri, cy + Ri);
-    hg.addColorStop(0, `rgba(${tint[0]},${tint[1]},${tint[2]},.14)`);
-    hg.addColorStop(0.45, own ? '#19151c' : '#121b29');
-    hg.addColorStop(1, own ? '#0d0b10' : '#080d16');
+    hg.addColorStop(0, own ? '#5f3844' : '#3d577e');
+    hg.addColorStop(0.42, own ? '#3c2632' : '#263b5b');
+    hg.addColorStop(1, own ? '#211722' : '#15243b');
     g.fillStyle = hg; g.fill();
-    g.strokeStyle = 'rgba(0,0,0,.65)'; g.lineWidth = 2; g.stroke();
-    hexPath(cx, cy, Ri - 5); g.strokeStyle = `rgba(${tint[0]},${tint[1]},${tint[2]},.13)`; g.lineWidth = 2; g.stroke();
+    g.strokeStyle = 'rgba(0,0,0,.6)'; g.lineWidth = 2; g.stroke();
+    // metallic specular sheen clipped to the tile face
+    g.save(); hexPath(cx, cy, Ri - 1); g.clip();
+    const spec = g.createLinearGradient(cx - Ri, cy - Ri, cx + Ri, cy + Ri);
+    spec.addColorStop(0, 'rgba(255,255,255,.22)'); spec.addColorStop(0.22, 'rgba(255,255,255,.07)');
+    spec.addColorStop(0.42, 'rgba(255,255,255,0)'); spec.addColorStop(0.62, 'rgba(255,255,255,.02)');
+    spec.addColorStop(0.8, `rgba(${tint[0]},${tint[1]},${tint[2]},.12)`); spec.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = spec; g.fillRect(cx - Ri, cy - Ri, Ri * 2, Ri * 2);
+    const glow = g.createRadialGradient(cx, cy - Ri * 0.25, 2, cx, cy, Ri * 1.05);
+    glow.addColorStop(0, `rgba(${tint[0]},${tint[1]},${tint[2]},.22)`); glow.addColorStop(0.7, 'rgba(0,0,0,0)');
+    g.fillStyle = glow; g.fillRect(cx - Ri, cy - Ri, Ri * 2, Ri * 2);
+    g.restore();
+    hexPath(cx, cy, Ri - 4); g.strokeStyle = `rgba(255,255,255,.14)`; g.lineWidth = 2; g.stroke();
+    hexPath(cx, cy, Ri - 8); g.strokeStyle = `rgba(${tint[0]},${tint[1]},${tint[2]},.20)`; g.lineWidth = 2; g.stroke();
     if (L.tiles) {
-      g.fillStyle = 'rgba(214,200,170,.44)'; g.font = `700 ${Math.round(0.15 * sx)}px Segoe UI, system-ui, sans-serif`; g.textAlign = 'center';
+      g.fillStyle = 'rgba(238,226,198,.60)'; g.font = `700 ${Math.round(0.15 * sx)}px Segoe UI, system-ui, sans-serif`; g.textAlign = 'center';
       g.fillText((own ? 'Đ' : 'X') + tileNumber(col, r), cx, cy + R * 0.70);
     }
   }
