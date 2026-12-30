@@ -188,6 +188,13 @@ Mục tiêu: mọi trait/item/status/champion dùng các primitive chung, không
 - **Illbeats**: bổ sung levels 3/4 (ước lượng theo curve Remix/StatMult), vẫn partial vì chưa có mixer lựa chọn.
 - Coverage trait: **27 implemented / 13 partial / 10 unsupported**. Test engine **245 pass**.
 
+### Phase 2.14 — K/DA 15-star Firestarter DOT (commit tiếp theo)
+
+- Thêm `damage` callback vào `updateTraitMechanics`.
+- **K/DA**: tier 15★ (`tier >= 5`) gây 10% max Health magic damage lên toàn địch trong 8s (1% mỗi giây, tick 1s), không double-fire.
+- Vẫn giữ K/DA `partial` vì mốc 21★ (4-star) chưa mô phỏng.
+- Test engine **246 pass**.
+
 ### Phase 2 — Trait coverage (ưu tiên theo ảnh hưởng combat)
 
 Thứ tự triển khai:

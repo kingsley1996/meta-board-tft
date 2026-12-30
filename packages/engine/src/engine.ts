@@ -670,6 +670,8 @@ export class CombatEngine {
       addMana: (unit, amount) => addMana(unit, amount, this.rules.mana, this.dataset),
       heal: (source, target, amount, tag) => this.heal(source, target, amount, tag),
       shield: (source, target, amount, duration) => this.shield(source, target, amount, duration),
+      damage: (source, target, amount, damageType, tag) =>
+        this.damage(source, target, amount, damageType, false, "passive", 0, new Set(), tag),
     });
   }
 

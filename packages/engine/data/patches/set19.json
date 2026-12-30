@@ -199,7 +199,9 @@
         "asBonus": 0.45,
         "asDuration": 8,
         "boost": 0.25,
-        "stunDuration": 0.8
+        "stunDuration": 0.8,
+        "firestarterPercent": 0.1,
+        "firestarterSeconds": 8
       },
       "levels": {
         "3": {

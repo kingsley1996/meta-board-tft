@@ -950,3 +950,25 @@ test("Ionic Spark gifts heal and grant Attack Speed every 4s and boost personali
   ionicSparkHook.onUpdate!(attackMember as never, mechanics as never, 1, ctx as never);
   assert.equal(attackMember.stats.damage, 122, "personalized gift only once");
 });
+
+
+test("K/DA Firestarter damages all enemies for 10% max Health over 8 seconds at 15 stars", async () => {
+  const { kdaHook } = await import("../src/traits/kda.ts");
+  const kdaUnit = { id: "k", team: 0, traits: ["K/DA"] };
+  const enemy = { id: "e", team: 1, traits: [], deadAt: null, hp: 1000, stats: { hp: 1000 } };
+  const state = new Map<string, number>();
+  const ticks: number[] = [];
+  const ctx = {
+    team: 0,
+    time: 1,
+    units: [kdaUnit, enemy],
+    state,
+    damage: (_s: unknown, _t: unknown, amount: number) => ticks.push(amount),
+  };
+  const mechanics = { kind: "kda", firestarterPercent: 0.1, firestarterSeconds: 8 };
+  kdaHook.onTeamUpdate!(mechanics as never, 5, ctx as never);
+  assert.equal(ticks.length, 2);
+  assert.ok(Math.abs(ticks[0]! - 12.5) < 1e-9);
+  kdaHook.onTeamUpdate!(mechanics as never, 5, ctx as never);
+  assert.equal(ticks.length, 2, "same tick should not double-fire");
+});

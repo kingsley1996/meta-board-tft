@@ -252,7 +252,7 @@ export function updateTraitMechanics(
       if (!entry?.hook.onTeamUpdate) continue;
       const tier = activeTraitTier(dataset, units, team, traitId);
       if (tier < 0) continue;
-      entry.hook.onTeamUpdate(entry.mechanics, tier, contextFor(dataset, units, team, tier, time, state, 1, undefined, callbacks.damage, callbacks.addMana, callbacks.heal, callbacks.shield));
+      entry.hook.onTeamUpdate(entry.mechanics, tier, contextFor(dataset, units, team, tier, time, state, 1, entry.mechanics, callbacks.damage, callbacks.addMana, callbacks.heal, callbacks.shield));
     }
   }
 }

@@ -28,6 +28,31 @@ export const kdaHook: TraitHook = {
     return effects;
   },
 
+  onTeamUpdate(mechanics, tier, ctx) {
+    if (tier < 5) return;
+    const tickRate = 1;
+    const duration = Math.max(1e-9, Number(mechanics.firestarterSeconds ?? 8));
+    const percent = Number(mechanics.firestarterPercent ?? 0.1);
+    const key = `trait:kda:${ctx.team}:dotNext`;
+    const endKey = `trait:kda:${ctx.team}:dotEnd`;
+    let end = ctx.state.get(endKey);
+    if (end === undefined) {
+      end = duration;
+      ctx.state.set(endKey, end);
+    }
+    let next = ctx.state.get(key) ?? 0;
+    const source = ctx.units.find((unit) => unit.team === ctx.team && unit.traits.includes("K/DA"));
+    if (!source) return;
+    while (next <= ctx.time + 1e-9 && next < end - 1e-9) {
+      for (const enemy of ctx.units) {
+        if (enemy.team === ctx.team || !isAlive(enemy)) continue;
+        ctx.damage?.(source, enemy, enemy.stats.hp * percent / (duration / tickRate), "magic", "K/DA");
+      }
+      next += tickRate;
+    }
+    ctx.state.set(key, next);
+  },
+
   onUpdate(unit, mechanics, tier, ctx) {
     if (!unit.traits.includes("K/DA") || tier < 2) return;
     const baseBonus = Number(mechanics.asBonus ?? 0.45) * boostMultiplier(mechanics, tier);
