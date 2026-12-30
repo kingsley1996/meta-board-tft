@@ -501,6 +501,81 @@ const AUGMENT_HOOKS: Record<string, AugmentHook> = {
       return unit.team === ctx.team && unit.items.some((itemId) => /HandOfJustice/i.test(itemId));
     },
   },
+  holdTheLine: {
+    statModifiers(_augment, mechanics, ctx) {
+      const roster = ctx.units.filter((unit) => unit.team === ctx.team && isAlive(unit));
+      const frontRow = (unit: UnitRuntime) => (ctx.team === 0 ? unit.position.row === 4 : unit.position.row === 3);
+      const backTwoRows = (unit: UnitRuntime) => (ctx.team === 0 ? unit.position.row >= 6 : unit.position.row <= 1);
+      const frontCount = roster.filter(frontRow).length;
+      if (frontCount === 0) return [];
+      const amount = Number(mechanics.perFront ?? 0.11) * frontCount;
+      return roster.filter(backTwoRows).map((unit) => ({
+        unit,
+        modifier: { percent: { damage: amount, abilityPower: amount } },
+      }));
+    },
+  },
+  soulAwakening: {
+    onUpdate(augment, mechanics, ctx) {
+      const stacks = Math.min(10, Math.floor(ctx.time + 1e-9));
+      const key = `aug:${augment.id}:stacks:${ctx.team}`;
+      const applied = ctx.state.get(key) ?? 0;
+      if (stacks <= applied) return;
+      const perStack = Number(mechanics.perStack ?? 0.015);
+      for (const unit of teamUnits(ctx)) {
+        const baseKey = `aug:${augment.id}:base:${unit.id}`;
+        const baseDamage = unit.championState[baseKey] ?? unit.stats.damage;
+        const baseApKey = `${baseKey}:ap`;
+        const baseAp = unit.championState[baseApKey] ?? unit.stats.abilityPower;
+        unit.championState[baseKey] = baseDamage;
+        unit.championState[baseApKey] = baseAp;
+        // store applied ratio separately per unit to preserve other buffs
+        const unitKey = `aug:${augment.id}:applied:${unit.id}`;
+        const prev = unit.championState[unitKey] ?? 0;
+        const next = stacks * perStack;
+        unit.stats.damage += baseDamage * (next - prev);
+        unit.stats.abilityPower += baseAp * (next - prev);
+        unit.championState[unitKey] = next;
+        if (stacks >= 10 && !unit.championState[`aug:${augment.id}:max`]) {
+          unit.championState[`aug:${augment.id}:max`] = 1;
+          unit.stats.damageAmp = (unit.stats.damageAmp ?? 0) + Number(mechanics.maxBonus ?? 0.1);
+        }
+      }
+      ctx.state.set(key, stacks);
+    },
+  },
+  strangeDuet: {
+    statModifiers(_augment, mechanics, ctx) {
+      const roster = ctx.units.filter((unit) => unit.team === ctx.team && isAlive(unit));
+      const adjacency = new Map<string, string[]>();
+      for (const unit of roster) {
+        adjacency.set(unit.id, roster.filter((other) => other.id !== unit.id && distance(unit.position, other.position) <= 1).map((other) => other.id));
+      }
+      const pairIds = new Set<string>();
+      const visited = new Set<string>();
+      for (const unit of roster) {
+        if (visited.has(unit.id)) continue;
+        const component: string[] = [];
+        const queue = [unit.id];
+        visited.add(unit.id);
+        while (queue.length) {
+          const current = queue.shift()!;
+          component.push(current);
+          for (const neighbor of adjacency.get(current) ?? []) {
+            if (visited.has(neighbor)) continue;
+            visited.add(neighbor);
+            queue.push(neighbor);
+          }
+        }
+        if (component.length === 2) for (const id of component) pairIds.add(id);
+      }
+      const modifier = {
+        damageReduction: Number(mechanics.durability ?? 0.03),
+        damageAmp: Number(mechanics.damageAmp ?? 0.05),
+      };
+      return roster.filter((unit) => pairIds.has(unit.id)).map((unit) => ({ unit, modifier }));
+    },
+  },
   lightUpTheSky: {
     onUpdate(augment, mechanics, ctx) {
       const interval = Number(mechanics.interval ?? 3);

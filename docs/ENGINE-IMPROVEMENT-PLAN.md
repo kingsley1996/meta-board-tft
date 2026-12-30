@@ -479,6 +479,14 @@ Nhóm ưu tiên sửa nặng trước:
 - **Tons of Stats! I/II** (`implemented`): bổ sung đủ HP/AD/AP/Armor/MR/AS/starting Mana.
 - Augment coverage: **33 implemented / 35 partial / 304 empty**. Test engine **244 pass**.
 
+### Phase 4.9 — Hold the Line, Soul Awakening, Strange Duet, Giant and Mighty (commit tiếp theo)
+
+- **Giant and Mighty** (`implemented`): team +225 HP +10% max Health.
+- **Hold the Line** (`implemented`): ally ở 2 hàng sau +11% AD/AP cho mỗi ally ở hàng trước.
+- **Soul Awakening** (`implemented`): team +1.5% AD/AP mỗi giây (tối đa 10 stack = +15%), đủ stack +10% damageAmp.
+- **Strange Duet I/II/III** (`implemented`): ally tạo thành cặp tách biệt (component kề size 2) nhận 3/5/8% Durability và 5/8/14% Damage Amp.
+- Augment coverage: **39 implemented / 35 partial / 298 empty**. Test engine **248 pass**.
+
 ### Phase 4 — Item & Augment
 
 - Items: stats tự động từ lookup; passive theo trigger framework; ưu tiên core item (Bloodthirster, Blue Buff, Crownguard, Deathblade, Ionic Spark, Rabadon, Shojin, Last Whisper, Void Staff, Morello, Red Buff, Sunfire, Bramble, Dragon's Claw, Warmog, Protector, Sterak, Edge of Night, Giant Slayer, JG/IE, Striker's Flail, Adaptive Helm, Gargoyle, Guinsoo, Nashor, etc.) rồi artifact/radiant/emblem.

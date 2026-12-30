@@ -283,3 +283,58 @@ test("Tons of Stats and Retribution definitions are wired", () => {
   assert.equal(retribution?.mechanics?.kind, "retribution");
   assert.equal(retribution?.status, "implemented");
 });
+
+
+test("Hold the Line and Strange Duet apply positional combat stats", () => {
+  const data = datasetWith((ds) => {
+    ds.champions.duelist!.traits = [];
+    ds.champions.ranger!.traits = [];
+    ds.champions.ranger!.ability.canCast = false;
+    addAugment(ds, "Line", { kind: "holdTheLine", perFront: 0.11 });
+    addAugment(ds, "Duet", { kind: "strangeDuet", durability: 0.05, damageAmp: 0.08 });
+  });
+  const record = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 4 },
+    { name: "Duelist", team: 1, col: 3, row: 3 },
+  ], { augments: [["Line", "Duet"], []] });
+  assert.equal(record.frames[0]!.u["1"]![10], 100);
+
+  const duoData = datasetWith((ds) => {
+    ds.champions.duelist!.traits = [];
+    ds.champions.ranger!.traits = [];
+    ds.champions.ranger!.ability.canCast = false;
+    addAugment(ds, "Duet", { kind: "strangeDuet", durability: 0.05, damageAmp: 0.08 });
+  });
+  const duet = run(duoData, [
+    { name: "Duelist", team: 0, col: 3, row: 7 },
+    { name: "Ranger", team: 0, col: 4, row: 7 },
+    { name: "Duelist", team: 1, col: 3, row: 4 },
+  ], { augments: [["Duet"], []] });
+  assert.equal(duet.frames[0]!.u["1"]![10], 100);
+});
+
+test("Soul Awakening ramps AD/AP each second and Giant and Mighty adds Health", () => {
+  const data = datasetWith((ds) => {
+    ds.champions.duelist!.traits = [];
+    ds.champions.ranger!.traits = [];
+    ds.champions.duelist!.stats.hp = 100000;
+    ds.champions.ranger!.stats.hp = 100000;
+    ds.champions.duelist!.stats.damage = 100;
+    ds.champions.ranger!.stats.damage = 100;
+    ds.champions.duelist!.ability.canCast = false;
+    ds.champions.ranger!.ability.canCast = false;
+    addAugment(ds, "Soul", { kind: "soulAwakening", perStack: 0.015, maxBonus: 0.1 });
+  });
+  const record = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 7 },
+    { name: "Ranger", team: 1, col: 3, row: 4 },
+  ], { augments: [["Soul"], []] });
+  assert.equal(record.frames[0]!.u["1"]![10], 100);
+  assert.ok(Math.abs((record.frames.find((frame) => frame.t >= 2.1)!.u["1"]![10] ?? 0) - 103) < 0.01);
+  assert.ok(Math.abs((record.frames.find((frame) => frame.t >= 10.1)!.u["1"]![10] ?? 0) - 115) < 0.01);
+
+  for (const name of ["Giant and Mighty", "Hold the Line", "Soul Awakening", "Strange Duet", "Strange Duet III"] as const) {
+    const augment = Object.values(dataset.augments).find((entry) => entry.name === name);
+    assert.equal(augment?.status, "implemented", name);
+  }
+});

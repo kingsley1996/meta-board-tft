@@ -20262,7 +20262,12 @@
       "tier": "Silver",
       "description": "Allies that start combat isolated in pairs gain 3% Durability and 5% Damage Amp.",
       "modifiers": {},
-      "status": "empty"
+      "status": "implemented",
+      "mechanics": {
+        "kind": "strangeDuet",
+        "durability": 0.03,
+        "damageAmp": 0.05
+      }
     },
     "DA_SwordSmith1::Swordsmith::1": {
       "id": "DA_SwordSmith1::Swordsmith::1",
@@ -21625,7 +21630,12 @@
       "tier": "Gold",
       "description": "Allies that start combat isolated in pairs gain 5% Durability and 8% Damage Amp.",
       "modifiers": {},
-      "status": "empty"
+      "status": "implemented",
+      "mechanics": {
+        "kind": "strangeDuet",
+        "durability": 0.05,
+        "damageAmp": 0.08
+      }
     },
     "DA_SubmitToThePit::Submit to the Pit::1": {
       "id": "DA_SubmitToThePit::Submit to the Pit::1",
@@ -22114,8 +22124,13 @@
       "name": "Giant and Mighty",
       "tier": "Prismatic",
       "description": "Your team becomes large, gaining 225 Health and 10% max Health.",
-      "modifiers": {},
-      "status": "empty"
+      "modifiers": {
+        "hp": 225,
+        "percent": {
+          "hp": 0.1
+        }
+      },
+      "status": "implemented"
     },
     "DA_GoldenGamble::Golden Gamble::1": {
       "id": "DA_GoldenGamble::Golden Gamble::1",
@@ -22214,7 +22229,11 @@
       "tier": "Prismatic",
       "description": "Allies in your back 2 rows gain 11% Ability Power and 11% Attack Damage for each ally that starts combat in your front row.",
       "modifiers": {},
-      "status": "empty"
+      "status": "implemented",
+      "mechanics": {
+        "kind": "holdTheLine",
+        "perFront": 0.11
+      }
     },
     "DA_19_IllBeatsCirclet::Illbeats Circlet::1": {
       "id": "DA_19_IllBeatsCirclet::Illbeats Circlet::1",
@@ -22682,7 +22701,12 @@
       "tier": "Prismatic",
       "description": "Combat start: Your team gains 1.5% Attack Damage and Ability Power per second for 10 seconds. At max stacks, deal 10% bonus true damage.",
       "modifiers": {},
-      "status": "empty"
+      "status": "implemented",
+      "mechanics": {
+        "kind": "soulAwakening",
+        "perStack": 0.015,
+        "maxBonus": 0.1
+      }
     },
     "DA_StarOfTheShow::Star of the Show::1": {
       "id": "DA_StarOfTheShow::Star of the Show::1",
@@ -22700,7 +22724,12 @@
       "tier": "Prismatic",
       "description": "Allies that start combat isolated in pairs gain 8% Durability and 14% Damage Amp.",
       "modifiers": {},
-      "status": "empty"
+      "status": "implemented",
+      "mechanics": {
+        "kind": "strangeDuet",
+        "durability": 0.08,
+        "damageAmp": 0.14
+      }
     },
     "DA_SweetTreats::Sweet Treats::1": {
       "id": "DA_SweetTreats::Sweet Treats::1",
