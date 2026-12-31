@@ -48,8 +48,8 @@ test("dataset merges lookup curve rows with ability attributes for hooks and pat
   assert.deepEqual(olaf.ability.attributes?.HealPerAutoAP, [12, 16, 25, 34]);
   assert.deepEqual(olaf.ability.attributes?.HealPerAutoHP, [0.01, 0.01, 0.01, 0.01]);
   assert.deepEqual(dataset.champions.DA_Yuumi19!.ability.attributes?.["TFTCalculationAttributes.YuumiPopDamage"], [60, 100, 500]);
-  const nunu = dataset.champions.DA_Nunu19!.ability.effects.find((effect) => effect.kind === "damageOverTime");
-  assert.equal(nunu?.amountMode, "total");
+  assert.deepEqual(dataset.champions.DA_Nunu19!.ability.effects, []);
+  assert.deepEqual(dataset.champions.DA_Nunu19!.ability.attributes?.SizeDamageIncrease, [0.3, 0.3, 2, 2]);
 });
 
 test("dataset status effects carry patch-sensitive stat modifiers", () => {

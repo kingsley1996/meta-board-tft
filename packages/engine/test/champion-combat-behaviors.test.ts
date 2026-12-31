@@ -15,6 +15,7 @@ import { lilliaBehavior } from "../src/champions/lillia.ts";
 import { lucianBehavior } from "../src/champions/lucian.ts";
 import { malzaharBehavior } from "../src/champions/malzahar.ts";
 import { melBehavior } from "../src/champions/mel.ts";
+import { nunuBehavior } from "../src/champions/nunu.ts";
 import { rakanBehavior } from "../src/champions/rakan.ts";
 import { renektonBehavior } from "../src/champions/renekton.ts";
 import { taricBehavior } from "../src/champions/taric.ts";
@@ -376,4 +377,74 @@ test("engine lowestHpDamagedAlly shields only a damaged ally", () => {
   assert.ok(damage && shield);
   assert.equal(shield.tgt, "ally");
   assert.ok(shield.t > damage.t);
+});
+
+
+test("Nunu rolls his disco ball around the board, damaging enemies on a 1s per-target cooldown", () => {
+  const nunu = championUnit("DA_Nunu19", 2);
+  const enemy = {
+    id: "e1", team: 1, position: { col: 4, row: 4 }, deadAt: null, hp: 1000,
+    stats: { hp: 1000, magicResist: 0 }, cc: { untargetable: 0, stealth: 0 },
+  } as unknown as UnitRuntime;
+  const hits: Array<{ amount: number; effectTag: string | undefined; target: string }> = [];
+  (nunu as unknown as { engineRef: { units: UnitRuntime[]; damage: Function } }).engineRef = {
+    units: [nunu, enemy],
+    damage: (_source: UnitRuntime, target: UnitRuntime, amount: number, _type: string, _crit: boolean, _tag: string, _bounce: number, _hit: Set<string>, effectTag?: string) => {
+      hits.push({ amount, effectTag, target: target.id });
+    },
+  };
+  nunuBehavior.onCombatStart!(nunu);
+  assert.equal(nunu.stats.manaRegen, 10);
+  nunuBehavior.onUpdate!(nunu, 0);
+  assert.equal(nunu.gotoPosition?.col, 6);
+  assert.equal(nunu.gotoPosition?.row, 0);
+  assert.deepEqual(hits.map((hit) => hit.amount), [180]);
+  assert.equal(hits[0]?.effectTag, "disco ball");
+
+  nunuBehavior.onUpdate!(nunu, 0.5);
+  assert.equal(hits.length, 1, "same target waits for DamageCooldown");
+  nunuBehavior.onUpdate!(nunu, 1);
+  assert.equal(hits.length, 2);
+
+  nunuBehavior.onCastStart!(nunu, undefined, () => {});
+  assert.equal(nunuBehavior.movementSpeedMultiplier!(nunu), 0.21 * 1.75);
+  nunuBehavior.onUpdate!(nunu, 2);
+  assert.equal(hits.at(-1)?.amount, 180 * 1.3);
+  nunuBehavior.onCastStart!(nunu, undefined, () => {});
+  nunuBehavior.onUpdate!(nunu, 3);
+  assert.equal(hits.at(-1)?.amount, 180 * 1.6);
+
+  nunu.position = { col: 6, row: 0 };
+  nunuBehavior.onUpdate!(nunu, 3.5);
+  assert.deepEqual(nunu.gotoPosition, { col: 5, row: 0 });
+});
+
+test("Nunu's disco ball travels across the board and speeds up after active casts", () => {
+  const data = structuredClone(dataset);
+  const nunu = data.champions.DA_Nunu19!;
+  nunu.stats.initialMana = 100;
+  nunu.stats.mana = 100;
+  const dummy = data.champions.DA_Braum19!;
+  dummy.stats.hp = 100000;
+  dummy.stats.damage = 0;
+  dummy.stats.attackSpeed = 0.1;
+  dummy.ability.canCast = false;
+  const rec = simulateRequest(data, {
+    setup: [
+      { name: "Nunu & Willump", team: 0, col: 1, row: 4, star: 2, items: [] },
+      { name: "Braum", team: 1, col: 6, row: 0, star: 2, items: [] },
+    ],
+    opts: { seed: 1, traits: false },
+  }).rec;
+  const nunuId = Number(Object.entries(rec.units).find(([, unit]) => unit.name === "Nunu & Willump")![0]);
+  const positions = rec.frames
+    .filter((frame) => frame.t <= 16 && frame.u[nunuId])
+    .map((frame) => frame.u[nunuId]!);
+  const start = positions[0]!;
+  const maxDistance = Math.max(...positions.map((frame) => Math.hypot(frame[0] - start[0], frame[1] - start[1])));
+  assert.ok(maxDistance > 3, "Nunu should roll well beyond his starting tile");
+  const hits = rec.ev.filter((event) => event.k === "dmg" && event.src === nunuId && event.tag === "disco ball");
+  assert.ok(hits.length > 0);
+  assert.ok(rec.ev.some((event) => event.k === "cast" && event.u === nunuId));
+  assert.ok(hits.some((event) => (event.rawDamage ?? 0) > 180), "active cast boosts disco ball damage");
 });

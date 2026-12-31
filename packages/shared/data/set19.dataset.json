@@ -11926,13 +11926,8 @@
         "castTime": 0,
         "sampleCoverage": "first-cast-observed",
         "status": "partial",
+        "effects": [],
         "castStartEffects": [
-          {
-            "kind": "status",
-            "statusName": "Disco Ball",
-            "displayName": "Disco Ball",
-            "targets": "self"
-          },
           {
             "kind": "visual",
             "targets": "current",
@@ -11955,33 +11950,13 @@
                 "color": "magic",
                 "anchor": "source",
                 "duration": 0.6
-              }
-            ]
-          }
-        ],
-        "effects": [
-          {
-            "kind": "damageOverTime",
-            "amount": [
-              840,
-              1260,
-              10500
-            ],
-            "amountMode": "total",
-            "duration": 7,
-            "tickInterval": 0.5,
-            "damageType": "magic",
-            "targets": "allEnemies",
-            "effectTag": "disco ball",
-            "statusName": "Disco Ball",
-            "visuals": [
+              },
               {
                 "kind": "burst",
                 "color": "magic",
                 "anchor": "target",
                 "duration": 0.3,
-                "radius": 0.5,
-                "_perHit": true
+                "radius": 0.5
               }
             ]
           }

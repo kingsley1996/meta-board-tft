@@ -1149,7 +1149,8 @@ export class CombatEngine {
     const previousKey = key(unit.position);
     const previousPosition = { ...unit.position };
     unit.previousPosition = previousPosition;
-    const movementDuration = this.rules.movement.baseInterval / this.movementMultiplier();
+    const behaviorSpeed = championBehaviorFor(unit.championId)?.movementSpeedMultiplier?.(unit) ?? 1;
+    const movementDuration = this.rules.movement.baseInterval / this.movementMultiplier() / Math.max(0.05, behaviorSpeed);
     this.movementAnimations.set(unit.id, {
       from: previousPosition,
       to: { ...next },

@@ -180,7 +180,7 @@ Cột `Effect` là các effect data-driven hiện có trong dataset (không tín
 | **Miss Fortune** (`DA_MissFortune19`) | 5 | — | damage:pinball→current×12 | có | 12 pinball damage; thiếu bounce/execute; damage/AS chưa cập nhật 19.2. |
 | **Mordekaiser** (`DA_Mordekaiser19`) | 5 | mordekaiserBehavior | status:Hand of Doom→self; damage:claw→nearestEnemies×7 | có | Claw dataset + slam/omnivamp module; durability/pull/+range chưa có; module slam [300,480,3000] chưa cập nhật 19.2 (315/500). |
 | **Nidalee** (`DA_Nidalee19`) | 5 | — | damage:pounce→nearestEnemies×4 | có | Dash + pounce ×4; thiếu Mariachi biến hình và Dance of Life/Pounce Party; values 19.2 chưa cập nhật. |
-| **Nunu & Willump** (`DA_Nunu19`) | 5 | nunuBehavior | status:Disco Ball→self; damageOverTime:disco ball:Disco Ball→allEnemies | — | Phase 3.3: passive Mana Regen 10/10/40; DOT total; còn thiếu mô phỏng banh lăn/passive đầy đủ. |
+| **Nunu & Willump** (`DA_Nunu19`) | 5 | nunuBehavior | — (module tự sinh damage disco ball) | — | Phase 3.32: quả cầu lăn vòng quanh bàn, damage theo bán kính + cooldown 1s/target, active cộng dồn size/damage/move speed; không basic attack. |
 | **Pyke** (`DA_Pyke19`) | 5 | — | damage:X→current; damage:X→nearestEnemies×3 | có | 2 damage X; thiếu execute/reset/gold; damage chưa cập nhật 19.2. |
 | **Rell** (`DA_Rell19`) | 5 | rellBehavior | shield→self; status:Mounted→self | — | Shield + Mounted status; module mounted đòi status vô hạn nên 4s Mounted từ cast không kích hoạt; damage local =0 trong samples dù ref có; thiếu Beat Master đầy đủ. |
 | **Taliyah** (`DA_Taliyah19`) | 5 | taliyahBehavior | — | — | Đã sửa wave dùng stun thật; thiếu % max HP của wave; rocks/wave hard-code đúng lookup cũ. |

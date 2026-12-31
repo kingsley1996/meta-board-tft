@@ -547,6 +547,12 @@ Nhóm ưu tiên sửa nặng trước:
 - Bỏ qua phần quest kinh tế: Illaoi Fame/Platinum cần gold ngoài combat chưa có trong engine; ghi chú ngay trong module.
 - Thêm `champion-combat-behaviors.test.ts` (13 test) cover cả 20 tướng + integration Illaoi line, Rakan clone/item, selector mới; cập nhật test patch-data/phase3.
 
+### Phase 3.32 — Nunu & Willump disco ball lăn khắp bàn (commit tiếp theo)
+
+- Chuyển `DA_Nunu19` sang behavior module: bỏ DoT toàn bản đồ trong dataset, thay bằng passive quả cầu lăn theo vòng chu vi bàn (đổi hướng theo team), gây damage `Damage` cho enemy trong bán kính, cooldown 1s mỗi mục tiêu (`DamageCooldown`).
+- Mỗi lần cast active cộng dồn `SizeDamageIncrease` vào bán kính/damage và `MoveSpeed` vào tốc độ lăn cho hết combat; thêm hook `movementSpeedMultiplier` trong engine cho tốc độ di chuyển riêng của tướng, `canBasicAttack: false` để Nunu chỉ lăn/cast.
+- Thêm test unit + integration kiểm tra đường lăn, cooldown, stack active và speed; test engine **290 pass**.
+
 ### Phase 4 — Item & Augment
 
 - Items: stats tự động từ lookup; passive theo trigger framework; ưu tiên core item (Bloodthirster, Blue Buff, Crownguard, Deathblade, Ionic Spark, Rabadon, Shojin, Last Whisper, Void Staff, Morello, Red Buff, Sunfire, Bramble, Dragon's Claw, Warmog, Protector, Sterak, Edge of Night, Giant Slayer, JG/IE, Striker's Flail, Adaptive Helm, Gargoyle, Guinsoo, Nashor, etc.) rồi artifact/radiant/emblem.

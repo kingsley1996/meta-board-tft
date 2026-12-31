@@ -84,6 +84,8 @@ export interface ChampionUpdateApi {
 
 export interface ChampionBehavior {
   canBasicAttack?: boolean;
+  // Multiplier on normal movement speed while this champion uses gotoPosition patrols.
+  movementSpeedMultiplier?(unit: UnitRuntime): number;
   onCombatStart?(unit: UnitRuntime): void;
   ccImmune?: boolean;
   canCast?(unit: UnitRuntime): boolean;

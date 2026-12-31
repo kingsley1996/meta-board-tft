@@ -753,6 +753,7 @@ const championBehaviorDriven = new Set([
   "DA_Renekton19",
   "DA_Tristana19",
   "DA_Amumu19",
+  "DA_Nunu19",
   "DA_Draven19",
   "DA_Malzahar19",
   "DA_Garen19",
