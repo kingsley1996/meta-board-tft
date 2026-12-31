@@ -320,7 +320,7 @@ function renderBoard() {
   for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
     const left = (c + (r & 1 ? 0.5 : 0)) * W, top = (r * PITCH + (r >= HALF ? GAP : 0)) * W;
     const p = at(c, r);
-    html += `<div class="cell s${sideOf(r)}" data-c="${c}" data-r="${r}" style="left:${left}cqw;top:${top}cqw"><div class="bg"></div><div class="no">${tileNumber(c, r)}</div>`;
+    html += `<div class="cell s${sideOf(r)}" data-c="${c}" data-r="${r}" style="left:${left}cqw;top:${top}cqw"><div class="bg"></div>`;
     if (p) {
       const cost = p.plant ? 1 : CH[p.name].cost, okItems = p.plant ? [] : validateItems(p.name, p.items || []).ok;
       const items = p.items || [];
