@@ -4,7 +4,7 @@ import type { Lang } from '@/lib/i18n';
 import { simulateComps } from '@/lib/simulate-comps';
 
 export const metadata: Metadata = {
-  title: 'TFT Board Builder',
+  title: 'TFTIQ Combat',
 };
 
 export default async function Page({ params }: { params: Promise<{ lang: Lang }> }) {
