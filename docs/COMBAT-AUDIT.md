@@ -227,3 +227,67 @@ Cột `Effect` là các effect data-driven hiện có trong dataset (không tín
 
 
 - Champion direct tests: 94/94 (Phase 3.30 bổ sung 9 tướng còn thiếu; engine đã wire `onKill`).
+
+
+### 10.1 Tóm tắt nhanh
+- Đo **48/48 comp meta**, carry = trường `carry` trong `meta.json`; 8 đối thủ trải đều meta × seed 1,2 = **16 trận/comp, tổng 768 trận**. Traits bật, level 10, giữ nguyên star/items từ meta.
+- **Top 5 avg dmg**: Senna 3★ 11.8k (heartsteel-true-damage), Karthus 3★ 10.9k, Ezreal 3★ 10.0k, Jax 3★ 9.7k, Vayne 2★ 9.6k (trickshot-juggernaut).
+- **Bottom 10 avg dmg**: Elise 3★ 950, Alistar 2★ 1068, Lulu 3★ 1527, Kennen 3★ 1679, Sett 3★ 2078, Zeri 2★ 2372 (jazz-zeri-vlad), Lillia 3★ 2807, Jhin 2★ 2810, Zac 2★ 2856, Ziggs 3★ 3512.
+- **Đáng audit ngay** (dmg thấp hoặc 0% win trong sample): Malzahar 3★ 5.8k / 0% win; Ziggs 3★ 3.5k / 0%; Sett 3★ 2.1k / 0%; Kennen 3★ 1.7k / 44%; Lulu 3★ 1.5k; Alistar 2★ (carry field là tank 2 item, không phải damage carry); Elise 3★ 950 (hero augment chưa mô phỏng); Zac/Jhin/Zeri/Lillia thấp hơn kỳ vọng carry 3 item.
+- **Lưu ý**: `Win%` chỉ là winrate trong 16 trận mẫu với 8 đối thủ cố định, không phải meta winrate thật. `Dmg` là `v` post-mitigation (gồm overkill/shield) giống chart trong game; `Raw` là tổng `rawDamage` trước crit/amp/resist (thường cao hơn ~1.5–2×). `AB%` = tỷ lệ damage đến từ ability.
+- **Cột carry lạ trong meta**: `locke-aurora` → Alistar (2 item tank), `juggernaut-kayle` → Zac (3 item tank), `lulu-ashe-reroll` → Lulu (3 item support), `bite-marks-elise-reroll` → Elise (hero augment); nên xem lại metadata `carry` hoặc audit riêng các case này.
+
+## 10. Carry damage audit — Set 19.2b (2026-12-31)
+
+Phương pháp: mỗi comp trong `packages/shared/data/meta.json` (48 comp), carry = trường `carry`; 8 đối thủ trải đều meta × seed 1,2 = 16 trận/comp (tổng 768 trận), traits=true, level=10, items/stars lấy từ meta. `Dmg` = tổng `v` (post-mitigation, gồm overkill/shield như chart trong game); `Raw` = tổng `rawDamage` trước crit/amp/resist; `DPS` = Dmg / thời gian còn sống; `Share` = % damage team; `Atk/Cast` = số lần attack/cast trung bình mỗi trận.
+
+| # | Comp | Carry | ★ | Items | Win% | Avg dmg | P10 | P50 | P90 | Raw | DPS | Share% | Alive/End | Atk | Cast | AB% |
+|---:|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | heartsteel-true-damage-senna-reroll | Senna | 3★ | Spear of Shojin, Infinity Edge, Deathblade | 88% | 11768 | 9695 | 11035 | 13485 | 16860 | 690 | 43.1 | 17.1/17.1 | 11.1 | 8.3 | 74% |
+| 2 | juggernaut-karthus-reroll | Karthus | 3★ | Spear of Shojin, Striker's Flail, Jeweled Gauntlet | 69% | 10939 | 7155 | 11095 | 13500 | 17667 | 381 | 43.1 | 28.8/29.3 | 20.3 | 5.9 | 90% |
+| 3 | encore-ezreal-reroll | Ezreal | 3★ | Infinity Edge, Blue Buff, Striker's Flail | 44% | 9973 | 7705 | 9415 | 11955 | 14678 | 501 | 41.5 | 20.8/21.8 | 16.4 | 7.6 | 88% |
+| 4 | bodyguard-jax-edm-reroll | Jax | 3★ | Titan's Resolve, Bloodthirster, Spear of Shojin | 63% | 9729 | 4580 | 7425 | 15925 | 19833 | 360 | 35.7 | 26.2/29.9 | 34.4 | 17.4 | 89% |
+| 5 | trickshot-juggernaut-vayne | Vayne | 2★ | Guinsoo's Rageblade, Last Whisper, Kraken's Fury | 25% | 9612 | 6040 | 9050 | 12650 | 15067 | 471 | 42.3 | 20.4/21.2 | 40.6 | 7.7 | 0% |
+| 6 | juggernaut-vayne-graves | Vayne | 2★ | Guinsoo's Rageblade, Kraken's Fury, Last Whisper | 19% | 9334 | 5630 | 9220 | 14550 | 14177 | 431 | 41.7 | 21.5/22.2 | 40.1 | 7.7 | 0% |
+| 7 | renegade-qiyana-reroll | Qiyana | 3★ | Hand Of Justice, Edge of Night, Deathblade | 56% | 9126 | 6385 | 7475 | 11910 | 14274 | 510 | 33.6 | 18.6/21.6 | 15.4 | 3.9 | 66% |
+| 8 | k-da-reroll | Evelynn | 3★ | Jeweled Gauntlet, Striker's Flail, Rabadon's Deathcap | 13% | 8677 | 6280 | 7890 | 9860 | 12628 | 431 | 42.5 | 20.0/22.6 | 19.6 | 5.2 | 92% |
+| 9 | renekton-ashe-jax | Ashe | 2★ | Deathblade, Last Whisper, Infinity Edge | 75% | 8191 | 5820 | 7980 | 10735 | 13635 | 406 | 29.6 | 20.6/21.3 | 39.9 | 7.0 | 0% |
+| 10 | k-da-ahri-alune | Ahri | 2★ | Spear of Shojin, Rabadon's Deathcap, Jeweled Gauntlet | 25% | 8133 | 6405 | 7650 | 9335 | 13951 | 437 | 40.4 | 19.0/19.7 | 12.4 | 7.0 | 96% |
+| 11 | juggernaut-yuumi | Yuumi | 2★ | Archangel's Staff, Blue Buff, Hextech Gunblade | 50% | 8104 | 5530 | 8050 | 10185 | 16178 | 317 | 31.7 | 26.0/26.0 | 5.4 | 14.0 | 98% |
+| 12 | trickshot-k-da-draven-kai-sa-reroll | Draven | 3★ | Infinity Edge, Spear of Shojin, Deathblade | 38% | 7907 | 5900 | 8285 | 9805 | 13509 | 399 | 34.7 | 20.0/21.2 | 14.5 | 3.2 | 52% |
+| 13 | sad-senna | Senna | 3★ | Spear of Shojin, Infinity Edge | 88% | 7874 | 5715 | 7665 | 9380 | 11769 | 499 | 30.1 | 15.8/15.8 | 10.6 | 7.6 | 69% |
+| 14 | ahri | Ahri | 2★ | Spear of Shojin, Rabadon's Deathcap, Jeweled Gauntlet | 69% | 7859 | 6125 | 7660 | 9175 | 13323 | 401 | 34.1 | 19.9/19.9 | 12.5 | 6.4 | 96% |
+| 15 | k-da-ahri-yuumi | Ahri | 2★ | Spear of Shojin, Rabadon's Deathcap, Jeweled Gauntlet | 88% | 7753 | 5615 | 7510 | 9090 | 13015 | 412 | 30.2 | 18.8/18.9 | 11.9 | 6.1 | 96% |
+| 16 | pentakill-kayle-yorick-mordekaiser | Kayle | 2★ | Jeweled Gauntlet, Void Staff, Red Buff | 44% | 7368 | 4890 | 6780 | 10440 | 13277 | 399 | 31.4 | 18.4/20.7 | 37.8 | 7.4 | 49% |
+| 17 | trickshot-draven-viego-reroll | Draven | 3★ | Blue Buff, Last Whisper, Infinity Edge | 31% | 7325 | 4745 | 7140 | 9165 | 12499 | 347 | 31.6 | 21.4/23.4 | 16.8 | 4.1 | 53% |
+| 18 | sett | Aphelios | 2★ | Guinsoo's Rageblade, Infinity Edge, Striker's Flail | 44% | 7212 | 3450 | 6425 | 10415 | 11441 | 330 | 30.1 | 21.3/22.3 | 35.3 | 1.6 | 35% |
+| 19 | jazz-kayle | Kayle | 2★ | Jeweled Gauntlet, Striker's Flail, Red Buff | 50% | 6864 | 4025 | 6200 | 10240 | 9611 | 361 | 29.6 | 18.6/20.1 | 38.8 | 7.8 | 53% |
+| 20 | axe-crescendo-olaf-reroll | Olaf | 3★ | Guinsoo's Rageblade, Kraken's Fury, Infinity Edge | 50% | 6534 | 2865 | 5330 | 9250 | 9893 | 233 | 27.1 | 27.3/29.7 | 33.8 | 0.0 | 0% |
+| 21 | k-da-kai-sa-reroll | Kai'Sa | 3★ | Guinsoo's Rageblade, Infinity Edge, Last Whisper | 75% | 6288 | 4890 | 6020 | 7220 | 11098 | 329 | 22.4 | 19.5/20.0 | 54.8 | 20.8 | 0% |
+| 22 | rock-vayne-locke | Vayne | 2★ | Guinsoo's Rageblade, Infinity Edge, Last Whisper | 31% | 6156 | 4540 | 5230 | 9285 | 9114 | 340 | 27.3 | 18.1/19.5 | 29.4 | 5.5 | 0% |
+| 23 | bodyguard-renata-glasc-reroll | Renata Glasc | 3★ | Archangel's Staff, Hextech Gunblade, Blue Buff | 56% | 6028 | 3305 | 5085 | 8210 | 9622 | 219 | 25.5 | 27.4/29.0 | 17.7 | 8.1 | 86% |
+| 24 | prodigy-malzahar-reroll | Malzahar | 3★ | Rabadon's Deathcap, Jeweled Gauntlet, Striker's Flail | 0% | 5813 | 3545 | 5640 | 6975 | 11950 | 308 | 33.3 | 19.5/19.5 | 10.3 | 3.5 | 94% |
+| 25 | pentakill-mordekaiser-nidalee | Mordekaiser | 2★ | Edge of Night, Guinsoo's Rageblade, Bloodthirster | 94% | 5661 | 4190 | 5565 | 7235 | 10134 | 350 | 21.3 | 16.4/17.0 | 12.4 | 1.8 | 29% |
+| 26 | collab-sona | Sona | 2★ | Blue Buff, Adaptive Helm, Guinsoo's Rageblade | 100% | 4930 | 4385 | 5110 | 5230 | 7747 | 299 | 18.3 | 16.9/16.9 | 0.0 | 1.0 | 100% |
+| 27 | beach-pop-illbeats-encore-graves | Graves | 2★ | Hand Of Justice, Sterak's Gage, Quicksilver | 75% | 4858 | 2560 | 4530 | 6810 | 10919 | 348 | 20.3 | 14.3/17.2 | 25.4 | 11.3 | 0% |
+| 28 | swifstriker-graves | Graves | 2★ | Hand Of Justice, Swiftstriker Emblem, Edge of Night | 13% | 4621 | 2730 | 4445 | 6250 | 9853 | 269 | 22.5 | 17.7/22.3 | 25.3 | 11.4 | 0% |
+| 29 | slayer-viego-briar-reroll | Viego | 3★ | Edge of Night, Infinity Edge, Hand Of Justice | 88% | 4530 | 1810 | 4460 | 6080 | 7019 | 241 | 15.8 | 18.3/21.1 | 14.6 | 3.4 | 49% |
+| 30 | lifeguard-on-duty-renekton-reroll | Renekton | 3★ | Sterak's Gage, Infinity Edge, Hand Of Justice | 50% | 4455 | 635 | 4490 | 6865 | 6902 | 267 | 16.8 | 17.8/22.8 | 10.5 | 2.6 | 57% |
+| 31 | jazz-jinx-yuumi-mel | Jinx | 2★ | Last Whisper, Infinity Edge, Guinsoo's Rageblade | 100% | 4328 | 2650 | 4105 | 5160 | 6604 | 263 | 16.0 | 16.3/16.3 | 18.8 | 1.8 | 65% |
+| 32 | true-damage-akali-yasuo | Akali (True Damage) | 2★ | Jeweled Gauntlet, Hand Of Justice | 50% | 4313 | 3075 | 3785 | 6080 | 5798 | 366 | 16.9 | 12.5/20.8 | 8.1 | 1.1 | 70% |
+| 33 | ionic-spark-jinx-gwen | Gwen | 2★ | Morellonomicon, Jeweled Gauntlet, Hand Of Justice | 38% | 4306 | 2915 | 4035 | 4910 | 9221 | 211 | 20.4 | 21.1/24.6 | 16.2 | 1.8 | 85% |
+| 34 | gu-feng-xayah-wukong-lee-sin-janna | Xayah | 2★ | Last Whisper, Infinity Edge, Blue Buff | 88% | 4276 | 2950 | 4535 | 5100 | 6283 | 268 | 15.9 | 16.1/16.4 | 9.4 | 2.6 | 75% |
+| 35 | k-da-ahri-akali-kai-sa | Akali (K/DA) | 2★ | Edge of Night, Red Buff, Infinity Edge | 88% | 4085 | 3015 | 3735 | 4855 | 5577 | 237 | 14.6 | 17.9/19.3 | 18.1 | 5.3 | 37% |
+| 36 | tibbers-i-can-t-see-the-stage-annie-hero-augment | Annie | 3★ | Jeweled Gauntlet, Spear of Shojin, Striker's Flail | 69% | 3868 | 1460 | 2960 | 5455 | 5982 | 159 | 13.5 | 23.5/28.3 | 15.3 | 4.3 | 55% |
+| 37 | jazz-vayne-smeech | Vayne | 2★ | Guinsoo's Rageblade, Infinity Edge, Last Whisper | 100% | 3852 | 2385 | 3560 | 5250 | 5734 | 236 | 14.0 | 16.1/16.1 | 23.4 | 4.2 | 0% |
+| 38 | hyperpop-ziggs-reroll | Ziggs | 3★ | Guinsoo's Rageblade, Jeweled Gauntlet, Striker's Flail | 0% | 3512 | 1885 | 2895 | 5305 | 6753 | 284 | 25.2 | 12.2/14.3 | 18.0 | 4.1 | 94% |
+| 39 | juggernaut-kayle | Zac | 2★ | Sunfire Cape, Ionic Spark, Protector's Vow | 56% | 2856 | 2230 | 2695 | 3575 | 5246 | 146 | 12.8 | 21.9/27.6 | 9.6 | 2.2 | 70% |
+| 40 | classical-jazz-jhin | Jhin | 2★ | Deathblade, Infinity Edge, Last Whisper | 69% | 2810 | 1650 | 2795 | 3310 | 4221 | 166 | 12.1 | 17.4/17.4 | 17.9 | 0.0 | 0% |
+| 41 | dancin-n-prancin-lillia-reroll | Lillia | 3★ | Bloodthirster, Titan's Resolve, Archangel's Staff | 50% | 2807 | 2090 | 2690 | 3115 | 5974 | 232 | 11.4 | 14.0/22.7 | 9.3 | 2.6 | 46% |
+| 42 | edm-zeri-vi-jazz | Zeri | 2★ | Spear of Shojin, Infinity Edge, Last Whisper | 88% | 2724 | 1635 | 2630 | 3435 | 4252 | 158 | 9.7 | 17.6/17.6 | 17.5 | 1.3 | 41% |
+| 43 | jazz-zeri-vlad | Zeri | 2★ | Spear of Shojin, Infinity Edge, Last Whisper | 88% | 2372 | 1440 | 2500 | 3060 | 4123 | 127 | 8.6 | 18.6/18.6 | 18.5 | 1.0 | 33% |
+| 44 | punch-line-sett-reroll | Sett | 3★ | Infinity Edge, Hand Of Justice, Striker's Flail | 0% | 2078 | 1270 | 1885 | 2685 | 2666 | 130 | 13.0 | 16.4/20.0 | 10.4 | 1.8 | 30% |
+| 45 | he-s-electric-kennen-reroll | Kennen | 3★ | Jeweled Gauntlet, Hand Of Justice, Striker's Flail | 44% | 1679 | 795 | 1460 | 2615 | 2671 | 113 | 7.4 | 15.1/27.5 | 10.9 | 0.0 | 38% |
+| 46 | lulu-ashe-reroll | Lulu | 3★ | Spear of Shojin, Archangel's Staff, Blue Buff | 56% | 1527 | 700 | 1430 | 2315 | 2939 | 90 | 7.2 | 19.3/20.8 | 13.8 | 8.2 | 50% |
+| 47 | locke-aurora | Alistar | 2★ | Protector's Vow, Spirit Visage | 25% | 1068 | 615 | 995 | 1450 | 2005 | 99 | 5.2 | 11.3/16.5 | 7.9 | 1.5 | 68% |
+| 48 | bite-marks-elise-reroll | Elise | 3★ | Jeweled Gauntlet, Hand Of Justice, Striker's Flail | 6% | 950 | 355 | 735 | 1720 | 1504 | 97 | 4.9 | 9.6/22.4 | 6.7 | 1.4 | 41% |
