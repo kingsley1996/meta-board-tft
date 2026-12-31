@@ -718,15 +718,24 @@ function seek(t) { if (!rec) return; T = clamp(t, 0, rec.end); panelDirty = true
 // ---------------- chạy trận ----------------
 async function runFromText(txt, seedOverride) {
   const { setup, opts, errors } = textToSetup(txt);
-  if (!setup.filter(p => !p.plant).length) { $('setupMsg').textContent = 'Đội hình rỗng.' + (errors.length ? '\n' + errors.join('\n') : ''); return false; }
+  const empty = $('empty');
+  if (!setup.filter(p => !p.plant).length) {
+    if (!rec) { empty.hidden = false; empty.textContent = 'Chưa có trận. Bấm ⚔ Đội hình để chạy.'; }
+    $('setupMsg').textContent = 'Đội hình rỗng.' + (errors.length ? '\n' + errors.join('\n') : ''); return false;
+  }
   const seed = seedOverride ?? opts.seed ?? (+$('seed').value || 1);
   $('seed').value = seed;
   if (opts.traits != null) $('useTraits').checked = opts.traits;
   if (opts.critAvg != null) $('critAvg').checked = opts.critAvg;
   const t0 = performance.now();
+  empty.hidden = false; empty.textContent = 'Đang mô phỏng trận…';
   $('setupMsg').textContent = 'Đang chạy trận…';
   const _rec = await REMOTE.record(setup, seed, { traits: $('useTraits').checked, critAvg: $('critAvg').checked, targeting: opts.targeting, hype: opts.hype, level: opts.level, collab: opts.collab, augments: opts.augments });
-  if (!_rec) { $('setupMsg').textContent = REMOTE.lastError || 'Chưa chạy được trận.'; $('setupPanel').hidden = false; return false; }
+  if (!_rec) {
+    if (rec) empty.hidden = true;
+    else { empty.hidden = false; empty.textContent = 'Chưa chạy được trận. Bấm ⚔ Đội hình để thử lại.'; }
+    $('setupMsg').textContent = REMOTE.lastError || 'Chưa chạy được trận.'; $('setupPanel').hidden = false; return false;
+  }
   rec = _rec;
   rec.setupText = txt;
   const ms = performance.now() - t0;
