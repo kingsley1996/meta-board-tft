@@ -4,7 +4,7 @@ import { SET_ICONS } from './legacy-icons';
 import { compTile } from './comp-position';
 import { BOARD_SUMMONS, SUMMON_ICONS } from './summon-icons';
 
-export function initBuilder({ viewerUrl, comps = [], traitIcons = {} }: { viewerUrl: string; comps?: any[]; traitIcons?: Record<string, string> }) {
+export function initBuilder({ viewerUrl, comps = [], traitIcons = {}, locale = {} }: { viewerUrl: string; comps?: any[]; traitIcons?: Record<string, string>; locale?: any }) {
   const listeners = [];
   const origAdd = EventTarget.prototype.addEventListener;
   EventTarget.prototype.addEventListener = function (type, listener, options) {
@@ -56,6 +56,16 @@ for (const x of Object.values(IT)) if ((x.composition || []).length === 2) {
 }
 const recipeOf = (a, b) => RECIPE[[a, b].sort().join('|')];
 const compNames = n => (IT[n].composition || []).map(k => COMP_BY_KEY[k]).filter(Boolean);
+const LOC = locale || {};
+const trName = n => LOC.traitName?.[n] || n;
+const itName = n => LOC.itemName?.[n] || n;
+const chName = n => LOC.championName?.[n] || n;
+const roleName = r => LOC.roles?.[r] || r;
+const abName = n => LOC.abilityName?.[n] || CH[n]?.ability?.name || '';
+const abDesc = n => LOC.abilityDesc?.[n] || CH[n]?.ability?.desc || '';
+const itDesc = n => LOC.itemDesc?.[n] || IT[n]?.desc || '';
+const trDesc = n => LOC.traitDesc?.[n] || (typeof SET_TRAITS !== 'undefined' ? SET_TRAITS[n]?.desc : '') || '';
+const itCompNames = n => LOC.itemComp?.[n]?.length ? LOC.itemComp[n] : compNames(n).map(itName);
 
 // ---------- ảnh ----------
 const champImg = (n, cls = '') => iconOf(n) ? `<img src="${iconOf(n)}" alt="" draggable="false" class="${cls}">`
@@ -226,23 +236,23 @@ function renderChampPool() {
   const costs = [...new Set(champNames.map(n => CH[n].cost))].sort((a, b) => (a === 0) - (b === 0) || a - b);
   for (const cost of costs) {
     const list = champNames.filter(n => CH[n].cost === cost).filter(n => { const d = CH[n];
-      return matches(q, n, d.traits.join(' '), d.role, d.cost + '$', d.cost + ' vang', d.ability.name, collab.includes(n) ? 'Collab' : ''); });
+      return matches(q, n, chName(n), d.traits.join(' '), d.traits.map(trName).join(' '), roleName(d.role), d.cost + '$', d.cost + ' vang', d.ability.name, abName(n), collab.includes(n) ? 'Collab' : ''); });
     if (!list.length) continue; total += list.length;
     html += `<h2 style="--cc:${COST_VAR(cost)}"><span class="cost-h">● ${cost ? cost + ' vàng' : 'Test'}</span><span class="n">${list.length}</span></h2><div class="cgrid">` +
       list.map(n => `<div class="ch" data-drag="champ" data-name="${esc(n)}" data-tip="champ" style="--cc:${COST_VAR(cost)}">` +
         champImg(n) + (onBoard[n] ? `<b class="cnt">${onBoard[n]}</b>` : '') + (hasAbility(n) ? '' : '<i class="nocode" title="chưa code kỹ năng"></i>') +
         (collab.includes(n) ? '<b class="clb" title="Collab ván này">C</b>' : '') +
-        `<span>${esc(n)}</span></div>`).join('') + '</div>';
+        `<span>${esc(chName(n))}</span></div>`).join('') + '</div>';
   }
   $('champPool').innerHTML = html || '<div class="empty">Không có tướng khớp.</div>';
   $('champInfo').textContent = q ? `${total} tướng khớp` : `${champNames.length} tướng · kéo vào bàn, hoặc bấm để thêm vào đội ${TEAM_VN[addTeam]}`;
 }
 // ---------- render: pool trang bị ----------
-const itemMatch = (x, q) => matches(q, x.name, ITEM_CATS[x.category], Object.keys(x.stats || {}).map(k => STAT_WORDS[k] || k).join(' '),
-  compNames(x.name).join(' '), x.category === 'emblem' ? 'emblem an' : '', x.category === 'radiant' ? 'anh sang radiant' : '', x.category === 'artifact' ? 'tao tac artifact' : '');
+const itemMatch = (x, q) => matches(q, x.name, itName(x.name), itDesc(x.name), ITEM_CATS[x.category], Object.keys(x.stats || {}).map(k => STAT_WORDS[k] || k).join(' '),
+  compNames(x.name).join(' '), itCompNames(x.name).join(' '), x.category === 'emblem' ? 'emblem an' : '', x.category === 'radiant' ? 'anh sang radiant' : '', x.category === 'artifact' ? 'tao tac artifact' : '');
 const itemsOf = (cat, q) => Object.values(IT).filter(x => x.category === cat && itemMatch(x, q)).sort((a, b) => a.name.localeCompare(b.name));
 const itemTile = x => `<div class="it ${ITEM_DEFS[x.name] && ITEM_DEFS[x.name].status === 'not-simulated' ? 'ns' : ''}" data-drag="item" data-name="${esc(x.name)}" data-tip="item" style="--ic:${ITEM_COL[x.category]}">` +
-  itemImg(x.name) + `<span>${esc(x.name.replace(/^Radiant /, ''))}</span></div>`;
+  itemImg(x.name) + `<span>${esc(itName(x.name).replace(/^Radiant /, ''))}</span></div>`;
 function renderItemPool() {
   const q = $('itemQ').value;
   const sec = (cat, list) => `<h2><span>${ITEM_CATS[cat]}</span><span class="n">${list.length}</span></h2>` +
@@ -276,6 +286,7 @@ const MARKS = {
     max: () => Infinity, auto: () => [],
     desc: p => 'Record Mogul (Dr. Mundo): tướng có hợp đồng +5% Damage Amp, mỗi hạ gục cho Mundo +25 máu. Đánh dấu được nhiều tướng (1 hợp đồng + 1 mỗi 4 vòng).' },
 };
+const markIcon = k => { const icon = TRAIT_ICONS[MARKS[k].trait]; return icon ? `<img class="mk-ic" src="${esc(icon)}" alt="" draggable="false">` : MARKS[k].icon; };
 const traitNamesOf = p => [...new Set([...((champData(p.name, variantOf(p, setup)) || {}).traits || []), ...setupExtraTraits(p, collab),
   ...validateItems(p.name, p.items || []).ok.map(n => (n.match(/^(.+) Emblem$/) || [])[1]).filter(Boolean)])];
 const inTrait = (p, tr) => !p.plant && traitNamesOf(p).includes(tr);
@@ -298,8 +309,8 @@ function markBadges(p, info) {
   if (p.plant) return '';
   return Object.keys(MARKS).map((k, i) => {
     const a = info[p.team][k], cls = `mk mk-${k} n${i}`;
-    if (p[k]) return `<div class="${cls} ${a.active && p !== a.victim ? '' : 'off'}">${MARKS[k].icon}</div>`;
-    return a.autos.includes(p) && a.active ? `<div class="${cls} auto">${MARKS[k].icon}</div>` : '';
+    if (p[k]) return `<div class="${cls} ${a.active && p !== a.victim ? '' : 'off'}">${markIcon(k)}</div>`;
+    return a.autos.includes(p) && a.active ? `<div class="${cls} auto">${markIcon(k)}</div>` : '';
   }).join('');
 }
 function toggleMark(p, k) {
@@ -355,7 +366,7 @@ function renderTraits() {
       const bps = tr.breakpoints.map((bp, i) => `<span class="bp ${i === tr.tier ? 'cur' : i < tr.tier ? 'hit' : ''}">${bp}</span>`).join('<span class="bp-sep">›</span>');
       return `<span class="tr ${on ? 'on' : ''} ${top ? 'top' : ''}" data-tip="trait" data-name="${esc(id)}">` +
         `<span class="tr-ic"><span class="tr-ic-in">${icon ? `<img src="${esc(icon)}" alt="" draggable="false" loading="lazy">` : `<i>${esc(tr.name.slice(0, 1))}</i>`}</span></span>` +
-        `<span class="tr-main"><span class="tr-top"><span class="tr-count">${tr.count}</span><span class="tr-name">${esc(tr.name)}${ns ? '*' : ''}</span></span>` +
+        `<span class="tr-main"><span class="tr-top"><span class="tr-count">${tr.count}</span><span class="tr-name">${esc(trName(tr.name))}${ns ? '*' : ''}</span></span>` +
         `<span class="tr-bps">${bps}</span></span></span>`;
     }).join('') || '<span class="tr tr-empty">chưa có tướng</span>');
   }
@@ -382,7 +393,7 @@ function renderDetail() {
   let markCtl = '', markTxt = '';
   for (const k of marksOf(p)) {
     const M = MARKS[k], a = markInfo(k, p.team), note = M.desc(p);
-    markCtl += `<button data-mark="${k}" class="mk-${k} ${p[k] ? 'mkOn' : ''}" title="${M.label} (phím ${M.key.toUpperCase()})">${M.icon} ${M.label}${p[k] ? ' ✓' : ''}</button>`;
+    markCtl += `<button data-mark="${k}" class="mk-${k} ${p[k] ? 'mkOn' : ''}" title="${M.label} (phím ${M.key.toUpperCase()})">${markIcon(k)} ${M.label}${p[k] ? ' ✓' : ''}</button>`;
     markTxt += `<div class="${a.active ? 'desc' : 'warn'}" style="margin-top:6px">${M.trait} ${a.count}${a.active ? '' : '/' + a.min} · ` +
       (!a.active ? `chưa đủ ${a.min} ${M.trait}: ${M.label} chưa có tác dụng.`
         : p === a.victim ? `tướng này bị tộc/hệ loại trước trận — sim chọn ${M.who} khác: ${(a.marked[0] || a.auto || {}).name || '–'}.`
@@ -392,12 +403,12 @@ function renderDetail() {
   let slots = '';
   for (let k = 0; k < RULES.ITEM_SLOTS; k++) {
     const n = items[k];
-    slots += n ? `<div class="slot full" data-tip="item" data-name="${esc(n)}">${itemImg(n)}<span>${esc(n)}</span><button class="x" data-rmitem="${k}" title="Gỡ">×</button></div>`
+    slots += n ? `<div class="slot full" data-tip="item" data-name="${esc(n)}">${itemImg(n)}<span>${esc(itName(n))}</span><button class="x" data-rmitem="${k}" title="Gỡ">×</button></div>`
       : `<div class="slot"><span class="e">ô trống — kéo trang bị vào tướng</span></div>`;
   }
   $('detail').innerHTML = `<div class="top" style="--cc:${COST_VAR(d.cost)}">${champImg(p.name)}<div class="meta">
-      <div class="nmL">${esc(p.name)} <span class="sub">· ${d.cost}$ · ${esc(d.role)} · đội ${TEAM_VN[p.team]} ô ${tileNumber(p.col, p.row)}</span></div>
-      <div class="sub">${esc(traitNamesOf(p).join(' · '))}</div>
+      <div class="nmL">${esc(chName(p.name))} <span class="sub">· ${d.cost}$ · ${esc(roleName(d.role))} · đội ${TEAM_VN[p.team]} ô ${tileNumber(p.col, p.row)}</span></div>
+      <div class="sub">${esc(traitNamesOf(p).map(trName).join(' · '))}</div>
       <div class="row"><span class="seg">${[1, 2, 3].map(s => `<button data-setstar="${s}" class="${p.star === s ? 'on' : ''}">${s}★</button>`).join('')}</span>
         ${variantsOf(p.name).length ? `<span class="seg" title="Cấp nâng TỰ ĐỘNG theo bàn (Seraphine: 1 tướng 3★ cùng đội → Rising Star, 4 → Superstar)">${variantsOf(p.name).map(v => `<button disabled data-setvariant="${esc(v)}" class="${variantOf(p, setup) === v ? 'on' : ''}">${esc(v)}</button>`).join('')}</span>` : ''}
         ${markCtl}<button id="delSel" style="margin-left:auto">Bỏ tướng</button></div></div></div>
@@ -406,7 +417,7 @@ function renderDetail() {
     ${startCtl(p)}
     <div class="slots">${slots}</div>
     ${v.errors.length ? `<div class="warn">${v.errors.map(esc).join('<br>')}</div>` : ''}
-    <div class="desc"><b>${esc(d.ability.name)}</b>: ${esc(cleanDesc(d.ability.desc))}</div>
+    <div class="desc"><b>${esc(abName(p.name))}</b>: ${esc(cleanDesc(abDesc(p.name)))}</div>
     ${hasAbility(p.name) ? '' : '<div class="warn">Chưa code kỹ năng: tướng chỉ đánh thường.</div>'}
     ${def && def.notes ? `<div class="desc" style="margin-top:6px"><b>Giả định:</b> ${esc(def.notes)}</div>` : ''}`;
 }
@@ -459,7 +470,7 @@ function startCtl(p) {
   const opt = (v, l) => `<option value="${esc(v)}" ${p.target === v ? 'selected' : ''}>${esc(l)}</option>`;
   return `<div class="row" style="margin-top:8px;gap:6px;flex-wrap:wrap;align-items:center">
     <span class="sub">Đầu trận:</span>
-    <label class="sub">🎯 Mục tiêu <select id="selTarget">${opt('', 'tự động')}${foes.map(q => opt(tileLabel(q.col, q.row), `${q.name} · ${tileLabel(q.col, q.row)}`)).join('')}
+    <label class="sub">🎯 Mục tiêu <select id="selTarget">${opt('', 'tự động')}${foes.map(q => opt(tileLabel(q.col, q.row), `${chName(q.name)} · ${tileLabel(q.col, q.row)}`)).join('')}
       ${tgtOk ? '' : opt(p.target, `(trống) · ${p.target}`)}</select></label>
     <button id="pickGoto" class="${pickGoto === p ? 'mkOn' : ''}" style="--mc:#2a6b4a" title="Bấm rồi chọn ô trên bàn (phím G)">📍 Đi tới: ${p.goto ? esc(p.goto) : 'tự động'}</button>
     ${p.goto ? '<button id="clrGoto" title="Bỏ ô đi tới">×</button>' : ''}</div>` +
@@ -481,8 +492,8 @@ function renderAll() { renderBoard(); renderTraits(); renderDetail(); renderCham
 // ---------- Collab: 7 ô lục giác, kéo tướng vào (pool / bàn cờ), kéo ô ↔ ô = đổi chỗ, kéo ra / chuột phải = bỏ ----------
 function renderCollab() {
   $('collabSlots').innerHTML = [...Array(COLLAB_MAX).keys()].map(i => { const n = collab[i];
-    return n ? `<div class="cslot full" data-cslot="${i}" data-drag="collab" data-i="${i}" data-tip="champ" data-name="${esc(n)}" title="${esc(n)}">` +
-        `<div class="hx ring"></div><div class="hx face">${champImg(n)}</div><span class="nm">${esc(n)}</span></div>`
+    return n ? `<div class="cslot full" data-cslot="${i}" data-drag="collab" data-i="${i}" data-tip="champ" data-name="${esc(n)}" title="${esc(chName(n))}">` +
+        `<div class="hx ring"></div><div class="hx face">${champImg(n)}</div><span class="nm">${esc(chName(n))}</span></div>`
       : `<div class="cslot" data-cslot="${i}" title="Kéo tướng vào đây (hoặc chọn tướng trên bàn rồi bấm ô này)">` +
         `<div class="hx ring"></div><div class="hx face"><span class="plus">+</span></div><span class="no">${i + 1}</span></div>`; }).join('');
   $('collabN').textContent = `${collab.length}/${COLLAB_MAX}`;
@@ -507,19 +518,19 @@ $('collabClear').onclick = () => { setCollab([]); flash('Đã bỏ hết tướn
 const tip = $('tip');
 function tipHtml(kind, name) {
   if (kind === 'champ' || kind === 'unit') {
-    const d = CH[name]; if (!d) return `<div class="h">${esc(name)}</div><div class="s">Vật đặt trên bàn</div>`;
-    return `<div class="h" style="color:${COST_VAR(d.cost)}">${esc(name)} <span class="s">· ${d.cost}$ · ${esc(d.role)}</span></div>` +
-      `<div class="s">${esc([...new Set([...d.traits, ...collabTraitsOf(name, collab)])].join(' · '))} · HP ${d.stats.hp} · tầm ${d.stats.range}</div>` +
-      `<div class="d"><b>${esc(d.ability.name)}</b>: ${esc(cleanDesc(d.ability.desc).slice(0, 420))}</div>` +
+    const d = CH[name]; if (!d) return `<div class="h">${esc(chName(name))}</div><div class="s">Vật đặt trên bàn</div>`;
+    return `<div class="h" style="color:${COST_VAR(d.cost)}">${esc(chName(name))} <span class="s">· ${d.cost}$ · ${esc(roleName(d.role))}</span></div>` +
+      `<div class="s">${esc([...new Set([...d.traits, ...collabTraitsOf(name, collab)])].map(trName).join(' · '))} · HP ${d.stats.hp} · tầm ${d.stats.range}</div>` +
+      `<div class="d"><b>${esc(abName(name))}</b>: ${esc(cleanDesc(abDesc(name)).slice(0, 420))}</div>` +
       (hasAbility(name) ? '' : '<div class="d" style="color:var(--gold)">Chưa code kỹ năng.</div>');
   }
   if (kind === 'item') {
     const d = IT[name]; if (!d) return esc(name);
-    const parts = compNames(name), def = ITEM_DEFS[name];
-    let h = `<div class="h" style="color:${ITEM_COL[d.category]}">${esc(name)}</div><div class="s">${ITEM_CATS[d.category]}${d.unique ? ' · unique' : ''}` +
+    const parts = itCompNames(name), def = ITEM_DEFS[name];
+    let h = `<div class="h" style="color:${ITEM_COL[d.category]}">${esc(itName(name))}</div><div class="s">${ITEM_CATS[d.category]}${d.unique ? ' · unique' : ''}` +
       `${parts.length ? ' · ' + parts.map(esc).join(' + ') : ''}</div>`;
     if (d.statsText) h += `<div class="d">${esc(statsText(d))}</div>`;
-    if (d.desc) h += `<div class="d">${esc(cleanDesc(d.desc).slice(0, 500))}</div>`;
+    const desc = itDesc(name); if (desc) h += `<div class="d">${esc(cleanDesc(desc).slice(0, 500))}</div>`;
     if (def && def.status === 'not-simulated') h += `<div class="d" style="color:var(--gold)">* Chưa mô phỏng hiệu ứng.</div>`;
     if (d.category === 'component') {
       const outs = Object.keys(COMP_BY_KEY).map(k => COMP_BY_KEY[k]).map(o => [o, recipeOf(name, o)]).filter(x => x[1]);
@@ -530,9 +541,11 @@ function tipHtml(kind, name) {
   if (kind === 'trait') {
     const tr = traitTips[name]; if (!tr) return '';
     const D = typeof SET_TRAITS !== 'undefined' ? SET_TRAITS : {}, d = D[tr.name] || {}, def = TRAIT_DEFS[tr.name];
-    return `<div class="h">${esc(tr.name)} <span class="s">${tr.count} · ${tr.breakpoints.join('/')}</span></div>` +
-      (d.desc ? `<div class="d">${esc(cleanDesc(d.desc))}</div>` : '') +
-      `<div class="d">${Object.entries(d.levels || {}).map(([k, v]) => `(${esc(k)}) ${esc(cleanDesc(v))}`).join('\n')}</div>` +
+    const levels = LOC.traitLevels?.[tr.name]?.length ? LOC.traitLevels[tr.name].map(l => `(${l.n}) ${cleanDesc(l.text)}`).join('\n')
+      : Object.entries(d.levels || {}).map(([k, v]) => `(${k}) ${cleanDesc(v)}`).join('\n');
+    return `<div class="h">${esc(trName(tr.name))} <span class="s">${tr.count} · ${tr.breakpoints.join('/')}</span></div>` +
+      (trDesc(tr.name) ? `<div class="d">${esc(cleanDesc(trDesc(tr.name)))}</div>` : '') +
+      (levels ? `<div class="d">${esc(levels)}</div>` : '') +
       (def && def.notes ? `<div class="d s">Sim: ${esc(def.notes)}</div>` : '');
   }
   return '';
@@ -710,7 +723,7 @@ const compInfo = c => {
 };
 const compUnitChip = name => {
   const d = CH[name] || {};
-  return `<span class="comp-unit"><span class="cu-ic" style="--cc:${COST_VAR(d.cost || 1)}">${iconOf(name) ? `<img src="${iconOf(name)}" alt="" draggable="false">` : `<i>${esc(name.slice(0, 2))}</i>`}</span><span class="cu-nm">${esc(name)}</span></span>`;
+  return `<span class="comp-unit"><span class="cu-ic" style="--cc:${COST_VAR(d.cost || 1)}">${iconOf(name) ? `<img src="${iconOf(name)}" alt="" draggable="false">` : `<i>${esc(chName(name).slice(0, 2))}</i>`}</span><span class="cu-nm">${esc(chName(name))}</span></span>`;
 };
 const compTitleHtml = info => `<span class="comp-title">${info.tier ? `<b class="tier t-${esc(info.tier)}">${esc(info.tier)}</b>` : ''}<span>${esc(info.name)}</span></span>`;
 const COMP_LIST = COMPS.map(c => ({ c, info: compInfo(c) }));
@@ -733,7 +746,9 @@ const compQueries = ['', ''];
 let openCompPicker = null;
 const compFiltered = team => {
   const q = compQueries[team];
-  return q.trim() ? COMP_LIST.filter(({ info }) => matches(q, info.units.join(' '))) : COMP_LIST;
+  return q.trim() ? COMP_LIST.filter(({ info }) => matches(q, [
+    info.name, ...info.units.flatMap(n => [n, chName(n), ...(((CH[n] || {}).traits) || []).flatMap(t => [t, trName(t)])]),
+  ].join(' '))) : COMP_LIST;
 };
 const compOptionsHtml = team => {
   const list = compFiltered(team);
@@ -755,7 +770,7 @@ function renderCompPicker(team) {
   const listCount = compFiltered(team).length;
   el.classList.toggle('comp-open', openCompPicker === team);
   el.innerHTML = `<button type="button" class="comp-btn" aria-haspopup="listbox" aria-expanded="${openCompPicker === team}" title="Chọn comp cho đội ${TEAM_VN[team]}">` +
-    (info ? `<span class="comp-selected">${compTitleHtml(info)}<span class="comp-champs">${esc(info.units.join(' · '))}</span></span>`
+    (info ? `<span class="comp-selected">${compTitleHtml(info)}<span class="comp-champs">${esc(info.units.map(chName).join(' · '))}</span></span>`
           : '<span class="comp-empty">— Chọn comp —</span>') +
     '<span class="comp-caret">▾</span></button>' +
     `<div class="comp-menu"${openCompPicker === team ? '' : ' hidden'}>` +

@@ -5,7 +5,7 @@ import { SET_DATA, SET_TRAITS, SET_ITEMS, SET_AUGMENTS, CHAMPION_DEFS, TRAIT_DEF
 import { SET_ICONS } from './legacy-icons';
 import { createRemote } from './remote';
 
-export function initViewer() {
+export function initViewer({ locale = {} }: { locale?: any } = {}) {
   const THREE = (globalThis as any).THREE;
   const REMOTE = createRemote();
   let __disposed = false;
@@ -267,6 +267,11 @@ const isDeadArr = a => a[F.STATE] === STATE_IDX.DEAD;
 const champ = name => SET_DATA.champions[name] || {};
 const iconOf = name => ICONS.champions[name] || SUMMON_ICONS[name];
 const isMelee = uid => ((champ(rec.units[uid].name).stats || {}).range || 1) <= 1;
+const LOC = locale || {};
+const itName = n => LOC.itemName?.[n] || n;
+const abName = n => LOC.abilityName?.[n] || (champ(n).ability || {}).name || '';
+const abDesc = n => LOC.abilityDesc?.[n] || (champ(n).ability || {}).desc || '';
+const unitLabel = m => (m && LOC.championName?.[m.name]) || (m && m.label) || '';
 
 // ---------------- vẽ 3D theo thời gian T ----------------
 const tmpV = new THREE.Vector3();
@@ -598,7 +603,7 @@ function drawHud(t) {
     hctx.fillStyle = '#f0c24b'; hctx.strokeStyle = 'rgba(0,0,0,.8)'; hctx.lineWidth = 3;
     if (!m.summon) { const st = '★'.repeat(m.star); hctx.strokeText(st, head.x, y - 3); hctx.fillText(st, head.x, y - 3); }
     let top = y - 3 - fs;
-    if (L.names) { hctx.font = `600 ${fs}px ${FONT}`; hctx.fillStyle = '#e6e9ef'; hctx.strokeText(m.label, head.x, top); hctx.fillText(m.label, head.x, top); top -= fs + 2; }
+    if (L.names) { hctx.font = `600 ${fs}px ${FONT}`; hctx.fillStyle = '#e6e9ef'; hctx.strokeText(unitLabel(m), head.x, top); hctx.fillText(unitLabel(m), head.x, top); top -= fs + 2; }
     // khống chế
     const sts = (fr.st[uid] || []).filter(x => x[3] || CC_VI[x[0]]);
     if (sts.length) {
@@ -675,7 +680,7 @@ function drawFloatTexts(t) {
   // tên kỹ năng lúc bắt đầu cast + chữ A.fx.text
   const items = [];
   for (let k = evFrom(t - 0.9); k < rec.ev.length && rec.ev[k].t <= t; k++) { const e = rec.ev[k];
-    if (e.k === 'castStart' && (!L.skill || skillFocus(e.u))) items.push({ uid: e.u, txt: (champ(rec.units[e.u].name).ability || {}).name || 'Cast', col: '#ffc94a', age: (t - e.t) / 0.9 }); }
+    if (e.k === 'castStart' && (!L.skill || skillFocus(e.u))) items.push({ uid: e.u, txt: abName(rec.units[e.u].name) || 'Cast', col: '#ffc94a', age: (t - e.t) / 0.9 }); }
   if (fxOn()) for (const f of rec.fx) if (f.kind === 'text' && (!L.skill || skillFocus(f.src || f.unit)) && t >= f.t0 && t <= f.t1) items.push({ uid: f.unit, txt: f.text, col: FXC[f.color] || '#fff', age: (t - f.t0) / Math.max(0.01, f.t1 - f.t0), lift: 1 });
   const seenTxt = new Set();
   for (const it of items) {
@@ -866,7 +871,7 @@ glCanvas.addEventListener('pointermove', e => {
   if (u == null || !rec) { tip.hidden = true; return; }
   const a = uAt(u, fIdx(T)), mm = rec.units[u];
   tip.hidden = false; tip.style.left = (m.x + 14) + 'px'; tip.style.top = (m.y + 10) + 'px';
-  tip.innerHTML = `<b style="color:${TEAM_COL[mm.team]}">${esc(mm.label)}</b> ${'★'.repeat(mm.star)}<br>Máu ${Math.ceil(a[F.HP])} / ${Math.round(a[F.MAXHP])}${a[F.SHIELD] > 0 ? ' · khiên ' + Math.round(a[F.SHIELD]) : ''}` +
+  tip.innerHTML = `<b style="color:${TEAM_COL[mm.team]}">${esc(unitLabel(mm))}</b> ${'★'.repeat(mm.star)}<br>Máu ${Math.ceil(a[F.HP])} / ${Math.round(a[F.MAXHP])}${a[F.SHIELD] > 0 ? ' · khiên ' + Math.round(a[F.SHIELD]) : ''}` +
     (a[F.MAXMANA] > 0 ? `<br>Mana ${Math.floor(a[F.MANA])} / ${Math.round(a[F.MAXMANA])}` : '') + `<br><span style="color:var(--dim)">${STATE_VI[REC_STATES[a[F.STATE]]] || ''}</span>`;
 });
 glCanvas.addEventListener('pointerleave', () => { hoverUid = null; $('tip').hidden = true; });
@@ -905,7 +910,7 @@ const fmt = v => v >= 10000 ? (v / 1000).toFixed(1) + 'k' : Math.round(v).toStri
 function unitHead(uid) {
   const m = rec.units[uid], src = iconOf(m.name);
   return `<div class="uhead">${src ? `<img src="${src}" alt="" style="border-color:${TEAM_COL[m.team]}">` : `<div class="noimg" style="border-color:${TEAM_COL[m.team]}">${esc(m.name.slice(0, 2))}</div>`}` +
-    `<div><div class="nm">${esc(m.label)} <span class="stars">${'★'.repeat(m.star)}</span></div><div class="hint">Đội ${TEAM_NAME[m.team]}${m.summon ? ' · triệu hồi' : ` · ${champ(m.name).cost || '?'} vàng`}${m.variant ? ' · ' + esc(m.variant) : ''}</div></div></div>`;
+    `<div><div class="nm">${esc(unitLabel(m))} <span class="stars">${'★'.repeat(m.star)}</span></div><div class="hint">Đội ${TEAM_NAME[m.team]}${m.summon ? ' · triệu hồi' : ` · ${champ(m.name).cost || '?'} vàng`}${m.variant ? ' · ' + esc(m.variant) : ''}</div></div></div>`;
 }
 function renderUnitPane() {
   const el = $('pane-unit');
@@ -913,7 +918,7 @@ function renderUnitPane() {
     const alive = tm => Object.values(rec.units).filter(u => u.team === tm && !u.summon);
     el.innerHTML = '<div class="hint" style="margin-bottom:10px">Bấm vào một tướng trên sân (hoặc bên dưới) để xem chi tiết tại thời điểm đang xem.</div>' +
       [0, 1].map(tm => `<div class="sub" style="color:${TEAM_COL[tm]}">${TEAM_NAME[tm]}</div><div style="margin-bottom:10px">` +
-        alive(tm).map(u => `<button data-sel="${u.uid}" style="margin:0 4px 4px 0">${esc(u.label)} ${'★'.repeat(u.star)}</button>`).join('') + '</div>').join('');
+        alive(tm).map(u => `<button data-sel="${u.uid}" style="margin:0 4px 4px 0">${esc(unitLabel(u))} ${'★'.repeat(u.star)}</button>`).join('') + '</div>').join('');
     el.querySelectorAll('[data-sel]').forEach(b => b.onclick = () => { selected = +b.dataset.sel; panelDirty = true; });
     return;
   }
@@ -925,7 +930,7 @@ function renderUnitPane() {
     ['Sát thương vật lý (AD)', a[F.AD].toFixed(1)], ['Sức mạnh phép (AP)', a[F.AP].toFixed(0)], ['Tốc đánh', a[F.AS].toFixed(3)],
     ['Giáp / Kháng phép', `${a[F.ARMOR].toFixed(0)} / ${a[F.MR].toFixed(0)}`],
     ['Trạng thái', dead ? 'chết' : STATE_VI[REC_STATES[a[F.STATE]]] || REC_STATES[a[F.STATE]]],
-    ['Mục tiêu', a[F.TARGET] != null && rec.units[a[F.TARGET]] ? esc(rec.units[a[F.TARGET]].label) : '—']];
+    ['Mục tiêu', a[F.TARGET] != null && rec.units[a[F.TARGET]] ? esc(unitLabel(rec.units[a[F.TARGET]])) : '—']];
   const sts = (fr.st[uid] || []).map(x => `<span class="chip ${x[3] ? 'cc' : ''}">${esc(CC_VI[x[0]] || x[0])}${x[2] > 1 ? ' ×' + (+x[2].toFixed(2)) : ''}${x[1] >= 0 ? ' · ' + x[1].toFixed(1) + 's' : ''}</span>`).join('') || '<span class="hint">—</span>';
   const dealt = sum3(tt.dealt), taken = sum3(tt.taken);
   const brk = [['Đánh thường', tt.atk], ['Kỹ năng', tt.ab], ...Object.entries(tt.tags)].filter(x => x[1] > 0.5);
@@ -935,10 +940,10 @@ function renderUnitPane() {
     `<div class="card"><div class="sub">Tới ${T.toFixed(2)}s</div><table class="kv">` +
     `<tr><td>Gây sát thương</td><td>${fmt(dealt)}</td></tr>` + brk.map(([k, v]) => `<tr><td style="padding-left:10px">${esc(k)}</td><td>${fmt(v)}</td></tr>`).join('') +
     `<tr><td>Chịu sát thương</td><td>${fmt(taken)}</td></tr><tr><td>Hồi máu</td><td>${fmt(tt.heal)}</td></tr><tr><td>Nhận khiên</td><td>${fmt(tt.shield)}</td></tr></table></div>` +
-    (d.ability ? `<div class="card"><div class="sub">Kỹ năng · ${esc(d.ability.name)}</div><div class="desc">${esc(cleanDesc(d.ability.desc || ''))}</div>` +
+    (d.ability ? `<div class="card"><div class="sub">Kỹ năng · ${esc(abName(m.name))}</div><div class="desc">${esc(cleanDesc(abDesc(m.name) || ''))}</div>` +
       (def.notes ? `<div class="desc" style="color:var(--dim)">Sim: ${esc(def.notes)}</div>` : '') + '</div>' : '') +
     (m.items.length ? `<div class="card"><div class="sub">Trang bị</div>${m.items.map(n => { const ic = ITEM_EDGE[(SET_ITEMS[n] || {}).category];
-      return `<span class="chip"${ic ? ` style="box-shadow:inset 0 0 0 3px ${ic}"` : ''}>${esc(n)}</span>`; }).join('')}</div>` : '');
+      return `<span class="chip"${ic ? ` style="box-shadow:inset 0 0 0 3px ${ic}"` : ''}>${esc(itName(n))}</span>`; }).join('')}</div>` : '');
 }
 function cleanDesc(d) { return String(d).replace(/<br\s*\/?>/g, '\n').replace(/\\n|\r/g, '\n').replace(/<[^>]+>/g, '').replace(/%i:scale(\w+)%/g, '($1)').replace(/&nbsp;/g, ' ').replace(/\n{3,}/g, '\n\n'); }
 // sát thương: thanh ngang xếp chồng theo loại; thứ tự cố định theo tổng cuối trận (không nhảy khi phát)
@@ -953,7 +958,7 @@ function renderDmgPane() {
     const d = now[u], m = rec.units[u], tot = val(d, dmgMode);
     const parts = dmgMode === 'heal' ? seg(d.heal, '#2f9e5f') + seg(d.shield, '#8b95a7') : seg(d[dmgMode].physical, 'var(--phys)') + seg(d[dmgMode].magic, 'var(--magic)') + seg(d[dmgMode].true, 'var(--true)');
     const tip = dmgMode === 'heal' ? `Hồi máu ${fmt(d.heal)} · khiên ${fmt(d.shield)}` : `Vật lý ${fmt(d[dmgMode].physical)} · Phép ${fmt(d[dmgMode].magic)} · Chuẩn ${fmt(d[dmgMode].true)}`;
-    return `<div class="brow${+u === selected ? ' sel' : ''}" data-sel="${u}" title="${esc(m.label)}: ${tip}"><div class="bname"><i style="background:${TEAM_COL[m.team]}"></i>${esc(m.label)} ${'★'.repeat(m.star)}</div>` +
+    return `<div class="brow${+u === selected ? ' sel' : ''}" data-sel="${u}" title="${esc(unitLabel(m))}: ${tip}"><div class="bname"><i style="background:${TEAM_COL[m.team]}"></i>${esc(unitLabel(m))} ${'★'.repeat(m.star)}</div>` +
       `<div class="btrack">${parts}</div><div class="bval">${fmt(tot)}</div></div>`;
   }).join('');
   const legend = dmgMode === 'heal' ? '<span><i style="background:#2f9e5f"></i>Hồi máu</span><span><i style="background:#8b95a7"></i>Khiên</span>'
@@ -992,7 +997,7 @@ function drawHpChart() {
     const last = pts[pts.length - 1];
     if (rec.units[uid].deadAt != null) { hp2.fillStyle = TEAM_COL[m.team]; hp2.beginPath(); hp2.arc(X(last[0]), Y(0), sel ? 4 : 3, 0, Math.PI * 2); hp2.fill(); }
     if (sel) { hp2.globalAlpha = 1; hp2.fillStyle = '#e6e9ef'; hp2.textAlign = 'left'; hp2.font = '600 11px Segoe UI, sans-serif';
-      const lx = Math.min(X(last[0]) + 5, W - 70); hp2.fillText(m.label, lx, Y(last[1]) - 5); }
+      const lx = Math.min(X(last[0]) + 5, W - 70); hp2.fillText(unitLabel(m), lx, Y(last[1]) - 5); }
   }
   hp2.globalAlpha = 1;
   hp2.strokeStyle = '#f0c24b'; hp2.lineWidth = 1.5; hp2.beginPath(); hp2.moveTo(X(T), mt); hp2.lineTo(X(T), H - mb); hp2.stroke();
@@ -1000,7 +1005,7 @@ function drawHpChart() {
     if (hpHover.p) { hp2.fillStyle = TEAM_COL[rec.units[hpHover.uid].team]; hp2.strokeStyle = '#151a22'; hp2.lineWidth = 2; hp2.beginPath(); hp2.arc(X(hpHover.p[0]), Y(hpHover.p[1]), 4.5, 0, Math.PI * 2); hp2.fill(); hp2.stroke(); } }
   // bảng giá trị tại T (thay cho xem bằng màu)
   const rowsHtml = [0, 1].map(tm => Object.keys(rec.units).filter(u => rec.units[u].team === tm && !rec.units[u].summon).map(u => { const a = uAt(u, fIdx(T));
-    return a ? `<tr data-sel="${u}" style="cursor:pointer${+u === selected ? ';background:#262f3d' : ''}"><td><span style="color:${TEAM_COL[tm]}">●</span> ${esc(rec.units[u].label)}</td><td>${Math.ceil(a[F.HP])} / ${Math.round(a[F.MAXHP])}</td></tr>` : ''; }).join('')).join('');
+    return a ? `<tr data-sel="${u}" style="cursor:pointer${+u === selected ? ';background:#262f3d' : ''}"><td><span style="color:${TEAM_COL[tm]}">●</span> ${esc(unitLabel(rec.units[u]))}</td><td>${Math.ceil(a[F.HP])} / ${Math.round(a[F.MAXHP])}</td></tr>` : ''; }).join('')).join('');
   $('hpTable').innerHTML = `<div class="sub" style="margin-top:12px">Máu lúc ${T.toFixed(2)}s</div><table class="kv">${rowsHtml}</table>`;
   $('hpTable').querySelectorAll('[data-sel]').forEach(b => b.onclick = () => { selected = +b.dataset.sel; panelDirty = true; drawHpChart(); });
 }
@@ -1014,7 +1019,7 @@ hpc.addEventListener('pointermove', e => {
   const tip = $('tip');
   if (best && bd < 0.12) { const sr = stage.getBoundingClientRect(); tip.hidden = false;
     tip.style.left = Math.max(4, e.clientX - sr.left - 180) + 'px'; tip.style.top = (e.clientY - sr.top + 10) + 'px';
-    tip.innerHTML = `<b style="color:${TEAM_COL[rec.units[best.uid].team]}">${esc(rec.units[best.uid].label)}</b> · ${best.p[0].toFixed(2)}s<br>Máu ${Math.ceil(best.p[2])} / ${Math.round(best.p[3])} (${Math.round(best.p[1] * 100)}%)`; }
+    tip.innerHTML = `<b style="color:${TEAM_COL[rec.units[best.uid].team]}">${esc(unitLabel(rec.units[best.uid]))}</b> · ${best.p[0].toFixed(2)}s<br>Máu ${Math.ceil(best.p[2])} / ${Math.round(best.p[3])} (${Math.round(best.p[1] * 100)}%)`; }
   else tip.hidden = true;
   drawHpChart();
 });

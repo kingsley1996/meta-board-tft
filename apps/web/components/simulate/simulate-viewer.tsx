@@ -2,19 +2,20 @@
 
 import { useEffect } from 'react';
 import { initViewer } from './viewer-app';
+import type { SimLocale } from '@/lib/simulate-locale';
 import { VIEWER_CSS } from './viewer-style';
 import { VIEWER_SHELL } from './viewer-shell';
 
-export function SimulateViewer({ builderUrl, homeUrl }: { builderUrl: string; homeUrl: string }) {
+export function SimulateViewer({ builderUrl, homeUrl, locale }: { builderUrl: string; homeUrl: string; locale: SimLocale }) {
   useEffect(() => {
     let cleanup: (() => void) | undefined;
     // Defer past React StrictMode's dev-only setup/cleanup/setup cycle so the legacy init runs once.
-    const timer = window.setTimeout(() => { cleanup = initViewer(); }, 0);
+    const timer = window.setTimeout(() => { cleanup = initViewer({ locale }); }, 0);
     return () => {
       window.clearTimeout(timer);
       cleanup?.();
     };
-  }, []);
+  }, [locale]);
 
   return (
     <>
