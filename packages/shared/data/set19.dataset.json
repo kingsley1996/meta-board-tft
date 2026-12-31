@@ -7029,29 +7029,7 @@
             "destination": "castOrigin"
           }
         ],
-        "effects": [
-          {
-            "kind": "damage",
-            "amount": [
-              320,
-              480,
-              2000
-            ],
-            "damageType": "magic",
-            "targets": "highestHpEnemies",
-            "count": 2,
-            "visuals": [
-              {
-                "kind": "burst",
-                "color": "magic",
-                "anchor": "target",
-                "duration": 0.4,
-                "radius": 0.6,
-                "_perHit": true
-              }
-            ]
-          }
-        ],
+        "effects": [],
         "castStartEffects": [
           {
             "kind": "visual",
@@ -7062,6 +7040,13 @@
                 "color": "magic",
                 "anchor": "source",
                 "duration": 0.4
+              },
+              {
+                "kind": "burst",
+                "color": "magic",
+                "anchor": "target",
+                "duration": 0.4,
+                "radius": 0.6
               }
             ]
           }
@@ -8022,7 +8007,7 @@
         "movementPhases": [
           {
             "trigger": "castStart",
-            "delay": 1.3,
+            "delay": 1.8,
             "targetSelector": "farthestEnemy",
             "targetRadius": 4,
             "mode": "blink",
@@ -8036,7 +8021,8 @@
                   2500
                 ],
                 "damageType": "magic",
-                "targets": "current"
+                "targets": "current",
+                "effectTag": "finale"
               }
             ]
           }

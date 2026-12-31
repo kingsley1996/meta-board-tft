@@ -571,6 +571,12 @@ Nhóm ưu tiên sửa nặng trước:
 - Thêm test integration cho Locke (target furthest trong 4 hex, mark stack làm final damage ×1.45) và Aurora (3 target chỉ nhận tổng 3 spell hit, không phải 7).
 - Test engine **299 pass**.
 
+### Phase 3.35 — Đối chiếu Locke/Aurora với sample4 và chỉnh sát reference (commit tiếp theo)
+
+- **Locke**: sample4 xác nhận 3 nail bắn cách nhau 1/3s (bắt đầu castStart+0.767s), mỗi nail nổ bán kính 1 hex quanh mục tiêu furthest trong 4 hex, stack +1 Locke Mark lên mọi enemy trúng mỗi nail, rồi finale ở castStart+1.8s nhắm mục tiêu furthest; đã cập nhật module + movementPhase delay 1.8/mode blink/effectTag `finale` và hit test target/AoE/mark.
+- **Aurora**: sample4 xác nhận blast chỉ trúng enemy trên **best line rộng 1 hex mỗi bên** (6 enemy trong sample), 2 enemy current-HP cao nhất trên line nhận primary, còn lại nhận secondary; gộp thành 1 effect snapshot để tránh primary làm đổi thứ hạng secondary; sửa blink `awayFromTarget` chọn tile xa target nhất trong maxDistance (giúp local sample4 trúng đúng tập 6 target như reference).
+- Test engine **299 pass**.
+
 ### Phase 4 — Item & Augment
 
 - Items: stats tự động từ lookup; passive theo trigger framework; ưu tiên core item (Bloodthirster, Blue Buff, Crownguard, Deathblade, Ionic Spark, Rabadon, Shojin, Last Whisper, Void Staff, Morello, Red Buff, Sunfire, Bramble, Dragon's Claw, Warmog, Protector, Sterak, Edge of Night, Giant Slayer, JG/IE, Striker's Flail, Adaptive Helm, Gargoyle, Guinsoo, Nashor, etc.) rồi artifact/radiant/emblem.

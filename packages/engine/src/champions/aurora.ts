@@ -2,17 +2,17 @@ import { abilityValue } from "../systems/damage.ts";
 import type { AbilityEffect, UnitRuntime } from "../types.ts";
 import type { ChampionBehavior } from "./types.ts";
 
-// Aurora — blast deals primary damage (dataset) and secondary damage to all
-// other enemies (excluding the 2 highest-Health targets).
+// Aurora — blinks away, blasts the best enemy line: the 2 highest-Health
+// enemies in that line take primary damage, the rest of the line take secondary.
 export const auroraBehavior: ChampionBehavior = {
   abilityEffectsForCast(unit: UnitRuntime): AbilityEffect[] {
     return [{
       kind: "damage",
-      amount: abilityValue(unit, "MagicDamageCalc1", [95, 145, 1500]),
+      amount: abilityValue(unit, "MagicDamageCalc2", [320, 480, 2000]),
+      secondaryAmount: abilityValue(unit, "MagicDamageCalc1", [95, 145, 1500]),
+      primaryTargetCount: 2,
       damageType: "magic",
-      targets: "allEnemies",
-      excludeHighestHpCount: 2,
-      effectTag: "Aurora secondary",
+      targets: "bestLine",
     }];
   },
 };

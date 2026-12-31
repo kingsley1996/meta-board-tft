@@ -7,7 +7,7 @@ import {
 import { championBehaviorFor } from "./champions/registry.ts";
 import { resetTangoBurnedTargets } from "./champions/twisted-fate.ts";
 import type { ChampionLethalPassive, ChampionStatusOptions, PassiveFxTrigger, PassiveFxEmit } from "./champions/types.ts";
-import { distance, euclideanDistance, inBounds, key, linePositions, neighbors, positionToWorld, sameHex, shortestPath, tilesInRadius } from "./hex.ts";
+import { distance, euclideanDistance, inBounds, key, linePositions, neighbors, positionToWorld, rayPositions, sameHex, shortestPath, tilesInRadius } from "./hex.ts";
 import { DeterministicRng } from "./rng.ts";
 import { getOvertimeState, resolveRules } from "./rules.ts";
 import type { GameRules } from "./rules.ts";
@@ -1633,6 +1633,12 @@ export class CombatEngine {
       return;
     }
     const targetDivisor = effect.splitAmongTargets ? Math.max(1, targets.length) : 1;
+    const primaryIds = effect.secondaryAmount !== undefined && effect.primaryTargetCount !== undefined
+      ? new Set([...targets]
+        .sort((a, b) => b.hp - a.hp || a.id.localeCompare(b.id, undefined, { numeric: true }))
+        .slice(0, effect.primaryTargetCount)
+        .map((target) => target.id))
+      : undefined;
     for (const [targetIndex, target] of targets.entries()) {
       const repeats = effect.repeat ?? 1;
       for (let repeat = 0; repeat < repeats; repeat += 1) {
@@ -1680,7 +1686,10 @@ export class CombatEngine {
             effect.minimumFalloff ?? 0,
             1 - (effect.falloffPerTarget ?? 0) * targetIndex,
           );
-          const base = this.effectAmount(source, effect) * falloff * chainFalloff / targetDivisor;
+          const rawAmount = effect.secondaryAmount !== undefined && primaryIds && !primaryIds.has(target.id)
+            ? this.effectAmount(source, { ...effect, amount: effect.secondaryAmount })
+            : this.effectAmount(source, effect);
+          const base = rawAmount * falloff * chainFalloff / targetDivisor;
           const type = effect.damageType ?? "magic";
           const crit = (type === "physical" || this.hasPrecision(source)) && effect.canCrit !== false ? this.rollCrit(source) : false;
           const targetHpBefore = target.hp;
@@ -1990,33 +1999,14 @@ export class CombatEngine {
 
     if (phase.destination === "awayFromTarget") {
       if (!target) return null;
-      const origin = positionToWorld(mover.position);
-      const targetPoint = positionToWorld(target.position);
-      const dx = origin.x - targetPoint.x;
-      const dy = origin.y - targetPoint.y;
-      const magnitude = Math.hypot(dx, dy) || 1;
-      const desired = phase.maxDistance === undefined
-        ? null
-        : {
-          x: origin.x + (dx / magnitude) * phase.maxDistance,
-          y: origin.y + (dy / magnitude) * phase.maxDistance,
-        };
       const candidates = tilesInRadius(mover.position, Math.max(1, phase.maxDistance ?? 12))
         .filter((position) => !sameHex(position, mover.position) && available(position))
         .filter((position) => phase.maxDistance === undefined
           || euclideanDistance(mover.position, position) <= phase.maxDistance + 0.15);
-      candidates.sort((a, b) => {
-        if (desired) {
-          const pointA = positionToWorld(a);
-          const pointB = positionToWorld(b);
-          return Math.hypot(pointA.x - desired.x, pointA.y - desired.y)
-            - Math.hypot(pointB.x - desired.x, pointB.y - desired.y)
-            || key(a).localeCompare(key(b));
-        }
-        return euclideanDistance(b, target.position) - euclideanDistance(a, target.position)
-          || pathLength(a) - pathLength(b)
-          || key(a).localeCompare(key(b));
-      });
+      candidates.sort((a, b) =>
+        euclideanDistance(b, target.position) - euclideanDistance(a, target.position)
+        || pathLength(a) - pathLength(b)
+        || key(a).localeCompare(key(b)));
       const position = candidates[0];
       return position ? { position, contacts: [] } : null;
     }
@@ -2333,7 +2323,7 @@ export class CombatEngine {
   }
 
   private effectTargets(source: UnitRuntime, effect: AbilityEffect): UnitRuntime[] {
-    if (effect.targetId) {
+    if (effect.targetId && (effect.targets === undefined || effect.targets === "current")) {
       const locked = this.unitById.get(effect.targetId);
       return locked && locked.team !== source.team && isTargetable(locked) ? [locked] : [];
     }
@@ -2343,7 +2333,9 @@ export class CombatEngine {
 
   private selectEffectTargets(source: UnitRuntime, effect: AbilityEffect): UnitRuntime[] {
     const selector = effect.targets ?? "current";
-    const current = source.targetId ? this.unitById.get(source.targetId) : undefined;
+    const current = effect.targetId
+      ? this.unitById.get(effect.targetId)
+      : source.targetId ? this.unitById.get(source.targetId) : undefined;
     const withinRadius = (unit: UnitRuntime) =>
       effect.radius === undefined || distance(source.position, unit.position) <= effect.radius;
     if (selector === "self") return [source];
@@ -2389,10 +2381,28 @@ export class CombatEngine {
         .slice(0, effect.count ?? 1);
     }
     if (selector === "furthestEnemies" || selector === "farthestEnemy") {
+      const distanceFn = effect.radius !== undefined ? distance : euclideanDistance;
       const targets = this.units
       .filter((unit) => unit.team !== source.team && isTargetable(unit) && withinRadius(unit))
-      .sort((a, b) => euclideanDistance(source.position, b.position) - euclideanDistance(source.position, a.position) || a.id.localeCompare(b.id));
+      .sort((a, b) => distanceFn(source.position, b.position) - distanceFn(source.position, a.position) || a.id.localeCompare(b.id, undefined, { numeric: true }));
       return targets.slice(0, selector === "farthestEnemy" ? 1 : effect.count ?? 1);
+    }
+    if (selector === "bestLine") {
+      const enemies = this.units.filter((unit) => unit.team !== source.team && isTargetable(unit));
+      let best: UnitRuntime[] = [];
+      for (let direction = 0; direction < 6; direction += 1) {
+        const tiles = new Set<string>();
+        for (const position of rayPositions(source.position, direction)) {
+          tiles.add(key(position));
+          for (const adjacent of neighbors(position)) tiles.add(key(adjacent));
+        }
+        const onLine = enemies.filter((unit) => tiles.has(key(unit.position)));
+        if (onLine.length > best.length) best = onLine;
+      }
+      const sorted = [...best].sort((a, b) => b.hp - a.hp || a.id.localeCompare(b.id));
+      if (effect.includeHighestHpCount !== undefined) return sorted.slice(0, effect.includeHighestHpCount);
+      if (effect.excludeHighestHpCount !== undefined) return sorted.slice(effect.excludeHighestHpCount);
+      return sorted;
     }
     if (selector === "nearestToCurrent" && current) {
       return this.units

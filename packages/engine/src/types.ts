@@ -52,12 +52,15 @@ export interface AbilityEffect {
   kind: "damage" | "damageOverTime" | "healOverTime" | "heal" | "shield" | "status" | "removeStatus" | "stun" | "root" | "silence" | "disarm" | "untargetable" | "dash" | "attackSpeed" | "maxHealth" | "missiles" | "summon" | "revive" | "zone" | "visual";
   amount?: StarScalar | StatScaling;
   amountMode?: "perTick" | "total";
+  // Secondary damage for targets outside the top `primaryTargetCount` health pool.
+  secondaryAmount?: StarScalar | StatScaling;
+  primaryTargetCount?: number;
   zoneDamagePerSecond?: StarScalar | StatScaling;
   duration?: StarScalar;
   delay?: number;
   repeatInterval?: number;
   damageType?: DamageType;
-  targets?: "self" | "current" | "lowestHp" | "lowestHpEnemies" | "highestHpEnemies" | "nearestEnemies" | "nearestToCurrent" | "farthestEnemy" | "furthestEnemies" | "adjacentEnemies" | "nearestAllies" | "lowestHpAlly" | "lowestHpDamagedAlly" | "adjacentAllies" | "allEnemies" | "allAllies" | "allAlliesExceptSelf" | "line";
+  targets?: "self" | "current" | "lowestHp" | "lowestHpEnemies" | "highestHpEnemies" | "nearestEnemies" | "nearestToCurrent" | "farthestEnemy" | "furthestEnemies" | "adjacentEnemies" | "nearestAllies" | "lowestHpAlly" | "lowestHpDamagedAlly" | "adjacentAllies" | "allEnemies" | "allAllies" | "allAlliesExceptSelf" | "line" | "bestLine";
   radius?: number;
   lineLength?: number;
   // Locks the effect to a specific target chosen when the cast starts (e.g. Tristana bombs).
@@ -84,6 +87,7 @@ export interface AbilityEffect {
   healPercentDamage?: number;
   includeCenter?: boolean;
   excludeHighestHpCount?: number;
+  includeHighestHpCount?: number;
   count?: number;
   repeat?: number;
   // Separate simultaneous instances of a damage-over-time effect (e.g. Renata's 2 Toxin stacks).

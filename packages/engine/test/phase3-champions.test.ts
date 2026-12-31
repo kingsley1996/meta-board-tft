@@ -919,12 +919,14 @@ test("Bard meep wave uses per-target falloff and Seraphine forms add notes", () 
 });
 
 
-test("Aurora adds secondary blast to other enemies and Lux refunds Mana on kill", () => {
+test("Aurora primary/secondary blast and Lux refund Mana on kill", () => {
   const aurora = championUnit("DA_Aurora19", 2);
-  const secondary = auroraBehavior.abilityEffectsForCast!(aurora)[0];
-  assert.equal(secondary?.targets, "allEnemies");
-  assert.equal(secondary?.excludeHighestHpCount, 2);
-  assert.equal(secondary?.amount, 145);
+  const effects = auroraBehavior.abilityEffectsForCast!(aurora);
+  assert.equal(effects.length, 1);
+  assert.equal(effects[0]?.targets, "bestLine");
+  assert.equal(effects[0]?.primaryTargetCount, 2);
+  assert.equal(effects[0]?.amount, 480);
+  assert.equal(effects[0]?.secondaryAmount, 145);
 
   const lux = championUnit("DA_Lux19", 2);
   lux.mana = 10;

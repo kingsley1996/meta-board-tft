@@ -51,19 +51,34 @@ export function neighbors(position: HexPosition): HexPosition[] {
     .filter((p) => inBounds(p.col, p.row));
 }
 
+export const HEX_DIRECTIONS = [
+  [1, -1, 0], [-1, 1, 0], [1, 0, -1],
+  [-1, 0, 1], [0, 1, -1], [0, -1, 1],
+] as const;
+
+export function rayPositions(start: HexPosition, directionIndex: number): HexPosition[] {
+  const ac = cube(start);
+  const direction = HEX_DIRECTIONS[directionIndex] ?? HEX_DIRECTIONS[0]!;
+  const tiles: HexPosition[] = [];
+  for (let step = 1; step <= 32; step += 1) {
+    const x = ac.x + direction[0] * step;
+    const z = ac.z + direction[2] * step;
+    const position = { col: x + (z - (z & 1)) / 2, row: z };
+    if (!inBounds(position.col, position.row)) break;
+    tiles.push(position);
+  }
+  return tiles;
+}
+
 export function linePositions(start: HexPosition, target: HexPosition, length: number): HexPosition[] {
   const ac = cube(start);
   const tc = cube(target);
   const dx = tc.x - ac.x;
   const dy = tc.y - ac.y;
   const dz = tc.z - ac.z;
-  const directions = [
-    [1, -1, 0], [-1, 1, 0], [1, 0, -1],
-    [-1, 0, 1], [0, 1, -1], [0, -1, 1],
-  ] as const;
-  let best: readonly [number, number, number] = directions[0]!;
+  let best: readonly [number, number, number] = HEX_DIRECTIONS[0]!;
   let bestDot = Number.NEGATIVE_INFINITY;
-  for (const direction of directions) {
+  for (const direction of HEX_DIRECTIONS) {
     const dot = dx * direction[0] + dy * direction[1] + dz * direction[2];
     if (dot > bestDot) {
       bestDot = dot;

@@ -39,6 +39,10 @@ Ngày kiểm tra: 2026-12-30 (cập nhật sau Phase 0 của `docs/ENGINE-IMPROV
 - **Aurora**: sửa primary blast bị `repeat: 3` khiến damage to gấp 3 lần; giờ primary 1 hit cho 2 mục tiêu highest HP + secondary 1 hit cho phần còn lại.
 - **Locke**: sửa targeting: 3 nail nhắm furthest enemy trong 4 hex, stack 3 Locke Mark lên mục tiêu hit, blink tới đúng mục tiêu đó rồi final damage; damage amp tính theo số stack mark.
 
+### Cập nhật Phase 3.35 — đối chiếu sample4 cho Locke/Aurora
+- Đã đối chiếu `response-sample4`: Locke nail AoE 1 hex quanh furthest trong 4 hex, spacing 1/3s sau impactDelay, mark stack mỗi nail, finale castStart+1.8s; Aurora best-line width 1 hex, primary 2 enemy current-HP cao nhất trên line + secondary phần còn lại, blink away chọn tile xa target nhất.
+- Sau chỉnh sửa, local sample4 Aurora trúng đúng tập 6 target như reference; Locke cast1 trúng AoE quanh furthest, finale đúng target; sai số giá trị còn lại do crit/Renegade/timing toàn cục chưa parity tuyệt đối.
+
 ## 4. Lỗi/cơ chế còn thiếu hoặc sai (ưu tiên cao)
 1. **Status modifiers (Phase 1)**: `AbilityEffect.statusModifiers` đã áp dụng cho Lillia/Garen Weaken, Malzahar Shred, Yorick Slow, Vayne Darkest Hour, Leona MR shred, Xayah shred, Swain Demon Form Damage Amp, Wukong Resist Steal/Stolen Defenses, Evelynn Malice durability; còn `Country`/`Melodic Heart`... chưa gắn modifier. Item Void Staff/Last Whisper/Tango đã trigger trên attack+spell với dedupe nhưng cần test reference lại.
 2. **Trait coverage**: sau Phase 2 có 8 implemented (thêm Choreographer, Emo, Country) và K/DA/Heartsteel partial; K/DA còn DOT 15★/4-star 21★, Heartsteel thiếu Bias; còn 21 trait unsupported gồm True Damage, Rock, Manager, Beach Pop, Melodic Heart, Windblessed, Goth, Synthwave, Hype Man, One Monster Band, Record Mogul, Mariachi, Composer, 8-Bit, Producer, Freestyle, EDM...; Boy Band/Bodyguard/Disco/Classical vẫn partial.

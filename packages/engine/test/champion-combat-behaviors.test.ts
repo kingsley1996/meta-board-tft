@@ -563,12 +563,13 @@ test("Akali K/DA ignite only damages Painted enemies", () => {
 });
 
 
-test("Aurora's primary blast hits the two highest-Health enemies once, not three times", () => {
+test("Aurora's best-line blast hits each enemy in the line once with primary for top 2 HP", () => {
   const data = structuredClone(dataset);
   const aurora = data.champions.DA_Aurora19!;
   aurora.stats.initialMana = 60;
   aurora.stats.mana = 60;
   aurora.ability.castTime = 0.2;
+  aurora.ability.movementPhases = [];
   const dummy = data.champions.DA_Braum19!;
   dummy.stats.hp = 100000;
   dummy.stats.damage = 0;
@@ -579,21 +580,25 @@ test("Aurora's primary blast hits the two highest-Health enemies once, not three
   const record = simulateBattle(data, fixtureInput({
     setup: [
       { id: "aurora", championId: "DA_Aurora19", team: 0, position: { col: 3, row: 7 }, star: 2 },
-      { id: "a", championId: "DA_Braum19", team: 1, position: { col: 1, row: 0 }, star: 1 },
-      { id: "b", championId: "DA_Braum19", team: 1, position: { col: 2, row: 0 }, star: 1 },
-      { id: "c", championId: "DA_Braum19", team: 1, position: { col: 3, row: 0 }, star: 1 },
+      { id: "a", championId: "DA_Braum19", team: 1, position: { col: 4, row: 7 }, star: 1 },
+      { id: "b", championId: "DA_Braum19", team: 1, position: { col: 5, row: 7 }, star: 1 },
+      { id: "c", championId: "DA_Braum19", team: 1, position: { col: 6, row: 7 }, star: 1 },
     ],
     options: { ...fixtureInput().options, traits: false, maxTime: 2.5 },
   }));
   const hits = record.ev.filter((event) => event.k === "dmg" && event.src === "aurora" && event.tag === "spell" && event.t < 2);
-  assert.equal(hits.length, 3, "primary hits 2 highest-Health enemies, secondary hits the third once");
-  assert.deepEqual(dataset.champions.DA_Aurora19!.ability.effects.find((effect) => effect.kind === "damage")?.repeat, undefined);
-  const secondary = auroraBehavior.abilityEffectsForCast!(championUnit("DA_Aurora19", 2))[0];
-  assert.equal(secondary?.excludeHighestHpCount, 2);
-  assert.equal(secondary?.amount, 145);
+  assert.equal(hits.length, 3, "primary hits 2 highest-HP line enemies and secondary hits the third once");
+  assert.deepEqual(hits.map((event) => event.amount ?? 0).sort((a, b) => a - b), [145, 480, 480]);
+  const effects = auroraBehavior.abilityEffectsForCast!(championUnit("DA_Aurora19", 2));
+  assert.equal(effects.length, 1);
+  assert.equal(effects[0]?.targets, "bestLine");
+  assert.equal(effects[0]?.primaryTargetCount, 2);
+  assert.equal(effects[0]?.amount, 480);
+  assert.equal(effects[0]?.secondaryAmount, 145);
+  assert.deepEqual(dataset.champions.DA_Aurora19!.ability.effects, []);
 });
 
-test("Locke nails and teleport target the furthest enemy within 4 hexes and marks stack", () => {
+test("Locke nails hit a 1-hex area around the furthest target within 4 hexes, stack marks, then finale", () => {
   const data = structuredClone(dataset);
   const locke = data.champions.DA_Locke19!;
   locke.stats.initialMana = 25;
@@ -612,22 +617,24 @@ test("Locke nails and teleport target the furthest enemy within 4 hexes and mark
     setup: [
       { id: "locke", championId: "DA_Locke19", team: 0, position: { col: 3, row: 7 }, star: 2 },
       { id: "near", championId: "DA_Braum19", team: 1, position: { col: 3, row: 6 }, star: 1 },
-      { id: "far", championId: "DA_Rakan19", team: 1, position: { col: 3, row: 3 }, star: 1 },
-      { id: "tooFar", championId: "DA_Jinx19", team: 1, position: { col: 0, row: 0 }, star: 1 },
+      { id: "far", championId: "DA_Jinx19", team: 1, position: { col: 3, row: 3 }, star: 1 },
+      { id: "adjacent", championId: "DA_Jinx19", team: 1, position: { col: 3, row: 4 }, star: 1 },
+      { id: "tooFar", championId: "DA_Braum19", team: 1, position: { col: 0, row: 0 }, star: 1 },
     ],
-    options: { ...fixtureInput().options, traits: false, maxTime: 2 },
+    options: { ...fixtureInput().options, traits: false, maxTime: 2.5 },
   }));
-  const firstCastHits = record.ev.filter((event) => event.k === "dmg" && event.src === "locke" && event.t <= 1.3);
-  const nailHits = firstCastHits.filter((event) => event.effectTag === "Soul Nail");
-  assert.equal(nailHits.length, 3);
-  assert.ok(nailHits.every((event) => event.tgt === "far"), "nails must hit the furthest enemy within 4 hexes");
-  const final = firstCastHits.find((event) => event.tag === "spell" && event.rawDamage === 185);
-  assert.ok(final, "teleport final damage should hit the furthest enemy");
-  assert.equal(final?.tgt, "far");
-  assert.equal(final?.amount, 270, "three marks amplify the teleport damage by 45%");
-  assert.equal(record.ev.some((event) => event.k === "dmg" && event.src === "locke" && event.tgt === "tooFar" && event.t <= 1.4), false);
-  assert.ok(Math.abs(lockeBehavior.damageAmp!(championUnit("DA_Locke19", 2), {
+  const hits = record.ev.filter((event) => event.k === "dmg" && event.src === "locke" && event.t <= 1.9);
+  const nailHits = hits.filter((event) => event.effectTag === "nail");
+  assert.equal(nailHits.length, 6, "three nails hit the furthest target and its adjacent enemy");
+  assert.deepEqual([...new Set(nailHits.map((event) => event.tgt))].sort(), ["adjacent", "far"]);
+  assert.deepEqual(nailHits.filter((event) => event.tgt === "far").map((event) => event.amount), [20, 25, 30]);
+  const finale = hits.find((event) => event.effectTag === "finale");
+  assert.ok(finale, "finale should resolve after the third nail");
+  assert.equal(finale?.tgt, "far");
+  assert.ok(Math.abs((finale?.t ?? 0) - 1.8) < 1e-9);
+  assert.deepEqual(record.ev.some((event) => event.k === "dmg" && event.src === "locke" && event.tgt === "tooFar" && event.t <= 1.9), false);
+  const finalAmp = Math.abs(lockeBehavior.damageAmp!(championUnit("DA_Locke19", 2), {
     statuses: [{ effectType: "Locke Mark", stacks: 3 }],
-  } as unknown as UnitRuntime) - 0.45) < 1e-9);
-  assert.equal(lockeBehavior.abilityEffectsForCast!(championUnit("DA_Locke19", 2)).find((effect) => effect.kind === "damage")?.targets, "farthestEnemy");
+  } as unknown as UnitRuntime) - 0.45);
+  assert.ok(finalAmp < 1e-9);
 });

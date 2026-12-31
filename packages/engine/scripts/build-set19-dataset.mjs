@@ -771,6 +771,7 @@ const championBehaviorDriven = new Set([
   "DA_Nidalee19",
   "DA_Shyvana19",
   "DA_Locke19",
+  "DA_Aurora19",
 ]);
 
 const observedAbilityOverrides = {
@@ -1258,9 +1259,7 @@ const observedAbilityOverrides = {
           destination: "castOrigin",
         },
       ],
-      effects: [
-        abilityDamage(unit, "MagicDamageCalc2", "magic", "highestHpEnemies", { count: 2 }),
-      ],
+      effects: [],
     };
   },
   DA_Garen19(unit) {
@@ -1348,12 +1347,12 @@ const observedAbilityOverrides = {
       status: "partial",
       movementPhases: [{
         trigger: "castStart",
-        delay: 1.3,
+        delay: 1.8,
         targetSelector: "farthestEnemy",
         targetRadius: curveValue(unit, "SearchHexRange") ?? 4,
         mode: "blink",
         destination: "adjacentToTarget",
-        onArrival: [abilityDamage(unit, "MagicDamageCalc3", "magic", "current")],
+        onArrival: [abilityDamage(unit, "MagicDamageCalc3", "magic", "current", { effectTag: "finale" })],
       }],
       effects: [],
     };
