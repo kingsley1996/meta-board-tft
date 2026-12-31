@@ -582,6 +582,11 @@ Nhóm ưu tiên sửa nặng trước:
 - Thêm `secondaryVisuals` cho AbilityEffect: Aurora blast phát burst `magic` tại từng enemy trúng line — primary radius `0.7`, secondary radius `0.45` (đúng sample4 FX); giữ cast transform/burst sẵn có.
 - Test kiểm tra local sample4 Aurora sinh đủ 6 burst tại thời điểm blast + FX cast.
 
+### Phase 3.37 — Đường line FX cho Aurora (commit tiếp theo)
+
+- Thêm `lineVisuals` + `bestLineDirection` trong engine: Aurora phát 1 vệt `line` màu magic dọc theo best line từ vị trí blink tới mép bàn, kèm burst primary/secondary tại từng enemy trúng.
+- Test sample4 local xác nhận có FX `line` + 6 burst tại thời điểm blast.
+
 ### Phase 4 — Item & Augment
 
 - Items: stats tự động từ lookup; passive theo trigger framework; ưu tiên core item (Bloodthirster, Blue Buff, Crownguard, Deathblade, Ionic Spark, Rabadon, Shojin, Last Whisper, Void Staff, Morello, Red Buff, Sunfire, Bramble, Dragon's Claw, Warmog, Protector, Sterak, Edge of Night, Giant Slayer, JG/IE, Striker's Flail, Adaptive Helm, Gargoyle, Guinsoo, Nashor, etc.) rồi artifact/radiant/emblem.

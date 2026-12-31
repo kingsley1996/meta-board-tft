@@ -104,6 +104,7 @@ export interface AbilityEffect {
   emitHitEvent?: boolean;
   visuals?: AbilityVisualEffect[];
   secondaryVisuals?: AbilityVisualEffect[];
+  lineVisuals?: AbilityVisualEffect[];
   zoneVisuals?: {
     throw?: ZoneSlashVisual;
     tick?: ZoneSlashVisual;

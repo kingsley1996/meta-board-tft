@@ -1582,6 +1582,9 @@ export class CombatEngine {
       return;
     }
     const targets = this.effectTargets(source, effect);
+    if (effect.kind === "damage" && effect.targets === "bestLine" && effect.lineVisuals?.length && targets.length) {
+      this.emitBestLineVisuals(source, effect.lineVisuals);
+    }
     if (effect.kind === "dash") {
       this.dash(source, targets[0]);
       return;
@@ -2336,6 +2339,47 @@ export class CombatEngine {
     return effect.requiresStatus ? targets.filter((target) => hasStatus(target, effect.requiresStatus!)) : targets;
   }
 
+  private bestLineDirection(source: UnitRuntime): number | undefined {
+    const enemies = this.units.filter((unit) => unit.team !== source.team && isTargetable(unit));
+    let bestDirection: number | undefined;
+    let bestCount = -1;
+    for (let direction = 0; direction < 6; direction += 1) {
+      const tiles = new Set<string>();
+      for (const position of rayPositions(source.position, direction)) {
+        tiles.add(key(position));
+        for (const adjacent of neighbors(position)) tiles.add(key(adjacent));
+      }
+      const count = enemies.filter((unit) => tiles.has(key(unit.position))).length;
+      if (count > bestCount) {
+        bestCount = count;
+        bestDirection = direction;
+      }
+    }
+    return bestCount > 0 ? bestDirection : undefined;
+  }
+
+  private emitBestLineVisuals(source: UnitRuntime, visuals: AbilityVisualEffect[]): void {
+    const direction = this.bestLineDirection(source);
+    if (direction === undefined) return;
+    const ray = rayPositions(source.position, direction);
+    const end = ray.at(-1);
+    if (!end) return;
+    const from = positionToWorld(source.position);
+    const to = positionToWorld(end);
+    for (const visual of visuals) {
+      const { anchor: _anchor, ...descriptor } = visual;
+      this.effects.push({
+        ...descriptor,
+        id: `fx${++this.effectSequence}`,
+        src: source.id,
+        t: this.time,
+        duration: visual.duration,
+        from,
+        to,
+      });
+    }
+  }
+
   private selectEffectTargets(source: UnitRuntime, effect: AbilityEffect): UnitRuntime[] {
     const selector = effect.targets ?? "current";
     const current = effect.targetId
@@ -2394,16 +2438,14 @@ export class CombatEngine {
     }
     if (selector === "bestLine") {
       const enemies = this.units.filter((unit) => unit.team !== source.team && isTargetable(unit));
-      let best: UnitRuntime[] = [];
-      for (let direction = 0; direction < 6; direction += 1) {
-        const tiles = new Set<string>();
-        for (const position of rayPositions(source.position, direction)) {
-          tiles.add(key(position));
-          for (const adjacent of neighbors(position)) tiles.add(key(adjacent));
-        }
-        const onLine = enemies.filter((unit) => tiles.has(key(unit.position)));
-        if (onLine.length > best.length) best = onLine;
+      const direction = this.bestLineDirection(source);
+      if (direction === undefined) return [];
+      const tiles = new Set<string>();
+      for (const position of rayPositions(source.position, direction)) {
+        tiles.add(key(position));
+        for (const adjacent of neighbors(position)) tiles.add(key(adjacent));
       }
+      const best = enemies.filter((unit) => tiles.has(key(unit.position)));
       const sorted = [...best].sort((a, b) => b.hp - a.hp || a.id.localeCompare(b.id));
       if (effect.includeHighestHpCount !== undefined) return sorted.slice(0, effect.includeHighestHpCount);
       if (effect.excludeHighestHpCount !== undefined) return sorted.slice(effect.excludeHighestHpCount);
