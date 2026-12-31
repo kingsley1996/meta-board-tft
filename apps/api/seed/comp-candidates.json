@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T05:19:41.676Z",
+  "generatedAt": "2026-12-31T08:31:36.397Z",
   "set": 19,
   "patch": "19.2",
   "sources": [
@@ -605,8 +605,8 @@
       "playstyle": "Fast 9 · Vladimir carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 4.3464,
-        "games": 46748,
+        "avg": 4.3373,
+        "games": 51540,
         "level": 9.03
       },
       "statsSource": "datatft",
@@ -767,7 +767,7 @@
       ],
       "slug": "jazz-vladimir-fast-9",
       "gaps": [],
-      "score": 0.265,
+      "score": 0.279,
       "rescued": null,
       "overlay": {
         "slug": "vladimir-classical",
@@ -787,8 +787,8 @@
       "playstyle": "Fast 8 · Xayah carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 4.5574,
-        "games": 28315,
+        "avg": 4.5609,
+        "games": 28722,
         "level": 8.82
       },
       "statsSource": "datatft",
@@ -1466,7 +1466,7 @@
     {
       "title": "Trickshot Draven",
       "titleVi": null,
-      "tier": "C",
+      "tier": "B",
       "situational": false,
       "style": "Reroll",
       "difficulty": 1,
@@ -1474,8 +1474,8 @@
       "playstyle": "Reroll · Draven carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 3.9814,
-        "games": 11264,
+        "avg": 3.9723,
+        "games": 11463,
         "level": 7.74
       },
       "statsSource": "datatft",
@@ -1603,7 +1603,7 @@
       "gaps": [
         "augments"
       ],
-      "score": 0.356,
+      "score": 0.403,
       "rescued": null,
       "overlay": null,
       "reason": "thiếu: augments"
@@ -1619,8 +1619,8 @@
       "playstyle": "Reroll · Bard carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 4.4906,
-        "games": 7014,
+        "avg": 4.4841,
+        "games": 7034,
         "level": 7.59
       },
       "statsSource": "datatft",
@@ -1780,12 +1780,12 @@
       "situational": true,
       "style": "Reroll",
       "difficulty": 2,
-      "trend": null,
+      "trend": "down",
       "playstyle": "Reroll · Galio carry",
       "playstyleVi": null,
       "stats": {
         "avg": 5.01,
-        "games": 6480,
+        "games": 6597,
         "level": 7
       },
       "statsSource": "MetaTFT",
@@ -1949,7 +1949,7 @@
     {
       "title": "Slayer Yasuo Yone",
       "titleVi": null,
-      "tier": "B",
+      "tier": "C",
       "situational": false,
       "style": "Fast 8",
       "difficulty": 3,
@@ -1971,13 +1971,34 @@
           "stars": null
         },
         {
-          "name": "Yasuo",
+          "name": "K'Sante",
+          "row": 1,
+          "col": 3,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Viego",
           "row": 3,
-          "col": 6,
+          "col": 3,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Leona",
+          "row": 3,
+          "col": 0,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Garen",
+          "row": 0,
+          "col": 4,
           "items": [
-            "Infinity Edge",
-            "Hand Of Justice",
-            "Sterak's Gage"
+            "Sterak's Gage",
+            "Crownguard",
+            "Gargoyle Stoneplate"
           ],
           "stars": null
         },
@@ -1993,43 +2014,22 @@
           "stars": null
         },
         {
-          "name": "Garen",
-          "row": 0,
-          "col": 4,
+          "name": "Yasuo",
+          "row": 3,
+          "col": 6,
           "items": [
-            "Sterak's Gage",
-            "Crownguard",
-            "Gargoyle Stoneplate"
+            "Infinity Edge",
+            "Hand Of Justice",
+            "Sterak's Gage"
           ],
-          "stars": null
-        },
-        {
-          "name": "Leona",
-          "row": 3,
-          "col": 0,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Viego",
-          "row": 3,
-          "col": 3,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "K'Sante",
-          "row": 1,
-          "col": 3,
-          "items": [],
           "stars": null
         }
       ],
       "early": [
         "Elise",
-        "Kayn",
+        "Katarina",
         "Sett",
-        "Katarina"
+        "Kayn"
       ],
       "carry": "Yasuo",
       "items": [
@@ -2050,22 +2050,39 @@
         "ECON",
         "COMBAT"
       ],
-      "alt": [],
+      "alt": [
+        {
+          "name": "Yasuo",
+          "stars": null,
+          "items": [
+            "Mittens",
+            "Gold Collector"
+          ]
+        },
+        {
+          "name": "Yone",
+          "stars": null,
+          "items": [
+            "Rapid Firecannon",
+            "Fishbones"
+          ]
+        }
+      ],
       "levelNine": [
+        {
+          "name": "Ahri",
+          "stars": null,
+          "items": []
+        },
         {
           "name": "Nidalee",
           "stars": null,
           "items": [
             "Slayer Emblem"
           ]
-        },
-        {
-          "name": "Ahri",
-          "stars": null,
-          "items": []
         }
       ],
-      "tips": "Prioritize Yasuo items > Tank Items > leftover on Yone. Aim for at least 1 combat augment that gives damage or survivability for your melee carries. Late game positioning can turn unwinnable fights to winnable if you can get Yasuo to wrap enemy backline.",
+      "tips": "ONLY FOR POSITIONING GENIUSES. Late game positioning can turn unwinnable fights to winnable if you can get Yasuo to wrap enemy backline. Prioritize Yasuo items > Tank Items > leftover on Yone. Aim for at least 1 combat augment that gives damage or survivability for your melee carries.",
       "tipsVi": null,
       "stages": [
         {
@@ -2092,12 +2109,12 @@
           "source": "tftacademy",
           "name": "Slayer Yasuo Yone",
           "url": null,
-          "tier": "B"
+          "tier": "C"
         }
       ],
       "slug": "slayer-yasuo-yone",
       "gaps": [],
-      "score": 0.325,
+      "score": 0.294,
       "rescued": null,
       "overlay": null,
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
