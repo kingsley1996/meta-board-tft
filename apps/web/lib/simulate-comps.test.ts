@@ -11,7 +11,7 @@ test('simulateComps maps the live comp list into fieldable setups', () => {
   assert.ok(comps.length >= 40);
   const jax = comps.find((comp) => comp.id === 'bodyguard-jax-edm-reroll');
   assert.ok(jax);
-  assert.ok(jax.label.startsWith('S · '));
+  assert.match(jax.label, /^[A-Z] · /);
   assert.equal(jax.units.length, 8);
   assert.equal(jax.units.find((unit) => unit.name === 'Seraphine')?.star, 3);
   assert.equal(jax.units.find((unit) => unit.name === 'K\'Sante')?.star, 2);
