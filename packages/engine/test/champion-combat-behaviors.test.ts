@@ -598,7 +598,21 @@ test("Aurora's best-line blast hits each enemy in the line once with primary for
   assert.equal(effects[0]?.visuals?.[0]?.radius, 0.7);
   assert.equal(effects[0]?.secondaryVisuals?.[0]?.radius, 0.45);
   assert.equal(record.fx.filter((fx) => fx.src === "aurora" && fx.kind === "burst" && fx.t > 0).length, 3);
-  assert.equal(record.fx.filter((fx) => fx.src === "aurora" && fx.kind === "line").length, 1);
+  const lineFx = record.fx.filter((fx) => fx.src === "aurora" && fx.kind === "line");
+  assert.equal(lineFx.length, 1);
+  assert.ok((lineFx[0]?.width ?? 0) >= 0.5, "line ribbon should be wide enough to cover all hit targets");
+  const lineStart = lineFx[0]!.from as { x: number; y: number };
+  const lineEnd = lineFx[0]!.to as { x: number; y: number };
+  const lineLength = Math.hypot(lineEnd.x - lineStart.x, lineEnd.y - lineStart.y) || 1;
+  const ux = (lineEnd.x - lineStart.x) / lineLength;
+  const uy = (lineEnd.y - lineStart.y) / lineLength;
+  for (const hit of hits) {
+    const center = record.frames[0]!.u[String(hit.tgt)]!;
+    const rx = center[0] - lineStart.x;
+    const ry = center[1] - lineStart.y;
+    const perpendicular = Math.abs(rx * uy - ry * ux);
+    assert.ok(perpendicular <= (lineFx[0]!.width ?? 0) + 1e-6, "line must touch every hit target");
+  }
   assert.deepEqual(dataset.champions.DA_Aurora19!.ability.effects, []);
 });
 

@@ -1583,7 +1583,7 @@ export class CombatEngine {
     }
     const targets = this.effectTargets(source, effect);
     if (effect.kind === "damage" && effect.targets === "bestLine" && effect.lineVisuals?.length && targets.length) {
-      this.emitBestLineVisuals(source, effect.lineVisuals);
+      this.emitBestLineVisuals(source, effect.lineVisuals, targets);
     }
     if (effect.kind === "dash") {
       this.dash(source, targets[0]);
@@ -2358,18 +2358,38 @@ export class CombatEngine {
     return bestCount > 0 ? bestDirection : undefined;
   }
 
-  private emitBestLineVisuals(source: UnitRuntime, visuals: AbilityVisualEffect[]): void {
+  private emitBestLineVisuals(source: UnitRuntime, visuals: AbilityVisualEffect[], targets: readonly UnitRuntime[]): void {
     const direction = this.bestLineDirection(source);
     if (direction === undefined) return;
     const ray = rayPositions(source.position, direction);
     const end = ray.at(-1);
     if (!end) return;
     const from = positionToWorld(source.position);
-    const to = positionToWorld(end);
+    const endPoint = positionToWorld(end);
+    const dx = endPoint.x - from.x;
+    const dy = endPoint.y - from.y;
+    const length = Math.hypot(dx, dy) || 1;
+    const ux = dx / length;
+    const uy = dy / length;
+    let maxProjection = length;
+    let maxPerpendicular = 0;
+    for (const target of targets) {
+      const point = positionToWorld(target.position);
+      const rx = point.x - from.x;
+      const ry = point.y - from.y;
+      const projection = rx * ux + ry * uy;
+      const perpendicular = Math.abs(rx * uy - ry * ux);
+      if (projection > maxProjection) maxProjection = projection;
+      if (perpendicular > maxPerpendicular) maxPerpendicular = perpendicular;
+    }
+    const endDistance = maxProjection + 0.35;
+    const halfWidth = Math.max(0.5, maxPerpendicular + 0.35);
+    const to = { x: from.x + ux * endDistance, y: from.y + uy * endDistance };
     for (const visual of visuals) {
       const { anchor: _anchor, ...descriptor } = visual;
       this.effects.push({
         ...descriptor,
+        ...(visual.kind === "line" ? { width: Math.max(Number(visual.width ?? 0), halfWidth) } : {}),
         id: `fx${++this.effectSequence}`,
         src: source.id,
         t: this.time,

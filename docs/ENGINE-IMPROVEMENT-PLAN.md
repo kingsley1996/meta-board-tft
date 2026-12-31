@@ -587,6 +587,11 @@ Nhóm ưu tiên sửa nặng trước:
 - Thêm `lineVisuals` + `bestLineDirection` trong engine: Aurora phát 1 vệt `line` màu magic dọc theo best line từ vị trí blink tới mép bàn, kèm burst primary/secondary tại từng enemy trúng.
 - Test sample4 local xác nhận có FX `line` + 6 burst tại thời điểm blast.
 
+### Phase 3.38 — Aurora line FX bản to phủ hết target (commit tiếp theo)
+
+- `emitBestLineVisuals` tính projection/perpendicular của tất cả target trên best line: mở rộng chiều dài line tới `maxProjection + 0.35`, đặt half-width tối thiểu `0.5` và `maxPerpendicular + 0.35` để ribbon (viewer vẽ width×2) chạm trọn mọi target, kể cả target lệch ±1 hex so với trục giữa.
+- Test kiểm tra từng hit-target đều nằm trong bề rộng line FX.
+
 ### Phase 4 — Item & Augment
 
 - Items: stats tự động từ lookup; passive theo trigger framework; ưu tiên core item (Bloodthirster, Blue Buff, Crownguard, Deathblade, Ionic Spark, Rabadon, Shojin, Last Whisper, Void Staff, Morello, Red Buff, Sunfire, Bramble, Dragon's Claw, Warmog, Protector, Sterak, Edge of Night, Giant Slayer, JG/IE, Striker's Flail, Adaptive Helm, Gargoyle, Guinsoo, Nashor, etc.) rồi artifact/radiant/emblem.
