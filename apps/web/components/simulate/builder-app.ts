@@ -334,7 +334,7 @@ function renderBoard() {
     if (sel && !sel.plant && sel.target === lb && p && p.team !== sel.team) html += '<div class="tg">🎯</div>';
     html += '</div>';
   }
-  $('board').innerHTML = html + '<div class="mid"></div>';
+  $('board').innerHTML = html;
 }
 // ---------- render: tộc/hệ ----------
 let traitTips = {};
