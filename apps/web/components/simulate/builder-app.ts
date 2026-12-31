@@ -105,7 +105,8 @@ function mutate(fn) {
 }
 function undo() {
   const u = undoStack.pop(); if (!u) { flash('Không còn gì để hoàn tác.'); return; }
-  setup = JSON.parse(u.snap); sel = setup[u.selIdx] || null; save(); renderAll(); flash('Đã hoàn tác.');
+  setup = JSON.parse(u.snap); sel = setup[u.selIdx] || null;
+  selectedComps[0] = null; selectedComps[1] = null; restoreCompSelections(); saveOpts(); save(); renderAll(); renderCompPickers(); flash('Đã hoàn tác.');
 }
 let flashT = 0;
 function flash(msg, kind = '') {
@@ -670,7 +671,8 @@ function loadSample(key) {
   const s = SAMPLE_TEAMS[key]; if (!s) return;
   mutate(() => {
     setup = s.setup.map(p => ({ ...p, items: p.items ? p.items.slice() : undefined }));
-    sel = null; selectedComps[0] = null; selectedComps[1] = null; saveOpts(); openCompPicker = null; syncPlants(); renderCompPickers();
+    sel = null; selectedComps[0] = null; selectedComps[1] = null; openCompPicker = null; syncPlants();
+    restoreCompSelections(); saveOpts(); renderCompPickers();
     flash(`Đã tải đội mẫu: ${s.label} (Ctrl+Z để hoàn tác).`);
   });
 }
@@ -707,6 +709,20 @@ const compUnitChip = name => {
 const compTitleHtml = info => `<span class="comp-title">${info.tier ? `<b class="tier t-${esc(info.tier)}">${esc(info.tier)}</b>` : ''}<span>${esc(info.name)}</span></span>`;
 const COMP_LIST = COMPS.map(c => ({ c, info: compInfo(c) }));
 const selectedComps = [null, null];
+const inferComp = team => {
+  const names = new Set(champsOf(team).map(p => p.name)); if (!names.size) return null;
+  let best = null;
+  for (const { c, info } of COMP_LIST) {
+    const cu = new Set(info.units);
+    if ([...names].some(n => !cu.has(n))) continue;
+    const extra = [...cu].filter(n => !names.has(n)).length;
+    if (extra <= Math.max(1, Math.floor(names.size * 0.25)) && (!best || extra < best.extra)) best = { id: c.id, extra };
+  }
+  return best ? best.id : null;
+};
+const restoreCompSelections = () => {
+  for (const tm of [0, 1]) if (!selectedComps[tm] || !COMPS.some(c => c.id === selectedComps[tm])) selectedComps[tm] = inferComp(tm);
+};
 const compQueries = ['', ''];
 let openCompPicker = null;
 const compFiltered = team => {
@@ -838,7 +854,7 @@ $('copyText').onclick = async () => {
 $('loadText').onclick = () => {
   const { setup: st, opts: o, errors } = textToSetup($('setupText').value);
   if (!st.length) { flash('Không đọc được tướng nào.' + (errors.length ? ' ' + errors.join('; ') : ''), 'err'); return; }
-  mutate(() => { setup = st; sel = null; });
+  mutate(() => { setup = st; sel = null; selectedComps[0] = null; selectedComps[1] = null; restoreCompSelections(); saveOpts(); renderCompPickers(); });
   if (o.seed != null) $('seed').value = o.seed; if (o.traits != null) $('useTraits').checked = o.traits;
   if (o.targeting && [...$('targeting').options].some(x => x.value === o.targeting)) $('targeting').value = o.targeting;
   if (o.hype != null) $('hype').value = o.hype; if (o.level != null) $('plevel').value = o.level;
@@ -887,9 +903,10 @@ window.addEventListener('storage', e => {
   if (e.key !== 'tftsim.setup') return;
   const v = loadSetup(); if (JSON.stringify(v) === JSON.stringify(setup)) return;
   setup = v; sel = null; renderAll();
+  selectedComps[0] = null; selectedComps[1] = null; restoreCompSelections(); renderCompPickers();
 });
 
-loadOpts(); renderCompPickers(); setTeam(addTeam); setAddStar(addStar); syncPlants(); renderAll(); renderItemPool();
+loadOpts(); restoreCompSelections(); renderCompPickers(); setTeam(addTeam); setAddStar(addStar); syncPlants(); renderAll(); renderItemPool();
 
   } finally {
     EventTarget.prototype.addEventListener = origAdd;
