@@ -15,6 +15,19 @@ export type UnitState =
 
 export type StarScalar = number | readonly [number, number, number];
 
+export interface AbilityCalcTerm {
+  op?: "add" | "multiply" | "divide" | "override";
+  type: "flat" | "scaled" | "runtime";
+  scaling?: string;
+  coefficient?: readonly number[] | null;
+  values?: readonly number[] | null;
+}
+
+export interface AbilityCalc {
+  terms?: AbilityCalcTerm[];
+  values?: readonly number[] | null;
+}
+
 export interface HexPosition {
   col: number;
   row: number;
@@ -51,11 +64,14 @@ export interface ZoneSlashVisual {
 export interface AbilityEffect {
   kind: "damage" | "damageOverTime" | "healOverTime" | "heal" | "shield" | "status" | "removeStatus" | "stun" | "root" | "silence" | "disarm" | "untargetable" | "dash" | "attackSpeed" | "maxHealth" | "missiles" | "summon" | "revive" | "zone" | "visual";
   amount?: StarScalar | StatScaling;
+  amountCalc?: string;
   amountMode?: "perTick" | "total";
   // Secondary damage for targets outside the top `primaryTargetCount` health pool.
   secondaryAmount?: StarScalar | StatScaling;
+  secondaryAmountCalc?: string;
   primaryTargetCount?: number;
   zoneDamagePerSecond?: StarScalar | StatScaling;
+  zoneDamagePerSecondCalc?: string;
   duration?: StarScalar;
   delay?: number;
   repeatInterval?: number;
@@ -151,6 +167,7 @@ export interface AbilityDefinition {
   // Raw MetaTFT curve/attribute rows preserved so champion hooks can read
   // patch-sensitive numbers without hard-coding them.
   attributes?: Record<string, readonly number[]>;
+  calcs?: Record<string, AbilityCalc>;
   castTime: number;
   canCast?: boolean;
   // Some champions cast on a fixed cooldown instead of mana (Smeech: "every 4 seconds, cast").
@@ -398,6 +415,7 @@ export interface UnitRuntime {
   stats: CombatStats;
   baseAttackSpeed: number;
   baseMagicResist: number;
+  baseDamage?: number;
   damageReductionSources: number[];
   hp: number;
   mana: number;
@@ -414,6 +432,7 @@ export interface UnitRuntime {
   statuses: ActiveStatus[];
   championState: Record<string, number>;
   abilityAttributes?: Record<string, readonly number[]>;
+  abilityCalcs?: Record<string, AbilityCalc>;
   state: UnitState;
   targetId: string | null;
   targetPosition: HexPosition | null;

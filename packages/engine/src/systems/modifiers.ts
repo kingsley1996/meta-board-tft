@@ -186,6 +186,7 @@ export function initializeUnits(
     const champion = resolveChampion(dataset, unitSetup);
     const star = unitSetup.star ?? 1;
     const stats = baseStats(champion, star);
+    const baseDamage = stats.damage;
     const items = resolveItems(dataset, champion, unitSetup, warnings);
     const percent: Partial<CombatStats> = {};
     percentages.set(unitSetup.id ?? `u${index + 1}`, percent);
@@ -221,6 +222,7 @@ export function initializeUnits(
       items,
       traits: [...traits],
       stats,
+      baseDamage,
       baseAttackSpeed: stats.attackSpeed,
       baseMagicResist: stats.magicResist,
       damageReductionSources: [],
@@ -239,6 +241,7 @@ export function initializeUnits(
       statuses: [],
       championState: {},
       abilityAttributes: champion.ability.attributes ?? {},
+      ...(champion.ability.calcs ? { abilityCalcs: champion.ability.calcs } : {}),
       state: "IDLE",
       targetId: null,
       targetPosition: unitSetup.target ? { ...unitSetup.target } : null,

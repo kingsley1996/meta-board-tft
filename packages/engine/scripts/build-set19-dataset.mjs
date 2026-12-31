@@ -2063,7 +2063,19 @@ for (const [apiName, patch] of Object.entries(patchOverlay.champions ?? {})) {
     unit.ability.attributeValues ??= {};
     for (const [key, values] of Object.entries(patch.abilityValues)) {
       if (key.startsWith("TFT")) {
+        const before = unit.ability.attributeValues[key];
         unit.ability.attributeValues[key] = values;
+        const calc = unit.ability.attributeCalcs?.[key];
+        if (Array.isArray(before) && calc?.terms) {
+          for (const term of calc.terms) {
+            if (!Array.isArray(term.coefficient)) continue;
+            term.coefficient = term.coefficient.map((coef, index) => {
+              const oldValue = before[index];
+              const newValue = values[index] ?? values[values.length - 1];
+              return oldValue ? coef * newValue / oldValue : coef;
+            });
+          }
+        }
       } else if (unit.curveTable?.[key] !== undefined || unit.curveValues?.[key] !== undefined) {
         const rows = values.map((value, index) => [index + 1, value]);
         if (unit.curveTable?.[key] !== undefined) unit.curveTable[key] = rows;
@@ -2115,6 +2127,7 @@ for (const champion of catalog.champions) {
       name: champion.ability.name,
       description: plainText(champion.ability.desc),
       attributes: { ...(unit.ability?.attributeValues ?? {}), ...curveAttributes(unit) },
+      ...(unit.ability?.attributeCalcs ? { calcs: unit.ability.attributeCalcs } : {}),
       castTime: castTimeOverrides[champion.apiName] ?? 0.25,
       ...(castIntervalOverrides[champion.apiName] === undefined ? {} : { castInterval: castIntervalOverrides[champion.apiName] }),
       ...(passiveOnlyChampions.has(champion.apiName) ? { canCast: false } : {}),
@@ -2126,6 +2139,42 @@ for (const champion of catalog.champions) {
       effects: behaviorDriven ? [] : override?.effects ?? [],
     },
   };
+}
+
+function annotateEffectCalcs(effects, unit) {
+  if (!effects?.length) return;
+  const rows = Object.entries(unit?.ability?.attributeValues ?? {});
+  const calcKeys = new Set(Object.keys(unit?.ability?.attributeCalcs ?? {}));
+  for (const effect of effects) {
+    for (const [field, calcField] of [
+      ["amount", "amountCalc"],
+      ["secondaryAmount", "secondaryAmountCalc"],
+      ["zoneDamagePerSecond", "zoneDamagePerSecondCalc"],
+    ]) {
+      const value = effect[field];
+      if (!Array.isArray(value)) continue;
+      const values = value.slice(0, 3);
+      const matches = rows
+        .filter(([key, row]) => calcKeys.has(key) && Array.isArray(row) && row.length >= values.length
+          && row.slice(0, values.length).every((entry, index) => Math.abs(entry - values[index]) < 1e-6))
+        .map(([key]) => key);
+      if (!matches.length) continue;
+      const preferred = effect.damageType === "magic"
+        ? matches.find((key) => /Magic/.test(key))
+        : effect.damageType === "physical"
+          ? matches.find((key) => /Physical/.test(key))
+          : undefined;
+      effect[calcField] = preferred ?? matches[0];
+    }
+    annotateEffectCalcs(effect.onArrival, unit);
+    annotateEffectCalcs(effect.onContact, unit);
+  }
+}
+
+for (const champion of Object.values(champions)) {
+  const unit = lookupUnits.get(champion.id);
+  annotateEffectCalcs(champion.ability.effects, unit);
+  annotateEffectCalcs(champion.ability.castStartEffects, unit);
 }
 
 const TRAIT_STAT_WHITELIST = new Set([

@@ -14,7 +14,7 @@ import type { GameRules } from "./rules.ts";
 import { applyModifier, finalizeStats, initializeUnits } from "./systems/modifiers.ts";
 import { absorbShieldDamage, addTimedShield, expireShields } from "./systems/shields.ts";
 import { applyStatus, hasStatus, isActionLocked, removedStatuses, syncCcFromStatuses, syncStatusFields } from "./systems/status.ts";
-import { resolveDamage, roundDamage, scalingAmount, starValue } from "./systems/damage.ts";
+import { abilityCalcValue, resolveDamage, roundDamage, scalingAmount, starValue } from "./systems/damage.ts";
 import { augmentHasPrecision, onAugmentCast, onAugmentDamageTaken, onAugmentKill, onAugmentUnitDeath, updateAugmentCombatStart, updateAugmentMechanics } from "./augments/registry.ts";
 import { updateDynamicItems } from "./systems/items.ts";
 import { activeTraitTier } from "./systems/traits.ts";
@@ -1690,7 +1690,11 @@ export class CombatEngine {
             1 - (effect.falloffPerTarget ?? 0) * targetIndex,
           );
           const rawAmount = effect.secondaryAmount !== undefined && primaryIds && !primaryIds.has(target.id)
-            ? this.effectAmount(source, { ...effect, amount: effect.secondaryAmount })
+            ? this.effectAmount(source, {
+              ...effect,
+              amount: effect.secondaryAmount,
+              ...(effect.secondaryAmountCalc ? { amountCalc: effect.secondaryAmountCalc } : {}),
+            })
             : this.effectAmount(source, effect);
           const base = rawAmount * falloff * chainFalloff / targetDivisor;
           const type = effect.damageType ?? "magic";
@@ -2245,7 +2249,11 @@ export class CombatEngine {
     }
     const duration = starValue(effect.duration, source.star);
     if (duration <= 0) return;
-    const damagePerSecond = this.effectAmount(source, { ...effect, amount: effect.zoneDamagePerSecond });
+    const damagePerSecond = this.effectAmount(source, {
+      ...effect,
+      amount: effect.zoneDamagePerSecond,
+      ...(effect.zoneDamagePerSecondCalc ? { amountCalc: effect.zoneDamagePerSecondCalc } : {}),
+    });
     const radius = effect.radius ?? 1;
     if (!Number.isFinite(duration) || !Number.isFinite(damagePerSecond) || damagePerSecond < 0) {
       throw new Error(`Invalid zone values for ${source.name}'s ${this.championById.get(source.id)?.ability.name ?? "ability"}`);
@@ -2533,6 +2541,10 @@ export class CombatEngine {
 
   private effectAmount(source: UnitRuntime, effect: AbilityEffect): number {
     const amount = effect.amount;
+    if (effect.amountCalc) {
+      const dynamic = abilityCalcValue(source, effect.amountCalc);
+      if (dynamic !== undefined && Number.isFinite(dynamic)) return dynamic;
+    }
     if (amount === undefined) return 0;
     if (isStarScalar(amount)) return starValue(amount, source.star);
     return scalingAmount(amount, source.stats);
@@ -3247,6 +3259,7 @@ const omnivamp = omnivampHealAmount(source, healthDamage);
       items: [...(overrides.items ?? [])],
       traits: [...traits],
       stats,
+      baseDamage: damage,
       baseAttackSpeed: stats.attackSpeed,
       baseMagicResist: stats.magicResist,
       damageReductionSources: [],
@@ -3265,6 +3278,7 @@ const omnivamp = omnivampHealAmount(source, healthDamage);
       statuses: [],
       championState: {},
       abilityAttributes: champion.ability.attributes ?? {},
+      ...(champion.ability.calcs ? { abilityCalcs: champion.ability.calcs } : {}),
       state: "IDLE",
       targetId: null,
       targetPosition: null,

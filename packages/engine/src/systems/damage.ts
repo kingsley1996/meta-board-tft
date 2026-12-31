@@ -1,15 +1,112 @@
-import type { CombatStats, DamageType, StatScaling, StarLevel, StarScalar, UnitRuntime } from "../types.ts";
+import type { AbilityCalc, CombatStats, DamageType, StatScaling, StarLevel, StarScalar, UnitRuntime } from "../types.ts";
 
 export function starValue(value: StarScalar | undefined, star: StarLevel, fallback = 0): number {
   if (value === undefined) return fallback;
   return typeof value === "number" ? value : value[star - 1] ?? fallback;
 }
 
+type CalcUnit = Pick<UnitRuntime, "star"> & Partial<Pick<UnitRuntime, "abilityAttributes" | "abilityCalcs" | "stats" | "baseDamage" | "baseAttackSpeed">>;
+
+function calcEntry(unit: CalcUnit, key: string): [string, AbilityCalc] | undefined {
+  const calcs = unit.abilityCalcs;
+  if (!calcs) return undefined;
+  const fullKey = key.includes(".") ? key : `TFTCalculationAttributes.${key}`;
+  if (calcs[fullKey]) return [fullKey, calcs[fullKey]];
+  if (key.includes(".")) {
+    const short = key.replace(/^TFTCalculationAttributes\./, "");
+    if (calcs[short]) return [short, calcs[short]];
+  }
+  return undefined;
+}
+
+function evalAbilityCalc(
+  unit: CalcUnit,
+  key: string,
+  memo: Map<string, number | undefined>,
+  visiting: Set<string>,
+): number | undefined {
+  const entry = calcEntry(unit, key);
+  if (!entry) return undefined;
+  const [resolvedKey, calc] = entry;
+  if (memo.has(resolvedKey)) return memo.get(resolvedKey);
+  if (visiting.has(resolvedKey)) return undefined;
+  const terms = calc.terms;
+  if (!terms?.length) {
+    memo.set(resolvedKey, undefined);
+    return undefined;
+  }
+  visiting.add(resolvedKey);
+  const starIndex = Math.max(0, Math.min(2, unit.star - 1));
+  let acc = 0;
+  let failed = false;
+  for (const term of terms) {
+    let termValue: number | undefined;
+    if (term.type === "runtime") {
+      termValue = undefined;
+    } else if (term.type === "flat") {
+      const values = term.values;
+      termValue = values ? (values[starIndex] ?? values[0]) : undefined;
+    } else {
+      const coefficient = term.coefficient?.[starIndex] ?? term.coefficient?.[0];
+      const scaling = term.scaling;
+      if (coefficient === undefined || !Number.isFinite(coefficient) || !scaling) {
+        termValue = undefined;
+      } else if (calcEntry(unit, scaling)) {
+        const nested = evalAbilityCalc(unit, scaling, memo, visiting);
+        termValue = nested === undefined ? undefined : coefficient * nested;
+      } else {
+        const stats = unit.stats;
+        if (scaling === "AttackDamage") {
+          const base = unit.baseDamage && unit.baseDamage > 0 ? unit.baseDamage : stats?.damage;
+          termValue = stats && base && base > 0 ? coefficient * stats.damage / base : undefined;
+        } else if (scaling === "AbilityPower") {
+          termValue = stats ? coefficient * stats.abilityPower / 100 : undefined;
+        } else if (scaling === "HealthMax" || scaling === "Health") {
+          termValue = stats ? coefficient * stats.hp : undefined;
+        } else if (scaling === "Armor") {
+          termValue = stats ? coefficient * stats.armor : undefined;
+        } else if (scaling === "MagicResist") {
+          termValue = stats ? coefficient * stats.magicResist : undefined;
+        } else if (scaling === "AttackSpeed") {
+          termValue = stats ? coefficient * stats.attackSpeed : undefined;
+        } else {
+          termValue = undefined;
+        }
+      }
+    }
+    if (termValue === undefined || !Number.isFinite(termValue)) {
+      failed = true;
+      break;
+    }
+    const op = term.op ?? "add";
+    if (op === "override") acc = termValue;
+    else if (op === "multiply") acc *= termValue;
+    else if (op === "divide") {
+      if (termValue === 0) {
+        failed = true;
+        break;
+      }
+      acc /= termValue;
+    } else acc += termValue;
+  }
+  visiting.delete(resolvedKey);
+  const result = failed ? undefined : acc;
+  memo.set(resolvedKey, result);
+  return result;
+}
+
+export function abilityCalcValue(unit: CalcUnit, key: string): number | undefined {
+  if (!unit.abilityCalcs || !unit.stats) return undefined;
+  return evalAbilityCalc(unit, key, new Map(), new Set());
+}
+
 export function abilityValue(
-  unit: Pick<UnitRuntime, "abilityAttributes" | "star">,
+  unit: CalcUnit,
   key: string,
   fallback: StarScalar,
 ): number {
+  const dynamic = abilityCalcValue(unit, key);
+  if (dynamic !== undefined && Number.isFinite(dynamic)) return dynamic;
   const fullKey = key.includes(".") ? key : `TFTCalculationAttributes.${key}`;
   const row = (unit.abilityAttributes?.[fullKey]
     ?? (!key.includes(".") ? unit.abilityAttributes?.[key] : undefined)) as StarScalar | undefined;

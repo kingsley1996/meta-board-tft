@@ -17,7 +17,7 @@ test("Dr. Mundo's sampled total heal is spread across its half-second ticks", ()
 
   const heals = local.ev.filter((event) => event.k === "heal" && event.src === mundoId);
   assert.ok(heals.length > 0);
-  assert.ok(heals.every((event) => (event.v ?? 0) <= 70.9 + 1e-9));
+  assert.ok(heals.every((event) => (event.v ?? 0) <= 85 + 1e-9));
 });
 
 test("Disco regenerates allied health on the sampled one-second cadence", () => {
