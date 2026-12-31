@@ -82,6 +82,14 @@ export const leeSinBehavior: ChampionBehavior = {
         });
       } else {
         effects.push({
+          kind: "status",
+          statusName: "Lee Sin Mark",
+          displayName: "Lee Sin Mark",
+          targets: "current",
+          unlessStatus: "Lee Sin Mark",
+          delay,
+        });
+        effects.push({
           kind: "damage",
           amount: punch,
           damageType: "physical",
@@ -95,15 +103,9 @@ export const leeSinBehavior: ChampionBehavior = {
           damageType: "true",
           targets: "current",
           requiresStatus: "Lee Sin Mark",
+          consumesStatus: "Lee Sin Mark",
           delay,
           effectTag: "Celestial Punch core",
-        });
-        effects.push({
-          kind: "status",
-          statusName: "Lee Sin Mark",
-          displayName: "Lee Sin Mark",
-          targets: "current",
-          delay,
         });
       }
     }

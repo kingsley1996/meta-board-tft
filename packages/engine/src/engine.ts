@@ -252,6 +252,7 @@ export class CombatEngine {
   private nextDiscoHealAt: number | null = null;
   private readonly projectiles = new Map<string, RecordedProjectile>();
   private readonly events: BattleEvent[] = [];
+  private effectStatusSnapshot: Map<string, Set<string>> | null = null;
   private readonly effects: VisualEffect[] = [];
   private readonly logs: BattleRecord["log"] = [];
   private readonly warnings: string[];
@@ -1457,18 +1458,7 @@ export class CombatEngine {
     }
     if (effect.kind === "removeStatus") {
       if (!effect.statusName) throw new Error(`Missing status name for ${source.name}'s ability`);
-      for (const target of this.effectTargets(source, effect)) {
-        const index = target.statuses.findIndex((status) => status.effectType === effect.statusName);
-        if (index < 0) continue;
-        const [status] = target.statuses.splice(index, 1);
-        if (!status) continue;
-        if (status.statDeltas) this.revertStatusDeltas(target, status.statDeltas);
-        if (status.effectType === "shred") target.stats.magicResist += Number(status.params.amount ?? 0);
-        if (status.effectType === "sunder") target.stats.armor += Number(status.params.amount ?? 0);
-        this.events.push({ k: "statusRemoved", t: this.time, ...(status.sourceId ? { src: status.sourceId } : {}), tgt: target.id, name: status.effectType });
-        syncCcFromStatuses(target, this.time);
-        syncStatusFields(target, this.time);
-      }
+      for (const target of this.effectTargets(source, effect)) this.removeOneStatus(target, effect.statusName);
       return;
     }
     if (effect.kind === "healOverTime") {
@@ -1717,6 +1707,7 @@ export class CombatEngine {
             effect.magicResistPenetration ?? 0,
           );
           if (effect.targets === "current") this.applyEncoreDamage(source, target, base, effect);
+          if (effect.consumesStatus && isAlive(target)) this.removeOneStatus(target, effect.consumesStatus);
           if (this.events.length > eventCount) {
             const hitVisuals = effect.secondaryVisuals && primaryIds && !primaryIds.has(target.id)
               ? effect.secondaryVisuals
@@ -1870,7 +1861,15 @@ export class CombatEngine {
             this.applyStatus(statusTarget, effectType, sourceId, duration, value, "refresh", undefined, options),
         );
       }
-      for (const effect of impact.effects) this.applyEffect(source, effect, true);
+      const needsStatusSnapshot = impact.effects.some((effect) => effect.unlessStatus || effect.consumesStatus);
+      if (needsStatusSnapshot) {
+        this.effectStatusSnapshot = new Map(this.units.map((unit) => [unit.id, new Set(unit.statuses.map((status) => status.effectType))]));
+      }
+      try {
+        for (const effect of impact.effects) this.applyEffect(source, effect, true);
+      } finally {
+        if (needsStatusSnapshot) this.effectStatusSnapshot = null;
+      }
     }
   }
 
@@ -2354,7 +2353,32 @@ export class CombatEngine {
       return locked && locked.team !== source.team && isTargetable(locked) ? [locked] : [];
     }
     const targets = this.selectEffectTargets(source, effect);
-    return effect.requiresStatus ? targets.filter((target) => hasStatus(target, effect.requiresStatus!)) : targets;
+    if (!effect.requiresStatus && !effect.unlessStatus) return targets;
+    const carries = (target: UnitRuntime, statusName: string) =>
+      this.effectStatusSnapshot?.get(target.id)?.has(statusName) ?? hasStatus(target, statusName);
+    return targets.filter((target) =>
+      (!effect.requiresStatus || carries(target, effect.requiresStatus))
+      && (!effect.unlessStatus || !carries(target, effect.unlessStatus)),
+    );
+  }
+
+  private removeOneStatus(target: UnitRuntime, statusName: string): void {
+    const index = target.statuses.findIndex((status) => status.effectType === statusName);
+    if (index < 0) return;
+    const [status] = target.statuses.splice(index, 1);
+    if (!status) return;
+    if (status.statDeltas) this.revertStatusDeltas(target, status.statDeltas);
+    if (status.effectType === "shred") target.stats.magicResist += Number(status.params.amount ?? 0);
+    if (status.effectType === "sunder") target.stats.armor += Number(status.params.amount ?? 0);
+    this.events.push({
+      k: "statusRemoved",
+      t: this.time,
+      ...(status.sourceId ? { src: status.sourceId } : {}),
+      tgt: target.id,
+      name: status.effectType,
+    });
+    syncCcFromStatuses(target, this.time);
+    syncStatusFields(target, this.time);
   }
 
   private bestLineDirection(source: UnitRuntime): number | undefined {

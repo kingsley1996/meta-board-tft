@@ -238,9 +238,10 @@ test("Lee Sin grows his combo, splashes, knocks up and marks for bonus true dama
   assert.equal(first.find((effect) => effect.kind === "stun")?.duration, 1);
   const core = first.find((effect) => effect.effectTag === "Celestial Punch core");
   assert.equal(core?.requiresStatus, "Lee Sin Mark");
+  assert.equal(core?.consumesStatus, "Lee Sin Mark");
   assert.equal(core?.damageType, "true");
   assert.equal(core?.amount, 765 * 4);
-  assert.ok(first.some((effect) => effect.statusName === "Lee Sin Mark"));
+  assert.ok(first.some((effect) => effect.statusName === "Lee Sin Mark" && effect.unlessStatus === "Lee Sin Mark"));
 
   const second = leeSinBehavior.abilityEffectsForCast!(lee);
   assert.equal(second.filter((effect) => effect.effectTag === "Dragon Slam").length, 2);
@@ -249,6 +250,32 @@ test("Lee Sin grows his combo, splashes, knocks up and marks for bonus true dama
   const lee3 = championUnit("DA_LeeSin19", 3);
   const combo = leeSinBehavior.abilityEffectsForCast!(lee3);
   assert.equal(combo.filter((effect) => effect.effectTag === "Celestial Punch").length, 33);
+});
+
+test("Lee Sin consumes his mark after core damage, so only every second punch cores", () => {
+  const data = structuredClone(dataset);
+  const target = data.champions.DA_Amumu19!;
+  target.stats.hp = 100000;
+  target.stats.damage = 0;
+  target.stats.attackSpeed = 0.05;
+  target.stats.range = 4;
+  target.ability.canCast = false;
+  const record = simulateBattle(data, fixtureInput({
+    setup: [
+      { id: "lee", championId: "DA_LeeSin19", team: 0, position: { col: 3, row: 4 }, star: 2 },
+      { id: "target", championId: "DA_Amumu19", team: 1, position: { col: 3, row: 3 }, star: 3 },
+    ],
+    options: { ...fixtureInput().options, traits: false, critAvg: true, level: 8, maxTime: 30 },
+  }));
+  const leeId = Object.values(record.units).find((unit) => unit.name === "Lee Sin")!.id;
+  const punches = record.ev.filter((event) => event.k === "dmg" && event.src === leeId && event.effectTag === "Celestial Punch");
+  const cores = record.ev.filter((event) => event.k === "dmg" && event.src === leeId && event.effectTag === "Celestial Punch core");
+  assert.ok(punches.length >= 4);
+  assert.equal(cores.length, Math.floor(punches.length / 2));
+  for (const core of cores) {
+    const sameTimePunch = punches.some((punch) => Math.abs(punch.t - core.t) < 1e-9);
+    assert.equal(sameTimePunch, true);
+  }
 });
 
 test("Baron Nashor adds nine minions attacking four times each", () => {

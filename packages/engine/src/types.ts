@@ -83,6 +83,10 @@ export interface AbilityEffect {
   targetId?: string;
   // Applies only to targets that currently carry this status (e.g. Lee Sin's marked punch).
   requiresStatus?: string;
+  // Applies only to targets that do not carry this status (e.g. marking an unmarked target).
+  unlessStatus?: string;
+  // Consumes this status from hit targets (e.g. Lee Sin's punch core).
+  consumesStatus?: string;
   tickInterval?: number;
   splitAmongTargets?: boolean;
   effectTag?: string;
