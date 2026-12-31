@@ -866,7 +866,7 @@ $('loadText').onclick = () => {
 };
 $('textBox').addEventListener('toggle', () => { if ($('textBox').open && !$('setupText').value) $('setupText').value = setupToText(setup, opts()); });
 
-// ▶ Bắt đầu: lưu rồi mở sim.html (tab tên "tftsim-play", bấm lại thì dùng lại tab đó) với đội hình trong URL
+// ▶ Bắt đầu: lưu rồi mở trình mô phỏng (tab tên "tftsim-play", bấm lại thì dùng lại tab đó) với đội hình trong URL
 function start() {
   if (!champsOf(0).length || !champsOf(1).length) { flash('Cần ít nhất 1 tướng mỗi đội.', 'err'); return; }
   save(); saveOpts();
@@ -876,13 +876,6 @@ function start() {
   else flash('Đã mở sim ở tab khác.', 'ok');
 }
 $('start').onclick = start;
-// 🎥 Xem 3D: viewer.html chạy trước cả trận rồi phát lại (tab tên "tftsim-view")
-$('start3d').onclick = () => {
-  if (!champsOf(0).length || !champsOf(1).length) { flash('Cần ít nhất 1 tướng mỗi đội.', 'err'); return; }
-  save(); saveOpts();
-  const w = window.open(viewerUrl + '#setup=' + encodeURIComponent(setupToText(setup, opts())), 'tftsim-view');
-  flash(w ? 'Đã mở trang xem 3D ở tab khác.' : 'Trình duyệt chặn mở tab mới — cho phép popup cho trang này.', w ? 'ok' : 'err');
-};
 
 document.addEventListener('keydown', e => {
   const typing = /INPUT|SELECT|TEXTAREA/.test((document.activeElement || {}).tagName || '');
