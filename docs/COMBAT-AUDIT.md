@@ -35,6 +35,10 @@ Ngày kiểm tra: 2026-12-30 (cập nhật sau Phase 0 của `docs/ENGINE-IMPROV
 - Đã sửa: **Bard** double active effect; **Ekko** double heal/mất cast khi không có rewind; **Rell** thiếu active Rhythm Blaster/Metal Pony Club + Mounted sai; **Nidalee** thiếu Dance of Life/form Mariachi; **Taliyah** 3★ sai tần suất wave/knockup; **Shyvana** shield sai star scale; **Akali (K/DA)** ignite hit cả enemy không Painted.
 - Còn partial đã biết (chưa sửa trong đợt này): Mordekaiser thiếu pull + 25% bonus cho 4 mục tiêu gần; Akali (K/DA) chưa track painted hex; Bard chưa mô phỏng passive bonus Mana/XP; Janna storm tick 0.5s trong data nhưng module 1s; Pyke/Gwen/Zac thiếu một phần movement/passive phụ.
 
+### Cập nhật Phase 3.34 — Locke & Aurora
+- **Aurora**: sửa primary blast bị `repeat: 3` khiến damage to gấp 3 lần; giờ primary 1 hit cho 2 mục tiêu highest HP + secondary 1 hit cho phần còn lại.
+- **Locke**: sửa targeting: 3 nail nhắm furthest enemy trong 4 hex, stack 3 Locke Mark lên mục tiêu hit, blink tới đúng mục tiêu đó rồi final damage; damage amp tính theo số stack mark.
+
 ## 4. Lỗi/cơ chế còn thiếu hoặc sai (ưu tiên cao)
 1. **Status modifiers (Phase 1)**: `AbilityEffect.statusModifiers` đã áp dụng cho Lillia/Garen Weaken, Malzahar Shred, Yorick Slow, Vayne Darkest Hour, Leona MR shred, Xayah shred, Swain Demon Form Damage Amp, Wukong Resist Steal/Stolen Defenses, Evelynn Malice durability; còn `Country`/`Melodic Heart`... chưa gắn modifier. Item Void Staff/Last Whisper/Tango đã trigger trên attack+spell với dedupe nhưng cần test reference lại.
 2. **Trait coverage**: sau Phase 2 có 8 implemented (thêm Choreographer, Emo, Country) và K/DA/Heartsteel partial; K/DA còn DOT 15★/4-star 21★, Heartsteel thiếu Bias; còn 21 trait unsupported gồm True Damage, Rock, Manager, Beach Pop, Melodic Heart, Windblessed, Goth, Synthwave, Hype Man, One Monster Band, Record Mogul, Mariachi, Composer, 8-Bit, Producer, Freestyle, EDM...; Boy Band/Bodyguard/Disco/Classical vẫn partial.

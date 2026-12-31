@@ -1,9 +1,16 @@
 import { abilityValue } from "../systems/damage.ts";
-import { hasStatus } from "../systems/status.ts";
+import type { AbilityEffect, UnitRuntime } from "../types.ts";
 import type { ChampionBehavior } from "./types.ts";
 
-// Locke — passive attacks deal bonus magic damage; all damage he deals to a
-// marked enemy is increased by 15% per mark.
+function markCount(target: UnitRuntime): number {
+  const status = target.statuses.find((entry) => entry.effectType === "Locke Mark");
+  return status ? Math.max(1, status.stacks ?? 1) : 0;
+}
+
+// Locke — passive attacks deal bonus magic damage; each Soul Nail mark on a
+// target amplifies all damage Locke deals to it. Active sends three nails at
+// the furthest enemy within SearchHexRange; each hit stacks a mark, then
+// Locke blinks to that enemy for the final damage (dataset movement phase).
 export const lockeBehavior: ChampionBehavior = {
   onBasicAttackHit(unit) {
     return {
@@ -18,9 +25,31 @@ export const lockeBehavior: ChampionBehavior = {
   },
 
   damageAmp(unit, target) {
-    if (!hasStatus(target, "Locke Mark")) return 0;
-    const perMark = abilityValue(unit, "BonusPercentPerNail", 0.15);
-    const marks = Math.max(1, target.statuses.filter((status) => status.effectType === "Locke Mark").length);
-    return perMark * marks;
+    const marks = markCount(target);
+    return marks * abilityValue(unit, "BonusPercentPerNail", 0.15);
+  },
+
+  abilityEffectsForCast(unit: UnitRuntime): AbilityEffect[] {
+    const range = abilityValue(unit, "SearchHexRange", 4);
+    return [
+      {
+        kind: "damage",
+        amount: abilityValue(unit, "MagicDamageCalc1", [15, 22, 400]),
+        damageType: "magic",
+        targets: "farthestEnemy",
+        radius: range,
+        repeat: 3,
+        effectTag: "Soul Nail",
+      },
+      {
+        kind: "status",
+        statusName: "Locke Mark",
+        displayName: "Locke Mark",
+        targets: "farthestEnemy",
+        radius: range,
+        stackStatus: true,
+        stacks: 3,
+      },
+    ];
   },
 };

@@ -770,6 +770,7 @@ const championBehaviorDriven = new Set([
   "DA_Rell19",
   "DA_Nidalee19",
   "DA_Shyvana19",
+  "DA_Locke19",
 ]);
 
 const observedAbilityOverrides = {
@@ -1258,7 +1259,7 @@ const observedAbilityOverrides = {
         },
       ],
       effects: [
-        abilityDamage(unit, "MagicDamageCalc2", "magic", "highestHpEnemies", { count: 2, repeat: 3 }),
+        abilityDamage(unit, "MagicDamageCalc2", "magic", "highestHpEnemies", { count: 2 }),
       ],
     };
   },
@@ -1348,16 +1349,13 @@ const observedAbilityOverrides = {
       movementPhases: [{
         trigger: "castStart",
         delay: 1.3,
-        targetSelector: "current",
-        mode: "dash",
+        targetSelector: "farthestEnemy",
+        targetRadius: curveValue(unit, "SearchHexRange") ?? 4,
+        mode: "blink",
         destination: "adjacentToTarget",
-        speed: 12,
         onArrival: [abilityDamage(unit, "MagicDamageCalc3", "magic", "current")],
       }],
-      effects: [
-        abilityDamage(unit, "MagicDamageCalc1", "magic", "farthestEnemy", { repeat: 3, repeatInterval: 0.7666666666666666 }),
-        abilityStatus("Locke Mark", null, "nearestEnemies", { count: 3 }),
-      ],
+      effects: [],
     };
   },
   DA_Thresh19(unit) {

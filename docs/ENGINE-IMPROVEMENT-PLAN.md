@@ -564,6 +564,13 @@ Nhóm ưu tiên sửa nặng trước:
 - **Akali (K/DA)**: ignite chỉ hit enemy có status `Painted` (`requiresStatus`).
 - Thêm test cho các case trên; test engine **297 pass**.
 
+### Phase 3.34 — Sửa Locke target skill và Aurora damage (commit tiếp theo)
+
+- **Aurora**: bỏ `repeat: 3` ở primary blast (dataset cũ gây damage 3 lần cho 2 mục tiêu highest HP → damage quá lớn); giờ primary đánh 2 mục tiêu cao máu nhất 1 lần, module secondary đánh các mục tiêu còn lại 1 lần.
+- **Locke**: chuyển active sang module; 3 Soul Nails nhắm furthest enemy trong `SearchHexRange` (4 hex, thêm radius filter cho target selector), không còn bắn xuyên giới hạn/không đánh nhầm mục tiêu; mỗi nail cộng 1 stack Locke Mark trên mục tiêu bị đánh (thêm status stacking trong engine), teleport/blink tới đúng mục tiêu furthest đó thay vì current target; damageAmp đọc số stack thật.
+- Thêm test integration cho Locke (target furthest trong 4 hex, mark stack làm final damage ×1.45) và Aurora (3 target chỉ nhận tổng 3 spell hit, không phải 7).
+- Test engine **299 pass**.
+
 ### Phase 4 — Item & Augment
 
 - Items: stats tự động từ lookup; passive theo trigger framework; ưu tiên core item (Bloodthirster, Blue Buff, Crownguard, Deathblade, Ionic Spark, Rabadon, Shojin, Last Whisper, Void Staff, Morello, Red Buff, Sunfire, Bramble, Dragon's Claw, Warmog, Protector, Sterak, Edge of Night, Giant Slayer, JG/IE, Striker's Flail, Adaptive Helm, Gargoyle, Guinsoo, Nashor, etc.) rồi artifact/radiant/emblem.

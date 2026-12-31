@@ -73,6 +73,8 @@ export interface AbilityEffect {
   // Stat changes granted while this status is active; removed/reverted when it expires.
   // An array supplies per-star values.
   statusModifiers?: StatModifier | StatModifier[];
+  // Stack repeated applications of the same status instead of refreshing it.
+  stackStatus?: boolean;
   armorPenetration?: number;
   magicResistPenetration?: number;
   falloffPerHex?: number;
@@ -113,6 +115,7 @@ export interface AbilityMovementPhase {
   delay?: number;
   targetSelector?: AbilityEffect["targets"] | "eventTarget";
   targetCount?: number;
+  targetRadius?: number;
   mover?: "source" | "target";
   mode: "dash" | "blink";
   destination: "adjacentToTarget" | "behindTarget" | "towardTarget" | "awayFromTarget" | "castOrigin" | "longestEnemyLine" | "nearestGroup";

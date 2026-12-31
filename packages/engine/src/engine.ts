@@ -981,6 +981,7 @@ export class CombatEngine {
     amount?: number,
     statusOptions?: ChampionStatusOptions,
     displayName?: string,
+    stacks = 1,
   ): void {
     const actionLockDuration = statusOptions?.actionLockDuration;
     if (actionLockDuration !== undefined && (!Number.isFinite(actionLockDuration) || actionLockDuration < 0)) {
@@ -994,7 +995,7 @@ export class CombatEngine {
       sourceId,
       effectType,
       expiresAt: duration === null ? Number.POSITIVE_INFINITY : this.time + duration,
-      stacks: 1,
+      stacks: Math.max(1, Math.floor(stacks)),
       params: {
         value,
         ...(amount !== undefined ? { amount } : {}),
@@ -1505,7 +1506,7 @@ export class CombatEngine {
           source.id,
           duration,
           effect.statusValue ?? 1,
-          "refresh",
+          effect.stackStatus ? "stack" : "refresh",
           undefined,
           effect.statusActionLockDuration === undefined && statusModifiers === undefined
             ? undefined
@@ -1514,6 +1515,7 @@ export class CombatEngine {
                 ...(statusModifiers !== undefined ? { statModifiers: statusModifiers } : {}),
               },
           effect.displayName,
+          effect.stacks ?? 1,
         );
       }
       return;
@@ -1868,6 +1870,7 @@ export class CombatEngine {
           kind: "damage",
           targets: phase.targetSelector ?? "current",
           ...(phase.targetCount === undefined ? {} : { count: phase.targetCount }),
+          ...(phase.targetRadius === undefined ? {} : { radius: phase.targetRadius }),
         });
       const target = targets[0];
       const mover = phase.mover === "target" ? target : source;
@@ -2381,13 +2384,13 @@ export class CombatEngine {
     }
     if (selector === "nearestEnemies") {
       return this.units
-        .filter((unit) => unit.team !== source.team && isTargetable(unit))
+        .filter((unit) => unit.team !== source.team && isTargetable(unit) && withinRadius(unit))
         .sort((a, b) => euclideanDistance(source.position, a.position) - euclideanDistance(source.position, b.position) || a.id.localeCompare(b.id))
         .slice(0, effect.count ?? 1);
     }
     if (selector === "furthestEnemies" || selector === "farthestEnemy") {
       const targets = this.units
-      .filter((unit) => unit.team !== source.team && isTargetable(unit))
+      .filter((unit) => unit.team !== source.team && isTargetable(unit) && withinRadius(unit))
       .sort((a, b) => euclideanDistance(source.position, b.position) - euclideanDistance(source.position, a.position) || a.id.localeCompare(b.id));
       return targets.slice(0, selector === "farthestEnemy" ? 1 : effect.count ?? 1);
     }
@@ -2398,7 +2401,7 @@ export class CombatEngine {
         .slice(0, effect.count ?? 1);
     }
     if (selector === "lowestHpEnemies" || selector === "highestHpEnemies") {
-      const targets = this.units.filter((unit) => unit.team !== source.team && isTargetable(unit));
+      const targets = this.units.filter((unit) => unit.team !== source.team && isTargetable(unit) && withinRadius(unit));
       targets.sort((a, b) => selector === "lowestHpEnemies"
       ? a.hp / a.stats.hp - b.hp / b.stats.hp || a.id.localeCompare(b.id)
       : b.hp / b.stats.hp - a.hp / a.stats.hp || a.id.localeCompare(b.id));

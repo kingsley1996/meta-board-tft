@@ -7040,7 +7040,6 @@
             "damageType": "magic",
             "targets": "highestHpEnemies",
             "count": 2,
-            "repeat": 3,
             "visuals": [
               {
                 "kind": "burst",
@@ -8024,10 +8023,10 @@
           {
             "trigger": "castStart",
             "delay": 1.3,
-            "targetSelector": "current",
-            "mode": "dash",
+            "targetSelector": "farthestEnemy",
+            "targetRadius": 4,
+            "mode": "blink",
             "destination": "adjacentToTarget",
-            "speed": 12,
             "onArrival": [
               {
                 "kind": "damage",
@@ -8042,27 +8041,7 @@
             ]
           }
         ],
-        "effects": [
-          {
-            "kind": "damage",
-            "amount": [
-              15,
-              22,
-              400
-            ],
-            "damageType": "magic",
-            "targets": "farthestEnemy",
-            "repeat": 3,
-            "repeatInterval": 0.7666666666666666
-          },
-          {
-            "kind": "status",
-            "statusName": "Locke Mark",
-            "displayName": "Locke Mark",
-            "targets": "nearestEnemies",
-            "count": 3
-          }
-        ],
+        "effects": [],
         "castStartEffects": [
           {
             "kind": "visual",

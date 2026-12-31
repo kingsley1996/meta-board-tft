@@ -6,6 +6,7 @@ import { amumuBehavior } from "../src/champions/amumu.ts";
 import { bardBehavior } from "../src/champions/bard.ts";
 import { ekkoBehavior } from "../src/champions/ekko.ts";
 import { annieBehavior } from "../src/champions/annie.ts";
+import { auroraBehavior } from "../src/champions/aurora.ts";
 import { baronNashorBehavior } from "../src/champions/baron-nashor.ts";
 import { championBehaviorFor } from "../src/champions/registry.ts";
 import { dravenBehavior } from "../src/champions/draven.ts";
@@ -15,6 +16,7 @@ import { jinxBehavior } from "../src/champions/jinx.ts";
 import { katarinaBehavior } from "../src/champions/katarina.ts";
 import { leeSinBehavior } from "../src/champions/lee-sin.ts";
 import { lilliaBehavior } from "../src/champions/lillia.ts";
+import { lockeBehavior } from "../src/champions/locke.ts";
 import { lucianBehavior } from "../src/champions/lucian.ts";
 import { malzaharBehavior } from "../src/champions/malzahar.ts";
 import { melBehavior } from "../src/champions/mel.ts";
@@ -558,4 +560,74 @@ test("Akali K/DA ignite only damages Painted enemies", () => {
   akaliKdaBehavior.abilityEffectsForCast!(akali);
   const ignite = akaliKdaBehavior.abilityEffectsForCast!(akali)[0];
   assert.equal(ignite?.requiresStatus, "Painted");
+});
+
+
+test("Aurora's primary blast hits the two highest-Health enemies once, not three times", () => {
+  const data = structuredClone(dataset);
+  const aurora = data.champions.DA_Aurora19!;
+  aurora.stats.initialMana = 60;
+  aurora.stats.mana = 60;
+  aurora.ability.castTime = 0.2;
+  const dummy = data.champions.DA_Braum19!;
+  dummy.stats.hp = 100000;
+  dummy.stats.damage = 0;
+  dummy.stats.attackSpeed = 0.1;
+  dummy.stats.range = 4;
+  dummy.stats.magicResist = 0;
+  dummy.ability.canCast = false;
+  const record = simulateBattle(data, fixtureInput({
+    setup: [
+      { id: "aurora", championId: "DA_Aurora19", team: 0, position: { col: 3, row: 7 }, star: 2 },
+      { id: "a", championId: "DA_Braum19", team: 1, position: { col: 1, row: 0 }, star: 1 },
+      { id: "b", championId: "DA_Braum19", team: 1, position: { col: 2, row: 0 }, star: 1 },
+      { id: "c", championId: "DA_Braum19", team: 1, position: { col: 3, row: 0 }, star: 1 },
+    ],
+    options: { ...fixtureInput().options, traits: false, maxTime: 2.5 },
+  }));
+  const hits = record.ev.filter((event) => event.k === "dmg" && event.src === "aurora" && event.tag === "spell" && event.t < 2);
+  assert.equal(hits.length, 3, "primary hits 2 highest-Health enemies, secondary hits the third once");
+  assert.deepEqual(dataset.champions.DA_Aurora19!.ability.effects.find((effect) => effect.kind === "damage")?.repeat, undefined);
+  const secondary = auroraBehavior.abilityEffectsForCast!(championUnit("DA_Aurora19", 2))[0];
+  assert.equal(secondary?.excludeHighestHpCount, 2);
+  assert.equal(secondary?.amount, 145);
+});
+
+test("Locke nails and teleport target the furthest enemy within 4 hexes and marks stack", () => {
+  const data = structuredClone(dataset);
+  const locke = data.champions.DA_Locke19!;
+  locke.stats.initialMana = 25;
+  locke.stats.mana = 25;
+  locke.ability.castTime = 0.2;
+  for (const id of ["DA_Braum19", "DA_Rakan19", "DA_Jinx19"]) {
+    const enemy = data.champions[id]!;
+    enemy.stats.hp = 100000;
+    enemy.stats.damage = 0;
+    enemy.stats.attackSpeed = 0.1;
+    enemy.stats.range = 4;
+    enemy.stats.magicResist = 0;
+    enemy.ability.canCast = false;
+  }
+  const record = simulateBattle(data, fixtureInput({
+    setup: [
+      { id: "locke", championId: "DA_Locke19", team: 0, position: { col: 3, row: 7 }, star: 2 },
+      { id: "near", championId: "DA_Braum19", team: 1, position: { col: 3, row: 6 }, star: 1 },
+      { id: "far", championId: "DA_Rakan19", team: 1, position: { col: 3, row: 3 }, star: 1 },
+      { id: "tooFar", championId: "DA_Jinx19", team: 1, position: { col: 0, row: 0 }, star: 1 },
+    ],
+    options: { ...fixtureInput().options, traits: false, maxTime: 2 },
+  }));
+  const firstCastHits = record.ev.filter((event) => event.k === "dmg" && event.src === "locke" && event.t <= 1.3);
+  const nailHits = firstCastHits.filter((event) => event.effectTag === "Soul Nail");
+  assert.equal(nailHits.length, 3);
+  assert.ok(nailHits.every((event) => event.tgt === "far"), "nails must hit the furthest enemy within 4 hexes");
+  const final = firstCastHits.find((event) => event.tag === "spell" && event.rawDamage === 185);
+  assert.ok(final, "teleport final damage should hit the furthest enemy");
+  assert.equal(final?.tgt, "far");
+  assert.equal(final?.amount, 270, "three marks amplify the teleport damage by 45%");
+  assert.equal(record.ev.some((event) => event.k === "dmg" && event.src === "locke" && event.tgt === "tooFar" && event.t <= 1.4), false);
+  assert.ok(Math.abs(lockeBehavior.damageAmp!(championUnit("DA_Locke19", 2), {
+    statuses: [{ effectType: "Locke Mark", stacks: 3 }],
+  } as unknown as UnitRuntime) - 0.45) < 1e-9);
+  assert.equal(lockeBehavior.abilityEffectsForCast!(championUnit("DA_Locke19", 2)).find((effect) => effect.kind === "damage")?.targets, "farthestEnemy");
 });
