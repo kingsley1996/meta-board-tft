@@ -692,3 +692,48 @@ test("Lucian dashes 3 hexes horizontally toward the target's column and cancels 
   const offBoard = run(5, 6);
   assert.deepEqual([offBoard[0], offBoard[1]], [5.5, 6.06217782649107]);
 });
+
+test("Graves skips the dash when already adjacent and otherwise dashes to the nearest hex around target in 0.2s", () => {
+  const run = (targetRow: number) => {
+    const data = structuredClone(dataset);
+    const graves = data.champions.DA_Graves19!;
+    graves.stats.initialMana = 30;
+    graves.stats.mana = 30;
+    graves.ability.castTime = 0;
+    const dummy = data.champions.DA_Braum19!;
+    dummy.stats.hp = 100000;
+    dummy.stats.damage = 0;
+    dummy.stats.attackSpeed = 0.1;
+    dummy.stats.range = 4;
+    dummy.ability.canCast = false;
+    return simulateBattle(data, fixtureInput({
+      setup: [
+        { id: "graves", championId: "DA_Graves19", team: 0, position: { col: 3, row: 7 }, star: 2 },
+        { id: "target", championId: "DA_Braum19", team: 1, position: { col: 3, row: targetRow }, star: 1 },
+      ],
+      options: { ...fixtureInput().options, traits: false, maxTime: 0.5 },
+    }));
+  };
+  // Adjacent target: cast does not move Graves at all.
+  const adjacent = run(6);
+  assert.ok(adjacent.ev.find((event) => event.k === "castStart" && event.src === "graves"));
+  assert.equal(adjacent.ev.some((event) => event.k === "movement" && event.src === "graves"), false);
+  const adjacentFrame = adjacent.frames.reduce((a, b) => Math.abs(a.t - 0.3) < Math.abs(b.t - 0.3) ? a : b);
+  assert.deepEqual([adjacentFrame.u.graves![0], adjacentFrame.u.graves![1]], [3.5, 6.06217782649107]);
+
+  // Two hexes away: dash lands on the nearest free hex around target and lasts 0.2 s.
+  const distant = run(5);
+  const cast = distant.ev.find((event) => event.k === "castStart" && event.src === "graves");
+  assert.ok(cast);
+  const movement = distant.ev.find((event) => event.k === "movement" && event.src === "graves");
+  assert.ok(movement, "dash should start one tick after the cast");
+  assert.equal(movement.duration, 0.2);
+  assert.deepEqual(movement.to, { col: 3, row: 6 });
+  assert.ok(Math.abs(movement.t - (cast.t + 1 / 30)) < 1e-9);
+  const midFrame = distant.frames.find((frame) => Math.abs(frame.t - 0.2) < 1e-9)!;
+  assert.equal(midFrame.u.graves![8], 2, "Graves is still dashing at 0.2 s");
+  assert.ok(midFrame.u.graves![1] < 5.35 && midFrame.u.graves![1] > 5.3, "dash is still mid-way before the end");
+  const endFrame = distant.frames.find((frame) => Math.abs(frame.t - 0.23333333333333334) < 1e-9)!;
+  assert.notEqual(endFrame.u.graves![8], 2);
+  assert.deepEqual([endFrame.u.graves![0], endFrame.u.graves![1]], [3, 5.196152422706632]);
+});

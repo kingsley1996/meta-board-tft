@@ -597,6 +597,12 @@ Nhóm ưu tiên sửa nặng trước:
 - Đối chiếu sample2 + các real samples: Lucian dash **3 hex ngang cùng hàng** theo hướng cột của target (target cùng cột → tie sang trái); nếu đích ra ngoài bàn thì **không dash**. Không còn dash thẳng lên theo vector target.
 - Thêm movement destination `towardTargetColumn`; build override Lucian dùng destination này (`maxDistance: 3`, speed 12); test synthetic xác nhận dash phải/trái/no-op ngoài bàn.
 
+### Phase 3.40 — Sửa dash Graves theo sample (commit tiếp theo)
+
+- Đối chiếu sample4 + real-rock-vayne-swain-vs-beach-pop-zac-graves: Graves **không dash khi target đã kề** (`skipIfTargetWithin: 1`), và khi dash thì đáp xuống **hex trống gần nhất quanh target** (`destination: "adjacentToTarget"`) thay vì bay thẳng 2.8 theo hướng target.
+- Thời gian dash cố định **0.2s** (6 tick) như reference cho mọi khoảng cách; trước đó local dash 2–3 hex mất 0.167–0.233s tùy distance/speed 12.
+- Build override Graves cập nhật movement phase (`duration: 0.2`, bỏ `maxDistance`/`speed`, thêm `skipIfTargetWithin: 1`); test synthetic xác nhận không dash khi kề target, dash 2 hex đúng 0.2s và dừng ở hex kề target.
+
 ### Phase 4 — Item & Augment
 
 - Items: stats tự động từ lookup; passive theo trigger framework; ưu tiên core item (Bloodthirster, Blue Buff, Crownguard, Deathblade, Ionic Spark, Rabadon, Shojin, Last Whisper, Void Staff, Morello, Red Buff, Sunfire, Bramble, Dragon's Claw, Warmog, Protector, Sterak, Edge of Night, Giant Slayer, JG/IE, Striker's Flail, Adaptive Helm, Gargoyle, Guinsoo, Nashor, etc.) rồi artifact/radiant/emblem.

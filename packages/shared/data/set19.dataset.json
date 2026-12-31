@@ -7333,9 +7333,9 @@
             "delay": 0.03333333333333333,
             "targetSelector": "current",
             "mode": "dash",
-            "destination": "towardTarget",
-            "maxDistance": 2.8,
-            "speed": 12,
+            "destination": "adjacentToTarget",
+            "duration": 0.2,
+            "skipIfTargetWithin": 1,
             "requiresStatus": "Left Hand Free"
           }
         ],

@@ -1276,13 +1276,16 @@ const observedAbilityOverrides = {
     return {
       status: "partial",
       movementPhases: [{
+        // Reference clips: Graves only dashes when the target is not already
+        // adjacent, lands on the closest free hex around the target, and the
+        // dash lasts six ticks (0.2 s) regardless of how far that hex is.
         trigger: "castStart",
         delay: 0.03333333333333333,
         targetSelector: "current",
         mode: "dash",
-        destination: "towardTarget",
-        maxDistance: 2.8,
-        speed: 12,
+        destination: "adjacentToTarget",
+        duration: 0.2,
+        skipIfTargetWithin: 1,
         requiresStatus: "Left Hand Free",
       }],
       castStartEffects: [abilityStatus("Left Hand Free", 3, "self")],
