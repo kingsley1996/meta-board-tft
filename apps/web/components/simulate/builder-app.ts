@@ -85,6 +85,7 @@ function loadOpts() {
     if (o.targeting) $('targeting').value = o.targeting; if (o.hype != null) $('hype').value = o.hype; if (o.level != null) $('plevel').value = o.level;
     if (o.critAvg != null) $('critAvg').checked = o.critAvg;
     collab = collabList(o.collab); augs = augmentsOpt(o.augments);
+    for (const tm of [0, 1]) selectedComps[tm] = COMPS.some(c => c.id === o.comps?.[tm]) ? o.comps[tm] : null;
     if (o.star) addStar = o.star; if (o.team != null) addTeam = o.team;
     if (o.tab) activeTab = o.tab;
   } catch (e) {}
@@ -92,7 +93,7 @@ function loadOpts() {
 const opts = () => ({ seed: +$('seed').value || 1, traits: $('useTraits').checked, targeting: $('targeting').value,
   hype: Math.max(0, +$('hype').value || 0), level: Math.min(11, Math.max(1, +$('plevel').value || 8)), critAvg: $('critAvg').checked,
   collab: collab.slice(), augments: augs.map(l => l.map(a => ({ ...a }))) });
-function saveOpts() { try { localStorage.setItem('tftsim.builderOpts', JSON.stringify({ ...opts(), star: addStar, team: addTeam, tab: activeTab })); } catch (e) {} }
+function saveOpts() { try { localStorage.setItem('tftsim.builderOpts', JSON.stringify({ ...opts(), star: addStar, team: addTeam, tab: activeTab, comps: selectedComps.slice() })); } catch (e) {} }
 function save() { syncPlants(); try { localStorage.setItem('tftsim.setup', JSON.stringify(setup)); } catch (e) {} }
 // mọi thay đổi đội hình đi qua đây: lưu bản để hoàn tác, lưu localStorage, vẽ lại
 function mutate(fn) {
@@ -661,15 +662,15 @@ $('team0').onclick = () => setTeam(0); $('team1').onclick = () => setTeam(1);
 function setAddStar(s) { addStar = s; for (const b of $('starSeg').children) b.classList.toggle('on', +b.dataset.star === s); saveOpts(); }
 $('starSeg').onclick = e => { const b = e.target.closest('[data-star]'); if (b) setAddStar(+b.dataset.star); };
 $('undo').onclick = undo;
-$('clear0').onclick = () => { selectedComps[0] = null; openCompPicker = null; renderCompPickers(); if (champsOf(0).length) mutate(() => { setup = setup.filter(p => p.team !== 0); sel = null; flash('Đã xóa đội Xanh (Ctrl+Z để hoàn tác).'); }); };
-$('clear1').onclick = () => { selectedComps[1] = null; openCompPicker = null; renderCompPickers(); if (champsOf(1).length) mutate(() => { setup = setup.filter(p => p.team !== 1); sel = null; flash('Đã xóa đội Đỏ (Ctrl+Z để hoàn tác).'); }); };
+$('clear0').onclick = () => { selectedComps[0] = null; saveOpts(); openCompPicker = null; renderCompPickers(); if (champsOf(0).length) mutate(() => { setup = setup.filter(p => p.team !== 0); sel = null; flash('Đã xóa đội Xanh (Ctrl+Z để hoàn tác).'); }); };
+$('clear1').onclick = () => { selectedComps[1] = null; saveOpts(); openCompPicker = null; renderCompPickers(); if (champsOf(1).length) mutate(() => { setup = setup.filter(p => p.team !== 1); sel = null; flash('Đã xóa đội Đỏ (Ctrl+Z để hoàn tác).'); }); };
 // Đội mẫu thật từ tier list Set 19 (packages/shared/data/set19-comps.json): hex + trang bị đúng.
 const SAMPLE_TEAMS = {"arcanist":{"label":"Arcanist Shyvana","setup":[{"name":"Annie","team":0,"col":3,"row":6,"star":2},{"name":"Braum","team":0,"col":4,"row":4,"star":2,"items":["Gargoyle Stoneplate","Spirit Visage","Warmog's Armor"]},{"name":"Galio","team":0,"col":2,"row":4,"star":2,"items":["Gargoyle Stoneplate","Spirit Visage","Warmog's Armor"]},{"name":"Jinx","team":0,"col":6,"row":7,"star":2,"items":["Guinsoo's Rageblade","Infinity Edge","Last Whisper"]},{"name":"Lucian","team":0,"col":4,"row":7,"star":2},{"name":"Mel","team":0,"col":0,"row":7,"star":2,"items":["Blue Buff","Morellonomicon","Void Staff"]},{"name":"Shyvana","team":0,"col":3,"row":4,"star":2,"items":["Gargoyle Stoneplate","Spirit Visage","Warmog's Armor"]},{"name":"Smeech","team":0,"col":2,"row":6,"star":2,"items":["Bloodthirster","Sterak's Gage","Titan's Resolve"]},{"name":"Yuumi","team":0,"col":1,"row":7,"star":2,"items":["Blue Buff","Jeweled Gauntlet","Striker's Flail"]},{"name":"Amumu","team":1,"col":3,"row":3,"star":3,"items":["Evenshroud","Gargoyle Stoneplate","Sunfire Cape"]},{"name":"Briar","team":1,"col":5,"row":1,"star":3,"items":["Bloodthirster","Sterak's Gage","Titan's Resolve"]},{"name":"Camille","team":1,"col":0,"row":0,"star":2},{"name":"Kayn","team":1,"col":6,"row":0,"star":2},{"name":"Viego","team":1,"col":6,"row":1,"star":3,"items":["Edge of Night","Hand Of Justice","Infinity Edge"]},{"name":"Yasuo","team":1,"col":1,"row":0,"star":2,"items":["Bloodthirster","Sterak's Gage","Titan's Resolve"]},{"name":"Yone","team":1,"col":5,"row":0,"star":2,"items":["Last Whisper","Sterak's Gage","Titan's Resolve"]}]},"slayer":{"label":"Slayer Viego Amumu","setup":[{"name":"Amumu","team":0,"col":3,"row":4,"star":3,"items":["Evenshroud","Gargoyle Stoneplate","Sunfire Cape"]},{"name":"Briar","team":0,"col":1,"row":6,"star":3,"items":["Bloodthirster","Sterak's Gage","Titan's Resolve"]},{"name":"Camille","team":0,"col":6,"row":7,"star":2},{"name":"Kayn","team":0,"col":0,"row":7,"star":2},{"name":"Viego","team":0,"col":0,"row":6,"star":3,"items":["Edge of Night","Hand Of Justice","Infinity Edge"]},{"name":"Yasuo","team":0,"col":5,"row":7,"star":2,"items":["Bloodthirster","Sterak's Gage","Titan's Resolve"]},{"name":"Yone","team":0,"col":1,"row":7,"star":2,"items":["Last Whisper","Sterak's Gage","Titan's Resolve"]},{"name":"Annie","team":1,"col":3,"row":1,"star":2},{"name":"Braum","team":1,"col":2,"row":3,"star":2,"items":["Gargoyle Stoneplate","Spirit Visage","Warmog's Armor"]},{"name":"Galio","team":1,"col":4,"row":3,"star":2,"items":["Gargoyle Stoneplate","Spirit Visage","Warmog's Armor"]},{"name":"Jinx","team":1,"col":0,"row":0,"star":2,"items":["Guinsoo's Rageblade","Infinity Edge","Last Whisper"]},{"name":"Lucian","team":1,"col":2,"row":0,"star":2},{"name":"Mel","team":1,"col":6,"row":0,"star":2,"items":["Blue Buff","Morellonomicon","Void Staff"]},{"name":"Shyvana","team":1,"col":3,"row":3,"star":2,"items":["Gargoyle Stoneplate","Spirit Visage","Warmog's Armor"]},{"name":"Smeech","team":1,"col":4,"row":1,"star":2,"items":["Bloodthirster","Sterak's Gage","Titan's Resolve"]},{"name":"Yuumi","team":1,"col":5,"row":0,"star":2,"items":["Blue Buff","Jeweled Gauntlet","Striker's Flail"]}]}};
 function loadSample(key) {
   const s = SAMPLE_TEAMS[key]; if (!s) return;
   mutate(() => {
     setup = s.setup.map(p => ({ ...p, items: p.items ? p.items.slice() : undefined }));
-    sel = null; selectedComps[0] = null; selectedComps[1] = null; openCompPicker = null; syncPlants(); renderCompPickers();
+    sel = null; selectedComps[0] = null; selectedComps[1] = null; saveOpts(); openCompPicker = null; syncPlants(); renderCompPickers();
     flash(`Đã tải đội mẫu: ${s.label} (Ctrl+Z để hoàn tác).`);
   });
 }
@@ -758,7 +759,7 @@ function renderCompPicker(team) {
     const opt = e.target.closest('.comp-opt'); if (!opt) return;
     e.stopPropagation();
     const id = opt.dataset.compId;
-    selectedComps[team] = id; openCompPicker = null; compQueries[team] = ''; renderCompPickers();
+    selectedComps[team] = id; saveOpts(); openCompPicker = null; compQueries[team] = ''; renderCompPickers();
     loadComp(team, id);
   };
 }
@@ -773,12 +774,12 @@ document.addEventListener('keydown', e => {
     openCompPicker = null; compQueries[0] = ''; compQueries[1] = ''; renderCompPickers();
   }
 });
-renderCompPickers();
 $('swapTeams').onclick = () => mutate(() => {
   const flip = lb => lb && (lb[0] === 'X' ? 'Đ' : 'X') + lb.slice(1);
   for (const p of setup) { const t = tileFromNumber(tileNumber(p.col, p.row), 1 - p.team); p.team = 1 - p.team; p.col = t.col; p.row = t.row;
     if (p.target) p.target = flip(p.target); if (p.goto) p.goto = flip(p.goto); }
   [selectedComps[0], selectedComps[1]] = [selectedComps[1], selectedComps[0]];
+  saveOpts();
   openCompPicker = null; renderCompPickers();
   flash('Đã đổi đội Xanh ↔ Đỏ.');
 });
@@ -888,7 +889,7 @@ window.addEventListener('storage', e => {
   setup = v; sel = null; renderAll();
 });
 
-loadOpts(); setTeam(addTeam); setAddStar(addStar); syncPlants(); renderAll(); renderItemPool();
+loadOpts(); renderCompPickers(); setTeam(addTeam); setAddStar(addStar); syncPlants(); renderAll(); renderItemPool();
 
   } finally {
     EventTarget.prototype.addEventListener = origAdd;
