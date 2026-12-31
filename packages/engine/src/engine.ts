@@ -1989,6 +1989,16 @@ export class CombatEngine {
       return position ? { position, contacts: [] } : null;
     }
 
+    if (phase.destination === "towardTargetColumn") {
+      if (!target) return null;
+      const steps = Math.max(1, Math.round(phase.maxDistance ?? 3));
+      const direction = target.position.col > mover.position.col ? 1 : -1;
+      const col = mover.position.col + direction * steps;
+      if (!inBounds(col, mover.position.row)) return null;
+      const position = { col, row: mover.position.row };
+      return available(position) ? { position, contacts: [] } : null;
+    }
+
     if (phase.destination === "adjacentToTarget" || phase.destination === "behindTarget") {
       if (!target) return null;
       const candidates = neighbors(target.position)

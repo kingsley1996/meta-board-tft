@@ -883,14 +883,11 @@ const observedAbilityOverrides = {
         delay: 0.06666666666666667,
         targetSelector: "current",
         mode: "dash",
-        destination: "towardTarget",
-        maxDistance: 2.8,
+        destination: "towardTargetColumn",
+        maxDistance: 3,
         speed: 12,
       }],
-      effects: [
-        abilityDamage(unit, "PhysicalDamageCalc1", "physical", "current", { delay: 0.5 }),
-        abilityDamage(unit, "PhysicalDamageCalc1", "physical", "current", { delay: 0.7 }),
-      ],
+      effects: [],
     };
   },
   DA_Lulu19() {

@@ -124,7 +124,7 @@ export interface AbilityMovementPhase {
   targetRadius?: number;
   mover?: "source" | "target";
   mode: "dash" | "blink";
-  destination: "adjacentToTarget" | "behindTarget" | "towardTarget" | "awayFromTarget" | "castOrigin" | "longestEnemyLine" | "nearestGroup";
+  destination: "adjacentToTarget" | "behindTarget" | "towardTarget" | "towardTargetColumn" | "awayFromTarget" | "castOrigin" | "longestEnemyLine" | "nearestGroup";
   speed?: number;
   duration?: number;
   maxDistance?: number;

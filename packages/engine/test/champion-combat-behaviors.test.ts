@@ -660,3 +660,35 @@ test("Locke nails hit a 1-hex area around the furthest target within 4 hexes, st
   } as unknown as UnitRuntime) - 0.45);
   assert.ok(finalAmp < 1e-9);
 });
+
+
+test("Lucian dashes 3 hexes horizontally toward the target's column and cancels off-board dashes", () => {
+  const run = (lucianCol: number, targetCol: number) => {
+    const data = structuredClone(dataset);
+    const lucian = data.champions.DA_Lucian19!;
+    lucian.stats.initialMana = 20;
+    lucian.stats.mana = 20;
+    lucian.ability.castTime = 0.01;
+    const dummy = data.champions.DA_Braum19!;
+    dummy.stats.hp = 100000;
+    dummy.stats.damage = 0;
+    dummy.stats.attackSpeed = 0.1;
+    dummy.stats.range = 4;
+    dummy.ability.canCast = false;
+    const record = simulateBattle(data, fixtureInput({
+      setup: [
+        { id: "lucian", championId: "DA_Lucian19", team: 0, position: { col: lucianCol, row: 7 }, star: 2 },
+        { id: "target", championId: "DA_Braum19", team: 1, position: { col: targetCol, row: 3 }, star: 1 },
+      ],
+      options: { ...fixtureInput().options, traits: false, maxTime: 0.6 },
+    }));
+    const frame = record.frames.reduce((a, b) => Math.abs(a.t - 0.5) < Math.abs(b.t - 0.5) ? a : b);
+    return frame.u.lucian!;
+  };
+  const right = run(3, 4);
+  assert.deepEqual([right[0], right[1]], [6.5, 6.06217782649107]);
+  const leftTie = run(3, 3);
+  assert.deepEqual([leftTie[0], leftTie[1]], [0.5, 6.06217782649107]);
+  const offBoard = run(5, 6);
+  assert.deepEqual([offBoard[0], offBoard[1]], [5.5, 6.06217782649107]);
+});

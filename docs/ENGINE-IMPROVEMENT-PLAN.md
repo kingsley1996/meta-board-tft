@@ -592,6 +592,11 @@ Nhóm ưu tiên sửa nặng trước:
 - `emitBestLineVisuals` tính projection/perpendicular của tất cả target trên best line: mở rộng chiều dài line tới **cuối bàn** (`maxProjection + 0.35`, tối thiểu `length-to-edge + 0.6` theo bán kính hex viewer), đặt half-width tối thiểu `0.5` và `maxPerpendicular + 0.35` để ribbon (viewer vẽ width×2) chạm trọn mọi target, kể cả target lệch ±1 hex so với trục giữa.
 - Test kiểm tra từng hit-target đều nằm trong bề rộng line FX.
 
+### Phase 3.39 — Sửa hướng dash Lucian theo sample (commit tiếp theo)
+
+- Đối chiếu sample2 + các real samples: Lucian dash **3 hex ngang cùng hàng** theo hướng cột của target (target cùng cột → tie sang trái); nếu đích ra ngoài bàn thì **không dash**. Không còn dash thẳng lên theo vector target.
+- Thêm movement destination `towardTargetColumn`; build override Lucian dùng destination này (`maxDistance: 3`, speed 12); test synthetic xác nhận dash phải/trái/no-op ngoài bàn.
+
 ### Phase 4 — Item & Augment
 
 - Items: stats tự động từ lookup; passive theo trigger framework; ưu tiên core item (Bloodthirster, Blue Buff, Crownguard, Deathblade, Ionic Spark, Rabadon, Shojin, Last Whisper, Void Staff, Morello, Red Buff, Sunfire, Bramble, Dragon's Claw, Warmog, Protector, Sterak, Edge of Night, Giant Slayer, JG/IE, Striker's Flail, Adaptive Helm, Gargoyle, Guinsoo, Nashor, etc.) rồi artifact/radiant/emblem.
