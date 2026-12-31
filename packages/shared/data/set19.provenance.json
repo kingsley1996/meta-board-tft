@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T08:02:35.041Z",
+  "generatedAt": "2026-12-31T08:13:45.621Z",
   "patch": {
     "livePatch": "19.2b",
     "lookupPatch": "19.2",
@@ -18,7 +18,7 @@
     },
     {
       "path": "/Users/samuel/ai-projects/tft-comps/packages/engine/data/patches/set19.json",
-      "sha256": "08c810a62dc13ae3128f7ee7f80b48992172e805465db17800871821dbdfb510",
+      "sha256": "e6f5553e20ad8f99438b16b413ee1e83ad6d221dd9d075318689744f7bc8dfab",
       "bytes": 42522
     }
   ],
@@ -38,9 +38,9 @@
       "partial": 12
     },
     "items": {
-      "implemented": 108,
+      "implemented": 111,
       "partial": 28,
-      "not-simulated": 23
+      "not-simulated": 20
     },
     "augments": {
       "partial": 16,

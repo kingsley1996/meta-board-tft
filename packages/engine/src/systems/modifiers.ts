@@ -76,6 +76,19 @@ export function applyModifier(
   }
 }
 
+export function applyItemStatMultipliers(stats: CombatStats, items: readonly string[], dataset: EngineDataset): void {
+  let adMultiplier = 1;
+  let apMultiplier = 1;
+  for (const itemId of items) {
+    const item = dataset.items[itemId];
+    if (!item) continue;
+    adMultiplier *= item.adMultiplier ?? 1;
+    apMultiplier *= item.apMultiplier ?? 1;
+  }
+  if (adMultiplier !== 1) stats.damage = Math.round(stats.damage * adMultiplier);
+  if (apMultiplier !== 1) stats.abilityPower = Math.round(stats.abilityPower * apMultiplier);
+}
+
 export function finalizeStats(stats: CombatStats, percent: Partial<CombatStats>): void {
   for (const property of STAT_PROPERTIES) {
     const value = percent[property];
@@ -363,6 +376,7 @@ export function initializeUnits(
       applyModifier(unit.stats, augment.modifiers, percentages.get(unit.id) ?? {});
     }
     finalizeStats(unit.stats, percentages.get(unit.id) ?? {});
+    applyItemStatMultipliers(unit.stats, unit.items, dataset);
     const champion = dataset.champions[unit.championId];
     if (champion?.manaRegenOverride !== undefined) unit.stats.manaRegen = champion.manaRegenOverride;
     for (const itemId of unit.items) {

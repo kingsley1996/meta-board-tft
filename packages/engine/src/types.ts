@@ -264,6 +264,8 @@ export interface ItemDefinition {
   composition?: string[];
   slots?: number;
   stats?: StatModifier;
+  adMultiplier?: number;
+  apMultiplier?: number;
   traits?: string[];
   unique?: boolean;
   manaPerAttack?: number;

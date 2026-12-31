@@ -23525,8 +23525,8 @@
       "composition": [],
       "slots": 1,
       "stats": {
-        "armor": 33,
-        "magicResist": 33
+        "armor": 40,
+        "magicResist": 40
       },
       "traits": [],
       "unique": false,
@@ -23535,8 +23535,8 @@
         "radius": 1,
         "includeHolder": false,
         "modifier": {
-          "armor": 33,
-          "magicResist": 33
+          "armor": 40,
+          "magicResist": 40
         }
       }
     },
@@ -23713,10 +23713,15 @@
       "category": "artifact",
       "composition": [],
       "slots": 1,
-      "stats": {},
+      "stats": {
+        "manaRegen": 2,
+        "percent": {
+          "abilityPower": 0.2
+        }
+      },
       "traits": [],
       "unique": false,
-      "status": "not-simulated"
+      "status": "partial"
     },
     "DA_Artifact_CappaJuice": {
       "id": "DA_Artifact_CappaJuice",
@@ -24173,10 +24178,16 @@
       "category": "artifact",
       "composition": [],
       "slots": 1,
-      "stats": {},
+      "stats": {
+        "hp": 585,
+        "percent": {
+          "abilityPower": 0.2,
+          "damage": 0.2
+        }
+      },
       "traits": [],
       "unique": false,
-      "status": "not-simulated"
+      "status": "partial"
     },
     "DA_Artifact_TheIndomitable": {
       "id": "DA_Artifact_TheIndomitable",
@@ -24185,10 +24196,13 @@
       "category": "artifact",
       "composition": [],
       "slots": 1,
-      "stats": {},
+      "stats": {
+        "magicResist": 20,
+        "hp": 650
+      },
       "traits": [],
       "unique": false,
-      "status": "not-simulated"
+      "status": "partial"
     },
     "DA_Artifact_TitanicHydra": {
       "id": "DA_Artifact_TitanicHydra",
@@ -24219,10 +24233,12 @@
       "category": "artifact",
       "composition": [],
       "slots": 1,
-      "stats": {},
+      "stats": {
+        "hp": 390
+      },
       "traits": [],
       "unique": false,
-      "status": "not-simulated"
+      "status": "partial"
     },
     "DA_Artifact_WitsEnd": {
       "id": "DA_Artifact_WitsEnd",
@@ -24282,8 +24298,9 @@
       "slots": 1,
       "stats": {
         "magicResist": 20,
-        "damage": 10,
+        "omnivamp": 0.2,
         "percent": {
+          "damage": 0.15,
           "abilityPower": 0.15
         }
       },
@@ -24311,6 +24328,7 @@
       "stats": {
         "magicResist": 40,
         "percent": {
+          "damage": 0.3,
           "abilityPower": 0.3
         }
       },
@@ -24341,8 +24359,8 @@
       "stats": {
         "manaRegen": 6,
         "percent": {
-          "abilityPower": 0.17,
-          "damage": 0.16
+          "abilityPower": 0.15,
+          "damage": 0.15
         },
         "initialMana": 10
       },
@@ -24503,12 +24521,10 @@
       "category": "component",
       "composition": [],
       "slots": 1,
-      "stats": {
-        "magicResist": 20
-      },
+      "stats": {},
       "traits": [],
       "unique": false,
-      "status": "implemented"
+      "status": "not-simulated"
     },
     "DA_Component_RecurveBow": {
       "id": "DA_Component_RecurveBow",
@@ -24627,9 +24643,10 @@
           "damage": 0.6
         }
       },
+      "adMultiplier": 1.15,
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented"
     },
     "DA_DeathbladeRadiant": {
       "id": "DA_DeathbladeRadiant",
@@ -24643,9 +24660,10 @@
           "damage": 1
         }
       },
+      "adMultiplier": 1.3,
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented"
     },
     "DA_DragonsClaw": {
       "id": "DA_DragonsClaw",
@@ -24950,11 +24968,13 @@
       ],
       "slots": 1,
       "stats": {
-        "omnivamp": 0.12,
+        "critChance": 0.2,
+        "manaRegen": 1,
         "percent": {
-          "damage": 0.18,
-          "abilityPower": 0.18
-        }
+          "abilityPower": 0.18,
+          "damage": 0.18
+        },
+        "omnivamp": 0.12
       },
       "traits": [],
       "unique": false,
@@ -24973,11 +24993,13 @@
       "composition": [],
       "slots": 1,
       "stats": {
-        "omnivamp": 0.25,
+        "critChance": 0.4,
+        "manaRegen": 2,
         "percent": {
-          "damage": 0.35,
-          "abilityPower": 0.35
-        }
+          "abilityPower": 0.35,
+          "damage": 0.35
+        },
+        "omnivamp": 0.25
       },
       "traits": [],
       "unique": false,
@@ -24999,8 +25021,10 @@
       ],
       "slots": 1,
       "stats": {
-        "damage": 13,
+        "manaRegen": 1,
+        "omnivamp": 0.15,
         "percent": {
+          "damage": 0.2,
           "abilityPower": 0.2
         }
       },
@@ -25017,8 +25041,10 @@
       "composition": [],
       "slots": 1,
       "stats": {
+        "manaRegen": 2,
         "percent": {
-          "abilityPower": 0.4
+          "abilityPower": 0.4,
+          "damage": 0.4
         }
       },
       "traits": [],
@@ -25107,6 +25133,7 @@
       "composition": [],
       "slots": 1,
       "stats": {
+        "magicResist": 70,
         "hp": 910,
         "percent": {
           "abilityPower": 0.3
@@ -25200,6 +25227,7 @@
       "composition": [],
       "slots": 1,
       "stats": {
+        "magicResist": 40,
         "percent": {
           "attackSpeed": 0.19999999999999996,
           "damage": 0.2
@@ -25304,6 +25332,7 @@
       ],
       "slots": 1,
       "stats": {
+        "manaRegen": 1,
         "hp": 195,
         "percent": {
           "abilityPower": 0.2
@@ -25328,6 +25357,7 @@
       "composition": [],
       "slots": 1,
       "stats": {
+        "manaRegen": 2,
         "hp": 390,
         "percent": {
           "abilityPower": 0.35
@@ -25359,7 +25389,7 @@
         "critChance": 0.2,
         "percent": {
           "abilityPower": 0.15,
-          "attackSpeed": 0.1
+          "attackSpeed": 0.15
         }
       },
       "traits": [],
@@ -25376,7 +25406,12 @@
       "composition": [],
       "slots": 1,
       "stats": {
-        "critChance": 0.4
+        "hp": 390,
+        "critChance": 0.4,
+        "percent": {
+          "attackSpeed": 0.19999999999999996,
+          "abilityPower": 0.3
+        }
       },
       "traits": [],
       "unique": false,
@@ -25424,7 +25459,6 @@
       "stats": {
         "manaRegen": 2,
         "armor": 50,
-        "magicResist": 50,
         "initialMana": 40
       },
       "traits": [],
@@ -25499,9 +25533,10 @@
           "abilityPower": 0.6
         }
       },
+      "apMultiplier": 1.15,
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented"
     },
     "DA_RabadonsDeathcap_Radiant": {
       "id": "DA_RabadonsDeathcap_Radiant",
@@ -25515,9 +25550,10 @@
           "abilityPower": 1.15
         }
       },
+      "apMultiplier": 1.3,
       "traits": [],
       "unique": false,
-      "status": "partial"
+      "status": "implemented"
     },
     "DA_RedBuff": {
       "id": "DA_RedBuff",
@@ -25632,7 +25668,8 @@
       ],
       "slots": 1,
       "stats": {
-        "hp": 390
+        "hp": 390,
+        "manaRegen": 2
       },
       "traits": [],
       "unique": false,
@@ -25653,7 +25690,8 @@
       "composition": [],
       "slots": 1,
       "stats": {
-        "hp": 910
+        "hp": 910,
+        "manaRegen": 4
       },
       "traits": [],
       "unique": false,
@@ -25719,7 +25757,9 @@
       "slots": 1,
       "stats": {
         "hp": 390,
-        "damage": 30
+        "percent": {
+          "damage": 0.45
+        }
       },
       "traits": [],
       "unique": false,
@@ -25742,7 +25782,10 @@
       "composition": [],
       "slots": 1,
       "stats": {
-        "hp": 780
+        "hp": 780,
+        "percent": {
+          "damage": 0.9
+        }
       },
       "traits": [],
       "unique": false,
@@ -26246,8 +26289,10 @@
       "composition": [],
       "slots": 1,
       "stats": {
+        "manaRegen": 3,
         "percent": {
-          "abilityPower": 0.2
+          "abilityPower": 0.2,
+          "damage": 0.2
         }
       },
       "traits": [],

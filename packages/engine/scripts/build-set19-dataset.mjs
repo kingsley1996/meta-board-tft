@@ -1970,14 +1970,22 @@ const flatCurveKeys = {
   MagicResist: "magicResist",
   BaseMagicResist: "magicResist",
   Base_MagicResist: "magicResist",
-  MR: "magicResist",
+  Base_MR: "magicResist",
   BaseMR: "magicResist",
+  MagicResistBase: "magicResist",
   ManaRegen: "manaRegen",
   ManaPerSecond: "manaRegen",
   Base_ManaPerSecond: "manaRegen",
+  BaseManaPerSecond: "manaRegen",
+  BaseManaRegen: "manaRegen",
+  Base_ManaRegen: "manaRegen",
+  ManaRegenBase: "manaRegen",
+  HealthBase: "hp",
+  HealthMaxBase: "hp",
   BaseRangeIncrease: "range",
   AttackRange: "range",
   CritChance: "critChance",
+  CritChanceBase: "critChance",
   CriticalStrikeChance: "critChance",
 };
 
@@ -1987,8 +1995,13 @@ const percentCurveKeys = {
   BaseAP: "abilityPower",
   Base_AP: "abilityPower",
   AbilityPower: "abilityPower",
+  AbilityPowerBase: "abilityPower",
+  APBase: "abilityPower",
+  AbilityPowerMultiplier: "abilityPower",
   AttackDamage: "damage",
+  BaseAD: "damage",
   Base_AD: "damage",
+  ADBase: "damage",
   ADBonus: "damage",
   APBonus: "abilityPower",
 };
@@ -2005,7 +2018,7 @@ function modifiersFromCurves(entity, rarity) {
     const scaled = percentCurveKeys[rarityKey];
     if (flat) stats[flat] = (stats[flat] ?? 0) + value;
     else if (scaled) percent[scaled] = (percent[scaled] ?? 0) + value;
-    else if (["AS", "AttackSpeed", "BaseAS", "Base_AS", "Base_AttackSpeed"].includes(rarityKey)) {
+    else if (["AS", "AttackSpeed", "BaseAS", "Base_AS", "Base_AttackSpeed", "BaseAttackSpeed", "AttackSpeedBase"].includes(rarityKey)) {
       const bonus = value > 1 ? value - 1 : value;
       percent.attackSpeed = (percent.attackSpeed ?? 0) + bonus;
     } else if (rarityKey === "HealthMaxMultiplier") {
@@ -2264,18 +2277,18 @@ for (const localized of catalog.items) {
   // Items whose MetaTFT stat block is wrong; replace with reference frame-0 deltas
   // (flat stats + percent of a 2★ Sett base), measured by scripts/patch-items.mjs.
   const itemStatOverrides = {
-    DA_RanduinsOmen: { armor: 33, magicResist: 33 },
+    DA_RanduinsOmen: { armor: 40, magicResist: 40 },
     DA_ZekesHerald: { percent: { attackSpeed: 0.33 } },
-    DA_NashorsTooth: { hp: 195, critChance: 0.2, percent: { abilityPower: 0.15, attackSpeed: 0.1 } },
+    DA_NashorsTooth: { hp: 195, critChance: 0.2, percent: { abilityPower: 0.15, attackSpeed: 0.15 } },
     DA_SunfireCape: { hp: 342, armor: 20 },
-    DA_Bloodthirster: { magicResist: 20, damage: 10, percent: { abilityPower: 0.15 } },
-    DA_HextechGunblade: { damage: 13, percent: { abilityPower: 0.2 } },
+    DA_Bloodthirster: { magicResist: 20, omnivamp: 0.2, percent: { damage: 0.15, abilityPower: 0.15 } },
+    DA_HextechGunblade: { manaRegen: 1, omnivamp: 0.15, percent: { damage: 0.2, abilityPower: 0.2 } },
     DA_KrakensFury: { magicResist: 20, percent: { attackSpeed: 0.1, damage: 0.1 } },
     DA_TitansResolve: { armor: 20, percent: { attackSpeed: 0.1 } },
     DA_ProtectorsVow: { magicResist: 25, manaRegen: 1, armor: 25, initialMana: 20 },
-    DA_SteraksGage: { hp: 390, damage: 30 },
+    DA_SteraksGage: { hp: 390, percent: { damage: 0.45 } },
     DA_IonicSpark: { hp: 455, magicResist: 35, percent: { abilityPower: 0.15 } },
-    DA_BlueBuff: { manaRegen: 6, percent: { abilityPower: 0.17, damage: 0.16 } },
+    DA_BlueBuff: { manaRegen: 6, percent: { abilityPower: 0.15, damage: 0.15 }, initialMana: 10 },
   };
   if (itemStatOverrides[item.apiName]) {
     modifier.stats = itemStatOverrides[item.apiName];
@@ -2292,7 +2305,22 @@ for (const localized of catalog.items) {
   }
   if (item.apiName === "DA_AdaptiveHelm") modifier.stats = { ...(modifier.stats ?? {}), magicResist: 20, manaRegen: 3 };
   const itemTraits = (item.associatedTraits ?? []).map((apiName) => traitNameByApi.get(apiName)).filter(Boolean);
-  const status = item.apiName === "DA_LastWhisper"
+  const curveTable = item.curveTable ?? item.curveValues ?? {};
+  const curveScalar = (key) => {
+    const rows = curveTable[key];
+    const value = Array.isArray(rows?.[0]) ? rows[0]?.[1] : rows;
+    return typeof value === "number" && Number.isFinite(value) ? value : undefined;
+  };
+  const adMultiplier = curveScalar("ADMultiplier");
+  const apMultiplier = curveScalar("APMultiplier");
+  const fullyImplemented = new Set([
+    "DA_LastWhisper",
+    "DA_Deathblade",
+    "DA_DeathbladeRadiant",
+    "DA_RabadonsDeathcap",
+    "DA_RabadonsDeathcap_Radiant",
+  ]);
+  const status = fullyImplemented.has(item.apiName)
     ? "implemented"
     : category === "component" && Object.keys(modifier).length
       ? "implemented"
@@ -2309,6 +2337,8 @@ for (const localized of catalog.items) {
     composition: item.composition ?? [],
     slots: item.apiName === "DA_ThiefsGloves" ? 3 : 1,
     stats: asStatModifier(modifier),
+    ...(adMultiplier !== undefined && adMultiplier !== 1 ? { adMultiplier } : {}),
+    ...(apMultiplier !== undefined && apMultiplier !== 1 ? { apMultiplier } : {}),
     traits: itemTraits,
     unique: Boolean(item.unique),
     manaPerAttack: item.apiName === "DA_SpearOfShojin" ? 5 : undefined,

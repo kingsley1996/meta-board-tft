@@ -7,7 +7,6 @@ export const jhinBehavior: ChampionBehavior = {
     return {
       amount: abilityValue(unit, "PhysicalDamageCalc2", [94, 141, 848]),
       damageType: "physical",
-      canCrit: false,
       effectTag: "4th shot",
       procFx: true,
     };

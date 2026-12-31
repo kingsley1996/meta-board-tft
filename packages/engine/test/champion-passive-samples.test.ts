@@ -48,7 +48,9 @@ test("Jhin's sample has violin hits, Captivate, and the empowered fourth shot", 
   const { local } = runSample("jhin");
   const damage = local.ev.filter((event) => event.k === "dmg" && event.src === 1);
   assert.ok(damage.some((event) => event.tag === "violin" && event.v === 25 && !event.atk && !event.ab));
-  assert.ok(damage.some((event) => event.tag === "4th shot" && event.v === 90 && event.atk && !event.crit));
+  const fourthShots = damage.filter((event) => event.tag === "4th shot");
+  assert.ok(fourthShots.some((event) => event.v === 90 && event.atk && !event.crit));
+  assert.ok(fourthShots.some((event) => event.atk && event.crit));
   assert.ok(local.ev.some((event) => event.k === "st" && event.name === "Captivate" && event.dur === 4));
 });
 

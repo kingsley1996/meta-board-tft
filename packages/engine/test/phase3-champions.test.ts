@@ -1063,7 +1063,7 @@ test("Jhin empowers every 4th attack and adds violin damage with Captivate", () 
   const fourth = jhinBehavior.modifyBasicAttack!(unit, { amount: 100, damageType: "physical" });
   assert.equal(fourth.amount, 141);
   assert.equal(fourth.effectTag, "4th shot");
-  assert.equal(fourth.canCrit, false);
+  assert.notEqual(fourth.canCrit, false);
   unit.attackCount = 5;
   assert.equal(jhinBehavior.modifyBasicAttack!(unit, { amount: 100, damageType: "physical" }).amount, 100);
   const hit = jhinBehavior.onBasicAttackHit!(unit, unit);

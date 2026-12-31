@@ -18,7 +18,7 @@ test("ability scales its AD and AP components with item stats instead of a baked
   assert.ok(frame);
   const [ad, ap] = [frame[10], frame[11]];
   assert.equal(ad, 69);
-  assert.equal(ap, 178);
+  assert.equal(ap, 205);
 
   const jhinChampion = dataset.champions.DA_Jhin19!;
   const damageByStar = jhinChampion.damageByStar;

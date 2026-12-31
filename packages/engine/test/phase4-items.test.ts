@@ -150,7 +150,7 @@ test("Archangel and Hand of Justice update stats dynamically", () => {
   updateDynamicItems([archangelUnit], data, 5);
   assert.ok(Math.abs(archangelUnit.stats.abilityPower - 120) < 1e-9);
   updateDynamicItems([archangelUnit], data, 10);
-  assert.ok(Math.abs(archangelUnit.stats.abilityPower - 144) < 1e-9);
+  assert.ok(Math.abs(archangelUnit.stats.abilityPower - 140) < 1e-9);
 
   data.items.HoJ = item("HoJ", { handOfJusticeBonus: { damage: 0.18, abilityPower: 0.18, omnivamp: 0.12 } });
   const hojUnit = {
@@ -167,10 +167,46 @@ test("Archangel and Hand of Justice update stats dynamically", () => {
   assert.ok(Math.abs((hojUnit.stats.damage ?? 0) - 136) < 1e-6);
   assert.ok(Math.abs((hojUnit.stats.abilityPower ?? 0) - 136) < 1e-6);
   assert.ok(Math.abs((hojUnit.stats.omnivamp ?? 0) - 0.12) < 1e-9);
+  updateDynamicItems([hojUnit], data, 0.1);
+  assert.ok(Math.abs((hojUnit.stats.damage ?? 0) - 136) < 1e-6);
+  assert.ok(Math.abs((hojUnit.stats.abilityPower ?? 0) - 136) < 1e-6);
   hojUnit.hp = 40;
   updateDynamicItems([hojUnit], data, 0.1);
   assert.ok(Math.abs((hojUnit.stats.damage ?? 0) - 118) < 1e-6);
   assert.ok(Math.abs((hojUnit.stats.omnivamp ?? 0) - 0.24) < 1e-9);
+});
+
+test("Deathblade and Rabadon multiply total AD and AP after percent stats", () => {
+  const data = datasetWith((ds) => {
+    ds.items.DB = item("DB", { stats: { percent: { damage: 0.6 } }, adMultiplier: 1.15 });
+    ds.items.RD = item("RD", { stats: { percent: { abilityPower: 0.6 } }, apMultiplier: 1.15 });
+    ds.champions.ranger!.ability.canCast = false;
+  });
+  const record = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 7, items: ["DB", "RD"] },
+    { name: "Ranger", team: 1, col: 3, row: 4 },
+  ]);
+  assert.equal(record.frames[0]!.u["1"]![10], 184);
+  assert.equal(record.frames[0]!.u["1"]![11], 184);
+});
+
+test("live item stat blocks include AD/AP percentages, HoJ crit/mana, and 19.2 values", () => {
+  const bloodthirster = dataset.items.DA_Bloodthirster!.stats!;
+  assert.equal(bloodthirster.percent?.damage, 0.15);
+  assert.equal(bloodthirster.percent?.abilityPower, 0.15);
+  assert.equal(bloodthirster.omnivamp, 0.2);
+  assert.equal(bloodthirster.damage, undefined);
+  assert.equal(dataset.items.DA_SteraksGage!.stats!.percent?.damage, 0.45);
+  assert.equal(dataset.items.DA_HextechGunblade!.stats!.percent?.damage, 0.2);
+  assert.equal(dataset.items.DA_HextechGunblade!.stats!.omnivamp, 0.15);
+  assert.equal(dataset.items.DA_HandOfJustice!.stats!.critChance, 0.2);
+  assert.equal(dataset.items.DA_HandOfJustice!.stats!.manaRegen, 1);
+  assert.equal(dataset.items.DA_BlueBuff!.stats!.percent?.damage, 0.15);
+  assert.equal(dataset.items.DA_NashorsTooth!.stats!.percent?.attackSpeed, 0.15);
+  assert.equal(dataset.items.DA_RanduinsOmen!.stats!.armor, 40);
+  assert.equal(dataset.items.DA_RanduinsOmen!.aura?.modifier.armor, 40);
+  assert.equal(dataset.items.DA_Deathblade!.adMultiplier, 1.15);
+  assert.equal(dataset.items.DA_RabadonsDeathcap!.apMultiplier, 1.15);
 });
 
 test("Spirit Visage, Steadfast Heart and Hand of Justice dataset definitions are wired", () => {

@@ -11,7 +11,7 @@ import { distance, euclideanDistance, inBounds, key, linePositions, neighbors, p
 import { DeterministicRng } from "./rng.ts";
 import { getOvertimeState, resolveRules } from "./rules.ts";
 import type { GameRules } from "./rules.ts";
-import { applyModifier, finalizeStats, initializeUnits } from "./systems/modifiers.ts";
+import { applyItemStatMultipliers, applyModifier, finalizeStats, initializeUnits } from "./systems/modifiers.ts";
 import { absorbShieldDamage, addTimedShield, expireShields } from "./systems/shields.ts";
 import { applyStatus, hasStatus, isActionLocked, removedStatuses, syncCcFromStatuses, syncStatusFields } from "./systems/status.ts";
 import { abilityCalcValue, resolveDamage, roundDamage, scalingAmount, starValue } from "./systems/damage.ts";
@@ -3072,7 +3072,7 @@ const omnivamp = omnivampHealAmount(source, healthDamage);
     const item = itemOverride ?? source.items.map((itemId) => this.dataset.items[itemId]).find((candidate) => candidate?.shredPercent);
     if (!item?.shredPercent) return;
     const currentShred = target.mrdShredAmount;
-    const desired = Math.round(((target.stats.magicResist + currentShred) * item.shredPercent) / 5) * 5;
+    const desired = (target.stats.magicResist + currentShred) * item.shredPercent;
     target.stats.magicResist = Math.max(0, target.stats.magicResist + currentShred - desired);
     const existing = target.statuses.find((status) => status.effectType === "shred");
     if (existing) existing.expiresAt = Math.max(existing.expiresAt, this.time + (item.shredDuration ?? 5));
@@ -3085,7 +3085,7 @@ const omnivamp = omnivampHealAmount(source, healthDamage);
     const item = itemOverride ?? source.items.map((itemId) => this.dataset.items[itemId]).find((candidate) => candidate?.sunderPercent);
     if (!item?.sunderPercent) return;
     const current = target.championState.sunderAmount ?? 0;
-    const desired = Math.round(((target.stats.armor + current) * item.sunderPercent) / 5) * 5;
+    const desired = (target.stats.armor + current) * item.sunderPercent;
     target.stats.armor = Math.max(0, target.stats.armor + current - desired);
     const existing = target.statuses.find((status) => status.effectType === "sunder");
     if (existing) existing.expiresAt = Math.max(existing.expiresAt, this.time + (item.sunderDuration ?? 3));
@@ -3233,6 +3233,7 @@ const omnivamp = omnivampHealAmount(source, healthDamage);
       }
     }
     finalizeStats(stats, percent);
+    applyItemStatMultipliers(stats, overrides.items ?? [], this.dataset);
     if (overrides.hpFromSource !== undefined) stats.hp = source.stats.hp * overrides.hpFromSource;
     let spawnPosition = position ? { ...position } : { ...source.position };
     // A summon cannot share a hex with anyone, including its source. Passing an

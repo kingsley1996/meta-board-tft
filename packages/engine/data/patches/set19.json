@@ -1092,8 +1092,8 @@
         "radius": 1,
         "includeHolder": false,
         "modifier": {
-          "armor": 33,
-          "magicResist": 33
+          "armor": 40,
+          "magicResist": 40
         }
       }
     },

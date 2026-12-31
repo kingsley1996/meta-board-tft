@@ -56,7 +56,7 @@ test("Gargoyle, Void Staff, Guinsoo and Tango effects match the sample", () => {
   const at = (time: number) => record.frames[Math.round(time / record.dt)]!.u;
   assert.deepEqual(at(0)["5"]!.slice(13), [145, 125]);
   assert.deepEqual(at(0.1)["5"]!.slice(13), [185, 165]);
-  assert.equal(at(0.8)["5"]![14], 115);
+  assert.equal(at(0.8)["5"]![14], 115.5);
   assert.ok(at(1.07)["1"]![12] > at(0)["1"]![12]);
   assert.equal(at(0)["6"]![12], 0.92);
   assert.ok(record.ev.some((event) => event.k === "dmg" && event.type === "true" && event.v === 40 && event.src === 6));

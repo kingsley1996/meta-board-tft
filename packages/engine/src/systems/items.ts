@@ -27,7 +27,7 @@ export function updateDynamicItems(units: readonly UnitRuntime[], dataset: Engin
       const applied = unit.championState["archangel:stacks"] ?? 0;
       if (stacks > applied) {
         for (let index = applied; index < stacks; index += 1) {
-          unit.stats.abilityPower *= 1 + (archangel.abilityPowerPercentPerInterval ?? 0);
+          unit.stats.abilityPower += 100 * (archangel.abilityPowerPercentPerInterval ?? 0);
         }
         unit.championState["archangel:stacks"] = stacks;
       }
@@ -49,12 +49,13 @@ export function updateDynamicItems(units: readonly UnitRuntime[], dataset: Engin
       .find((item) => item?.handOfJusticeBonus)?.handOfJusticeBonus;
     if (hoj) {
       const above = unit.hp > unit.stats.hp * 0.5;
-      const targetDmg = above ? unit.stats.damage * hoj.damage / (1 + hoj.damage) : 0;
-      const targetAp = above ? unit.stats.abilityPower * hoj.abilityPower / (1 + hoj.abilityPower) : 0;
-      const targetOmni = above ? 0 : hoj.omnivamp;
       const appliedDmg = unit.championState["hoj:dmg"] ?? 0;
       const appliedAp = unit.championState["hoj:ap"] ?? 0;
       const appliedOmni = unit.championState["hoj:omni"] ?? 0;
+      const baseDamage = unit.baseDamage ?? (unit.stats.damage - appliedDmg) / (1 + hoj.damage);
+      const targetDmg = above ? baseDamage * hoj.damage : 0;
+      const targetAp = above ? 100 * hoj.abilityPower : 0;
+      const targetOmni = above ? 0 : hoj.omnivamp;
       if (Math.abs(targetDmg - appliedDmg) > 1e-9) {
         unit.stats.damage += targetDmg - appliedDmg;
         unit.championState["hoj:dmg"] = targetDmg;
