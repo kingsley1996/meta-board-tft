@@ -92,7 +92,7 @@ export interface ChampionBehavior {
   modifyBasicAttack?(unit: UnitRuntime, attack: BasicAttack): BasicAttack;
   onBasicAttackHit?(unit: UnitRuntime, target: UnitRuntime, effectTag?: string): ChampionAttackHit | undefined;
   // Extra area damage applied after a basic attack resolves (e.g. Mordekaiser's slam circle).
-  onBasicAttackArea?(unit: UnitRuntime, target: UnitRuntime, units: readonly UnitRuntime[]): ChampionAreaDamage[];
+  onBasicAttackArea?(unit: UnitRuntime, target: UnitRuntime, units: readonly UnitRuntime[], attackAmount?: number): ChampionAreaDamage[];
   // Adjust a missile's damage before it is applied (e.g. Mel's Blues stack amp).
   modifyMissileDamage?(source: UnitRuntime, target: UnitRuntime, effect: AbilityEffect, amount: number): number;
   onCastStart?(unit: UnitRuntime, target: UnitRuntime | undefined, applyStatus: ChampionStatusApplier): void;

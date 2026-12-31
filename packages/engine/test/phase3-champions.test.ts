@@ -1072,6 +1072,36 @@ test("Jhin empowers every 4th attack and adds violin damage with Captivate", () 
   assert.equal(hit?.status?.duration, 4);
 });
 
+test("Jhin converts bonus Attack Speed into Attack Damage", () => {
+  const champion = dataset.champions.DA_Jhin19!;
+  const unit = championUnit("DA_Jhin19", 2, {
+    baseDamage: 45,
+    stats: { ...champion.stats, damage: 45, attackSpeed: champion.stats.attackSpeed * 1.1 },
+  });
+  (unit as unknown as { engineRef: { dataset: EngineDataset } }).engineRef = { dataset };
+  jhinBehavior.onUpdate!(unit, 0);
+  assert.ok(Math.abs(unit.stats.damage - (45 + 45 * 0.8 * 0.1)) < 1e-9);
+  jhinBehavior.onUpdate!(unit, 1);
+  assert.ok(Math.abs(unit.stats.damage - (45 + 45 * 0.8 * 0.1)) < 1e-9);
+  unit.stats.attackSpeed = champion.stats.attackSpeed * 1.2;
+  jhinBehavior.onUpdate!(unit, 2);
+  assert.ok(Math.abs(unit.stats.damage - (45 + 45 * 0.8 * 0.2)) < 1e-9);
+});
+
+test("Jhin pierces enemies behind the target after ascending on the fourth sequence", () => {
+  const unit = championUnit("DA_Jhin19", 2, { position: { col: 3, row: 7 }, attackCount: 12 });
+  const target = { id: "t", team: 1, teamId: 1, position: { col: 3, row: 5 }, hp: 1000 } as unknown as UnitRuntime;
+  const behind = { id: "b", team: 1, position: { col: 3, row: 4 }, hp: 1000 } as unknown as UnitRuntime;
+  const side = { id: "s", team: 1, position: { col: 6, row: 5 }, hp: 1000 } as unknown as UnitRuntime;
+  assert.deepEqual(jhinBehavior.onBasicAttackArea!(unit, target, [unit, target, behind, side], 200), []);
+  unit.attackCount = 13;
+  const pierce = jhinBehavior.onBasicAttackArea!(unit, target, [unit, target, behind, side], 200);
+  assert.equal(pierce.length, 1);
+  assert.equal(pierce[0]?.target.id, "b");
+  assert.equal(pierce[0]?.amount, 80);
+  assert.equal(pierce[0]?.effectTag, "pierce");
+});
+
 test("Kayle passive adds magic damage and Ascension exposes attack speed plus delayed sword rain", () => {
   const unit = championUnit("DA_Kayle19", 2);
   const hit = kayleBehavior.onBasicAttackHit!(unit, unit);
