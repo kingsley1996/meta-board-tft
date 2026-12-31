@@ -538,6 +538,15 @@ Nhóm ưu tiên sửa nặng trước:
 - **Dedicated behavior tests** cho 9 tướng trước đây chưa có: Yunara, Gragas, Evelynn, Graves, Jhin, Kayle, Aphelios, Teemo, Zeri; cộng integration test Karthus onKill recast.
 - Direct champion test coverage: **94/94**. Test engine **275 pass**.
 
+
+### Phase 3.31 — 20 champion behavior modules còn thiếu (commit tiếp theo)
+
+- Thêm module behavior riêng cho 20 tướng trước đây chỉ chạy effect dataset: Katarina, Lillia, Taric, Annie, Illaoi, Lucian, Renekton, Tristana, Amumu, Draven, Malzahar, Garen, Jinx, Mel, Wukong, Yorick, Zac, Lee Sin, Baron Nashor, Rakan; registry hiện có đủ **94/94** behavior.
+- Build script chuyển 20 tướng sang `championBehaviorDriven` (dataset giữ stats/cast/attributes; effect combat sinh từ module để đọc số liệu lookup) và regenerate dataset.
+- Cơ chế combat bổ sung: Taric shield ally bị thương (`lowestHpDamagedAlly`), Illaoi line 2 hex, Tristana khóa 3 mục tiêu gần nhất theo cast (`targetId`), Amumu heal lúc cast start, Jinx missile theo bonus AS, Mel 3★ 60 missile, Wukong stolen defenses theo số mục tiêu thực, Zac radius/knockup/durability theo star, Lee Sin combo tăng dần + splash + knockup + mark/400% true damage (`requiresStatus`), Baron 9 minion × 4 attack, Rakan 3★ 32 feather + Boy Band 2/2/9 clone copy completed/Radiant/Emblem item.
+- Bỏ qua phần quest kinh tế: Illaoi Fame/Platinum cần gold ngoài combat chưa có trong engine; ghi chú ngay trong module.
+- Thêm `champion-combat-behaviors.test.ts` (13 test) cover cả 20 tướng + integration Illaoi line, Rakan clone/item, selector mới; cập nhật test patch-data/phase3.
+
 ### Phase 4 — Item & Augment
 
 - Items: stats tự động từ lookup; passive theo trigger framework; ưu tiên core item (Bloodthirster, Blue Buff, Crownguard, Deathblade, Ionic Spark, Rabadon, Shojin, Last Whisper, Void Staff, Morello, Red Buff, Sunfire, Bramble, Dragon's Claw, Warmog, Protector, Sterak, Edge of Night, Giant Slayer, JG/IE, Striker's Flail, Adaptive Helm, Gargoyle, Guinsoo, Nashor, etc.) rồi artifact/radiant/emblem.

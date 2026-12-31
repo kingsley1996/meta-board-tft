@@ -57,8 +57,13 @@ export interface AbilityEffect {
   delay?: number;
   repeatInterval?: number;
   damageType?: DamageType;
-  targets?: "self" | "current" | "lowestHp" | "lowestHpEnemies" | "highestHpEnemies" | "nearestEnemies" | "nearestToCurrent" | "farthestEnemy" | "furthestEnemies" | "adjacentEnemies" | "nearestAllies" | "lowestHpAlly" | "adjacentAllies" | "allEnemies" | "allAllies" | "allAlliesExceptSelf";
+  targets?: "self" | "current" | "lowestHp" | "lowestHpEnemies" | "highestHpEnemies" | "nearestEnemies" | "nearestToCurrent" | "farthestEnemy" | "furthestEnemies" | "adjacentEnemies" | "nearestAllies" | "lowestHpAlly" | "lowestHpDamagedAlly" | "adjacentAllies" | "allEnemies" | "allAllies" | "allAlliesExceptSelf" | "line";
   radius?: number;
+  lineLength?: number;
+  // Locks the effect to a specific target chosen when the cast starts (e.g. Tristana bombs).
+  targetId?: string;
+  // Applies only to targets that currently carry this status (e.g. Lee Sin's marked punch).
+  requiresStatus?: string;
   tickInterval?: number;
   splitAmongTargets?: boolean;
   effectTag?: string;
@@ -187,7 +192,13 @@ export interface TraitDefinition {
   levels: Record<number, TraitLevel>;
   unique?: boolean;
   // Traits that place permanent clones of the holder on the board at combat start (Boy Band).
-  startClones?: { count: number; hpPercent: number; damageAmp?: number };
+  startClones?: {
+    count?: number;
+    counts?: readonly number[];
+    hpPercent: number;
+    damageAmp?: number;
+    copyItemCategories?: readonly ItemCategory[];
+  };
   countMode?: "units" | "stars" | "activeTraits";
   status?: "implemented" | "partial" | "unsupported";
   mechanics?: TraitMechanics;

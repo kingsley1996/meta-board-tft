@@ -51,6 +51,35 @@ export function neighbors(position: HexPosition): HexPosition[] {
     .filter((p) => inBounds(p.col, p.row));
 }
 
+export function linePositions(start: HexPosition, target: HexPosition, length: number): HexPosition[] {
+  const ac = cube(start);
+  const tc = cube(target);
+  const dx = tc.x - ac.x;
+  const dy = tc.y - ac.y;
+  const dz = tc.z - ac.z;
+  const directions = [
+    [1, -1, 0], [-1, 1, 0], [1, 0, -1],
+    [-1, 0, 1], [0, 1, -1], [0, -1, 1],
+  ] as const;
+  let best: readonly [number, number, number] = directions[0]!;
+  let bestDot = Number.NEGATIVE_INFINITY;
+  for (const direction of directions) {
+    const dot = dx * direction[0] + dy * direction[1] + dz * direction[2];
+    if (dot > bestDot) {
+      bestDot = dot;
+      best = direction;
+    }
+  }
+  const tiles: HexPosition[] = [];
+  for (let step = 1; step <= Math.max(0, Math.floor(length)); step += 1) {
+    const x = ac.x + best[0] * step;
+    const z = ac.z + best[2] * step;
+    const position = { col: x + (z - (z & 1)) / 2, row: z };
+    if (inBounds(position.col, position.row)) tiles.push(position);
+  }
+  return tiles;
+}
+
 export function positionToWorld(position: HexPosition): { x: number; y: number } {
   return { x: position.col + (position.row & 1 ? 0.5 : 0), y: position.row * HEX_ROW_H };
 }

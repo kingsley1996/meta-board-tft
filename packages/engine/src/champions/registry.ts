@@ -72,6 +72,26 @@ import { viBehavior } from "./vi.ts";
 import { varusBehavior } from "./varus.ts";
 import { viegoBehavior } from "./viego.ts";
 import { vladimirBehavior } from "./vladimir.ts";
+import { katarinaBehavior } from "./katarina.ts";
+import { lilliaBehavior } from "./lillia.ts";
+import { taricBehavior } from "./taric.ts";
+import { annieBehavior } from "./annie.ts";
+import { illaoiBehavior } from "./illaoi.ts";
+import { lucianBehavior } from "./lucian.ts";
+import { renektonBehavior } from "./renekton.ts";
+import { tristanaBehavior } from "./tristana.ts";
+import { amumuBehavior } from "./amumu.ts";
+import { dravenBehavior } from "./draven.ts";
+import { malzaharBehavior } from "./malzahar.ts";
+import { garenBehavior } from "./garen.ts";
+import { jinxBehavior } from "./jinx.ts";
+import { melBehavior } from "./mel.ts";
+import { wukongBehavior } from "./wukong.ts";
+import { yorickBehavior } from "./yorick.ts";
+import { zacBehavior } from "./zac.ts";
+import { leeSinBehavior } from "./lee-sin.ts";
+import { baronNashorBehavior } from "./baron-nashor.ts";
+import { rakanBehavior } from "./rakan.ts";
 import type { ChampionBehavior } from "./types.ts";
 
 const championBehaviors: Readonly<Record<string, ChampionBehavior>> = {
@@ -149,6 +169,26 @@ const championBehaviors: Readonly<Record<string, ChampionBehavior>> = {
   DA_Vi19: viBehavior,
   DA_Viego19: viegoBehavior,
   DA_Vladimir19: vladimirBehavior,
+  DA_Katarina19: katarinaBehavior,
+  DA_Lillia19: lilliaBehavior,
+  DA_Taric19: taricBehavior,
+  DA_Annie19: annieBehavior,
+  DA_Illaoi19: illaoiBehavior,
+  DA_Lucian19: lucianBehavior,
+  DA_Renekton19: renektonBehavior,
+  DA_Tristana19: tristanaBehavior,
+  DA_Amumu19: amumuBehavior,
+  DA_Draven19: dravenBehavior,
+  DA_Malzahar19: malzaharBehavior,
+  DA_Garen19: garenBehavior,
+  DA_Jinx19: jinxBehavior,
+  DA_Mel19: melBehavior,
+  DA_Wukong19: wukongBehavior,
+  DA_Yorick19: yorickBehavior,
+  DA_Zac19: zacBehavior,
+  DA_LeeSin19: leeSinBehavior,
+  DA_BaronNashor19: baronNashorBehavior,
+  DA_Rakan19: rakanBehavior,
 };
 
 export function championBehaviorFor(championId: string): ChampionBehavior | undefined {

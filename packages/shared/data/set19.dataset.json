@@ -311,49 +311,7 @@
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 0.1,
         "status": "partial",
-        "effects": [
-          {
-            "kind": "damage",
-            "amount": [
-              120,
-              180,
-              285
-            ],
-            "damageType": "magic",
-            "targets": "adjacentEnemies",
-            "radius": 1,
-            "count": 2,
-            "delay": 0.1
-          },
-          {
-            "kind": "damage",
-            "amount": [
-              240,
-              360,
-              610
-            ],
-            "damageType": "magic",
-            "targets": "current",
-            "delay": 1.0666666666666667
-          },
-          {
-            "kind": "status",
-            "statusName": "Captivate",
-            "displayName": "Captivate",
-            "duration": 8,
-            "targets": "adjacentEnemies",
-            "radius": 1,
-            "delay": 0.1
-          },
-          {
-            "kind": "status",
-            "statusName": "Captivate",
-            "displayName": "Captivate",
-            "duration": 8,
-            "targets": "current",
-            "delay": 1.0666666666666667
-          }
-        ],
+        "effects": [],
         "castStartEffects": [
           {
             "kind": "visual",
@@ -842,44 +800,7 @@
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 0.8,
         "status": "partial",
-        "effects": [
-          {
-            "kind": "heal",
-            "amount": [
-              330,
-              400,
-              600
-            ],
-            "targets": "self",
-            "delay": 0.1
-          },
-          {
-            "kind": "damage",
-            "amount": [
-              120,
-              180,
-              270
-            ],
-            "damageType": "magic",
-            "targets": "adjacentEnemies",
-            "radius": 1,
-            "center": "target",
-            "includeCenter": true
-          },
-          {
-            "kind": "status",
-            "statusName": "Weaken",
-            "displayName": "Weaken",
-            "duration": 5,
-            "targets": "adjacentEnemies",
-            "radius": 1,
-            "center": "target",
-            "includeCenter": true,
-            "statusModifiers": {
-              "damageAmp": -0.1
-            }
-          }
-        ],
+        "effects": [],
         "castStartEffects": [
           {
             "kind": "visual",
@@ -1366,27 +1287,8 @@
         "castTime": 0.26666666666666666,
         "sampleCoverage": "first-cast-observed",
         "status": "partial",
+        "effects": [],
         "castStartEffects": [
-          {
-            "kind": "shield",
-            "amount": [
-              275,
-              350,
-              500
-            ],
-            "duration": 4,
-            "targets": "self"
-          },
-          {
-            "kind": "shield",
-            "amount": [
-              275,
-              350,
-              500
-            ],
-            "duration": 4,
-            "targets": "lowestHpAlly"
-          },
           {
             "kind": "visual",
             "targets": "current",
@@ -1407,8 +1309,7 @@
               }
             ]
           }
-        ],
-        "effects": []
+        ]
       }
     },
     "DA_Varus19": {
@@ -1969,17 +1870,8 @@
         "castTime": 1.0333333333333332,
         "impactDelay": 0.4,
         "status": "partial",
+        "effects": [],
         "castStartEffects": [
-          {
-            "kind": "shield",
-            "amount": [
-              300,
-              350,
-              475
-            ],
-            "duration": 4,
-            "targets": "self"
-          },
           {
             "kind": "visual",
             "targets": "current",
@@ -1999,35 +1891,6 @@
                 "radius": 0.4
               }
             ]
-          }
-        ],
-        "effects": [
-          {
-            "kind": "damage",
-            "amount": [
-              80,
-              120,
-              180
-            ],
-            "damageType": "magic",
-            "targets": "nearestEnemies",
-            "count": 2
-          },
-          {
-            "kind": "status",
-            "statusName": "burn",
-            "displayName": "Burn",
-            "duration": 4,
-            "targets": "nearestEnemies",
-            "count": 2
-          },
-          {
-            "kind": "status",
-            "statusName": "wound",
-            "displayName": "Wound",
-            "duration": 4,
-            "targets": "nearestEnemies",
-            "count": 2
           }
         ]
       }
@@ -2647,16 +2510,8 @@
         "castTime": 1.5,
         "impactDelay": 0.8666666666666667,
         "status": "partial",
+        "effects": [],
         "castStartEffects": [
-          {
-            "kind": "heal",
-            "amount": [
-              300,
-              350,
-              550
-            ],
-            "targets": "self"
-          },
           {
             "kind": "visual",
             "targets": "current",
@@ -2669,18 +2524,6 @@
                 "radius": 0.5
               }
             ]
-          }
-        ],
-        "effects": [
-          {
-            "kind": "damage",
-            "amount": [
-              120,
-              180,
-              270
-            ],
-            "damageType": "magic",
-            "targets": "current"
           }
         ]
       }
@@ -3036,30 +2879,7 @@
             "speed": 12
           }
         ],
-        "effects": [
-          {
-            "kind": "damage",
-            "amount": [
-              98,
-              147,
-              223
-            ],
-            "damageType": "physical",
-            "targets": "current",
-            "delay": 0.5
-          },
-          {
-            "kind": "damage",
-            "amount": [
-              98,
-              147,
-              223
-            ],
-            "damageType": "physical",
-            "targets": "current",
-            "delay": 0.7
-          }
-        ],
+        "effects": [],
         "castStartEffects": [
           {
             "kind": "visual",
@@ -4070,13 +3890,8 @@
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 1.0333333333333332,
         "status": "partial",
+        "effects": [],
         "castStartEffects": [
-          {
-            "kind": "status",
-            "statusName": "Crocodile Rock",
-            "displayName": "Crocodile Rock",
-            "targets": "self"
-          },
           {
             "kind": "visual",
             "targets": "current",
@@ -4101,30 +3916,6 @@
                 "radius": 0.6
               }
             ]
-          }
-        ],
-        "effects": [
-          {
-            "kind": "maxHealth",
-            "amount": [
-              180,
-              230,
-              325
-            ],
-            "targets": "self"
-          },
-          {
-            "kind": "damage",
-            "amount": [
-              176,
-              221,
-              316
-            ],
-            "damageType": "physical",
-            "targets": "adjacentEnemies",
-            "radius": 1,
-            "center": "source",
-            "repeat": 2
           }
         ]
       }
@@ -4487,41 +4278,7 @@
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 1.2666666666666666,
         "status": "partial",
-        "effects": [
-          {
-            "kind": "damage",
-            "amount": [
-              155,
-              230,
-              345
-            ],
-            "damageType": "physical",
-            "targets": "nearestEnemies",
-            "delay": 1.2666666666666666
-          },
-          {
-            "kind": "damage",
-            "amount": [
-              155,
-              230,
-              345
-            ],
-            "damageType": "physical",
-            "targets": "nearestEnemies",
-            "delay": 2.8
-          },
-          {
-            "kind": "damage",
-            "amount": [
-              310,
-              460,
-              690
-            ],
-            "damageType": "physical",
-            "targets": "nearestEnemies",
-            "delay": 3.9
-          }
-        ],
+        "effects": [],
         "castStartEffects": [
           {
             "kind": "visual",
@@ -4648,38 +4405,7 @@
         "castTime": 1.5,
         "impactDelay": 0.5666666666666667,
         "status": "partial",
-        "effects": [
-          {
-            "kind": "heal",
-            "amount": [
-              450,
-              575,
-              725
-            ],
-            "targets": "self"
-          },
-          {
-            "kind": "damage",
-            "amount": [
-              100,
-              150,
-              240
-            ],
-            "damageType": "magic",
-            "targets": "nearestEnemies",
-            "count": 4
-          },
-          {
-            "kind": "stun",
-            "duration": [
-              1.25,
-              1.5,
-              1.75
-            ],
-            "targets": "nearestEnemies",
-            "count": 4
-          }
-        ],
+        "effects": [],
         "castStartEffects": [
           {
             "kind": "visual",
@@ -5236,50 +4962,7 @@
         "castTime": 1.7666666666666666,
         "impactDelay": 1.3666666666666667,
         "status": "partial",
-        "effects": [
-          {
-            "kind": "damage",
-            "amount": [
-              155,
-              235,
-              370
-            ],
-            "damageType": "physical",
-            "targets": "current"
-          },
-          {
-            "kind": "zone",
-            "zoneDamagePerSecond": [
-              140,
-              215,
-              335
-            ],
-            "damageType": "physical",
-            "radius": 1,
-            "duration": 3,
-            "tickInterval": 0.5,
-            "center": "target",
-            "splitAmongTargets": true,
-            "effectTag": "vortex",
-            "zoneVisuals": {
-              "throw": {
-                "size": 0.6,
-                "duration": 0.25,
-                "color": "physical"
-              },
-              "tick": {
-                "size": 0.4,
-                "duration": 0.18,
-                "color": "physical"
-              },
-              "jump": {
-                "size": 0.4,
-                "duration": 0.18,
-                "color": "physical"
-              }
-            }
-          }
-        ]
+        "effects": []
       }
     },
     "DA_Ekko19": {
@@ -6161,81 +5844,35 @@
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 0.4666666666666667,
         "status": "partial",
-        "effects": [
+        "effects": [],
+        "castStartEffects": [
           {
-            "kind": "damageOverTime",
-            "amount": [
-              275,
-              415,
-              660
-            ],
-            "duration": 2,
-            "tickInterval": 0.16666666666666666,
-            "damageType": "magic",
+            "kind": "visual",
             "targets": "current",
-            "effectTag": "beam",
-            "statusName": "Shred"
-          },
-          {
-            "kind": "damageOverTime",
-            "amount": [
-              36,
-              54,
-              86
-            ],
-            "duration": 2,
-            "tickInterval": 0.5,
-            "amountMode": "perTick",
-            "damageType": "magic",
-            "targets": "adjacentEnemies",
-            "radius": 1,
-            "center": "target",
-            "includeCenter": true,
-            "effectTag": "pulse",
-            "statusName": "Shred",
             "visuals": [
               {
                 "kind": "beam",
                 "color": "arcane",
                 "anchor": "target",
                 "duration": 0.45,
-                "width": 0.12,
-                "_perHit": true
+                "width": 0.12
               },
               {
                 "kind": "hexes",
                 "color": "arcane",
                 "anchor": "target",
-                "duration": 0.45,
-                "_perHit": true
+                "duration": 0.45
               },
               {
                 "kind": "burst",
                 "color": "arcane",
                 "anchor": "target",
                 "duration": 0.4,
-                "radius": 1.5,
-                "_perHit": true
+                "radius": 1.5
               }
             ]
-          },
-          {
-            "kind": "status",
-            "statusName": "Shred",
-            "displayName": "Shred",
-            "duration": 4,
-            "targets": "adjacentEnemies",
-            "radius": 1,
-            "center": "target",
-            "includeCenter": true,
-            "statusModifiers": {
-              "percent": {
-                "magicResist": -0.3
-              }
-            }
           }
-        ],
-        "castStartEffects": []
+        ]
       }
     },
     "DA_Senna19": {
@@ -7589,40 +7226,7 @@
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 1.2333333333333334,
         "status": "partial",
-        "effects": [
-          {
-            "kind": "heal",
-            "amount": [
-              531,
-              591,
-              1656
-            ],
-            "targets": "self",
-            "delay": 0.03333333333333333
-          },
-          {
-            "kind": "damage",
-            "amount": [
-              70,
-              105,
-              1500
-            ],
-            "damageType": "physical",
-            "targets": "nearestEnemies",
-            "count": 4
-          },
-          {
-            "kind": "status",
-            "statusName": "Weaken",
-            "displayName": "Weaken",
-            "duration": 4,
-            "targets": "nearestEnemies",
-            "count": 4,
-            "statusModifiers": {
-              "damageAmp": -0.1
-            }
-          }
-        ],
+        "effects": [],
         "castStartEffects": [
           {
             "kind": "visual",
@@ -8006,33 +7610,22 @@
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 1.4666666666666666,
         "status": "partial",
-        "effects": [
+        "effects": [],
+        "castStartEffects": [
           {
-            "kind": "missiles",
-            "amount": [
-              51,
-              77,
-              380
-            ],
-            "damageType": "physical",
-            "targets": "nearestEnemies",
-            "count": 3,
-            "repeat": 16,
-            "primaryShare": 0.6,
-            "effectTag": "missile",
+            "kind": "visual",
+            "targets": "current",
             "visuals": [
               {
                 "kind": "burst",
                 "color": "fire",
                 "anchor": "target",
                 "duration": 0.3,
-                "radius": 0.5,
-                "_perHit": true
+                "radius": 0.5
               }
             ]
           }
-        ],
-        "castStartEffects": []
+        ]
       }
     },
     "DA_Kayle19": {
@@ -8632,36 +8225,22 @@
         },
         "castTime": 2.3,
         "status": "partial",
-        "effects": [
+        "effects": [],
+        "castStartEffects": [
           {
-            "kind": "missiles",
-            "amount": [
-              19,
-              29,
-              200
-            ],
-            "damageType": "magic",
-            "targets": "nearestEnemies",
-            "count": 3,
-            "repeat": 30,
-            "primaryShare": 0.6,
-            "effectTag": "Blues",
-            "ampPerStacks": 0.05,
-            "ampStacksPer": 3,
-            "ampStackKey": "Blues",
+            "kind": "visual",
+            "targets": "current",
             "visuals": [
               {
                 "kind": "burst",
                 "color": "gold",
                 "anchor": "target",
                 "duration": 0.25,
-                "radius": 0.35,
-                "_perHit": true
+                "radius": 0.35
               }
             ]
           }
-        ],
-        "castStartEffects": []
+        ]
       }
     },
     "DA_Shyvana19": {
@@ -9255,52 +8834,7 @@
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 0.5,
         "status": "partial",
-        "effects": [
-          {
-            "kind": "heal",
-            "amount": [
-              508,
-              608,
-              2108
-            ],
-            "targets": "self"
-          },
-          {
-            "kind": "damage",
-            "amount": [
-              30,
-              45,
-              2500
-            ],
-            "damageType": "physical",
-            "targets": "nearestEnemies",
-            "count": 3,
-            "repeat": 2
-          },
-          {
-            "kind": "status",
-            "statusName": "Wukong Resist Steal",
-            "displayName": "Wukong Resist Steal",
-            "duration": 5,
-            "targets": "nearestEnemies",
-            "count": 3,
-            "statusModifiers": {
-              "armor": -5,
-              "magicResist": -5
-            }
-          },
-          {
-            "kind": "status",
-            "statusName": "Wukong Stolen Defenses",
-            "displayName": "Wukong Stolen Defenses",
-            "duration": 5,
-            "targets": "self",
-            "statusModifiers": {
-              "armor": 15,
-              "magicResist": 15
-            }
-          }
-        ],
+        "effects": [],
         "castStartEffects": [
           {
             "kind": "visual",
@@ -9975,75 +9509,7 @@
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 0.5333333333333333,
         "status": "partial",
-        "effects": [
-          {
-            "kind": "heal",
-            "amount": [
-              231.60000000000002,
-              267.6,
-              641.6
-            ],
-            "targets": "self"
-          },
-          {
-            "kind": "healOverTime",
-            "amount": [
-              347.4,
-              401.4,
-              962.4
-            ],
-            "amountMode": "total",
-            "duration": 3,
-            "tickInterval": 0.25,
-            "effectTag": "solo heal",
-            "targets": "self"
-          },
-          {
-            "kind": "zone",
-            "zoneDamagePerSecond": [
-              25,
-              40,
-              1250
-            ],
-            "damageType": "magic",
-            "radius": 2,
-            "duration": 5,
-            "tickInterval": 1,
-            "center": "source",
-            "effectTag": "solo"
-          },
-          {
-            "kind": "damage",
-            "amount": [
-              100,
-              150,
-              2400
-            ],
-            "damageType": "magic",
-            "targets": "adjacentEnemies",
-            "radius": 2,
-            "center": "target",
-            "includeCenter": true,
-            "delay": 4.5,
-            "effectTag": "final note"
-          },
-          {
-            "kind": "status",
-            "statusName": "Slow",
-            "displayName": "Slow",
-            "duration": 4,
-            "targets": "adjacentEnemies",
-            "radius": 2,
-            "center": "target",
-            "includeCenter": true,
-            "delay": 4.5,
-            "statusModifiers": {
-              "percent": {
-                "attackSpeed": -0.2
-              }
-            }
-          }
-        ],
+        "effects": [],
         "castStartEffects": [
           {
             "kind": "visual",
@@ -10359,55 +9825,8 @@
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 2,
         "status": "partial",
+        "effects": [],
         "castStartEffects": [
-          {
-            "kind": "heal",
-            "amount": [
-              252.4,
-              272.40000000000003,
-              662.4000000000001
-            ],
-            "targets": "self"
-          },
-          {
-            "kind": "healOverTime",
-            "amount": [
-              378.6,
-              408.59999999999997,
-              993.5999999999999
-            ],
-            "amountMode": "total",
-            "duration": [
-              2,
-              2,
-              1
-            ],
-            "tickInterval": 0.25,
-            "effectTag": "charge heal",
-            "targets": "self"
-          },
-          {
-            "kind": "status",
-            "statusName": "Charging",
-            "displayName": "Charging",
-            "duration": [
-              2,
-              2,
-              1
-            ],
-            "targets": "self",
-            "statusModifiers": [
-              {
-                "damageReduction": 0.15
-              },
-              {
-                "damageReduction": 0.15
-              },
-              {
-                "damageReduction": 0.5
-              }
-            ]
-          },
           {
             "kind": "visual",
             "targets": "current",
@@ -10433,39 +9852,6 @@
                 "radius": 1.6
               }
             ]
-          }
-        ],
-        "effects": [
-          {
-            "kind": "damage",
-            "amount": [
-              250,
-              375,
-              3500
-            ],
-            "damageType": "magic",
-            "targets": "adjacentEnemies",
-            "radius": 1,
-            "center": "target",
-            "includeCenter": true
-          },
-          {
-            "kind": "stun",
-            "duration": 1,
-            "targets": "adjacentEnemies",
-            "radius": 1,
-            "center": "target",
-            "includeCenter": true
-          },
-          {
-            "kind": "status",
-            "statusName": "Knockup",
-            "displayName": "Knockup",
-            "duration": 1,
-            "targets": "adjacentEnemies",
-            "radius": 1,
-            "center": "target",
-            "includeCenter": true
           }
         ]
       }
@@ -11809,47 +11195,7 @@
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 0.3666666666666667,
         "status": "partial",
-        "effects": [
-          {
-            "kind": "damage",
-            "amount": [
-              215,
-              340,
-              10560
-            ],
-            "damageType": "physical",
-            "targets": "current",
-            "delay": 0.3666666666666667,
-            "effectTag": "Dragon Slam"
-          },
-          {
-            "kind": "damage",
-            "amount": [
-              290.25,
-              459,
-              14256
-            ],
-            "damageType": "physical",
-            "targets": "current",
-            "delay": 0.8666666666666667,
-            "effectTag": "Tempest Spin"
-          },
-          {
-            "kind": "damage",
-            "amount": [
-              483.75,
-              765,
-              23760
-            ],
-            "damageType": "physical",
-            "targets": "adjacentEnemies",
-            "radius": 1,
-            "center": "target",
-            "includeCenter": true,
-            "delay": 1.2,
-            "effectTag": "aoe"
-          }
-        ],
+        "effects": [],
         "castStartEffects": [
           {
             "kind": "visual",
@@ -14176,56 +13522,7 @@
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 1.5666666666666667,
         "status": "partial",
-        "effects": [
-          {
-            "kind": "stun",
-            "duration": 1,
-            "targets": "allEnemies"
-          },
-          {
-            "kind": "status",
-            "statusName": "Knockup",
-            "displayName": "Knockup",
-            "duration": 1,
-            "targets": "allEnemies"
-          },
-          {
-            "kind": "damage",
-            "amount": [
-              550,
-              825,
-              2475
-            ],
-            "damageType": "physical",
-            "targets": "allEnemies",
-            "splitAmongTargets": true,
-            "repeat": 3,
-            "effectTag": "ensemble",
-            "visuals": [
-              {
-                "kind": "slash",
-                "color": "arcane",
-                "anchor": "target",
-                "duration": 0.15,
-                "size": 0.45,
-                "_perHit": true
-              }
-            ]
-          },
-          {
-            "kind": "damage",
-            "amount": [
-              650,
-              1000,
-              3000
-            ],
-            "damageType": "magic",
-            "targets": "allEnemies",
-            "splitAmongTargets": true,
-            "repeat": 3,
-            "effectTag": "ensemble"
-          }
-        ],
+        "effects": [],
         "castStartEffects": [
           {
             "kind": "visual",
@@ -14249,6 +13546,13 @@
                 "anchor": "target",
                 "duration": 0.4,
                 "radius": 0.6
+              },
+              {
+                "kind": "slash",
+                "color": "arcane",
+                "anchor": "target",
+                "duration": 0.15,
+                "size": 0.45
               }
             ]
           }
@@ -14364,30 +13668,7 @@
             "speed": 6.5
           }
         ],
-        "effects": [
-          {
-            "kind": "missiles",
-            "amount": [
-              125,
-              210,
-              2400
-            ],
-            "damageType": "magic",
-            "targets": "adjacentEnemies",
-            "radius": 1,
-            "center": "target",
-            "includeCenter": true,
-            "repeat": 8,
-            "effectTag": "feather"
-          },
-          {
-            "kind": "stun",
-            "duration": 0.75,
-            "targets": "adjacentEnemies",
-            "radius": 2,
-            "center": "target"
-          }
-        ],
+        "effects": [],
         "castStartEffects": [
           {
             "kind": "visual",
@@ -15171,11 +14452,20 @@
       "unique": true,
       "countMode": "units",
       "startClones": {
-        "count": 2,
+        "counts": [
+          2,
+          2,
+          9
+        ],
         "hpPercent": 0.5,
-        "damageAmp": -0.7
+        "damageAmp": -0.7,
+        "copyItemCategories": [
+          "core",
+          "radiant",
+          "emblem"
+        ]
       },
-      "status": "partial"
+      "status": "implemented"
     },
     "Beat Master": {
       "id": "Beat Master",

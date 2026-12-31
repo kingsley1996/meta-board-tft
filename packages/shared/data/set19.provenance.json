@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T20:00:08.311Z",
+  "generatedAt": "2026-12-31T03:07:33.083Z",
   "patch": {
     "livePatch": "19.2b",
     "lookupPatch": "19.2",
@@ -17,7 +17,7 @@
       "bytes": 1328698
     },
     {
-      "path": "data/patches/set19.json",
+      "path": "/Users/samuel/ai-projects/tft-comps/packages/engine/data/patches/set19.json",
       "sha256": "08c810a62dc13ae3128f7ee7f80b48992172e805465db17800871821dbdfb510",
       "bytes": 42522
     }
@@ -34,8 +34,8 @@
     },
     "traits": {
       "unsupported": 10,
-      "implemented": 27,
-      "partial": 13
+      "implemented": 28,
+      "partial": 12
     },
     "items": {
       "implemented": 108,

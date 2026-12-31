@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { annieBehavior } from "../src/champions/annie.ts";
 import { luluBehavior } from "../src/champions/lulu.ts";
 import { swainBehavior } from "../src/champions/swain.ts";
+import { wukongBehavior } from "../src/champions/wukong.ts";
 import { ziggsBehavior } from "../src/champions/ziggs.ts";
 import type { EngineDataset, UnitRuntime } from "../src/types.ts";
 
@@ -20,12 +22,13 @@ const overlay = readJson<{
 test("dataset carries the live patch overlay and 19.2b mid-patch values", () => {
   assert.equal(dataset.version, overlay.version);
   assert.equal(overlay.livePatch, "19.2b");
-  const annieShield = dataset.champions.DA_Annie19!.ability.castStartEffects?.find((e) => e.kind === "shield");
-  assert.deepEqual(annieShield?.amount, [300, 350, 475]);
+  assert.deepEqual(dataset.champions.DA_Annie19!.ability.attributes?.["TFTCalculationAttributes.ShieldCalc1"], [300, 350, 475, 700]);
+  const annieUnit = { star: 2, abilityAttributes: dataset.champions.DA_Annie19!.ability.attributes } as unknown as UnitRuntime;
+  assert.equal(annieBehavior.castStartEffectsForCast!(annieUnit)[0]?.amount, 350);
   const jaxDamage = dataset.champions.DA_Jax19!.ability.effects.find((e) => e.kind === "damage");
   assert.deepEqual(jaxDamage?.amount, [190, 285, 450]);
   assert.deepEqual(dataset.traits.Arcanist!.levels[6], overlay.traits.Arcanist!.levels!["6"]);
-  assert.deepEqual(dataset.champions.DA_Lillia19!.ability.effects.find((e) => e.kind === "heal")?.amount, [330, 400, 600]);
+  assert.deepEqual(dataset.champions.DA_Lillia19!.ability.attributes?.["TFTCalculationAttributes.HealthCalc1"], [330, 400, 600, 800]);
 });
 
 test("champion hooks read patch-sensitive values from dataset attributes", () => {
@@ -54,7 +57,8 @@ test("dataset status effects carry patch-sensitive stat modifiers", () => {
   assert.deepEqual(dataset.champions.DA_Leona19!.ability.effects, []);
   // Xayah's star-scaled feathers and shred now come from the champion hook.
   assert.deepEqual(dataset.champions.DA_Xayah19!.ability.effects, []);
-  const wukong = dataset.champions.DA_Wukong19!.ability.effects.find((effect) => effect.statusName === "Wukong Stolen Defenses");
+  const wukongUnit = { star: 2, abilityAttributes: dataset.champions.DA_Wukong19!.ability.attributes } as unknown as UnitRuntime;
+  const wukong = wukongBehavior.abilityEffectsForCast!(wukongUnit).find((effect) => effect.statusName === "Wukong Stolen Defenses");
   assert.deepEqual(wukong?.statusModifiers, { armor: 15, magicResist: 15 });
 });
 

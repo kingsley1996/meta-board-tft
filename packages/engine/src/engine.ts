@@ -7,11 +7,11 @@ import {
 import { championBehaviorFor } from "./champions/registry.ts";
 import { resetTangoBurnedTargets } from "./champions/twisted-fate.ts";
 import type { ChampionLethalPassive, ChampionStatusOptions, PassiveFxTrigger, PassiveFxEmit } from "./champions/types.ts";
-import { distance, euclideanDistance, inBounds, key, neighbors, positionToWorld, sameHex, shortestPath, tilesInRadius } from "./hex.ts";
+import { distance, euclideanDistance, inBounds, key, linePositions, neighbors, positionToWorld, sameHex, shortestPath, tilesInRadius } from "./hex.ts";
 import { DeterministicRng } from "./rng.ts";
 import { getOvertimeState, resolveRules } from "./rules.ts";
 import type { GameRules } from "./rules.ts";
-import { initializeUnits } from "./systems/modifiers.ts";
+import { applyModifier, finalizeStats, initializeUnits } from "./systems/modifiers.ts";
 import { absorbShieldDamage, addTimedShield, expireShields } from "./systems/shields.ts";
 import { applyStatus, hasStatus, isActionLocked, removedStatuses, syncCcFromStatuses, syncStatusFields } from "./systems/status.ts";
 import { resolveDamage, roundDamage, scalingAmount, starValue } from "./systems/damage.ts";
@@ -2329,6 +2329,15 @@ export class CombatEngine {
   }
 
   private effectTargets(source: UnitRuntime, effect: AbilityEffect): UnitRuntime[] {
+    if (effect.targetId) {
+      const locked = this.unitById.get(effect.targetId);
+      return locked && locked.team !== source.team && isTargetable(locked) ? [locked] : [];
+    }
+    const targets = this.selectEffectTargets(source, effect);
+    return effect.requiresStatus ? targets.filter((target) => hasStatus(target, effect.requiresStatus!)) : targets;
+  }
+
+  private selectEffectTargets(source: UnitRuntime, effect: AbilityEffect): UnitRuntime[] {
     const selector = effect.targets ?? "current";
     const current = source.targetId ? this.unitById.get(source.targetId) : undefined;
     const withinRadius = (unit: UnitRuntime) =>
@@ -2393,6 +2402,27 @@ export class CombatEngine {
       ? a.hp / a.stats.hp - b.hp / b.stats.hp || a.id.localeCompare(b.id)
       : b.hp / b.stats.hp - a.hp / a.stats.hp || a.id.localeCompare(b.id));
       return targets.slice(0, effect.count ?? 1);
+    }
+    if (selector === "lowestHpDamagedAlly") {
+      const targets = this.units.filter((unit) =>
+        unit.team === source.team && isAlive(unit) && unit.id !== source.id && unit.hp < unit.stats.hp
+        && withinRadius(unit));
+      targets.sort((a, b) => a.hp / a.stats.hp - b.hp / b.stats.hp || a.id.localeCompare(b.id));
+      return targets.slice(0, 1);
+    }
+    if (selector === "line") {
+      const target = current && current.team !== source.team && isTargetable(current)
+        ? current
+        : this.units
+          .filter((unit) => unit.team !== source.team && isTargetable(unit))
+          .sort((a, b) => distance(source.position, a.position) - distance(source.position, b.position) || a.id.localeCompare(b.id))[0];
+      if (!target) return [];
+      const tiles = new Set(linePositions(source.position, target.position, effect.lineLength ?? 2).map(key));
+      return this.units
+        .filter((unit) => unit.team !== source.team && isTargetable(unit) && tiles.has(key(unit.position)))
+        .sort((a, b) => Number(b.id === target.id) - Number(a.id === target.id)
+          || distance(source.position, a.position) - distance(source.position, b.position)
+          || a.id.localeCompare(b.id));
     }
     if (selector === "nearestAllies" || selector === "lowestHpAlly") {
       const targets = this.units.filter((unit) => unit.team === source.team && isAlive(unit) && unit.id !== source.id);
@@ -3061,7 +3091,7 @@ const omnivamp = omnivampHealAmount(source, healthDamage);
     championId: string | undefined,
     star: 1 | 2 | 3,
     position?: HexPosition,
-    overrides: { hpFromSource?: number; damageAmp?: number; silent?: boolean } = {},
+    overrides: { hpFromSource?: number; damageAmp?: number; silent?: boolean; items?: string[] } = {},
   ): void {
     if (!championId) return;
     const champion = this.dataset.champions[championId];
@@ -3078,13 +3108,36 @@ const omnivamp = omnivampHealAmount(source, healthDamage);
       manaRegen: champion.stats.manaRegen,
       ...(overrides.damageAmp === undefined ? {} : { damageAmp: overrides.damageAmp }),
     };
+    const percent: Partial<CombatStats> = {};
+    for (const itemId of overrides.items ?? []) {
+      const item = this.dataset.items[itemId];
+      if (!item) continue;
+      applyModifier(stats, item.stats, percent);
+      if (item.adaptiveRoleBonus) {
+        const bonus = item.adaptiveRoleBonus;
+        if (/Tank|Fighter/i.test(champion.role)) {
+          stats.armor += bonus.tankFighter.armor;
+          stats.magicResist += bonus.tankFighter.magicResist;
+        } else {
+          percent.damage = (percent.damage ?? 0) + bonus.other.damage;
+          percent.abilityPower = (percent.abilityPower ?? 0) + bonus.other.abilityPower;
+        }
+      }
+    }
+    finalizeStats(stats, percent);
+    if (overrides.hpFromSource !== undefined) stats.hp = source.stats.hp * overrides.hpFromSource;
     let spawnPosition = position ? { ...position } : { ...source.position };
     // A summon cannot share a hex with anyone, including its source. Passing an
     // empty exceptId makes the source's own occupied tile count as blocked.
     if (this.isOccupied(spawnPosition, "")) {
-      const free = tilesInRadius(source.position, 1).find((candidate) => !this.isOccupied(candidate, ""));
+      const free = [1, 2, 3, 7].flatMap((radius) => tilesInRadius(source.position, radius))
+        .find((candidate) => !this.isOccupied(candidate, ""));
       if (!free) return;
       spawnPosition = free;
+    }
+    const traits = new Set(champion.traits);
+    for (const itemId of overrides.items ?? []) {
+      for (const trait of this.dataset.items[itemId]?.traits ?? []) traits.add(trait);
     }
     const id = `summon-${++this.summonSequence}`;
     const summon: UnitRuntime = {
@@ -3095,8 +3148,8 @@ const omnivamp = omnivampHealAmount(source, healthDamage);
       team: source.team,
       star,
       position: spawnPosition,
-      items: [],
-      traits: [...champion.traits],
+      items: [...(overrides.items ?? [])],
+      traits: [...traits],
       stats,
       baseAttackSpeed: stats.attackSpeed,
       baseMagicResist: stats.magicResist,
@@ -3178,10 +3231,18 @@ const omnivamp = omnivampHealAmount(source, healthDamage);
       for (const traitName of unit.traits) {
         const spec = this.dataset.traits[traitName]?.startClones;
         if (!spec) continue;
-        for (let index = 0; index < spec.count; index += 1) {
+        const count = spec.counts?.[unit.star - 1] ?? spec.count ?? 0;
+        const items = (spec.copyItemCategories ?? []).length
+          ? unit.items.filter((itemId) => {
+            const category = this.dataset.items[itemId]?.category;
+            return category !== undefined && spec.copyItemCategories!.includes(category);
+          })
+          : [];
+        for (let index = 0; index < count; index += 1) {
           this.spawnSummon(unit, unit.championId, unit.star, undefined, {
             hpFromSource: spec.hpPercent,
             ...(spec.damageAmp === undefined ? {} : { damageAmp: spec.damageAmp }),
+            ...(items.length ? { items: [...items] } : {}),
             silent: true,
           });
         }

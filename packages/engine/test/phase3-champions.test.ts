@@ -47,6 +47,25 @@ import { viegoBehavior } from "../src/champions/viego.ts";
 import { vladimirBehavior } from "../src/champions/vladimir.ts";
 import { xayahBehavior } from "../src/champions/xayah.ts";
 import { zoeBehavior } from "../src/champions/zoe.ts";
+import { amumuBehavior } from "../src/champions/amumu.ts";
+import { annieBehavior } from "../src/champions/annie.ts";
+import { baronNashorBehavior } from "../src/champions/baron-nashor.ts";
+import { garenBehavior } from "../src/champions/garen.ts";
+import { illaoiBehavior } from "../src/champions/illaoi.ts";
+import { jinxBehavior } from "../src/champions/jinx.ts";
+import { katarinaBehavior } from "../src/champions/katarina.ts";
+import { leeSinBehavior } from "../src/champions/lee-sin.ts";
+import { lilliaBehavior } from "../src/champions/lillia.ts";
+import { lucianBehavior } from "../src/champions/lucian.ts";
+import { malzaharBehavior } from "../src/champions/malzahar.ts";
+import { melBehavior } from "../src/champions/mel.ts";
+import { rakanBehavior } from "../src/champions/rakan.ts";
+import { renektonBehavior } from "../src/champions/renekton.ts";
+import { taricBehavior } from "../src/champions/taric.ts";
+import { tristanaBehavior } from "../src/champions/tristana.ts";
+import { wukongBehavior } from "../src/champions/wukong.ts";
+import { yorickBehavior } from "../src/champions/yorick.ts";
+import { zacBehavior } from "../src/champions/zac.ts";
 import { drMundoBehavior } from "../src/champions/dr-mundo.ts";
 import { bardBehavior } from "../src/champions/bard.ts";
 import { eliseBehavior } from "../src/champions/elise.ts";
@@ -348,7 +367,7 @@ test("Pyke execute threshold scales by star and Vi adds an EDM slam", () => {
   assert.equal(slams[0]?.healPercentDamage, 0.15);
   assert.equal(slams[0]?.effectTag, "EDM slam");
 
-  const rakan = dataset.champions.DA_Rakan19!.ability.effects.find((effect) => effect.kind === "stun");
+  const rakan = rakanBehavior.abilityEffectsForCast!(championUnit("DA_Rakan19", 2)).find((effect) => effect.kind === "stun");
   assert.equal(rakan?.duration, 0.75);
 });
 
@@ -418,10 +437,10 @@ test("Zoe ricochets stored kill overkill damage to the next enemy", () => {
   assert.deepEqual(zoeBehavior.onKill!(zoe, victim as UnitRuntime), []);
 });
 
-test("Leona, Xayah and Wukong data-driven status effects carry expected modifiers", () => {
+test("Leona, Xayah and Wukong behavior status effects carry expected modifiers", () => {
   const leonaShred = leonaBehavior.abilityEffectsForCast!(championUnit("DA_Leona19", 2)).find((effect) => effect.statusName === "Leona MR shred");
   assert.deepEqual(leonaShred?.statusModifiers, { magicResist: -4 });
-  const wukong = dataset.champions.DA_Wukong19!.ability.effects.map((effect) => effect.statusName).filter(Boolean);
+  const wukong = wukongBehavior.abilityEffectsForCast!(championUnit("DA_Wukong19", 2)).map((effect) => effect.statusName).filter(Boolean);
   assert.deepEqual(wukong, ["Wukong Resist Steal", "Wukong Stolen Defenses"]);
 });
 
@@ -593,9 +612,13 @@ test("K'Sante Heartsteel upgrade grants Armor/MR and bonus physical damage on at
 });
 
 test("Tristana throws three delayed bombs with doubled final blast", () => {
-  const effects = dataset.champions.DA_Tristana19!.ability.effects;
+  const tristana = championUnit("DA_Tristana19", 2);
+  tristanaBehavior.onCastStart!(tristana, { id: "enemy" } as UnitRuntime, () => {});
+  const effects = tristanaBehavior.abilityEffectsForCast!(tristana);
   assert.equal(effects.length, 3);
-  assert.equal((effects[2]?.amount as number[])[1], (effects[0]?.amount as number[])[1]! * 2);
+  assert.equal(effects[2]?.amount, Number(effects[0]?.amount) * 2);
+  assert.deepEqual(effects.map((effect) => effect.delay), [1.2666666666666666, 2.8, 3.9]);
+  assert.ok(effects.every((effect) => effect.targetId === "enemy"));
 });
 
 
@@ -628,10 +651,10 @@ test("Sona passive scales targets, shields and Mana by star", () => {
   assert.equal(shields[0]?.duration, 10);
 });
 
-test("Wukong and Seraphine dataset effects carry expected combat values", () => {
-  const wukong = dataset.champions.DA_Wukong19!.ability.effects;
+test("Wukong and Seraphine behavior effects carry expected combat values", () => {
+  const wukong = wukongBehavior.abilityEffectsForCast!(championUnit("DA_Wukong19", 2));
   const heal = wukong.find((effect) => effect.kind === "heal");
-  assert.deepEqual(heal?.amount, [508, 608, 2108]);
+  assert.equal(heal?.amount, 608);
   const steal = wukong.find((effect) => effect.statusName === "Wukong Resist Steal");
   assert.deepEqual(steal?.statusModifiers, { armor: -5, magicResist: -5 });
   const seraphine = dataset.champions.DA_Seraphine19_Indie!.ability.effects.find((effect) => effect.kind === "damageOverTime");
@@ -691,13 +714,14 @@ test("Nasus Captivates only enemies with lower max Health near the cast target",
   assert.equal(dataset.champions.DA_Nasus19!.ability.effects.some((effect) => effect.statusName === "Captivate"), false);
 });
 
-test("Lillia and Taric data effects carry expected combat values", () => {
-  const lillia = dataset.champions.DA_Lillia19!.ability.effects;
-  assert.deepEqual(lillia.find((effect) => effect.kind === "heal")?.amount, [330, 400, 600]);
+test("Lillia and Taric behavior effects carry expected combat values", () => {
+  const lillia = lilliaBehavior.abilityEffectsForCast!(championUnit("DA_Lillia19", 2));
+  assert.equal(lillia.find((effect) => effect.kind === "heal")?.amount, 400);
   assert.deepEqual(lillia.find((effect) => effect.statusName === "Weaken")?.statusModifiers, { damageAmp: -0.1 });
-  const taricShields = dataset.champions.DA_Taric19!.ability.castStartEffects?.filter((effect) => effect.kind === "shield") ?? [];
+  const taricShields = taricBehavior.castStartEffectsForCast!(championUnit("DA_Taric19", 2));
   assert.equal(taricShields.length, 2);
-  assert.deepEqual(taricShields[0]?.amount, [275, 350, 500]);
+  assert.equal(taricShields[0]?.amount, 350);
+  assert.equal(taricShields[1]?.targets, "lowestHpDamagedAlly");
 });
 
 
@@ -740,21 +764,22 @@ test("Tibbers enrages at 30% Health gaining Health, AD and Attack Speed once", (
 });
 
 
-test("Annie, Katarina, Illaoi, Lucian and Ezreal dataset effects match tooltips", () => {
-  const annie = dataset.champions.DA_Annie19!.ability;
-  assert.deepEqual(annie.castStartEffects?.find((effect) => effect.kind === "shield")?.amount, [300, 350, 475]);
-  assert.deepEqual(annie.effects.find((effect) => effect.kind === "damage")?.amount, [80, 120, 180]);
-  assert.equal(annie.effects.filter((effect) => effect.statusName === "burn" || effect.statusName === "wound").length, 2);
+test("Annie, Katarina, Illaoi, Lucian and Ezreal behavior effects match tooltips", () => {
+  const annie = championUnit("DA_Annie19", 2);
+  assert.equal(annieBehavior.castStartEffectsForCast!(annie)[0]?.amount, 350);
+  const annieEffects = annieBehavior.abilityEffectsForCast!(annie);
+  assert.equal(annieEffects.find((effect) => effect.kind === "damage")?.amount, 120);
+  assert.equal(annieEffects.filter((effect) => effect.statusName === "burn" || effect.statusName === "wound").length, 2);
 
-  const katarina = dataset.champions.DA_Katarina19!.ability.effects;
+  const katarina = katarinaBehavior.abilityEffectsForCast!(championUnit("DA_Katarina19", 2));
   assert.equal(katarina.filter((effect) => effect.statusName === "Captivate").length, 2);
   assert.equal(katarina.find((effect) => effect.kind === "status" && effect.statusName === "Captivate")?.duration, 8);
 
-  const illaoi = dataset.champions.DA_Illaoi19!.ability;
-  assert.deepEqual(illaoi.castStartEffects?.find((effect) => effect.kind === "heal")?.amount, [300, 350, 550]);
-  assert.deepEqual(illaoi.effects.find((effect) => effect.kind === "damage")?.amount, [120, 180, 270]);
+  const illaoi = championUnit("DA_Illaoi19", 2);
+  assert.equal(illaoiBehavior.castStartEffectsForCast!(illaoi)[0]?.amount, 350);
+  assert.equal(illaoiBehavior.abilityEffectsForCast!(illaoi).find((effect) => effect.kind === "damage")?.amount, 180);
 
-  const lucian = dataset.champions.DA_Lucian19!.ability.effects;
+  const lucian = lucianBehavior.abilityEffectsForCast!(championUnit("DA_Lucian19", 2));
   assert.equal(lucian.length, 2);
   assert.deepEqual(lucian.map((effect) => effect.delay), [0.5, 0.7]);
 
@@ -856,12 +881,14 @@ test("Viego gains a permanent sword stack every 8 kills", () => {
   assert.equal(dataset.champions.DA_Viego19!.ability.effects.length, 0);
 });
 
-test("Mel and Renekton data effects expose expected missile/stack values", () => {
-  const mel = dataset.champions.DA_Mel19!.ability.effects[0];
+test("Mel and Renekton behavior effects expose expected missile/stack values", () => {
+  const mel = melBehavior.abilityEffectsForCast!(championUnit("DA_Mel19", 2))[0];
   assert.equal(mel?.kind, "missiles");
-  assert.equal(3 / 3, 1);
-  assert.equal((mel as { ampPerStacks?: number }).ampPerStacks, 0.05);
-  const rene = dataset.champions.DA_Renekton19!.ability.effects;
+  assert.equal(mel?.ampPerStacks, 0.05);
+  assert.equal(mel?.repeat, 30);
+  const mel3 = melBehavior.abilityEffectsForCast!(championUnit("DA_Mel19", 3))[0];
+  assert.equal(mel3?.repeat, 60);
+  const rene = renektonBehavior.abilityEffectsForCast!(championUnit("DA_Renekton19", 2));
   assert.equal(rene.some((effect) => effect.kind === "maxHealth"), true);
   assert.equal(rene.find((effect) => effect.kind === "damage")?.repeat, 2);
 });
@@ -902,38 +929,41 @@ test("Aurora adds secondary blast to other enemies and Lux refunds Mana on kill"
 });
 
 
-test("Remaining data-driven champions expose expected key effects", () => {
-  const yorick = dataset.champions.DA_Yorick19!.ability.effects;
+test("Remaining data-driven champions expose expected key behavior effects", () => {
+  const yorick = yorickBehavior.abilityEffectsForCast!(championUnit("DA_Yorick19", 2));
   assert.equal(yorick.some((effect) => effect.kind === "zone" && effect.radius === 2), true);
   assert.equal(yorick.some((effect) => effect.kind === "healOverTime" && effect.amountMode === "total"), true);
 
-  const zac = dataset.champions.DA_Zac19!.ability;
-  const charging = zac.castStartEffects?.find((effect) => effect.statusName === "Charging");
+  const zac = championUnit("DA_Zac19", 2);
+  const charging = zacBehavior.castStartEffectsForCast!(zac).find((effect) => effect.statusName === "Charging");
   assert.ok(Array.isArray(charging?.statusModifiers));
-  assert.equal(zac.effects.find((effect) => effect.kind === "damage")?.radius, 1);
+  assert.equal(zacBehavior.abilityEffectsForCast!(zac).find((effect) => effect.kind === "damage")?.radius, 1);
 
-  const lee = dataset.champions.DA_LeeSin19!.ability.effects;
-  assert.deepEqual(lee.map((effect) => effect.effectTag), ["Dragon Slam", "Tempest Spin", "aoe"]);
+  const lee = leeSinBehavior.abilityEffectsForCast!(championUnit("DA_LeeSin19", 2));
+  assert.equal(lee.some((effect) => effect.effectTag === "Dragon Slam"), true);
+  assert.equal(lee.some((effect) => effect.effectTag === "Tempest Spin"), true);
+  assert.equal(lee.some((effect) => effect.effectTag === "Celestial Punch core" && effect.requiresStatus === "Lee Sin Mark"), true);
 
-  const rakan = dataset.champions.DA_Rakan19!.ability.effects;
+  const rakan = rakanBehavior.abilityEffectsForCast!(championUnit("DA_Rakan19", 2));
   assert.equal(rakan.find((effect) => effect.kind === "missiles")?.repeat, 8);
+  assert.equal(rakanBehavior.abilityEffectsForCast!(championUnit("DA_Rakan19", 3)).find((effect) => effect.kind === "missiles")?.repeat, 32);
   assert.equal(rakan.find((effect) => effect.kind === "stun")?.duration, 0.75);
 
-  const amumu = dataset.champions.DA_Amumu19!.ability.effects;
+  const amumu = amumuBehavior.abilityEffectsForCast!(championUnit("DA_Amumu19", 2));
   assert.equal(amumu.filter((effect) => effect.kind === "stun").length, 1);
-  assert.deepEqual(amumu.find((effect) => effect.kind === "stun")?.duration, [1.25, 1.5, 1.75]);
+  assert.equal(amumu.find((effect) => effect.kind === "stun")?.duration, 1.5);
 
-  const garen = dataset.champions.DA_Garen19!.ability.effects;
+  const garen = garenBehavior.abilityEffectsForCast!(championUnit("DA_Garen19", 2));
   assert.deepEqual(garen.find((effect) => effect.statusName === "Weaken")?.statusModifiers, { damageAmp: -0.1 });
 
-  const jinx = dataset.champions.DA_Jinx19!.ability.effects[0];
+  const jinx = jinxBehavior.abilityEffectsForCast!(championUnit("DA_Jinx19", 2))[0];
   assert.equal(jinx?.kind, "missiles");
   assert.equal(jinx?.repeat, 16);
 
-  const baron = dataset.champions.DA_BaronNashor19!.ability.effects;
+  const baron = baronNashorBehavior.abilityEffectsForCast!(championUnit("DA_BaronNashor19", 2));
   assert.equal(baron.some((effect) => effect.kind === "stun" && effect.targets === "allEnemies"), true);
 
-  const malzahar = dataset.champions.DA_Malzahar19!.ability.effects;
+  const malzahar = malzaharBehavior.abilityEffectsForCast!(championUnit("DA_Malzahar19", 2));
   assert.equal(malzahar.filter((effect) => effect.kind === "damageOverTime").length, 2);
 });
 
