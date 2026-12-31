@@ -89,6 +89,24 @@ test('rejects a malformed body with 400', async (t) => {
   assert.match(String(res.body.error), /2 to 56/);
 });
 
+test('simulation share rejects missing, oversized or malformed payloads', async (t) => {
+  const base = await withServer(t);
+  const save = async (body: unknown) => {
+    const res = await fetch(`${base}/api/simulations`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    return { status: res.status, body: (await res.json()) as Record<string, unknown> };
+  };
+  const missing = await save({});
+  assert.equal(missing.status, 400);
+  const huge = await save({ text: 'x'.repeat(20_001) });
+  assert.equal(huge.status, 400);
+  const badId = await fetch(`${base}/api/simulations/bad`);
+  assert.equal(badId.status, 404);
+});
+
 test('rate limits a burst from one IP with 429 and retryAfter', async (t) => {
   const base = await withServer(t);
   let limited: Record<string, unknown> | undefined;

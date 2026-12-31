@@ -1,8 +1,10 @@
+import { randomBytes } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { Router } from 'express';
 import { normalizeSimulateRequest, serializeBattleRecord, simulateBattle, validateSimulateRequest } from '@tftiq/engine';
 import type { EngineDataset, SimulateRequest } from '@tftiq/engine';
 import { checkRateLimit } from './assistant/rate-limit.ts';
+import { pool } from './db.ts';
 import { sharedDataPath } from './shared-data.ts';
 
 const dataset = JSON.parse(readFileSync(sharedDataPath('set19.dataset.json'), 'utf8')) as EngineDataset;
@@ -13,6 +15,25 @@ const dataset = JSON.parse(readFileSync(sharedDataPath('set19.dataset.json'), 'u
 const IP_PER_WINDOW = 12;
 const ALL_PER_WINDOW = 60;
 const MAX_SETUP = 56;
+const SHARE_IP_PER_WINDOW = 20;
+const SHARE_ALL_PER_WINDOW = 120;
+const MAX_SHARE_TEXT = 20_000;
+const SHARE_ID = /^[A-Za-z0-9_-]{6,32}$/;
+
+let shareTableReady: Promise<void> | undefined;
+function ensureShareTable(): Promise<void> {
+  shareTableReady ??= pool.query(`
+    CREATE TABLE IF NOT EXISTS simulation_shares (
+      id text PRIMARY KEY,
+      setup_text text NOT NULL CHECK (char_length(setup_text) BETWEEN 1 AND 20000),
+      created_at timestamptz NOT NULL DEFAULT now()
+    )
+  `).then(() => undefined);
+  return shareTableReady.catch((error) => {
+    shareTableReady = undefined;
+    throw error;
+  });
+}
 
 // Simulations are deterministic for a normalized input. Keeping the last few
 // payloads makes repeat views of the same board (the viewer's default demo, a
@@ -82,4 +103,49 @@ simulateRouter.post('/simulate', (req, res) => {
   const payload = JSON.stringify({ rec: serializeBattleRecord(dataset, record), warnings: record.warnings });
   cacheSimulation(cacheKey, payload);
   return res.type('application/json').set('x-simulate-cache', 'miss').send(payload);
+});
+
+// Save a setup text behind a short link. The setup is tiny; the viewer recomputes
+// the battle from it on open, so shared links stay small and patch-compatible.
+simulateRouter.post('/simulations', async (req, res) => {
+  const limit = checkRateLimit(`simshare:ip:${req.ip}`, SHARE_IP_PER_WINDOW);
+  const overall = limit.allowed ? checkRateLimit('simshare:all', SHARE_ALL_PER_WINDOW) : limit;
+  if (!overall.allowed) return res.status(429).json({ error: 'rate_limited', retryAfter: overall.retryAfter });
+  const raw = (req.body as { text?: unknown } | null)?.text;
+  const text = typeof raw === 'string' ? raw.trim() : '';
+  if (!text || text.length > MAX_SHARE_TEXT) {
+    return res.status(400).json({ error: `text must be 1 to ${MAX_SHARE_TEXT} characters` });
+  }
+  try {
+    await ensureShareTable();
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      const id = randomBytes(6).toString('base64url');
+      const result = await pool.query(
+        'INSERT INTO simulation_shares (id, setup_text) VALUES ($1, $2) ON CONFLICT (id) DO NOTHING RETURNING id',
+        [id, text],
+      );
+      if (result.rows.length) return res.status(201).json({ id });
+    }
+    return res.status(503).json({ error: 'share_unavailable' });
+  } catch (error) {
+    console.error('simulation share save failed', error instanceof Error ? error.message : error);
+    return res.status(503).json({ error: 'share_unavailable' });
+  }
+});
+
+simulateRouter.get('/simulations/:id', async (req, res) => {
+  const id = String(req.params.id ?? '');
+  if (!SHARE_ID.test(id)) return res.status(404).json({ error: 'not found' });
+  try {
+    await ensureShareTable();
+    const { rows } = await pool.query<{ setup_text: string }>(
+      'SELECT setup_text FROM simulation_shares WHERE id = $1',
+      [id],
+    );
+    if (!rows.length) return res.status(404).json({ error: 'not found' });
+    return res.json({ id, text: rows[0]!.setup_text });
+  } catch (error) {
+    console.error('simulation share read failed', error instanceof Error ? error.message : error);
+    return res.status(503).json({ error: 'share_unavailable' });
+  }
 });

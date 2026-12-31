@@ -99,6 +99,14 @@ ALTER TABLE comps ADD COLUMN IF NOT EXISTS hidden boolean NOT NULL DEFAULT false
 
 -- Newsletter signups from the public footer. Sending is manual for now
 -- (export the list from /admin/subscribers).
+-- Saved battle setups behind share links. Only the setup text/seed is stored,
+-- not the ~1.5MB replay record: the viewer reruns it deterministically when opened.
+CREATE TABLE IF NOT EXISTS simulation_shares (
+  id text PRIMARY KEY,
+  setup_text text NOT NULL CHECK (char_length(setup_text) BETWEEN 1 AND 20000),
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
 CREATE TABLE IF NOT EXISTS subscribers (
   email text PRIMARY KEY,
   lang text NOT NULL DEFAULT 'en',
