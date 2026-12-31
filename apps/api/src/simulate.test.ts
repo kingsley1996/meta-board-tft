@@ -43,6 +43,24 @@ test('returns a combat record for a valid setup', async (t) => {
   assert.ok(Array.isArray(res.body.warnings));
 });
 
+test('reuses an identical simulated setup from cache', async (t) => {
+  const base = await withServer(t);
+  const body = { ...VALID, seed: 424242 };
+  const send = async () => {
+    const res = await fetch(`${base}/api/simulate`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    return { cache: res.headers.get('x-simulate-cache'), body: await res.json() };
+  };
+  const first = await send();
+  const second = await send();
+  assert.equal(first.cache, 'miss');
+  assert.equal(second.cache, 'hit');
+  assert.deepEqual(second.body, first.body);
+});
+
 test('rejects an unknown champion with 400', async (t) => {
   const base = await withServer(t);
   const res = await post(base, { ...VALID, setup: [{ ...VALID.setup[0], name: 'Not A Champion' }, VALID.setup[1]] });

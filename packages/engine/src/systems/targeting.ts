@@ -1,4 +1,4 @@
-import { distance, euclideanDistance, key, sameHex, shortestPath, tileNumber, tilesInRadius } from "../hex.ts";
+import { distance, euclideanDistance, key, neighbors, sameHex, tileNumber, tilesInRadius } from "../hex.ts";
 import type { GameRules } from "../rules.ts";
 import type { HexPosition, TargetPolicy, UnitRuntime } from "../types.ts";
 
@@ -20,20 +20,41 @@ export function targetingPriority(unit: UnitRuntime, rules: GameRules["targeting
   return 0;
 }
 
-function occupied(position: HexPosition, units: readonly UnitRuntime[], exceptId: string): boolean {
-  return units.some((unit) => unit.id !== exceptId && isAlive(unit) && sameHex(unit.position, position));
+type MovementContext = { blocked: Set<string>; distances: Map<string, number> };
+
+function movementContext(attacker: UnitRuntime, units: readonly UnitRuntime[]): MovementContext {
+  const blocked = new Set(units.filter((unit) => unit.id !== attacker.id && isAlive(unit)).map((unit) => key(unit.position)));
+  const distances = new Map<string, number>([[key(attacker.position), 0]]);
+  const queue: HexPosition[] = [attacker.position];
+  for (let head = 0; head < queue.length; head += 1) {
+    const position = queue[head]!;
+    const step = distances.get(key(position))! + 1;
+    for (const next of neighbors(position)) {
+      const nextKey = key(next);
+      if (blocked.has(nextKey) || distances.has(nextKey)) continue;
+      distances.set(nextKey, step);
+      queue.push(next);
+    }
+  }
+  return { blocked, distances };
+}
+
+function movementStepsWithContext(attacker: UnitRuntime, target: UnitRuntime, context: MovementContext): number {
+  const range = effectiveRange(attacker);
+  if (distance(attacker.position, target.position) <= range) return 0;
+  let best = Number.POSITIVE_INFINITY;
+  for (const position of tilesInRadius(target.position, range)) {
+    const positionKey = key(position);
+    if (positionKey === key(target.position) || context.blocked.has(positionKey)) continue;
+    const steps = context.distances.get(positionKey);
+    if (steps !== undefined && steps < best) best = steps;
+  }
+  return best;
 }
 
 export function movementStepsToAttack(attacker: UnitRuntime, target: UnitRuntime, units: readonly UnitRuntime[]): number {
   if (distance(attacker.position, target.position) <= effectiveRange(attacker)) return 0;
-  const blocked = new Set(units.filter((unit) => unit.id !== attacker.id && isAlive(unit)).map((unit) => key(unit.position)));
-  let best = Number.POSITIVE_INFINITY;
-  for (const position of tilesInRadius(target.position, effectiveRange(attacker))) {
-    if (sameHex(position, target.position) || occupied(position, units, attacker.id)) continue;
-    const path = shortestPath(attacker.position, position, blocked);
-    if (path.length > 0) best = Math.min(best, path.length - 1);
-  }
-  return best;
+  return movementStepsWithContext(attacker, target, movementContext(attacker, units));
 }
 
 function actualDistance(a: UnitRuntime, b: UnitRuntime): number {
@@ -61,13 +82,14 @@ function compareTargets(
   policy: TargetPolicy,
   rules: GameRules["targeting"],
   previousTargetId?: string | null,
+  pathOf?: (target: UnitRuntime) => number,
 ): number {
   const hexA = distance(attacker.position, a.position);
   const hexB = distance(attacker.position, b.position);
   const actualA = actualDistance(attacker, a);
   const actualB = actualDistance(attacker, b);
-  const pathA = rules.pathDistance ? movementStepsToAttack(attacker, a, units) : hexA;
-  const pathB = rules.pathDistance ? movementStepsToAttack(attacker, b, units) : hexB;
+  const pathA = rules.pathDistance ? (pathOf ? pathOf(a) : movementStepsToAttack(attacker, a, units)) : hexA;
+  const pathB = rules.pathDistance ? (pathOf ? pathOf(b) : movementStepsToAttack(attacker, b, units)) : hexB;
 
   if (policy === "euclidean") {
     if (Math.abs(actualA - actualB) >= rules.actualDistanceEpsilon) return actualA - actualB;
@@ -136,14 +158,25 @@ export function selectTarget(
   const useLegacyPath = policy === "path" && (rules.pathDistance || rules.legacyPathTargeting);
   const range = effectiveRange(attacker);
   const inRange = candidates.filter((c) => distance(attacker.position, c.position) <= range);
+  let pathContext: MovementContext | undefined;
+  const pathCache = new Map<string, number>();
+  const pathOf = (target: UnitRuntime): number => {
+    const cached = pathCache.get(target.id);
+    if (cached !== undefined) return cached;
+    pathContext ??= movementContext(attacker, units);
+    const value = movementStepsWithContext(attacker, target, pathContext);
+    pathCache.set(target.id, value);
+    return value;
+  };
+  const cachedPathOf = rules.pathDistance ? pathOf : undefined;
 
   let pool: UnitRuntime[];
   if (useLegacyPath) {
     pool = [...(inRange.length > 0 ? inRange : candidates)];
-    pool.sort((a, b) => compareTargets(a, b, attacker, units, policy, rules, currentTargetId));
+    pool.sort((a, b) => compareTargets(a, b, attacker, units, policy, rules, currentTargetId, cachedPathOf));
   } else {
     pool = inRange.length > 0 ? inRange : candidates;
-    pool.sort((a, b) => compareTargets(a, b, attacker, units, policy, rules, currentTargetId));
+    pool.sort((a, b) => compareTargets(a, b, attacker, units, policy, rules, currentTargetId, cachedPathOf));
   }
 
   let selected = pool[0] ?? null;
@@ -156,7 +189,7 @@ export function selectTarget(
         const threatA = threatScore(a);
         const threatB = threatScore(b);
         if (threatA !== threatB) return threatB - threatA;
-        return compareTargets(a, b, attacker, units, policy, rules, currentTargetId);
+        return compareTargets(a, b, attacker, units, policy, rules, currentTargetId, cachedPathOf);
       });
     if (adjacent[0] && targetingPriority(adjacent[0], rules) > targetingPriority(selected, rules)) selected = adjacent[0];
   }

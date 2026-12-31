@@ -14,6 +14,34 @@ const IP_PER_WINDOW = 12;
 const ALL_PER_WINDOW = 60;
 const MAX_SETUP = 56;
 
+// Simulations are deterministic for a normalized input. Keeping the last few
+// payloads makes repeat views of the same board (the viewer's default demo, a
+// shared comp link, pressing Start twice) answer without the CPU-bound rerun.
+const CACHE_MAX_ENTRIES = 16;
+const CACHE_MAX_CHARS = 24_000_000;
+const simulationCache = new Map<string, string>();
+let cachedChars = 0;
+
+function cachedSimulation(key: string): string | undefined {
+  const hit = simulationCache.get(key);
+  if (hit === undefined) return undefined;
+  simulationCache.delete(key);
+  simulationCache.set(key, hit);
+  return hit;
+}
+
+function cacheSimulation(key: string, payload: string): void {
+  if (payload.length > 4_000_000) return;
+  simulationCache.set(key, payload);
+  cachedChars += payload.length;
+  while (simulationCache.size > CACHE_MAX_ENTRIES || cachedChars > CACHE_MAX_CHARS) {
+    const oldest = simulationCache.entries().next().value;
+    if (!oldest) break;
+    simulationCache.delete(oldest[0]);
+    cachedChars -= oldest[1].length;
+  }
+}
+
 export const simulateRouter = Router();
 
 function checkShape(body: unknown): string | null {
@@ -45,6 +73,13 @@ simulateRouter.post('/simulate', (req, res) => {
     return res.status(400).json({ error: (error as Error).message });
   }
   const input = normalizeSimulateRequest(dataset, request);
+  const cacheKey = JSON.stringify(input);
+  const cached = cachedSimulation(cacheKey);
+  if (cached !== undefined) {
+    return res.type('application/json').set('x-simulate-cache', 'hit').send(cached);
+  }
   const record = simulateBattle(dataset, input);
-  return res.json({ rec: serializeBattleRecord(dataset, record), warnings: record.warnings });
+  const payload = JSON.stringify({ rec: serializeBattleRecord(dataset, record), warnings: record.warnings });
+  cacheSimulation(cacheKey, payload);
+  return res.type('application/json').set('x-simulate-cache', 'miss').send(payload);
 });

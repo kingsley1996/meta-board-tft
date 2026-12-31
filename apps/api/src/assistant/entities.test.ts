@@ -151,19 +151,25 @@ test('parseEntityId rejects malformed IDs', () => {
 });
 
 test('longer overlapping names win over their trait suffix', async () => {
+  const data = await loadStaticGameData();
   const catalog = await fixture();
+  const emblem = data.items.find((entry) => entry.name === 'Juggernaut Emblem')!;
+  const juggernaut = data.traits.find((entry) => entry.name === 'Juggernaut')!;
   const item = findEntityMentions(catalog, 'Ấn Dũng Sĩ (Juggernaut Emblem)');
-  assert.deepEqual(item.map((match) => match.entity.id), [entityId('item', 'DA_18_EmblemJuggernaut')]);
+  assert.deepEqual(item.map((match) => match.entity.id), [entityId('item', emblem.apiName)]);
 
   const trait = findEntityMentions(catalog, 'Dũng Sĩ (Juggernaut)');
-  assert.deepEqual(trait.map((match) => match.entity.id), [entityId('trait', 'DA_19_Juggernaut')]);
+  assert.deepEqual(trait.map((match) => match.entity.id), [entityId('trait', juggernaut.apiName)]);
 });
 
 test('emblem items expose their granted trait', async () => {
+  const data = await loadStaticGameData();
   const catalog = await fixture();
-  const emblem = catalog.byId.get(entityId('item', 'DA_18_EmblemJuggernaut'));
+  const emblemItem = data.items.find((entry) => entry.name === 'Juggernaut Emblem')!;
+  const juggernaut = data.traits.find((entry) => entry.name === 'Juggernaut')!;
+  const emblem = catalog.byId.get(entityId('item', emblemItem.apiName));
   assert.ok(emblem);
-  assert.equal(grantedTrait(catalog, emblem)?.id, entityId('trait', 'DA_19_Juggernaut'));
+  assert.equal(grantedTrait(catalog, emblem)?.id, entityId('trait', juggernaut.apiName));
   const sword = catalog.byId.get(entityId('item', 'TFT_Item_BFSword'));
   assert.ok(sword);
   assert.equal(grantedTrait(catalog, sword), null);
