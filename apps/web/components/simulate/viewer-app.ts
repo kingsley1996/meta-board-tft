@@ -716,11 +716,38 @@ let panelDirty = true;
 function seek(t) { if (!rec) return; T = clamp(t, 0, rec.end); panelDirty = true; }
 
 // ---------------- chạy trận ----------------
+let loadTicker = 0;
+let loadStartedAt = 0;
+function setBusyOverlay() {
+  const empty = $('empty');
+  empty.hidden = false;
+  empty.classList.add('busy'); empty.classList.remove('idle');
+  $('emptyTitle').textContent = 'Đang mô phỏng trận đấu…';
+  loadStartedAt = performance.now();
+  const paint = () => { $('emptySub').textContent = `Đang tính toán combat · ${((performance.now() - loadStartedAt) / 1000).toFixed(1)}s`; };
+  paint();
+  clearInterval(loadTicker);
+  loadTicker = setInterval(paint, 100);
+  $('stage').setAttribute('aria-busy', 'true');
+}
+function setIdleOverlay(title, sub) {
+  clearInterval(loadTicker);
+  const empty = $('empty');
+  empty.hidden = false;
+  empty.classList.remove('busy'); empty.classList.add('idle');
+  $('emptyTitle').textContent = title;
+  $('emptySub').textContent = sub;
+  $('stage').setAttribute('aria-busy', 'false');
+}
+function hideOverlay() {
+  clearInterval(loadTicker);
+  $('empty').hidden = true;
+  $('stage').setAttribute('aria-busy', 'false');
+}
 async function runFromText(txt, seedOverride) {
   const { setup, opts, errors } = textToSetup(txt);
-  const empty = $('empty');
   if (!setup.filter(p => !p.plant).length) {
-    if (!rec) { empty.hidden = false; empty.textContent = 'Chưa có trận. Bấm ⚔ Đội hình để chạy.'; }
+    if (!rec) setIdleOverlay('Chưa có trận', 'Bấm ⚔ Đội hình để chạy.');
     $('setupMsg').textContent = 'Đội hình rỗng.' + (errors.length ? '\n' + errors.join('\n') : ''); return false;
   }
   const seed = seedOverride ?? opts.seed ?? (+$('seed').value || 1);
@@ -728,12 +755,12 @@ async function runFromText(txt, seedOverride) {
   if (opts.traits != null) $('useTraits').checked = opts.traits;
   if (opts.critAvg != null) $('critAvg').checked = opts.critAvg;
   const t0 = performance.now();
-  empty.hidden = false; empty.textContent = 'Đang mô phỏng trận…';
+  setBusyOverlay();
   $('setupMsg').textContent = 'Đang chạy trận…';
   const _rec = await REMOTE.record(setup, seed, { traits: $('useTraits').checked, critAvg: $('critAvg').checked, targeting: opts.targeting, hype: opts.hype, level: opts.level, collab: opts.collab, augments: opts.augments });
   if (!_rec) {
-    if (rec) empty.hidden = true;
-    else { empty.hidden = false; empty.textContent = 'Chưa chạy được trận. Bấm ⚔ Đội hình để thử lại.'; }
+    if (rec) hideOverlay();
+    else setIdleOverlay('Chưa chạy được trận', 'Bấm ⚔ Đội hình để thử lại.');
     $('setupMsg').textContent = REMOTE.lastError || 'Chưa chạy được trận.'; $('setupPanel').hidden = false; return false;
   }
   rec = _rec;
@@ -743,7 +770,7 @@ async function runFromText(txt, seedOverride) {
   store.set('tftview.setupText', txt);
   usedKeys = new Set(); sweepPool();
   T = 0; playing = true; selected = null; panelDirty = true; logCache = null; buildHpSeries(); stableOrder = null;
-  $('empty').hidden = true; updatePlayBtn();
+  hideOverlay(); updatePlayBtn();
   const cnt = tm => Object.values(rec.units).filter(u => u.team === tm && !u.summon).length;
   $('matchInfo').innerHTML = `seed <b>${seed}</b> · Xanh <b>${cnt(0)}</b> vs Đỏ <b>${cnt(1)}</b> · ${rec.winner === -1 ? 'Hòa' : '<b style="color:' + TEAM_COL[rec.winner] + '">' + TEAM_NAME[rec.winner] + ' thắng</b>'} · ${rec.end.toFixed(2)}s`;
   drawTimeline();
@@ -1080,6 +1107,7 @@ window.addEventListener('hashchange', () => {
   }
   return () => {
     __disposed = true;
+    clearInterval(loadTicker);
     try { disposeRenderer(); } catch (e) {}
     for (const [target, type, listener, options] of listeners) target.removeEventListener(type, listener, options);
   };
