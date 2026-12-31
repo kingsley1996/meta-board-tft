@@ -1694,7 +1694,7 @@ export class CombatEngine {
             : this.effectAmount(source, effect);
           const base = rawAmount * falloff * chainFalloff / targetDivisor;
           const type = effect.damageType ?? "magic";
-          const crit = (type === "physical" || this.hasPrecision(source)) && effect.canCrit !== false ? this.rollCrit(source) : false;
+          const crit = this.hasPrecision(source) && effect.canCrit !== false ? this.rollCrit(source) : false;
           const targetHpBefore = target.hp;
           const eventCount = this.events.length;
           this.damage(
@@ -1778,7 +1778,7 @@ export class CombatEngine {
         target,
         amount * encore.fraction,
         effect.damageType ?? "magic",
-        this.rollCrit(source),
+        this.hasPrecision(source) && this.rollCrit(source),
         "spell",
         0,
         new Set(),
@@ -2794,7 +2794,10 @@ export class CombatEngine {
       for (const extra of area) {
         if (!isAlive(extra.target)) continue;
         const areaTag = extra.abilityDamage === true ? "spell" : "attack";
-        this.damage(source, extra.target, extra.amount, extra.damageType, extra.canCrit === false ? false : this.rollCrit(source), areaTag, 1, new Set([target.id]), extra.effectTag, 0, true, extra.abilityDamage === true);
+        const areaCrit = extra.abilityDamage === true
+          ? this.hasPrecision(source) && extra.canCrit !== false ? this.rollCrit(source) : false
+          : extra.canCrit === false ? false : this.rollCrit(source);
+        this.damage(source, extra.target, extra.amount, extra.damageType, areaCrit, areaTag, 1, new Set([target.id]), extra.effectTag, 0, true, extra.abilityDamage === true);
       }
     }
     if (tag === "attack" && isAlive(target)) {

@@ -17,6 +17,38 @@ test("different seeds can produce different crit streams", () => {
   assert.notDeepEqual(first.ev, second.ev);
 });
 
+test("ability damage only crits with Precision", () => {
+  const dataset = structuredClone(fixtureDataset);
+  const ranger = dataset.champions.ranger!;
+  ranger.stats.critChance = 1;
+  ranger.stats.initialMana = 100;
+  dataset.items.JG = {
+    id: "JG",
+    name: "Jeweled Gauntlet",
+    description: "",
+    category: "core",
+    status: "implemented",
+    triggers: [{ type: "precision" }],
+  };
+  const input = fixtureInput({
+    setup: [
+      { id: "blue", championId: "ranger", team: 0, position: { col: 3, row: 7 } },
+      { id: "red", championId: "duelist", team: 1, position: { col: 3, row: 4 } },
+    ],
+    options: { ...fixtureInput().options, traits: false },
+  });
+  const plain = simulateBattle(dataset, input);
+  const plainSpell = plain.ev.find((event) => event.k === "dmg" && event.src === "blue" && event.tag === "spell");
+  assert.ok(plainSpell);
+  assert.equal(plainSpell.crit, false);
+
+  input.setup[0]!.items = ["JG"];
+  const precise = simulateBattle(dataset, input);
+  const preciseSpell = precise.ev.find((event) => event.k === "dmg" && event.src === "blue" && event.tag === "spell");
+  assert.ok(preciseSpell);
+  assert.equal(preciseSpell.crit, true);
+});
+
 test("physical and magic damage use the correct resistance", () => {
   const attacker = { critChance: 0, critMultiplier: 1.5 };
   const defender = { armor: 100, magicResist: 0 };
