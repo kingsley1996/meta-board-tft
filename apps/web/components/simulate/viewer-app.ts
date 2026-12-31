@@ -28,7 +28,7 @@ const store = { get(k, d) { try { const v = JSON.parse(localStorage.getItem(k));
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 const ICONS = typeof SET_ICONS !== 'undefined' ? SET_ICONS : { champions: {}, items: {} };
 const ITEM_EDGE = { radiant: '#ffe23a', artifact: '#b46cff' };   // viền icon trang bị: Ánh sáng = vàng sáng, Tạo tác = tím
-const TEAM_COL = ['#3987e5', '#e66767'];
+const TEAM_COL = ['#4d9cff', '#ff6b6b'];
 const TEAM_NAME = ['Xanh', 'Đỏ'];
 // màu hiệu ứng theo tên (A.fx color) — số bay theo quy ước game: vật lý cam, phép xanh, chuẩn trắng
 const FXC = { physical: '#ff8a3d', magic: '#5aa2ff', true: '#ffffff', heal: '#46d37a', shield: '#e8eef7', fire: '#ff6a2a', web: '#d6c8ff',
@@ -176,9 +176,6 @@ function buildFloor() {
       g.fillText((own ? 'Đ' : 'X') + tileNumber(col, r), cx, cy + R * 0.70);
     }
   }
-  const [mx0, my] = P(-0.55, (RULES.ROWS / 2 - 0.5) * HR), [mx1] = P(7.05, 0);
-  const lg = g.createLinearGradient(mx0, 0, mx1, 0); lg.addColorStop(0, 'rgba(245,196,81,0)'); lg.addColorStop(0.5, 'rgba(245,196,81,.55)'); lg.addColorStop(1, 'rgba(245,196,81,0)');
-  g.save(); g.shadowColor = 'rgba(245,196,81,.35)'; g.shadowBlur = 10; g.strokeStyle = lg; g.lineWidth = 4; g.beginPath(); g.moveTo(mx0, my); g.lineTo(mx1, my); g.stroke(); g.restore();
   const tex = new THREE.CanvasTexture(c); tex.flipY = false; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
   return tex;
 }
@@ -840,7 +837,7 @@ $('camTop').onclick = () => { Object.assign(cam, { pitch: 90, yaw: 0, tx: 0, tz:
 const LAYERS = { bars: 'Thanh máu / mana', nums: 'Số sát thương', fx: 'Hiệu ứng kỹ năng & đạn', skill: 'UI kỹ năng (tập trung: chỉ kỹ năng của tướng đang chọn)', items: 'Trang bị', names: 'Tên tướng', targets: 'Đường tới mục tiêu', tiles: 'Số ô trên sàn' };
 $('layerList').innerHTML = Object.entries(LAYERS).map(([k, l]) => `<div><label><input type="checkbox" id="ly_${k}"${L[k] ? ' checked' : ''}> ${l}</label></div>`).join('');
 for (const k in LAYERS) $('ly_' + k).onchange = e => { L[k] = e.target.checked; store.set('tftview.layers.v2', L); if (k === 'tiles') rebuildFloor(); if (k === 'skill') syncSkillBtn(); };
-function syncSkillBtn() { $('btnSkill').classList.toggle('on', !!L.skill); $('btnSkill').style.background = L.skill ? '#ffc94a' : ''; $('btnSkill').style.color = L.skill ? '#111' : ''; $('ly_skill').checked = !!L.skill; }
+function syncSkillBtn() { $('btnSkill').classList.toggle('on', !!L.skill); $('btnSkill').style.background = L.skill ? '#ff6b3d' : ''; $('btnSkill').style.color = L.skill ? '#160b05' : ''; $('ly_skill').checked = !!L.skill; }
 function toggleSkill() { L.skill = !L.skill; store.set('tftview.layers.v2', L); syncSkillBtn(); }
 $('btnSkill').onclick = toggleSkill; syncSkillBtn();
 
