@@ -4,7 +4,7 @@ import { SET_ICONS } from './legacy-icons';
 import { compTile } from './comp-position';
 import { BOARD_SUMMONS, SUMMON_ICONS } from './summon-icons';
 
-export function initBuilder({ viewerUrl, comps = [] }: { viewerUrl: string; comps?: any[] }) {
+export function initBuilder({ viewerUrl, comps = [], traitIcons = {} }: { viewerUrl: string; comps?: any[]; traitIcons?: Record<string, string> }) {
   const listeners = [];
   const origAdd = EventTarget.prototype.addEventListener;
   EventTarget.prototype.addEventListener = function (type, listener, options) {
@@ -18,6 +18,7 @@ const $ = id => document.getElementById(id);
 const CH = SET_DATA.champions, IT = SET_ITEMS;
 const iconOf = n => SUMMON_ICONS[n] || ICONS.champions[n];
 const COMPS = comps;
+const TRAIT_ICONS = traitIcons;
 const ICONS = typeof SET_ICONS !== 'undefined' ? SET_ICONS : { champions: {}, items: {} };
 const ROWS = RULES.ROWS, COLS = RULES.COLS, HALF = ROWS / 2;
 const COST_VAR = c => `var(--c${Math.min(5, Math.max(1, c))})`;
@@ -350,7 +351,12 @@ function renderTraits() {
       const def = TRAIT_DEFS[tr.name], ns = !def || def.status === 'not-simulated';
       const id = tm + ':' + tr.name; traitTips[id] = tr;
       const on = tr.tier >= 0, top = on && tr.next == null;
-      return `<span class="tr ${on ? 'on' : ''} ${top ? 'top' : ''}" data-tip="trait" data-name="${esc(id)}"><b>${tr.count}</b><span class="tr-name">${esc(tr.name)}${ns ? '*' : ''}</span><span class="tr-bp" style="color:var(--dim)">${on ? tr.bp : tr.breakpoints[0]}</span></span>`;
+      const icon = TRAIT_ICONS[tr.name];
+      const bps = tr.breakpoints.map((bp, i) => `<span class="bp ${i === tr.tier ? 'cur' : i < tr.tier ? 'hit' : ''}">${bp}</span>`).join('<span class="bp-sep">›</span>');
+      return `<span class="tr ${on ? 'on' : ''} ${top ? 'top' : ''}" data-tip="trait" data-name="${esc(id)}">` +
+        `<span class="tr-ic"><span class="tr-ic-in">${icon ? `<img src="${esc(icon)}" alt="" draggable="false" loading="lazy">` : `<i>${esc(tr.name.slice(0, 1))}</i>`}</span></span>` +
+        `<span class="tr-main"><span class="tr-top"><span class="tr-count">${tr.count}</span><span class="tr-name">${esc(tr.name)}${ns ? '*' : ''}</span></span>` +
+        `<span class="tr-bps">${bps}</span></span></span>`;
     }).join('') || '<span class="tr tr-empty">chưa có tướng</span>');
   }
 }
