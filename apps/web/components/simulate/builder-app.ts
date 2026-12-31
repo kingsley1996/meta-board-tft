@@ -907,6 +907,17 @@ window.addEventListener('storage', e => {
 });
 
 loadOpts(); restoreCompSelections(); renderCompPickers(); setTeam(addTeam); setAddStar(addStar); syncPlants(); renderAll(); renderItemPool();
+// Nút "Mô phỏng" ở chi tiết comp mở /simulate?comp=<slug> → nạp comp đó vào đội rồi bỏ query để F5 dùng state đã lưu.
+const simParams = new URLSearchParams(location.search);
+const simComp = simParams.get('comp'), simTeam = simParams.get('team') === '1' ? 1 : 0;
+if (simComp && COMPS.some(c => c.id === simComp)) {
+  selectedComps[simTeam] = simComp; saveOpts();
+  setTeam(simTeam);
+  loadComp(simTeam, simComp);
+  undoStack.length = 0;
+  renderCompPickers();
+  history.replaceState(null, '', location.pathname + location.hash);
+}
 
   } finally {
     EventTarget.prototype.addEventListener = origAdd;

@@ -677,6 +677,17 @@ function DetailToolbar({
           );
         })}
       </nav>
+      {!pbe ? (
+        <Link
+          href={`/${lang}/simulate?comp=${encodeURIComponent(comp.slug)}`}
+          target="_blank"
+          rel="noreferrer"
+          title={t.simulate}
+          className="smooth inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-brand bg-brand px-3 text-xs font-bold text-on-brand hover:bg-brand-deep"
+        >
+          <span aria-hidden>▶</span>{t.simulate}
+        </Link>
+      ) : null}
       {code ? (
         <button
           type="button"
