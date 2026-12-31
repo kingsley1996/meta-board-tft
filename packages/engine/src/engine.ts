@@ -11,7 +11,7 @@ import { distance, euclideanDistance, inBounds, key, linePositions, neighbors, p
 import { DeterministicRng } from "./rng.ts";
 import { getOvertimeState, resolveRules } from "./rules.ts";
 import type { GameRules } from "./rules.ts";
-import { applyItemStatMultipliers, applyModifier, finalizeStats, initializeUnits } from "./systems/modifiers.ts";
+import { addDynamicAbilityPower, addDynamicDamage, applyItemStatMultipliers, applyModifier, finalizeStats, initializeUnits } from "./systems/modifiers.ts";
 import { absorbShieldDamage, addTimedShield, expireShields } from "./systems/shields.ts";
 import { applyStatus, hasStatus, isActionLocked, removedStatuses, syncCcFromStatuses, syncStatusFields } from "./systems/status.ts";
 import { abilityCalcValue, resolveDamage, roundDamage, scalingAmount, starValue } from "./systems/damage.ts";
@@ -837,7 +837,7 @@ export class CombatEngine {
           const baseDamage = source.championState["kraken:baseDamage"] ?? source.stats.damage;
           source.championState["kraken:baseDamage"] = baseDamage;
           source.championState["kraken:stacks"] = stacks;
-          source.stats.damage += baseDamage * kraken.damagePerStackPercent;
+          addDynamicDamage(source, baseDamage * kraken.damagePerStackPercent);
           if (stacks === kraken.maxStacks && !source.championState["kraken:asBonus"]) {
             source.championState["kraken:asBonus"] = 1;
             source.stats.attackSpeed += source.baseAttackSpeed * kraken.bonusAttackSpeedPercent;
@@ -857,8 +857,8 @@ export class CombatEngine {
       unit.championState["titan:baseDamage"] = baseDamage;
       unit.championState["titan:baseAp"] = baseAp;
       unit.championState["titan:stacks"] = stacks + 1;
-      unit.stats.damage += baseDamage * titan.adapPerStackPercent;
-      unit.stats.abilityPower += baseAp * titan.adapPerStackPercent;
+      addDynamicDamage(unit, baseDamage * titan.adapPerStackPercent);
+      addDynamicAbilityPower(unit, baseAp * titan.adapPerStackPercent);
       if (stacks + 1 === titan.maxStacks) {
         const nextMaxHp = Math.round(unit.stats.hp * titan.maxHealthMultiplier);
         const gain = nextMaxHp - unit.stats.hp;
@@ -922,8 +922,8 @@ export class CombatEngine {
           const baseAp = source.championState[`item:${itemId}:baseAp`] ?? source.stats.abilityPower;
           source.championState[`item:${itemId}:baseDamage`] = baseDamage;
           source.championState[`item:${itemId}:baseAp`] = baseAp;
-          source.stats.damage += baseDamage * item.flickerblades.adapPercent;
-          source.stats.abilityPower += baseAp * item.flickerblades.adapPercent;
+          addDynamicDamage(source, baseDamage * item.flickerblades.adapPercent);
+          addDynamicAbilityPower(source, baseAp * item.flickerblades.adapPercent);
         }
       }
     }
@@ -2826,7 +2826,7 @@ export class CombatEngine {
       this.applyStatus(target, hitEffect.status.name, source.id, hitEffect.status.duration, 1, "refresh");
     }
     if (tag === "attack" && bounce === 0) {
-      const area = behavior?.onBasicAttackArea?.(source, target, this.units) ?? [];
+      const area = behavior?.onBasicAttackArea?.(source, target, this.units, rawAmount) ?? [];
       for (const extra of area) {
         if (!isAlive(extra.target)) continue;
         const areaTag = extra.abilityDamage === true ? "spell" : "attack";
@@ -2939,6 +2939,7 @@ export class CombatEngine {
       tag,
       ...(abilityDamage ? { abilityDamage: true } : {}),
     });
+    if (damageType === "magic" && damage > 0) this.applyBlightingJewel(source, target, tag);
     if (healthDamage > 0) {
       championBehaviorFor(source.championId)?.postDamage?.(source, target, healthDamage, tag);
       const targetBehavior = championBehaviorFor(target.championId);
@@ -3099,10 +3100,29 @@ const omnivamp = omnivampHealAmount(source, healthDamage);
     const desired = (target.stats.magicResist + currentShred) * item.shredPercent;
     target.stats.magicResist = Math.max(0, target.stats.magicResist + currentShred - desired);
     const existing = target.statuses.find((status) => status.effectType === "shred");
-    if (existing) existing.expiresAt = Math.max(existing.expiresAt, this.time + (item.shredDuration ?? 5));
-    else this.applyStatus(target, "shred", source.id, item.shredDuration ?? 5, item.shredPercent, "strongest-or-longest", desired);
+    if (existing) {
+      existing.expiresAt = Math.max(existing.expiresAt, this.time + (item.shredDuration ?? 5));
+      existing.params.amount = desired;
+    } else this.applyStatus(target, "shred", source.id, item.shredDuration ?? 5, item.shredPercent, "strongest-or-longest", desired);
     target.mrdShredAmount = desired;
     target.mrdShredUntil = this.time + (item.shredDuration ?? 5);
+  }
+
+  private applyBlightingJewel(source: UnitRuntime, target: UnitRuntime, tag: string): void {
+    const item = source.items
+      .map((itemId) => this.dataset.items[itemId])
+      .find((candidate) => (candidate?.magicResistShredPerHit ?? 0) > 0);
+    if (!item || !isAlive(target)) return;
+    if (tag === "dot") {
+      const key = `item:${item.id}:dot:${target.id}`;
+      if ((source.championState[key] ?? -Infinity) > this.time + 1e-9) return;
+      source.championState[key] = this.time + (item.magicResistShredDotCooldown ?? 0.5);
+    }
+    if (target.stats.magicResist <= 0) {
+      addMana(source, item.magicResistShredManaGain ?? 0, this.rules.mana, this.dataset);
+    } else {
+      target.stats.magicResist = Math.max(0, target.stats.magicResist - (item.magicResistShredPerHit ?? 0));
+    }
   }
 
   private applySunder(source: UnitRuntime, target: UnitRuntime, itemOverride?: EngineDataset["items"][string]): void {
@@ -3237,7 +3257,7 @@ const omnivamp = omnivampHealAmount(source, healthDamage);
       hp: overrides.hpFromSource === undefined ? champion.stats.hp * hpMultiplier : source.stats.hp * overrides.hpFromSource,
       damage,
       abilityPower: champion.stats.abilityPower,
-      manaRegen: champion.stats.manaRegen,
+      manaRegen: champion.stats.manaRegen + (champion.manaRegenOverride ?? 0),
       ...(overrides.damageAmp === undefined ? {} : { damageAmp: overrides.damageAmp }),
     };
     const percent: Partial<CombatStats> = {};
@@ -3257,7 +3277,7 @@ const omnivamp = omnivampHealAmount(source, healthDamage);
       }
     }
     finalizeStats(stats, percent);
-    applyItemStatMultipliers(stats, overrides.items ?? [], this.dataset);
+    const multipliers = applyItemStatMultipliers(stats, overrides.items ?? [], this.dataset);
     if (overrides.hpFromSource !== undefined) stats.hp = source.stats.hp * overrides.hpFromSource;
     let spawnPosition = position ? { ...position } : { ...source.position };
     // A summon cannot share a hex with anyone, including its source. Passing an
@@ -3286,6 +3306,8 @@ const omnivamp = omnivampHealAmount(source, healthDamage);
       stats,
       baseDamage: damage,
       baseAttackSpeed: stats.attackSpeed,
+      adMultiplier: multipliers.adMultiplier,
+      apMultiplier: multipliers.apMultiplier,
       baseMagicResist: stats.magicResist,
       damageReductionSources: [],
       hp: stats.hp,

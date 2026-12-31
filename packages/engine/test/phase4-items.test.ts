@@ -3,8 +3,9 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { simulateRequest } from "../src/contracts.ts";
 import { updateDynamicItems } from "../src/systems/items.ts";
+import { initializeUnits } from "../src/systems/modifiers.ts";
 import type { EngineDataset, ItemDefinition, UnitRuntime } from "../src/types.ts";
-import { fixtureDataset } from "./fixtures.ts";
+import { fixtureDataset, fixtureInput } from "./fixtures.ts";
 
 const dataset = JSON.parse(
   readFileSync(new URL("../../shared/data/set19.dataset.json", import.meta.url), "utf8"),
@@ -42,6 +43,51 @@ test("Blue Buff combat-start mana applies as initial mana", () => {
     { name: "Ranger", team: 1, col: 3, row: 4 },
   ]);
   assert.equal(record.frames[0]!.u["1"]![4], 10);
+});
+
+test("champion mana regen overrides stack with item mana regen instead of overwriting it", () => {
+  const data = datasetWith((ds) => {
+    ds.champions.duelist!.manaRegenOverride = 2;
+    ds.items.Mana = item("Mana", { stats: { manaRegen: 6 } });
+  });
+  const { units } = initializeUnits(
+    data,
+    [
+      { championId: "duelist", team: 0, position: { col: 3, row: 7 }, items: ["Mana"] },
+      { championId: "ranger", team: 1, position: { col: 3, row: 4 } },
+    ],
+    fixtureInput().options,
+  );
+  assert.equal(units[0]!.stats.manaRegen, 8);
+});
+
+test("Blighting Jewel shreds Magic Resist on magic hits and grants Mana when it reaches zero", () => {
+  const data = datasetWith((ds) => {
+    ds.items.Blight = item("Blight", {
+      magicResistShredPerHit: 2,
+      magicResistShredManaGain: 2,
+      magicResistShredDotCooldown: 0.5,
+    });
+    const duelist = ds.champions.duelist!;
+    duelist.stats.initialMana = 100;
+    duelist.stats.mana = 100;
+    duelist.stats.attackSpeed = 0.1;
+    duelist.ability.castTime = 0;
+    duelist.ability.effects = [{ kind: "damage", amount: [10, 10, 10], damageType: "magic", targets: "current", repeat: 3 }];
+    const ranger = ds.champions.ranger!;
+    ranger.stats.hp = 100000;
+    ranger.stats.magicResist = 4;
+    ranger.stats.damage = 0;
+    ranger.stats.attackSpeed = 0.1;
+    ranger.ability.canCast = false;
+  });
+  const record = run(data, [
+    { name: "Duelist", team: 0, col: 3, row: 7, items: ["Blight"] },
+    { name: "Ranger", team: 1, col: 3, row: 4 },
+  ]);
+  assert.equal(record.frames[0]!.u["2"]![14], 4);
+  assert.equal(record.frames.at(-1)!.u["2"]![14], 0);
+  assert.ok((record.frames.at(-1)!.u["1"]![4] ?? 0) >= 2, "holder should gain Mana once target Magic Resist is zero");
 });
 
 test("Bramble-style attack damage reduction only reduces attacks", () => {
@@ -176,6 +222,25 @@ test("Archangel and Hand of Justice update stats dynamically", () => {
   assert.ok(Math.abs((hojUnit.stats.omnivamp ?? 0) - 0.24) < 1e-9);
 });
 
+test("Deathblade and Rabadon also multiply dynamic item stacks", () => {
+  const data = structuredClone(fixtureDataset);
+  data.items.Archangel = item("Archangel", { abilityPowerPercentPerInterval: 0.2, abilityPowerInterval: 5 });
+  const unit = {
+    id: "u1",
+    items: ["Archangel"],
+    baseAttackSpeed: 1,
+    stats: { attackSpeed: 1, abilityPower: 184 },
+    adMultiplier: 1.15,
+    apMultiplier: 1.15,
+    guinsooStacks: 0,
+    hp: 100,
+    deadAt: null,
+    championState: {},
+  } as unknown as UnitRuntime;
+  updateDynamicItems([unit], data, 5);
+  assert.ok(Math.abs(unit.stats.abilityPower - (184 + 20 * 1.15)) < 1e-9);
+});
+
 test("Deathblade and Rabadon multiply total AD and AP after percent stats", () => {
   const data = datasetWith((ds) => {
     ds.items.DB = item("DB", { stats: { percent: { damage: 0.6 } }, adMultiplier: 1.15 });
@@ -207,6 +272,13 @@ test("live item stat blocks include AD/AP percentages, HoJ crit/mana, and 19.2 v
   assert.equal(dataset.items.DA_RanduinsOmen!.aura?.modifier.armor, 40);
   assert.equal(dataset.items.DA_Deathblade!.adMultiplier, 1.15);
   assert.equal(dataset.items.DA_RabadonsDeathcap!.apMultiplier, 1.15);
+  assert.equal(dataset.items.DA_Artifact_BlightingJewel?.magicResistShredPerHit, 2);
+  assert.equal(dataset.items.DA_Artifact_BlightingJewel?.magicResistShredManaGain, 2);
+  assert.equal(dataset.items.DA_Artifact_BlightingJewel?.magicResistShredDotCooldown, 0.5);
+  assert.equal(dataset.items.DA_Artifact_BlightingJewel?.status, "implemented");
+  assert.deepEqual(dataset.traits.Pentakill?.breakpoints, [3, 5, 7]);
+  assert.deepEqual(dataset.traits.Heartsteel?.breakpoints, [1, 3, 5, 7]);
+  assert.deepEqual(dataset.traits["True Damage"]?.breakpoints, [3, 5]);
 });
 
 test("Spirit Visage, Steadfast Heart and Hand of Justice dataset definitions are wired", () => {

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T08:13:45.621Z",
+  "generatedAt": "2026-12-31T09:23:10.266Z",
   "patch": {
     "livePatch": "19.2b",
     "lookupPatch": "19.2",
@@ -38,8 +38,8 @@
       "partial": 12
     },
     "items": {
-      "implemented": 111,
-      "partial": 28,
+      "implemented": 112,
+      "partial": 27,
       "not-simulated": 20
     },
     "augments": {

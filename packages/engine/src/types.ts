@@ -318,6 +318,9 @@ export interface ItemDefinition {
   shredDuration?: number;
   sunderPercent?: number;
   sunderDuration?: number;
+  magicResistShredPerHit?: number;
+  magicResistShredManaGain?: number;
+  magicResistShredDotCooldown?: number;
   onDeath?: AbilityEffect[];
   triggers?: ItemTrigger[];
   status?: "implemented" | "partial" | "not-simulated";
@@ -422,6 +425,8 @@ export interface UnitRuntime {
   baseAttackSpeed: number;
   baseMagicResist: number;
   baseDamage?: number;
+  adMultiplier?: number;
+  apMultiplier?: number;
   damageReductionSources: number[];
   hp: number;
   mana: number;

@@ -1,5 +1,6 @@
 import { distance } from "../hex.ts";
 import { isAlive } from "../systems/targeting.ts";
+import { addDynamicAbilityPower, addDynamicDamage } from "../systems/modifiers.ts";
 import { isFrontTwoRows } from "../traits/choreographer.ts";
 import type { AugmentDefinition, EngineDataset, StatModifier, Team, TraitMechanics, UnitRuntime } from "../types.ts";
 
@@ -191,7 +192,7 @@ const AUGMENT_HOOKS: Record<string, AugmentHook> = {
       for (const unit of teamUnits(ctx)) {
         const base = unit.championState[`aug:${augment.id}:baseDamage`] ?? unit.stats.damage;
         unit.championState[`aug:${augment.id}:baseDamage`] = base;
-        unit.stats.damage += base * rate * (stacks - applied);
+        addDynamicDamage(unit, base * rate * (stacks - applied));
       }
       ctx.state.set(key, stacks);
     },
@@ -544,8 +545,8 @@ const AUGMENT_HOOKS: Record<string, AugmentHook> = {
         const unitKey = `aug:${augment.id}:applied:${unit.id}`;
         const prev = unit.championState[unitKey] ?? 0;
         const next = stacks * perStack;
-        unit.stats.damage += baseDamage * (next - prev);
-        unit.stats.abilityPower += baseAp * (next - prev);
+        addDynamicDamage(unit, baseDamage * (next - prev));
+        addDynamicAbilityPower(unit, baseAp * (next - prev));
         unit.championState[unitKey] = next;
         if (stacks >= 10 && !unit.championState[`aug:${augment.id}:max`]) {
           unit.championState[`aug:${augment.id}:max`] = 1;
@@ -631,8 +632,8 @@ const AUGMENT_HOOKS: Record<string, AugmentHook> = {
         unit.championState[baseApKey] = baseAp;
         const prev = unit.championState[`aug:${augment.id}:applied:${unit.id}`] ?? 0;
         const next = rate * stacks;
-        unit.stats.damage += baseDamage * (next - prev);
-        unit.stats.abilityPower += baseAp * (next - prev);
+        addDynamicDamage(unit, baseDamage * (next - prev));
+        addDynamicAbilityPower(unit, baseAp * (next - prev));
         unit.championState[`aug:${augment.id}:applied:${unit.id}`] = next;
       }
       ctx.state.set(key, stacks);
@@ -722,8 +723,8 @@ const AUGMENT_HOOKS: Record<string, AugmentHook> = {
         const unitKey = `aug:${augment.id}:applied:${unit.id}`;
         const prev = unit.championState[unitKey] ?? 0;
         const next = rate * ticks;
-        unit.stats.damage += baseDamage * (next - prev);
-        unit.stats.abilityPower += baseAp * (next - prev);
+        addDynamicDamage(unit, baseDamage * (next - prev));
+        addDynamicAbilityPower(unit, baseAp * (next - prev));
         unit.championState[unitKey] = next;
       }
       ctx.state.set(key, ticks);

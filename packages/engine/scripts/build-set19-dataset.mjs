@@ -2239,9 +2239,9 @@ function parseTraitLevels(localized) {
 const traits = {};
 for (const trait of lookup.traits) {
   const localized = catalogTraits.get(trait.apiName);
-  const breakpoints = localized?.breakpoints?.length
+  const breakpoints = [...new Set(localized?.breakpoints?.length
     ? localized.breakpoints.map((entry) => entry.count)
-    : [...new Set((trait.effects ?? []).map((effect) => effect.minUnits).filter(Number.isFinite))].sort((a, b) => a - b);
+    : (trait.effects ?? []).map((effect) => effect.minUnits).filter(Number.isFinite))].sort((a, b) => a - b);
   const baseOverride = traitOverrides[trait.name];
   const patchOverride = patchOverlay.traits?.[trait.name];
   const override = baseOverride || patchOverride
@@ -2313,12 +2313,16 @@ for (const localized of catalog.items) {
   };
   const adMultiplier = curveScalar("ADMultiplier");
   const apMultiplier = curveScalar("APMultiplier");
+  const magicResistShredPerHit = item.apiName === "DA_Artifact_BlightingJewel" ? curveScalar("MagicResistShred") : undefined;
+  const magicResistShredManaGain = item.apiName === "DA_Artifact_BlightingJewel" ? curveScalar("ManaGain") : undefined;
+  const magicResistShredDotCooldown = item.apiName === "DA_Artifact_BlightingJewel" ? curveScalar("DOTCooldown") : undefined;
   const fullyImplemented = new Set([
     "DA_LastWhisper",
     "DA_Deathblade",
     "DA_DeathbladeRadiant",
     "DA_RabadonsDeathcap",
     "DA_RabadonsDeathcap_Radiant",
+    "DA_Artifact_BlightingJewel",
   ]);
   const status = fullyImplemented.has(item.apiName)
     ? "implemented"
@@ -2352,6 +2356,11 @@ for (const localized of catalog.items) {
     shredDuration: item.apiName === "DA_VoidStaff" ? 5 : undefined,
     sunderPercent: item.apiName === "DA_LastWhisper" ? 0.3 : undefined,
     sunderDuration: item.apiName === "DA_LastWhisper" ? 3 : undefined,
+    ...(magicResistShredPerHit !== undefined ? {
+      magicResistShredPerHit,
+      magicResistShredManaGain: magicResistShredManaGain ?? 2,
+      magicResistShredDotCooldown: magicResistShredDotCooldown ?? 0.5,
+    } : {}),
     status,
   };
   const itemPatch = patchOverlay.items?.[item.apiName];

@@ -54,7 +54,7 @@ function baseStats(champion: ChampionDefinition, star: StarLevel): CombatStats {
     initialMana: source.initialMana,
     mana: source.mana,
     abilityPower: source.abilityPower,
-    manaRegen: source.manaRegen,
+    manaRegen: source.manaRegen + (champion.manaRegenOverride ?? 0),
   };
   for (const property of ["damageAmp", "damageReduction", "vulnerable", "omnivamp", "dodgeChance"] as const) {
     if (source[property] !== undefined) stats[property] = source[property];
@@ -76,7 +76,7 @@ export function applyModifier(
   }
 }
 
-export function applyItemStatMultipliers(stats: CombatStats, items: readonly string[], dataset: EngineDataset): void {
+export function applyItemStatMultipliers(stats: CombatStats, items: readonly string[], dataset: EngineDataset): { adMultiplier: number; apMultiplier: number } {
   let adMultiplier = 1;
   let apMultiplier = 1;
   for (const itemId of items) {
@@ -87,6 +87,16 @@ export function applyItemStatMultipliers(stats: CombatStats, items: readonly str
   }
   if (adMultiplier !== 1) stats.damage = Math.round(stats.damage * adMultiplier);
   if (apMultiplier !== 1) stats.abilityPower = Math.round(stats.abilityPower * apMultiplier);
+  return { adMultiplier, apMultiplier };
+}
+
+// Dynamic AD/AP stacks (Items, augments, passives) still go through Deathblade/Rabadon multipliers.
+export function addDynamicDamage(unit: UnitRuntime, amount: number): void {
+  unit.stats.damage += amount * (unit.adMultiplier ?? 1);
+}
+
+export function addDynamicAbilityPower(unit: UnitRuntime, amount: number): void {
+  unit.stats.abilityPower += amount * (unit.apMultiplier ?? 1);
 }
 
 export function finalizeStats(stats: CombatStats, percent: Partial<CombatStats>): void {
@@ -376,9 +386,10 @@ export function initializeUnits(
       applyModifier(unit.stats, augment.modifiers, percentages.get(unit.id) ?? {});
     }
     finalizeStats(unit.stats, percentages.get(unit.id) ?? {});
-    applyItemStatMultipliers(unit.stats, unit.items, dataset);
+    const multipliers = applyItemStatMultipliers(unit.stats, unit.items, dataset);
+    unit.adMultiplier = multipliers.adMultiplier;
+    unit.apMultiplier = multipliers.apMultiplier;
     const champion = dataset.champions[unit.championId];
-    if (champion?.manaRegenOverride !== undefined) unit.stats.manaRegen = champion.manaRegenOverride;
     for (const itemId of unit.items) {
       const cap = dataset.items[itemId]?.attackSpeedCap;
       if (cap !== undefined) unit.stats.attackSpeed = cap;
