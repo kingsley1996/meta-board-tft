@@ -350,8 +350,8 @@ function renderTraits() {
       const def = TRAIT_DEFS[tr.name], ns = !def || def.status === 'not-simulated';
       const id = tm + ':' + tr.name; traitTips[id] = tr;
       const on = tr.tier >= 0, top = on && tr.next == null;
-      return `<span class="tr ${on ? 'on' : ''} ${top ? 'top' : ''}" data-tip="trait" data-name="${esc(id)}"><b>${tr.count}</b> ${esc(tr.name)}${ns ? '*' : ''} <span style="color:var(--dim)">${on ? tr.bp : tr.breakpoints[0]}</span></span>`;
-    }).join('') || '<span class="tr">chưa có tướng</span>');
+      return `<span class="tr ${on ? 'on' : ''} ${top ? 'top' : ''}" data-tip="trait" data-name="${esc(id)}"><b>${tr.count}</b><span class="tr-name">${esc(tr.name)}${ns ? '*' : ''}</span><span class="tr-bp" style="color:var(--dim)">${on ? tr.bp : tr.breakpoints[0]}</span></span>`;
+    }).join('') || '<span class="tr tr-empty">chưa có tướng</span>');
   }
 }
 // ---------- render: chi tiết tướng đang chọn ----------
