@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T05:01:27.631Z",
+  "generatedAt": "2026-12-31T07:39:09.707Z",
   "patch": {
     "livePatch": "19.2b",
     "lookupPatch": "19.2",
@@ -59,7 +59,7 @@
     "Base Ability Power is 100 because the lookup does not expose it as a unit stat.",
     "Health uses 1/1.8/3.24 star scaling; attack damage uses damageByStar; AP, armor and magic resist do not star scale.",
     "Sample-derived champion overrides record attack mana, damage-taken mana rate, mana regen and cast time where the public lookup does not expose them.",
-    "Sampled casters gain 7 mana per attack plus 2 mana per second, while sampled marksmen and fighters gain 10 per attack; sampled ranged champions do not gain mana from damage taken. Unobserved champions keep the 10-per-attack default.",
+    "Sampled casters gain 7 mana per attack plus 2 mana per second, while sampled marksmen and fighters gain 10 per attack; sampled ranged champions do not gain mana from damage taken. Unobserved champions fall back to the role default (Tank 5, Caster 7, otherwise 10).",
     "Adaptive Helm, Guinsoo's Rageblade, Warmog's Armor, Gargoyle Stoneplate, Crownguard, Void Staff and Spear of Shojin have evidence-backed combat hooks; other items remain partial or empty.",
     "Arcanist, Bodyguard, Frontman, Hyperpop, Illbeats, Indie, Jazz, Slayer and Swiftstriker have sample-backed stat levels; their ramp, mix, threshold and conditional parts remain partial.",
     "Emo, Tango and Trickshot have evidence-backed combat hooks; other traits remain explicitly unsupported.",

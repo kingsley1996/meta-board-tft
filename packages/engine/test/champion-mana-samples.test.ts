@@ -48,6 +48,20 @@ function frameAt(record: CombatRecord, t: number) {
   return record.frames.reduce((best, frame) => (Math.abs(frame.t - t) < Math.abs(best.t - t) ? frame : best));
 }
 
+test("role defaults and sampled regen match the reference mana cadence", () => {
+  assert.equal(dataset.champions.DA_KSante19?.attackMana, 5);
+  assert.equal(dataset.champions.DA_Swain19?.attackMana, 5);
+  assert.equal(dataset.champions.DA_Xayah19?.attackMana, 7);
+  assert.equal(dataset.champions.DA_Xayah19?.manaRegenOverride, 2);
+  assert.equal(dataset.champions.DA_Teemo19?.attackMana, 7);
+  assert.equal(dataset.champions.DA_Teemo19?.manaRegenOverride, 2);
+
+  const swainZone = dataset.champions.DA_Swain19?.ability.effects.find(
+    (effect) => effect.kind === "zone" && effect.effectTag === "Demon Form",
+  );
+  assert.equal(swainZone?.tickInterval, 0.5);
+});
+
 test("Zoe's sampled mana cadence matches the reference frames", () => {
   const request = readSample<SimulateRequest>("request-sample1");
   const reference = readSample<{ rec: CombatRecord }>("response-sample1").rec;

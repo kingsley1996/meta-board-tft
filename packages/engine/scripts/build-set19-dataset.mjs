@@ -80,9 +80,19 @@ const passiveOnlyChampions = new Set([
   "DA_Olaf19",
 ]);
 
+// Riot's per-attack mana follows the champion's role class (Tank 5, Caster 7,
+// physical carries 10). Only sampled outliers need an explicit override.
+function defaultAttackMana(role) {
+  const tokens = String(role ?? "").toLowerCase().split(/[^a-z]+/);
+  if (tokens.includes("tank") || tokens.includes("frontline")) return 5;
+  if (tokens.includes("caster") || tokens.includes("mage")) return 7;
+  return 10;
+}
+
 const attackManaOverrides = {
-  DA_Teemo19: 9.5,
-  DA_Zeri19: 9.5,
+  DA_Kennen19: 10,
+  DA_Teemo19: 7,
+  DA_Zeri19: 7,
   DA_Draven19: 7,
   DA_Kaisa19: 10,
   DA_Samira19: 7,
@@ -111,12 +121,18 @@ const attackManaOverrides = {
   "DA_19_Ahri": 7,
   DA_Alune19: 7,
   DA_Malzahar19: 7,
-  DA_Annie19: 7,
-  DA_Illaoi19: 7,
 };
 
 const manaRegenOverrides = {
   DA_Mel19: 7,
+  DA_Aurora19: 2,
+  DA_Janna19: 2,
+  DA_MissFortune19: 2,
+  DA_Taliyah19: 2,
+  DA_Teemo19: 2,
+  DA_Xayah19: 2,
+  DA_Yuumi19: 2,
+  DA_Zeri19: 2,
   // The same samples show +1 mana every 0.5 seconds for these champions.
   DA_Neeko19: 2,
   DA_Varus19: 2,
@@ -1165,7 +1181,7 @@ const observedAbilityOverrides = {
           damageType: "magic",
           radius: 1,
           duration: 5,
-          tickInterval: 1,
+          tickInterval: curveValue(unit, "HealAndDamageTickRate") ?? 0.5,
           center: "source",
           effectTag: "Demon Form",
         },
@@ -2091,7 +2107,7 @@ for (const champion of catalog.champions) {
       manaRegen: 0,
     },
     damageByStar: stats.damageByStar?.slice(0, 3) ?? stats.damage,
-    attackMana: attackManaOverrides[champion.apiName] ?? 10,
+    attackMana: attackManaOverrides[champion.apiName] ?? defaultAttackMana(champion.role),
     damageTakenManaRate: noDamageTakenManaChampions.has(champion.apiName) || champion.apiName === "DA_TwistedFate19" ? 0 : DAMAGE_TAKEN_MANA_RATE,
     ...(champion.apiName === "DA_Jax19" ? { maxChaseCycles: 999 } : {}),
     manaRegenOverride: manaRegenOverrides[champion.apiName],
@@ -2351,7 +2367,7 @@ const provenance = {
     "Base Ability Power is 100 because the lookup does not expose it as a unit stat.",
     "Health uses 1/1.8/3.24 star scaling; attack damage uses damageByStar; AP, armor and magic resist do not star scale.",
     "Sample-derived champion overrides record attack mana, damage-taken mana rate, mana regen and cast time where the public lookup does not expose them.",
-    "Sampled casters gain 7 mana per attack plus 2 mana per second, while sampled marksmen and fighters gain 10 per attack; sampled ranged champions do not gain mana from damage taken. Unobserved champions keep the 10-per-attack default.",
+    "Sampled casters gain 7 mana per attack plus 2 mana per second, while sampled marksmen and fighters gain 10 per attack; sampled ranged champions do not gain mana from damage taken. Unobserved champions fall back to the role default (Tank 5, Caster 7, otherwise 10).",
     "Adaptive Helm, Guinsoo's Rageblade, Warmog's Armor, Gargoyle Stoneplate, Crownguard, Void Staff and Spear of Shojin have evidence-backed combat hooks; other items remain partial or empty.",
     "Arcanist, Bodyguard, Frontman, Hyperpop, Illbeats, Indie, Jazz, Slayer and Swiftstriker have sample-backed stat levels; their ramp, mix, threshold and conditional parts remain partial.",
     "Emo, Tango and Trickshot have evidence-backed combat hooks; other traits remain explicitly unsupported.",

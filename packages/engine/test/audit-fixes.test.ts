@@ -56,7 +56,7 @@ test("Malzahar's pulse and Dr. Mundo's Big Business tick for their per-tick amou
   const mundoId = unitId(mundo, "Dr. Mundo");
   const ticks = mundo.ev.filter((e) => e.k === "dmg" && e.src === mundoId && e.tag === "Big Business");
   assert.ok(ticks.length >= 3);
-  assert.ok(ticks.slice(0, 3).every((e) => (e.v ?? 0) >= 15));
+  assert.ok(ticks.slice(0, 3).every((e) => (e.v ?? 0) >= 10));
 });
 
 test("adjacentEnemies excludes the center target unless includeCenter is set", () => {

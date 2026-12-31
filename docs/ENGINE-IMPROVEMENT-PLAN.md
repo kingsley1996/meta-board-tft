@@ -631,3 +631,10 @@ Nhóm ưu tiên sửa nặng trước:
 3. Phase 1.3 — Trait registry + K/DA, Heartsteel, Juggernaut, Classical, True Damage.
 4. Phase 3.1 — Sửa Gwen, Nunu, Rell, Dr. Mundo, Karthus, Lux, Briar, Camille, Senna, TF/Sona.
 5. Mỗi bước commit nhỏ kèm test; cập nhật `COMBAT-AUDIT.md` và coverage trong provenance.
+
+### Phase 3.41 — Sample accuracy audit: ability crit + role mana/regen (commit tiếp theo)
+
+- **Ability crit**: bỏ rule "physical ability luôn được crit"; mọi ability damage chỉ crit khi có nguồn Precision (Jeweled Gauntlet/Infinity Edge/Renegade/augment precision). Encore và area behavior damage cũng theo rule này. Đây là root cause làm nhiều physical ability (Yasuo, Xayah, Wukong, Lee Sin...) crit sai và lệch RNG crit của các đòn sau.
+- **Mana policy**: attack mana mặc định theo role từ sample: Tank/Frontline 5, Caster/Mage 7, còn lại 10 (thay vì hard-code 10 cho tất cả). Bổ sung mana regen 2/s cho các caster có sample (Aurora, Janna, Miss Fortune, Taliyah, Teemo, Xayah, Yuumi, Zeri); Teemo/Zeri dùng attack mana 7 thay vì 9.5. Swain Demon Form lấy `tickInterval` từ `HealAndDamageTickRate` = 0.5s.
+- **Đo lại 10 sample reference**: spell damage matched 1714 → 1772, mean amount error 25.1 → 23.2, mean cast time error 1.37s → 1.15s, duration MAE 4.67s → 3.56s, health MAE 10s đầu 136.0 → 132.6. Test engine 304 pass.
+- **Còn lại ưu tiên tiếp**: Gwen active snip line/split, Seraphine stream retarget khi target chết, Kayle sword rain/recast timing, Miss Fortune pinball bounce timing, Wukong clone hit count/targets, Lulu Whimsy damage attribution.
