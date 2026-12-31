@@ -1,9 +1,21 @@
 import { abilityValue } from "../systems/damage.ts";
+import type { AbilityEffect, UnitRuntime } from "../types.ts";
 import type { ChampionBehavior } from "./types.ts";
 
 // Shyvana — at the Health threshold she transforms into Dragon Form: max
 // Health, Attack Speed, and every 3rd attack splashes magic damage.
 export const shyvanaBehavior: ChampionBehavior = {
+  castStartEffectsForCast(unit: UnitRuntime): AbilityEffect[] {
+    const shield = abilityValue(unit, "ShieldAP", [350, 400, 1000])
+      + unit.stats.hp * abilityValue(unit, "ShieldHPPercent", 0.1);
+    return [{
+      kind: "shield",
+      amount: shield,
+      duration: abilityValue(unit, "ShieldDuration", 4),
+      targets: "self",
+    }];
+  },
+
   onDamageTaken(unit, _source, _damage, _isAbility, _now) {
     if (unit.championState.shyvanaDragon) return;
     const threshold = abilityValue(unit, "TransformHealthThreshold", [0.7, 0.7, 0.95]);

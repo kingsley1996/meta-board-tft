@@ -4523,20 +4523,7 @@
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 0.9,
         "status": "partial",
-        "effects": [
-          {
-            "kind": "damage",
-            "amount": [
-              265,
-              400,
-              690
-            ],
-            "damageType": "magic",
-            "targets": "current",
-            "repeat": 7,
-            "effectTag": "meep"
-          }
-        ]
+        "effects": []
       }
     },
     "DA_Braum19": {
@@ -5059,28 +5046,7 @@
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 0.4666666666666667,
         "status": "partial",
-        "effects": [
-          {
-            "kind": "heal",
-            "amount": [
-              125,
-              150,
-              200
-            ],
-            "targets": "self",
-            "delay": 0.13333333333333333
-          },
-          {
-            "kind": "damage",
-            "amount": [
-              230,
-              345,
-              675
-            ],
-            "damageType": "magic",
-            "targets": "current"
-          }
-        ],
+        "effects": [],
         "castStartEffects": [
           {
             "kind": "visual",
@@ -8346,16 +8312,7 @@
         },
         "castTime": 0.26666666666666666,
         "status": "partial",
-        "effects": [
-          {
-            "kind": "shield",
-            "amount": {
-              "ap": 4,
-              "maxHealth": 0.1
-            },
-            "targets": "self"
-          }
-        ],
+        "effects": [],
         "castStartEffects": [
           {
             "kind": "visual",
@@ -12263,24 +12220,8 @@
         "sampleCoverage": "first-cast-observed",
         "impactDelay": 1.3,
         "status": "partial",
+        "effects": [],
         "castStartEffects": [
-          {
-            "kind": "shield",
-            "amount": [
-              650,
-              800,
-              2000
-            ],
-            "duration": 4,
-            "targets": "self"
-          },
-          {
-            "kind": "status",
-            "statusName": "Mounted",
-            "displayName": "Mounted",
-            "duration": 4,
-            "targets": "self"
-          },
           {
             "kind": "visual",
             "targets": "current",
@@ -12326,8 +12267,7 @@
               }
             ]
           }
-        ],
-        "effects": []
+        ]
       }
     },
     "DA_Taliyah19": {

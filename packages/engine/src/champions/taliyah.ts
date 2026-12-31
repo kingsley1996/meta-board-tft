@@ -39,7 +39,7 @@ function wave(unit: UnitRuntime): AbilityEffect[] {
     },
     {
       kind: "stun",
-      duration: 0.5,
+      duration: abilityValue(unit, "KnockupDuration", 0.5),
       targets: "nearestEnemies",
       count: 3,
     },
@@ -50,6 +50,7 @@ export const taliyahBehavior: ChampionBehavior = {
   abilityEffectsForCast(unit: UnitRuntime) {
     const casts = (unit.championState.taliyahCasts ?? 0) + 1;
     unit.championState.taliyahCasts = casts;
-    return casts % 3 === 0 ? wave(unit) : rocks(unit);
+    const every = Math.max(1, Math.round(abilityValue(unit, "WaveEveryNthCast", 3)));
+    return casts % every === 0 ? wave(unit) : rocks(unit);
   },
 };

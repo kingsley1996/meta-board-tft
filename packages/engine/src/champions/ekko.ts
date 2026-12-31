@@ -1,6 +1,6 @@
 import { abilityValue } from "../systems/damage.ts";
+import type { AbilityEffect, UnitRuntime } from "../types.ts";
 import type { ChampionBehavior } from "./types.ts";
-import type { UnitRuntime } from "../types.ts";
 
 function getEngine(unit: UnitRuntime): CombatEngine | null {
   return (unit as any).engineRef ?? null;
@@ -16,14 +16,13 @@ export const ekkoBehavior: ChampionBehavior = {
     if (!engine) return;
     unit.championState.ekkoCurrentTime = now;
     if (!unit.championState.ekkoRewindDamage) return;
-    if (!unit.championState.ekkoLastDamageTime) return;
+    if (unit.championState.ekkoLastDamageTime === undefined) return;
     if (now - unit.championState.ekkoLastDamageTime > 4) {
       unit.championState.ekkoRewindDamage = 0;
       unit.championState.ekkoLastDamageTime = 0;
       return;
     }
-    // Passive rewind: heal 30% of accumulated damage over 4 seconds
-    // Tick every 0.5s (every 15 ticks at 30Hz) to match reference heal event count
+    // Passive rewind: heal 30% of accumulated damage over 4 seconds.
     const tickInterval = 0.5;
     const lastHealTick = unit.championState.ekkoLastHealTick ?? 0;
     if (now - lastHealTick >= tickInterval) {
@@ -38,27 +37,32 @@ export const ekkoBehavior: ChampionBehavior = {
   onDamageTaken(unit, _source, damage, _isAbility) {
     const now = unit.championState.ekkoCurrentTime ?? 0;
     if (!unit.championState.ekkoRewindDamage) unit.championState.ekkoRewindDamage = 0;
-    if (!unit.championState.ekkoLastDamageTime) unit.championState.ekkoLastDamageTime = 0;
+    if (unit.championState.ekkoLastDamageTime === undefined) unit.championState.ekkoLastDamageTime = now;
     unit.championState.ekkoRewindDamage += damage * 0.3;
     unit.championState.ekkoLastDamageTime = now;
   },
-  abilityEffectsForCast(unit) {
+  abilityEffectsForCast(unit: UnitRuntime): AbilityEffect[] {
     const now = unit.championState.ekkoCurrentTime ?? 0;
-    const rewindDamage = unit.championState.ekkoRewindDamage ?? 0;
     const lastDamageTime = unit.championState.ekkoLastDamageTime ?? 0;
-    if (rewindDamage <= 0 || now - lastDamageTime > 4) {
-      return [];
-    }
-    const flatHeal = abilityValue(unit, "HealthCalc1", [125, 150, 200]);
-    const totalHeal = Math.round(rewindDamage + flatHeal);
+    const rewindDamage = unit.championState.ekkoLastDamageTime !== undefined && now - lastDamageTime <= 4
+      ? (unit.championState.ekkoRewindDamage ?? 0)
+      : 0;
     unit.championState.ekkoRewindDamage = 0;
     unit.championState.ekkoLastDamageTime = 0;
+    const flatHeal = abilityValue(unit, "HealthCalc1", [125, 150, 200]);
     return [
       {
         kind: "heal",
-        amount: totalHeal,
+        amount: Math.round(rewindDamage + flatHeal),
         targets: "self",
+        delay: 0.13333333333333333,
         effectTag: "ekko-rewind",
+      },
+      {
+        kind: "damage",
+        amount: abilityValue(unit, "MagicDamageCalc1", [230, 345, 675]),
+        damageType: "magic",
+        targets: "current",
       },
     ];
   },

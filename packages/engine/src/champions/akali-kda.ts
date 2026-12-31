@@ -2,8 +2,8 @@ import { abilityValue } from "../systems/damage.ts";
 import type { AbilityEffect, UnitRuntime } from "../types.ts";
 import type { ChampionBehavior } from "./types.ts";
 
-// Akali (K/DA) — every 3rd cast ignites the paint, damaging all painted
-// enemies for PhysicalDamageCalc3.
+// Akali (K/DA) — every 3rd cast ignites the paint, damaging painted enemies
+// for PhysicalDamageCalc3.
 export const akaliKdaBehavior: ChampionBehavior = {
   abilityEffectsForCast(unit: UnitRuntime): AbilityEffect[] {
     const casts = (unit.championState.akaliKdaCasts ?? 0) + 1;
@@ -15,6 +15,7 @@ export const akaliKdaBehavior: ChampionBehavior = {
       amount: abilityValue(unit, "PhysicalDamageCalc3", [260, 390, 19496.75]),
       damageType: "physical",
       targets: "allEnemies",
+      requiresStatus: "Painted",
       effectTag: "ignite",
     }];
   },

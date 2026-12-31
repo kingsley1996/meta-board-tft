@@ -348,6 +348,9 @@ test("Shyvana transforms into Dragon Form at the threshold and splashes every th
   const area = shyvanaBehavior.onBasicAttackArea!(unit, target, [unit, target, near]);
   assert.equal(area.length, 1);
   assert.equal(area[0]?.target.id, "n");
+  const shield = shyvanaBehavior.castStartEffectsForCast!(unit)[0];
+  assert.equal(shield?.kind, "shield");
+  assert.ok(Math.abs(Number(shield?.amount) - (400 + unit.stats.hp * 0.1)) < 1e-9);
 });
 
 test("Pyke execute threshold scales by star and Vi adds an EDM slam", () => {
@@ -472,7 +475,8 @@ test("Rell's mounted attacks trigger Metal Pony Club bonus and split damage", ()
   let third;
   for (let index = 0; index < 3; index += 1) third = rellBehavior.onBasicAttackHit!(rell, rell, undefined);
   assert.ok(third?.bonusDamage);
-  assert.equal(third?.bonusDamage?.effectTag, "Metal Pony Club");
+  assert.equal(third?.bonusDamage?.effectTag, "Beat Master");
+  assert.ok(Math.abs((third?.bonusDamage?.amount ?? 0) - 130 * 1.05) < 1e-9);
   const target = { id: "t", team: 1, position: { col: 3, row: 3 }, hp: 100, deadAt: null } as unknown as UnitRuntime;
   const near = { id: "n", team: 1, position: { col: 3, row: 4 }, hp: 100, deadAt: null } as unknown as UnitRuntime;
   const far = { id: "f", team: 1, position: { col: 0, row: 0 }, hp: 100, deadAt: null } as unknown as UnitRuntime;
@@ -491,6 +495,7 @@ test("Akali (K/DA) ignites painted enemies every third cast", () => {
   assert.equal(ignite[0]?.effectTag, "ignite");
   assert.equal(ignite[0]?.amount, 390);
   assert.equal(ignite[0]?.targets, "allEnemies");
+  assert.equal(ignite[0]?.requiresStatus, "Painted");
 
   const painted = dataset.champions.DA_AkaliKDA19!.ability.movementPhases?.[0]?.onContact?.find((effect) => effect.statusName === "Painted");
   assert.deepEqual(painted?.statusModifiers, { vulnerable: 0.08 });

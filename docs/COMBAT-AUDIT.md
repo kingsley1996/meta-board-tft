@@ -31,6 +31,10 @@ Ngày kiểm tra: 2026-12-30 (cập nhật sau Phase 0 của `docs/ENGINE-IMPROV
 - Các cơ chế combat mới: Taric shield đồng minh bị thương, Illaoi line 2 hex, Tristana bomb khóa mục tiêu, Amumu heal cast-start, Jinx missile scale bonus AS, Mel 3★ 60 missile, Wukong clone steal defenses động, Zac star-scaling radius/knockup/durability, Lee Sin combo/splash/mark/400% true damage, Baron minion attacks, Rakan 3★ feather + Boy Band clone copy item.
 - Quest Illaoi (Fame/Platinum/gold) chưa mô phỏng vì engine chưa có trạng thái gold/economy trong combat.
 
+### Cập nhật Phase 3.33 — audit behavior tương tự Nunu
+- Đã sửa: **Bard** double active effect; **Ekko** double heal/mất cast khi không có rewind; **Rell** thiếu active Rhythm Blaster/Metal Pony Club + Mounted sai; **Nidalee** thiếu Dance of Life/form Mariachi; **Taliyah** 3★ sai tần suất wave/knockup; **Shyvana** shield sai star scale; **Akali (K/DA)** ignite hit cả enemy không Painted.
+- Còn partial đã biết (chưa sửa trong đợt này): Mordekaiser thiếu pull + 25% bonus cho 4 mục tiêu gần; Akali (K/DA) chưa track painted hex; Bard chưa mô phỏng passive bonus Mana/XP; Janna storm tick 0.5s trong data nhưng module 1s; Pyke/Gwen/Zac thiếu một phần movement/passive phụ.
+
 ## 4. Lỗi/cơ chế còn thiếu hoặc sai (ưu tiên cao)
 1. **Status modifiers (Phase 1)**: `AbilityEffect.statusModifiers` đã áp dụng cho Lillia/Garen Weaken, Malzahar Shred, Yorick Slow, Vayne Darkest Hour, Leona MR shred, Xayah shred, Swain Demon Form Damage Amp, Wukong Resist Steal/Stolen Defenses, Evelynn Malice durability; còn `Country`/`Melodic Heart`... chưa gắn modifier. Item Void Staff/Last Whisper/Tango đã trigger trên attack+spell với dedupe nhưng cần test reference lại.
 2. **Trait coverage**: sau Phase 2 có 8 implemented (thêm Choreographer, Emo, Country) và K/DA/Heartsteel partial; K/DA còn DOT 15★/4-star 21★, Heartsteel thiếu Bias; còn 21 trait unsupported gồm True Damage, Rock, Manager, Beach Pop, Melodic Heart, Windblessed, Goth, Synthwave, Hype Man, One Monster Band, Record Mogul, Mariachi, Composer, 8-Bit, Producer, Freestyle, EDM...; Boy Band/Bodyguard/Disco/Classical vẫn partial.

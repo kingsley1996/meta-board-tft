@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { akaliKdaBehavior } from "../src/champions/akali-kda.ts";
 import { amumuBehavior } from "../src/champions/amumu.ts";
+import { bardBehavior } from "../src/champions/bard.ts";
+import { ekkoBehavior } from "../src/champions/ekko.ts";
 import { annieBehavior } from "../src/champions/annie.ts";
 import { baronNashorBehavior } from "../src/champions/baron-nashor.ts";
 import { championBehaviorFor } from "../src/champions/registry.ts";
@@ -15,9 +18,13 @@ import { lilliaBehavior } from "../src/champions/lillia.ts";
 import { lucianBehavior } from "../src/champions/lucian.ts";
 import { malzaharBehavior } from "../src/champions/malzahar.ts";
 import { melBehavior } from "../src/champions/mel.ts";
+import { nidaleeBehavior } from "../src/champions/nidalee.ts";
 import { nunuBehavior } from "../src/champions/nunu.ts";
+import { rellBehavior } from "../src/champions/rell.ts";
+import { shyvanaBehavior } from "../src/champions/shyvana.ts";
 import { rakanBehavior } from "../src/champions/rakan.ts";
 import { renektonBehavior } from "../src/champions/renekton.ts";
+import { taliyahBehavior } from "../src/champions/taliyah.ts";
 import { taricBehavior } from "../src/champions/taric.ts";
 import { tristanaBehavior } from "../src/champions/tristana.ts";
 import { wukongBehavior } from "../src/champions/wukong.ts";
@@ -447,4 +454,108 @@ test("Nunu's disco ball travels across the board and speeds up after active cast
   assert.ok(hits.length > 0);
   assert.ok(rec.ev.some((event) => event.k === "cast" && event.u === nunuId));
   assert.ok(hits.some((event) => (event.rawDamage ?? 0) > 180), "active cast boosts disco ball damage");
+});
+
+
+test("Bard dataset no longer duplicates the meep wave effect", () => {
+  assert.deepEqual(dataset.champions.DA_Bard19!.ability.effects, []);
+  const wave = bardBehavior.abilityEffectsForCast!(championUnit("DA_Bard19", 2));
+  assert.equal(wave.length, 1);
+  assert.equal(wave[0]?.targets, "nearestEnemies");
+  assert.equal(wave[0]?.repeat, undefined);
+});
+
+test("Ekko always casts heal + damage, including when no rewind damage is stored", () => {
+  const ekko = championUnit("DA_Ekko19", 2);
+  ekko.championState.ekkoCurrentTime = 1;
+  const idle = ekkoBehavior.abilityEffectsForCast!(ekko);
+  assert.equal(idle.length, 2);
+  assert.equal(idle[0]?.kind, "heal");
+  assert.equal(idle[0]?.amount, 150);
+  assert.equal(idle[1]?.kind, "damage");
+  assert.equal(idle[1]?.amount, 345);
+  assert.equal(idle[1]?.targets, "current");
+
+  ekko.championState.ekkoCurrentTime = 5;
+  ekkoBehavior.onDamageTaken!(ekko, ekko, 200, false);
+  const rewind = ekkoBehavior.abilityEffectsForCast!(ekko);
+  assert.equal(rewind[0]?.amount, 150 + 60);
+  assert.equal(ekko.championState.ekkoRewindDamage, 0);
+  assert.deepEqual(dataset.champions.DA_Ekko19!.ability.effects, []);
+});
+
+test("Rell casts Rhythm Blaster speakers while unmounted and slams when mounted", () => {
+  const rell = championUnit("DA_Rell19", 2);
+  const enemy = {
+    id: "e1", team: 1, position: { col: 4, row: 4 }, deadAt: null, hp: 1000,
+    cc: { untargetable: 0, stealth: 0 },
+  } as unknown as UnitRuntime;
+  const hits: Array<{ target: string; amount: number; effectTag: string | undefined }> = [];
+  (rell as unknown as { engineRef: { time: number; units: UnitRuntime[]; damage: Function } }).engineRef = {
+    time: 4.5,
+    units: [rell, enemy],
+    damage: (_s: UnitRuntime, target: UnitRuntime, amount: number, _t: string, _c: boolean, _tag: string, _b: number, _h: Set<string>, effectTag?: string) => {
+      hits.push({ target: target.id, amount, effectTag });
+    },
+  };
+  assert.equal(rellBehavior.castStartEffectsForCast!(rell)[0]?.kind, "shield");
+  assert.equal(rellBehavior.castStartEffectsForCast!(rell)[0]?.amount, 800);
+  rellBehavior.onCastStart!(rell, enemy, () => {});
+  rellBehavior.onUpdate!(rell, 5.79);
+  assert.equal(hits.length, 0);
+  rellBehavior.onUpdate!(rell, 5.8);
+  assert.equal(hits.length, 3);
+  assert.ok(hits.every((hit) => hit.amount === 156 && hit.effectTag === "speaker"));
+  rellBehavior.onUpdate!(rell, 6.8);
+  assert.equal(hits.length, 6);
+
+  rell.statuses = [{ effectType: "Mounted" } as never];
+  const slam = rellBehavior.abilityEffectsForCast!(rell);
+  assert.equal(slam.length, 2);
+  assert.equal(slam[0]?.effectTag, "Metal Pony Club");
+  assert.equal(slam[0]?.amount, 187.2);
+  assert.equal(slam[1]?.effectTag, "split");
+  assert.equal(slam[1]?.splitAmongTargets, true);
+  assert.equal(dataset.champions.DA_Rell19!.ability.castStartEffects?.some((effect) => effect.statusName === "Mounted"), false);
+});
+
+test("Nidalee casts Dance of Life below the Cougar threshold and returns to human under 50% Health", () => {
+  const nidalee = championUnit("DA_Nidalee19", 2);
+  nidalee.hp = nidalee.stats.hp * 0.6;
+  const effects = nidaleeBehavior.abilityEffectsForCast!(nidalee);
+  assert.equal(nidalee.championState.nidaleeCougar, 0);
+  assert.equal(effects.find((effect) => effect.kind === "heal")?.amount, 525);
+  assert.equal(effects.find((effect) => effect.effectTag === "javelin")?.amount, 540);
+  assert.equal(effects.find((effect) => effect.effectTag === "flower")?.repeat, 3);
+
+  nidalee.hp = nidalee.stats.hp;
+  assert.equal(nidaleeBehavior.abilityEffectsForCast!(nidalee)[0]?.effectTag, "pounce");
+  assert.equal(nidalee.championState.nidaleeCougar, 1);
+  nidalee.hp = nidalee.stats.hp * 0.4;
+  nidaleeBehavior.onDamageTaken!(nidalee, nidalee, 100, false, 1);
+  assert.equal(nidalee.championState.nidaleeCougar, 0);
+});
+
+test("Taliyah uses WaveEveryNthCast and KnockupDuration at 3-star", () => {
+  const taliyah = championUnit("DA_Taliyah19", 3);
+  const effects = taliyahBehavior.abilityEffectsForCast!(taliyah);
+  assert.ok(effects.some((effect) => effect.effectTag === "wave"));
+  assert.equal(effects.find((effect) => effect.kind === "stun")?.duration, 10);
+  const two = championUnit("DA_Taliyah19", 2);
+  assert.ok(taliyahBehavior.abilityEffectsForCast!(two).every((effect) => effect.effectTag === "rock"));
+});
+
+test("Shyvana active shield uses star-scaled ShieldAP plus 10% max Health", () => {
+  const one = championUnit("DA_Shyvana19", 1);
+  const three = championUnit("DA_Shyvana19", 3);
+  assert.ok(Math.abs(Number(shyvanaBehavior.castStartEffectsForCast!(one)[0]?.amount) - (350 + one.stats.hp * 0.1)) < 1e-9);
+  assert.ok(Math.abs(Number(shyvanaBehavior.castStartEffectsForCast!(three)[0]?.amount) - (1000 + three.stats.hp * 0.1)) < 1e-9);
+});
+
+test("Akali K/DA ignite only damages Painted enemies", () => {
+  const akali = championUnit("DA_AkaliKDA19", 2);
+  akaliKdaBehavior.abilityEffectsForCast!(akali);
+  akaliKdaBehavior.abilityEffectsForCast!(akali);
+  const ignite = akaliKdaBehavior.abilityEffectsForCast!(akali)[0];
+  assert.equal(ignite?.requiresStatus, "Painted");
 });

@@ -553,6 +553,17 @@ Nhóm ưu tiên sửa nặng trước:
 - Mỗi lần cast active cộng dồn `SizeDamageIncrease` vào bán kính/damage và `MoveSpeed` vào tốc độ lăn cho hết combat; thêm hook `movementSpeedMultiplier` trong engine cho tốc độ di chuyển riêng của tướng, `canBasicAttack: false` để Nunu chỉ lăn/cast.
 - Thêm test unit + integration kiểm tra đường lăn, cooldown, stack active và speed; test engine **290 pass**.
 
+### Phase 3.33 — Audit các behavior lỗi tương tự Nunu (commit tiếp theo)
+
+- **Bard**: dataset từng lặp 7 hit single-target cộng thêm hiệu ứng wave của module → xóa dataset effects, module chỉ còn wave 7 mục tiêu có falloff.
+- **Ekko**: dataset heal cộng thêm module heal trùng flat Heal; module cũ trả rỗng khi không có rewind nên cast mất cả heal lẫn damage → chuyển sang module luôn trả heal (rewind + flat) và damage.
+- **Rell**: bỏ status `Mounted` sai trong castStart (Beat Master mới mount ở 50% HP); thêm Rhythm Blaster (3 speaker hit mỗi giây trong 4s) khi chưa mount, Metal Pony Club (center + split radius 2) khi đã mount; sửa đòn 3 của Beat Master dùng % Armor+MR theo star.
+- **Nidalee**: thêm form switching theo Mariachi: trên 75% HP cast Pounce Party (Cougar), dưới ngưỡng cast Dance of Life (heal + javelin + 3 flower), dưới 50% HP về Human.
+- **Taliyah**: dùng `WaveEveryNthCast` (3★ mỗi cast) và `KnockupDuration` (3★ 10s) thay vì hard-code 3 cast/0.5s.
+- **Shyvana**: active shield dùng `ShieldAP` theo star + 10% max Health thay vì AP×4 cố định.
+- **Akali (K/DA)**: ignite chỉ hit enemy có status `Painted` (`requiresStatus`).
+- Thêm test cho các case trên; test engine **297 pass**.
+
 ### Phase 4 — Item & Augment
 
 - Items: stats tự động từ lookup; passive theo trigger framework; ưu tiên core item (Bloodthirster, Blue Buff, Crownguard, Deathblade, Ionic Spark, Rabadon, Shojin, Last Whisper, Void Staff, Morello, Red Buff, Sunfire, Bramble, Dragon's Claw, Warmog, Protector, Sterak, Edge of Night, Giant Slayer, JG/IE, Striker's Flail, Adaptive Helm, Gargoyle, Guinsoo, Nashor, etc.) rồi artifact/radiant/emblem.

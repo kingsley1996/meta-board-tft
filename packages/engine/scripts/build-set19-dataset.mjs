@@ -765,6 +765,11 @@ const championBehaviorDriven = new Set([
   "DA_LeeSin19",
   "DA_BaronNashor19",
   "DA_Rakan19",
+  "DA_Bard19",
+  "DA_Ekko19",
+  "DA_Rell19",
+  "DA_Nidalee19",
+  "DA_Shyvana19",
 ]);
 
 const observedAbilityOverrides = {

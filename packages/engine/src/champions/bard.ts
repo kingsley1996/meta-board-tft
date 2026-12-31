@@ -3,7 +3,7 @@ import type { AbilityEffect, UnitRuntime } from "../types.ts";
 import type { ChampionBehavior } from "./types.ts";
 
 // Bard — meep wave hits up to 7 enemies, losing 30% damage per enemy passed
-// through down to a 30% floor.
+// through down to the data-driven minimum (25% in the current lookup).
 export const bardBehavior: ChampionBehavior = {
   abilityEffectsForCast(unit: UnitRuntime): AbilityEffect[] {
     return [{
