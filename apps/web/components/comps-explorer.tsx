@@ -617,6 +617,60 @@ export function CompsExplorer({
   );
 }
 
+function CompUnitChips({ comp, size = 22 }: { comp: ApiComp | CompSummary; size?: number }) {
+  if (!isFullComp(comp)) return <span className="text-[11px] text-dim">…</span>;
+  return (
+    <>
+      {comp.units.map((unit) => (
+        <span key={unit.name} className="inline-flex items-center gap-1.5 rounded-lg border border-line/70 bg-page/70 py-1 pl-1 pr-2">
+          <UnitHex name={unit.name} cost={unit.cost} icon={unit.icon} size={size} tip={false} locked={unit.locked} unlockLabel={unit.unlockLabel} />
+          <span className="text-xs font-medium leading-none text-mist">{unit.name}</span>
+        </span>
+      ))}
+    </>
+  );
+}
+
+function CompPreviewCard({
+  team,
+  comp,
+  color,
+  lang,
+}: {
+  team: string;
+  comp: ApiComp | CompSummary;
+  color: string;
+  lang: Lang;
+}) {
+  return (
+    <div
+      className="min-w-0 flex-1 rounded-2xl border p-4"
+      style={{
+        borderColor: `color-mix(in srgb, ${color} 42%, var(--color-line))`,
+        background: `linear-gradient(180deg, color-mix(in srgb, ${color} 12%, var(--color-panel)) 0%, var(--color-panel) 58%)`,
+        boxShadow: 'inset 0 1px 0 rgba(255,255,255,.05), 0 10px 26px rgba(0,0,0,.22)',
+      }}
+    >
+      <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em]" style={{ color }}>
+        <span className="inline-block h-1.5 w-1.5 rounded-full" style={{ background: color }} />
+        {team}
+      </div>
+      <div className="mt-3 flex items-start gap-3">
+        <UnitHex name={comp.carry.name} cost={comp.carry.cost} icon={comp.carry.icon} size={54} tip={false} locked={comp.carry.locked} unlockLabel={comp.carry.unlockLabel} />
+        <div className="min-w-0">
+          <p className="font-display text-lg font-bold uppercase leading-tight tracking-tight text-fog">{comp.title}</p>
+          <p className="mt-1 text-xs text-mist">
+            {comp.style} · {messages[lang].explorer.units(isFullComp(comp) ? comp.units.length : comp.unitCount)}
+          </p>
+        </div>
+      </div>
+      <div className="mt-3 flex flex-wrap gap-1.5 border-t border-line/60 pt-3">
+        <CompUnitChips comp={comp} />
+      </div>
+    </div>
+  );
+}
+
 function SimulateOpponentPicker({
   mainComp,
   comps,
@@ -630,6 +684,8 @@ function SimulateOpponentPicker({
 }) {
   const t = messages[lang].compPanel;
   const [query, setQuery] = useState('');
+  const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
+  const selected = selectedSlug ? comps.find((entry) => entry.slug === selectedSlug) ?? null : null;
   const normalize = (value: string) =>
     value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
   const tokens = normalize(query).trim().split(/\s+/).filter(Boolean);
@@ -666,16 +722,18 @@ function SimulateOpponentPicker({
       aria-labelledby="sim-opponent-title"
       onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}
     >
-      <div className="flex max-h-[min(820px,calc(100vh-1rem))] w-full max-w-[min(1060px,calc(100vw-1rem))] flex-col overflow-hidden rounded-2xl border border-line bg-page shadow-[0_28px_90px_rgba(0,0,0,.75)]">
+      <div className="flex max-h-[min(860px,calc(100vh-1rem))] w-full max-w-[min(1200px,calc(100vw-1rem))] flex-col overflow-hidden rounded-2xl border border-line bg-page shadow-[0_28px_90px_rgba(0,0,0,.75)]">
         <div className="relative flex items-start justify-between gap-4 border-b border-line bg-panel px-4 py-3.5 sm:px-5">
           <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand to-transparent" />
           <div className="min-w-0">
             <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-brand">
               <span aria-hidden>▶</span>{t.simulate}
             </p>
-            <h3 id="sim-opponent-title" className="mt-0.5 font-display text-xl font-bold leading-tight text-fog">{t.simulatePick}</h3>
+            <h3 id="sim-opponent-title" className="mt-0.5 font-display text-xl font-bold leading-tight text-fog">
+              {selected ? t.simulateReadyTitle : t.simulatePick}
+            </h3>
             <p className="mt-1 text-xs text-mist">
-              <span className="font-semibold text-fog">{mainComp.title}</span> · {t.simulatePickHint}
+              {selected ? t.simulateReadyHint : <><span className="font-semibold text-fog">{mainComp.title}</span> · {t.simulatePickHint}</>}
             </p>
           </div>
           <button
@@ -689,96 +747,124 @@ function SimulateOpponentPicker({
           </button>
         </div>
 
-        <div className="border-b border-line bg-panel/70 px-4 py-3 sm:px-5">
-          <div className="relative">
-            <svg viewBox="0 0 24 24" aria-hidden className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 fill-none stroke-mist stroke-2">
-              <circle cx="11" cy="11" r="7" />
-              <path d="m20 20-4-4" />
-            </svg>
-            <input
-              autoFocus
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder={t.simulateSearch}
-              aria-label={t.simulateSearch}
-              className="h-10 w-full rounded-xl border border-line bg-page pl-9 pr-16 text-sm text-fog placeholder:text-dim focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
-            />
-            <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded-full border border-line bg-util px-2 py-0.5 text-[10px] font-semibold tabular-nums text-mist">
-              {filtered.length}/{opponents.length}
-            </span>
-          </div>
-        </div>
-
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-          {grouped.length ? grouped.map(({ tier, items }) => (
-            <section key={tier} aria-label={`${tier} Tier`}>
-              <div className="sticky top-0 z-10 flex items-center gap-2 border-y border-line/70 bg-page/95 px-4 py-2 backdrop-blur sm:px-5">
-                <span
-                  className="grid h-5 w-5 place-items-center rounded-md font-display text-[11px] font-bold leading-none"
-                  style={{ color: tierColor[tier], background: `color-mix(in srgb, ${tierColor[tier]} 20%, transparent)` }}
-                >
-                  {tier}
-                </span>
-                <span className="text-[11px] font-bold uppercase tracking-[0.14em]" style={{ color: tierColor[tier] }}>
-                  {tier} Tier
-                </span>
-                <span className="rounded-full border border-line bg-panel px-1.5 text-[10px] font-semibold tabular-nums text-mist">{items.length}</span>
+        {selected ? (
+          <>
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-5 sm:px-6">
+              <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4">
+                <CompPreviewCard team={t.simulateBlue} comp={mainComp} color="#4d9cff" lang={lang} />
+                <div className="flex shrink-0 items-center justify-center py-1 sm:px-1">
+                  <span className="relative grid h-16 w-16 place-items-center rounded-full border border-brand/60 bg-[radial-gradient(circle_at_35%_25%,rgba(255,107,61,.38),rgba(13,19,23,.96)_68%)] font-display text-2xl font-black italic tracking-tight text-brand shadow-[0_0_0_5px_rgba(255,107,61,.08),0_0_30px_rgba(255,107,61,.28)]">
+                    <span aria-hidden className="absolute inset-[5px] rounded-full border border-brand/25" />
+                    <span className="relative">VS</span>
+                  </span>
+                </div>
+                <CompPreviewCard team={t.simulateRed} comp={selected} color="#ff6b6b" lang={lang} />
               </div>
-              <div className="flex flex-col gap-1.5 p-2">
-                {items.map((opponent) => {
-                  const count = isFullComp(opponent) ? opponent.units.length : opponent.unitCount;
-                  return (
-                    <Link
-                      key={opponent.slug}
-                      href={`/${lang}/simulate?comp=${encodeURIComponent(mainComp.slug)}&vs=${encodeURIComponent(opponent.slug)}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      onClick={onClose}
-                      title={`${opponent.title} — ${opponent.style}`}
-                      className="smooth group flex items-center gap-3 rounded-xl border border-line/80 bg-panel px-2.5 py-2 hover:border-brand/70 hover:bg-util focus-visible:border-brand"
-                    >
-                      <span className="flex w-[196px] shrink-0 items-center gap-2.5 sm:w-[240px]">
-                        <span className="relative block h-9 w-8 shrink-0">
-                          <UnitHex name={opponent.carry.name} cost={opponent.carry.cost} icon={opponent.carry.icon} fill tip={false} locked={opponent.carry.locked} unlockLabel={opponent.carry.unlockLabel} />
-                        </span>
-                        <span className="min-w-0">
-                          <span className="block truncate text-sm font-semibold text-fog group-hover:text-brand">{opponent.title}</span>
-                          <span className="block truncate text-[11px] text-mist">{opponent.style} · {messages[lang].explorer.units(count)}</span>
-                        </span>
-                      </span>
-                      <span className="flex min-w-0 flex-1 flex-wrap items-center gap-1">
-                        {isFullComp(opponent) ? opponent.units.map((unit) => (
-                          <span key={unit.name} className="inline-flex items-center gap-1 rounded-md border border-line/70 bg-page/70 py-0.5 pl-0.5 pr-1.5">
-                            <UnitHex name={unit.name} cost={unit.cost} icon={unit.icon} size={16} tip={false} locked={unit.locked} unlockLabel={unit.unlockLabel} />
-                            <span className="text-[10px] font-medium leading-none text-mist">{unit.name}</span>
-                          </span>
-                        )) : (
-                          <span className="text-[11px] text-dim">…</span>
-                        )}
-                      </span>
-                      <span aria-hidden className="ml-auto shrink-0 text-sm text-dim transition group-hover:translate-x-0.5 group-hover:text-brand">→</span>
-                    </Link>
-                  );
-                })}
-              </div>
-            </section>
-          )) : (
-            <div className="flex flex-col items-center justify-center gap-2 px-6 py-12 text-center">
-              <span className="grid h-10 w-10 place-items-center rounded-full border border-line bg-panel text-mist">?</span>
-              <p className="text-sm text-mist">{t.simulateNoMatch}</p>
-              {query ? (
-                <button
-                  type="button"
-                  onClick={() => setQuery('')}
-                  className="smooth rounded-full border border-line bg-util px-3 py-1 text-xs font-semibold text-fog hover:border-brand hover:text-brand"
-                >
-                  {t.simulateClear}
-                </button>
-              ) : null}
             </div>
-          )}
-        </div>
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-panel/80 px-4 py-3 sm:px-5">
+              <button
+                type="button"
+                onClick={() => setSelectedSlug(null)}
+                className="smooth inline-flex h-9 items-center gap-1.5 rounded-lg border border-line bg-util px-3 text-xs font-semibold text-fog hover:border-brand hover:text-brand"
+              >
+                ← {t.simulateBack}
+              </button>
+              <Link
+                href={`/${lang}/simulate?comp=${encodeURIComponent(mainComp.slug)}&vs=${encodeURIComponent(selected.slug)}`}
+                target="_blank"
+                rel="noreferrer"
+                onClick={onClose}
+                className="smooth inline-flex h-10 items-center gap-2 rounded-lg border border-brand bg-brand px-5 text-sm font-bold text-on-brand shadow-[0_8px_24px_rgba(255,107,61,.25)] hover:bg-brand-deep"
+              >
+                <span aria-hidden>▶</span>{t.simulate}
+              </Link>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="border-b border-line bg-panel/70 px-4 py-3 sm:px-5">
+              <div className="relative">
+                <svg viewBox="0 0 24 24" aria-hidden className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 fill-none stroke-mist stroke-2">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m20 20-4-4" />
+                </svg>
+                <input
+                  autoFocus
+                  type="search"
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  placeholder={t.simulateSearch}
+                  aria-label={t.simulateSearch}
+                  className="h-10 w-full rounded-xl border border-line bg-page pl-9 pr-16 text-sm text-fog placeholder:text-dim focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+                />
+                <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded-full border border-line bg-util px-2 py-0.5 text-[10px] font-semibold tabular-nums text-mist">
+                  {filtered.length}/{opponents.length}
+                </span>
+              </div>
+            </div>
+
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+              {grouped.length ? grouped.map(({ tier, items }) => (
+                <section key={tier} aria-label={`${tier} Tier`}>
+                  <div className="sticky top-0 z-10 flex items-center gap-3 border-y border-line/70 bg-page/95 px-4 py-2.5 backdrop-blur sm:px-5">
+                    <span
+                      className="grid h-9 w-9 place-items-center rounded-xl font-display text-xl font-black leading-none"
+                      style={{ color: tierColor[tier], background: `color-mix(in srgb, ${tierColor[tier]} 18%, transparent)`, boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${tierColor[tier]} 45%, transparent)` }}
+                    >
+                      {tier}
+                    </span>
+                    <span className="font-display text-xl font-bold uppercase tracking-wide" style={{ color: tierColor[tier] }}>
+                      {tier} Tier
+                    </span>
+                    <span className="rounded-full border border-line bg-panel px-2 py-0.5 text-xs font-semibold tabular-nums text-mist">{items.length}</span>
+                  </div>
+                  <div className="flex flex-col gap-1.5 p-2">
+                    {items.map((opponent) => {
+                      const count = isFullComp(opponent) ? opponent.units.length : opponent.unitCount;
+                      return (
+                        <button
+                          type="button"
+                          key={opponent.slug}
+                          onClick={() => setSelectedSlug(opponent.slug)}
+                          title={`${opponent.title} — ${opponent.style}`}
+                          className="smooth group flex w-full items-center gap-3 rounded-xl border border-line/80 bg-panel px-3 py-2.5 text-left hover:border-brand/70 hover:bg-util focus-visible:border-brand"
+                        >
+                          <span className="flex w-[196px] shrink-0 items-center gap-2.5 sm:w-[250px]">
+                            <span className="relative block h-10 w-9 shrink-0">
+                              <UnitHex name={opponent.carry.name} cost={opponent.carry.cost} icon={opponent.carry.icon} fill tip={false} locked={opponent.carry.locked} unlockLabel={opponent.carry.unlockLabel} />
+                            </span>
+                            <span className="min-w-0">
+                              <span className="block truncate text-[15px] font-semibold text-fog group-hover:text-brand">{opponent.title}</span>
+                              <span className="block truncate text-xs text-mist">{opponent.style} · {messages[lang].explorer.units(count)}</span>
+                            </span>
+                          </span>
+                          <span className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
+                            <CompUnitChips comp={opponent} />
+                          </span>
+                          <span aria-hidden className="ml-auto shrink-0 text-base text-dim transition group-hover:translate-x-0.5 group-hover:text-brand">→</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </section>
+              )) : (
+                <div className="flex flex-col items-center justify-center gap-2 px-6 py-12 text-center">
+                  <span className="grid h-10 w-10 place-items-center rounded-full border border-line bg-panel text-mist">?</span>
+                  <p className="text-sm text-mist">{t.simulateNoMatch}</p>
+                  {query ? (
+                    <button
+                      type="button"
+                      onClick={() => setQuery('')}
+                      className="smooth rounded-full border border-line bg-util px-3 py-1 text-xs font-semibold text-fog hover:border-brand hover:text-brand"
+                    >
+                      {t.simulateClear}
+                    </button>
+                  ) : null}
+                </div>
+              )}
+            </div>
+          </>
+        )}
       </div>
     </div>
   );
