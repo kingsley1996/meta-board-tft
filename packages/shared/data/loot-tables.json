@@ -3,8 +3,8 @@
     "provider": "tftips.app",
     "page": "https://tftips.app/en/tables",
     "set": "set19",
-    "generatedAt": "2026-12-25T07:59:26.465Z",
-    "fetchedAt": "2026-12-25T07:59:26.465Z"
+    "generatedAt": "2026-12-31T05:17:32.888Z",
+    "fetchedAt": "2026-12-31T05:17:32.889Z"
   },
   "categories": [
     {
@@ -4450,6 +4450,74 @@
               }
             ]
           ]
+        },
+        {
+          "title": "1st Emblem Examples",
+          "note": null,
+          "group": "1st Emblem Examples",
+          "headers": [
+            "Inactive traits on board",
+            "Emblem you own",
+            "1st emblem"
+          ],
+          "rows": [
+            [
+              {
+                "value": "Jazz Slayer",
+                "icon": null
+              },
+              {
+                "value": "None",
+                "icon": null
+              },
+              {
+                "value": "Jazz or Slayer",
+                "icon": null
+              }
+            ],
+            [
+              {
+                "value": "Jazz Slayer",
+                "icon": null
+              },
+              {
+                "value": "Slayer",
+                "icon": null
+              },
+              {
+                "value": "Traits not on your board can come too",
+                "icon": null
+              }
+            ],
+            [
+              {
+                "value": "Jazz Slayer Choreographer",
+                "icon": null
+              },
+              {
+                "value": "Slayer",
+                "icon": null
+              },
+              {
+                "value": "Jazz or Choreographer",
+                "icon": null
+              }
+            ],
+            [
+              {
+                "value": "Slayer Hyperpop without a 2-star or higher",
+                "icon": "/tft/tables/champ/sm/19_ziggs.avif"
+              },
+              {
+                "value": "None",
+                "icon": null
+              },
+              {
+                "value": "Traits not on your board can come too",
+                "icon": null
+              }
+            ]
+          ]
         }
       ],
       "cards": [],
@@ -4542,7 +4610,7 @@
                   "items": [
                     {
                       "kind": "unknown",
-                      "name": "+ 160 Health ( all units)",
+                      "name": "+ 160 Health (all units)",
                       "icon": null,
                       "count": null,
                       "cost": null,
@@ -5448,7 +5516,7 @@
             },
             {
               "apiName": null,
-              "title": "Reunion Show II",
+              "title": "",
               "level": null,
               "facts": [],
               "outcomes": [
@@ -5908,7 +5976,7 @@
                   "items": [
                     {
                       "kind": "unknown",
-                      "name": "+ 250 Health ( all units)",
+                      "name": "+ 250 Health (all units)",
                       "icon": null,
                       "count": null,
                       "cost": null,
@@ -6524,7 +6592,7 @@
             },
             {
               "apiName": null,
-              "title": "Booster Pack+",
+              "title": "",
               "level": null,
               "facts": [],
               "outcomes": [
@@ -6846,7 +6914,7 @@
             },
             {
               "apiName": null,
-              "title": "Booster Pack++",
+              "title": "",
               "level": null,
               "facts": [],
               "outcomes": [
@@ -13921,16 +13989,6 @@
             ],
             [
               {
-                "value": "Management Track",
-                "icon": "/tft/tables/aug/19_augment19_manager_managementtrack.avif"
-              },
-              {
-                "value": "Management Track+, Stakeholder Management",
-                "icon": null
-              }
-            ],
-            [
-              {
                 "value": "Band of Thieves II",
                 "icon": "/tft/tables/aug/19_bandofthievesii.avif"
               },
@@ -13947,6 +14005,16 @@
               {
                 "value": "Band of Thieves, Band of Thieves II++",
                 "icon": null
+              }
+            ],
+            [
+              {
+                "value": "Beach Pop Crown",
+                "icon": "/tft/tables/aug/19_oceansongcrown.avif"
+              },
+              {
+                "value": "Beach Pop Circlet",
+                "icon": "/tft/tables/aug/19_oceansongcirclet.avif"
               }
             ],
             [
@@ -13981,6 +14049,16 @@
             ],
             [
               {
+                "value": "Classical Crown",
+                "icon": "/tft/tables/aug/19_virtuososcrown.avif"
+              },
+              {
+                "value": "Classical Circlet",
+                "icon": "/tft/tables/aug/19_virtuososcirclet.avif"
+              }
+            ],
+            [
+              {
                 "value": "Cloning",
                 "icon": "/tft/tables/aug/19_cloning.avif"
               },
@@ -14011,21 +14089,11 @@
             ],
             [
               {
-                "value": "Rock Crown",
-                "icon": "/tft/tables/aug/19_demonvisioncrown.avif"
-              },
-              {
-                "value": "Rock Circlet",
-                "icon": "/tft/tables/aug/19_demonvisioncirclet.avif"
-              }
-            ],
-            [
-              {
                 "value": "Flexible",
                 "icon": "/tft/tables/aug/19_flexible.avif"
               },
               {
-                "value": "Pandora's Items, Pandora's Items III, Pandora's Items II+, Pandora's Items II++, Salvage Bin+, The Trait Tree+, U.R.F",
+                "value": "Pandora's Items, Pandora's Items II+, Pandora's Items II++, Salvage Bin+, U.R.F, Pandora's Items III, The Trait Tree+",
                 "icon": null
               }
             ],
@@ -14035,7 +14103,7 @@
                 "icon": "/tft/tables/aug/19_forgedinstrength.avif"
               },
               {
-                "value": "Nesting Anvils, Nesting Anvils+, Portable Forge, Sweet Treats",
+                "value": "Portable Forge, Nesting Anvils, Nesting Anvils+, Sweet Treats",
                 "icon": null
               }
             ],
@@ -14061,6 +14129,16 @@
             ],
             [
               {
+                "value": "Heartsteel Prismatic Tou r+",
+                "icon": "/tft/tables/aug/19_heartsteelprismatictourplus.avif"
+              },
+              {
+                "value": "Small Squad, Ionic Spark Prismatic Tour+, Pentakill Prismatic Tour+, True Damage Prismatic Tour",
+                "icon": null
+              }
+            ],
+            [
+              {
                 "value": "Hedge Fund",
                 "icon": "/tft/tables/aug/19_hedgefund.avif"
               },
@@ -14077,6 +14155,16 @@
               {
                 "value": "Hitmaker Circlet",
                 "icon": "/tft/tables/aug/19_hitmakercirclet.avif"
+              }
+            ],
+            [
+              {
+                "value": "Hold the Line",
+                "icon": "/tft/tables/aug/19_holdtheline.avif"
+              },
+              {
+                "value": "Group Hug, Strange Duet, Twin Guardians, Group Hug II, Strange Duet II, Strange Duet III",
+                "icon": null
               }
             ],
             [
@@ -14116,6 +14204,16 @@
               },
               {
                 "value": "Heartsteel Prismatic Tour+, Ionic Spark Prismatic Tour+, K/DA Prismatic Tour+, Pentakill Prismatic Tour+, True Damage Prismatic Tour",
+                "icon": null
+              }
+            ],
+            [
+              {
+                "value": "Ionic Spark Prismatic Tou r+",
+                "icon": "/tft/tables/aug/19_ionicsparkprismatictourplus.avif"
+              },
+              {
+                "value": "Heartsteel Prismatic Tour+, Pentakill Prismatic Tour+, True Damage Prismatic Tour",
                 "icon": null
               }
             ],
@@ -14161,6 +14259,16 @@
             ],
             [
               {
+                "value": "K/ DA Prismatic Tou r+",
+                "icon": "/tft/tables/aug/19_kdaprismatictourplus.avif"
+              },
+              {
+                "value": "Heartsteel Prismatic Tour+, Ionic Spark Prismatic Tour+, Pentakill Prismatic Tour+, True Damage Prismatic Tour",
+                "icon": null
+              }
+            ],
+            [
+              {
                 "value": "Level Up!",
                 "icon": "/tft/tables/aug/19_levelup.avif"
               },
@@ -14175,18 +14283,18 @@
                 "icon": "/tft/tables/aug/19_luckygloves.avif"
               },
               {
-                "value": "Lucky Gloves+, Makeshift Armor, Makeshift Armor II",
+                "value": "Makeshift Armor, Makeshift Armor II, Lucky Gloves+",
                 "icon": null
               }
             ],
             [
               {
-                "value": "Slayer Crown",
-                "icon": "/tft/tables/aug/19_moshercrown.avif"
+                "value": "Management Track",
+                "icon": "/tft/tables/aug/19_augment19_manager_managementtrack.avif"
               },
               {
-                "value": "Slayer Circlet",
-                "icon": "/tft/tables/aug/19_moshercirclet.avif"
+                "value": "Stakeholder Management, Management Track+",
+                "icon": null
               }
             ],
             [
@@ -14195,18 +14303,8 @@
                 "icon": "/tft/tables/aug/19_nestinganvils.avif"
               },
               {
-                "value": "Nesting Anvils+, Portable Forge, Sweet Treats",
+                "value": "Portable Forge, Nesting Anvils+, Sweet Treats",
                 "icon": null
-              }
-            ],
-            [
-              {
-                "value": "Beach Pop Crown",
-                "icon": "/tft/tables/aug/19_oceansongcrown.avif"
-              },
-              {
-                "value": "Beach Pop Circlet",
-                "icon": "/tft/tables/aug/19_oceansongcirclet.avif"
               }
             ],
             [
@@ -14217,16 +14315,6 @@
               {
                 "value": "Max Build",
                 "icon": "/tft/tables/aug/19_maxbuild.avif"
-              }
-            ],
-            [
-              {
-                "value": "Supercombobulator",
-                "icon": "/tft/tables/aug/19_pandorasbox.avif"
-              },
-              {
-                "value": "Blind Box++, Silver Destiny++",
-                "icon": null
               }
             ],
             [
@@ -14261,11 +14349,21 @@
             ],
             [
               {
+                "value": "Pentakill Prismatic Tou r+",
+                "icon": "/tft/tables/aug/19_pentakillprismatictourplus.avif"
+              },
+              {
+                "value": "Heartsteel Prismatic Tour+, Ionic Spark Prismatic Tour+, True Damage Prismatic Tour",
+                "icon": null
+              }
+            ],
+            [
+              {
                 "value": "Prismatic Destiny",
                 "icon": "/tft/tables/aug/19_prismaticdestiny.avif"
               },
               {
-                "value": "Blind Box II+, Blind Box+, Blind Box++, Gold Destiny+, Supercombobulator, Prismatic Destiny+, Silver Destiny+, Silver Destiny++",
+                "value": "Blind Box+, Blind Box++, Silver Destiny+, Silver Destiny++, Blind Box II+, Gold Destiny+, Prismatic Destiny+, Supercombobulator",
                 "icon": null
               }
             ],
@@ -14291,6 +14389,16 @@
             ],
             [
               {
+                "value": "Rock Crown",
+                "icon": "/tft/tables/aug/19_demonvisioncrown.avif"
+              },
+              {
+                "value": "Rock Circlet",
+                "icon": "/tft/tables/aug/19_demonvisioncirclet.avif"
+              }
+            ],
+            [
+              {
                 "value": "Shopping Spree",
                 "icon": "/tft/tables/aug/19_shoppingspree.avif"
               },
@@ -14301,11 +14409,41 @@
             ],
             [
               {
+                "value": "Slayer Crown",
+                "icon": "/tft/tables/aug/19_moshercrown.avif"
+              },
+              {
+                "value": "Slayer Circlet",
+                "icon": "/tft/tables/aug/19_moshercirclet.avif"
+              }
+            ],
+            [
+              {
+                "value": "Strange Duet III",
+                "icon": "/tft/tables/aug/19_strangeduetiii.avif"
+              },
+              {
+                "value": "Boxing Lessons, Glass Cannon, Group Hug, Glass Cannon II, Group Hug II, Hold the Line",
+                "icon": null
+              }
+            ],
+            [
+              {
+                "value": "Supercombobulator",
+                "icon": "/tft/tables/aug/19_pandorasbox.avif"
+              },
+              {
+                "value": "Blind Box++, Silver Destiny++",
+                "icon": null
+              }
+            ],
+            [
+              {
                 "value": "Sweet Treats",
                 "icon": "/tft/tables/aug/19_sweettreats.avif"
               },
               {
-                "value": "Nesting Anvils+, Portable Forge",
+                "value": "Portable Forge, Nesting Anvils+",
                 "icon": null
               }
             ],
@@ -14355,7 +14493,7 @@
                 "icon": "/tft/tables/aug/19_traitladder.avif"
               },
               {
-                "value": "Cursed Crown, Spreading Roots+, The Trait Tree+, Verticality, Verticality II, Verticality III",
+                "value": "Verticality, Spreading Roots+, Verticality II, Cursed Crown, The Trait Tree+, Verticality III",
                 "icon": null
               }
             ],
@@ -14371,22 +14509,22 @@
             ],
             [
               {
-                "value": "Classical Crown",
-                "icon": "/tft/tables/aug/19_virtuososcrown.avif"
-              },
-              {
-                "value": "Classical Circlet",
-                "icon": "/tft/tables/aug/19_virtuososcirclet.avif"
-              }
-            ],
-            [
-              {
                 "value": "Worth the Wait II",
                 "icon": "/tft/tables/aug/19_worththewaitii.avif"
               },
               {
                 "value": "Weight The Worth",
                 "icon": "/tft/tables/aug/18_weighttheworth.avif"
+              }
+            ],
+            [
+              {
+                "value": "Advanced Loan",
+                "icon": "/tft/tables/aug/19_advancedloan.avif"
+              },
+              {
+                "value": "Advanced Loa n+",
+                "icon": "/tft/tables/aug/19_advancedloanplus.avif"
               }
             ],
             [
@@ -14401,11 +14539,31 @@
             ],
             [
               {
+                "value": "Blind Box II",
+                "icon": "/tft/tables/aug/19_blindboxii.avif"
+              },
+              {
+                "value": "Blind Box+, Blind Box++, Silver Destiny+, Silver Destiny++, Blind Box II+, Gold Destiny+, Prismatic Destiny+, Supercombobulator",
+                "icon": null
+              }
+            ],
+            [
+              {
+                "value": "Blind Box I I+",
+                "icon": "/tft/tables/aug/19_blindboxiiplus.avif"
+              },
+              {
+                "value": "Blind Box++, Silver Destiny++",
+                "icon": null
+              }
+            ],
+            [
+              {
                 "value": "Bonus Gifts",
                 "icon": "/tft/tables/aug/19_bonusgift.avif"
               },
               {
-                "value": "Construct a Companion, Forge A Friend, Missed Connections",
+                "value": "Forge A Friend, Missed Connections, Construct a Companion",
                 "icon": null
               }
             ],
@@ -14511,11 +14669,21 @@
             ],
             [
               {
+                "value": "Glass Cannon II",
+                "icon": "/tft/tables/aug/19_glasscannon_gold.avif"
+              },
+              {
+                "value": "Glass Cannon, Group Hug, Strange Duet, Group Hug II, Strange Duet II, Strange Duet III",
+                "icon": null
+              }
+            ],
+            [
+              {
                 "value": "Gold Destiny",
                 "icon": "/tft/tables/aug/19_golddestiny.avif"
               },
               {
-                "value": "Blind Box II+, Blind Box+, Blind Box++, Gold Destiny+, Supercombobulator, Prismatic Destiny+, Silver Destiny+, Silver Destiny++",
+                "value": "Blind Box+, Blind Box++, Silver Destiny+, Silver Destiny++, Blind Box II+, Gold Destiny+, Prismatic Destiny+, Supercombobulator",
                 "icon": null
               }
             ],
@@ -14526,6 +14694,16 @@
               },
               {
                 "value": "Blind Box++, Silver Destiny++",
+                "icon": null
+              }
+            ],
+            [
+              {
+                "value": "Group Hug II",
+                "icon": "/tft/tables/aug/19_grouphugii.avif"
+              },
+              {
+                "value": "Boxing Lessons, Glass Cannon, Strange Duet, Glass Cannon II, Strange Duet II, Hold the Line, Strange Duet III",
                 "icon": null
               }
             ],
@@ -14571,6 +14749,16 @@
             ],
             [
               {
+                "value": "Infinity Protection",
+                "icon": "/tft/tables/aug/19_infinityprotection.avif"
+              },
+              {
+                "value": "Group Hug, Strange Duet, Group Hug II, Strange Duet II, Strange Duet III",
+                "icon": null
+              }
+            ],
+            [
+              {
                 "value": "Jeweled Lotus",
                 "icon": "/tft/tables/aug/19_jeweledlotus_i.avif"
               },
@@ -14581,11 +14769,21 @@
             ],
             [
               {
+                "value": "Makeshift Armor II",
+                "icon": "/tft/tables/aug/19_makeshiftarmorii.avif"
+              },
+              {
+                "value": "Cybernetic Implants, Cybernetic Uplink, Lucky Gloves+",
+                "icon": null
+              }
+            ],
+            [
+              {
                 "value": "NO SCOUT NO PIVOT",
                 "icon": "/tft/tables/aug/19_noscoutnopivot.avif"
               },
               {
-                "value": "Dummify, Supercombobulator, Recombobulator",
+                "value": "Dummify, Recombobulator, Supercombobulator",
                 "icon": null
               }
             ],
@@ -14595,7 +14793,7 @@
                 "icon": "/tft/tables/aug/19_pandorasitemsiiminus.avif"
               },
               {
-                "value": "Pandora's Items, Pandora's Items III, Pandora's Items II+, Pandora's Items II++, Slammin'+",
+                "value": "Pandora's Items, Pandora's Items II+, Pandora's Items II++, Slammin'+, Pandora's Items III",
                 "icon": null
               }
             ],
@@ -14655,7 +14853,7 @@
                 "icon": "/tft/tables/aug/19_slammin.avif"
               },
               {
-                "value": "Pandora's Items, Pandora's Items III, Pandora's Items II+, Pandora's Items II++",
+                "value": "Pandora's Items, Pandora's Items II+, Pandora's Items II++, Pandora's Items III",
                 "icon": null
               }
             ],
@@ -14671,11 +14869,21 @@
             ],
             [
               {
+                "value": "Small Squad",
+                "icon": "/tft/tables/aug/19_augment19_heartsteel_smallsquad.avif"
+              },
+              {
+                "value": "Heartsteel Prismatic Tou r+",
+                "icon": "/tft/tables/aug/19_heartsteelprismatictourplus.avif"
+              }
+            ],
+            [
+              {
                 "value": "Solo Plate",
                 "icon": "/tft/tables/aug/19_soloplate.avif"
               },
               {
-                "value": "Spirit Of Redemption, Twin Guardians",
+                "value": "Twin Guardians, Spirit Of Redemption",
                 "icon": null
               }
             ],
@@ -14711,11 +14919,31 @@
             ],
             [
               {
+                "value": "Stakeholder Management",
+                "icon": "/tft/tables/aug/19_augment19_manager_stakeholdermeeting.avif"
+              },
+              {
+                "value": "Management Trac k+",
+                "icon": "/tft/tables/aug/19_augment19_manager_managementtrackplus.avif"
+              }
+            ],
+            [
+              {
+                "value": "Strange Duet II",
+                "icon": "/tft/tables/aug/19_strangeduetii.avif"
+              },
+              {
+                "value": "Boxing Lessons, Glass Cannon, Group Hug, Glass Cannon II, Group Hug II, Hold the Line",
+                "icon": null
+              }
+            ],
+            [
+              {
                 "value": "Trade Sector",
                 "icon": "/tft/tables/aug/19_tradesector.avif"
               },
               {
-                "value": "Commerce Core, Trade Sector+",
+                "value": "Trade Sector+, Commerce Core",
                 "icon": null
               }
             ],
@@ -14756,6 +14984,36 @@
               },
               {
                 "value": "Band of Thieves II+, Band of Thieves II++",
+                "icon": null
+              }
+            ],
+            [
+              {
+                "value": "Blind Box",
+                "icon": "/tft/tables/aug/19_blindbox.avif"
+              },
+              {
+                "value": "Blind Box+, Blind Box++, Silver Destiny+, Silver Destiny++, Blind Box II+, Gold Destiny+, Prismatic Destiny+, Supercombobulator",
+                "icon": null
+              }
+            ],
+            [
+              {
+                "value": "Blind Bo x+",
+                "icon": "/tft/tables/aug/19_blindboxplus.avif"
+              },
+              {
+                "value": "Blind Box++, Silver Destiny++",
+                "icon": null
+              }
+            ],
+            [
+              {
+                "value": "Boxing Lessons",
+                "icon": "/tft/tables/aug/19_boxinglessons.avif"
+              },
+              {
+                "value": "Group Hug, Strange Duet, Group Hug II, Strange Duet II, Strange Duet III",
                 "icon": null
               }
             ],
@@ -14811,6 +15069,16 @@
             ],
             [
               {
+                "value": "Glass Cannon",
+                "icon": "/tft/tables/aug/19_glasscannon_silver.avif"
+              },
+              {
+                "value": "Group Hug, Strange Duet, Glass Cannon II, Group Hug II, Strange Duet II, Strange Duet III",
+                "icon": null
+              }
+            ],
+            [
+              {
                 "value": "Good For Something",
                 "icon": "/tft/tables/aug/19_goodforsomethingi.avif"
               },
@@ -14821,11 +15089,31 @@
             ],
             [
               {
+                "value": "Group Hug",
+                "icon": "/tft/tables/aug/19_grouphugi.avif"
+              },
+              {
+                "value": "Boxing Lessons, Glass Cannon, Strange Duet, Glass Cannon II, Strange Duet II, Hold the Line, Strange Duet III",
+                "icon": null
+              }
+            ],
+            [
+              {
                 "value": "Latent Forge",
                 "icon": "/tft/tables/aug/19_latentforge.avif"
               },
               {
-                "value": "Nesting Anvils, Nesting Anvils+, Portable Forge, Sweet Treats",
+                "value": "Portable Forge, Nesting Anvils, Nesting Anvils+, Sweet Treats",
+                "icon": null
+              }
+            ],
+            [
+              {
+                "value": "Makeshift Armor",
+                "icon": "/tft/tables/aug/19_makeshiftarmori.avif"
+              },
+              {
+                "value": "Cybernetic Implants, Cybernetic Uplink, Lucky Gloves+",
                 "icon": null
               }
             ],
@@ -14835,7 +15123,7 @@
                 "icon": "/tft/tables/aug/19_pandorasitemsi.avif"
               },
               {
-                "value": "Pandora's Items III, Pandora's Items II+, Pandora's Items II++, Slammin'+",
+                "value": "Pandora's Items II+, Pandora's Items II++, Slammin'+, Pandora's Items III",
                 "icon": null
               }
             ],
@@ -14845,7 +15133,7 @@
                 "icon": "/tft/tables/aug/19_silverdestiny.avif"
               },
               {
-                "value": "Blind Box II+, Blind Box+, Blind Box++, Gold Destiny+, Supercombobulator, Prismatic Destiny+, Silver Destiny+, Silver Destiny++",
+                "value": "Blind Box+, Blind Box++, Silver Destiny+, Silver Destiny++, Blind Box II+, Gold Destiny+, Prismatic Destiny+, Supercombobulator",
                 "icon": null
               }
             ],
@@ -14856,6 +15144,16 @@
               },
               {
                 "value": "Blind Box++, Silver Destiny++",
+                "icon": null
+              }
+            ],
+            [
+              {
+                "value": "Strange Duet",
+                "icon": "/tft/tables/aug/19_strangeduet.avif"
+              },
+              {
+                "value": "Boxing Lessons, Glass Cannon, Group Hug, Glass Cannon II, Group Hug II, Hold the Line",
                 "icon": null
               }
             ],
