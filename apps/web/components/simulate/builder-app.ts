@@ -887,14 +887,18 @@ $('loadText').onclick = () => {
 };
 $('textBox').addEventListener('toggle', () => { if ($('textBox').open && !$('setupText').value) $('setupText').value = setupToText(setup, opts()); });
 
-// ▶ Bắt đầu: lưu rồi mở trình mô phỏng (tab tên "tftsim-play", bấm lại thì dùng lại tab đó) với đội hình trong URL
-function start() {
+// ▶ Bắt đầu: lưu rồi chuyển sang trình mô phỏng trong cùng tab với đội hình trong URL.
+// Giữ Ctrl/Cmd/Shift để mở tab mới nếu muốn so sánh builder và viewer cạnh nhau.
+function start(event) {
   if (!champsOf(0).length || !champsOf(1).length) { flash('Cần ít nhất 1 tướng mỗi đội.', 'err'); return; }
   save(); saveOpts();
   const url = viewerUrl + '#setup=' + encodeURIComponent(setupToText(setup, opts()));
-  const w = window.open(url, 'tftsim-play');
-  if (!w) flash('Trình duyệt chặn mở tab mới — cho phép popup cho trang này.', 'err');
-  else flash('Đã mở sim ở tab khác.', 'ok');
+  if (event && (event.ctrlKey || event.metaKey || event.shiftKey)) {
+    const w = window.open(url, 'tftsim-play');
+    if (!w) flash('Trình duyệt chặn mở tab mới — cho phép popup hoặc bấm thường để chạy cùng tab.', 'err');
+    return;
+  }
+  location.href = url;
 }
 $('start').onclick = start;
 
