@@ -606,13 +606,17 @@ test("Aurora's best-line blast hits each enemy in the line once with primary for
   const lineLength = Math.hypot(lineEnd.x - lineStart.x, lineEnd.y - lineStart.y) || 1;
   const ux = (lineEnd.x - lineStart.x) / lineLength;
   const uy = (lineEnd.y - lineStart.y) / lineLength;
+  let maxProjection = 0;
   for (const hit of hits) {
     const center = record.frames[0]!.u[String(hit.tgt)]!;
     const rx = center[0] - lineStart.x;
     const ry = center[1] - lineStart.y;
     const perpendicular = Math.abs(rx * uy - ry * ux);
+    const projection = rx * ux + ry * uy;
+    maxProjection = Math.max(maxProjection, projection);
     assert.ok(perpendicular <= (lineFx[0]!.width ?? 0) + 1e-6, "line must touch every hit target");
   }
+  assert.ok(lineLength > maxProjection + 0.5, "line must extend to the end of the board");
   assert.deepEqual(dataset.champions.DA_Aurora19!.ability.effects, []);
 });
 

@@ -589,7 +589,7 @@ Nhóm ưu tiên sửa nặng trước:
 
 ### Phase 3.38 — Aurora line FX bản to phủ hết target (commit tiếp theo)
 
-- `emitBestLineVisuals` tính projection/perpendicular của tất cả target trên best line: mở rộng chiều dài line tới `maxProjection + 0.35`, đặt half-width tối thiểu `0.5` và `maxPerpendicular + 0.35` để ribbon (viewer vẽ width×2) chạm trọn mọi target, kể cả target lệch ±1 hex so với trục giữa.
+- `emitBestLineVisuals` tính projection/perpendicular của tất cả target trên best line: mở rộng chiều dài line tới **cuối bàn** (`maxProjection + 0.35`, tối thiểu `length-to-edge + 0.6` theo bán kính hex viewer), đặt half-width tối thiểu `0.5` và `maxPerpendicular + 0.35` để ribbon (viewer vẽ width×2) chạm trọn mọi target, kể cả target lệch ±1 hex so với trục giữa.
 - Test kiểm tra từng hit-target đều nằm trong bề rộng line FX.
 
 ### Phase 4 — Item & Augment

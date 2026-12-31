@@ -2382,7 +2382,9 @@ export class CombatEngine {
       if (projection > maxProjection) maxProjection = projection;
       if (perpendicular > maxPerpendicular) maxPerpendicular = perpendicular;
     }
-    const endDistance = maxProjection + 0.35;
+    // Extend past the last tile center to the outer edge of the board hexes
+    // (viewer hex radius is 0.545), while still reaching any off-axis target.
+    const endDistance = Math.max(maxProjection + 0.35, length + 0.6);
     const halfWidth = Math.max(0.5, maxPerpendicular + 0.35);
     const to = { x: from.x + ux * endDistance, y: from.y + uy * endDistance };
     for (const visual of visuals) {
