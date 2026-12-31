@@ -577,6 +577,11 @@ Nhóm ưu tiên sửa nặng trước:
 - **Aurora**: sample4 xác nhận blast chỉ trúng enemy trên **best line rộng 1 hex mỗi bên** (6 enemy trong sample), 2 enemy current-HP cao nhất trên line nhận primary, còn lại nhận secondary; gộp thành 1 effect snapshot để tránh primary làm đổi thứ hạng secondary; sửa blink `awayFromTarget` chọn tile xa target nhất trong maxDistance (giúp local sample4 trúng đúng tập 6 target như reference).
 - Test engine **299 pass**.
 
+### Phase 3.36 — FX cho Aurora (commit tiếp theo)
+
+- Thêm `secondaryVisuals` cho AbilityEffect: Aurora blast phát burst `magic` tại từng enemy trúng line — primary radius `0.7`, secondary radius `0.45` (đúng sample4 FX); giữ cast transform/burst sẵn có.
+- Test kiểm tra local sample4 Aurora sinh đủ 6 burst tại thời điểm blast + FX cast.
+
 ### Phase 4 — Item & Augment
 
 - Items: stats tự động từ lookup; passive theo trigger framework; ưu tiên core item (Bloodthirster, Blue Buff, Crownguard, Deathblade, Ionic Spark, Rabadon, Shojin, Last Whisper, Void Staff, Morello, Red Buff, Sunfire, Bramble, Dragon's Claw, Warmog, Protector, Sterak, Edge of Night, Giant Slayer, JG/IE, Striker's Flail, Adaptive Helm, Gargoyle, Guinsoo, Nashor, etc.) rồi artifact/radiant/emblem.

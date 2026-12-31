@@ -13,6 +13,8 @@ export const auroraBehavior: ChampionBehavior = {
       primaryTargetCount: 2,
       damageType: "magic",
       targets: "bestLine",
+      visuals: [{ kind: "burst", color: "magic", anchor: "target", duration: 0.4, radius: 0.7 }],
+      secondaryVisuals: [{ kind: "burst", color: "magic", anchor: "target", duration: 0.4, radius: 0.45 }],
     }];
   },
 };

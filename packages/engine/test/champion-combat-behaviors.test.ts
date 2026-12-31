@@ -595,6 +595,9 @@ test("Aurora's best-line blast hits each enemy in the line once with primary for
   assert.equal(effects[0]?.primaryTargetCount, 2);
   assert.equal(effects[0]?.amount, 480);
   assert.equal(effects[0]?.secondaryAmount, 145);
+  assert.equal(effects[0]?.visuals?.[0]?.radius, 0.7);
+  assert.equal(effects[0]?.secondaryVisuals?.[0]?.radius, 0.45);
+  assert.equal(record.fx.filter((fx) => fx.src === "aurora" && fx.kind === "burst" && fx.t > 0).length, 3);
   assert.deepEqual(dataset.champions.DA_Aurora19!.ability.effects, []);
 });
 

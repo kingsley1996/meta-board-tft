@@ -103,6 +103,7 @@ export interface AbilityEffect {
   displayName?: string;
   emitHitEvent?: boolean;
   visuals?: AbilityVisualEffect[];
+  secondaryVisuals?: AbilityVisualEffect[];
   zoneVisuals?: {
     throw?: ZoneSlashVisual;
     tick?: ZoneSlashVisual;

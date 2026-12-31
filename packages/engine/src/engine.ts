@@ -1710,7 +1710,12 @@ export class CombatEngine {
             effect.magicResistPenetration ?? 0,
           );
           if (effect.targets === "current") this.applyEncoreDamage(source, target, base, effect);
-          if (this.events.length > eventCount) this.emitAbilityVisuals(source, target, effect.visuals);
+          if (this.events.length > eventCount) {
+            const hitVisuals = effect.secondaryVisuals && primaryIds && !primaryIds.has(target.id)
+              ? effect.secondaryVisuals
+              : effect.visuals;
+            this.emitAbilityVisuals(source, target, hitVisuals);
+          }
           if (effect.healPercentDamage !== undefined && source.hp < source.stats.hp) {
             this.heal(source, source, Math.max(0, targetHpBefore - target.hp) * effect.healPercentDamage, "spell-vamp");
           }
