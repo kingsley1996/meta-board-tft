@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T08:01:44.823Z",
+  "generatedAt": "2026-12-31T05:19:41.676Z",
   "set": 19,
   "patch": "19.2",
   "sources": [
@@ -26,7 +26,7 @@
   "seedSimilar": 0.6,
   "measureSimilar": 0.5,
   "overlaySimilar": 0.6,
-  "total": 10,
+  "total": 12,
   "candidates": [
     {
       "title": "Beach Pop Graves Aurora",
@@ -595,6 +595,188 @@
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
     },
     {
+      "title": "Jazz Vladimir Fast 9",
+      "titleVi": null,
+      "tier": "B",
+      "situational": false,
+      "style": "Fast 9",
+      "difficulty": 3,
+      "trend": "up",
+      "playstyle": "Fast 9 · Vladimir carry",
+      "playstyleVi": null,
+      "stats": {
+        "avg": 4.3464,
+        "games": 46748,
+        "level": 9.03
+      },
+      "statsSource": "datatft",
+      "units": [
+        {
+          "name": "Jax",
+          "row": 3,
+          "col": 1,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "K'Sante",
+          "row": 3,
+          "col": 2,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Bard",
+          "row": 3,
+          "col": 6,
+          "items": [
+            "Morellonomicon",
+            "Void Staff"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Mel",
+          "row": 3,
+          "col": 0,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Thresh",
+          "row": 0,
+          "col": 4,
+          "items": [
+            "Gargoyle Stoneplate",
+            "Spirit Visage",
+            "Crownguard"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Nunu & Willump",
+          "row": 2,
+          "col": 3,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Vi",
+          "row": 2,
+          "col": 5,
+          "items": [
+            "Thief's Gloves"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Vladimir",
+          "row": 3,
+          "col": 5,
+          "items": [
+            "Jeweled Gauntlet",
+            "Spear of Shojin"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Smeech",
+          "row": 2,
+          "col": 6,
+          "items": [],
+          "stars": null
+        }
+      ],
+      "early": [
+        "Kobuko",
+        "Ziggs",
+        "Nasus",
+        "Jax"
+      ],
+      "carry": "Vladimir",
+      "items": [
+        "Jeweled Gauntlet",
+        "Spear of Shojin"
+      ],
+      "augments": [
+        "Late Game Scaling",
+        "Duo Queue",
+        "Level Up!",
+        "Buried Treasures III",
+        "Late Game Specialist",
+        "Invested+",
+        "Upward Mobility",
+        "Staffsmith"
+      ],
+      "augmentTypes": [
+        "ITEMS",
+        "ECON",
+        "COMBAT"
+      ],
+      "alt": [
+        {
+          "name": "Vladimir",
+          "stars": null,
+          "items": [
+            "Dawncore",
+            "Eternal Pact"
+          ]
+        }
+      ],
+      "levelNine": [
+        {
+          "name": "Galio",
+          "stars": null,
+          "items": []
+        },
+        {
+          "name": "Swain",
+          "stars": null,
+          "items": []
+        }
+      ],
+      "tips": "BIS Vlad = 2 mana items + AP (double Shojin is good too). Play Galio until Nunu to unlock Smeech. Flex around Swain / Nasus as your frontline on level 8. Try to get Classical to at least halfway to Thresh by the time you unlock Vlad. End game transfer Bard items to Nunu 2.",
+      "tipsVi": null,
+      "stages": [
+        {
+          "stage": "Stage 2",
+          "text": "Ideally play for win streak around 2* upgraded units. You don't need to have Classical in, but try to get some stacks before Vlad unlock. Heavily priority Vlad items."
+        },
+        {
+          "stage": "Stage 3",
+          "text": "Start playing around some Classical if you can to get stacks. Hold Swain, Nasus, Galio with your Jax as frontline. Any Swiftstriker with Bard."
+        },
+        {
+          "stage": "Stage 4",
+          "text": "Unlock Vlad on 8 and immediately transfer AP items. If healthy, you can sac Stage 4 and push level 9 by 5-1 / 5-2. Aim for around 70+ gold for the rolldown."
+        }
+      ],
+      "cover": null,
+      "sources": [
+        "tftacademy"
+      ],
+      "sourceCount": 1,
+      "variants": [],
+      "links": [
+        {
+          "source": "tftacademy",
+          "name": "Jazz Vladimir Fast 9",
+          "url": null,
+          "tier": "B"
+        }
+      ],
+      "slug": "jazz-vladimir-fast-9",
+      "gaps": [],
+      "score": 0.265,
+      "rescued": null,
+      "overlay": {
+        "slug": "vladimir-classical",
+        "jaccard": 1,
+        "tier": "C"
+      },
+      "reason": "1 nguồn guide, số liệu chưa đủ cứu"
+    },
+    {
       "title": "Jazz Xayah Flex",
       "titleVi": null,
       "tier": "B",
@@ -605,9 +787,9 @@
       "playstyle": "Fast 8 · Xayah carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 4.5294,
-        "games": 17491,
-        "level": 8.81
+        "avg": 4.5574,
+        "games": 28315,
+        "level": 8.82
       },
       "statsSource": "datatft",
       "units": [
@@ -779,7 +961,7 @@
       ],
       "slug": "jazz-xayah-flex",
       "gaps": [],
-      "score": 0.233,
+      "score": 0.224,
       "rescued": null,
       "overlay": null,
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
@@ -1292,9 +1474,9 @@
       "playstyle": "Reroll · Draven carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 4.0191,
-        "games": 6927,
-        "level": 7.72
+        "avg": 3.9814,
+        "games": 11264,
+        "level": 7.74
       },
       "statsSource": "datatft",
       "units": [
@@ -1421,7 +1603,7 @@
       "gaps": [
         "augments"
       ],
-      "score": 0.341,
+      "score": 0.356,
       "rescued": null,
       "overlay": null,
       "reason": "thiếu: augments"
@@ -1433,13 +1615,13 @@
       "situational": false,
       "style": "Reroll",
       "difficulty": 1,
-      "trend": null,
+      "trend": "down",
       "playstyle": "Reroll · Bard carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 4.368,
-        "games": 6353,
-        "level": 7.6
+        "avg": 4.4906,
+        "games": 7014,
+        "level": 7.59
       },
       "statsSource": "datatft",
       "units": [
@@ -1582,9 +1764,13 @@
       ],
       "slug": "amumu-bard-reroll",
       "gaps": [],
-      "score": 0.323,
+      "score": 0.291,
       "rescued": null,
-      "overlay": null,
+      "overlay": {
+        "slug": "bard-swiftstriker",
+        "jaccard": 1,
+        "tier": "X"
+      },
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
     },
     {
@@ -1598,59 +1784,31 @@
       "playstyle": "Reroll · Galio carry",
       "playstyleVi": null,
       "stats": {
-        "avg": null,
-        "games": 0,
-        "level": null
+        "avg": 5.01,
+        "games": 6480,
+        "level": 7
       },
-      "statsSource": null,
+      "statsSource": "MetaTFT",
       "units": [
         {
-          "name": "Ziggs",
-          "row": 3,
-          "col": 4,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Ezreal",
-          "row": 3,
-          "col": 2,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Tristana",
-          "row": 3,
-          "col": 3,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Lucian",
+          "name": "Bard",
           "row": 3,
           "col": 0,
           "items": [
+            "Jeweled Gauntlet",
             "Spear of Shojin",
-            "Last Whisper",
-            "Infinity Edge"
+            "Void Staff"
           ],
           "stars": 3
         },
         {
-          "name": "Swain",
-          "row": 1,
-          "col": 2,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Bard",
+          "name": "Lucian",
           "row": 3,
           "col": 1,
           "items": [
-            "Jeweled Gauntlet",
             "Spear of Shojin",
-            "Morellonomicon"
+            "Last Whisper",
+            "Infinity Edge"
           ],
           "stars": 3
         },
@@ -1664,6 +1822,36 @@
             "Warmog's Armor"
           ],
           "stars": 3
+        },
+        {
+          "name": "Swain",
+          "row": 1,
+          "col": 3,
+          "items": [
+            "Sunfire Cape"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Ziggs",
+          "row": 3,
+          "col": 6,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Tristana",
+          "row": 3,
+          "col": 5,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Ezreal",
+          "row": 3,
+          "col": 3,
+          "items": [],
+          "stars": null
         }
       ],
       "early": [
@@ -1750,6 +1938,166 @@
       "slug": "dig-on-this-jazz-reroll",
       "gaps": [],
       "score": 0.263,
+      "rescued": null,
+      "overlay": {
+        "slug": "galio-jazz",
+        "jaccard": 1,
+        "tier": "X"
+      },
+      "reason": "1 nguồn guide, số liệu chưa đủ cứu"
+    },
+    {
+      "title": "Slayer Yasuo Yone",
+      "titleVi": null,
+      "tier": "B",
+      "situational": false,
+      "style": "Fast 8",
+      "difficulty": 3,
+      "trend": null,
+      "playstyle": "Fast 8 · Yasuo carry",
+      "playstyleVi": null,
+      "stats": {
+        "avg": null,
+        "games": 0,
+        "level": null
+      },
+      "statsSource": null,
+      "units": [
+        {
+          "name": "Kayn",
+          "row": 3,
+          "col": 1,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Yasuo",
+          "row": 3,
+          "col": 6,
+          "items": [
+            "Infinity Edge",
+            "Hand Of Justice",
+            "Sterak's Gage"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Yone",
+          "row": 3,
+          "col": 5,
+          "items": [
+            "Bloodthirster",
+            "Titan's Resolve",
+            "Last Whisper"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Garen",
+          "row": 0,
+          "col": 4,
+          "items": [
+            "Sterak's Gage",
+            "Crownguard",
+            "Gargoyle Stoneplate"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Leona",
+          "row": 3,
+          "col": 0,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "Viego",
+          "row": 3,
+          "col": 3,
+          "items": [],
+          "stars": null
+        },
+        {
+          "name": "K'Sante",
+          "row": 1,
+          "col": 3,
+          "items": [],
+          "stars": null
+        }
+      ],
+      "early": [
+        "Elise",
+        "Kayn",
+        "Sett",
+        "Katarina"
+      ],
+      "carry": "Yasuo",
+      "items": [
+        "Infinity Edge",
+        "Hand Of Justice",
+        "Sterak's Gage"
+      ],
+      "augments": [
+        "Swordsmith",
+        "Sword Overflow",
+        "Cybernetic Implants",
+        "Celestial Blessing II",
+        "Submit to the Pit",
+        "Ascension"
+      ],
+      "augmentTypes": [
+        "ITEMS",
+        "ECON",
+        "COMBAT"
+      ],
+      "alt": [],
+      "levelNine": [
+        {
+          "name": "Nidalee",
+          "stars": null,
+          "items": [
+            "Slayer Emblem"
+          ]
+        },
+        {
+          "name": "Ahri",
+          "stars": null,
+          "items": []
+        }
+      ],
+      "tips": "Prioritize Yasuo items > Tank Items > leftover on Yone. Aim for at least 1 combat augment that gives damage or survivability for your melee carries. Late game positioning can turn unwinnable fights to winnable if you can get Yasuo to wrap enemy backline.",
+      "tipsVi": null,
+      "stages": [
+        {
+          "stage": "Stage 2",
+          "text": "Ideally play around a Kayn opener that can win streak. This composition is very Sword hungry so take Sword augments / carousels."
+        },
+        {
+          "stage": "Stage 3",
+          "text": "If win streaking, you can level to 7 early to unlock Yasuo and transition items. Aim for 3 Heartsteel + 4 Slayer."
+        },
+        {
+          "stage": "Stage 4",
+          "text": "Level to 8 and roll for Yasuo and Yone 2 + upgraded frontline. Garen and Leona are most common, but flexible if you hit other upgrades."
+        }
+      ],
+      "cover": null,
+      "sources": [
+        "tftacademy"
+      ],
+      "sourceCount": 1,
+      "variants": [],
+      "links": [
+        {
+          "source": "tftacademy",
+          "name": "Slayer Yasuo Yone",
+          "url": null,
+          "tier": "B"
+        }
+      ],
+      "slug": "slayer-yasuo-yone",
+      "gaps": [],
+      "score": 0.325,
       "rescued": null,
       "overlay": null,
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
