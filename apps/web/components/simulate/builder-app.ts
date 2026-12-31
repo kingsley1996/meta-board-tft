@@ -907,14 +907,23 @@ window.addEventListener('storage', e => {
 });
 
 loadOpts(); restoreCompSelections(); renderCompPickers(); setTeam(addTeam); setAddStar(addStar); syncPlants(); renderAll(); renderItemPool();
-// Nút "Mô phỏng" ở chi tiết comp mở /simulate?comp=<slug> → nạp comp đó vào đội rồi bỏ query để F5 dùng state đã lưu.
+// Nút "Mô phỏng" ở chi tiết comp mở /simulate?comp=<slug>&vs=<slug> → nạp 2 comp vào 2 đội rồi bỏ query để F5 dùng state đã lưu.
 const simParams = new URLSearchParams(location.search);
-const simComp = simParams.get('comp'), simTeam = simParams.get('team') === '1' ? 1 : 0;
-if (simComp && COMPS.some(c => c.id === simComp)) {
-  selectedComps[simTeam] = simComp; saveOpts();
+const simComp = simParams.get('comp'), simVs = simParams.get('vs'), simTeam = simParams.get('team') === '1' ? 1 : 0;
+const mainComp = COMPS.find(c => c.id === simComp);
+const oppComp = COMPS.find(c => c.id === simVs && c.id !== simComp);
+if (mainComp) {
+  const oppTeam = 1 - simTeam;
+  selectedComps[simTeam] = mainComp.id;
+  if (oppComp) selectedComps[oppTeam] = oppComp.id;
   setTeam(simTeam);
-  loadComp(simTeam, simComp);
+  loadComp(simTeam, mainComp.id);
+  if (oppComp) {
+    loadComp(oppTeam, oppComp.id);
+    flash(`Đã nạp ${mainComp.label} (${TEAM_VN[simTeam]}) vs ${oppComp.label} (${TEAM_VN[oppTeam]}).`);
+  }
   undoStack.length = 0;
+  saveOpts();
   renderCompPickers();
   history.replaceState(null, '', location.pathname + location.hash);
 }

@@ -643,7 +643,17 @@ function DetailToolbar({
   const closeLabel = messages[lang].explorer.close;
   const tabs = pbe ? [] : compVariants(comps, comp.slug);
   const [copied, setCopied] = useState(false);
+  const [opponentOpen, setOpponentOpen] = useState(false);
   const code = teamCode(comp.units);
+  const opponents = comps
+    .filter((entry) => entry.slug !== comp.slug)
+    .sort((a, b) => tierRank.indexOf(a.tier) - tierRank.indexOf(b.tier) || a.title.localeCompare(b.title));
+  useEffect(() => {
+    if (!opponentOpen) return;
+    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') setOpponentOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [opponentOpen]);
   const copy = () => {
     if (!code) return;
     void navigator.clipboard?.writeText(code).then(() => {
@@ -652,6 +662,7 @@ function DetailToolbar({
     });
   };
   return (
+    <>
     <div data-section="comp-toolbar" className="flex items-center gap-1.5 rounded-xl border border-line bg-panel p-1.5">
       <nav aria-label={t.variants} className="flex min-w-0 flex-1 gap-1.5 overflow-x-auto">
         {(tabs.length ? tabs : [comp]).map((variant) => {
@@ -678,15 +689,14 @@ function DetailToolbar({
         })}
       </nav>
       {!pbe ? (
-        <Link
-          href={`/${lang}/simulate?comp=${encodeURIComponent(comp.slug)}`}
-          target="_blank"
-          rel="noreferrer"
+        <button
+          type="button"
+          onClick={() => setOpponentOpen(true)}
           title={t.simulate}
           className="smooth inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-brand bg-brand px-3 text-xs font-bold text-on-brand hover:bg-brand-deep"
         >
           <span aria-hidden>▶</span>{t.simulate}
-        </Link>
+        </button>
       ) : null}
       {code ? (
         <button
@@ -716,6 +726,65 @@ function DetailToolbar({
         {'\u2715'}
       </button>
     </div>
+    {opponentOpen ? (
+      <div
+        className="fixed inset-0 z-[100] flex items-center justify-center bg-black/65 p-3 backdrop-blur-sm sm:p-6"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="sim-opponent-title"
+        onMouseDown={(event) => { if (event.target === event.currentTarget) setOpponentOpen(false); }}
+      >
+        <div className="flex max-h-[min(760px,calc(100vh-1.5rem))] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-line bg-page shadow-[0_24px_80px_rgba(0,0,0,.65)]">
+          <div className="flex items-start justify-between gap-3 border-b border-line bg-panel px-4 py-3">
+            <div className="min-w-0">
+              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-brand">{t.simulate}</p>
+              <h3 id="sim-opponent-title" className="font-display text-lg font-bold leading-tight text-fog">{t.simulatePick}</h3>
+              <p className="mt-0.5 text-xs text-mist">{comp.title} · {t.simulatePickHint}</p>
+            </div>
+            <button
+              type="button"
+              autoFocus
+              onClick={() => setOpponentOpen(false)}
+              aria-label={t.simulateClose}
+              title={t.simulateClose}
+              className="smooth flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line bg-util text-sm font-bold text-fog hover:border-brand hover:text-brand"
+            >
+              {'\u2715'}
+            </button>
+          </div>
+          <div className="grid min-h-0 flex-1 grid-cols-1 gap-2 overflow-y-auto p-3 sm:grid-cols-2">
+            {opponents.map((opponent) => {
+              const count = isFullComp(opponent) ? opponent.units.length : opponent.unitCount;
+              return (
+                <Link
+                  key={opponent.slug}
+                  href={`/${lang}/simulate?comp=${encodeURIComponent(comp.slug)}&vs=${encodeURIComponent(opponent.slug)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => setOpponentOpen(false)}
+                  className="smooth flex items-center gap-2.5 rounded-xl border border-line bg-panel p-2 hover:border-brand hover:bg-util"
+                >
+                  <span
+                    className="grid h-7 w-7 shrink-0 place-items-center rounded-md font-display text-xs font-bold"
+                    style={{ color: tierColor[opponent.tier], background: `color-mix(in srgb, ${tierColor[opponent.tier]} 20%, transparent)` }}
+                  >
+                    {opponent.tier}
+                  </span>
+                  <span className="relative block h-10 w-9 shrink-0">
+                    <UnitHex name={opponent.carry.name} cost={opponent.carry.cost} icon={opponent.carry.icon} fill tip={false} locked={opponent.carry.locked} unlockLabel={opponent.carry.unlockLabel} />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-semibold text-fog">{opponent.title}</span>
+                    <span className="block truncate text-[11px] text-mist">{opponent.style} · {messages[lang].explorer.units(count)}</span>
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    ) : null}
+    </>
   );
 }
 
