@@ -718,13 +718,13 @@ function seek(t) { if (!rec) return; T = clamp(t, 0, rec.end); panelDirty = true
 // ---------------- chạy trận ----------------
 let loadTicker = 0;
 let loadStartedAt = 0;
-function setBusyOverlay() {
+function setBusyOverlay(title = 'Đang mô phỏng trận đấu…', detail = 'Đang tính toán combat') {
   const empty = $('empty');
   empty.hidden = false;
   empty.classList.add('busy'); empty.classList.remove('idle');
-  $('emptyTitle').textContent = 'Đang mô phỏng trận đấu…';
+  $('emptyTitle').textContent = title;
   loadStartedAt = performance.now();
-  const paint = () => { $('emptySub').textContent = `Đang tính toán combat · ${((performance.now() - loadStartedAt) / 1000).toFixed(1)}s`; };
+  const paint = () => { $('emptySub').textContent = `${detail} · ${((performance.now() - loadStartedAt) / 1000).toFixed(1)}s`; };
   paint();
   clearInterval(loadTicker);
   loadTicker = setInterval(paint, 100);
@@ -796,6 +796,63 @@ $('fromSim').onclick = () => {
   $('setupMsg').textContent = 'Chưa có đội hình lưu ở builder / sim.';
 };
 
+// ---------------- chia sẻ mô phỏng ----------------
+function shareSetupText() {
+  const parsed = textToSetup($('setupText').value);
+  if (!parsed.setup.some(p => !p.plant)) throw new Error('Đội hình trống hoặc không hợp lệ.');
+  const seed = +$('seed').value || parsed.opts.seed || 1;
+  const opts = { ...parsed.opts, seed, traits: $('useTraits').checked, critAvg: $('critAvg').checked };
+  return setupToText(parsed.setup, opts);
+}
+async function copyShareUrl() {
+  const input = $('shareUrl');
+  if (!input || !input.value) return false;
+  try { await navigator.clipboard.writeText(input.value); return true; } catch (e) {}
+  input.focus(); input.select();
+  try { return document.execCommand('copy'); } catch (e) { return false; }
+}
+let shareRequest = 0;
+async function createShare() {
+  const requestId = ++shareRequest;
+  const status = $('shareStatus'), urlInput = $('shareUrl'), copyBtn = $('shareCopy');
+  status.className = 'msg'; status.textContent = 'Đang lưu mô phỏng…';
+  urlInput.value = ''; copyBtn.disabled = true;
+  let text;
+  try { text = shareSetupText(); }
+  catch (error) { status.className = 'msg err'; status.textContent = error instanceof Error ? error.message : String(error); return; }
+  try {
+    const res = await fetch('/api/simulations', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ text }),
+    });
+    const payload = await res.json().catch(() => null);
+    if (!res.ok || !payload?.id) {
+      if (res.status === 429) throw new Error(`Thử lại sau ${payload?.retryAfter ?? 60} giây.`);
+      throw new Error(payload?.error || `Không lưu được (${res.status}).`);
+    }
+    if (requestId !== shareRequest) return;
+    const lang = document.documentElement.lang || 'vi';
+    const link = `${location.origin}/${lang}/simulate/viewer?sim=${encodeURIComponent(payload.id)}`;
+    urlInput.value = link;
+    copyBtn.disabled = false;
+    const copied = await copyShareUrl();
+    if (requestId !== shareRequest) return;
+    status.className = 'msg ok';
+    status.textContent = copied ? 'Đã lưu và sao chép link chia sẻ.' : 'Đã lưu mô phỏng. Bấm Sao chép để lấy link.';
+  } catch (error) {
+    if (requestId !== shareRequest) return;
+    status.className = 'msg err';
+    status.textContent = error instanceof TypeError ? 'Không kết nối được máy chủ.' : (error instanceof Error ? error.message : String(error));
+  }
+}
+$('shareCopy').onclick = async () => {
+  const copied = await copyShareUrl();
+  const status = $('shareStatus');
+  status.className = 'msg ' + (copied ? 'ok' : 'err');
+  status.textContent = copied ? 'Đã sao chép link.' : 'Không sao chép tự động được — chọn link và Ctrl+C.';
+};
+
 // ---------------- điều khiển phát lại ----------------
 function updatePlayBtn() { $('tPlay').textContent = playing ? '❚❚' : '▶'; }
 function togglePlay() { if (!rec) return; if (!playing && T >= rec.end - 1e-6) T = 0; playing = !playing; updatePlayBtn(); panelDirty = true; }
@@ -860,11 +917,16 @@ function toggleSide() { $('app').classList.toggle('noside'); $('btnSide').classL
 if (store.get('tftview.side', true) === false) $('app').classList.add('noside');
 $('btnSide').classList.toggle('on', !$('app').classList.contains('noside'));
 $('btnFull').onclick = toggleFull; $('btnSide').onclick = toggleSide;
-const floats = ['setupPanel', 'camPanel', 'layerPanel'];
+const floats = ['setupPanel', 'camPanel', 'layerPanel', 'sharePanel'];
 const openFloat = id => { for (const f of floats) $(f).hidden = f === id ? !$(f).hidden : true; };
 $('btnSetup').onclick = () => openFloat('setupPanel');
 $('btnCam').onclick = () => openFloat('camPanel');
 $('btnLayers').onclick = () => openFloat('layerPanel');
+$('btnShare').onclick = () => {
+  const opening = $('sharePanel').hidden;
+  openFloat('sharePanel');
+  if (opening) void createShare();
+};
 // camera
 function renderCamSliders() {
   $('camSliders').innerHTML = Object.entries(CAM_RANGE).map(([k, [a, b, st, lb]]) =>
@@ -1085,13 +1147,38 @@ $('logBox').addEventListener('click', e => { const d = e.target.closest('.l'); i
 
 // ---------------- khởi động ----------------
 (function init() {
+  applyCamera();
+  const simId = new URLSearchParams(location.search).get('sim');
+  if (simId) {
+    setBusyOverlay('Đang tải mô phỏng…', 'Đang lấy đội hình từ link chia sẻ');
+    fetch(`/api/simulations/${encodeURIComponent(simId)}`)
+      .then(async (res) => {
+        const payload = await res.json().catch(() => null);
+        if (!res.ok || typeof payload?.text !== 'string' || !payload.text.trim()) {
+          throw new Error(res.status === 404 ? 'Không tìm thấy mô phỏng này.' : (payload?.error || 'Không tải được mô phỏng.'));
+        }
+        const txt = payload.text;
+        $('setupText').value = txt;
+        const parsed = textToSetup(txt);
+        if (!parsed.setup.some(p => !p.plant)) throw new Error('Đội hình trong link không hợp lệ.');
+        if (parsed.opts.seed != null) $('seed').value = parsed.opts.seed;
+        return runFromText(txt);
+      })
+      .catch((error) => {
+        const message = error instanceof TypeError ? 'Không kết nối được máy chủ.' : (error instanceof Error ? error.message : String(error));
+        setIdleOverlay('Không mở được mô phỏng', message);
+        $('setupMsg').textContent = message;
+        $('setupPanel').hidden = false;
+      })
+      .finally(() => { if (!__disposed) requestAnimationFrame(frame); });
+    return;
+  }
   const h = new URLSearchParams(location.hash.slice(1));
   let txt = h.get('setup');
   if (txt) history.replaceState(null, '', location.pathname + location.search);
   txt = txt || store.get('tftview.setupText', null) || DEMO_DEFAULT;
   $('setupText').value = txt;
   if (h.get('seed')) $('seed').value = +h.get('seed');
-  applyCamera();
   runFromText(txt, h.get('seed') ? +h.get('seed') : undefined);
   if (!__disposed) requestAnimationFrame(frame);
 })();
