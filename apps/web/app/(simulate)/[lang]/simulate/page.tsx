@@ -9,5 +9,5 @@ export const metadata: Metadata = {
 
 export default async function Page({ params }: { params: Promise<{ lang: Lang }> }) {
   const { lang } = await params;
-  return <SimulateBuilder viewerUrl={`/${lang}/simulate/viewer`} comps={simulateComps(lang)} />;
+  return <SimulateBuilder viewerUrl={`/${lang}/simulate/viewer`} homeUrl={`/${lang}`} comps={simulateComps(lang)} />;
 }

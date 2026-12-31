@@ -5,7 +5,7 @@ import { initViewer } from './viewer-app';
 import { VIEWER_CSS } from './viewer-style';
 import { VIEWER_SHELL } from './viewer-shell';
 
-export function SimulateViewer({ builderUrl }: { builderUrl: string }) {
+export function SimulateViewer({ builderUrl, homeUrl }: { builderUrl: string; homeUrl: string }) {
   useEffect(() => {
     let cleanup: (() => void) | undefined;
     // Defer past React StrictMode's dev-only setup/cleanup/setup cycle so the legacy init runs once.
@@ -21,7 +21,7 @@ export function SimulateViewer({ builderUrl }: { builderUrl: string }) {
       <style dangerouslySetInnerHTML={{ __html: VIEWER_CSS }} />
       <div
         style={{ display: 'contents' }}
-        dangerouslySetInnerHTML={{ __html: VIEWER_SHELL.replaceAll('__BUILDER_URL__', builderUrl) }}
+        dangerouslySetInnerHTML={{ __html: VIEWER_SHELL.replaceAll('__BUILDER_URL__', builderUrl).replaceAll('__HOME_URL__', homeUrl) }}
       />
     </>
   );
