@@ -704,37 +704,74 @@ const compUnitChip = name => {
   return `<span class="comp-unit"><span class="cu-ic" style="--cc:${COST_VAR(d.cost || 1)}">${iconOf(name) ? `<img src="${iconOf(name)}" alt="" draggable="false">` : `<i>${esc(name.slice(0, 2))}</i>`}</span><span class="cu-nm">${esc(name)}</span></span>`;
 };
 const compTitleHtml = info => `<span class="comp-title">${info.tier ? `<b class="tier t-${esc(info.tier)}">${esc(info.tier)}</b>` : ''}<span>${esc(info.name)}</span></span>`;
+const COMP_LIST = COMPS.map(c => ({ c, info: compInfo(c) }));
 const selectedComps = [null, null];
+const compQueries = ['', ''];
 let openCompPicker = null;
+const compFiltered = team => {
+  const q = compQueries[team];
+  return q.trim() ? COMP_LIST.filter(({ info }) => matches(q, info.units.join(' '))) : COMP_LIST;
+};
+const compOptionsHtml = team => {
+  const list = compFiltered(team);
+  if (!list.length) return '<div class="comp-no-results">Không có comp chứa tướng khớp.</div>';
+  return list.map(({ c, info }) =>
+    `<button type="button" role="option" aria-selected="${c.id === selectedComps[team]}" class="comp-opt ${c.id === selectedComps[team] ? 'on' : ''}" data-comp-id="${esc(c.id)}">${compTitleHtml(info)}<span class="comp-units">${info.units.map(compUnitChip).join('')}</span></button>`).join('');
+};
+function updateCompOptions(team) {
+  const el = $('compPick' + team); if (!el) return;
+  const opts = el.querySelector('.comp-opts'); if (!opts) return;
+  opts.innerHTML = compOptionsHtml(team);
+  const count = el.querySelector('.comp-search-n');
+  if (count) count.textContent = `${compFiltered(team).length}/${COMP_LIST.length}`;
+}
 function renderCompPicker(team) {
   const el = $('compPick' + team); if (!el) return;
   const cur = COMPS.find(c => c.id === selectedComps[team]);
   const info = cur ? compInfo(cur) : null;
+  const listCount = compFiltered(team).length;
   el.classList.toggle('comp-open', openCompPicker === team);
   el.innerHTML = `<button type="button" class="comp-btn" aria-haspopup="listbox" aria-expanded="${openCompPicker === team}" title="Chọn comp cho đội ${TEAM_VN[team]}">` +
     (info ? `<span class="comp-selected">${compTitleHtml(info)}<span class="comp-champs">${esc(info.units.join(' · '))}</span></span>`
           : '<span class="comp-empty">— Chọn comp —</span>') +
     '<span class="comp-caret">▾</span></button>' +
-    `<div class="comp-menu" role="listbox"${openCompPicker === team ? '' : ' hidden'}>` +
-      COMPS.map(c => {
-        const ci = compInfo(c);
-        return `<button type="button" role="option" aria-selected="${c.id === selectedComps[team]}" class="comp-opt ${c.id === selectedComps[team] ? 'on' : ''}" data-comp-id="${esc(c.id)}">${compTitleHtml(ci)}<span class="comp-units">${ci.units.map(compUnitChip).join('')}</span></button>`;
-      }).join('') +
+    `<div class="comp-menu"${openCompPicker === team ? '' : ' hidden'}>` +
+      `<div class="comp-search"><input type="search" class="comp-search-in" value="${esc(compQueries[team])}" placeholder="Tìm tướng trong comp…" aria-label="Tìm tướng trong comp đội ${TEAM_VN[team]}">` +
+      `<span class="comp-search-n">${listCount}/${COMP_LIST.length}</span></div>` +
+      `<div class="comp-opts" role="listbox">${compOptionsHtml(team)}</div>` +
     '</div>';
-  el.querySelector('.comp-btn').onclick = e => { e.stopPropagation(); openCompPicker = openCompPicker === team ? null : team; renderCompPickers(); };
-  el.querySelectorAll('.comp-opt').forEach(opt => opt.onclick = e => {
+  el.querySelector('.comp-btn').onclick = e => {
+    e.stopPropagation();
+    const opening = openCompPicker !== team;
+    openCompPicker = opening ? team : null;
+    if (opening) compQueries[team] = '';
+    renderCompPickers();
+    if (opening) el.querySelector('.comp-search-in')?.focus();
+  };
+  const input = el.querySelector('.comp-search-in');
+  if (input) {
+    input.onclick = e => e.stopPropagation();
+    input.oninput = () => { compQueries[team] = input.value; updateCompOptions(team); };
+  }
+  const opts = el.querySelector('.comp-opts');
+  if (opts) opts.onclick = e => {
+    const opt = e.target.closest('.comp-opt'); if (!opt) return;
     e.stopPropagation();
     const id = opt.dataset.compId;
-    selectedComps[team] = id; openCompPicker = null; renderCompPickers();
+    selectedComps[team] = id; openCompPicker = null; compQueries[team] = ''; renderCompPickers();
     loadComp(team, id);
-  });
+  };
 }
 function renderCompPickers() { [0, 1].forEach(renderCompPicker); }
 document.addEventListener('click', e => {
-  if (openCompPicker !== null && !e.target.closest('.comp-picker')) { openCompPicker = null; renderCompPickers(); }
+  if (openCompPicker !== null && !e.target.closest('.comp-picker')) {
+    openCompPicker = null; compQueries[0] = ''; compQueries[1] = ''; renderCompPickers();
+  }
 });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && openCompPicker !== null) { openCompPicker = null; renderCompPickers(); }
+  if (e.key === 'Escape' && openCompPicker !== null) {
+    openCompPicker = null; compQueries[0] = ''; compQueries[1] = ''; renderCompPickers();
+  }
 });
 renderCompPickers();
 $('swapTeams').onclick = () => mutate(() => {
