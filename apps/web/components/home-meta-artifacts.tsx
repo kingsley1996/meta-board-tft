@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ItemTile, UnitHex, tierColor } from '@/components/ui';
+import { ItemTile, TierChip, UnitHex, tierColor } from '@/components/ui';
 import meta from '@tftiq/shared/data/meta.json' with { type: 'json' };
 import tft from '@tftiq/shared/data/tft.json' with { type: 'json' };
 import {
@@ -30,12 +30,6 @@ type HomeMetaComp = {
 };
 
 const championByName = new Map(tft.champions.map((champion) => [champion.name, champion]));
-
-function compactGames(value: number): string {
-  if (value >= 1_000_000) return `${(value / 1_000_000).toFixed(1).replace(/\.0$/, '')}M`;
-  if (value >= 1_000) return `${Math.round(value / 1_000)}k`;
-  return String(value);
-}
 
 function snapshotRows(): { patch: string; groups: { tier: Tier; rows: HomeMetaComp[] }[] } {
   const ranked = (meta.comps as HomeMetaComp[])
@@ -77,66 +71,38 @@ export function HomeMetaArtifacts({ lang }: { lang: Lang }) {
           </Link>
         </div>
 
-        <div className="mt-3.5 flex min-h-0 flex-1 flex-col gap-2.5">
-          {groups.map((group, groupIndex) => (
+        <div className="mt-3.5 flex flex-1 flex-col gap-3">
+          {groups.map((group, index) => (
             <div
               key={group.tier}
-              className={`flex min-h-0 gap-2 ${groupIndex > 0 ? 'flex-1' : ''}`}
+              className={`flex flex-col gap-3 sm:flex-row sm:items-stretch sm:gap-4 ${index === groups.length - 1 ? 'flex-1' : ''}`}
             >
-              <div
-                className="flex w-10 shrink-0 flex-col items-center justify-center gap-0.5 rounded-lg border py-2"
-                style={{
-                  borderColor: `${tierColor[group.tier]}88`,
-                  background: `linear-gradient(180deg, ${tierColor[group.tier]}22, transparent 75%)`,
-                }}
-              >
-                <span className="font-display text-2xl leading-none font-black" style={{ color: tierColor[group.tier] }}>
-                  {group.tier}
-                </span>
-                <span className="text-[8px] font-bold tracking-[0.14em] text-mist uppercase">Tier</span>
-              </div>
-              <div className="grid min-w-0 flex-1 auto-rows-fr gap-2.5 sm:grid-cols-2">
-                {group.rows.map((comp) => {
-                  const champion = championByName.get(comp.carry);
-                  const title = lang === 'vi' && comp.titleVi ? comp.titleVi : comp.title;
-                  const units = comp.units
-                    .map((unit) => ({ name: unit.name, champion: championByName.get(unit.name) }))
-                    .filter((unit): unit is { name: string; champion: NonNullable<typeof unit.champion> } => Boolean(unit.champion))
-                    .slice(0, 8);
-                  return (
-                    <Link
-                      key={comp.slug}
-                      href={`/${lang}/tierlist/comps/${comp.slug}`}
-                      title={title}
-                      className="smooth flex h-full min-w-0 flex-col rounded-lg border border-line/70 bg-page/40 p-2.5 hover:border-brand hover:bg-util/40"
-                    >
-                      <div className="flex min-w-0 items-start gap-2.5">
-                        <UnitHex name={comp.carry} cost={champion?.cost ?? 1} icon={champion?.icon ?? null} size={40} />
-                        <div className="min-w-0 flex-1">
-                          <p className="line-clamp-2 font-display text-sm leading-tight font-bold text-fog">{title}</p>
-                          <p className="mt-0.5 truncate text-[10px] font-semibold tracking-wide text-mist uppercase">
+              <TierChip tier={group.tier} label={`${group.tier} Tier`} />
+              <div className="relative flex flex-1 flex-col rounded-xl border p-3" style={{ borderColor: tierColor[group.tier] }}>
+                <div className="grid flex-1 gap-1 sm:grid-cols-2">
+                  {group.rows.map((comp) => {
+                    const champion = championByName.get(comp.carry);
+                    const title = lang === 'vi' && comp.titleVi ? comp.titleVi : comp.title;
+                    return (
+                      <Link
+                        key={comp.slug}
+                        href={`/${lang}/tierlist/comps/${comp.slug}`}
+                        title={title}
+                        className="smooth flex min-w-0 items-center gap-3 rounded-lg p-2 hover:bg-util"
+                      >
+                        <span className="relative shrink-0">
+                          <UnitHex name={comp.carry} cost={champion?.cost ?? 1} icon={champion?.icon ?? null} size={44} tip={false} />
+                        </span>
+                        <span className="flex min-w-0 flex-col gap-0.5">
+                          <span className="line-clamp-2 text-sm leading-tight font-semibold text-fog">{title}</span>
+                          <span className="truncate text-xs font-semibold tracking-wide text-mist uppercase">
                             {comp.style} · {messages[lang].explorer.units(comp.units.length)}
-                          </p>
-                          <p className="mt-0.5 truncate text-[11px] text-mist">
-                            {t.metaCompsStat(comp.stats.avg!.toFixed(2), compactGames(comp.stats.games))}
-                          </p>
-                        </div>
-                      </div>
-                      <div className="mt-auto flex flex-nowrap items-center gap-1 overflow-hidden border-t border-line/60 pt-1.5">
-                        {units.map((unit) => (
-                          <UnitHex
-                            key={unit.name}
-                            name={unit.name}
-                            cost={unit.champion.cost}
-                            icon={unit.champion.icon}
-                            size={20}
-                            tip={false}
-                          />
-                        ))}
-                      </div>
-                    </Link>
-                  );
-                })}
+                          </span>
+                        </span>
+                      </Link>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           ))}
@@ -161,13 +127,13 @@ export function HomeMetaArtifacts({ lang }: { lang: Lang }) {
           {artifacts.map((card) => {
             const itemHref = bestInSlotHref(lang, { ...DEFAULT_BEST_IN_SLOT_QUERY, view: 'item', category: 'artifact', search: card.item.name });
             return (
-              <article key={card.item.name} className="flex h-full min-w-0 flex-col rounded-xl border border-line bg-page/50 p-2.5">
+              <article key={card.item.name} className="flex h-full min-w-0 flex-col rounded-xl border border-line bg-page/50 p-2">
                 <Link href={itemHref} title={card.item.display} className="smooth flex min-w-0 items-center gap-2 hover:brightness-110">
-                  <ItemTile name={card.item.name} icon={card.item.icon} size={36} />
-                  <span className="line-clamp-2 text-[11px] leading-tight font-semibold text-fog">{card.item.display}</span>
+                  <ItemTile name={card.item.name} icon={card.item.icon} size={30} />
+                  <span className="line-clamp-2 text-[10.5px] leading-tight font-semibold text-fog">{card.item.display}</span>
                 </Link>
                 <div
-                  className="mt-auto grid gap-1.5 border-t border-line/60 pt-1.5"
+                  className="mt-auto grid gap-1 border-t border-line/60 pt-1.5"
                   style={{ gridTemplateColumns: `repeat(${card.units.length}, minmax(0, 1fr))` }}
                 >
                   {card.units.map(({ unit, pair }) => (
@@ -176,7 +142,7 @@ export function HomeMetaArtifacts({ lang }: { lang: Lang }) {
                       href={`/${lang}/champions/${unit.slug}`}
                       aria-label={`${unit.display} ${pair.grade}`}
                       title={`${unit.display} · ${pair.grade}`}
-                      className="smooth flex items-center justify-center rounded-lg border border-line/70 bg-panel/60 py-1 hover:border-brand"
+                      className="smooth flex items-center justify-center rounded-lg border border-line/70 bg-panel/60 py-0.5 hover:border-brand"
                     >
                       <span className="relative inline-flex">
                         <UnitHex name={unit.display} cost={unit.cost} icon={unit.icon} size={28} />
