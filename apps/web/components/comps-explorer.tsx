@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { fetchComps, type ApiComp, type CompSummary, type CompsInitial, type CompsResponse } from '@/lib/api';
+import { fetchComps, getMe, type ApiComp, type CompSummary, type CompsInitial, type CompsResponse } from '@/lib/api';
 import { tierRank, type Tier } from '@/lib/tiers';
 import type { Lang } from '@/lib/i18n';
 import { messages } from '@/lib/messages';
@@ -683,9 +683,30 @@ function SimulateOpponentPicker({
   onClose: () => void;
 }) {
   const t = messages[lang].compPanel;
+  const router = useRouter();
   const [query, setQuery] = useState('');
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
+  const [loginGate, setLoginGate] = useState(false);
+  const [checking, setChecking] = useState(false);
   const selected = selectedSlug ? comps.find((entry) => entry.slug === selectedSlug) ?? null : null;
+  const simulateHref = selected
+    ? `/${lang}/simulate?comp=${encodeURIComponent(mainComp.slug)}&vs=${encodeURIComponent(selected.slug)}`
+    : '';
+  const loginHref = simulateHref
+    ? `/${lang}/login?next=${encodeURIComponent(simulateHref)}&reason=simulate`
+    : `/${lang}/login`;
+  async function startSimulate() {
+    if (!selected || checking) return;
+    setChecking(true);
+    const user = await getMe().catch(() => null);
+    setChecking(false);
+    if (!user) {
+      setLoginGate(true);
+      return;
+    }
+    onClose();
+    router.push(simulateHref);
+  }
   const normalize = (value: string) =>
     value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
   const tokens = normalize(query).trim().split(/\s+/).filter(Boolean);
@@ -730,11 +751,13 @@ function SimulateOpponentPicker({
               <span aria-hidden>▶</span>{t.simulate}
             </p>
             <h3 id="sim-opponent-title" className="mt-0.5 font-display text-xl font-bold leading-tight text-fog">
-              {selected ? t.simulateReadyTitle : t.simulatePick}
+              {loginGate ? t.simulateLoginTitle : selected ? t.simulateReadyTitle : t.simulatePick}
             </h3>
-            <p className="mt-1 text-xs text-mist">
-              {selected ? t.simulateReadyHint : <><span className="font-semibold text-fog">{mainComp.title}</span> · {t.simulatePickHint}</>}
-            </p>
+            {loginGate ? null : (
+              <p className="mt-1 text-xs text-mist">
+                {selected ? t.simulateReadyHint : <><span className="font-semibold text-fog">{mainComp.title}</span> · {t.simulatePickHint}</>}
+              </p>
+            )}
           </div>
           <button
             type="button"
@@ -748,38 +771,75 @@ function SimulateOpponentPicker({
         </div>
 
         {selected ? (
-          <>
-            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-5 sm:px-6">
-              <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4">
-                <CompPreviewCard team={t.simulateBlue} comp={mainComp} color="#4d9cff" lang={lang} />
-                <div className="flex shrink-0 items-center justify-center py-1 sm:px-1">
-                  <span className="relative grid h-16 w-16 place-items-center rounded-full border border-brand/60 bg-[radial-gradient(circle_at_35%_25%,rgba(255,107,61,.38),rgba(13,19,23,.96)_68%)] font-display text-2xl font-black italic tracking-tight text-brand shadow-[0_0_0_5px_rgba(255,107,61,.08),0_0_30px_rgba(255,107,61,.28)]">
-                    <span aria-hidden className="absolute inset-[5px] rounded-full border border-brand/25" />
-                    <span className="relative">VS</span>
-                  </span>
-                </div>
-                <CompPreviewCard team={t.simulateRed} comp={selected} color="#ff6b6b" lang={lang} />
+          loginGate ? (
+            <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-4 overflow-y-auto px-6 py-10 text-center">
+              <span aria-hidden="true" className="grid h-14 w-14 place-items-center rounded-full border border-brand/40 bg-brand/10 text-2xl text-brand">
+                {'\u25B6'}
+              </span>
+              <p className="max-w-md text-sm leading-relaxed text-mist">{t.simulateLoginBody}</p>
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                <Link
+                  href={loginHref}
+                  onClick={onClose}
+                  className="smooth inline-flex h-10 items-center rounded-lg border border-brand bg-brand px-5 text-sm font-bold text-on-brand shadow-[0_8px_24px_rgba(255,107,61,.25)] hover:bg-brand-deep"
+                >
+                  {t.simulateLoginCta}
+                </Link>
+                <Link
+                  href={`/${lang}/simulate`}
+                  onClick={onClose}
+                  className="smooth inline-flex h-10 items-center rounded-lg border border-line bg-util px-5 text-sm font-semibold text-fog hover:border-brand hover:text-brand"
+                >
+                  {t.simulateSampleCta}
+                </Link>
               </div>
-            </div>
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-panel/80 px-4 py-3 sm:px-5">
               <button
                 type="button"
-                onClick={() => setSelectedSlug(null)}
-                className="smooth inline-flex h-9 items-center gap-1.5 rounded-lg border border-line bg-util px-3 text-xs font-semibold text-fog hover:border-brand hover:text-brand"
+                onClick={() => {
+                  setSelectedSlug(null);
+                  setLoginGate(false);
+                }}
+                className="smooth text-xs font-semibold text-mist hover:text-fog"
               >
                 ← {t.simulateBack}
               </button>
-              <Link
-                href={`/${lang}/simulate?comp=${encodeURIComponent(mainComp.slug)}&vs=${encodeURIComponent(selected.slug)}`}
-                target="_blank"
-                rel="noreferrer"
-                onClick={onClose}
-                className="smooth inline-flex h-10 items-center gap-2 rounded-lg border border-brand bg-brand px-5 text-sm font-bold text-on-brand shadow-[0_8px_24px_rgba(255,107,61,.25)] hover:bg-brand-deep"
-              >
-                <span aria-hidden>▶</span>{t.simulate}
-              </Link>
             </div>
-          </>
+          ) : (
+            <>
+              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-5 sm:px-6">
+                <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4">
+                  <CompPreviewCard team={t.simulateBlue} comp={mainComp} color="#4d9cff" lang={lang} />
+                  <div className="flex shrink-0 items-center justify-center py-1 sm:px-1">
+                    <span className="relative grid h-16 w-16 place-items-center rounded-full border border-brand/60 bg-[radial-gradient(circle_at_35%_25%,rgba(255,107,61,.38),rgba(13,19,23,.96)_68%)] font-display text-2xl font-black italic tracking-tight text-brand shadow-[0_0_0_5px_rgba(255,107,61,.08),0_0_30px_rgba(255,107,61,.28)]">
+                      <span aria-hidden className="absolute inset-[5px] rounded-full border border-brand/25" />
+                      <span className="relative">VS</span>
+                    </span>
+                  </div>
+                  <CompPreviewCard team={t.simulateRed} comp={selected} color="#ff6b6b" lang={lang} />
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-panel/80 px-4 py-3 sm:px-5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedSlug(null);
+                    setLoginGate(false);
+                  }}
+                  className="smooth inline-flex h-9 items-center gap-1.5 rounded-lg border border-line bg-util px-3 text-xs font-semibold text-fog hover:border-brand hover:text-brand"
+                >
+                  ← {t.simulateBack}
+                </button>
+                <button
+                  type="button"
+                  disabled={checking}
+                  onClick={() => void startSimulate()}
+                  className="smooth inline-flex h-10 items-center gap-2 rounded-lg border border-brand bg-brand px-5 text-sm font-bold text-on-brand shadow-[0_8px_24px_rgba(255,107,61,.25)] hover:bg-brand-deep disabled:opacity-60"
+                >
+                  <span aria-hidden>▶</span>{checking ? t.simulateChecking : t.simulate}
+                </button>
+              </div>
+            </>
+          )
         ) : (
           <>
             <div className="border-b border-line bg-panel/70 px-4 py-3 sm:px-5">
@@ -825,7 +885,10 @@ function SimulateOpponentPicker({
                         <button
                           type="button"
                           key={opponent.slug}
-                          onClick={() => setSelectedSlug(opponent.slug)}
+                          onClick={() => {
+                            setSelectedSlug(opponent.slug);
+                            setLoginGate(false);
+                          }}
                           title={`${opponent.title} — ${opponent.style}`}
                           className="smooth group flex w-full items-center gap-3 rounded-xl border border-line/80 bg-panel px-3 py-2.5 text-left hover:border-brand/70 hover:bg-util focus-visible:border-brand"
                         >
