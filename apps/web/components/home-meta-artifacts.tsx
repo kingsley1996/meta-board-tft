@@ -32,18 +32,42 @@ type HomeMetaComp = {
 const championByName = new Map(tft.champions.map((champion) => [champion.name, champion]));
 
 function snapshotRows(): { patch: string; groups: { tier: Tier; rows: HomeMetaComp[] }[] } {
-  const ranked = (meta.comps as HomeMetaComp[])
-    .filter((comp) => (comp.tier === 'S' || comp.tier === 'A') && comp.stats.avg != null)
-    .sort((a, b) => {
-      const tier = (a.tier === 'S' ? 0 : 1) - (b.tier === 'S' ? 0 : 1);
-      return tier || (a.stats.avg! - b.stats.avg!) || b.stats.games - a.stats.games;
-    })
-    .slice(0, 6);
+  const eligible = (meta.comps as HomeMetaComp[])
+    .filter((comp) => (comp.tier === 'S' || comp.tier === 'A') && comp.stats.avg != null);
+  const boardKey = (comp: HomeMetaComp) => [...new Set(comp.units.map((unit) => unit.name))].sort().join('|');
+  const uniqueBoards = (comps: HomeMetaComp[]) => {
+    const seen = new Set<string>();
+    return comps.filter((comp) => {
+      const key = boardKey(comp);
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  };
+  const ranked = (comps: HomeMetaComp[]) => [...comps].sort(
+    (a, b) => a.stats.avg! - b.stats.avg! || b.stats.games - a.stats.games,
+  );
+  const pickDiverse = (comps: HomeMetaComp[], count: number) => {
+    const picked: HomeMetaComp[] = [];
+    for (const comp of ranked(uniqueBoards(comps))) {
+      const units = new Set(comp.units.map((unit) => unit.name));
+      const overlap = picked.some((chosen) => {
+        const other = new Set(chosen.units.map((unit) => unit.name));
+        const shared = [...units].filter((name) => other.has(name)).length;
+        const union = new Set([...units, ...other]).size;
+        return union > 0 && shared / union >= 0.45;
+      });
+      if (!overlap) picked.push(comp);
+      if (picked.length === count) break;
+    }
+    return picked;
+  };
   return {
     patch: meta.source.patch,
-    groups: (['S', 'A'] as const)
-      .map((tier) => ({ tier, rows: ranked.filter((comp) => comp.tier === tier) }))
-      .filter((group) => group.rows.length),
+    groups: [
+      { tier: 'S', rows: pickDiverse(eligible.filter((comp) => comp.tier === 'S'), 2) },
+      { tier: 'A', rows: pickDiverse(eligible.filter((comp) => comp.tier === 'A'), 4) },
+    ].filter((group) => group.rows.length) as { tier: Tier; rows: HomeMetaComp[] }[],
   };
 }
 
