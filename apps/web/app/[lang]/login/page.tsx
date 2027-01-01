@@ -79,6 +79,7 @@ export default async function LoginPage({
           nextPath={safeNextPath(query.next, lang)}
           initialMode={query.mode === 'signup' ? 'signup' : 'login'}
           googleState={query.google === 'error' ? 'error' : query.google === 'success' ? 'success' : null}
+          reason={query.reason === 'simulate' ? 'simulate' : null}
         />
       </div>
     </div>

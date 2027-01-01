@@ -766,6 +766,23 @@ function configureSampleMode() {
   link.style.cssText = 'display:inline-flex;align-items:center;height:34px;padding:0 12px;border:1px solid rgba(255,160,125,.85);border-radius:9px;text-decoration:none;color:#160b05;font-weight:700;white-space:nowrap;background:linear-gradient(180deg,#ff8a60,#ff6b3d)';
   const top = $('top'), sp = top.querySelector('.sp');
   if (sp) top.insertBefore(link, sp); else top.appendChild(link);
+  $('sampleNotice')?.remove();
+  const notice = document.createElement('div');
+  notice.id = 'sampleNotice';
+  notice.setAttribute('role', 'status');
+  notice.style.cssText = 'position:absolute;left:12px;bottom:12px;z-index:6;display:flex;align-items:center;gap:10px;max-width:min(680px,calc(100% - 24px));padding:10px 14px;border:1px solid rgba(255,107,61,.55);border-radius:12px;background:linear-gradient(180deg,rgba(24,33,39,.96),rgba(13,19,23,.96));box-shadow:0 12px 32px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05);color:var(--fg);font-size:12.5px;line-height:1.45;backdrop-filter:blur(12px)';
+  const badge = document.createElement('b');
+  badge.textContent = 'BẢN MẪU';
+  badge.style.cssText = 'flex:0 0 auto;padding:3px 8px;border-radius:999px;background:var(--gold);color:#160b05;font-size:10.5px;letter-spacing:.08em;white-space:nowrap';
+  const copy = document.createElement('span');
+  copy.append('Trận minh hoạ có sẵn — không phải đội hình của bạn. ');
+  const cta = document.createElement('a');
+  cta.href = loginUrl;
+  cta.textContent = 'Đăng nhập để tự xây dựng đội hình và mô phỏng →';
+  cta.style.cssText = 'color:var(--gold);font-weight:700;text-decoration:none';
+  copy.append(cta);
+  notice.append(badge, copy);
+  $('stage').appendChild(notice);
   for (const id of ['btnBuilder', 'btnSetup', 'btnShare']) {
     const el = $(id);
     if (el) { el.hidden = true; el.style.display = 'none'; }

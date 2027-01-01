@@ -15,11 +15,13 @@ export function LoginPanel({
   nextPath,
   initialMode,
   googleState,
+  reason,
 }: {
   lang: Lang;
   nextPath: string;
   initialMode: 'login' | 'signup';
   googleState: 'error' | 'success' | null;
+  reason?: 'simulate' | null;
 }) {
   const t = messages[lang].auth;
   const router = useRouter();
@@ -106,6 +108,11 @@ export function LoginPanel({
         {mode === 'login' ? t.welcome : t.createAccount}
       </h1>
       <p className="mb-6 text-sm leading-relaxed text-mist">{mode === 'login' ? t.loginIntro : t.signupIntro}</p>
+      {reason === 'simulate' ? (
+        <div role="status" className="mb-5 rounded-[10px] border border-brand/40 bg-brand/10 px-3.5 py-3 text-sm leading-relaxed text-fog">
+          {t.simulateLoginRequired}
+        </div>
+      ) : null}
       <div role="group" aria-label={t.account} className="mb-[22px] flex gap-1 rounded-[10px] border border-line bg-page p-1">
         {(['login', 'signup'] as const).map((nextMode) => (
           <button
