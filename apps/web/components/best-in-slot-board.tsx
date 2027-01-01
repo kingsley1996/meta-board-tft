@@ -102,29 +102,14 @@ function ItemLink({
   );
 }
 
-function UnitItems({ items, lang }: { items: { pair: BestInSlotPair; item: BestInSlotItem }[]; lang: Lang }) {
-  return (
-    <div className="flex flex-wrap gap-x-3 gap-y-2">
-      {items.map(({ pair, item }) => (
-        <div key={pair.item} className="flex w-[58px] flex-col items-center gap-1">
-          <ItemLink item={item} lang={lang} size={40} grade={pair.grade} score={pair.score} />
-          <span className="w-full truncate text-center text-[10px] leading-tight text-mist" title={item.display}>
-            {item.display}
-          </span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 function UnitCard({ unit, items, lang, t }: { unit: BestInSlotUnit; items: { pair: BestInSlotPair; item: BestInSlotItem }[]; lang: Lang; t: (typeof messages)['en']['bestInSlot'] }) {
   return (
-    <article className="rounded-xl border border-line bg-panel p-4">
-      <div className="grid gap-4 md:grid-cols-[210px_minmax(0,1fr)] md:items-center">
-        <div className="flex min-w-0 items-center gap-3">
-          <UnitLink unit={unit} lang={lang} size={50} />
+    <article className="rounded-xl border border-line bg-panel p-3.5">
+      <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center">
+        <div className="flex min-w-0 items-center gap-3 sm:w-[150px] sm:shrink-0">
+          <UnitLink unit={unit} lang={lang} size={46} />
           <div className="min-w-0">
-            <Link href={`/${lang}/champions/${unit.slug}`} className="smooth font-display text-base font-semibold text-fog hover:text-brand">
+            <Link href={`/${lang}/champions/${unit.slug}`} className="smooth block truncate font-display text-base font-semibold text-fog hover:text-brand">
               {unit.display}
             </Link>
             <div className="mt-1 flex flex-wrap items-center gap-2">
@@ -133,7 +118,11 @@ function UnitCard({ unit, items, lang, t }: { unit: BestInSlotUnit; items: { pai
             </div>
           </div>
         </div>
-        <UnitItems items={items} lang={lang} />
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
+          {items.map(({ pair, item }) => (
+            <ItemLink key={pair.item} item={item} lang={lang} size={40} grade={pair.grade} score={pair.score} />
+          ))}
+        </div>
       </div>
     </article>
   );
@@ -143,36 +132,30 @@ function ItemCard({
   item,
   units,
   lang,
-  t,
 }: {
   item: BestInSlotItem;
   units: { pair: BestInSlotPair; unit: BestInSlotUnit }[];
   lang: Lang;
-  t: (typeof messages)['en']['bestInSlot'];
 }) {
   return (
-    <article id={`item-${item.slug}`} className="scroll-mt-24 rounded-xl border border-line bg-panel p-4">
-      <div className="grid gap-4 md:grid-cols-[210px_minmax(0,1fr)] md:items-center">
-        <div className="flex min-w-0 items-center gap-3">
-          <ItemLink item={item} lang={lang} size={48} />
-          <div className="min-w-0">
-            <Link href={`/${lang}/items/${item.slug}`} className="smooth block truncate font-display text-base font-semibold text-fog hover:text-brand">
-              {item.display}
-            </Link>
-            <span className="text-[11px] text-mist">{t.categories[item.category]}</span>
-          </div>
+    <article id={`item-${item.slug}`} className="scroll-mt-24 rounded-xl border border-line bg-panel p-3.5">
+      <div className="flex items-center gap-4">
+        <div className="flex w-[86px] shrink-0 flex-col items-center gap-1.5">
+          <ItemLink item={item} lang={lang} size={44} />
+          <Link
+            href={`/${lang}/items/${item.slug}`}
+            title={`${item.display} · ${item.category}`}
+            className="smooth line-clamp-2 text-center text-[11px] leading-tight font-semibold text-fog hover:text-brand"
+          >
+            {item.display}
+          </Link>
         </div>
-        <div className="flex flex-wrap gap-x-3 gap-y-2">
+        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
           {units.map(({ pair, unit }) => (
-            <div key={unit.name} className="flex w-[58px] flex-col items-center gap-1">
-              <span className="relative inline-flex shrink-0">
-                <UnitLink unit={unit} lang={lang} size={42} />
-                <GradeBadge grade={pair.grade} />
-              </span>
-              <span className="w-full truncate text-center text-[10px] leading-tight text-mist" title={unit.display}>
-                {unit.display}
-              </span>
-            </div>
+            <span key={unit.name} className="relative inline-flex shrink-0">
+              <UnitLink unit={unit} lang={lang} size={42} />
+              <GradeBadge grade={pair.grade} />
+            </span>
           ))}
         </div>
       </div>
@@ -520,13 +503,13 @@ export function BestInSlotBoard({ data, lang, initial = DEFAULT_BEST_IN_SLOT_QUE
         <p className="text-xs text-mist">{t.result(shown.length, total)}</p>
       </div>
 
-      <section data-section="best-in-slot" className="flex flex-col gap-3">
+      <section data-section="best-in-slot" className="grid gap-3 lg:grid-cols-2">
         {view === 'unit' && unitRows.map(({ unit, items }) => <UnitCard key={unit.name} unit={unit} items={items} lang={lang} t={t} />)}
-        {view === 'item' && itemRows.map(({ item, units }) => <ItemCard key={item.name} item={item} units={units} lang={lang} t={t} />)}
+        {view === 'item' && itemRows.map(({ item, units }) => <ItemCard key={item.name} item={item} units={units} lang={lang} />)}
         {view === 'comp' &&
           compRows.map(({ comp, heroes }) => <CompCard key={comp.title} comp={comp} heroes={heroes} lang={lang} t={t} />)}
         {shown.length === 0 ? (
-          <p className="rounded-xl border border-line bg-panel p-8 text-center text-sm text-mist">{t.noMatch}</p>
+          <p className="col-span-full rounded-xl border border-line bg-panel p-8 text-center text-sm text-mist">{t.noMatch}</p>
         ) : null}
       </section>
     </div>
