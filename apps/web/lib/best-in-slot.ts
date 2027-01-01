@@ -6,6 +6,112 @@ import { itemName, unitName } from './tips.ts';
 export type BestInSlotGrade = 'S+' | 'S' | 'A';
 export type BestInSlotUnitType = 'AD Ranged' | 'AP Ranged' | 'AD Fighter' | 'AP Fighter' | 'Tank';
 export type BestInSlotCategory = 'normal' | 'artifact' | 'emblem' | 'radiant';
+export type BestInSlotView = 'unit' | 'item' | 'comp';
+export type BestInSlotSort = 'rating' | 'cost';
+
+export type BestInSlotQueryState = {
+  view: BestInSlotView;
+  category: 'all' | BestInSlotCategory;
+  sort: BestInSlotSort;
+  costs: number[];
+  unitType: 'all' | BestInSlotUnitType;
+  search: string;
+  components: string[];
+};
+
+export const DEFAULT_BEST_IN_SLOT_QUERY: BestInSlotQueryState = {
+  view: 'unit',
+  category: 'all',
+  sort: 'rating',
+  costs: [],
+  unitType: 'all',
+  search: '',
+  components: [],
+};
+
+const VIEW_PARAM: Record<string, BestInSlotView> = {
+  hero: 'unit',
+  unit: 'unit',
+  equip: 'item',
+  item: 'item',
+  team: 'comp',
+  comp: 'comp',
+};
+const VIEW_VALUE: Record<BestInSlotView, string> = { unit: 'hero', item: 'equip', comp: 'team' };
+const EQUIP_PARAM: Record<string, 'all' | BestInSlotCategory> = {
+  all: 'all',
+  artifact: 'artifact',
+  common: 'normal',
+  normal: 'normal',
+  emblem: 'emblem',
+  radiant: 'radiant',
+};
+const EQUIP_VALUE: Record<'all' | BestInSlotCategory, string> = {
+  all: 'all',
+  normal: 'common',
+  artifact: 'artifact',
+  emblem: 'emblem',
+  radiant: 'radiant',
+};
+const HERO_TYPE_PARAM: Record<string, 'all' | BestInSlotUnitType> = {
+  all: 'all',
+  adranged: 'AD Ranged',
+  apranged: 'AP Ranged',
+  adfighter: 'AD Fighter',
+  apfighter: 'AP Fighter',
+  tank: 'Tank',
+};
+const HERO_TYPE_VALUE: Record<'all' | BestInSlotUnitType, string> = {
+  all: 'all',
+  'AD Ranged': 'ad-ranged',
+  'AP Ranged': 'ap-ranged',
+  'AD Fighter': 'ad-fighter',
+  'AP Fighter': 'ap-fighter',
+  Tank: 'tank',
+};
+const foldToken = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, '');
+
+function firstParam(value: string | string[] | undefined): string {
+  return Array.isArray(value) ? value[0] ?? '' : value ?? '';
+}
+
+export function parseBestInSlotQuery(params: Record<string, string | string[] | undefined>): BestInSlotQueryState {
+  const view = VIEW_PARAM[firstParam(params.view).toLowerCase()] ?? DEFAULT_BEST_IN_SLOT_QUERY.view;
+  const category = EQUIP_PARAM[firstParam(params.equip).toLowerCase()] ?? DEFAULT_BEST_IN_SLOT_QUERY.category;
+  const sort = firstParam(params.sort).toLowerCase() === 'cost' ? 'cost' : 'rating';
+  const costValues = Array.isArray(params.cost) ? params.cost : params.cost ? [params.cost] : [];
+  const costs = costValues.flatMap((value) => value.split(',')).map(Number).filter((cost) => cost === 7 || (Number.isInteger(cost) && cost >= 1 && cost <= 5));
+  const unitType = HERO_TYPE_PARAM[foldToken(firstParam(params.heroType))] ?? DEFAULT_BEST_IN_SLOT_QUERY.unitType;
+  const components = firstParam(params.components)
+    .split(',')
+    .map((value) => COMPONENT_ORDER.find((component) => foldToken(component) === foldToken(value)))
+    .filter((value): value is (typeof COMPONENT_ORDER)[number] => Boolean(value));
+  return {
+    view,
+    category,
+    sort,
+    costs: [...new Set(costs)],
+    unitType,
+    search: firstParam(params.q),
+    components: [...new Set(components)],
+  };
+}
+
+export function bestInSlotQueryString(state: BestInSlotQueryState): string {
+  const params = new URLSearchParams();
+  params.set('view', VIEW_VALUE[state.view]);
+  params.set('equip', EQUIP_VALUE[state.category]);
+  params.set('sort', state.sort);
+  params.set('cost', state.costs.length ? state.costs.join(',') : 'all');
+  params.set('heroType', HERO_TYPE_VALUE[state.unitType]);
+  if (state.search.trim()) params.set('q', state.search.trim());
+  if (state.components.length) params.set('components', state.components.join(','));
+  return params.toString();
+}
+
+export function bestInSlotHref(lang: Lang, state: BestInSlotQueryState): string {
+  return `/${lang}/best-in-slot?${bestInSlotQueryString(state)}`;
+}
 
 export type BestInSlotItem = {
   name: string;
@@ -212,4 +318,36 @@ export function getBestInSlotData(lang: Lang): BestInSlotData {
   const data = buildData(lang);
   cache.set(lang, data);
   return data;
+}
+
+export type BestInSlotArtifactCard = {
+  item: BestInSlotItem;
+  units: { unit: BestInSlotUnit; pair: BestInSlotPair }[];
+  topScore: number;
+};
+
+export function getTopArtifacts(lang: Lang, limit = 6, unitLimit = 4): BestInSlotArtifactCard[] {
+  const data = getBestInSlotData(lang);
+  const itemByName = new Map(data.items.map((item) => [item.name, item]));
+  const unitByName = new Map(data.units.map((unit) => [unit.name, unit]));
+  const byItem = new Map<string, BestInSlotPair[]>();
+  for (const pair of data.pairs) {
+    if (itemByName.get(pair.item)?.category !== 'artifact') continue;
+    const list = byItem.get(pair.item) ?? [];
+    list.push(pair);
+    byItem.set(pair.item, list);
+  }
+  return [...byItem.entries()]
+    .map(([itemName, pairs]) => {
+      const item = itemByName.get(itemName)!;
+      const sorted = [...pairs].sort((a, b) => b.score - a.score || a.unit.localeCompare(b.unit));
+      const units = sorted.slice(0, unitLimit).flatMap((pair) => {
+        const unit = unitByName.get(pair.unit);
+        return unit ? [{ unit, pair }] : [];
+      });
+      return { item, units, topScore: sorted[0]?.score ?? 0 };
+    })
+    .filter((card) => card.units.length)
+    .sort((a, b) => b.topScore - a.topScore || a.item.display.localeCompare(b.item.display, lang))
+    .slice(0, limit);
 }

@@ -1,25 +1,30 @@
 'use client';
 
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { CostDots, ItemTile, UnitHex, tierColor } from '@/components/ui';
 import {
   BEST_IN_SLOT,
+  bestInSlotQueryString,
+  DEFAULT_BEST_IN_SLOT_QUERY,
   type BestInSlotCategory,
   type BestInSlotComp,
   type BestInSlotData,
   type BestInSlotGrade,
   type BestInSlotItem,
   type BestInSlotPair,
+  type BestInSlotQueryState,
   type BestInSlotUnit,
   type BestInSlotUnitType,
+  type BestInSlotView,
+  type BestInSlotSort,
 } from '@/lib/best-in-slot';
 import type { Lang } from '@/lib/i18n';
 import { messages } from '@/lib/messages';
 import type { Tier } from '@/lib/tiers';
 
-type View = 'unit' | 'item' | 'comp';
-type Sort = 'rating' | 'cost';
+type View = BestInSlotView;
+type Sort = BestInSlotSort;
 type CategoryFilter = 'all' | BestInSlotCategory;
 type TypeFilter = 'all' | BestInSlotUnitType;
 
@@ -146,7 +151,7 @@ function ItemCard({
   t: (typeof messages)['en']['bestInSlot'];
 }) {
   return (
-    <article className="rounded-xl border border-line bg-panel p-4">
+    <article id={`item-${item.slug}`} className="scroll-mt-24 rounded-xl border border-line bg-panel p-4">
       <div className="grid gap-4 md:grid-cols-[210px_minmax(0,1fr)] md:items-center">
         <div className="flex min-w-0 items-center gap-3">
           <ItemLink item={item} lang={lang} size={48} />
@@ -220,16 +225,24 @@ function CompCard({
   );
 }
 
-export function BestInSlotBoard({ data, lang }: { data: BestInSlotData; lang: Lang }) {
+export function BestInSlotBoard({ data, lang, initial = DEFAULT_BEST_IN_SLOT_QUERY }: { data: BestInSlotData; lang: Lang; initial?: BestInSlotQueryState }) {
   const t = messages[lang].bestInSlot;
-  const [view, setView] = useState<View>('unit');
-  const [sort, setSort] = useState<Sort>('rating');
-  const [query, setQuery] = useState('');
-  const [costs, setCosts] = useState<number[]>([]);
-  const [unitType, setUnitType] = useState<TypeFilter>('all');
-  const [category, setCategory] = useState<CategoryFilter>('all');
-  const [components, setComponents] = useState<string[]>([]);
+  const [view, setView] = useState<View>(initial.view);
+  const [sort, setSort] = useState<Sort>(initial.sort);
+  const [query, setQuery] = useState(initial.search);
+  const [costs, setCosts] = useState<number[]>(initial.costs);
+  const [unitType, setUnitType] = useState<TypeFilter>(initial.unitType);
+  const [category, setCategory] = useState<CategoryFilter>(initial.category);
+  const [components, setComponents] = useState<string[]>(initial.components);
   const [method, setMethod] = useState(false);
+
+  useEffect(() => {
+    const params = bestInSlotQueryString({ view, category, sort, costs, unitType, search: query, components });
+    const next = `${window.location.pathname}?${params}${window.location.hash}`;
+    if (`${window.location.pathname}${window.location.search}${window.location.hash}` !== next) {
+      window.history.replaceState(null, '', next);
+    }
+  }, [view, category, sort, costs, unitType, query, components]);
 
   const maps = useMemo(() => {
     const itemByName = new Map(data.items.map((item) => [item.name, item]));
