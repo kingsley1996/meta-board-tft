@@ -34,7 +34,7 @@ export default async function Page({
         builderUrl={loginUrl}
         homeUrl={`/${lang}`}
         locale={locale}
-        sampleUrl="/simulate/sample.json"
+        sampleIndexUrl="/simulate/samples.json"
         sampleLoginUrl={loginUrl}
       />
     );

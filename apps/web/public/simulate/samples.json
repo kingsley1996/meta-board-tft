@@ -1,0 +1,25 @@
+{
+  "samples": [
+    {
+      "id": "s",
+      "tier": "S",
+      "label": "S · Qiyana vs Draven",
+      "title": "Renegade Qiyana Reroll vs Trickshot K/DA Draven Kai'Sa Reroll",
+      "url": "/simulate/samples/s.json"
+    },
+    {
+      "id": "a",
+      "tier": "A",
+      "label": "A · Ahri vs Jax",
+      "title": "Choreographer Jazz Ahri vs Bodyguard Jax EDM Reroll",
+      "url": "/simulate/samples/a.json"
+    },
+    {
+      "id": "b",
+      "tier": "B",
+      "label": "B · Aphelios vs Jinx",
+      "title": "Heartsteel Aphelios vs Jazz Jinx Yuumi Mel",
+      "url": "/simulate/samples/b.json"
+    }
+  ]
+}

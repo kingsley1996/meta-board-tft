@@ -10,24 +10,24 @@ export function SimulateViewer({
   builderUrl,
   homeUrl,
   locale,
-  sampleUrl,
+  sampleIndexUrl,
   sampleLoginUrl,
 }: {
   builderUrl: string;
   homeUrl: string;
   locale: SimLocale;
-  sampleUrl?: string;
+  sampleIndexUrl?: string;
   sampleLoginUrl?: string;
 }) {
   useEffect(() => {
     let cleanup: (() => void) | undefined;
     // Defer past React StrictMode's dev-only setup/cleanup/setup cycle so the legacy init runs once.
-    const timer = window.setTimeout(() => { cleanup = initViewer({ locale, sampleUrl, sampleLoginUrl }); }, 0);
+    const timer = window.setTimeout(() => { cleanup = initViewer({ locale, sampleIndexUrl, sampleLoginUrl }); }, 0);
     return () => {
       window.clearTimeout(timer);
       cleanup?.();
     };
-  }, [locale, sampleUrl, sampleLoginUrl]);
+  }, [locale, sampleIndexUrl, sampleLoginUrl]);
 
   return (
     <>

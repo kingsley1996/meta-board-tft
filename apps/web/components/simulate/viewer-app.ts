@@ -5,7 +5,7 @@ import { SET_DATA, SET_TRAITS, SET_ITEMS, SET_AUGMENTS, CHAMPION_DEFS, TRAIT_DEF
 import { SET_ICONS } from './legacy-icons';
 import { createRemote } from './remote';
 
-export function initViewer({ locale = {}, sampleUrl, sampleLoginUrl }: { locale?: any; sampleUrl?: string; sampleLoginUrl?: string } = {}) {
+export function initViewer({ locale = {}, sampleIndexUrl, sampleLoginUrl }: { locale?: any; sampleIndexUrl?: string; sampleLoginUrl?: string } = {}) {
   const THREE = (globalThis as any).THREE;
   const REMOTE = createRemote();
   let __disposed = false;
@@ -755,6 +755,8 @@ function activateRecord(_rec, txt, seed, { persist = true, sample = false } = {}
   $('matchInfo').innerHTML = `${sample ? '<b>Bản mẫu</b> · ' : ''}seed <b>${seed}</b> · Xanh <b>${cnt(0)}</b> vs Đỏ <b>${cnt(1)}</b> · ${rec.winner === -1 ? 'Hòa' : '<b style="color:' + TEAM_COL[rec.winner] + '">' + TEAM_NAME[rec.winner] + ' thắng</b>'} · ${rec.end.toFixed(2)}s`;
   drawTimeline();
 }
+let sampleLoadToken = 0;
+const sampleCache = new Map();
 function configureSampleMode() {
   const lang = document.documentElement.lang || 'vi';
   const loginUrl = sampleLoginUrl || `/${lang}/login?next=${encodeURIComponent(location.pathname)}`;
@@ -770,18 +772,33 @@ function configureSampleMode() {
   const notice = document.createElement('div');
   notice.id = 'sampleNotice';
   notice.setAttribute('role', 'status');
-  notice.style.cssText = 'position:absolute;left:12px;bottom:12px;z-index:6;display:flex;align-items:center;gap:10px;max-width:min(680px,calc(100% - 24px));padding:10px 14px;border:1px solid rgba(255,107,61,.55);border-radius:12px;background:linear-gradient(180deg,rgba(24,33,39,.96),rgba(13,19,23,.96));box-shadow:0 12px 32px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05);color:var(--fg);font-size:12.5px;line-height:1.45;backdrop-filter:blur(12px)';
+  notice.style.cssText = 'position:absolute;left:12px;bottom:12px;z-index:6;display:flex;flex-direction:column;gap:8px;max-width:min(680px,calc(100% - 24px));padding:10px 14px;border:1px solid rgba(255,107,61,.55);border-radius:12px;background:linear-gradient(180deg,rgba(24,33,39,.96),rgba(13,19,23,.96));box-shadow:0 12px 32px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05);color:var(--fg);font-size:12.5px;line-height:1.45;backdrop-filter:blur(12px)';
   const badge = document.createElement('b');
   badge.textContent = 'BẢN MẪU';
   badge.style.cssText = 'flex:0 0 auto;padding:3px 8px;border-radius:999px;background:var(--gold);color:#160b05;font-size:10.5px;letter-spacing:.08em;white-space:nowrap';
-  const copy = document.createElement('span');
-  copy.append('Trận minh hoạ có sẵn — không phải đội hình của bạn. ');
+  const title = document.createElement('span');
+  title.id = 'sampleTitle';
+  title.style.cssText = 'flex:1 1 220px;min-width:0;font-weight:700';
   const cta = document.createElement('a');
   cta.href = loginUrl;
-  cta.textContent = 'Đăng nhập để tự xây dựng đội hình và mô phỏng →';
-  cta.style.cssText = 'color:var(--gold);font-weight:700;text-decoration:none';
-  copy.append(cta);
-  notice.append(badge, copy);
+  cta.textContent = 'Đăng nhập để tự mô phỏng →';
+  cta.style.cssText = 'flex:0 0 auto;color:var(--gold);font-weight:700;text-decoration:none';
+  const head = document.createElement('div');
+  head.style.cssText = 'display:flex;align-items:center;gap:8px;flex-wrap:wrap';
+  head.append(badge, title, cta);
+  const pickerRow = document.createElement('div');
+  pickerRow.style.cssText = 'display:flex;align-items:center;gap:8px;flex-wrap:wrap';
+  const pickerLabel = document.createElement('span');
+  pickerLabel.textContent = 'Chọn cặp mẫu:';
+  pickerLabel.style.cssText = 'flex:0 0 auto;color:var(--fg-2)';
+  const picker = document.createElement('span');
+  picker.id = 'samplePicker';
+  picker.style.cssText = 'display:flex;align-items:center;gap:6px;flex-wrap:wrap';
+  pickerRow.append(pickerLabel, picker);
+  const hint = document.createElement('span');
+  hint.textContent = 'Trận minh hoạ có sẵn từ danh sách comp meta — không phải đội hình của bạn.';
+  hint.style.cssText = 'color:var(--fg-2);font-size:11.5px';
+  notice.append(head, pickerRow, hint);
   $('stage').appendChild(notice);
   for (const id of ['btnBuilder', 'btnSetup', 'btnShare']) {
     const el = $(id);
@@ -789,6 +806,32 @@ function configureSampleMode() {
   }
   $('setupPanel').hidden = true;
   $('sharePanel').hidden = true;
+}
+async function loadSample(sample) {
+  const token = ++sampleLoadToken;
+  if (!sample || typeof sample.url !== 'string') return false;
+  $('sampleTitle').textContent = sample.title || sample.label || '';
+  setBusyOverlay('Đang tải bản mẫu…', sample.title || 'Đang tải bản ghi mẫu');
+  try {
+    let data = sampleCache.get(sample.url);
+    if (!data) {
+      const res = await fetch(sample.url);
+      const payload = await res.json().catch(() => null);
+      if (!res.ok || !payload?.rec) throw new Error(payload?.error || 'Không tải được bản mẫu.');
+      data = payload;
+      sampleCache.set(sample.url, data);
+    }
+    if (token !== sampleLoadToken || __disposed) return false;
+    const txt = typeof data.setup === 'string' && data.setup.trim() ? data.setup : DEMO_DEFAULT;
+    $('setupText').value = txt;
+    activateRecord(data.rec, txt, data.rec.seed ?? 1, { persist: false, sample: true });
+    return true;
+  } catch (error) {
+    if (token !== sampleLoadToken || __disposed) return false;
+    const message = error instanceof TypeError ? 'Không kết nối được máy chủ.' : (error instanceof Error ? error.message : String(error));
+    setIdleOverlay('Không tải được bản mẫu', message);
+    return false;
+  }
 }
 async function runFromText(txt, seedOverride) {
   const { setup, opts, errors } = textToSetup(txt);
@@ -1186,16 +1229,33 @@ $('logBox').addEventListener('click', e => { const d = e.target.closest('.l'); i
 // ---------------- khởi động ----------------
 (function init() {
   applyCamera();
-  if (sampleUrl) {
+  if (sampleIndexUrl) {
     configureSampleMode();
-    setBusyOverlay('Đang tải bản mẫu…', 'Đang tải bản ghi mẫu');
-    fetch(sampleUrl)
+    setBusyOverlay('Đang tải bản mẫu…', 'Đang tải danh sách cặp mẫu');
+    fetch(sampleIndexUrl)
       .then(async (res) => {
         const payload = await res.json().catch(() => null);
-        if (!res.ok || !payload?.rec) throw new Error(payload?.error || 'Không tải được bản mẫu.');
-        const txt = typeof payload.setup === 'string' && payload.setup.trim() ? payload.setup : DEMO_DEFAULT;
-        $('setupText').value = txt;
-        activateRecord(payload.rec, txt, payload.rec.seed ?? 1, { persist: false, sample: true });
+        const samples = Array.isArray(payload?.samples)
+          ? payload.samples.filter((sample) => sample && typeof sample.url === 'string' && sample.url.startsWith('/'))
+          : [];
+        if (!res.ok || !samples.length) throw new Error(payload?.error || 'Không tải được danh sách bản mẫu.');
+        const picker = $('samplePicker');
+        picker.textContent = '';
+        const buttons = samples.map((sample, index) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.textContent = sample.label || `Mẫu ${index + 1}`;
+          button.title = sample.title || sample.label || '';
+          button.style.cssText = 'padding:4px 9px;font-size:11.5px;white-space:nowrap';
+          button.onclick = () => {
+            for (const other of picker.children) other.classList.toggle('on', other === button);
+            void loadSample(sample);
+          };
+          picker.appendChild(button);
+          return button;
+        });
+        buttons[0].classList.add('on');
+        await loadSample(samples[0]);
       })
       .catch((error) => {
         const message = error instanceof TypeError ? 'Không kết nối được máy chủ.' : (error instanceof Error ? error.message : String(error));
@@ -1240,7 +1300,7 @@ $('logBox').addEventListener('click', e => { const d = e.target.closest('.l'); i
 })();
 // builder bấm 🎥 lần nữa → tab này nhận đội hình mới qua hash
 window.addEventListener('hashchange', () => {
-  if (sampleUrl) return;
+  if (sampleIndexUrl) return;
   const h = new URLSearchParams(location.hash.slice(1)), txt = h.get('setup'); if (!txt) return;
   history.replaceState(null, '', location.pathname + location.search);
   $('setupText').value = txt; runFromText(txt, h.get('seed') ? +h.get('seed') : undefined);
