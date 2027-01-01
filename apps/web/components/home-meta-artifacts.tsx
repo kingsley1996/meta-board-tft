@@ -37,24 +37,29 @@ function compactGames(value: number): string {
   return String(value);
 }
 
-function snapshotRows(): { patch: string; rows: HomeMetaComp[] } {
-  const rows = (meta.comps as HomeMetaComp[])
+function snapshotRows(): { patch: string; groups: { tier: Tier; rows: HomeMetaComp[] }[] } {
+  const ranked = (meta.comps as HomeMetaComp[])
     .filter((comp) => (comp.tier === 'S' || comp.tier === 'A') && comp.stats.avg != null)
     .sort((a, b) => {
       const tier = (a.tier === 'S' ? 0 : 1) - (b.tier === 'S' ? 0 : 1);
       return tier || (a.stats.avg! - b.stats.avg!) || b.stats.games - a.stats.games;
     })
     .slice(0, 6);
-  return { patch: meta.source.patch, rows };
+  return {
+    patch: meta.source.patch,
+    groups: (['S', 'A'] as const)
+      .map((tier) => ({ tier, rows: ranked.filter((comp) => comp.tier === tier) }))
+      .filter((group) => group.rows.length),
+  };
 }
 
 export function HomeMetaArtifacts({ lang }: { lang: Lang }) {
   const t = messages[lang].home;
-  const { patch, rows } = snapshotRows();
+  const { patch, groups } = snapshotRows();
   const artifacts = getTopArtifacts(lang, 6, 4);
   const allArtifactsHref = bestInSlotHref(lang, { ...DEFAULT_BEST_IN_SLOT_QUERY, view: 'item', category: 'artifact' });
 
-  if (!rows.length || !artifacts.length) return null;
+  if (!groups.length || !artifacts.length) return null;
 
   return (
     <section data-section="home-meta-artifacts" className="grid items-stretch gap-4 lg:grid-cols-[1.06fr_1fr]">
@@ -72,57 +77,69 @@ export function HomeMetaArtifacts({ lang }: { lang: Lang }) {
           </Link>
         </div>
 
-        <div className="mt-3.5 grid flex-1 auto-rows-fr gap-2.5 sm:grid-cols-2">
-          {rows.map((comp) => {
-            const champion = championByName.get(comp.carry);
-            const title = lang === 'vi' && comp.titleVi ? comp.titleVi : comp.title;
-            const tier = comp.tier as Tier;
-            const units = comp.units
-              .map((unit) => ({ name: unit.name, champion: championByName.get(unit.name) }))
-              .filter((unit): unit is { name: string; champion: NonNullable<typeof unit.champion> } => Boolean(unit.champion))
-              .slice(0, 8);
-            return (
-              <Link
-                key={comp.slug}
-                href={`/${lang}/tierlist/comps/${comp.slug}`}
-                title={title}
-                className="smooth flex h-full min-w-0 flex-col rounded-lg border border-line/70 bg-page/40 p-2.5 hover:border-brand hover:bg-util/40"
+        <div className="mt-3.5 flex min-h-0 flex-1 flex-col gap-2.5">
+          {groups.map((group, groupIndex) => (
+            <div
+              key={group.tier}
+              className={`flex min-h-0 gap-2 ${groupIndex > 0 ? 'flex-1' : ''}`}
+            >
+              <div
+                className="flex w-10 shrink-0 flex-col items-center justify-center gap-0.5 rounded-lg border py-2"
+                style={{
+                  borderColor: `${tierColor[group.tier]}88`,
+                  background: `linear-gradient(180deg, ${tierColor[group.tier]}22, transparent 75%)`,
+                }}
               >
-                <div className="flex min-w-0 items-start gap-2.5">
-                  <UnitHex name={comp.carry} cost={champion?.cost ?? 1} icon={champion?.icon ?? null} size={40} />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-start gap-1.5">
-                      <span
-                        className="mt-px inline-flex h-[18px] min-w-[18px] shrink-0 items-center justify-center rounded px-1 font-display text-[10px] leading-none font-black"
-                        style={{ backgroundColor: tierColor[tier], color: '#160b05' }}
-                      >
-                        {comp.tier}
-                      </span>
-                      <p className="line-clamp-2 font-display text-sm leading-tight font-bold text-fog">{title}</p>
-                    </div>
-                    <p className="mt-0.5 truncate text-[10px] font-semibold tracking-wide text-mist uppercase">
-                      {comp.style} · {messages[lang].explorer.units(comp.units.length)}
-                    </p>
-                    <p className="mt-0.5 truncate text-[11px] text-mist">
-                      {t.metaCompsStat(comp.stats.avg!.toFixed(2), compactGames(comp.stats.games))}
-                    </p>
-                  </div>
-                </div>
-                <div className="mt-auto flex flex-nowrap items-center gap-1 overflow-hidden border-t border-line/60 pt-1.5">
-                  {units.map((unit) => (
-                    <UnitHex
-                      key={unit.name}
-                      name={unit.name}
-                      cost={unit.champion.cost}
-                      icon={unit.champion.icon}
-                      size={20}
-                      tip={false}
-                    />
-                  ))}
-                </div>
-              </Link>
-            );
-          })}
+                <span className="font-display text-2xl leading-none font-black" style={{ color: tierColor[group.tier] }}>
+                  {group.tier}
+                </span>
+                <span className="text-[8px] font-bold tracking-[0.14em] text-mist uppercase">Tier</span>
+              </div>
+              <div className="grid min-w-0 flex-1 auto-rows-fr gap-2.5 sm:grid-cols-2">
+                {group.rows.map((comp) => {
+                  const champion = championByName.get(comp.carry);
+                  const title = lang === 'vi' && comp.titleVi ? comp.titleVi : comp.title;
+                  const units = comp.units
+                    .map((unit) => ({ name: unit.name, champion: championByName.get(unit.name) }))
+                    .filter((unit): unit is { name: string; champion: NonNullable<typeof unit.champion> } => Boolean(unit.champion))
+                    .slice(0, 8);
+                  return (
+                    <Link
+                      key={comp.slug}
+                      href={`/${lang}/tierlist/comps/${comp.slug}`}
+                      title={title}
+                      className="smooth flex h-full min-w-0 flex-col rounded-lg border border-line/70 bg-page/40 p-2.5 hover:border-brand hover:bg-util/40"
+                    >
+                      <div className="flex min-w-0 items-start gap-2.5">
+                        <UnitHex name={comp.carry} cost={champion?.cost ?? 1} icon={champion?.icon ?? null} size={40} />
+                        <div className="min-w-0 flex-1">
+                          <p className="line-clamp-2 font-display text-sm leading-tight font-bold text-fog">{title}</p>
+                          <p className="mt-0.5 truncate text-[10px] font-semibold tracking-wide text-mist uppercase">
+                            {comp.style} · {messages[lang].explorer.units(comp.units.length)}
+                          </p>
+                          <p className="mt-0.5 truncate text-[11px] text-mist">
+                            {t.metaCompsStat(comp.stats.avg!.toFixed(2), compactGames(comp.stats.games))}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="mt-auto flex flex-nowrap items-center gap-1 overflow-hidden border-t border-line/60 pt-1.5">
+                        {units.map((unit) => (
+                          <UnitHex
+                            key={unit.name}
+                            name={unit.name}
+                            cost={unit.champion.cost}
+                            icon={unit.champion.icon}
+                            size={20}
+                            tip={false}
+                          />
+                        ))}
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
 
