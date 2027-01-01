@@ -13,10 +13,13 @@ export default async function LoginPage({
   searchParams: Promise<{ next?: string; mode?: string; google?: string; reason?: string }>;
 }) {
   const { lang } = await params;
-  // Signing in from the account menu goes to the profile; a stale /login visit
-  // while already signed in should not show the form again.
-  if (await currentUser()) redirect(`/${lang}/profile`);
   const query = await searchParams;
+  const explicitNext = typeof query.next === 'string' && query.next.length > 0;
+  const nextPath = explicitNext ? safeNextPath(query.next, lang) : `/${lang}/profile`;
+  // Signing in from the account menu goes to the profile; a stale /login visit
+  // while already signed in should not show the form again, unless the login
+  // flow carried a destination such as the comp simulator after OAuth.
+  if (await currentUser()) redirect(nextPath);
   const t = messages[lang].auth;
 
   return (
@@ -76,7 +79,8 @@ export default async function LoginPage({
         </aside>
         <LoginPanel
           lang={lang}
-          nextPath={safeNextPath(query.next, lang)}
+          nextPath={nextPath}
+          googleNext={explicitNext ? nextPath : null}
           initialMode={query.mode === 'signup' ? 'signup' : 'login'}
           googleState={query.google === 'error' ? 'error' : query.google === 'success' ? 'success' : null}
           reason={query.reason === 'simulate' ? 'simulate' : null}

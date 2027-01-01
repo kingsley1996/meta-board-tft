@@ -13,12 +13,14 @@ const inputClass =
 export function LoginPanel({
   lang,
   nextPath,
+  googleNext,
   initialMode,
   googleState,
   reason,
 }: {
   lang: Lang;
   nextPath: string;
+  googleNext?: string | null;
   initialMode: 'login' | 'signup';
   googleState: 'error' | 'success' | null;
   reason?: 'simulate' | null;
@@ -129,7 +131,7 @@ export function LoginPanel({
       </div>
       <form onSubmit={submit} className="flex flex-col gap-4">
         <a
-          href={`/api/auth/google/start?lang=${lang}`}
+          href={`/api/auth/google/start?lang=${lang}${googleNext ? `&next=${encodeURIComponent(googleNext)}` : ''}`}
           className="smooth flex min-h-[46px] items-center justify-center gap-2.5 rounded-[10px] border border-line bg-panel px-5 text-sm font-medium text-fog hover:border-brand"
         >
           <svg viewBox="0 0 24 24" aria-hidden className="h-4 w-4">

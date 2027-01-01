@@ -286,6 +286,24 @@ function googleOAuthConfigured(): boolean {
   return Boolean(process.env.GOOGLE_OAUTH_CLIENT_ID?.trim() && process.env.GOOGLE_OAUTH_CLIENT_SECRET?.trim());
 }
 
+function safeOAuthNext(value: unknown): string | null {
+  const raw = typeof value === 'string' ? value.trim() : '';
+  if (!raw || !raw.startsWith('/') || raw.startsWith('//') || raw.includes('\\')) return null;
+  return raw.slice(0, 2000);
+}
+
+function oauthStateCookie(state: string, next: string | null): string {
+  return next ? `${state}~${Buffer.from(next, 'utf8').toString('base64url')}` : state;
+}
+
+function readOAuthNext(encoded: string): string | null {
+  try {
+    return safeOAuthNext(Buffer.from(encoded, 'base64url').toString('utf8'));
+  } catch {
+    return null;
+  }
+}
+
 function googleRedirectUri(): string {
   // Default to the public web origin (AUTH_WEB_ORIGIN): the callback arrives
   // through the Next proxy, where req.host is the backend host, not the site.
@@ -296,7 +314,7 @@ function googleRedirectUri(): string {
 authRouter.get('/google/start', (req, res) => {
   if (!googleOAuthConfigured()) return res.status(503).json({ error: 'Google sign-in is not configured', code: 'google_not_configured' });
   const state = randomBytes(24).toString('base64url');
-  setOAuthStateCookie(res, state);
+  setOAuthStateCookie(res, oauthStateCookie(state, safeOAuthNext(req.query.next)));
   const params = new URLSearchParams({
     client_id: process.env.GOOGLE_OAUTH_CLIENT_ID!.trim(),
     redirect_uri: googleRedirectUri(),
@@ -310,8 +328,14 @@ authRouter.get('/google/start', (req, res) => {
 
 authRouter.get('/google/callback', async (req, res) => {
   const lang = readLang(req.query.lang);
-  const fail = (reason: string) => res.redirect(302, `${webOrigin}/${lang}/login?google=error&reason=${encodeURIComponent(reason)}`);
-  const expectedState = cookieValue(req.headers.cookie, OAUTH_STATE_COOKIE);
+  const stateCookie = cookieValue(req.headers.cookie, OAUTH_STATE_COOKIE);
+  const stateSep = stateCookie ? stateCookie.indexOf('~') : -1;
+  const expectedState = stateCookie ? (stateSep >= 0 ? stateCookie.slice(0, stateSep) : stateCookie) : '';
+  const nextPath = stateSep >= 0 ? readOAuthNext(stateCookie!.slice(stateSep + 1)) : null;
+  const fail = (reason: string) => res.redirect(
+    302,
+    `${webOrigin}/${lang}/login?google=error&reason=${encodeURIComponent(reason)}${nextPath ? `&next=${encodeURIComponent(nextPath)}` : ''}`,
+  );
   const providedState = typeof req.query.state === 'string' ? req.query.state : '';
   const code = typeof req.query.code === 'string' ? req.query.code : '';
   if (!expectedState || providedState !== expectedState || !code) return fail('state_mismatch');
@@ -373,5 +397,5 @@ authRouter.get('/google/callback', async (req, res) => {
   if (!user.email_verified_at) user = await markEmailVerified(user.id);
   const session = await createSession(user.id);
   setSessionCookie(res, session);
-  res.redirect(302, `${webOrigin}/${lang}/login?google=success`);
+  res.redirect(302, `${webOrigin}/${lang}/login?google=success${nextPath ? `&next=${encodeURIComponent(nextPath)}` : ''}`);
 });
