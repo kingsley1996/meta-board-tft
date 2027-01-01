@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { CompMap } from '@/components/comp-map';
 import { HomeMetaArtifacts } from '@/components/home-meta-artifacts';
+import { HomeSimulatorSpotlight } from '@/components/home-simulator-spotlight';
 import { CtaLink } from '@/components/ui';
 import { getCompMap } from '@/lib/comp-map';
 import type { Lang } from '@/lib/i18n';
@@ -58,6 +59,8 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
       </section>
 
       <HomeMetaArtifacts lang={lang} />
+
+      <HomeSimulatorSpotlight lang={lang} />
 
       <section data-section="assistant-spotlight" className="relative isolate flex flex-col gap-6 overflow-hidden rounded-2xl border border-brand/40 bg-gradient-to-br from-brand/20 via-panel to-panel p-5 shadow-[0_16px_48px_color-mix(in_srgb,var(--color-brand)_14%,transparent)] md:flex-row md:items-center md:justify-between md:p-8">
         <div className="hex absolute -top-16 -right-12 -z-10 h-56 w-48 rotate-12 bg-brand/10" />
