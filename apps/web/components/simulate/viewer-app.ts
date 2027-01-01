@@ -11,6 +11,8 @@ export function initViewer({ locale = {}, sampleIndexUrl, sampleLoginUrl, embed 
   const reduceMotion = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let __disposed = false;
   let disposeRenderer = () => {};
+  let loadTicker = 0;
+  let embedLoopTimer = 0;
   const listeners = [];
   const origAdd = EventTarget.prototype.addEventListener;
   EventTarget.prototype.addEventListener = function (type, listener, options) {
@@ -699,7 +701,7 @@ function drawFloatTexts(t) {
 }
 
 // ---------------- vòng lặp ----------------
-let lastTs = performance.now(), lastPanel = 0, embedLoopTimer = 0;
+let lastTs = performance.now(), lastPanel = 0;
 function frame(ts) {
   if (__disposed) return;
   const dt = Math.min(0.1, (ts - lastTs) / 1000); lastTs = ts;
@@ -736,7 +738,6 @@ let panelDirty = true;
 function seek(t) { if (!rec) return; T = clamp(t, 0, rec.end); panelDirty = true; }
 
 // ---------------- chạy trận ----------------
-let loadTicker = 0;
 let loadStartedAt = 0;
 function setBusyOverlay(title = 'Đang mô phỏng trận đấu…', detail = 'Đang tính toán combat') {
   const empty = $('empty');
