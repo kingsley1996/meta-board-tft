@@ -74,7 +74,7 @@ const root = new THREE.Group(); root.position.set(-CX, 0, -CZ); scene.add(root);
 const CAM_DEF = { fov: 34, pitch: 56, dist: 13.2, yaw: 0, tx: 0, tz: 0.35 };
 const CAM_RANGE = { fov: [15, 75, 0.5, 'Góc nhìn (°)'], pitch: [20, 90, 0.5, 'Nghiêng (°)'], dist: [5, 30, 0.1, 'Khoảng cách'],
   yaw: [-45, 45, 0.5, 'Xoay (°)'], tx: [-4, 4, 0.05, 'Dịch ngang'], tz: [-4, 4, 0.05, 'Dịch dọc'] };
-const cam = Object.assign({}, CAM_DEF, store.get('tftview.cam', {}));
+const cam = embed ? Object.assign({}, CAM_DEF) : Object.assign({}, CAM_DEF, store.get('tftview.cam', {}));
 function applyCamera() {
   const p = cam.pitch * Math.PI / 180, y = cam.yaw * Math.PI / 180;
   const tgt = new THREE.Vector3(cam.tx, 0, cam.tz);
@@ -1082,7 +1082,7 @@ glCanvas.addEventListener('pointermove', e => {
 glCanvas.addEventListener('pointerleave', () => { hoverUid = null; $('tip').hidden = true; });
 const endCamDrag = () => { if (camDrag) { camDrag = null; stage.classList.remove('grab'); store.set('tftview.cam', cam); renderCamSliders(); } };
 glCanvas.addEventListener('pointerup', endCamDrag); glCanvas.addEventListener('pointercancel', endCamDrag);
-glCanvas.addEventListener('wheel', e => { e.preventDefault(); cam.dist = clamp(cam.dist * (1 + Math.sign(e.deltaY) * 0.08), 5, 30); applyCamera(); store.set('tftview.cam', cam); renderCamSliders(); }, { passive: false });
+if (!embed) glCanvas.addEventListener('wheel', e => { e.preventDefault(); cam.dist = clamp(cam.dist * (1 + Math.sign(e.deltaY) * 0.08), 5, 30); applyCamera(); store.set('tftview.cam', cam); renderCamSliders(); }, { passive: false });
 
 // ---------------- bảng phân tích ----------------
 let curTab = 'unit';
