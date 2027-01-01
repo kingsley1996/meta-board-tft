@@ -23,10 +23,23 @@ export default async function Page({
   const locale = simulateLocale(lang);
   const traitIcons = Object.fromEntries(tft.traits.flatMap((trait) => (trait.icon ? [[trait.name, trait.icon]] : [])));
   const query = await searchParams;
+  const embed = query.embed === '1';
   const qs = new URLSearchParams();
-  for (const [key, value] of Object.entries(query)) if (typeof value === 'string') qs.set(key, value);
+  for (const [key, value] of Object.entries(query)) if (typeof value === 'string' && !(embed && key === 'embed')) qs.set(key, value);
   const next = `/${lang}/simulate${qs.size ? `?${qs}` : ''}`;
   const loginUrl = `/${lang}/login?next=${encodeURIComponent(next)}`;
+  if (embed) {
+    return (
+      <SimulateViewer
+        builderUrl={loginUrl}
+        homeUrl={`/${lang}`}
+        locale={locale}
+        sampleIndexUrl="/simulate/samples.json"
+        sampleLoginUrl={loginUrl}
+        embed
+      />
+    );
+  }
   if (!(await currentUser())) {
     if (qs.has('comp') || qs.has('vs')) redirect(`/${lang}/login?next=${encodeURIComponent(next)}&reason=simulate`);
     return (

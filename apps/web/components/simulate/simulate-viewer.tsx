@@ -12,22 +12,28 @@ export function SimulateViewer({
   locale,
   sampleIndexUrl,
   sampleLoginUrl,
+  embed = false,
 }: {
   builderUrl: string;
   homeUrl: string;
   locale: SimLocale;
   sampleIndexUrl?: string;
   sampleLoginUrl?: string;
+  embed?: boolean;
 }) {
   useEffect(() => {
     let cleanup: (() => void) | undefined;
     // Defer past React StrictMode's dev-only setup/cleanup/setup cycle so the legacy init runs once.
-    const timer = window.setTimeout(() => { cleanup = initViewer({ locale, sampleIndexUrl, sampleLoginUrl }); }, 0);
+    const timer = window.setTimeout(() => {
+      if (embed) document.documentElement.classList.add('embed');
+      cleanup = initViewer({ locale, sampleIndexUrl, sampleLoginUrl, embed });
+    }, 0);
     return () => {
       window.clearTimeout(timer);
+      document.documentElement.classList.remove('embed');
       cleanup?.();
     };
-  }, [locale, sampleIndexUrl, sampleLoginUrl]);
+  }, [locale, sampleIndexUrl, sampleLoginUrl, embed]);
 
   return (
     <>

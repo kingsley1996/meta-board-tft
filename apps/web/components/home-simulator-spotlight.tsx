@@ -1,24 +1,10 @@
 import Link from 'next/link';
-import { HomeSampleReplay } from '@/components/home-sample-replay';
-import preview from '@/lib/simulate-sample-preview.json' with { type: 'json' };
-import tft from '@tftiq/shared/data/tft.json' with { type: 'json' };
 import type { Lang } from '@/lib/i18n';
 import { messages } from '@/lib/messages';
 
-const championByName = new Map(tft.champions.map((champion) => [champion.name, champion]));
-
 export function HomeSimulatorSpotlight({ lang }: { lang: Lang }) {
   const t = messages[lang].home;
-  const units = preview.units.map((unit) => {
-    const champion = championByName.get(unit.name);
-    return {
-      uid: unit.uid,
-      name: unit.name,
-      team: unit.team as 0 | 1,
-      cost: champion?.cost ?? 1,
-      icon: champion?.icon ?? null,
-    };
-  });
+  const chips = [t.simulatorChipReplay, t.simulatorChipDamage, t.simulatorChipTimeline];
 
   return (
     <section
@@ -33,7 +19,7 @@ export function HomeSimulatorSpotlight({ lang }: { lang: Lang }) {
         style={{ backgroundImage: 'radial-gradient(circle at 78% 35%, rgba(255,107,61,.16), transparent 42%)' }}
       />
 
-      <div className="grid gap-7 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-center lg:gap-10">
+      <div className="grid gap-7 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:items-center lg:gap-10">
         <div className="min-w-0">
           <p className="flex items-center gap-2 text-[11px] font-bold tracking-[0.18em] text-brand uppercase">
             <span aria-hidden="true" className="inline-block h-1.5 w-1.5 rounded-full bg-brand shadow-[0_0_8px_var(--color-brand)]" />
@@ -67,23 +53,44 @@ export function HomeSimulatorSpotlight({ lang }: { lang: Lang }) {
           </div>
         </div>
 
-        <HomeSampleReplay
-          units={units}
-          times={preview.times}
-          hp={preview.hp}
-          duration={preview.duration}
-          winner={preview.winner as 0 | 1}
-          labels={{
-            lab: t.simulatorLab,
-            sample: t.simulatorSample,
-            blue: t.simulatorBlue,
-            red: t.simulatorRed,
-            winnerBlue: t.simulatorWinnerBlue,
-            winnerRed: t.simulatorWinnerRed,
-            chips: [t.simulatorChipReplay, t.simulatorChipDamage, t.simulatorChipTimeline],
-            caption: t.simulatorReplayCaption,
-          }}
-        />
+        <div className="relative min-w-0 overflow-hidden rounded-2xl border border-line bg-page/80 p-2.5 shadow-[0_18px_50px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.04)] sm:p-3">
+          <div aria-hidden="true" className="flex items-center justify-between gap-2 border-b border-line/70 px-1 pb-2.5">
+            <div className="flex min-w-0 items-center gap-2">
+              <span className="flex gap-1">
+                <span className="h-1.5 w-1.5 rounded-full bg-brand/80" />
+                <span className="h-1.5 w-1.5 rounded-full bg-mist/40" />
+                <span className="h-1.5 w-1.5 rounded-full bg-mist/25" />
+              </span>
+              <span className="truncate text-[10px] font-bold tracking-[0.14em] text-fog uppercase">{t.simulatorLab}</span>
+            </div>
+            <span className="flex shrink-0 items-center gap-1.5 rounded-full border border-brand/35 bg-brand/10 px-2 py-0.5 text-[9px] font-bold tracking-[0.12em] text-brand uppercase">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand" />
+              {t.simulatorSample}
+            </span>
+          </div>
+
+          <div className="mt-2 h-[300px] overflow-hidden rounded-xl border border-line/80 bg-page sm:h-[350px] xl:h-[365px]">
+            <iframe
+              src={`/${lang}/simulate?embed=1`}
+              title={t.simulatorFrameTitle}
+              loading="lazy"
+              className="h-full w-full border-0"
+            />
+          </div>
+
+          <div aria-hidden="true" className="mt-2.5 flex flex-wrap gap-1.5 px-0.5">
+            {chips.map((chip) => (
+              <span
+                key={chip}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-line/80 bg-panel/80 px-2 py-1 text-[9px] font-semibold tracking-wide text-mist uppercase sm:text-[10px]"
+              >
+                <span className="h-1 w-1 rounded-full bg-brand" />
+                {chip}
+              </span>
+            ))}
+          </div>
+          <p aria-hidden="true" className="mt-2 px-0.5 text-[9px] leading-relaxed text-mist/75">{t.simulatorReplayCaption}</p>
+        </div>
       </div>
     </section>
   );

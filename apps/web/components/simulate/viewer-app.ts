@@ -5,9 +5,10 @@ import { SET_DATA, SET_TRAITS, SET_ITEMS, SET_AUGMENTS, CHAMPION_DEFS, TRAIT_DEF
 import { SET_ICONS } from './legacy-icons';
 import { createRemote } from './remote';
 
-export function initViewer({ locale = {}, sampleIndexUrl, sampleLoginUrl }: { locale?: any; sampleIndexUrl?: string; sampleLoginUrl?: string } = {}) {
+export function initViewer({ locale = {}, sampleIndexUrl, sampleLoginUrl, embed = false }: { locale?: any; sampleIndexUrl?: string; sampleLoginUrl?: string; embed?: boolean } = {}) {
   const THREE = (globalThis as any).THREE;
   const REMOTE = createRemote();
+  const reduceMotion = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let __disposed = false;
   let disposeRenderer = () => {};
   const listeners = [];
@@ -53,6 +54,7 @@ let rec = null;            // bản ghi trận (recordBattle)
 let T = 0, playing = false, selected = null, hoverUid = null;
 const F = REC_F;
 const L = Object.assign({ bars: true, nums: true, names: true, targets: true, tiles: true, fx: true, skill: true, items: true }, store.get('tftview.layers.v2', {}));
+if (embed) { L.names = false; L.targets = false; L.skill = false; }
 // UI kỹ năng (tập trung): chỉ hiện hiệu ứng / đạn / số sát thương KỸ NĂNG của tướng đang chọn (chưa chọn → mọi tướng), ẩn đòn đánh thường
 const skillFocus = uid => selected == null || uid == null ? true : +uid === selected;
 const fxOn = () => L.fx || L.skill;
@@ -680,8 +682,8 @@ function drawFloatTexts(t) {
   // tên kỹ năng lúc bắt đầu cast + chữ A.fx.text
   const items = [];
   for (let k = evFrom(t - 0.9); k < rec.ev.length && rec.ev[k].t <= t; k++) { const e = rec.ev[k];
-    if (e.k === 'castStart' && (!L.skill || skillFocus(e.u))) items.push({ uid: e.u, txt: abName(rec.units[e.u].name) || 'Cast', col: '#ffc94a', age: (t - e.t) / 0.9 }); }
-  if (fxOn()) for (const f of rec.fx) if (f.kind === 'text' && (!L.skill || skillFocus(f.src || f.unit)) && t >= f.t0 && t <= f.t1) items.push({ uid: f.unit, txt: f.text, col: FXC[f.color] || '#fff', age: (t - f.t0) / Math.max(0.01, f.t1 - f.t0), lift: 1 });
+    if (!embed && e.k === 'castStart' && (!L.skill || skillFocus(e.u))) items.push({ uid: e.u, txt: abName(rec.units[e.u].name) || 'Cast', col: '#ffc94a', age: (t - e.t) / 0.9 }); }
+  if (!embed && fxOn()) for (const f of rec.fx) if (f.kind === 'text' && (!L.skill || skillFocus(f.src || f.unit)) && t >= f.t0 && t <= f.t1) items.push({ uid: f.unit, txt: f.text, col: FXC[f.color] || '#fff', age: (t - f.t0) / Math.max(0.01, f.t1 - f.t0), lift: 1 });
   const seenTxt = new Set();
   for (const it of items) {
     if (it.txt === undefined || it.txt === null) continue;
@@ -697,11 +699,23 @@ function drawFloatTexts(t) {
 }
 
 // ---------------- vòng lặp ----------------
-let lastTs = performance.now(), lastPanel = 0;
+let lastTs = performance.now(), lastPanel = 0, embedLoopTimer = 0;
 function frame(ts) {
   if (__disposed) return;
   const dt = Math.min(0.1, (ts - lastTs) / 1000); lastTs = ts;
-  if (rec && playing) { T += dt * +$('speed').value; if (T >= rec.end) { T = rec.end; playing = false; updatePlayBtn(); } }
+  if (rec && playing) {
+    T += dt * +$('speed').value;
+    if (T >= rec.end) {
+      T = rec.end; playing = false; updatePlayBtn();
+      if (embed && sampleIndexUrl && !reduceMotion) {
+        clearTimeout(embedLoopTimer);
+        embedLoopTimer = setTimeout(() => {
+          if (__disposed || playing || !rec || T < rec.end - 1e-6) return;
+          T = 0; playing = true; updatePlayBtn(); panelDirty = true;
+        }, 2600);
+      }
+    }
+  }
   if (rec) {
     usedKeys = new Set();
     drawUnits3D(T); drawProjectiles(T); drawFx(T); drawHits(T); drawSkillUI(T);
@@ -709,7 +723,13 @@ function frame(ts) {
   }
   renderer.render(scene, camera);
   drawHud(T);
-  if (rec) { updateTimeUI(); if (ts - lastPanel > (playing ? 150 : 0) || !playing) { if (panelDirty || playing) { renderPanel(); panelDirty = false; } lastPanel = ts; } }
+  if (rec) {
+    updateTimeUI();
+    if (!embed && (ts - lastPanel > (playing ? 150 : 0) || !playing)) {
+      if (panelDirty || playing) { renderPanel(); panelDirty = false; }
+      lastPanel = ts;
+    }
+  }
   if (!__disposed) requestAnimationFrame(frame);
 }
 let panelDirty = true;
@@ -749,7 +769,7 @@ function activateRecord(_rec, txt, seed, { persist = true, sample = false } = {}
   rec.setupText = txt;
   if (persist) store.set('tftview.setupText', txt);
   usedKeys = new Set(); sweepPool();
-  T = 0; playing = true; selected = null; panelDirty = true; logCache = null; buildHpSeries(); stableOrder = null;
+  T = 0; playing = !(embed && reduceMotion); selected = null; panelDirty = true; logCache = null; buildHpSeries(); stableOrder = null;
   hideOverlay(); updatePlayBtn();
   const cnt = tm => Object.values(rec.units).filter(u => u.team === tm && !u.summon).length;
   $('matchInfo').innerHTML = `${sample ? '<b>Bản mẫu</b> · ' : ''}seed <b>${seed}</b> · Xanh <b>${cnt(0)}</b> vs Đỏ <b>${cnt(1)}</b> · ${rec.winner === -1 ? 'Hòa' : '<b style="color:' + TEAM_COL[rec.winner] + '">' + TEAM_NAME[rec.winner] + ' thắng</b>'} · ${rec.end.toFixed(2)}s`;
@@ -758,6 +778,7 @@ function activateRecord(_rec, txt, seed, { persist = true, sample = false } = {}
 let sampleLoadToken = 0;
 const sampleCache = new Map();
 function configureSampleMode() {
+  if (embed) $('speed').value = '2';
   const lang = document.documentElement.lang || 'vi';
   const loginUrl = sampleLoginUrl || `/${lang}/login?next=${encodeURIComponent(location.pathname)}`;
   $('btnLogin')?.remove();
@@ -948,7 +969,12 @@ function updateTimeUI() {
   drawTimelineHead();
   const done = T >= rec.end - 1e-6;
   $('banner').hidden = !done;
-  if (done) $('banner').innerHTML = rec.winner === -1 ? 'Hòa' : `<span style="color:${TEAM_COL[rec.winner]}">${TEAM_NAME[rec.winner]} thắng</span> · ${rec.end.toFixed(2)}s`;
+  if (done) {
+    const english = document.documentElement.lang === 'en';
+    $('banner').innerHTML = rec.winner === -1
+      ? (english ? 'Draw' : 'Hòa')
+      : `<span style="color:${TEAM_COL[rec.winner]}">${english ? (rec.winner === 0 ? 'Blue wins' : 'Red wins') : `${TEAM_NAME[rec.winner]} thắng`}</span> · ${rec.end.toFixed(2)}s`;
+  }
 }
 // timeline: vạch cast (màu đội, trên) + tướng chết (dưới) + đầu phát
 const tl = $('tl'), tctx = tl.getContext('2d');
@@ -1312,6 +1338,7 @@ window.addEventListener('hashchange', () => {
   return () => {
     __disposed = true;
     clearInterval(loadTicker);
+    clearTimeout(embedLoopTimer);
     try { disposeRenderer(); } catch (e) {}
     for (const [target, type, listener, options] of listeners) target.removeEventListener(type, listener, options);
   };
