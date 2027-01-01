@@ -3,9 +3,10 @@ import { Worker } from 'node:worker_threads';
 import type { BattleInput } from '@tftiq/engine';
 
 type Encoding = 'br' | 'gzip' | 'identity';
-type SimulationResult = { json: string; body?: Buffer };
+export type SimulationTimings = { sim: number; ser: number; str: number; cmp: number };
+export type SimulationResult = { json: string; body?: Buffer; timings?: SimulationTimings };
 type WorkerMessage =
-  | { id: number; ok: true; json: string; body?: Uint8Array }
+  | { id: number; ok: true; json: string; body?: Uint8Array; timings?: SimulationTimings }
   | { id: number; ok: false; error: string };
 
 // Render's starter plan has half a CPU, so one worker is enough there; larger
@@ -57,7 +58,11 @@ function spawnSlot(): Slot {
     slot.resolve = null;
     slot.reject = null;
     if (message.ok) {
-      resolve?.({ json: message.json, ...(message.body ? { body: Buffer.from(message.body) } : {}) });
+      resolve?.({
+        json: message.json,
+        ...(message.body ? { body: Buffer.from(message.body) } : {}),
+        ...(message.timings ? { timings: message.timings } : {}),
+      });
     } else {
       console.error('simulation worker failed', message.error);
       reject?.(new Error('simulation failed'));

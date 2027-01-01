@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { promisify } from 'node:util';
 import { brotliCompress, constants as zlibConstants, gzip } from 'node:zlib';
 import { Router, type Request, type Response } from 'express';
-import { normalizeSimulateRequest, validateSimulateRequest } from '@tftiq/engine';
+import { normalizeSimulateRequest, serializeBattleRecord, simulateBattle, validateSimulateRequest } from '@tftiq/engine';
 import type { EngineDataset, SimulateRequest } from '@tftiq/engine';
 import { checkRateLimit } from './assistant/rate-limit.ts';
 import { currentAccountUser, type AuthedRequest } from './auth-routes.ts';
@@ -164,7 +164,29 @@ simulateRouter.post('/simulate', async (req, res) => {
   const cached = cachedSimulation(cacheKey);
   if (cached !== undefined) return sendSimulation(req, res, cached, 'hit');
   const encoding = pickEncoding(req);
-  let result: { json: string; body?: Buffer };
+  if (req.query.inline === '1') {
+    const startedAt = performance.now();
+    const record = simulateBattle(dataset, input);
+    const t1 = performance.now();
+    const serialized = serializeBattleRecord(dataset, record);
+    const t2 = performance.now();
+    const json = JSON.stringify({ rec: serialized, warnings: record.warnings });
+    const t3 = performance.now();
+    const entry: CachedSimulation = { json, encodings: {} };
+    cacheSimulation(cacheKey, entry);
+    if (encoding !== 'identity') await encodeSimulation(entry, encoding);
+    const t4 = performance.now();
+    res.set('Server-Timing', [
+      `sim;dur=${(t1 - startedAt).toFixed(1)}`,
+      `ser;dur=${(t2 - t1).toFixed(1)}`,
+      `str;dur=${(t3 - t2).toFixed(1)}`,
+      `cmp;dur=${(t4 - t3).toFixed(1)}`,
+      'mode;desc=inline',
+    ].join(', '));
+    return sendSimulation(req, res, entry, 'miss');
+  }
+  const startedAt = performance.now();
+  let result: { json: string; body?: Buffer; timings?: { sim: number; ser: number; str: number; cmp: number } };
   try {
     result = await simulateInPool(input, encoding);
   } catch (error) {
@@ -172,6 +194,19 @@ simulateRouter.post('/simulate', async (req, res) => {
       return res.status(503).json({ error: 'busy', retryAfter: 1 });
     }
     throw error;
+  }
+  const poolMs = performance.now() - startedAt;
+  const timings = result.timings;
+  if (timings) {
+    const workMs = timings.sim + timings.ser + timings.str + timings.cmp;
+    res.set('Server-Timing', [
+      `sim;dur=${timings.sim.toFixed(1)}`,
+      `ser;dur=${timings.ser.toFixed(1)}`,
+      `str;dur=${timings.str.toFixed(1)}`,
+      `cmp;dur=${timings.cmp.toFixed(1)}`,
+      `ipc;dur=${Math.max(0, poolMs - workMs).toFixed(1)}`,
+      'mode;desc=worker',
+    ].join(', '));
   }
   const entry: CachedSimulation = { json: result.json, encodings: {} };
   if (encoding !== 'identity' && result.body) entry.encodings[encoding] = result.body;
