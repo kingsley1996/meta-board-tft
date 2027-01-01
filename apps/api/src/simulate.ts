@@ -170,7 +170,16 @@ simulateRouter.post('/simulate', async (req, res) => {
     let loop = 1;
     for (let i = 0; i < 20_000_000; i += 1) loop = (Math.imul(loop, 1664525) + 1013904223) | 0;
     const loopMs = performance.now() - loopStart;
-    res.set('x-sim-cpu', `${process.version}|${availableParallelism()}|${cpus()[0]?.model ?? 'unknown'}|loop=${loopMs.toFixed(1)}ms|${loop}`);
+    const allocStart = performance.now();
+    let allocTotal = 0;
+    for (let round = 0; round < 20; round += 1) {
+      const rows: Array<{ id: number; hp: number; name: string }> = [];
+      for (let j = 0; j < 100_000; j += 1) rows.push({ id: j, hp: j * 2, name: `u${j}` });
+      allocTotal += rows.length;
+    }
+    const allocMs = performance.now() - allocStart;
+    const mem = process.memoryUsage();
+    res.set('x-sim-cpu', `${process.version}|${availableParallelism()}|${cpus()[0]?.model ?? 'unknown'}|loop=${loopMs.toFixed(1)}ms|alloc=${allocMs.toFixed(1)}ms|rss=${(mem.rss / 1048576).toFixed(0)}MB|heap=${(mem.heapUsed / 1048576).toFixed(0)}MB|${loop}|${allocTotal}`);
     const startedAt = performance.now();
     const record = simulateBattle(dataset, input);
     const t1 = performance.now();
