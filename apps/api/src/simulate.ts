@@ -12,6 +12,16 @@ import { pool } from './db.ts';
 import { sharedDataPath } from './shared-data.ts';
 import { SimulateBusyError, simulateInPool } from './simulate-pool.ts';
 
+function cgroupSnapshot(): { quota: string; throttledUsec: number; usageUsec: number } {
+  try {
+    const stat = readFileSync('/sys/fs/cgroup/cpu.stat', 'utf8');
+    const num = (key: string) => Number(stat.match(new RegExp(`^${key}\\s+(\\d+)`, 'm'))?.[1] ?? 0);
+    return { quota: readFileSync('/sys/fs/cgroup/cpu.max', 'utf8').trim().replace(/\s+/g, '/'), throttledUsec: num('throttled_usec'), usageUsec: num('usage_usec') };
+  } catch {
+    return { quota: 'n/a', throttledUsec: -1, usageUsec: -1 };
+  }
+}
+
 const datasetPath = sharedDataPath('set19.dataset.json');
 const datasetRaw = readFileSync(datasetPath, 'utf8');
 const dataset = JSON.parse(datasetRaw) as EngineDataset;
@@ -166,6 +176,7 @@ simulateRouter.post('/simulate', async (req, res) => {
   if (cached !== undefined) return sendSimulation(req, res, cached, 'hit');
   const encoding = pickEncoding(req);
   if (req.query.inline === '1') {
+    const cg0 = cgroupSnapshot();
     const loopStart = performance.now();
     let loop = 1;
     for (let i = 0; i < 20_000_000; i += 1) loop = (Math.imul(loop, 1664525) + 1013904223) | 0;
@@ -179,7 +190,7 @@ simulateRouter.post('/simulate', async (req, res) => {
     }
     const allocMs = performance.now() - allocStart;
     const mem = process.memoryUsage();
-    res.set('x-sim-cpu', `${process.version}|${availableParallelism()}|${cpus()[0]?.model ?? 'unknown'}|loop=${loopMs.toFixed(1)}ms|alloc=${allocMs.toFixed(1)}ms|rss=${(mem.rss / 1048576).toFixed(0)}MB|heap=${(mem.heapUsed / 1048576).toFixed(0)}MB|${loop}|${allocTotal}`);
+    const cg1 = cgroupSnapshot();
     const startedAt = performance.now();
     const record = simulateBattle(dataset, input);
     const t1 = performance.now();
@@ -191,6 +202,22 @@ simulateRouter.post('/simulate', async (req, res) => {
     cacheSimulation(cacheKey, entry);
     if (encoding !== 'identity') await encodeSimulation(entry, encoding);
     const t4 = performance.now();
+    const cg2 = cgroupSnapshot();
+    res.set('x-sim-cpu', [
+      process.version,
+      availableParallelism(),
+      cpus()[0]?.model ?? 'unknown',
+      `quota=${cg0.quota}`,
+      `pool=${process.env.UV_THREADPOOL_SIZE ?? 'default'}`,
+      `loop=${loopMs.toFixed(1)}ms`,
+      `alloc=${allocMs.toFixed(1)}ms`,
+      `rss=${(mem.rss / 1048576).toFixed(0)}MB`,
+      `heap=${(mem.heapUsed / 1048576).toFixed(0)}MB`,
+      `thrAlloc=${((cg1.throttledUsec - cg0.throttledUsec) / 1000).toFixed(0)}ms`,
+      `cpuAlloc=${((cg1.usageUsec - cg0.usageUsec) / 1000).toFixed(0)}ms`,
+      `thrSim=${((cg2.throttledUsec - cg1.throttledUsec) / 1000).toFixed(0)}ms`,
+      `cpuSim=${((cg2.usageUsec - cg1.usageUsec) / 1000).toFixed(0)}ms`,
+    ].join('|'));
     res.set('Server-Timing', [
       `sim;dur=${(t1 - startedAt).toFixed(1)}`,
       `ser;dur=${(t2 - t1).toFixed(1)}`,
