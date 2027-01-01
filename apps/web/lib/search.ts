@@ -1,6 +1,6 @@
 import tft from '@tftiq/shared/data/tft.json' with { type: 'json' };
 import meta from '@tftiq/shared/data/meta.json' with { type: 'json' };
-import { bestInSlotHref, DEFAULT_BEST_IN_SLOT_QUERY, getBestInSlotData, type BestInSlotCategory } from './best-in-slot.ts';
+import { bestInSlotHref, DEFAULT_BEST_IN_SLOT_QUERY, getBestInSlotData, type BestInSlotCategory, type BestInSlotGrade } from './best-in-slot.ts';
 import { messages } from './messages.ts';
 import type { Lang } from './i18n.ts';
 import { lootCategories, lootLocalCards } from './loot.ts';
@@ -10,6 +10,12 @@ import { translateText } from './translate.ts';
 
 export type SearchKind = 'champion' | 'item' | 'bestInSlot' | 'augment' | 'trait' | 'comp' | 'table' | 'tool';
 
+export type SearchPreviewUnit = {
+  name: string;
+  icon: string | null;
+  grade: BestInSlotGrade;
+};
+
 export type SearchResult = {
   id: string;
   kind: SearchKind;
@@ -17,6 +23,7 @@ export type SearchResult = {
   subtitle: string;
   icon: string | null;
   href: string;
+  preview?: SearchPreviewUnit[];
 };
 
 type Entry = SearchResult & { terms: string };
@@ -68,7 +75,23 @@ function buildIndex(lang: Lang): Entry[] {
     });
   }
 
-  const bestInSlotItems = new Set(getBestInSlotData(lang).items.map((item) => item.name));
+  const slotData = getBestInSlotData(lang);
+  const slotUnitByName = new Map(slotData.units.map((unit) => [unit.name, unit]));
+  const slotPairs = new Map<string, { name: string; icon: string | null; grade: BestInSlotGrade; score: number }[]>();
+  for (const pair of slotData.pairs) {
+    const unit = slotUnitByName.get(pair.unit);
+    if (!unit) continue;
+    const list = slotPairs.get(pair.item) ?? [];
+    list.push({ name: unit.display, icon: unit.icon, grade: pair.grade, score: pair.score });
+    slotPairs.set(pair.item, list);
+  }
+  const slotPreview = new Map<string, SearchPreviewUnit[]>();
+  for (const [item, list] of slotPairs) {
+    slotPreview.set(
+      item,
+      [...list].sort((a, b) => b.score - a.score || a.name.localeCompare(b.name, lang)).slice(0, 4).map(({ name, icon, grade }) => ({ name, icon, grade })),
+    );
+  }
   for (const item of tft.items) {
     const name = itemName(item.name, lang);
     const category =
@@ -91,7 +114,8 @@ function buildIndex(lang: Lang): Entry[] {
       terms: normalize([name, item.name, category, item.category].join(' ')),
     });
     const slotCategory = BEST_IN_SLOT_CATEGORY[item.category];
-    if (slotCategory && bestInSlotItems.has(item.name)) {
+    const preview = slotPreview.get(item.name);
+    if (slotCategory && preview?.length) {
       entries.push({
         id: `best-in-slot:${item.slug}`,
         kind: 'bestInSlot',
@@ -99,6 +123,7 @@ function buildIndex(lang: Lang): Entry[] {
         subtitle: `${t.nav.bestInSlot} · ${t.bestInSlot.categories[slotCategory]}`,
         icon: item.icon,
         href: bestInSlotHref(lang, { ...DEFAULT_BEST_IN_SLOT_QUERY, view: 'item', category: slotCategory, search: item.name }),
+        preview,
         terms: normalize([name, item.name, category, t.nav.bestInSlot, category].join(' ')),
       });
     }

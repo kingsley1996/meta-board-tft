@@ -65,6 +65,9 @@ test('item searches also link to that item in best-in-slot', () => {
   assert.ok(enSlot, 'expected a best-in-slot result for an artifact');
   assert.equal(enSlot.href, '/en/best-in-slot?view=equip&equip=artifact&sort=rating&cost=all&heroType=all&q=Gambler%27s+Blade');
   assert.equal(enSlot.name, "Gambler's Blade");
+  assert.ok(enSlot.preview?.length && enSlot.preview.length <= 4);
+  assert.deepEqual(enSlot.preview?.map((unit) => unit.grade), ['S+', 'S', 'S', 'S']);
+  assert.ok(enSlot.preview?.[0]?.icon);
 
   const vi = search('vi', 'Kiếm Của Tay Bạc');
   const viSlot = vi.find((result) => result.kind === 'bestInSlot');

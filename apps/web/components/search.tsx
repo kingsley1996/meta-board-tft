@@ -143,6 +143,66 @@ export function Search({ lang, labels }: { lang: Lang; labels: SearchLabels }) {
                 <p className="px-4 pt-2 pb-1 text-[11px] font-semibold uppercase tracking-wide text-mist">{labels.searchKinds[group.kind]}</p>
                 {group.items.map((result) => {
                   const index = ordered.indexOf(result);
+                  if (result.kind === 'bestInSlot' && result.preview?.length) {
+                    return (
+                      <Link
+                        key={result.id}
+                        id={`search-option-${result.id}`}
+                        href={result.href}
+                        role="option"
+                        aria-selected={index === active}
+                        onMouseEnter={() => setActive(index)}
+                        onClick={() => setOpen(false)}
+                        className={`smooth mx-2 my-1 block rounded-lg border p-2.5 ${
+                          index === active ? 'border-brand bg-util' : 'border-line/80 bg-page/50 hover:border-brand hover:bg-util/60'
+                        }`}
+                      >
+                        <span className="flex items-center gap-2.5">
+                          {result.icon ? (
+                            <img src={result.icon} alt="" loading="lazy" className="h-9 w-9 shrink-0 rounded-md object-cover" />
+                          ) : (
+                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-util text-xs font-bold text-mist">
+                              {result.name.slice(0, 2).toUpperCase()}
+                            </span>
+                          )}
+                          <span className="min-w-0 flex-1">
+                            <span className="block truncate text-sm font-semibold text-fog">{result.name}</span>
+                            {result.subtitle ? <span className="block truncate text-xs text-mist">{result.subtitle}</span> : null}
+                          </span>
+                          <span aria-hidden="true" className="shrink-0 text-sm text-mist">
+                            {'\u2192'}
+                          </span>
+                        </span>
+                        <span className="mt-2 grid grid-cols-2 gap-1.5 border-t border-line/60 pt-2">
+                          {result.preview.map((unit) => (
+                            <span key={unit.name} className="flex min-w-0 items-center gap-1.5 rounded-md bg-panel/70 px-1.5 py-1">
+                              <span className="relative inline-flex shrink-0">
+                                {unit.icon ? (
+                                  <img src={unit.icon} alt="" loading="lazy" className="h-7 w-7 rounded-full border border-line object-cover" />
+                                ) : (
+                                  <span className="grid h-7 w-7 place-items-center rounded-full bg-util text-[9px] font-bold text-mist">
+                                    {unit.name.slice(0, 2).toUpperCase()}
+                                  </span>
+                                )}
+                                <span
+                                  className={`pointer-events-none absolute -top-1 -right-1 inline-flex h-[15px] min-w-[19px] items-center justify-center rounded border px-0.5 font-display text-[8px] leading-none font-bold shadow-[0_1px_3px_rgba(0,0,0,0.5)] ${
+                                    unit.grade === 'S+'
+                                      ? 'border-[var(--color-brand)] bg-[var(--color-brand)] text-[var(--color-on-brand)]'
+                                      : unit.grade === 'S'
+                                        ? 'border-[var(--color-tier-a)] bg-[var(--color-tier-a)] text-[#160b05]'
+                                        : 'border-[var(--color-tier-b)] bg-[var(--color-tier-b)] text-[#160b05]'
+                                  }`}
+                                >
+                                  {unit.grade}
+                                </span>
+                              </span>
+                              <span className="min-w-0 truncate text-[11px] font-medium text-fog">{unit.name}</span>
+                            </span>
+                          ))}
+                        </span>
+                      </Link>
+                    );
+                  }
                   return (
                     <Link
                       key={result.id}
