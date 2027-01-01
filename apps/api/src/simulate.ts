@@ -1,5 +1,6 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { availableParallelism, cpus } from 'node:os';
 import { promisify } from 'node:util';
 import { brotliCompress, constants as zlibConstants, gzip } from 'node:zlib';
 import { Router, type Request, type Response } from 'express';
@@ -165,6 +166,11 @@ simulateRouter.post('/simulate', async (req, res) => {
   if (cached !== undefined) return sendSimulation(req, res, cached, 'hit');
   const encoding = pickEncoding(req);
   if (req.query.inline === '1') {
+    const loopStart = performance.now();
+    let loop = 1;
+    for (let i = 0; i < 20_000_000; i += 1) loop = (Math.imul(loop, 1664525) + 1013904223) | 0;
+    const loopMs = performance.now() - loopStart;
+    res.set('x-sim-cpu', `${process.version}|${availableParallelism()}|${cpus()[0]?.model ?? 'unknown'}|${loop}`);
     const startedAt = performance.now();
     const record = simulateBattle(dataset, input);
     const t1 = performance.now();
