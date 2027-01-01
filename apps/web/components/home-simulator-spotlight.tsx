@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { HomeSimulatorFrame } from '@/components/home-simulator-frame';
 import type { Lang } from '@/lib/i18n';
 import { messages } from '@/lib/messages';
 
@@ -70,11 +71,11 @@ export function HomeSimulatorSpotlight({ lang }: { lang: Lang }) {
           </div>
 
           <div className="mt-2 h-[300px] overflow-hidden rounded-xl border border-line/80 bg-page sm:h-[350px] xl:h-[365px]">
-            <iframe
+            <HomeSimulatorFrame
               src={`/${lang}/simulate?embed=1`}
               title={t.simulatorFrameTitle}
-              loading="lazy"
-              className="h-full w-full border-0"
+              poster="/images/tft/simulator-poster.jpg"
+              loadingLabel={t.simulatorLoading}
             />
           </div>
 
