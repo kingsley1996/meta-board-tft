@@ -8,7 +8,7 @@ import { deleteGuide, guideExists, isGuideKind, listGuides, validateGuidePayload
 import { assistantRouter } from './assistant/index.ts';
 import { translateText } from './assistant/translate.ts';
 import { voiceRouter } from './voice.ts';
-import { simulateRouter } from './simulate.ts';
+import { SIMULATION_VERSION, simulateRouter } from './simulate.ts';
 import { authRouter, currentAccountUser, currentSessionUser, type AuthedRequest } from './auth-routes.ts';
 import { membershipRouter } from './membership/routes.ts';
 import { adminMembershipRouter } from './membership/admin-routes.ts';
@@ -62,13 +62,13 @@ if (trustProxy) app.set('trust proxy', /^\d+$/.test(trustProxy) ? Number(trustPr
 // must not make the platform restart a service that is otherwise fine.
 // /api/health/ready is the one to watch when a deploy is rolling out.
 app.get('/api/health', (_req, res) => {
-  res.json({ ok: true });
+  res.json({ ok: true, sim: SIMULATION_VERSION });
 });
 
 app.get('/api/health/ready', async (_req, res) => {
   try {
     await pool.query('SELECT 1');
-    res.json({ ok: true });
+    res.json({ ok: true, sim: SIMULATION_VERSION });
   } catch (error) {
     res.status(503).json({ ok: false, error: error instanceof Error ? error.message : 'database unavailable' });
   }

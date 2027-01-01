@@ -47,6 +47,39 @@ test('returns a combat record for a valid setup', async (t) => {
   assert.ok(Array.isArray(res.body.warnings));
 });
 
+test('compresses responses and caches encoded variants with a data version', async (t) => {
+  const base = await withServer(t);
+  const body = { ...VALID, seed: 987654 };
+  const send = async (encoding: string) => {
+    const res = await fetch(`${base}/api/simulate`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'accept-encoding': encoding },
+      body: JSON.stringify(body),
+    });
+    return {
+      encoding: res.headers.get('content-encoding'),
+      cache: res.headers.get('x-simulate-cache'),
+      version: res.headers.get('x-sim-version'),
+      vary: res.headers.get('vary'),
+      body: (await res.json()) as Record<string, unknown>,
+    };
+  };
+  const br = await send('br');
+  assert.equal(br.encoding, 'br');
+  assert.equal(br.cache, 'miss');
+  assert.match(br.version ?? '', /^[0-9a-f]{12}\./);
+  assert.match(br.vary ?? '', /Accept-Encoding/i);
+  assert.ok(br.body.rec);
+  const gzip = await send('gzip');
+  assert.equal(gzip.encoding, 'gzip');
+  assert.equal(gzip.cache, 'hit');
+  assert.deepEqual(gzip.body, br.body);
+  const identity = await send('identity');
+  assert.equal(identity.encoding, null);
+  assert.equal(identity.cache, 'hit');
+  assert.deepEqual(identity.body, br.body);
+});
+
 test('reuses an identical simulated setup from cache', async (t) => {
   const base = await withServer(t);
   const body = { ...VALID, seed: 424242 };

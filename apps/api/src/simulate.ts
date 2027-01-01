@@ -1,5 +1,7 @@
-import { randomBytes } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { promisify } from 'node:util';
+import { brotliCompress, constants as zlibConstants, gzip } from 'node:zlib';
 import { Router, type Request, type Response } from 'express';
 import { normalizeSimulateRequest, serializeBattleRecord, simulateBattle, validateSimulateRequest } from '@tftiq/engine';
 import type { EngineDataset, SimulateRequest } from '@tftiq/engine';
@@ -8,7 +10,14 @@ import { currentAccountUser, type AuthedRequest } from './auth-routes.ts';
 import { pool } from './db.ts';
 import { sharedDataPath } from './shared-data.ts';
 
-const dataset = JSON.parse(readFileSync(sharedDataPath('set19.dataset.json'), 'utf8')) as EngineDataset;
+const datasetPath = sharedDataPath('set19.dataset.json');
+const datasetRaw = readFileSync(datasetPath, 'utf8');
+const dataset = JSON.parse(datasetRaw) as EngineDataset;
+// Cache keys, client caches and local-vs-prod diffs all key off this version;
+// the dataset hash catches data refreshes that don't change the commit.
+const DATASET_SHA = createHash('sha256').update(datasetRaw).digest('hex').slice(0, 12);
+const ENGINE_COMMIT = (process.env.RENDER_GIT_COMMIT ?? process.env.VERCEL_GIT_COMMIT_SHA ?? 'dev').slice(0, 8);
+export const SIMULATION_VERSION = `${DATASET_SHA}.${ENGINE_COMMIT}`;
 
 // The engine is synchronous, so every battle holds the single API process until
 // it finishes (~0.2–0.6 s). Caps: 12 requests per minute per IP and 60 per minute
@@ -39,12 +48,34 @@ function ensureShareTable(): Promise<void> {
 // Simulations are deterministic for a normalized input. Keeping the last few
 // payloads makes repeat views of the same board (the viewer's default demo, a
 // shared comp link, pressing Start twice) answer without the CPU-bound rerun.
+// Encoded variants are cached next to the JSON so a cache hit never compresses
+// again; 8v8 records are ~1.5 MB JSON but ~90 KB gzip / ~70 KB brotli.
+type Encoding = 'br' | 'gzip';
+type CachedSimulation = { json: string; encodings: Partial<Record<Encoding, Buffer>> };
 const CACHE_MAX_ENTRIES = 16;
 const CACHE_MAX_CHARS = 24_000_000;
-const simulationCache = new Map<string, string>();
+const simulationCache = new Map<string, CachedSimulation>();
 let cachedChars = 0;
 
-function cachedSimulation(key: string): string | undefined {
+const gzipAsync = promisify(gzip);
+const brotliAsync = promisify(brotliCompress);
+
+async function encodeSimulation(entry: CachedSimulation, encoding: Encoding): Promise<Buffer> {
+  const cached = entry.encodings[encoding];
+  if (cached) return cached;
+  const encoded = encoding === 'br'
+    ? await brotliAsync(entry.json, { params: { [zlibConstants.BROTLI_PARAM_QUALITY]: 4 } })
+    : await gzipAsync(entry.json, { level: 6 });
+  entry.encodings[encoding] = encoded;
+  return encoded;
+}
+
+function pickEncoding(req: Request): Encoding | 'identity' {
+  const chosen = req.acceptsEncodings('br', 'gzip', 'identity');
+  return chosen === 'br' || chosen === 'gzip' ? chosen : 'identity';
+}
+
+function cachedSimulation(key: string): CachedSimulation | undefined {
   const hit = simulationCache.get(key);
   if (hit === undefined) return undefined;
   simulationCache.delete(key);
@@ -52,19 +83,43 @@ function cachedSimulation(key: string): string | undefined {
   return hit;
 }
 
-function cacheSimulation(key: string, payload: string): void {
-  if (payload.length > 4_000_000) return;
-  simulationCache.set(key, payload);
-  cachedChars += payload.length;
+function cacheSimulation(key: string, entry: CachedSimulation): void {
+  if (entry.json.length > 4_000_000) return;
+  simulationCache.set(key, entry);
+  cachedChars += entry.json.length;
   while (simulationCache.size > CACHE_MAX_ENTRIES || cachedChars > CACHE_MAX_CHARS) {
     const oldest = simulationCache.entries().next().value;
     if (!oldest) break;
     simulationCache.delete(oldest[0]);
-    cachedChars -= oldest[1].length;
+    cachedChars -= oldest[1].json.length;
   }
 }
 
+async function sendSimulation(
+  req: Request,
+  res: Response,
+  entry: CachedSimulation,
+  cacheStatus: 'hit' | 'miss',
+): Promise<void> {
+  res.set('x-simulate-cache', cacheStatus);
+  res.vary('Accept-Encoding');
+  res.set('Cache-Control', 'private, no-store');
+  const encoding = pickEncoding(req);
+  if (encoding === 'identity') {
+    res.type('application/json').send(entry.json);
+    return;
+  }
+  const encoded = await encodeSimulation(entry, encoding);
+  res.type('application/json');
+  res.set('Content-Encoding', encoding);
+  res.send(encoded);
+}
+
 export const simulateRouter = Router();
+simulateRouter.use((_req, res, next) => {
+  res.set('x-sim-version', SIMULATION_VERSION);
+  next();
+});
 
 async function requireAccount(req: Request, res: Response): Promise<boolean> {
   const authed = req as AuthedRequest;
@@ -104,15 +159,14 @@ simulateRouter.post('/simulate', async (req, res) => {
     return res.status(400).json({ error: (error as Error).message });
   }
   const input = normalizeSimulateRequest(dataset, request);
-  const cacheKey = JSON.stringify(input);
+  const cacheKey = `${SIMULATION_VERSION}:${JSON.stringify(input)}`;
   const cached = cachedSimulation(cacheKey);
-  if (cached !== undefined) {
-    return res.type('application/json').set('x-simulate-cache', 'hit').send(cached);
-  }
+  if (cached !== undefined) return sendSimulation(req, res, cached, 'hit');
   const record = simulateBattle(dataset, input);
   const payload = JSON.stringify({ rec: serializeBattleRecord(dataset, record), warnings: record.warnings });
-  cacheSimulation(cacheKey, payload);
-  return res.type('application/json').set('x-simulate-cache', 'miss').send(payload);
+  const entry: CachedSimulation = { json: payload, encodings: {} };
+  cacheSimulation(cacheKey, entry);
+  return sendSimulation(req, res, entry, 'miss');
 });
 
 // Save a setup text behind a short link. The setup is tiny; the viewer recomputes
