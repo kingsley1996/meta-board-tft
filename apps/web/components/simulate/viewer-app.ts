@@ -568,7 +568,7 @@ function drawHud(t) {
   const i = fIdx(t), fr = rec.frames[i];
   // đường tới mục tiêu
   if (L.targets) for (const uid in fr.u) {
-    const a = fr.u[uid]; if (isDeadArr(a) || a[F.TARGET] == null) continue;
+    const a = uAt(uid, i); if (!a || isDeadArr(a) || a[F.TARGET] == null) continue;
     const p = uLerp(uid, t), q = uLerp(a[F.TARGET], t); if (!p || !q || isDeadArr(q.a)) continue;
     const s0 = project(p.x, p.y, 0.05), s1 = project(q.x, q.y, 0.05);
     hctx.strokeStyle = rec.units[uid].team ? 'rgba(230,103,103,.45)' : 'rgba(57,135,229,.5)'; hctx.setLineDash([5, 5]); hctx.lineWidth = 1.5;
