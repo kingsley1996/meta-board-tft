@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T06:50:39.323Z",
+  "generatedAt": "2027-01-01T08:50:28.347Z",
   "latestPatch": "19.2",
   "livePatch": "19.2",
   "patches": [
@@ -898,15 +898,15 @@
           "direction": "adjust"
         },
         {
-          "ref": "TFT5_Item_BloodthirsterRadiant",
-          "slug": "tft5-item-bloodthirsterradiant",
+          "ref": "DA_BloodthirsterRadiant",
+          "slug": "da-bloodthirsterradiant",
           "kind": "item",
           "table": "items",
           "name": {
             "en": "Radiant Bloodthirster",
             "vi": "Huyết Kiếm Ánh Sáng"
           },
-          "icon": "/tft/set19/items/t_bloodthirster.png",
+          "icon": "/tft/items/da-bloodthirsterradiant.png",
           "cost": null,
           "day": null,
           "dayDate": null,
@@ -923,15 +923,15 @@
           }
         },
         {
-          "ref": "TFT5_Item_BloodthirsterRadiant",
-          "slug": "tft5-item-bloodthirsterradiant",
+          "ref": "DA_BloodthirsterRadiant",
+          "slug": "da-bloodthirsterradiant",
           "kind": "item",
           "table": "items",
           "name": {
             "en": "Radiant Bloodthirster",
             "vi": "Huyết Kiếm Ánh Sáng"
           },
-          "icon": "/tft/set19/items/t_bloodthirster.png",
+          "icon": "/tft/items/da-bloodthirsterradiant.png",
           "cost": null,
           "day": null,
           "dayDate": null,
@@ -948,15 +948,15 @@
           }
         },
         {
-          "ref": "TFT5_Item_BlueBuffRadiant",
-          "slug": "tft5-item-bluebuffradiant",
+          "ref": "DA_BlueBuffRadiant",
+          "slug": "da-bluebuffradiant",
           "kind": "item",
           "table": "items",
           "name": {
             "en": "Radiant Blue Buff",
             "vi": "Bùa Xanh Ánh Sáng"
           },
-          "icon": "/tft/set19/items/t_bluebuff.png",
+          "icon": "/tft/items/da-bluebuffradiant.png",
           "cost": null,
           "day": null,
           "dayDate": null,
@@ -973,15 +973,15 @@
           }
         },
         {
-          "ref": "TFT5_Item_BlueBuffRadiant",
-          "slug": "tft5-item-bluebuffradiant",
+          "ref": "DA_BlueBuffRadiant",
+          "slug": "da-bluebuffradiant",
           "kind": "item",
           "table": "items",
           "name": {
             "en": "Radiant Blue Buff",
             "vi": "Bùa Xanh Ánh Sáng"
           },
-          "icon": "/tft/set19/items/t_bluebuff.png",
+          "icon": "/tft/items/da-bluebuffradiant.png",
           "cost": null,
           "day": null,
           "dayDate": null,
@@ -998,15 +998,15 @@
           }
         },
         {
-          "ref": "TFT_Item_Radiant_Crownguard",
-          "slug": "tft-item-radiant-crownguard",
+          "ref": "DA_CrownguardRadiant",
+          "slug": "da-crownguardradiant",
           "kind": "item",
           "table": "items",
           "name": {
             "en": "Radiant Crownguard",
             "vi": "Vương Miện Hoàng Gia Ánh Sáng"
           },
-          "icon": null,
+          "icon": "/tft/items/da-crownguardradiant.png",
           "cost": null,
           "day": null,
           "dayDate": null,
@@ -1023,15 +1023,15 @@
           }
         },
         {
-          "ref": "TFT_Item_Radiant_Crownguard",
-          "slug": "tft-item-radiant-crownguard",
+          "ref": "DA_CrownguardRadiant",
+          "slug": "da-crownguardradiant",
           "kind": "item",
           "table": "items",
           "name": {
             "en": "Radiant Crownguard",
             "vi": "Vương Miện Hoàng Gia Ánh Sáng"
           },
-          "icon": null,
+          "icon": "/tft/items/da-crownguardradiant.png",
           "cost": null,
           "day": null,
           "dayDate": null,
@@ -1048,15 +1048,15 @@
           }
         },
         {
-          "ref": "TFT_Item_Radiant_Crownguard",
-          "slug": "tft-item-radiant-crownguard",
+          "ref": "DA_CrownguardRadiant",
+          "slug": "da-crownguardradiant",
           "kind": "item",
           "table": "items",
           "name": {
             "en": "Radiant Crownguard",
             "vi": "Vương Miện Hoàng Gia Ánh Sáng"
           },
-          "icon": null,
+          "icon": "/tft/items/da-crownguardradiant.png",
           "cost": null,
           "day": null,
           "dayDate": null,
@@ -1073,15 +1073,15 @@
           }
         },
         {
-          "ref": "TFT5_Item_IonicSparkRadiant",
-          "slug": "tft5-item-ionicsparkradiant",
+          "ref": "DA_IonicSparkRadiant",
+          "slug": "da-ionicsparkradiant",
           "kind": "item",
           "table": "items",
           "name": {
             "en": "Radiant Ionic Spark",
             "vi": "Nỏ Sét Ánh Sáng"
           },
-          "icon": "/tft/set19/items/t_ionicspark.png",
+          "icon": "/tft/items/da-ionicsparkradiant.png",
           "cost": null,
           "day": null,
           "dayDate": null,
@@ -1095,15 +1095,15 @@
           "direction": "buff"
         },
         {
-          "ref": "TFT5_Item_RabadonsDeathcapRadiant",
-          "slug": "tft5-item-rabadonsdeathcapradiant",
+          "ref": "DA_RabadonsDeathcap_Radiant",
+          "slug": "da-rabadonsdeathcap-radiant",
           "kind": "item",
           "table": "items",
           "name": {
             "en": "Radiant Rabadon's Deathcap",
             "vi": "Mũ Phù Thủy Rabadon Ánh Sáng"
           },
-          "icon": "/tft/set19/items/t_rabadonsdeathcap.png",
+          "icon": "/tft/items/da-rabadonsdeathcap-radiant.png",
           "cost": null,
           "day": null,
           "dayDate": null,
@@ -1120,15 +1120,15 @@
           }
         },
         {
-          "ref": "TFT5_Item_SpearOfShojinRadiant",
-          "slug": "tft5-item-spearofshojinradiant",
+          "ref": "DA_SpearOfShojinRadiant",
+          "slug": "da-spearofshojinradiant",
           "kind": "item",
           "table": "items",
           "name": {
             "en": "Radiant Spear of Shojin",
             "vi": "Ngọn Giáo Shojin Ánh Sáng"
           },
-          "icon": "/tft/set19/items/t_spearofshojin.png",
+          "icon": "/tft/items/da-spearofshojinradiant.png",
           "cost": null,
           "day": null,
           "dayDate": null,
