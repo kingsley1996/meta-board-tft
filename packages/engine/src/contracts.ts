@@ -410,50 +410,71 @@ export function serializeBattleRecord(dataset: EngineDataset, record: BattleReco
       events.push({ k: "status", t: event.t, src: source ?? 0, tgt: target ?? 0, name, dur: duration });
     }
   }
+  type ActiveStatus = { name: string; expiresAt: number; cc: boolean };
+  const activeStatuses = new Map<string, Map<string, ActiveStatus>>();
+  const setStatus = (unitId: string, name: string, expiresAt: number, cc: boolean) => {
+    let entries = activeStatuses.get(unitId);
+    if (!entries) {
+      entries = new Map();
+      activeStatuses.set(unitId, entries);
+    }
+    entries.set(name, { name, expiresAt, cc });
+  };
+  const allUnits = Object.values(record.units);
+  for (const unit of allUnits) {
+    for (const traitId of unit.traits) {
+      const trait = dataset.traits[traitId];
+      if (trait?.unique) setStatus(unit.id, trait.name, Number.POSITIVE_INFINITY, false);
+    }
+  }
+  const firstFrame = record.frames[0];
+  for (const team of [0, 1] as const) {
+    const leader = allUnits.find((unit) => unit.team === team && unit.championId === "DA_TwistedFate19");
+    if (!leader) continue;
+    const leaderPos = firstFrame?.u[leader.id];
+    if (!leaderPos) continue;
+    const partner = allUnits
+      .filter((unit) => unit.team === team && unit.id !== leader.id)
+      .sort((a, b) => {
+        const ap = firstFrame?.u[a.id];
+        const bp = firstFrame?.u[b.id];
+        return Math.hypot((ap?.[0] ?? 0) - leaderPos[0], (ap?.[1] ?? 0) - leaderPos[1])
+          - Math.hypot((bp?.[0] ?? 0) - leaderPos[0], (bp?.[1] ?? 0) - leaderPos[1]);
+      })[0];
+    if (partner) setStatus(partner.id, "Tango Partner", Number.POSITIVE_INFINITY, false);
+  }
+  const statusEvents: Array<{ t: number; tgt: string; name: string; expiresAt: number; cc: boolean }> = [];
+  for (const event of record.ev) {
+    if ((event.k !== "cc" && event.k !== "statusApplied") || !event.tgt) continue;
+    const name = event.cc ? event.cc[0]!.toUpperCase() + event.cc.slice(1) : (event.name ?? "Status");
+    statusEvents.push({
+      t: event.t,
+      tgt: event.tgt,
+      name,
+      expiresAt: event.duration === undefined ? Number.POSITIVE_INFINITY : event.t + event.duration,
+      cc: event.k === "cc",
+    });
+  }
+  let statusIndex = 0;
   const frames: ReferenceFrame[] = record.frames.map((frame) => {
-    const statuses = new Map<string, Map<string, ReferenceStatus>>();
-    for (const unit of Object.values(record.units)) {
-      for (const traitId of unit.traits) {
-        const trait = dataset.traits[traitId];
-        if (!trait?.unique) continue;
-        const unitStatuses = statuses.get(unit.id) ?? new Map();
-        unitStatuses.set(trait.name, [trait.name, -1, 1, 0]);
-        statuses.set(unit.id, unitStatuses);
-      }
-    }
-    for (const team of [0, 1] as const) {
-      const leader = Object.values(record.units).find((unit) => unit.team === team && unit.championId === "DA_TwistedFate19");
-      if (!leader) continue;
-      const leaderPos = record.frames[0]?.u[leader.id];
-      if (!leaderPos) continue;
-      const partner = Object.values(record.units)
-        .filter((unit) => unit.team === team && unit.id !== leader.id)
-        .sort((a, b) => {
-          const ap = record.frames[0]?.u[a.id];
-          const bp = record.frames[0]?.u[b.id];
-          return Math.hypot((ap?.[0] ?? 0) - leaderPos[0], (ap?.[1] ?? 0) - leaderPos[1])
-            - Math.hypot((bp?.[0] ?? 0) - leaderPos[0], (bp?.[1] ?? 0) - leaderPos[1]);
-        })[0];
-      if (partner) {
-        const unitStatuses = statuses.get(partner.id) ?? new Map();
-        unitStatuses.set("Tango Partner", ["Tango Partner", -1, 1, 0]);
-        statuses.set(partner.id, unitStatuses);
-      }
-    }
-    for (const event of record.ev) {
-      if ((event.k !== "cc" && event.k !== "statusApplied") || !event.tgt || event.t > frame.t) continue;
-      const expiresAt = event.duration === undefined ? Number.POSITIVE_INFINITY : event.t + event.duration;
-      if (expiresAt < frame.t) continue;
-      const name = event.cc ? event.cc[0]!.toUpperCase() + event.cc.slice(1) : (event.name ?? "Status");
-      const unitStatuses = statuses.get(event.tgt) ?? new Map();
-      const remaining = Number.isFinite(expiresAt) ? Math.max(0, expiresAt - frame.t) : -1;
-      unitStatuses.set(name, [name, remaining, 1, event.k === "cc" ? 1 : 0]);
-      statuses.set(event.tgt, unitStatuses);
+    while (statusIndex < statusEvents.length && statusEvents[statusIndex]!.t <= frame.t) {
+      const event = statusEvents[statusIndex++]!;
+      setStatus(event.tgt, event.name, event.expiresAt, event.cc);
     }
     const outputStatuses: Record<string, ReferenceStatus[]> = {};
-    for (const [id, entries] of statuses) {
+    for (const [id, entries] of activeStatuses) {
       const numericId = unitIds.get(id);
-      if (numericId && entries.size) outputStatuses[String(numericId)] = [...entries.values()];
+      if (!numericId || entries.size === 0) continue;
+      const list: ReferenceStatus[] = [];
+      for (const [name, entry] of entries) {
+        if (entry.expiresAt < frame.t) {
+          entries.delete(name);
+          continue;
+        }
+        const remaining = Number.isFinite(entry.expiresAt) ? Math.max(0, entry.expiresAt - frame.t) : -1;
+        list.push([name, remaining, 1, entry.cc ? 1 : 0]);
+      }
+      if (list.length) outputStatuses[String(numericId)] = list;
     }
     return {
       t: frame.t,

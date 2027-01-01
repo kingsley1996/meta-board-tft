@@ -1,4 +1,3 @@
-import { availableParallelism } from 'node:os';
 import { Worker } from 'node:worker_threads';
 import type { BattleInput } from '@tftiq/engine';
 
@@ -9,15 +8,11 @@ type WorkerMessage =
   | { id: number; ok: true; json: string; body?: Uint8Array; timings?: SimulationTimings }
   | { id: number; ok: false; error: string };
 
-// Render's starter plan has half a CPU, so one worker is enough there; larger
-// instances can use more without starving the main request loop.
-const WORKER_COUNT = Math.max(
-  1,
-  Math.min(
-    4,
-    Number(process.env.SIMULATE_WORKERS) || Math.max(1, Math.min(2, availableParallelism() - 1)),
-  ),
-);
+// Render's container reports 8 CPUs but is capped by a small cgroup quota
+// (0.15 CPU for starter); one worker avoids extra isolates competing for it.
+// `npm start` also caps V8's GC pool/nursery because background GC threads burn
+// that quota. Raise SIMULATE_WORKERS on a multi-core plan.
+const WORKER_COUNT = Math.max(1, Math.min(4, Number(process.env.SIMULATE_WORKERS) || 1));
 const MAX_QUEUE = Math.max(4, WORKER_COUNT * 2);
 
 export class SimulateBusyError extends Error {

@@ -1,26 +1,15 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { availableParallelism, cpus } from 'node:os';
 import { promisify } from 'node:util';
 import { brotliCompress, constants as zlibConstants, gzip } from 'node:zlib';
 import { Router, type Request, type Response } from 'express';
-import { normalizeSimulateRequest, serializeBattleRecord, simulateBattle, validateSimulateRequest } from '@tftiq/engine';
+import { normalizeSimulateRequest, validateSimulateRequest } from '@tftiq/engine';
 import type { EngineDataset, SimulateRequest } from '@tftiq/engine';
 import { checkRateLimit } from './assistant/rate-limit.ts';
 import { currentAccountUser, type AuthedRequest } from './auth-routes.ts';
 import { pool } from './db.ts';
 import { sharedDataPath } from './shared-data.ts';
 import { SimulateBusyError, simulateInPool } from './simulate-pool.ts';
-
-function cgroupSnapshot(): { quota: string; throttledUsec: number; usageUsec: number } {
-  try {
-    const stat = readFileSync('/sys/fs/cgroup/cpu.stat', 'utf8');
-    const num = (key: string) => Number(stat.match(new RegExp(`^${key}\\s+(\\d+)`, 'm'))?.[1] ?? 0);
-    return { quota: readFileSync('/sys/fs/cgroup/cpu.max', 'utf8').trim().replace(/\s+/g, '/'), throttledUsec: num('throttled_usec'), usageUsec: num('usage_usec') };
-  } catch {
-    return { quota: 'n/a', throttledUsec: -1, usageUsec: -1 };
-  }
-}
 
 const datasetPath = sharedDataPath('set19.dataset.json');
 const datasetRaw = readFileSync(datasetPath, 'utf8');
@@ -31,9 +20,8 @@ const DATASET_SHA = createHash('sha256').update(datasetRaw).digest('hex').slice(
 const ENGINE_COMMIT = (process.env.RENDER_GIT_COMMIT ?? process.env.VERCEL_GIT_COMMIT_SHA ?? 'dev').slice(0, 8);
 export const SIMULATION_VERSION = `${DATASET_SHA}.${ENGINE_COMMIT}`;
 
-// The engine is synchronous, so every battle holds the single API process until
-// it finishes (~0.2–0.6 s). Caps: 12 requests per minute per IP and 60 per minute
-// for the whole process, roughly one battle per second at full load.
+// Simulations run in a worker; the caps stay: 12 per minute per IP and 60 per
+// minute for the whole process, roughly one battle per second at full load.
 const IP_PER_WINDOW = 12;
 const ALL_PER_WINDOW = 60;
 const MAX_SETUP = 56;
@@ -175,58 +163,6 @@ simulateRouter.post('/simulate', async (req, res) => {
   const cached = cachedSimulation(cacheKey);
   if (cached !== undefined) return sendSimulation(req, res, cached, 'hit');
   const encoding = pickEncoding(req);
-  if (req.query.inline === '1') {
-    const cg0 = cgroupSnapshot();
-    const loopStart = performance.now();
-    let loop = 1;
-    for (let i = 0; i < 20_000_000; i += 1) loop = (Math.imul(loop, 1664525) + 1013904223) | 0;
-    const loopMs = performance.now() - loopStart;
-    const allocStart = performance.now();
-    let allocTotal = 0;
-    for (let round = 0; round < 20; round += 1) {
-      const rows: Array<{ id: number; hp: number; name: string }> = [];
-      for (let j = 0; j < 100_000; j += 1) rows.push({ id: j, hp: j * 2, name: `u${j}` });
-      allocTotal += rows.length;
-    }
-    const allocMs = performance.now() - allocStart;
-    const mem = process.memoryUsage();
-    const cg1 = cgroupSnapshot();
-    const startedAt = performance.now();
-    const record = simulateBattle(dataset, input);
-    const t1 = performance.now();
-    const serialized = serializeBattleRecord(dataset, record);
-    const t2 = performance.now();
-    const json = JSON.stringify({ rec: serialized, warnings: record.warnings });
-    const t3 = performance.now();
-    const entry: CachedSimulation = { json, encodings: {} };
-    cacheSimulation(cacheKey, entry);
-    if (encoding !== 'identity') await encodeSimulation(entry, encoding);
-    const t4 = performance.now();
-    const cg2 = cgroupSnapshot();
-    res.set('x-sim-cpu', [
-      process.version,
-      availableParallelism(),
-      cpus()[0]?.model ?? 'unknown',
-      `quota=${cg0.quota}`,
-      `pool=${process.env.UV_THREADPOOL_SIZE ?? 'default'}`,
-      `loop=${loopMs.toFixed(1)}ms`,
-      `alloc=${allocMs.toFixed(1)}ms`,
-      `rss=${(mem.rss / 1048576).toFixed(0)}MB`,
-      `heap=${(mem.heapUsed / 1048576).toFixed(0)}MB`,
-      `thrAlloc=${((cg1.throttledUsec - cg0.throttledUsec) / 1000).toFixed(0)}ms`,
-      `cpuAlloc=${((cg1.usageUsec - cg0.usageUsec) / 1000).toFixed(0)}ms`,
-      `thrSim=${((cg2.throttledUsec - cg1.throttledUsec) / 1000).toFixed(0)}ms`,
-      `cpuSim=${((cg2.usageUsec - cg1.usageUsec) / 1000).toFixed(0)}ms`,
-    ].join('|'));
-    res.set('Server-Timing', [
-      `sim;dur=${(t1 - startedAt).toFixed(1)}`,
-      `ser;dur=${(t2 - t1).toFixed(1)}`,
-      `str;dur=${(t3 - t2).toFixed(1)}`,
-      `cmp;dur=${(t4 - t3).toFixed(1)}`,
-      'mode;desc=inline',
-    ].join(', '));
-    return sendSimulation(req, res, entry, 'miss');
-  }
   const startedAt = performance.now();
   let result: { json: string; body?: Buffer; timings?: { sim: number; ser: number; str: number; cmp: number } };
   try {

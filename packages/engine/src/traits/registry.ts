@@ -106,12 +106,22 @@ const TRAIT_HOOKS: Record<string, TraitHook> = {
   hitmaker: hitmakerHook,
 };
 
-function mechanicsFor(dataset: EngineDataset, traitId: string): { mechanics: TraitMechanics; hook: TraitHook; tier: number } | null {
+type MechanicsEntry = { mechanics: TraitMechanics; hook: TraitHook; tier: number };
+const mechanicsCache = new WeakMap<EngineDataset, Map<string, MechanicsEntry | null>>();
+
+function mechanicsFor(dataset: EngineDataset, traitId: string): MechanicsEntry | null {
+  let byTrait = mechanicsCache.get(dataset);
+  if (!byTrait) {
+    byTrait = new Map();
+    mechanicsCache.set(dataset, byTrait);
+  }
+  const cached = byTrait.get(traitId);
+  if (cached !== undefined) return cached;
   const mechanics = dataset.traits[traitId]?.mechanics;
-  if (!mechanics) return null;
-  const hook = TRAIT_HOOKS[mechanics.kind];
-  if (!hook) return null;
-  return { mechanics, hook, tier: -1 };
+  const hook = mechanics ? TRAIT_HOOKS[mechanics.kind] : undefined;
+  const entry = mechanics && hook ? { mechanics, hook, tier: -1 } : null;
+  byTrait.set(traitId, entry);
+  return entry;
 }
 
 function contextFor(
@@ -145,8 +155,25 @@ function contextFor(
   };
 }
 
-function teamTraitIds(units: readonly UnitRuntime[], team: Team): Set<string> {
-  return new Set(units.filter((unit) => unit.team === team).flatMap((unit) => unit.traits));
+type TeamTraitCache = { length: number; sets: [Set<string> | undefined, Set<string> | undefined] };
+const teamTraitCaches = new WeakMap<readonly UnitRuntime[], TeamTraitCache>();
+
+function teamTraitIds(units: readonly UnitRuntime[], team: Team): ReadonlySet<string> {
+  let cache = teamTraitCaches.get(units);
+  if (!cache || cache.length !== units.length) {
+    cache = { length: units.length, sets: [undefined, undefined] };
+    teamTraitCaches.set(units, cache);
+  }
+  let ids = cache.sets[team];
+  if (!ids) {
+    ids = new Set<string>();
+    for (const unit of units) {
+      if (unit.team !== team) continue;
+      for (const trait of unit.traits) ids.add(trait);
+    }
+    cache.sets[team] = ids;
+  }
+  return ids;
 }
 
 export function traitDamageReduction(
