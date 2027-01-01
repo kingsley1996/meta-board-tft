@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "node --watch --env-file-if-exists=.env src/index.ts",
-    "start": "node --env-file-if-exists=.env --v8-pool-size=1 --max-semi-space-size=16 src/index.ts",
+    "start": "node --env-file-if-exists=.env --v8-pool-size=1 --single-threaded-gc --max-semi-space-size=32 src/index.ts",
     "bench:simulate": "node scripts/bench-simulate.ts",
     "seed": "node --env-file-if-exists=.env seed/seed.ts",
     "seed:economy": "node --env-file-if-exists=.env seed/add-economy-comps.ts",
