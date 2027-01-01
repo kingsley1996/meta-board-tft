@@ -164,13 +164,6 @@ const en = {
     kicker: 'Best in slot',
     title: 'Best in slot',
     sub: 'The items that rate best on each champion, the champions that carry each item, and the recommended build for every comp. Filter by unit cost and type, item family or recipe components.',
-    methodOpen: 'How ratings work',
-    methodClose: 'Hide method',
-    method: [
-      'Ratings come from DataTFT’s Diamond-tier sample over the last 5 days. A unit–item pair that appears in several comps keeps its best match.',
-      'Grades follow the score: S+ from 9.0, S from 7.0 and A from 4.5. Pairs with a non-negative delta are left out.',
-      'Each row lists up to six entries, ordered by rating. The comp view uses TFTIQ comps and the same unit–item ratings for their boards.',
-    ],
     viewLabel: 'View',
     viewUnit: 'View by Unit',
     viewItem: 'View by Item',
@@ -203,7 +196,6 @@ const en = {
     result: (shown: number, total: number) => `${shown} of ${total} results`,
     noMatch: 'No ratings match those filters.',
     comps: 'Comps',
-    source: (patch: string, fetched: string) => `DataTFT · patch ${patch} · fetched ${fetched}`,
   },
   compMap: {
     kicker: 'Meta pulse',
@@ -1365,13 +1357,6 @@ const vi: typeof en = {
     kicker: 'Best in slot',
     title: 'Trang bị tối ưu',
     sub: 'Trang bị nào mạnh nhất trên từng tướng, tướng nào dùng tốt từng trang bị và nên ghép gì cho mỗi đội hình. Lọc theo giá và kiểu tướng, nhóm trang bị hoặc linh kiện ghép.',
-    methodOpen: 'Cách tính điểm',
-    methodClose: 'Ẩn cách tính',
-    method: [
-      'Điểm lấy từ mẫu rank Kim Cương 5 ngày gần nhất của DataTFT. Một cặp tướng–trang bị xuất hiện ở nhiều đội hình sẽ giữ trận tốt nhất.',
-      'Thang điểm: S+ từ 9.0, S từ 7.0 và A từ 4.5. Bỏ các cặp có delta không âm.',
-      'Mỗi hàng hiển thị tối đa sáu lựa chọn, xếp theo điểm. Chế độ theo đội hình dùng danh sách đội hình TFTIQ và cùng thang điểm cặp tướng–trang bị.',
-    ],
     viewLabel: 'Xem theo',
     viewUnit: 'Theo tướng',
     viewItem: 'Theo trang bị',
@@ -1404,7 +1389,6 @@ const vi: typeof en = {
     result: (shown: number, total: number) => `${shown}/${total} kết quả`,
     noMatch: 'Không có lựa chọn nào khớp bộ lọc.',
     comps: 'Đội hình',
-    source: (patch: string, fetched: string) => `DataTFT · patch ${patch} · tải ngày ${fetched}`,
   },
   compMap: {
     kicker: 'Meta pulse',

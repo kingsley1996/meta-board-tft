@@ -217,7 +217,6 @@ export function BestInSlotBoard({ data, lang, initial = DEFAULT_BEST_IN_SLOT_QUE
   const [unitType, setUnitType] = useState<TypeFilter>(initial.unitType);
   const [category, setCategory] = useState<CategoryFilter>(initial.category);
   const [components, setComponents] = useState<string[]>(initial.components);
-  const [method, setMethod] = useState(false);
 
   useEffect(() => {
     const params = bestInSlotQueryString({ view, category, sort, costs, unitType, search: query, components });
@@ -349,11 +348,6 @@ export function BestInSlotBoard({ data, lang, initial = DEFAULT_BEST_IN_SLOT_QUE
 
   const shown = view === 'unit' ? unitRows : view === 'item' ? itemRows : compRows;
   const total = view === 'unit' ? data.units.length : view === 'item' ? data.items.length : data.comps.length;
-  const fetched = new Date(data.source.fetchedAt).toLocaleDateString(lang === 'vi' ? 'vi-VN' : 'en-US', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-  });
 
   const pill = (active: boolean) =>
     `smooth rounded-full border px-3.5 py-1.5 text-xs font-semibold ${
@@ -369,31 +363,11 @@ export function BestInSlotBoard({ data, lang, initial = DEFAULT_BEST_IN_SLOT_QUE
   return (
     <div className="flex flex-col gap-5">
       <header data-section="page-head" className="flex flex-col gap-3">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <p className="font-display text-xs font-semibold tracking-[0.2em] text-brand uppercase">{t.kicker}</p>
-            <h1 className="mt-1 font-display text-3xl font-bold tracking-tight text-fog md:text-4xl">{t.title}</h1>
-          </div>
-          <button
-            type="button"
-            onClick={() => setMethod((value) => !value)}
-            aria-expanded={method}
-            className="smooth inline-flex min-h-9 items-center rounded-lg border border-line bg-panel px-3 text-xs font-semibold text-mist hover:border-brand hover:text-fog"
-          >
-            {method ? t.methodClose : t.methodOpen}
-          </button>
+        <div>
+          <p className="font-display text-xs font-semibold tracking-[0.2em] text-brand uppercase">{t.kicker}</p>
+          <h1 className="mt-1 font-display text-3xl font-bold tracking-tight text-fog md:text-4xl">{t.title}</h1>
         </div>
         <p className="max-w-3xl text-sm leading-relaxed text-mist">{t.sub}</p>
-        <p className="text-[11px] tracking-wide text-mist/80 uppercase">{t.source(data.source.patch, fetched)}</p>
-        {method ? (
-          <div className="rounded-xl border border-line bg-panel p-4 text-xs leading-relaxed text-mist">
-            <ul className="flex list-disc flex-col gap-1.5 pl-4">
-              {t.method.map((line) => (
-                <li key={line}>{line}</li>
-              ))}
-            </ul>
-          </div>
-        ) : null}
       </header>
 
       <div className="flex flex-col gap-3 rounded-xl border border-line bg-panel p-4">
