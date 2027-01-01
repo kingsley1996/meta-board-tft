@@ -388,9 +388,7 @@ const en = {
       tables: 'Tables & odds',
       champions: 'Champions',
     },
-    promoTitle: 'New patch, new boards.',
-    promoBody: 'The new patch moved comps up and down the list. See what changed before your next game.',
-    promoCta: 'How to read the list',
+
   },
   explorer: {
     search: 'Search comps',
@@ -1554,9 +1552,7 @@ const vi: typeof en = {
       tables: 'Bảng cơ chế',
       champions: 'Tướng',
     },
-    promoTitle: 'Patch mới, đội hình mới.',
-    promoBody: 'Patch mới đẩy một số đội hình lên hạng và kéo một số khác xuống. Xem ngay trước trận tiếp theo.',
-    promoCta: 'Cách đọc bảng xếp hạng',
+
   },
   explorer: {
     search: 'Tìm đội hình',
