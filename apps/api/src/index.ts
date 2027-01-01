@@ -9,6 +9,7 @@ import { assistantRouter } from './assistant/index.ts';
 import { translateText } from './assistant/translate.ts';
 import { voiceRouter } from './voice.ts';
 import { SIMULATION_VERSION, simulateRouter } from './simulate.ts';
+import { warmSimulationPool } from './simulate-pool.ts';
 import { authRouter, currentAccountUser, currentSessionUser, type AuthedRequest } from './auth-routes.ts';
 import { membershipRouter } from './membership/routes.ts';
 import { adminMembershipRouter } from './membership/admin-routes.ts';
@@ -487,6 +488,7 @@ async function applyCatalog(retry = true): Promise<void> {
 }
 
 const port = Number(process.env.PORT ?? 4000);
+warmSimulationPool();
 const server = app.listen(port, () => {
   console.log(`metaboard server on http://localhost:${port}`);
   void applyCatalog();

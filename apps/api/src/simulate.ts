@@ -3,12 +3,13 @@ import { readFileSync } from 'node:fs';
 import { promisify } from 'node:util';
 import { brotliCompress, constants as zlibConstants, gzip } from 'node:zlib';
 import { Router, type Request, type Response } from 'express';
-import { normalizeSimulateRequest, serializeBattleRecord, simulateBattle, validateSimulateRequest } from '@tftiq/engine';
+import { normalizeSimulateRequest, validateSimulateRequest } from '@tftiq/engine';
 import type { EngineDataset, SimulateRequest } from '@tftiq/engine';
 import { checkRateLimit } from './assistant/rate-limit.ts';
 import { currentAccountUser, type AuthedRequest } from './auth-routes.ts';
 import { pool } from './db.ts';
 import { sharedDataPath } from './shared-data.ts';
+import { SimulateBusyError, simulateInPool } from './simulate-pool.ts';
 
 const datasetPath = sharedDataPath('set19.dataset.json');
 const datasetRaw = readFileSync(datasetPath, 'utf8');
@@ -162,9 +163,18 @@ simulateRouter.post('/simulate', async (req, res) => {
   const cacheKey = `${SIMULATION_VERSION}:${JSON.stringify(input)}`;
   const cached = cachedSimulation(cacheKey);
   if (cached !== undefined) return sendSimulation(req, res, cached, 'hit');
-  const record = simulateBattle(dataset, input);
-  const payload = JSON.stringify({ rec: serializeBattleRecord(dataset, record), warnings: record.warnings });
-  const entry: CachedSimulation = { json: payload, encodings: {} };
+  const encoding = pickEncoding(req);
+  let result: { json: string; body?: Buffer };
+  try {
+    result = await simulateInPool(input, encoding);
+  } catch (error) {
+    if (error instanceof SimulateBusyError) {
+      return res.status(503).json({ error: 'busy', retryAfter: 1 });
+    }
+    throw error;
+  }
+  const entry: CachedSimulation = { json: result.json, encodings: {} };
+  if (encoding !== 'identity' && result.body) entry.encodings[encoding] = result.body;
   cacheSimulation(cacheKey, entry);
   return sendSimulation(req, res, entry, 'miss');
 });

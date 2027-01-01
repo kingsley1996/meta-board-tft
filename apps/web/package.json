@@ -4,13 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 4173",
-    "build": "next build",
+    "build": "next build && node scripts/check-engine-boundary.mjs",
     "start": "next start -p 4173",
     "extract-translations": "node scripts/extract-translation-tasks.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@tftiq/engine": "*",
     "@tftiq/shared": "*",
     "next": "^16.0.0",
     "page-mascot": "^0.1.0",

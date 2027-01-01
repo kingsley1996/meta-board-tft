@@ -13,8 +13,14 @@ const VALID = {
   opts: { traits: true, critAvg: false, targeting: 'path' },
 };
 
+function clientIp(base: string): string {
+  const port = Number(new URL(base).port);
+  return `10.${(port >> 8) & 255}.${port & 255}.1`;
+}
+
 async function withServer(t: TestContext, authenticated = true): Promise<string> {
   const app = express();
+  app.set('trust proxy', true);
   app.use(express.json());
   app.use((req, _res, next) => {
     (req as { authUser?: unknown }).authUser = authenticated ? { id: 'test-user', email: 'test@example.com' } : null;
@@ -30,7 +36,7 @@ async function withServer(t: TestContext, authenticated = true): Promise<string>
 async function post(base: string, body: unknown): Promise<{ status: number; body: Record<string, unknown> }> {
   const res = await fetch(`${base}/api/simulate`, {
     method: 'POST',
-    headers: { 'content-type': 'application/json' },
+    headers: { 'content-type': 'application/json', 'x-forwarded-for': clientIp(base) },
     body: JSON.stringify(body),
   });
   return { status: res.status, body: (await res.json()) as Record<string, unknown> };
@@ -53,7 +59,7 @@ test('compresses responses and caches encoded variants with a data version', asy
   const send = async (encoding: string) => {
     const res = await fetch(`${base}/api/simulate`, {
       method: 'POST',
-      headers: { 'content-type': 'application/json', 'accept-encoding': encoding },
+      headers: { 'content-type': 'application/json', 'accept-encoding': encoding, 'x-forwarded-for': clientIp(base) },
       body: JSON.stringify(body),
     });
     return {
@@ -86,7 +92,7 @@ test('reuses an identical simulated setup from cache', async (t) => {
   const send = async () => {
     const res = await fetch(`${base}/api/simulate`, {
       method: 'POST',
-      headers: { 'content-type': 'application/json' },
+      headers: { 'content-type': 'application/json', 'x-forwarded-for': clientIp(base) },
       body: JSON.stringify(body),
     });
     return { cache: res.headers.get('x-simulate-cache'), body: await res.json() };
@@ -96,6 +102,17 @@ test('reuses an identical simulated setup from cache', async (t) => {
   assert.equal(first.cache, 'miss');
   assert.equal(second.cache, 'hit');
   assert.deepEqual(second.body, first.body);
+});
+
+test('runs concurrent simulations through the worker pool', async (t) => {
+  const base = await withServer(t);
+  const results = await Promise.all([111, 222, 333].map((seed) => post(base, { ...VALID, seed })));
+  for (const result of results) {
+    assert.equal(result.status, 200);
+    assert.ok(Array.isArray((result.body.rec as { frames: unknown[] }).frames));
+  }
+  const winners = results.map((result) => (result.body.rec as { seed: number }).seed);
+  assert.deepEqual(winners, [111, 222, 333]);
 });
 
 test('rejects an unknown champion with 400', async (t) => {
