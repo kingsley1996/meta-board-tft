@@ -1559,9 +1559,9 @@ const vi: typeof en = {
     metaCompsSub: 'Những đội hình mạnh đáng học trong phiên bản này',
     metaCompsLink: 'Xem bảng xếp hạng →',
     metaCompsStat: (avg: string, games: string) => `Hạng TB ${avg} · ${games} trận`,
-    artifactsTitle: 'Độ phù hợp Cổ Vật',
-    artifactsSub: '6 Cổ Vật phù hợp nhất trong phiên bản hiện tại',
-    artifactsAll: 'Tất cả Cổ Vật →',
+    artifactsTitle: 'Độ phù hợp Tạo Tác',
+    artifactsSub: '6 Tạo Tác phù hợp nhất trong phiên bản hiện tại',
+    artifactsAll: 'Tất cả Tạo Tác →',
     features: {
       comps: 'Xếp hạng đội hình',
       items: 'Xếp hạng trang bị',

@@ -50,15 +50,15 @@ const hit = (haystack: string, needle: string) =>
   (compact(needle) !== '' && compact(fold(haystack)).includes(compact(needle)));
 
 const GRADE_TONE: Record<BestInSlotGrade, string> = {
-  'S+': 'border-brand bg-brand text-on-brand',
-  S: 'border-brand/60 bg-brand/15 text-brand',
-  A: 'border-line bg-util text-fog',
+  'S+': 'border-[var(--color-brand)] bg-[var(--color-brand)] text-[var(--color-on-brand)]',
+  S: 'border-[var(--color-tier-a)] bg-[var(--color-tier-a)] text-[#160b05]',
+  A: 'border-[var(--color-tier-b)] bg-[var(--color-tier-b)] text-[#160b05]',
 };
 
 function GradeBadge({ grade }: { grade: BestInSlotGrade }) {
   return (
     <span
-      className={`pointer-events-none absolute -top-1 -right-1 z-10 inline-flex h-[17px] min-w-[22px] items-center justify-center rounded-md border px-1 font-display text-[10px] leading-none font-bold shadow-[0_2px_4px_rgba(0,0,0,0.45)] ${GRADE_TONE[grade]}`}
+      className={`pointer-events-none absolute -top-1.5 -right-1.5 z-10 inline-flex h-[18px] min-w-[23px] items-center justify-center rounded-md border px-1 font-display text-[10px] leading-none font-bold shadow-[0_2px_5px_rgba(0,0,0,0.55)] ring-2 ring-page ${GRADE_TONE[grade]}`}
     >
       {grade}
     </span>
