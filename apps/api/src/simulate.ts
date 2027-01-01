@@ -1,7 +1,7 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { promisify } from 'node:util';
-import { brotliCompress, constants as zlibConstants, gzip } from 'node:zlib';
+import { brotliCompress, brotliDecompress, constants as zlibConstants, gunzip, gzip } from 'node:zlib';
 import { Router, type Request, type Response } from 'express';
 import { normalizeSimulateRequest, validateSimulateRequest } from '@tftiq/engine';
 import type { EngineDataset, SimulateRequest } from '@tftiq/engine';
@@ -45,35 +45,23 @@ function ensureShareTable(): Promise<void> {
   });
 }
 
-// Simulations are deterministic for a normalized input. Keeping the last few
-// payloads makes repeat views of the same board (the viewer's default demo, a
-// shared comp link, pressing Start twice) answer without the CPU-bound rerun.
-// Encoded variants are cached next to the JSON so a cache hit never compresses
-// again; 8v8 records are ~1.5 MB JSON but ~90 KB gzip / ~70 KB brotli.
+// Simulations are deterministic for a normalized input, so repeat views (the
+// viewer's default demo, a shared comp link, pressing Start twice) reuse an
+// encoded payload. Memory holds compressed bytes only (~90-140 KB per 8v8 battle
+// instead of ~1.5 MB JSON), and the same rows persist in Postgres across deploys
+// and restarts. Precomputed comp matchups can be inserted with
+// scripts/precompute-simulations.ts.
 type Encoding = 'br' | 'gzip';
-type CachedSimulation = { json: string; encodings: Partial<Record<Encoding, Buffer>> };
-const CACHE_MAX_ENTRIES = 16;
-const CACHE_MAX_CHARS = 24_000_000;
+type CachedSimulation = { json?: string; br?: Buffer; gzip?: Buffer };
+const CACHE_MAX_ENTRIES = 512;
+const CACHE_MAX_BYTES = 64_000_000;
 const simulationCache = new Map<string, CachedSimulation>();
-let cachedChars = 0;
+let cachedBytes = 0;
 
 const gzipAsync = promisify(gzip);
 const brotliAsync = promisify(brotliCompress);
-
-async function encodeSimulation(entry: CachedSimulation, encoding: Encoding): Promise<Buffer> {
-  const cached = entry.encodings[encoding];
-  if (cached) return cached;
-  const encoded = encoding === 'br'
-    ? await brotliAsync(entry.json, { params: { [zlibConstants.BROTLI_PARAM_QUALITY]: 4 } })
-    : await gzipAsync(entry.json, { level: 6 });
-  entry.encodings[encoding] = encoded;
-  return encoded;
-}
-
-function pickEncoding(req: Request): Encoding | 'identity' {
-  const chosen = req.acceptsEncodings('br', 'gzip', 'identity');
-  return chosen === 'br' || chosen === 'gzip' ? chosen : 'identity';
-}
+const gunzipAsync = promisify(gunzip);
+const brotliDecompressAsync = promisify(brotliDecompress);
 
 function cachedSimulation(key: string): CachedSimulation | undefined {
   const hit = simulationCache.get(key);
@@ -83,21 +71,146 @@ function cachedSimulation(key: string): CachedSimulation | undefined {
   return hit;
 }
 
+function cachedSimulationBytes(entry: CachedSimulation): number {
+  return (entry.br?.length ?? 0) + (entry.gzip?.length ?? 0) + (entry.json?.length ?? 0);
+}
+
 function cacheSimulation(key: string, entry: CachedSimulation): void {
-  if (entry.json.length > 4_000_000) return;
+  const bytes = cachedSimulationBytes(entry);
+  if (bytes === 0 || bytes > 4_000_000) return;
+  const previous = simulationCache.get(key);
+  if (previous) {
+    cachedBytes -= cachedSimulationBytes(previous);
+    simulationCache.delete(key);
+  }
   simulationCache.set(key, entry);
-  cachedChars += entry.json.length;
-  while (simulationCache.size > CACHE_MAX_ENTRIES || cachedChars > CACHE_MAX_CHARS) {
+  cachedBytes += bytes;
+  while (simulationCache.size > CACHE_MAX_ENTRIES || cachedBytes > CACHE_MAX_BYTES) {
     const oldest = simulationCache.entries().next().value;
     if (!oldest) break;
     simulationCache.delete(oldest[0]);
-    cachedChars -= oldest[1].json.length;
+    cachedBytes -= cachedSimulationBytes(oldest[1]);
   }
+}
+
+let cacheTableReady: Promise<boolean> | undefined;
+let cacheDbWarned = false;
+const CACHE_SCHEMA = `
+  CREATE TABLE IF NOT EXISTS simulation_cache (
+    key text PRIMARY KEY,
+    version text NOT NULL,
+    br bytea,
+    gzip bytea,
+    created_at timestamptz NOT NULL DEFAULT now()
+  )
+`;
+
+function warnCacheDb(error: unknown): void {
+  if (cacheDbWarned) return;
+  cacheDbWarned = true;
+  console.error('simulation cache database unavailable', error instanceof Error ? error.message : error);
+}
+
+function ensureCacheTable(): Promise<boolean> {
+  if (!process.env.DATABASE_URL) return Promise.resolve(false);
+  cacheTableReady ??= pool.query(CACHE_SCHEMA)
+    .then(async () => {
+      await pool.query('DELETE FROM simulation_cache WHERE version <> $1', [SIMULATION_VERSION]);
+      return true;
+    })
+    .catch((error) => {
+      cacheTableReady = undefined;
+      warnCacheDb(error);
+      return false;
+    });
+  return cacheTableReady;
+}
+
+function cacheRowKey(key: string): string {
+  return createHash('sha256').update(key).digest('hex');
+}
+
+async function persistCacheRow(key: string, entry: { br?: Buffer; gzip?: Buffer }): Promise<void> {
+  if (!entry.br && !entry.gzip) return;
+  if (!(await ensureCacheTable())) throw new Error('simulation cache database unavailable');
+  await pool.query(
+    `INSERT INTO simulation_cache (key, version, br, gzip) VALUES ($1, $2, $3, $4)
+     ON CONFLICT (key) DO UPDATE SET
+       br = COALESCE(EXCLUDED.br, simulation_cache.br),
+       gzip = COALESCE(EXCLUDED.gzip, simulation_cache.gzip),
+       version = EXCLUDED.version`,
+    [cacheRowKey(key), SIMULATION_VERSION, entry.br ?? null, entry.gzip ?? null],
+  );
+}
+
+async function readPersistedCache(key: string): Promise<CachedSimulation | null> {
+  if (!process.env.DATABASE_URL || !(await ensureCacheTable())) return null;
+  try {
+    const { rows } = await pool.query<{ br: Buffer | null; gzip: Buffer | null }>(
+      'SELECT br, gzip FROM simulation_cache WHERE key = $1',
+      [cacheRowKey(key)],
+    );
+    const row = rows[0];
+    if (!row) return null;
+    const entry: CachedSimulation = {};
+    if (row.br) entry.br = row.br;
+    if (row.gzip) entry.gzip = row.gzip;
+    return entry.br || entry.gzip ? entry : null;
+  } catch (error) {
+    warnCacheDb(error);
+    return null;
+  }
+}
+
+function writePersistedCache(key: string, entry: CachedSimulation): void {
+  if (!process.env.DATABASE_URL) return;
+  void persistCacheRow(key, entry).catch(warnCacheDb);
+}
+
+export function simulationCacheKey(input: unknown): string {
+  return `${SIMULATION_VERSION}:${JSON.stringify(input)}`;
+}
+
+export async function storePersistedSimulation(
+  key: string,
+  entry: { br?: Buffer; gzip?: Buffer },
+): Promise<void> {
+  await persistCacheRow(key, entry);
+}
+
+async function entryJson(entry: CachedSimulation): Promise<string> {
+  if (entry.json !== undefined) return entry.json;
+  if (entry.br) return (await brotliDecompressAsync(entry.br)).toString('utf8');
+  if (entry.gzip) return (await gunzipAsync(entry.gzip)).toString('utf8');
+  throw new Error('empty simulation cache entry');
+}
+
+async function encodedFor(
+  key: string,
+  entry: CachedSimulation,
+  encoding: Encoding,
+): Promise<Buffer> {
+  const existing = entry[encoding];
+  if (existing) return existing;
+  const json = await entryJson(entry);
+  const encoded = encoding === 'br'
+    ? await brotliAsync(json, { params: { [zlibConstants.BROTLI_PARAM_QUALITY]: 4 } })
+    : await gzipAsync(json, { level: 6 });
+  const updated: CachedSimulation = { ...entry, [encoding]: encoded };
+  cacheSimulation(key, updated);
+  writePersistedCache(key, updated);
+  return encoded;
+}
+
+function pickEncoding(req: Request): Encoding | 'identity' {
+  const chosen = req.acceptsEncodings('br', 'gzip', 'identity');
+  return chosen === 'br' || chosen === 'gzip' ? chosen : 'identity';
 }
 
 async function sendSimulation(
   req: Request,
   res: Response,
+  key: string,
   entry: CachedSimulation,
   cacheStatus: 'hit' | 'miss',
 ): Promise<void> {
@@ -106,10 +219,10 @@ async function sendSimulation(
   res.set('Cache-Control', 'private, no-store');
   const encoding = pickEncoding(req);
   if (encoding === 'identity') {
-    res.type('application/json').send(entry.json);
+    res.type('application/json').send(await entryJson(entry));
     return;
   }
-  const encoded = await encodeSimulation(entry, encoding);
+  const encoded = await encodedFor(key, entry, encoding);
   res.type('application/json');
   res.set('Content-Encoding', encoding);
   res.send(encoded);
@@ -159,12 +272,17 @@ simulateRouter.post('/simulate', async (req, res) => {
     return res.status(400).json({ error: (error as Error).message });
   }
   const input = normalizeSimulateRequest(dataset, request);
-  const cacheKey = `${SIMULATION_VERSION}:${JSON.stringify(input)}`;
+  const cacheKey = simulationCacheKey(input);
   const cached = cachedSimulation(cacheKey);
-  if (cached !== undefined) return sendSimulation(req, res, cached, 'hit');
+  if (cached !== undefined) return sendSimulation(req, res, cacheKey, cached, 'hit');
+  const persisted = await readPersistedCache(cacheKey);
+  if (persisted) {
+    cacheSimulation(cacheKey, persisted);
+    return sendSimulation(req, res, cacheKey, persisted, 'hit');
+  }
   const encoding = pickEncoding(req);
   const startedAt = performance.now();
-  let result: { json: string; body?: Buffer; timings?: { sim: number; ser: number; str: number; cmp: number } };
+  let result: { json?: string; body?: Buffer; timings?: { sim: number; ser: number; str: number; cmp: number } };
   try {
     result = await simulateInPool(input, encoding);
   } catch (error) {
@@ -186,10 +304,15 @@ simulateRouter.post('/simulate', async (req, res) => {
       'mode;desc=worker',
     ].join(', '));
   }
-  const entry: CachedSimulation = { json: result.json, encodings: {} };
-  if (encoding !== 'identity' && result.body) entry.encodings[encoding] = result.body;
+  const entry: CachedSimulation = {};
+  if (encoding === 'identity') {
+    if (result.json !== undefined) entry.json = result.json;
+  } else if (result.body) {
+    entry[encoding] = result.body;
+  }
   cacheSimulation(cacheKey, entry);
-  return sendSimulation(req, res, entry, 'miss');
+  if (encoding !== 'identity') writePersistedCache(cacheKey, entry);
+  return sendSimulation(req, res, cacheKey, entry, 'miss');
 });
 
 // Save a setup text behind a short link. The setup is tiny; the viewer recomputes
