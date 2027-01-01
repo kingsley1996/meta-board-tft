@@ -13,9 +13,13 @@ const VALID = {
   opts: { traits: true, critAvg: false, targeting: 'path' },
 };
 
-async function withServer(t: TestContext): Promise<string> {
+async function withServer(t: TestContext, authenticated = true): Promise<string> {
   const app = express();
   app.use(express.json());
+  app.use((req, _res, next) => {
+    (req as { authUser?: unknown }).authUser = authenticated ? { id: 'test-user', email: 'test@example.com' } : null;
+    next();
+  });
   app.use('/api', simulateRouter);
   const server: Server = app.listen(0, '127.0.0.1');
   await new Promise((resolve) => server.once('listening', resolve));
@@ -105,6 +109,22 @@ test('simulation share rejects missing, oversized or malformed payloads', async 
   assert.equal(huge.status, 400);
   const badId = await fetch(`${base}/api/simulations/bad`);
   assert.equal(badId.status, 404);
+});
+
+test('requires a signed-in account for simulate and share endpoints', async (t) => {
+  const base = await withServer(t, false);
+  const simulation = await post(base, VALID);
+  assert.equal(simulation.status, 401);
+  assert.equal(simulation.body.error, 'unauthenticated');
+  const save = await fetch(`${base}/api/simulations`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ text: 'Xanh: Braum@25 2★\nĐỏ: Jinx@1 2★' }),
+  });
+  assert.equal(save.status, 401);
+  assert.equal(((await save.json()) as Record<string, unknown>).error, 'unauthenticated');
+  const read = await fetch(`${base}/api/simulations/abcdef`);
+  assert.equal(read.status, 401);
 });
 
 test('rate limits a burst from one IP with 429 and retryAfter', async (t) => {

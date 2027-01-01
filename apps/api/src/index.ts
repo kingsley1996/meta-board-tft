@@ -429,8 +429,8 @@ app.use('/api/assistant', resolveSessionUser);
 app.use('/api/voice', resolveSessionUser);
 app.use('/api/assistant', assistantRouter);
 app.use('/api/voice', voiceRouter);
-// Battle simulator: stateless, anonymous, rate-limited inside the router. Mounted
-// before the error handler so an unexpected engine throw answers the same 500 JSON.
+// Battle simulator: account session required, rate-limited inside the router.
+// Mounted before the error handler so an unexpected engine throw answers the same 500 JSON.
 app.use('/api', simulateRouter);
 
 app.use((error: Error, _req: express.Request, res: express.Response, _next: express.NextFunction) => {

@@ -5,7 +5,7 @@ import { SET_DATA, SET_TRAITS, SET_ITEMS, SET_AUGMENTS, CHAMPION_DEFS, TRAIT_DEF
 import { SET_ICONS } from './legacy-icons';
 import { createRemote } from './remote';
 
-export function initViewer({ locale = {} }: { locale?: any } = {}) {
+export function initViewer({ locale = {}, sampleUrl, sampleLoginUrl }: { locale?: any; sampleUrl?: string; sampleLoginUrl?: string } = {}) {
   const THREE = (globalThis as any).THREE;
   const REMOTE = createRemote();
   let __disposed = false;
@@ -744,6 +744,35 @@ function hideOverlay() {
   $('empty').hidden = true;
   $('stage').setAttribute('aria-busy', 'false');
 }
+function activateRecord(_rec, txt, seed, { persist = true, sample = false } = {}) {
+  rec = _rec;
+  rec.setupText = txt;
+  if (persist) store.set('tftview.setupText', txt);
+  usedKeys = new Set(); sweepPool();
+  T = 0; playing = true; selected = null; panelDirty = true; logCache = null; buildHpSeries(); stableOrder = null;
+  hideOverlay(); updatePlayBtn();
+  const cnt = tm => Object.values(rec.units).filter(u => u.team === tm && !u.summon).length;
+  $('matchInfo').innerHTML = `${sample ? '<b>Bản mẫu</b> · ' : ''}seed <b>${seed}</b> · Xanh <b>${cnt(0)}</b> vs Đỏ <b>${cnt(1)}</b> · ${rec.winner === -1 ? 'Hòa' : '<b style="color:' + TEAM_COL[rec.winner] + '">' + TEAM_NAME[rec.winner] + ' thắng</b>'} · ${rec.end.toFixed(2)}s`;
+  drawTimeline();
+}
+function configureSampleMode() {
+  const lang = document.documentElement.lang || 'vi';
+  const loginUrl = sampleLoginUrl || `/${lang}/login?next=${encodeURIComponent(location.pathname)}`;
+  $('btnLogin')?.remove();
+  const link = document.createElement('a');
+  link.id = 'btnLogin';
+  link.href = loginUrl;
+  link.textContent = 'Đăng nhập để mô phỏng';
+  link.style.cssText = 'display:inline-flex;align-items:center;height:34px;padding:0 12px;border:1px solid rgba(255,160,125,.85);border-radius:9px;text-decoration:none;color:#160b05;font-weight:700;white-space:nowrap;background:linear-gradient(180deg,#ff8a60,#ff6b3d)';
+  const top = $('top'), sp = top.querySelector('.sp');
+  if (sp) top.insertBefore(link, sp); else top.appendChild(link);
+  for (const id of ['btnBuilder', 'btnSetup', 'btnShare']) {
+    const el = $(id);
+    if (el) { el.hidden = true; el.style.display = 'none'; }
+  }
+  $('setupPanel').hidden = true;
+  $('sharePanel').hidden = true;
+}
 async function runFromText(txt, seedOverride) {
   const { setup, opts, errors } = textToSetup(txt);
   if (!setup.filter(p => !p.plant).length) {
@@ -763,17 +792,9 @@ async function runFromText(txt, seedOverride) {
     else setIdleOverlay('Chưa chạy được trận', 'Bấm ⚔ Đội hình để thử lại.');
     $('setupMsg').textContent = REMOTE.lastError || 'Chưa chạy được trận.'; $('setupPanel').hidden = false; return false;
   }
-  rec = _rec;
-  rec.setupText = txt;
   const ms = performance.now() - t0;
   $('setupMsg').textContent = (errors.length ? 'Bỏ qua: ' + errors.join('; ') + '\n' : '') + (REMOTE.lastError ? REMOTE.lastError + '\n' : '') + `Đã chạy trận (${ms.toFixed(0)} ms).`;
-  store.set('tftview.setupText', txt);
-  usedKeys = new Set(); sweepPool();
-  T = 0; playing = true; selected = null; panelDirty = true; logCache = null; buildHpSeries(); stableOrder = null;
-  hideOverlay(); updatePlayBtn();
-  const cnt = tm => Object.values(rec.units).filter(u => u.team === tm && !u.summon).length;
-  $('matchInfo').innerHTML = `seed <b>${seed}</b> · Xanh <b>${cnt(0)}</b> vs Đỏ <b>${cnt(1)}</b> · ${rec.winner === -1 ? 'Hòa' : '<b style="color:' + TEAM_COL[rec.winner] + '">' + TEAM_NAME[rec.winner] + ' thắng</b>'} · ${rec.end.toFixed(2)}s`;
-  drawTimeline();
+  activateRecord(_rec, txt, seed);
   return true;
 }
 $('run').onclick = async () => { if (await runFromText($('setupText').value)) $('setupPanel').hidden = true; };
@@ -1148,6 +1169,24 @@ $('logBox').addEventListener('click', e => { const d = e.target.closest('.l'); i
 // ---------------- khởi động ----------------
 (function init() {
   applyCamera();
+  if (sampleUrl) {
+    configureSampleMode();
+    setBusyOverlay('Đang tải bản mẫu…', 'Đang tải bản ghi mẫu');
+    fetch(sampleUrl)
+      .then(async (res) => {
+        const payload = await res.json().catch(() => null);
+        if (!res.ok || !payload?.rec) throw new Error(payload?.error || 'Không tải được bản mẫu.');
+        const txt = typeof payload.setup === 'string' && payload.setup.trim() ? payload.setup : DEMO_DEFAULT;
+        $('setupText').value = txt;
+        activateRecord(payload.rec, txt, payload.rec.seed ?? 1, { persist: false, sample: true });
+      })
+      .catch((error) => {
+        const message = error instanceof TypeError ? 'Không kết nối được máy chủ.' : (error instanceof Error ? error.message : String(error));
+        setIdleOverlay('Không tải được bản mẫu', message);
+      })
+      .finally(() => { if (!__disposed) requestAnimationFrame(frame); });
+    return;
+  }
   const simId = new URLSearchParams(location.search).get('sim');
   if (simId) {
     setBusyOverlay('Đang tải mô phỏng…', 'Đang lấy đội hình từ link chia sẻ');
@@ -1184,6 +1223,7 @@ $('logBox').addEventListener('click', e => { const d = e.target.closest('.l'); i
 })();
 // builder bấm 🎥 lần nữa → tab này nhận đội hình mới qua hash
 window.addEventListener('hashchange', () => {
+  if (sampleUrl) return;
   const h = new URLSearchParams(location.hash.slice(1)), txt = h.get('setup'); if (!txt) return;
   history.replaceState(null, '', location.pathname + location.search);
   $('setupText').value = txt; runFromText(txt, h.get('seed') ? +h.get('seed') : undefined);

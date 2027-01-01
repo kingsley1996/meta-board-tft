@@ -15,7 +15,8 @@
     "simulate": "node src/cli.ts",
     "dataset": "node scripts/build-set19-dataset.mjs --lookup data/lookup/metatft-set19-latest.json",
     "compare:samples": "node scripts/compare-saved-samples.mjs",
-    "dataset:sync": "node scripts/sync-live-lookup.mjs && npm run dataset && node scripts/patch-fx.mjs",
+    "sample:web": "node scripts/build-web-simulate-sample.mjs",
+    "dataset:sync": "node scripts/sync-live-lookup.mjs && npm run dataset && node scripts/patch-fx.mjs && node scripts/build-web-simulate-sample.mjs",
     "test:parity": "node scripts/check-parity.mjs"
   },
   "devDependencies": {

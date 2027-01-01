@@ -1,9 +1,10 @@
 import { randomBytes } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { Router } from 'express';
+import { Router, type Request, type Response } from 'express';
 import { normalizeSimulateRequest, serializeBattleRecord, simulateBattle, validateSimulateRequest } from '@tftiq/engine';
 import type { EngineDataset, SimulateRequest } from '@tftiq/engine';
 import { checkRateLimit } from './assistant/rate-limit.ts';
+import { currentAccountUser, type AuthedRequest } from './auth-routes.ts';
 import { pool } from './db.ts';
 import { sharedDataPath } from './shared-data.ts';
 
@@ -65,6 +66,14 @@ function cacheSimulation(key: string, payload: string): void {
 
 export const simulateRouter = Router();
 
+async function requireAccount(req: Request, res: Response): Promise<boolean> {
+  const authed = req as AuthedRequest;
+  const user = 'authUser' in authed ? authed.authUser : await currentAccountUser(req);
+  if (user) return true;
+  res.status(401).json({ error: 'unauthenticated' });
+  return false;
+}
+
 function checkShape(body: unknown): string | null {
   if (typeof body !== 'object' || body === null) return 'request body must be a JSON object';
   const setup = (body as { setup?: unknown }).setup;
@@ -81,10 +90,11 @@ function checkShape(body: unknown): string | null {
   return null;
 }
 
-simulateRouter.post('/simulate', (req, res) => {
+simulateRouter.post('/simulate', async (req, res) => {
   const limit = checkRateLimit(`simulate:ip:${req.ip}`, IP_PER_WINDOW);
   const overall = limit.allowed ? checkRateLimit('simulate:all', ALL_PER_WINDOW) : limit;
   if (!overall.allowed) return res.status(429).json({ error: 'rate_limited', retryAfter: overall.retryAfter });
+  if (!(await requireAccount(req, res))) return;
   const shapeError = checkShape(req.body);
   if (shapeError) return res.status(400).json({ error: shapeError });
   const request = req.body as SimulateRequest;
@@ -111,6 +121,7 @@ simulateRouter.post('/simulations', async (req, res) => {
   const limit = checkRateLimit(`simshare:ip:${req.ip}`, SHARE_IP_PER_WINDOW);
   const overall = limit.allowed ? checkRateLimit('simshare:all', SHARE_ALL_PER_WINDOW) : limit;
   if (!overall.allowed) return res.status(429).json({ error: 'rate_limited', retryAfter: overall.retryAfter });
+  if (!(await requireAccount(req, res))) return;
   const raw = (req.body as { text?: unknown } | null)?.text;
   const text = typeof raw === 'string' ? raw.trim() : '';
   if (!text || text.length > MAX_SHARE_TEXT) {
@@ -134,6 +145,7 @@ simulateRouter.post('/simulations', async (req, res) => {
 });
 
 simulateRouter.get('/simulations/:id', async (req, res) => {
+  if (!(await requireAccount(req, res))) return;
   const id = String(req.params.id ?? '');
   if (!SHARE_ID.test(id)) return res.status(404).json({ error: 'not found' });
   try {

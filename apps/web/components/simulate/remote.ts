@@ -40,6 +40,12 @@ export function createRemote() {
         });
         const payload = await response.json().catch(() => null);
         if (!response.ok || !payload?.rec) {
+          if (response.status === 401 || payload?.error === 'unauthenticated') {
+            const lang = document.documentElement.lang || 'vi';
+            const next = location.pathname + location.search + location.hash;
+            location.href = `/${lang}/login?next=${encodeURIComponent(next)}`;
+            throw new Error('Cần đăng nhập để mô phỏng.');
+          }
           if (payload?.error === 'rate_limited') {
             throw new Error(`Quá nhiều lượt mô phỏng — thử lại sau ${payload.retryAfter} giây.`);
           }
