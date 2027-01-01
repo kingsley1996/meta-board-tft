@@ -13,6 +13,7 @@ export type SearchKind = 'champion' | 'item' | 'bestInSlot' | 'augment' | 'trait
 export type SearchPreviewUnit = {
   name: string;
   icon: string | null;
+  cost: number;
   grade: BestInSlotGrade;
 };
 
@@ -77,19 +78,22 @@ function buildIndex(lang: Lang): Entry[] {
 
   const slotData = getBestInSlotData(lang);
   const slotUnitByName = new Map(slotData.units.map((unit) => [unit.name, unit]));
-  const slotPairs = new Map<string, { name: string; icon: string | null; grade: BestInSlotGrade; score: number }[]>();
+  const slotPairs = new Map<string, { name: string; icon: string | null; cost: number; grade: BestInSlotGrade; score: number }[]>();
   for (const pair of slotData.pairs) {
     const unit = slotUnitByName.get(pair.unit);
     if (!unit) continue;
     const list = slotPairs.get(pair.item) ?? [];
-    list.push({ name: unit.display, icon: unit.icon, grade: pair.grade, score: pair.score });
+    list.push({ name: unit.display, icon: unit.icon, cost: unit.cost, grade: pair.grade, score: pair.score });
     slotPairs.set(pair.item, list);
   }
   const slotPreview = new Map<string, SearchPreviewUnit[]>();
   for (const [item, list] of slotPairs) {
     slotPreview.set(
       item,
-      [...list].sort((a, b) => b.score - a.score || a.name.localeCompare(b.name, lang)).slice(0, 4).map(({ name, icon, grade }) => ({ name, icon, grade })),
+      [...list]
+        .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name, lang))
+        .slice(0, 4)
+        .map(({ name, icon, cost, grade }) => ({ name, icon, cost, grade })),
     );
   }
   for (const item of tft.items) {

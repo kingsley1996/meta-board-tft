@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
+import { UnitHex } from '@/components/ui';
 import type { Lang } from '@/lib/i18n';
 import type { SearchKind, SearchResult } from '@/lib/search';
 
@@ -157,35 +158,23 @@ export function Search({ lang, labels }: { lang: Lang; labels: SearchLabels }) {
                           index === active ? 'border-brand bg-util' : 'border-line/80 bg-page/50 hover:border-brand hover:bg-util/60'
                         }`}
                       >
-                        <span className="flex items-center gap-2.5">
-                          {result.icon ? (
-                            <img src={result.icon} alt="" loading="lazy" className="h-9 w-9 shrink-0 rounded-md object-cover" />
-                          ) : (
-                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-util text-xs font-bold text-mist">
-                              {result.name.slice(0, 2).toUpperCase()}
-                            </span>
-                          )}
-                          <span className="min-w-0 flex-1">
-                            <span className="block truncate text-sm font-semibold text-fog">{result.name}</span>
-                            {result.subtitle ? <span className="block truncate text-xs text-mist">{result.subtitle}</span> : null}
+                        <span className="flex items-center gap-3">
+                          <span className="flex w-[72px] shrink-0 flex-col items-center gap-1">
+                            {result.icon ? (
+                              <img src={result.icon} alt="" loading="lazy" className="h-9 w-9 rounded-md object-cover" />
+                            ) : (
+                              <span className="flex h-9 w-9 items-center justify-center rounded-md bg-util text-xs font-bold text-mist">
+                                {result.name.slice(0, 2).toUpperCase()}
+                              </span>
+                            )}
+                            <span className="line-clamp-2 text-center text-[10px] leading-tight font-semibold text-fog">{result.name}</span>
                           </span>
-                          <span aria-hidden="true" className="shrink-0 text-sm text-mist">
-                            {'\u2192'}
-                          </span>
-                        </span>
-                        <span className="mt-2 grid grid-cols-2 gap-1.5 border-t border-line/60 pt-2">
-                          {result.preview.map((unit) => (
-                            <span key={unit.name} className="flex min-w-0 items-center gap-1.5 rounded-md bg-panel/70 px-1.5 py-1">
-                              <span className="relative inline-flex shrink-0">
-                                {unit.icon ? (
-                                  <img src={unit.icon} alt="" loading="lazy" className="h-7 w-7 rounded-full border border-line object-cover" />
-                                ) : (
-                                  <span className="grid h-7 w-7 place-items-center rounded-full bg-util text-[9px] font-bold text-mist">
-                                    {unit.name.slice(0, 2).toUpperCase()}
-                                  </span>
-                                )}
+                          <span className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+                            {result.preview.map((unit) => (
+                              <span key={unit.name} className="relative inline-flex shrink-0">
+                                <UnitHex name={unit.name} cost={unit.cost} icon={unit.icon} size={30} />
                                 <span
-                                  className={`pointer-events-none absolute -top-1 -right-1 inline-flex h-[15px] min-w-[19px] items-center justify-center rounded border px-0.5 font-display text-[8px] leading-none font-bold shadow-[0_1px_3px_rgba(0,0,0,0.5)] ${
+                                  className={`pointer-events-none absolute -top-1.5 -right-1.5 z-10 inline-flex h-[16px] min-w-[21px] items-center justify-center rounded-md border px-0.5 font-display text-[9px] leading-none font-bold shadow-[0_2px_4px_rgba(0,0,0,0.5)] ring-2 ring-page ${
                                     unit.grade === 'S+'
                                       ? 'border-[var(--color-brand)] bg-[var(--color-brand)] text-[var(--color-on-brand)]'
                                       : unit.grade === 'S'
@@ -196,9 +185,8 @@ export function Search({ lang, labels }: { lang: Lang; labels: SearchLabels }) {
                                   {unit.grade}
                                 </span>
                               </span>
-                              <span className="min-w-0 truncate text-[11px] font-medium text-fog">{unit.name}</span>
-                            </span>
-                          ))}
+                            ))}
+                          </span>
                         </span>
                       </Link>
                     );
