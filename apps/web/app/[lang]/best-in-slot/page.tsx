@@ -21,7 +21,7 @@ export default async function BestInSlotPage({
   const query = await searchParams;
   const data = getBestInSlotData(lang);
   return (
-    <div className="mx-auto flex w-full max-w-[1040px] flex-col gap-6">
+    <div className="flex flex-col gap-6">
       <PatchBar lang={lang} />
       <BestInSlotBoard data={data} lang={lang} initial={parseBestInSlotQuery(query)} />
     </div>
