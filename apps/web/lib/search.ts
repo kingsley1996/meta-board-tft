@@ -1,5 +1,6 @@
 import tft from '@tftiq/shared/data/tft.json' with { type: 'json' };
 import meta from '@tftiq/shared/data/meta.json' with { type: 'json' };
+import { bestInSlotHref, DEFAULT_BEST_IN_SLOT_QUERY, getBestInSlotData, type BestInSlotCategory } from './best-in-slot.ts';
 import { messages } from './messages.ts';
 import type { Lang } from './i18n.ts';
 import { lootCategories, lootLocalCards } from './loot.ts';
@@ -7,7 +8,7 @@ import { augmentName, augmentRarity, championNameToSlug, itemName, traitName, un
 import { tools } from './tools.ts';
 import { translateText } from './translate.ts';
 
-export type SearchKind = 'champion' | 'item' | 'augment' | 'trait' | 'comp' | 'table' | 'tool';
+export type SearchKind = 'champion' | 'item' | 'bestInSlot' | 'augment' | 'trait' | 'comp' | 'table' | 'tool';
 
 export type SearchResult = {
   id: string;
@@ -23,7 +24,13 @@ type Entry = SearchResult & { terms: string };
 // Table pages are destinations and lead when their own name matches (score 0-3);
 // a table that only mentions the query inside its rows stays behind named results.
 // Tools lead entities on a tie.
-const kindOrder: Record<SearchKind, number> = { table: 0, tool: 1, champion: 2, item: 3, augment: 4, trait: 5, comp: 6 };
+const kindOrder: Record<SearchKind, number> = { table: 0, tool: 1, champion: 2, item: 3, bestInSlot: 4, augment: 5, trait: 6, comp: 7 };
+const BEST_IN_SLOT_CATEGORY: Partial<Record<string, BestInSlotCategory>> = {
+  completed: 'normal',
+  artifact: 'artifact',
+  emblem: 'emblem',
+  radiant: 'radiant',
+};
 const tableFirst = (kind: SearchKind, score: number) => (kind === 'table' && score < 4 ? 0 : 1);
 
 const normalize = (value: string) =>
@@ -61,6 +68,7 @@ function buildIndex(lang: Lang): Entry[] {
     });
   }
 
+  const bestInSlotItems = new Set(getBestInSlotData(lang).items.map((item) => item.name));
   for (const item of tft.items) {
     const name = itemName(item.name, lang);
     const category =
@@ -82,6 +90,18 @@ function buildIndex(lang: Lang): Entry[] {
       href: `/${lang}/items/${item.slug}`,
       terms: normalize([name, item.name, category, item.category].join(' ')),
     });
+    const slotCategory = BEST_IN_SLOT_CATEGORY[item.category];
+    if (slotCategory && bestInSlotItems.has(item.name)) {
+      entries.push({
+        id: `best-in-slot:${item.slug}`,
+        kind: 'bestInSlot',
+        name,
+        subtitle: `${t.nav.bestInSlot} · ${t.bestInSlot.categories[slotCategory]}`,
+        icon: item.icon,
+        href: bestInSlotHref(lang, { ...DEFAULT_BEST_IN_SLOT_QUERY, view: 'item', category: slotCategory, search: item.name }),
+        terms: normalize([name, item.name, category, t.nav.bestInSlot, category].join(' ')),
+      });
+    }
   }
 
   for (const augment of augmentByName.values()) {

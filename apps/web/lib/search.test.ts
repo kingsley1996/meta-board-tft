@@ -59,6 +59,21 @@ test('table pages and tools come back under their own search kinds', () => {
   assert.equal(messages.vi.nav.searchKinds.tool, 'Công cụ');
 });
 
+test('item searches also link to that item in best-in-slot', () => {
+  const en = search('en', "Gambler's Blade");
+  const enSlot = en.find((result) => result.kind === 'bestInSlot');
+  assert.ok(enSlot, 'expected a best-in-slot result for an artifact');
+  assert.equal(enSlot.href, '/en/best-in-slot?view=equip&equip=artifact&sort=rating&cost=all&heroType=all&q=Gambler%27s+Blade');
+  assert.equal(enSlot.name, "Gambler's Blade");
+
+  const vi = search('vi', 'Kiếm Của Tay Bạc');
+  const viSlot = vi.find((result) => result.kind === 'bestInSlot');
+  assert.ok(viSlot, 'expected a best-in-slot result for the Vietnamese item name');
+  assert.match(viSlot.href, /^\/vi\/best-in-slot\?view=equip&equip=artifact&sort=rating&cost=all&heroType=all&q=/);
+
+  assert.ok(!search('en', 'B.F. Sword').some((result) => result.kind === 'bestInSlot'), 'components have no best-in-slot page');
+});
+
 test('every tool in the nav registry is searchable', () => {
   for (const tool of tools) {
     for (const lang of ['en', 'vi'] as const) {
