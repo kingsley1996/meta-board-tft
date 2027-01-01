@@ -9,6 +9,7 @@ export const tools = [
   { id: 'tier-maker', label: 'tierMaker', href: '/tier-maker' },
   { id: 'quiz', label: 'quiz', href: '/quiz' },
   { id: 'item-priority', label: 'itemPriority', href: '/item-priority' },
+  { id: 'best-in-slot', label: 'bestInSlot', href: '/best-in-slot' },
   { id: 'temple', label: 'temple', href: '/temple' },
 ] as const;
 

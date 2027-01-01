@@ -34,6 +34,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...tft.champions.map((champion) => ({ path: `champions/${champion.slug}`, meta: page })),
     { path: 'items', meta: page },
     { path: 'item-priority', meta: page },
+    { path: 'best-in-slot', meta: page },
     { path: 'augments', meta: page },
     ...(season.features.wisps ? [{ path: 'wisps', meta: page }] : []),
     { path: 'traits', meta: page },
