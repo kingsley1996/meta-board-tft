@@ -42,6 +42,11 @@ export function HomeSimulatorSpotlight({ lang }: { lang: Lang }) {
             ))}
           </ul>
 
+          <div className="mt-5 inline-flex items-center gap-2.5 rounded-lg border border-brand/30 bg-brand/10 px-3 py-2">
+            <span className="font-display text-lg leading-none font-black text-brand">{t.simulatorAccuracyValue}</span>
+            <span className="max-w-[360px] text-xs leading-relaxed text-mist">{t.simulatorAccuracyNote}</span>
+          </div>
+
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <Link
               href={`/${lang}/simulate`}
