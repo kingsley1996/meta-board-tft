@@ -170,7 +170,7 @@ simulateRouter.post('/simulate', async (req, res) => {
     let loop = 1;
     for (let i = 0; i < 20_000_000; i += 1) loop = (Math.imul(loop, 1664525) + 1013904223) | 0;
     const loopMs = performance.now() - loopStart;
-    res.set('x-sim-cpu', `${process.version}|${availableParallelism()}|${cpus()[0]?.model ?? 'unknown'}|${loop}`);
+    res.set('x-sim-cpu', `${process.version}|${availableParallelism()}|${cpus()[0]?.model ?? 'unknown'}|loop=${loopMs.toFixed(1)}ms|${loop}`);
     const startedAt = performance.now();
     const record = simulateBattle(dataset, input);
     const t1 = performance.now();
