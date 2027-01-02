@@ -43,6 +43,7 @@ function heroCardData(comp: HeroComp & { trend: 'up' | 'down'; trendData: HeroTr
     .map((unit) => ({ name: unit.name, cost: unit.champion.cost, icon: unit.champion.icon ?? null }));
   return {
     slug: comp.slug,
+    href: `/${lang}/tierlist/comps/${comp.slug}`,
     title: lang === 'vi' && comp.titleVi ? comp.titleVi : comp.title,
     style: comp.style,
     tier: comp.tier as Tier,

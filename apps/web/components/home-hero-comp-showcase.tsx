@@ -1,11 +1,13 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { UnitHex, tierColor } from '@/components/ui';
 import type { Tier } from '@/lib/tiers';
 
 export type HeroCompCardData = {
   slug: string;
+  href: string;
   title: string;
   style: string;
   tier: Tier;
@@ -101,15 +103,16 @@ export function HomeHeroCompShowcase({
           const up = card.trend === 'up';
           const trendColor = up ? 'var(--color-tier-c)' : 'var(--color-tier-s)';
           return (
-            <div
+            <Link
               key={`${offset}-${card.slug}`}
-              className={`${up ? 'hero-trend-rise' : 'hero-trend-fall'} w-[min(326px,90%)] ${
+              href={card.href}
+              title={card.title}
+              className={`${up ? 'hero-trend-rise' : 'hero-trend-fall'} smooth block w-[min(326px,90%)] ${
                 slot === 0 ? 'self-start' : slot === 1 ? 'self-end' : 'self-center'
               }`}
               style={{ animationDelay: `${slot * 130}ms` }}
             >
               <div
-                title={card.title}
                 className="flex h-[54px] items-center gap-2 rounded-xl border border-line/85 bg-panel/90 px-2.5 shadow-[0_10px_26px_rgba(0,0,0,0.35)] backdrop-blur-md"
                 style={{ borderColor: `color-mix(in srgb, ${color} 35%, var(--color-line))` }}
               >
@@ -145,7 +148,7 @@ export function HomeHeroCompShowcase({
                   </div>
                 </div>
               </div>
-            </div>
+            </Link>
           );
         })}
       </div>
