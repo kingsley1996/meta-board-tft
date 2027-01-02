@@ -97,10 +97,9 @@ export function HomeHero({ lang }: { lang: Lang }) {
       <div className="relative overflow-hidden rounded-[15px] px-5 py-7 sm:px-8 sm:py-9 md:px-10 md:py-10">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-cover bg-no-repeat"
+          className="pointer-events-none absolute inset-0 bg-cover bg-no-repeat bg-[position:72%_42%] lg:bg-[length:100%_auto] lg:bg-[position:230px_100%]"
           style={{
             backgroundImage: `url("${season.banner}")`,
-            backgroundPosition: '72% 42%',
             filter: 'brightness(1.18) saturate(1.12)',
           }}
         />
