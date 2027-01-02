@@ -3,8 +3,8 @@
     "provider": "tftips.app",
     "page": "https://tftips.app/en/tables",
     "set": "set19",
-    "generatedAt": "2026-12-31T05:17:32.888Z",
-    "fetchedAt": "2026-12-31T05:17:32.889Z"
+    "generatedAt": "2027-01-02T08:16:57.097Z",
+    "fetchedAt": "2027-01-02T08:16:57.097Z"
   },
   "categories": [
     {
@@ -11777,8 +11777,8 @@
                 "icon": "/tft/tables/encounter/19_scuttleparty.avif"
               },
               {
-                "value": "Crafted Crafting, Heartsteel Prismatic Tour+, Ionic Spark Prismatic Tour+, K/DA Prismatic Tour+, Pentakill Prismatic Tour+, True Damage Prismatic Tour",
-                "icon": null
+                "value": "Crafted Crafting",
+                "icon": "/tft/tables/aug/19_craftedcrafting.avif"
               }
             ],
             [
@@ -11807,7 +11807,7 @@
                 "icon": "/tft/tables/champ/sm/19_drmundo.avif"
               },
               {
-                "value": "Latent Forge, Portable Forge, Forged In Strength, Living Forge, Nesting Anvils, Nesting Anvils+, Pandora's Items III, Radiant Relics, Sweet Treats",
+                "value": "Latent Forge, Portable Forge, Forged In Strength, Living Forge, Nesting Anvils, Nesting Anvils+, Sweet Treats",
                 "icon": null
               }
             ],
