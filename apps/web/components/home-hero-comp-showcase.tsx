@@ -15,18 +15,22 @@ export type HeroCompCardData = {
   units: { name: string; cost: number; icon: string | null }[];
 };
 
-const SLOT_STYLES = [
-  { left: '0%', top: '2%', zIndex: 20, opacity: 1, transform: 'rotate(-2.5deg)' },
-  { left: '38%', top: '43%', zIndex: 10, opacity: 1, transform: 'rotate(2.5deg)' },
-  { left: '18%', top: '94%', zIndex: 0, opacity: 0, transform: 'rotate(0deg) scale(0.94)' },
-];
+const VISIBLE_ROWS = 4;
+const ROW_STEP = 72;
+const HIDDEN_TOP = 286;
 
-export function HomeHeroCompShowcase({ cards }: { cards: HeroCompCardData[] }) {
+export function HomeHeroCompShowcase({
+  cards,
+  rankingLabel,
+}: {
+  cards: HeroCompCardData[];
+  rankingLabel: string;
+}) {
   const [offset, setOffset] = useState(0);
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    if (paused || cards.length < 2) return;
+    if (paused || cards.length <= VISIBLE_ROWS) return;
     const reduce = typeof window.matchMedia === 'function'
       && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) return;
@@ -44,66 +48,69 @@ export function HomeHeroCompShowcase({ cards }: { cards: HeroCompCardData[] }) {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      {cards.map((card, index) => {
-        const slot = (index - offset + cards.length) % cards.length;
-        const position = SLOT_STYLES[Math.min(slot, SLOT_STYLES.length - 1)]!;
-        const hidden = slot >= SLOT_STYLES.length - 1;
-        const color = tierColor[card.tier];
-        return (
-          <div
-            key={card.slug}
-            aria-hidden={hidden}
-            className="absolute w-[58%] max-w-[248px]"
-            style={{
-              left: position.left,
-              top: position.top,
-              zIndex: position.zIndex,
-              opacity: position.opacity,
-              transform: position.transform,
-              transition: 'left 900ms cubic-bezier(.22,.8,.25,1), top 900ms cubic-bezier(.22,.8,.25,1), opacity 900ms ease, transform 900ms cubic-bezier(.22,.8,.25,1)',
-            }}
-          >
+      <div className="flex items-center justify-between px-1">
+        <span className="flex items-center gap-2 rounded-full border border-brand/35 bg-page/75 px-2.5 py-0.5 text-[10px] font-bold tracking-[0.16em] text-brand uppercase backdrop-blur-sm">
+          <span className="relative flex h-1.5 w-1.5">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-50" />
+            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-brand" />
+          </span>
+          {rankingLabel}
+        </span>
+        <span className="rounded-full border border-line/70 bg-page/65 px-2 py-0.5 font-mono text-[9px] text-mist backdrop-blur-sm">#1–#{VISIBLE_ROWS}</span>
+      </div>
+
+      <div className="relative mt-2.5 h-[292px]">
+        {cards.map((card, index) => {
+          const slot = (index - offset + cards.length) % cards.length;
+          const hidden = slot >= VISIBLE_ROWS;
+          const top = hidden ? HIDDEN_TOP : slot * ROW_STEP;
+          const color = tierColor[card.tier];
+          return (
             <div
-              className="relative overflow-hidden rounded-2xl border p-3 shadow-[0_22px_55px_rgba(0,0,0,0.55)] backdrop-blur-md sm:p-3.5"
+              key={card.slug}
+              aria-hidden={hidden}
+              className="absolute inset-x-0 flex h-16 items-center gap-2 rounded-xl border px-2.5 shadow-[0_10px_26px_rgba(0,0,0,0.35)] backdrop-blur-md sm:gap-2.5"
               style={{
-                borderColor: `color-mix(in srgb, ${color} 55%, var(--color-line))`,
-                background: 'linear-gradient(180deg, rgba(21,29,34,0.94) 0%, rgba(13,19,23,0.97) 100%)',
+                top,
+                zIndex: VISIBLE_ROWS - slot,
+                opacity: hidden ? 0 : 1,
+                borderColor: slot === 0
+                  ? `color-mix(in srgb, ${color} 62%, var(--color-line))`
+                  : 'var(--color-line)',
+                background: slot === 0
+                  ? `linear-gradient(180deg, color-mix(in srgb, ${color} 12%, var(--color-panel)) 0%, rgba(13,19,23,0.96) 100%)`
+                  : 'linear-gradient(180deg, rgba(21,29,34,0.92) 0%, rgba(13,19,23,0.96) 100%)',
+                transition: 'top 900ms cubic-bezier(.22,.8,.25,1), opacity 700ms ease, border-color 500ms ease, background 500ms ease',
               }}
             >
               <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-px"
-                style={{ background: `linear-gradient(90deg, transparent, ${color}, transparent)` }}
-              />
-              <div className="flex items-center justify-between gap-2">
-                <span
-                  className="rounded-md px-1.5 py-0.5 font-display text-[10px] leading-none font-black tracking-wide sm:text-[11px]"
-                  style={{ backgroundColor: color, color: '#160b05' }}
-                >
-                  {card.tier} TIER
-                </span>
-                <span className="inline-flex items-center gap-1 rounded-md border border-line/80 bg-page/70 px-1.5 py-0.5 font-mono text-[9px] leading-none font-bold text-fog">
-                  <span className="text-brand">#{slot + 1}</span>
-                </span>
+                className="w-6 shrink-0 text-center font-display text-sm leading-none font-black"
+                style={{ color: slot === 0 ? 'var(--color-brand)' : 'var(--color-mist)' }}
+              >
+                #{slot + 1}
+              </span>
+              <span
+                className="grid h-6 w-6 shrink-0 place-items-center rounded-md font-display text-[11px] leading-none font-black"
+                style={{ backgroundColor: color, color: '#160b05' }}
+              >
+                {card.tier}
+              </span>
+              <UnitHex name={card.units[0]?.name ?? card.title} cost={card.carryCost} icon={card.carryIcon} size={34} tip={false} />
+              <div className="min-w-0 flex-1">
+                <p className="truncate font-display text-xs leading-tight font-bold text-fog sm:text-[13px]">{card.title}</p>
+                <p className="mt-0.5 truncate text-[9px] font-semibold tracking-wide text-mist uppercase sm:text-[10px]">
+                  {card.style} · {card.unitsLabel}
+                </p>
               </div>
-              <div className="mt-2.5 flex min-w-0 items-center gap-2.5 sm:mt-3">
-                <UnitHex name={card.units[0]?.name ?? card.title} cost={card.carryCost} icon={card.carryIcon} size={40} tip={false} />
-                <div className="min-w-0">
-                  <p className="line-clamp-2 font-display text-[13px] leading-tight font-bold text-fog sm:text-sm">{card.title}</p>
-                  <p className="mt-0.5 truncate text-[9px] font-semibold tracking-wide text-mist uppercase sm:text-[10px]">
-                    {card.style} · {card.unitsLabel}
-                  </p>
-                </div>
-              </div>
-              <div className="mt-2.5 flex flex-nowrap items-center gap-1 overflow-hidden border-t border-line/60 pt-2 sm:mt-3 sm:gap-1.5">
-                {card.units.map((unit) => (
-                  <UnitHex key={unit.name} name={unit.name} cost={unit.cost} icon={unit.icon} size={22} tip={false} />
+              <div className="hidden shrink-0 items-center gap-1 sm:flex">
+                {card.units.slice(0, 4).map((unit) => (
+                  <UnitHex key={unit.name} name={unit.name} cost={unit.cost} icon={unit.icon} size={17} tip={false} />
                 ))}
               </div>
             </div>
-          </div>
-        );
-      })}
+          );
+        })}
+      </div>
     </div>
   );
 }

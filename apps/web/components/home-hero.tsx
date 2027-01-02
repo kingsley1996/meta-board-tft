@@ -49,6 +49,8 @@ function pickComp(slug: string, fallbackTier: string): HeroComp {
 export function HomeHero({ lang }: { lang: Lang }) {
   const t = messages[lang].home;
   const showcaseCards = [
+    pickComp('renegade-qiyana-reroll', 'S'),
+    pickComp('trickshot-k-da-draven-kai-sa-reroll', 'S'),
     pickComp('jazz-kayle', 'A'),
     pickComp('classical-jazz-jhin', 'B'),
     pickComp('slayer-viego-briar-reroll', 'B'),
@@ -125,7 +127,7 @@ export function HomeHero({ lang }: { lang: Lang }) {
             </div>
           </div>
 
-          <HomeHeroCompShowcase cards={showcaseCards} />
+          <HomeHeroCompShowcase cards={showcaseCards} rankingLabel={t.heroRankingTitle} />
         </div>
       </div>
     </section>
