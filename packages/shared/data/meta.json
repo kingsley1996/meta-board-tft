@@ -19,7 +19,55 @@
       "rescued": false,
       "style": "Reroll",
       "difficulty": 2,
-      "trend": "down",
+      "trend": "up",
+      "trendData": {
+        "avgDelta": -0.08,
+        "pickDeltaPct": 0.3,
+        "series": [
+          {
+            "day": "2026-12-26",
+            "count": 15802,
+            "avg": 4.04,
+            "pick": 0.0668
+          },
+          {
+            "day": "2026-12-27",
+            "count": 18756,
+            "avg": 4.03,
+            "pick": 0.0679
+          },
+          {
+            "day": "2026-12-28",
+            "count": 27606,
+            "avg": 3.99,
+            "pick": 0.0676
+          },
+          {
+            "day": "2026-12-29",
+            "count": 32395,
+            "avg": 4.01,
+            "pick": 0.0674
+          },
+          {
+            "day": "2026-12-30",
+            "count": 34180,
+            "avg": 3.98,
+            "pick": 0.0687
+          },
+          {
+            "day": "2026-12-31",
+            "count": 34546,
+            "avg": 3.96,
+            "pick": 0.0699
+          },
+          {
+            "day": "2027-01-01",
+            "count": 37302,
+            "avg": 3.96,
+            "pick": 0.0715
+          }
+        ]
+      },
       "playstyle": "Reroll · Qiyana carry",
       "playstyleVi": null,
       "stats": {
@@ -198,6 +246,54 @@
       "style": "Fast 8",
       "difficulty": 2,
       "trend": null,
+      "trendData": {
+        "avgDelta": 0,
+        "pickDeltaPct": 0.1,
+        "series": [
+          {
+            "day": "2026-12-26",
+            "count": 14922,
+            "avg": 4.4,
+            "pick": 0.0631
+          },
+          {
+            "day": "2026-12-27",
+            "count": 17637,
+            "avg": 4.38,
+            "pick": 0.0639
+          },
+          {
+            "day": "2026-12-28",
+            "count": 26066,
+            "avg": 4.38,
+            "pick": 0.0638
+          },
+          {
+            "day": "2026-12-29",
+            "count": 30750,
+            "avg": 4.38,
+            "pick": 0.064
+          },
+          {
+            "day": "2026-12-30",
+            "count": 32069,
+            "avg": 4.38,
+            "pick": 0.0644
+          },
+          {
+            "day": "2026-12-31",
+            "count": 31725,
+            "avg": 4.36,
+            "pick": 0.0642
+          },
+          {
+            "day": "2027-01-01",
+            "count": 33905,
+            "avg": 4.41,
+            "pick": 0.065
+          }
+        ]
+      },
       "playstyle": "Fast 8 · Graves carry",
       "playstyleVi": null,
       "stats": {
@@ -386,6 +482,54 @@
       "style": "Reroll",
       "difficulty": 1,
       "trend": null,
+      "trendData": {
+        "avgDelta": -0.01,
+        "pickDeltaPct": -0.3,
+        "series": [
+          {
+            "day": "2026-12-26",
+            "count": 16069,
+            "avg": 4.26,
+            "pick": 0.068
+          },
+          {
+            "day": "2026-12-27",
+            "count": 18177,
+            "avg": 4.27,
+            "pick": 0.0659
+          },
+          {
+            "day": "2026-12-28",
+            "count": 27083,
+            "avg": 4.28,
+            "pick": 0.0663
+          },
+          {
+            "day": "2026-12-29",
+            "count": 31436,
+            "avg": 4.28,
+            "pick": 0.0654
+          },
+          {
+            "day": "2026-12-30",
+            "count": 31764,
+            "avg": 4.23,
+            "pick": 0.0638
+          },
+          {
+            "day": "2026-12-31",
+            "count": 31725,
+            "avg": 4.24,
+            "pick": 0.0642
+          },
+          {
+            "day": "2027-01-01",
+            "count": 33677,
+            "avg": 4.25,
+            "pick": 0.0646
+          }
+        ]
+      },
       "playstyle": "Reroll · Jax carry",
       "playstyleVi": null,
       "stats": {
@@ -556,6 +700,54 @@
       "style": "Fast 8",
       "difficulty": 2,
       "trend": "down",
+      "trendData": {
+        "avgDelta": 0.09,
+        "pickDeltaPct": -0.3,
+        "series": [
+          {
+            "day": "2026-12-26",
+            "count": 10226,
+            "avg": 4.49,
+            "pick": 0.0433
+          },
+          {
+            "day": "2026-12-27",
+            "count": 11799,
+            "avg": 4.5,
+            "pick": 0.0427
+          },
+          {
+            "day": "2026-12-28",
+            "count": 17844,
+            "avg": 4.55,
+            "pick": 0.0437
+          },
+          {
+            "day": "2026-12-29",
+            "count": 20295,
+            "avg": 4.53,
+            "pick": 0.0423
+          },
+          {
+            "day": "2026-12-30",
+            "count": 21078,
+            "avg": 4.53,
+            "pick": 0.0423
+          },
+          {
+            "day": "2026-12-31",
+            "count": 19882,
+            "avg": 4.59,
+            "pick": 0.0403
+          },
+          {
+            "day": "2027-01-01",
+            "count": 20497,
+            "avg": 4.57,
+            "pick": 0.0393
+          }
+        ]
+      },
       "playstyle": "Fast 8 · Alistar carry",
       "playstyleVi": null,
       "stats": {
@@ -736,6 +928,54 @@
       "style": "Fast 9",
       "difficulty": 3,
       "trend": "down",
+      "trendData": {
+        "avgDelta": 0.05,
+        "pickDeltaPct": -0.3,
+        "series": [
+          {
+            "day": "2026-12-26",
+            "count": 6161,
+            "avg": 5.13,
+            "pick": 0.0261
+          },
+          {
+            "day": "2026-12-27",
+            "count": 6686,
+            "avg": 5.2,
+            "pick": 0.0242
+          },
+          {
+            "day": "2026-12-28",
+            "count": 9670,
+            "avg": 5.2,
+            "pick": 0.0237
+          },
+          {
+            "day": "2026-12-29",
+            "count": 11461,
+            "avg": 5.17,
+            "pick": 0.0239
+          },
+          {
+            "day": "2026-12-30",
+            "count": 11224,
+            "avg": 5.21,
+            "pick": 0.0225
+          },
+          {
+            "day": "2026-12-31",
+            "count": 11504,
+            "avg": 5.22,
+            "pick": 0.0233
+          },
+          {
+            "day": "2027-01-01",
+            "count": 11276,
+            "avg": 5.22,
+            "pick": 0.0216
+          }
+        ]
+      },
       "playstyle": "Fast 9 · Zeri carry",
       "playstyleVi": null,
       "stats": {
@@ -918,6 +1158,54 @@
       "style": "Fast 8",
       "difficulty": 1,
       "trend": null,
+      "trendData": {
+        "avgDelta": 0.02,
+        "pickDeltaPct": 0,
+        "series": [
+          {
+            "day": "2026-12-26",
+            "count": 22183,
+            "avg": 4.57,
+            "pick": 0.0938
+          },
+          {
+            "day": "2026-12-27",
+            "count": 25854,
+            "avg": 4.56,
+            "pick": 0.0937
+          },
+          {
+            "day": "2026-12-28",
+            "count": 38416,
+            "avg": 4.56,
+            "pick": 0.094
+          },
+          {
+            "day": "2026-12-29",
+            "count": 44925,
+            "avg": 4.57,
+            "pick": 0.0935
+          },
+          {
+            "day": "2026-12-30",
+            "count": 46162,
+            "avg": 4.58,
+            "pick": 0.0927
+          },
+          {
+            "day": "2026-12-31",
+            "count": 46091,
+            "avg": 4.59,
+            "pick": 0.0933
+          },
+          {
+            "day": "2027-01-01",
+            "count": 49077,
+            "avg": 4.58,
+            "pick": 0.0941
+          }
+        ]
+      },
       "playstyle": "Fast 8 · Ahri carry",
       "playstyleVi": null,
       "stats": {
@@ -1101,7 +1389,55 @@
       "rescued": false,
       "style": "Fast 8",
       "difficulty": 2,
-      "trend": null,
+      "trend": "down",
+      "trendData": {
+        "avgDelta": 0.02,
+        "pickDeltaPct": -0.5,
+        "series": [
+          {
+            "day": "2026-12-26",
+            "count": 11817,
+            "avg": 4.51,
+            "pick": 0.05
+          },
+          {
+            "day": "2026-12-27",
+            "count": 13368,
+            "avg": 4.48,
+            "pick": 0.0484
+          },
+          {
+            "day": "2026-12-28",
+            "count": 19033,
+            "avg": 4.49,
+            "pick": 0.0466
+          },
+          {
+            "day": "2026-12-29",
+            "count": 21995,
+            "avg": 4.49,
+            "pick": 0.0458
+          },
+          {
+            "day": "2026-12-30",
+            "count": 22063,
+            "avg": 4.52,
+            "pick": 0.0443
+          },
+          {
+            "day": "2026-12-31",
+            "count": 22163,
+            "avg": 4.51,
+            "pick": 0.0449
+          },
+          {
+            "day": "2027-01-01",
+            "count": 22402,
+            "avg": 4.51,
+            "pick": 0.043
+          }
+        ]
+      },
       "playstyle": "Fast 8 · Jinx carry",
       "playstyleVi": null,
       "stats": {
@@ -1268,7 +1604,55 @@
       "rescued": false,
       "style": "Reroll",
       "difficulty": 2,
-      "trend": null,
+      "trend": "up",
+      "trendData": {
+        "avgDelta": -0.07,
+        "pickDeltaPct": 0.1,
+        "series": [
+          {
+            "day": "2026-12-26",
+            "count": 2866,
+            "avg": 4.44,
+            "pick": 0.0121
+          },
+          {
+            "day": "2026-12-27",
+            "count": 3339,
+            "avg": 4.4,
+            "pick": 0.0121
+          },
+          {
+            "day": "2026-12-28",
+            "count": 5016,
+            "avg": 4.37,
+            "pick": 0.0123
+          },
+          {
+            "day": "2026-12-29",
+            "count": 5874,
+            "avg": 4.3,
+            "pick": 0.0122
+          },
+          {
+            "day": "2026-12-30",
+            "count": 6348,
+            "avg": 4.35,
+            "pick": 0.0128
+          },
+          {
+            "day": "2026-12-31",
+            "count": 6285,
+            "avg": 4.35,
+            "pick": 0.0127
+          },
+          {
+            "day": "2027-01-01",
+            "count": 6937,
+            "avg": 4.35,
+            "pick": 0.0133
+          }
+        ]
+      },
       "playstyle": "Reroll · Malzahar carry",
       "playstyleVi": null,
       "stats": {
@@ -1440,6 +1824,54 @@
       "style": "Fast 8",
       "difficulty": 2,
       "trend": "down",
+      "trendData": {
+        "avgDelta": 0.03,
+        "pickDeltaPct": -1,
+        "series": [
+          {
+            "day": "2026-12-26",
+            "count": 13766,
+            "avg": 4.47,
+            "pick": 0.0582
+          },
+          {
+            "day": "2026-12-27",
+            "count": 15893,
+            "avg": 4.46,
+            "pick": 0.0576
+          },
+          {
+            "day": "2026-12-28",
+            "count": 22654,
+            "avg": 4.46,
+            "pick": 0.0554
+          },
+          {
+            "day": "2026-12-29",
+            "count": 25569,
+            "avg": 4.51,
+            "pick": 0.0532
+          },
+          {
+            "day": "2026-12-30",
+            "count": 24799,
+            "avg": 4.51,
+            "pick": 0.0498
+          },
+          {
+            "day": "2026-12-31",
+            "count": 23870,
+            "avg": 4.49,
+            "pick": 0.0483
+          },
+          {
+            "day": "2027-01-01",
+            "count": 24740,
+            "avg": 4.5,
+            "pick": 0.0474
+          }
+        ]
+      },
       "playstyle": "Fast 8 · Jhin carry",
       "playstyleVi": null,
       "stats": {
@@ -1601,6 +2033,7 @@
       "style": "Fast 9",
       "difficulty": 3,
       "trend": null,
+      "trendData": null,
       "playstyle": "Fast 9 · Sona carry",
       "playstyleVi": null,
       "stats": {
@@ -1769,6 +2202,54 @@
       "style": "Reroll",
       "difficulty": 2,
       "trend": "up",
+      "trendData": {
+        "avgDelta": -0.1,
+        "pickDeltaPct": 0.1,
+        "series": [
+          {
+            "day": "2026-12-26",
+            "count": 15718,
+            "avg": 4.28,
+            "pick": 0.0665
+          },
+          {
+            "day": "2026-12-27",
+            "count": 18533,
+            "avg": 4.28,
+            "pick": 0.0671
+          },
+          {
+            "day": "2026-12-28",
+            "count": 27299,
+            "avg": 4.23,
+            "pick": 0.0668
+          },
+          {
+            "day": "2026-12-29",
+            "count": 31864,
+            "avg": 4.2,
+            "pick": 0.0663
+          },
+          {
+            "day": "2026-12-30",
+            "count": 33359,
+            "avg": 4.2,
+            "pick": 0.067
+          },
+          {
+            "day": "2026-12-31",
+            "count": 33235,
+            "avg": 4.19,
+            "pick": 0.0673
+          },
+          {
+            "day": "2027-01-01",
+            "count": 35624,
+            "avg": 4.18,
+            "pick": 0.0683
+          }
+        ]
+      },
       "playstyle": "Reroll · Draven carry",
       "playstyleVi": null,
       "stats": {
@@ -1952,6 +2433,54 @@
       "style": "Fast 8",
       "difficulty": 1,
       "trend": null,
+      "trendData": {
+        "avgDelta": -0.01,
+        "pickDeltaPct": -0.4,
+        "series": [
+          {
+            "day": "2026-12-26",
+            "count": 15059,
+            "avg": 4.32,
+            "pick": 0.0637
+          },
+          {
+            "day": "2026-12-27",
+            "count": 17947,
+            "avg": 4.32,
+            "pick": 0.065
+          },
+          {
+            "day": "2026-12-28",
+            "count": 26579,
+            "avg": 4.32,
+            "pick": 0.065
+          },
+          {
+            "day": "2026-12-29",
+            "count": 30130,
+            "avg": 4.33,
+            "pick": 0.0627
+          },
+          {
+            "day": "2026-12-30",
+            "count": 30329,
+            "avg": 4.33,
+            "pick": 0.0609
+          },
+          {
+            "day": "2026-12-31",
+            "count": 29752,
+            "avg": 4.3,
+            "pick": 0.0602
+          },
+          {
+            "day": "2027-01-01",
+            "count": 31095,
+            "avg": 4.33,
+            "pick": 0.0596
+          }
+        ]
+      },
       "playstyle": "Fast 8 · Kayle carry",
       "playstyleVi": null,
       "stats": {
@@ -2142,7 +2671,55 @@
       "rescued": false,
       "style": "Fast 8",
       "difficulty": 1,
-      "trend": null,
+      "trend": "up",
+      "trendData": {
+        "avgDelta": -0.12,
+        "pickDeltaPct": 0,
+        "series": [
+          {
+            "day": "2026-12-26",
+            "count": 280,
+            "avg": 4.46,
+            "pick": 0.0012
+          },
+          {
+            "day": "2026-12-27",
+            "count": 290,
+            "avg": 4.68,
+            "pick": 0.0011
+          },
+          {
+            "day": "2026-12-28",
+            "count": 446,
+            "avg": 4.52,
+            "pick": 0.0011
+          },
+          {
+            "day": "2026-12-29",
+            "count": 530,
+            "avg": 4.51,
+            "pick": 0.0011
+          },
+          {
+            "day": "2026-12-30",
+            "count": 487,
+            "avg": 4.47,
+            "pick": 0.001
+          },
+          {
+            "day": "2026-12-31",
+            "count": 508,
+            "avg": 4.38,
+            "pick": 0.001
+          },
+          {
+            "day": "2027-01-01",
+            "count": 490,
+            "avg": 4.53,
+            "pick": 0.0009
+          }
+        ]
+      },
       "playstyle": "Fast 8 · Aphelios carry",
       "playstyleVi": null,
       "stats": {
@@ -2319,7 +2896,55 @@
       "rescued": false,
       "style": "Fast 8",
       "difficulty": 1,
-      "trend": null,
+      "trend": "up",
+      "trendData": {
+        "avgDelta": -0.13,
+        "pickDeltaPct": 0,
+        "series": [
+          {
+            "day": "2026-12-26",
+            "count": 344,
+            "avg": 5.49,
+            "pick": 0.0015
+          },
+          {
+            "day": "2026-12-27",
+            "count": 349,
+            "avg": 5.71,
+            "pick": 0.0013
+          },
+          {
+            "day": "2026-12-28",
+            "count": 505,
+            "avg": 5.7,
+            "pick": 0.0012
+          },
+          {
+            "day": "2026-12-29",
+            "count": 588,
+            "avg": 5.59,
+            "pick": 0.0012
+          },
+          {
+            "day": "2026-12-30",
+            "count": 594,
+            "avg": 5.55,
+            "pick": 0.0012
+          },
+          {
+            "day": "2026-12-31",
+            "count": 578,
+            "avg": 5.46,
+            "pick": 0.0012
+          },
+          {
+            "day": "2027-01-01",
+            "count": 617,
+            "avg": 5.49,
+            "pick": 0.0012
+          }
+        ]
+      },
       "playstyle": "Fast 8 · Akali (K/DA) carry",
       "playstyleVi": null,
       "stats": {
@@ -2500,6 +3125,7 @@
       "style": "Reroll",
       "difficulty": 2,
       "trend": null,
+      "trendData": null,
       "playstyle": "Reroll · Draven carry",
       "playstyleVi": null,
       "stats": {
@@ -2665,6 +3291,54 @@
       "style": "Reroll",
       "difficulty": 2,
       "trend": null,
+      "trendData": {
+        "avgDelta": 0.03,
+        "pickDeltaPct": -0.3,
+        "series": [
+          {
+            "day": "2026-12-26",
+            "count": 4634,
+            "avg": 4.4,
+            "pick": 0.0196
+          },
+          {
+            "day": "2026-12-27",
+            "count": 5139,
+            "avg": 4.36,
+            "pick": 0.0186
+          },
+          {
+            "day": "2026-12-28",
+            "count": 7342,
+            "avg": 4.38,
+            "pick": 0.018
+          },
+          {
+            "day": "2026-12-29",
+            "count": 8422,
+            "avg": 4.43,
+            "pick": 0.0175
+          },
+          {
+            "day": "2026-12-30",
+            "count": 8319,
+            "avg": 4.4,
+            "pick": 0.0167
+          },
+          {
+            "day": "2026-12-31",
+            "count": 7884,
+            "avg": 4.41,
+            "pick": 0.016
+          },
+          {
+            "day": "2027-01-01",
+            "count": 8115,
+            "avg": 4.42,
+            "pick": 0.0156
+          }
+        ]
+      },
       "playstyle": "Reroll · Lulu carry",
       "playstyleVi": null,
       "stats": {
@@ -2835,6 +3509,7 @@
       "style": "Reroll",
       "difficulty": 1,
       "trend": null,
+      "trendData": null,
       "playstyle": "Reroll · Renata Glasc carry",
       "playstyleVi": null,
       "stats": {
@@ -3009,6 +3684,54 @@
       "style": "Reroll",
       "difficulty": 1,
       "trend": null,
+      "trendData": {
+        "avgDelta": -0.01,
+        "pickDeltaPct": -0.3,
+        "series": [
+          {
+            "day": "2026-12-26",
+            "count": 16069,
+            "avg": 4.26,
+            "pick": 0.068
+          },
+          {
+            "day": "2026-12-27",
+            "count": 18177,
+            "avg": 4.27,
+            "pick": 0.0659
+          },
+          {
+            "day": "2026-12-28",
+            "count": 27083,
+            "avg": 4.28,
+            "pick": 0.0663
+          },
+          {
+            "day": "2026-12-29",
+            "count": 31436,
+            "avg": 4.28,
+            "pick": 0.0654
+          },
+          {
+            "day": "2026-12-30",
+            "count": 31764,
+            "avg": 4.23,
+            "pick": 0.0638
+          },
+          {
+            "day": "2026-12-31",
+            "count": 31725,
+            "avg": 4.24,
+            "pick": 0.0642
+          },
+          {
+            "day": "2027-01-01",
+            "count": 33677,
+            "avg": 4.25,
+            "pick": 0.0646
+          }
+        ]
+      },
       "playstyle": "Reroll · Kennen carry",
       "playstyleVi": null,
       "stats": {
@@ -3186,7 +3909,55 @@
       "rescued": false,
       "style": "Fast 8",
       "difficulty": 3,
-      "trend": "up",
+      "trend": null,
+      "trendData": {
+        "avgDelta": -0.03,
+        "pickDeltaPct": 0,
+        "series": [
+          {
+            "day": "2026-12-26",
+            "count": 5269,
+            "avg": 4.31,
+            "pick": 0.0223
+          },
+          {
+            "day": "2026-12-27",
+            "count": 5755,
+            "avg": 4.28,
+            "pick": 0.0208
+          },
+          {
+            "day": "2026-12-28",
+            "count": 8664,
+            "avg": 4.29,
+            "pick": 0.0212
+          },
+          {
+            "day": "2026-12-29",
+            "count": 10113,
+            "avg": 4.28,
+            "pick": 0.0211
+          },
+          {
+            "day": "2026-12-30",
+            "count": 10517,
+            "avg": 4.24,
+            "pick": 0.0211
+          },
+          {
+            "day": "2026-12-31",
+            "count": 10571,
+            "avg": 4.26,
+            "pick": 0.0214
+          },
+          {
+            "day": "2027-01-01",
+            "count": 11134,
+            "avg": 4.27,
+            "pick": 0.0213
+          }
+        ]
+      },
       "playstyle": "Fast 8 · Mordekaiser carry",
       "playstyleVi": null,
       "stats": {
@@ -3348,7 +4119,55 @@
       "rescued": false,
       "style": "Fast 8",
       "difficulty": 2,
-      "trend": "up",
+      "trend": null,
+      "trendData": {
+        "avgDelta": 0.04,
+        "pickDeltaPct": -0.1,
+        "series": [
+          {
+            "day": "2026-12-26",
+            "count": 2076,
+            "avg": 4.55,
+            "pick": 0.0088
+          },
+          {
+            "day": "2026-12-27",
+            "count": 2498,
+            "avg": 4.56,
+            "pick": 0.009
+          },
+          {
+            "day": "2026-12-28",
+            "count": 3386,
+            "avg": 4.54,
+            "pick": 0.0083
+          },
+          {
+            "day": "2026-12-29",
+            "count": 3902,
+            "avg": 4.56,
+            "pick": 0.0081
+          },
+          {
+            "day": "2026-12-30",
+            "count": 3993,
+            "avg": 4.58,
+            "pick": 0.008
+          },
+          {
+            "day": "2026-12-31",
+            "count": 3887,
+            "avg": 4.59,
+            "pick": 0.0079
+          },
+          {
+            "day": "2027-01-01",
+            "count": 4223,
+            "avg": 4.61,
+            "pick": 0.0081
+          }
+        ]
+      },
       "playstyle": "Fast 8 · Graves carry",
       "playstyleVi": null,
       "stats": {
@@ -3537,7 +4356,8 @@
       "rescued": false,
       "style": "Reroll",
       "difficulty": 2,
-      "trend": "up",
+      "trend": null,
+      "trendData": null,
       "playstyle": "Reroll · Viego carry",
       "playstyleVi": null,
       "stats": {
@@ -3716,6 +4536,54 @@
       "style": "Reroll",
       "difficulty": 1,
       "trend": null,
+      "trendData": {
+        "avgDelta": -0.03,
+        "pickDeltaPct": -0.2,
+        "series": [
+          {
+            "day": "2026-12-26",
+            "count": 3637,
+            "avg": 4.84,
+            "pick": 0.0154
+          },
+          {
+            "day": "2026-12-27",
+            "count": 4077,
+            "avg": 4.89,
+            "pick": 0.0148
+          },
+          {
+            "day": "2026-12-28",
+            "count": 5913,
+            "avg": 4.8,
+            "pick": 0.0145
+          },
+          {
+            "day": "2026-12-29",
+            "count": 6946,
+            "avg": 4.86,
+            "pick": 0.0145
+          },
+          {
+            "day": "2026-12-30",
+            "count": 7019,
+            "avg": 4.85,
+            "pick": 0.0141
+          },
+          {
+            "day": "2026-12-31",
+            "count": 6641,
+            "avg": 4.82,
+            "pick": 0.0134
+          },
+          {
+            "day": "2027-01-01",
+            "count": 7143,
+            "avg": 4.84,
+            "pick": 0.0137
+          }
+        ]
+      },
       "playstyle": "Reroll · Ziggs carry",
       "playstyleVi": null,
       "stats": {
@@ -3870,6 +4738,54 @@
       "style": "Fast 9",
       "difficulty": 3,
       "trend": null,
+      "trendData": {
+        "avgDelta": 0.01,
+        "pickDeltaPct": -0.1,
+        "series": [
+          {
+            "day": "2026-12-26",
+            "count": 4959,
+            "avg": 4.44,
+            "pick": 0.021
+          },
+          {
+            "day": "2026-12-27",
+            "count": 5632,
+            "avg": 4.43,
+            "pick": 0.0204
+          },
+          {
+            "day": "2026-12-28",
+            "count": 8365,
+            "avg": 4.49,
+            "pick": 0.0205
+          },
+          {
+            "day": "2026-12-29",
+            "count": 9535,
+            "avg": 4.45,
+            "pick": 0.0199
+          },
+          {
+            "day": "2026-12-30",
+            "count": 9836,
+            "avg": 4.5,
+            "pick": 0.0198
+          },
+          {
+            "day": "2026-12-31",
+            "count": 9654,
+            "avg": 4.47,
+            "pick": 0.0195
+          },
+          {
+            "day": "2027-01-01",
+            "count": 10327,
+            "avg": 4.43,
+            "pick": 0.0198
+          }
+        ]
+      },
       "playstyle": "Fast 9 · Xayah carry",
       "playstyleVi": null,
       "stats": {
@@ -4032,6 +4948,7 @@
       "style": "Fast 8",
       "difficulty": 1,
       "trend": null,
+      "trendData": null,
       "playstyle": "Fast 8 · Kayle carry",
       "playstyleVi": null,
       "stats": {
@@ -4206,6 +5123,54 @@
       "style": "Fast 8",
       "difficulty": 2,
       "trend": null,
+      "trendData": {
+        "avgDelta": 0,
+        "pickDeltaPct": 0.1,
+        "series": [
+          {
+            "day": "2026-12-26",
+            "count": 14922,
+            "avg": 4.4,
+            "pick": 0.0631
+          },
+          {
+            "day": "2026-12-27",
+            "count": 17637,
+            "avg": 4.38,
+            "pick": 0.0639
+          },
+          {
+            "day": "2026-12-28",
+            "count": 26066,
+            "avg": 4.38,
+            "pick": 0.0638
+          },
+          {
+            "day": "2026-12-29",
+            "count": 30750,
+            "avg": 4.38,
+            "pick": 0.064
+          },
+          {
+            "day": "2026-12-30",
+            "count": 32069,
+            "avg": 4.38,
+            "pick": 0.0644
+          },
+          {
+            "day": "2026-12-31",
+            "count": 31725,
+            "avg": 4.36,
+            "pick": 0.0642
+          },
+          {
+            "day": "2027-01-01",
+            "count": 33905,
+            "avg": 4.41,
+            "pick": 0.065
+          }
+        ]
+      },
       "playstyle": "Fast 8 · Vayne carry",
       "playstyleVi": null,
       "stats": {
@@ -4390,6 +5355,7 @@
       "style": "Fast 8",
       "difficulty": 2,
       "trend": null,
+      "trendData": null,
       "playstyle": "Fast 8 · Vayne carry",
       "playstyleVi": null,
       "stats": {
@@ -4558,6 +5524,54 @@
       "style": "Reroll",
       "difficulty": 2,
       "trend": "up",
+      "trendData": {
+        "avgDelta": -0.07,
+        "pickDeltaPct": 0,
+        "series": [
+          {
+            "day": "2026-12-26",
+            "count": 409,
+            "avg": 4.78,
+            "pick": 0.0017
+          },
+          {
+            "day": "2026-12-27",
+            "count": 460,
+            "avg": 4.75,
+            "pick": 0.0017
+          },
+          {
+            "day": "2026-12-28",
+            "count": 663,
+            "avg": 4.75,
+            "pick": 0.0016
+          },
+          {
+            "day": "2026-12-29",
+            "count": 704,
+            "avg": 4.55,
+            "pick": 0.0015
+          },
+          {
+            "day": "2026-12-30",
+            "count": 774,
+            "avg": 4.78,
+            "pick": 0.0016
+          },
+          {
+            "day": "2026-12-31",
+            "count": 790,
+            "avg": 4.62,
+            "pick": 0.0016
+          },
+          {
+            "day": "2027-01-01",
+            "count": 857,
+            "avg": 4.77,
+            "pick": 0.0016
+          }
+        ]
+      },
       "playstyle": "Reroll · Ashe carry",
       "playstyleVi": null,
       "stats": {
@@ -4730,7 +5744,8 @@
       "rescued": false,
       "style": "Fast 8",
       "difficulty": 1,
-      "trend": "down",
+      "trend": null,
+      "trendData": null,
       "playstyle": "Fast 8 · Vayne carry",
       "playstyleVi": null,
       "stats": {
@@ -4917,6 +5932,54 @@
       "style": "Reroll",
       "difficulty": 3,
       "trend": null,
+      "trendData": {
+        "avgDelta": -0.01,
+        "pickDeltaPct": 0.1,
+        "series": [
+          {
+            "day": "2026-12-26",
+            "count": 4741,
+            "avg": 4.45,
+            "pick": 0.0201
+          },
+          {
+            "day": "2026-12-27",
+            "count": 5375,
+            "avg": 4.54,
+            "pick": 0.0195
+          },
+          {
+            "day": "2026-12-28",
+            "count": 8287,
+            "avg": 4.49,
+            "pick": 0.0203
+          },
+          {
+            "day": "2026-12-29",
+            "count": 9731,
+            "avg": 4.5,
+            "pick": 0.0203
+          },
+          {
+            "day": "2026-12-30",
+            "count": 10060,
+            "avg": 4.45,
+            "pick": 0.0202
+          },
+          {
+            "day": "2026-12-31",
+            "count": 10097,
+            "avg": 4.45,
+            "pick": 0.0204
+          },
+          {
+            "day": "2027-01-01",
+            "count": 10606,
+            "avg": 4.51,
+            "pick": 0.0203
+          }
+        ]
+      },
       "playstyle": "Reroll · Senna carry",
       "playstyleVi": null,
       "stats": {
@@ -5095,6 +6158,54 @@
       "style": "Reroll",
       "difficulty": 1,
       "trend": "down",
+      "trendData": {
+        "avgDelta": 0.08,
+        "pickDeltaPct": 0,
+        "series": [
+          {
+            "day": "2026-12-26",
+            "count": 307,
+            "avg": 4.69,
+            "pick": 0.0013
+          },
+          {
+            "day": "2026-12-27",
+            "count": 424,
+            "avg": 4.91,
+            "pick": 0.0015
+          },
+          {
+            "day": "2026-12-28",
+            "count": 585,
+            "avg": 4.8,
+            "pick": 0.0014
+          },
+          {
+            "day": "2026-12-29",
+            "count": 728,
+            "avg": 4.77,
+            "pick": 0.0015
+          },
+          {
+            "day": "2026-12-30",
+            "count": 776,
+            "avg": 4.8,
+            "pick": 0.0016
+          },
+          {
+            "day": "2026-12-31",
+            "count": 719,
+            "avg": 4.94,
+            "pick": 0.0015
+          },
+          {
+            "day": "2027-01-01",
+            "count": 816,
+            "avg": 4.82,
+            "pick": 0.0016
+          }
+        ]
+      },
       "playstyle": "Reroll · Annie carry",
       "playstyleVi": null,
       "stats": {
@@ -5260,7 +6371,55 @@
       "rescued": false,
       "style": "Reroll",
       "difficulty": 1,
-      "trend": "down",
+      "trend": "up",
+      "trendData": {
+        "avgDelta": -0.1,
+        "pickDeltaPct": 0,
+        "series": [
+          {
+            "day": "2026-12-26",
+            "count": 263,
+            "avg": 4.76,
+            "pick": 0.0011
+          },
+          {
+            "day": "2026-12-27",
+            "count": 282,
+            "avg": 5.03,
+            "pick": 0.001
+          },
+          {
+            "day": "2026-12-28",
+            "count": 396,
+            "avg": 4.83,
+            "pick": 0.001
+          },
+          {
+            "day": "2026-12-29",
+            "count": 486,
+            "avg": 4.83,
+            "pick": 0.001
+          },
+          {
+            "day": "2026-12-30",
+            "count": 501,
+            "avg": 4.68,
+            "pick": 0.001
+          },
+          {
+            "day": "2026-12-31",
+            "count": 474,
+            "avg": 4.91,
+            "pick": 0.001
+          },
+          {
+            "day": "2027-01-01",
+            "count": 531,
+            "avg": 4.69,
+            "pick": 0.001
+          }
+        ]
+      },
       "playstyle": "Reroll · Olaf carry",
       "playstyleVi": null,
       "stats": {
@@ -5413,7 +6572,55 @@
       "rescued": false,
       "style": "Reroll",
       "difficulty": 1,
-      "trend": "down",
+      "trend": null,
+      "trendData": {
+        "avgDelta": 0.03,
+        "pickDeltaPct": 0,
+        "series": [
+          {
+            "day": "2026-12-26",
+            "count": 368,
+            "avg": 5.77,
+            "pick": 0.0016
+          },
+          {
+            "day": "2026-12-27",
+            "count": 438,
+            "avg": 5.68,
+            "pick": 0.0016
+          },
+          {
+            "day": "2026-12-28",
+            "count": 610,
+            "avg": 5.71,
+            "pick": 0.0015
+          },
+          {
+            "day": "2026-12-29",
+            "count": 703,
+            "avg": 5.57,
+            "pick": 0.0015
+          },
+          {
+            "day": "2026-12-30",
+            "count": 650,
+            "avg": 5.73,
+            "pick": 0.0013
+          },
+          {
+            "day": "2026-12-31",
+            "count": 716,
+            "avg": 5.77,
+            "pick": 0.0014
+          },
+          {
+            "day": "2027-01-01",
+            "count": 707,
+            "avg": 5.73,
+            "pick": 0.0014
+          }
+        ]
+      },
       "playstyle": "Reroll · Karthus carry",
       "playstyleVi": null,
       "stats": {
@@ -5592,7 +6799,55 @@
       "rescued": false,
       "style": "Reroll",
       "difficulty": 2,
-      "trend": "up",
+      "trend": null,
+      "trendData": {
+        "avgDelta": 0.02,
+        "pickDeltaPct": 0,
+        "series": [
+          {
+            "day": "2026-12-26",
+            "count": 344,
+            "avg": 5.61,
+            "pick": 0.0015
+          },
+          {
+            "day": "2026-12-27",
+            "count": 404,
+            "avg": 5.54,
+            "pick": 0.0015
+          },
+          {
+            "day": "2026-12-28",
+            "count": 518,
+            "avg": 5.46,
+            "pick": 0.0013
+          },
+          {
+            "day": "2026-12-29",
+            "count": 659,
+            "avg": 5.54,
+            "pick": 0.0014
+          },
+          {
+            "day": "2026-12-30",
+            "count": 678,
+            "avg": 5.44,
+            "pick": 0.0014
+          },
+          {
+            "day": "2026-12-31",
+            "count": 626,
+            "avg": 5.62,
+            "pick": 0.0013
+          },
+          {
+            "day": "2027-01-01",
+            "count": 617,
+            "avg": 5.57,
+            "pick": 0.0012
+          }
+        ]
+      },
       "playstyle": "Reroll · Ezreal carry",
       "playstyleVi": null,
       "stats": {
@@ -5766,7 +7021,55 @@
       "rescued": false,
       "style": "Reroll",
       "difficulty": 1,
-      "trend": "up",
+      "trend": null,
+      "trendData": {
+        "avgDelta": -0.04,
+        "pickDeltaPct": -0.1,
+        "series": [
+          {
+            "day": "2026-12-26",
+            "count": 1133,
+            "avg": 5.15,
+            "pick": 0.0048
+          },
+          {
+            "day": "2026-12-27",
+            "count": 1336,
+            "avg": 5.16,
+            "pick": 0.0048
+          },
+          {
+            "day": "2026-12-28",
+            "count": 1814,
+            "avg": 5.18,
+            "pick": 0.0044
+          },
+          {
+            "day": "2026-12-29",
+            "count": 2109,
+            "avg": 5.17,
+            "pick": 0.0044
+          },
+          {
+            "day": "2026-12-30",
+            "count": 2189,
+            "avg": 5.12,
+            "pick": 0.0044
+          },
+          {
+            "day": "2026-12-31",
+            "count": 2101,
+            "avg": 5.1,
+            "pick": 0.0043
+          },
+          {
+            "day": "2027-01-01",
+            "count": 2234,
+            "avg": 5.12,
+            "pick": 0.0043
+          }
+        ]
+      },
       "playstyle": "Reroll · Lillia carry",
       "playstyleVi": null,
       "stats": {
@@ -5928,6 +7231,7 @@
       "style": "Fast 9",
       "difficulty": 3,
       "trend": null,
+      "trendData": null,
       "playstyle": "Fast 9 · Zeri carry",
       "playstyleVi": null,
       "stats": {
@@ -6092,7 +7396,55 @@
       "rescued": false,
       "style": "Reroll",
       "difficulty": 1,
-      "trend": "down",
+      "trend": "up",
+      "trendData": {
+        "avgDelta": -0.05,
+        "pickDeltaPct": 0,
+        "series": [
+          {
+            "day": "2026-12-26",
+            "count": 200,
+            "avg": 4.53,
+            "pick": 0.0008
+          },
+          {
+            "day": "2026-12-27",
+            "count": 207,
+            "avg": 4.65,
+            "pick": 0.0007
+          },
+          {
+            "day": "2026-12-28",
+            "count": 284,
+            "avg": 4.61,
+            "pick": 0.0007
+          },
+          {
+            "day": "2026-12-29",
+            "count": 380,
+            "avg": 4.59,
+            "pick": 0.0008
+          },
+          {
+            "day": "2026-12-30",
+            "count": 377,
+            "avg": 4.59,
+            "pick": 0.0008
+          },
+          {
+            "day": "2026-12-31",
+            "count": 336,
+            "avg": 4.52,
+            "pick": 0.0007
+          },
+          {
+            "day": "2027-01-01",
+            "count": 344,
+            "avg": 4.56,
+            "pick": 0.0007
+          }
+        ]
+      },
       "playstyle": "Reroll · Elise carry",
       "playstyleVi": null,
       "stats": {
@@ -6241,7 +7593,55 @@
       "rescued": false,
       "style": "Fast 8",
       "difficulty": 2,
-      "trend": null,
+      "trend": "up",
+      "trendData": {
+        "avgDelta": 0,
+        "pickDeltaPct": 0.5,
+        "series": [
+          {
+            "day": "2026-12-26",
+            "count": 11859,
+            "avg": 4.42,
+            "pick": 0.0502
+          },
+          {
+            "day": "2026-12-27",
+            "count": 15201,
+            "avg": 4.4,
+            "pick": 0.0551
+          },
+          {
+            "day": "2026-12-28",
+            "count": 22853,
+            "avg": 4.38,
+            "pick": 0.0559
+          },
+          {
+            "day": "2026-12-29",
+            "count": 26586,
+            "avg": 4.33,
+            "pick": 0.0554
+          },
+          {
+            "day": "2026-12-30",
+            "count": 28033,
+            "avg": 4.4,
+            "pick": 0.0563
+          },
+          {
+            "day": "2026-12-31",
+            "count": 27653,
+            "avg": 4.42,
+            "pick": 0.056
+          },
+          {
+            "day": "2027-01-01",
+            "count": 31355,
+            "avg": 4.39,
+            "pick": 0.0601
+          }
+        ]
+      },
       "playstyle": "Fast 8 · Gwen carry",
       "playstyleVi": null,
       "stats": {
@@ -6404,7 +7804,55 @@
       "rescued": false,
       "style": "Reroll",
       "difficulty": 1,
-      "trend": null,
+      "trend": "up",
+      "trendData": {
+        "avgDelta": -0.12,
+        "pickDeltaPct": 0,
+        "series": [
+          {
+            "day": "2026-12-26",
+            "count": 280,
+            "avg": 4.46,
+            "pick": 0.0012
+          },
+          {
+            "day": "2026-12-27",
+            "count": 290,
+            "avg": 4.68,
+            "pick": 0.0011
+          },
+          {
+            "day": "2026-12-28",
+            "count": 446,
+            "avg": 4.52,
+            "pick": 0.0011
+          },
+          {
+            "day": "2026-12-29",
+            "count": 530,
+            "avg": 4.51,
+            "pick": 0.0011
+          },
+          {
+            "day": "2026-12-30",
+            "count": 487,
+            "avg": 4.47,
+            "pick": 0.001
+          },
+          {
+            "day": "2026-12-31",
+            "count": 508,
+            "avg": 4.38,
+            "pick": 0.001
+          },
+          {
+            "day": "2027-01-01",
+            "count": 490,
+            "avg": 4.53,
+            "pick": 0.0009
+          }
+        ]
+      },
       "playstyle": "Reroll · Sett carry",
       "playstyleVi": null,
       "stats": {
@@ -6563,6 +8011,54 @@
       "style": "Fast 8",
       "difficulty": 1,
       "trend": null,
+      "trendData": {
+        "avgDelta": 0.02,
+        "pickDeltaPct": 0,
+        "series": [
+          {
+            "day": "2026-12-26",
+            "count": 22183,
+            "avg": 4.57,
+            "pick": 0.0938
+          },
+          {
+            "day": "2026-12-27",
+            "count": 25854,
+            "avg": 4.56,
+            "pick": 0.0937
+          },
+          {
+            "day": "2026-12-28",
+            "count": 38416,
+            "avg": 4.56,
+            "pick": 0.094
+          },
+          {
+            "day": "2026-12-29",
+            "count": 44925,
+            "avg": 4.57,
+            "pick": 0.0935
+          },
+          {
+            "day": "2026-12-30",
+            "count": 46162,
+            "avg": 4.58,
+            "pick": 0.0927
+          },
+          {
+            "day": "2026-12-31",
+            "count": 46091,
+            "avg": 4.59,
+            "pick": 0.0933
+          },
+          {
+            "day": "2027-01-01",
+            "count": 49077,
+            "avg": 4.58,
+            "pick": 0.0941
+          }
+        ]
+      },
       "playstyle": "Fast 8 · Ahri carry",
       "playstyleVi": null,
       "stats": {
@@ -6740,6 +8236,7 @@
       "style": "Fast 8",
       "difficulty": 2,
       "trend": null,
+      "trendData": null,
       "playstyle": "Fast 8 · Vayne carry",
       "playstyleVi": null,
       "stats": {
@@ -6918,6 +8415,54 @@
       "style": "Reroll",
       "difficulty": 1,
       "trend": "up",
+      "trendData": {
+        "avgDelta": -0.07,
+        "pickDeltaPct": 0,
+        "series": [
+          {
+            "day": "2026-12-26",
+            "count": 409,
+            "avg": 4.78,
+            "pick": 0.0017
+          },
+          {
+            "day": "2026-12-27",
+            "count": 460,
+            "avg": 4.75,
+            "pick": 0.0017
+          },
+          {
+            "day": "2026-12-28",
+            "count": 663,
+            "avg": 4.75,
+            "pick": 0.0016
+          },
+          {
+            "day": "2026-12-29",
+            "count": 704,
+            "avg": 4.55,
+            "pick": 0.0015
+          },
+          {
+            "day": "2026-12-30",
+            "count": 774,
+            "avg": 4.78,
+            "pick": 0.0016
+          },
+          {
+            "day": "2026-12-31",
+            "count": 790,
+            "avg": 4.62,
+            "pick": 0.0016
+          },
+          {
+            "day": "2027-01-01",
+            "count": 857,
+            "avg": 4.77,
+            "pick": 0.0016
+          }
+        ]
+      },
       "playstyle": "Reroll · Renekton carry",
       "playstyleVi": null,
       "stats": {
@@ -7066,6 +8611,7 @@
       "style": "Reroll",
       "difficulty": 3,
       "trend": null,
+      "trendData": null,
       "playstyle": "Reroll · Senna carry",
       "playstyleVi": null,
       "stats": {
@@ -7213,7 +8759,8 @@
       "rescued": null,
       "style": "Fast 8",
       "difficulty": 2,
-      "trend": "down",
+      "trend": null,
+      "trendData": null,
       "playstyle": "Fast 8 · Yuumi carry",
       "playstyleVi": null,
       "stats": {
@@ -7381,7 +8928,55 @@
       "rescued": null,
       "style": "Fast 8",
       "difficulty": 1,
-      "trend": null,
+      "trend": "up",
+      "trendData": {
+        "avgDelta": -0.11,
+        "pickDeltaPct": 0.5,
+        "series": [
+          {
+            "day": "2026-12-26",
+            "count": 1116,
+            "avg": 4.9,
+            "pick": 0.0047
+          },
+          {
+            "day": "2026-12-27",
+            "count": 1239,
+            "avg": 4.91,
+            "pick": 0.0045
+          },
+          {
+            "day": "2026-12-28",
+            "count": 1811,
+            "avg": 4.84,
+            "pick": 0.0044
+          },
+          {
+            "day": "2026-12-29",
+            "count": 2231,
+            "avg": 4.85,
+            "pick": 0.0046
+          },
+          {
+            "day": "2026-12-30",
+            "count": 4031,
+            "avg": 4.83,
+            "pick": 0.0081
+          },
+          {
+            "day": "2026-12-31",
+            "count": 4823,
+            "avg": 4.76,
+            "pick": 0.0098
+          },
+          {
+            "day": "2027-01-01",
+            "count": 4999,
+            "avg": 4.82,
+            "pick": 0.0096
+          }
+        ]
+      },
       "playstyle": "Fast 8 · Ahri carry",
       "playstyleVi": null,
       "stats": {
@@ -7542,6 +9137,7 @@
       "style": "Fast 8",
       "difficulty": 3,
       "trend": null,
+      "trendData": null,
       "playstyle": "Fast 8 · Akali (True Damage) carry",
       "playstyleVi": null,
       "stats": {
@@ -7677,6 +9273,7 @@
       "style": "Fast 8",
       "difficulty": 2,
       "trend": null,
+      "trendData": null,
       "playstyle": "Fast 8 · Zac carry",
       "playstyleVi": null,
       "stats": {
@@ -7839,7 +9436,55 @@
       "rescued": null,
       "style": "Reroll",
       "difficulty": 1,
-      "trend": "up",
+      "trend": null,
+      "trendData": {
+        "avgDelta": -0.04,
+        "pickDeltaPct": -0.1,
+        "series": [
+          {
+            "day": "2026-12-26",
+            "count": 1133,
+            "avg": 5.15,
+            "pick": 0.0048
+          },
+          {
+            "day": "2026-12-27",
+            "count": 1336,
+            "avg": 5.16,
+            "pick": 0.0048
+          },
+          {
+            "day": "2026-12-28",
+            "count": 1814,
+            "avg": 5.18,
+            "pick": 0.0044
+          },
+          {
+            "day": "2026-12-29",
+            "count": 2109,
+            "avg": 5.17,
+            "pick": 0.0044
+          },
+          {
+            "day": "2026-12-30",
+            "count": 2189,
+            "avg": 5.12,
+            "pick": 0.0044
+          },
+          {
+            "day": "2026-12-31",
+            "count": 2101,
+            "avg": 5.1,
+            "pick": 0.0043
+          },
+          {
+            "day": "2027-01-01",
+            "count": 2234,
+            "avg": 5.12,
+            "pick": 0.0043
+          }
+        ]
+      },
       "playstyle": "Reroll · Evelynn carry",
       "playstyleVi": null,
       "stats": {
@@ -7987,7 +9632,55 @@
       "rescued": null,
       "style": "Reroll",
       "difficulty": 1,
-      "trend": null,
+      "trend": "up",
+      "trendData": {
+        "avgDelta": -0.13,
+        "pickDeltaPct": 0,
+        "series": [
+          {
+            "day": "2026-12-26",
+            "count": 344,
+            "avg": 5.49,
+            "pick": 0.0015
+          },
+          {
+            "day": "2026-12-27",
+            "count": 349,
+            "avg": 5.71,
+            "pick": 0.0013
+          },
+          {
+            "day": "2026-12-28",
+            "count": 505,
+            "avg": 5.7,
+            "pick": 0.0012
+          },
+          {
+            "day": "2026-12-29",
+            "count": 588,
+            "avg": 5.59,
+            "pick": 0.0012
+          },
+          {
+            "day": "2026-12-30",
+            "count": 594,
+            "avg": 5.55,
+            "pick": 0.0012
+          },
+          {
+            "day": "2026-12-31",
+            "count": 578,
+            "avg": 5.46,
+            "pick": 0.0012
+          },
+          {
+            "day": "2027-01-01",
+            "count": 617,
+            "avg": 5.49,
+            "pick": 0.0012
+          }
+        ]
+      },
       "playstyle": "Reroll · Kai'Sa carry",
       "playstyleVi": null,
       "stats": {

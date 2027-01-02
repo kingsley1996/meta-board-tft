@@ -10,12 +10,52 @@ export type HeroCompCardData = {
   style: string;
   tier: Tier;
   trend: 'up' | 'down';
+  trendData: {
+    avgDelta: number;
+    pickDeltaPct: number;
+    series: { day: string; avg: number }[];
+  } | null;
   carryCost: number;
   carryIcon: string | null;
   units: { name: string; cost: number; icon: string | null }[];
 };
 
 const VISIBLE_CARDS = 3;
+
+const formatDelta = (value: number) => {
+  const sign = value > 0 ? '+' : value < 0 ? '−' : '';
+  return `${sign}${Math.abs(value).toFixed(2)}`;
+};
+
+function TrendSparkline({ series, color }: { series: { avg: number }[]; color: string }) {
+  if (series.length < 2) return null;
+  const width = 44;
+  const height = 20;
+  const pad = 2.5;
+  const values = series.map((point) => point.avg);
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  const span = max - min || 1;
+  // Lower average placement is better, so the best value sits at the top.
+  const coords = values.map((value, index) => ({
+    x: pad + (index / (values.length - 1)) * (width - pad * 2),
+    y: pad + ((value - min) / span) * (height - pad * 2),
+  }));
+  const last = coords.at(-1)!;
+  return (
+    <svg viewBox={`0 0 ${width} ${height}`} className="h-5 w-10 shrink-0 overflow-visible" aria-hidden="true">
+      <polyline
+        points={coords.map((point) => `${point.x.toFixed(1)},${point.y.toFixed(1)}`).join(' ')}
+        fill="none"
+        stroke={color}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx={last.x.toFixed(1)} cy={last.y.toFixed(1)} r="1.8" fill={color} />
+    </svg>
+  );
+}
 
 export function HomeHeroCompShowcase({
   cards,
@@ -59,15 +99,17 @@ export function HomeHeroCompShowcase({
         {visible.map((card, slot) => {
           const color = tierColor[card.tier];
           const up = card.trend === 'up';
+          const trendColor = up ? 'var(--color-tier-c)' : 'var(--color-tier-s)';
           return (
             <div
               key={`${offset}-${card.slug}`}
-              className={`${up ? 'hero-trend-rise' : 'hero-trend-fall'} w-[min(310px,86%)] ${
+              className={`${up ? 'hero-trend-rise' : 'hero-trend-fall'} w-[min(326px,90%)] ${
                 slot === 0 ? 'self-start' : slot === 1 ? 'self-end' : 'self-center'
               }`}
               style={{ animationDelay: `${slot * 130}ms` }}
             >
               <div
+                title={card.title}
                 className="flex h-[54px] items-center gap-2 rounded-xl border border-line/85 bg-panel/90 px-2.5 shadow-[0_10px_26px_rgba(0,0,0,0.35)] backdrop-blur-md"
                 style={{ borderColor: `color-mix(in srgb, ${color} 35%, var(--color-line))` }}
               >
@@ -82,16 +124,26 @@ export function HomeHeroCompShowcase({
                   <p className="truncate text-xs leading-tight font-semibold text-fog">{card.title}</p>
                   <p className="mt-0.5 truncate text-[8.5px] font-semibold tracking-wide text-mist uppercase">{card.style}</p>
                 </div>
-                <span
-                  className="inline-flex shrink-0 items-center gap-1 rounded-md px-1.5 py-1 text-[9px] font-bold uppercase"
-                  style={{
-                    color: up ? 'var(--color-tier-c)' : 'var(--color-tier-s)',
-                    backgroundColor: up ? 'rgba(105,219,124,0.13)' : 'rgba(255,84,112,0.13)',
-                  }}
-                >
-                  <span aria-hidden="true">{up ? '▲' : '▼'}</span>
-                  {up ? labels.up : labels.down}
-                </span>
+                <div className="flex shrink-0 items-center gap-1.5">
+                  {card.trendData ? <TrendSparkline series={card.trendData.series} color={trendColor} /> : null}
+                  <div className="flex flex-col items-end gap-0.5">
+                    <span
+                      className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-[9px] leading-none font-bold uppercase"
+                      style={{
+                        color: trendColor,
+                        backgroundColor: up ? 'rgba(105,219,124,0.13)' : 'rgba(255,84,112,0.13)',
+                      }}
+                    >
+                      <span aria-hidden="true">{up ? '▲' : '▼'}</span>
+                      {up ? labels.up : labels.down}
+                    </span>
+                    {card.trendData ? (
+                      <span className="font-mono text-[8.5px] leading-none text-mist">
+                        {formatDelta(card.trendData.avgDelta)}
+                      </span>
+                    ) : null}
+                  </div>
+                </div>
               </div>
             </div>
           );

@@ -8,6 +8,12 @@ import type { Lang } from '@/lib/i18n';
 import { messages } from '@/lib/messages';
 import type { Tier } from '@/lib/tiers';
 
+type HeroTrendData = {
+  avgDelta: number;
+  pickDeltaPct: number;
+  series: { day: string; avg: number }[];
+};
+
 type HeroComp = {
   slug: string;
   title: string;
@@ -15,6 +21,7 @@ type HeroComp = {
   tier: string;
   style: string;
   trend?: 'up' | 'down' | null;
+  trendData?: HeroTrendData | null;
   carry: string;
   units: { name: string }[];
 };
@@ -22,7 +29,12 @@ type HeroComp = {
 const championByName = new Map(tft.champions.map((champion) => [champion.name, champion]));
 const comps = meta.comps as HeroComp[];
 
-function heroCardData(comp: HeroComp, lang: Lang): HeroCompCardData {
+const hasTrend = (comp: HeroComp): comp is HeroComp & { trend: 'up' | 'down'; trendData: HeroTrendData } =>
+  (comp.trend === 'up' || comp.trend === 'down')
+  && comp.trendData != null
+  && comp.trendData.series.length >= 2;
+
+function heroCardData(comp: HeroComp & { trend: 'up' | 'down'; trendData: HeroTrendData }, lang: Lang): HeroCompCardData {
   const champion = championByName.get(comp.carry);
   const units = comp.units
     .map((unit) => ({ name: unit.name, champion: championByName.get(unit.name) }))
@@ -34,29 +46,48 @@ function heroCardData(comp: HeroComp, lang: Lang): HeroCompCardData {
     title: lang === 'vi' && comp.titleVi ? comp.titleVi : comp.title,
     style: comp.style,
     tier: comp.tier as Tier,
-    trend: comp.trend === 'down' ? 'down' : 'up',
+    trend: comp.trend,
+    trendData: {
+      avgDelta: comp.trendData.avgDelta,
+      pickDeltaPct: comp.trendData.pickDeltaPct,
+      series: comp.trendData.series.map(({ day, avg }) => ({ day, avg })),
+    },
     carryCost: champion?.cost ?? 1,
     carryIcon: champion?.icon ?? null,
     units,
   };
 }
 
-function pickComp(slug: string, fallbackTier: string): HeroComp {
-  return comps.find((comp) => comp.slug === slug)
-    ?? comps.find((comp) => comp.tier === fallbackTier)
-    ?? comps[0]!;
+const SHOWCASE_SLUGS = [
+  'trickshot-k-da-draven-kai-sa-reroll',
+  'locke-aurora',
+  'renegade-qiyana-reroll',
+  'classical-jazz-jhin',
+  'sett',
+  'tibbers-i-can-t-see-the-stage-annie-hero-augment',
+];
+const TIER_ORDER = ['S', 'A', 'B', 'C', 'D', 'X'];
+
+function showcaseComps(): Array<HeroComp & { trend: 'up' | 'down'; trendData: HeroTrendData }> {
+  const bySlug = new Map(comps.map((comp) => [comp.slug, comp]));
+  const picked = SHOWCASE_SLUGS
+    .map((slug) => bySlug.get(slug))
+    .filter((comp): comp is HeroComp & { trend: 'up' | 'down'; trendData: HeroTrendData } => Boolean(comp && hasTrend(comp)));
+  if (picked.length < SHOWCASE_SLUGS.length) {
+    const extra = comps
+      .filter(hasTrend)
+      .filter((comp) => !picked.some((chosen) => chosen.slug === comp.slug))
+      .sort((a, b) =>
+        TIER_ORDER.indexOf(a.tier) - TIER_ORDER.indexOf(b.tier)
+        || Math.abs(b.trendData.avgDelta) - Math.abs(a.trendData.avgDelta));
+    picked.push(...extra.slice(0, SHOWCASE_SLUGS.length - picked.length));
+  }
+  return picked;
 }
 
 export function HomeHero({ lang }: { lang: Lang }) {
   const t = messages[lang].home;
-  const showcaseCards = [
-    pickComp('trickshot-k-da-draven-kai-sa-reroll', 'S'),
-    pickComp('renegade-qiyana-reroll', 'S'),
-    pickComp('pentakill-mordekaiser-nidalee', 'B'),
-    pickComp('locke-aurora', 'A'),
-    pickComp('beach-pop-illbeats-encore-graves', 'B'),
-    pickComp('classical-jazz-jhin', 'B'),
-  ].map((comp) => heroCardData(comp, lang));
+  const showcaseCards = showcaseComps().map((comp) => heroCardData(comp, lang));
 
   return (
     <section
