@@ -737,7 +737,7 @@
         }
       ]
     },
-    "playstyle": "Fast 8 · Alistar carry",
+    "playstyle": "Fast 8 · Aurora carry",
     "playstyleVi": null,
     "stats": {
       "avg": 4.3051,
@@ -836,10 +836,11 @@
       "Annie",
       "Renekton"
     ],
-    "carry": "Alistar",
+    "carry": "Aurora",
     "items": [
-      "Protector's Vow",
-      "Spirit Visage"
+      "Jeweled Gauntlet",
+      "Striker's Flail",
+      "Spear of Shojin"
     ],
     "augments": [
       "Promised Protection",
