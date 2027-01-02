@@ -94,7 +94,7 @@ export function HomeHero({ lang }: { lang: Lang }) {
       data-section="hero"
       className="relative rounded-2xl bg-[linear-gradient(125deg,color-mix(in_srgb,var(--color-brand)_65%,transparent),var(--color-line)_35%,rgba(77,156,255,0.45))] p-px shadow-[0_18px_50px_rgba(0,0,0,0.28)]"
     >
-      <div className="relative overflow-hidden rounded-[15px] px-5 py-7 sm:px-8 sm:py-9 md:px-10 md:py-10">
+      <div className="relative overflow-hidden rounded-[15px] px-5 py-7 sm:px-8 sm:py-9 md:px-10 md:py-10 lg:flex lg:min-h-[459px] lg:flex-col lg:justify-center">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-cover bg-no-repeat bg-[position:72%_42%] lg:bg-[length:100%_auto] lg:bg-[position:230px_100%]"
@@ -118,12 +118,12 @@ export function HomeHero({ lang }: { lang: Lang }) {
         <div className="relative z-10 grid items-center gap-7 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-8">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-2 rounded-full border border-brand/45 bg-page/75 px-3.5 py-1 text-[10px] font-bold tracking-[0.16em] text-brand uppercase backdrop-blur-sm">
+              <span className="inline-flex items-center gap-2 rounded-full border border-brand/45 bg-page/75 px-3.5 py-1 text-[10px] font-bold text-brand backdrop-blur-sm">
                 <span className="relative flex h-1.5 w-1.5">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-tier-c opacity-60" />
                   <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-tier-c" />
                 </span>
-                {t.heroLive(meta.source.patch)}
+                {t.badge}
               </span>
             </div>
 
@@ -149,9 +149,6 @@ export function HomeHero({ lang }: { lang: Lang }) {
             <div className="mt-5 flex flex-wrap gap-2">
               <span className="rounded-full border border-line/80 bg-page/65 px-3 py-1 text-[11px] font-semibold text-fog backdrop-blur-sm">
                 {t.heroStatComps(meta.comps.length)}
-              </span>
-              <span className="rounded-full border border-line/80 bg-page/65 px-3 py-1 text-[11px] font-semibold text-fog backdrop-blur-sm">
-                {t.badge}
               </span>
               <span className="rounded-full border border-brand/35 bg-brand/10 px-3 py-1 text-[11px] font-semibold text-brand backdrop-blur-sm">
                 {t.heroStatSim}
