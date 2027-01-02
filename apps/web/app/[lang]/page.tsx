@@ -1,12 +1,12 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { CompMap } from '@/components/comp-map';
+import { HomeHero } from '@/components/home-hero';
 import { HomeMetaArtifacts } from '@/components/home-meta-artifacts';
 import { HomeSimulatorSpotlight } from '@/components/home-simulator-spotlight';
 import { CtaLink } from '@/components/ui';
 import { getCompMap } from '@/lib/comp-map';
 import type { Lang } from '@/lib/i18n';
-import season from '@tftiq/shared/data/set.json';
 import { messages } from '@/lib/messages';
 
 // Every card is a card with a render: the brand wash at the top, panel below, and
@@ -28,35 +28,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
   const compMap = getCompMap(lang);
   return (
     <div className="flex flex-col gap-10">
-      <section
-        data-section="hero"
-        className="relative flex min-h-[390px] flex-col items-start justify-center gap-5 overflow-hidden rounded-2xl border border-line px-6 py-10 text-left md:px-12"
-        style={{ backgroundImage: `url("${season.banner}")`, backgroundSize: 'cover', backgroundPosition: '72% 50%' }}
-      >
-        {/* Two washes, because one cannot follow the copy. From xl up the
-            headline is 760px inside a wider board, so it stays left of the 62%
-            stop where the gradient is still 90% opaque and the banner can show
-            through on the right. Below that the text runs the full width, straight
-            over the brightest part of the photo — measured at 1.13:1 on the orange
-            accent at 390px — so there the banner is only a texture under a flat
-            near-solid ground. */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 bg-page/90 xl:bg-transparent xl:bg-gradient-to-r xl:from-page/95 xl:via-page/90 xl:via-62% xl:to-transparent"
-        />
-        <div className="relative z-20 flex items-center gap-2 rounded-full border border-line bg-page/70 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-brand backdrop-blur-sm">
-          {t.badge}
-        </div>
-        <h1 className="relative z-20 max-w-[760px] font-display text-5xl leading-[1.02] font-bold tracking-tight text-fog drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)] md:text-7xl">
-          {t.headline} <span className="text-brand">{t.headlineAccent}</span>
-        </h1>
-        <p className="relative z-20 max-w-[560px] text-base leading-relaxed text-fog drop-shadow-[0_1px_5px_rgba(0,0,0,0.95)] md:text-lg">{t.sub}</p>
-        <div className="relative z-20 flex flex-wrap items-center gap-2 pt-1">
-          <CtaLink href={`/${lang}/tierlist/comps`}>{t.browseComps}</CtaLink>
-          <CtaLink href={`/${lang}/guides`} kind="ghost">{t.readGuides}</CtaLink>
-          <CtaLink href={`/${lang}/temple`} kind="ghost">{t.prayLuck}</CtaLink>
-        </div>
-      </section>
+      <HomeHero lang={lang} />
 
       <HomeMetaArtifacts lang={lang} />
 
