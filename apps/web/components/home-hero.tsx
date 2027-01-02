@@ -85,21 +85,28 @@ function HeroCompCard({
 
 export function HomeHero({ lang }: { lang: Lang }) {
   const t = messages[lang].home;
-  const sComp = comps.find((comp) => comp.slug === 'renegade-qiyana-reroll') ?? comps.find((comp) => comp.tier === 'S')!;
-  const aComp = comps.find((comp) => comp.slug === 'bodyguard-jax-edm-reroll') ?? comps.find((comp) => comp.tier === 'A')!;
+  const featureA = comps.find((comp) => comp.slug === 'jazz-kayle') ?? comps.find((comp) => comp.tier === 'A')!;
+  const featureB = comps.find((comp) => comp.slug === 'classical-jazz-jhin') ?? comps.find((comp) => comp.tier === 'B')!;
 
   return (
     <section
       data-section="hero"
       className="relative rounded-2xl bg-[linear-gradient(125deg,color-mix(in_srgb,var(--color-brand)_65%,transparent),var(--color-line)_35%,rgba(77,156,255,0.45))] p-px shadow-[0_18px_50px_rgba(0,0,0,0.28)]"
     >
-      <div
-        className="relative overflow-hidden rounded-[15px] px-5 py-7 sm:px-8 sm:py-9 md:px-10 md:py-10"
-        style={{ backgroundImage: `url("${season.banner}")`, backgroundSize: 'cover', backgroundPosition: '70% 42%' }}
-      >
+      <div className="relative overflow-hidden rounded-[15px] px-5 py-7 sm:px-8 sm:py-9 md:px-10 md:py-10">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-page/88 lg:bg-[linear-gradient(90deg,var(--color-page)_0%,rgba(13,19,23,0.94)_40%,rgba(13,19,23,0.62)_68%,rgba(13,19,23,0.42)_100%)]"
+          className="pointer-events-none absolute inset-0 bg-cover bg-no-repeat"
+          style={{
+            backgroundImage: `url("${season.banner}")`,
+            backgroundPosition: '72% 42%',
+            filter: 'brightness(1.18) saturate(1.12)',
+          }}
+        />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-page/78 lg:hidden" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 hidden lg:block lg:bg-[linear-gradient(90deg,var(--color-page)_0%,rgba(13,19,23,0.95)_34%,rgba(13,19,23,0.76)_54%,rgba(13,19,23,0.24)_76%,rgba(13,19,23,0.04)_100%)]"
         />
         <div
           aria-hidden="true"
@@ -154,13 +161,13 @@ export function HomeHero({ lang }: { lang: Lang }) {
 
           <div className="relative mx-auto hidden h-[330px] w-full max-w-[430px] lg:block">
             <HeroCompCard
-              comp={aComp}
+              comp={featureB}
               lang={lang}
               className="right-[2%] bottom-[2%] z-10 w-[56%] max-w-[220px] rotate-[2.5deg]"
               delay="-2.6s"
             />
             <HeroCompCard
-              comp={sComp}
+              comp={featureA}
               lang={lang}
               className="top-[3%] left-[1%] z-20 w-[60%] max-w-[248px] -rotate-[2.5deg]"
             />
