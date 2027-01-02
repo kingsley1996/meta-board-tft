@@ -35,9 +35,10 @@ test(
       await pool.query(schema);
 
       const clientId = randomUUID();
+      const owner = { clientId };
       const conversation = await getOrCreateConversation(undefined, clientId, 'vi');
       for (let index = 1; index <= 8; index += 1) {
-        await appendMessage(conversation.id, index % 2 ? 'user' : 'assistant', `message ${index}`);
+        await appendMessage(conversation.id, index % 2 ? 'user' : 'assistant', `message ${index}`, owner);
       }
 
       const history = await getConversationHistory(conversation.id, clientId, 6);
@@ -66,9 +67,15 @@ test(
         status: 'answered',
         mentions: [],
       } as AssistantResponse;
-      await appendMessage(conversation.id, 'assistant', 'structured answer', 'comp_search', 'deterministic', 'answered', structured);
+      await appendMessage(conversation.id, 'assistant', 'structured answer', owner, 'comp_search', 'deterministic', 'answered', structured);
       const [, reloaded] = await getConversationHistory(conversation.id, clientId, 2);
       assert.deepEqual(reloaded.response, structured);
+
+      // A caller that does not own the conversation cannot append to it.
+      const stranger = { clientId: randomUUID(), userId: randomUUID() };
+      assert.equal(await appendMessage(conversation.id, 'user', 'intruder', stranger), null);
+      const afterIntruder = await getConversationHistory(conversation.id, clientId, 20);
+      assert.equal(afterIntruder.length, 9, 'the rejected append wrote nothing');
 
       assert.equal(await deleteConversation(conversation.id, clientId), true);
       assert.equal(await deleteConversation(conversation.id, clientId), false);

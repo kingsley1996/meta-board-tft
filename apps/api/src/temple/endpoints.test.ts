@@ -137,6 +137,15 @@ test(
       assert.equal(after.level, bows.state.level, 'nor the level');
       await put('/api/temple/profile', { name: 'Lữ Khách Một' }, me.cookie);
 
+      // Không được tự mặc đồ chưa sở hữu hoặc gán đồ vào sai ô.
+      const unownedGear = await put('/api/temple/profile', { equipped: { robe: 'ao_vang' } }, me.cookie);
+      assert.equal(unownedGear.status, 400, 'unowned gear cannot be equipped');
+      assert.equal(unownedGear.code, 'item_not_owned');
+      assert.equal((await get('/api/temple/state', me.cookie)).json.state.equipped.robe, 'ao_lam', 'the avatar stays unchanged');
+      const wrongSlot = await put('/api/temple/profile', { equipped: { robe: 'lt_huou' } }, me.cookie);
+      assert.equal(wrongSlot.status, 400, 'an owned item still has to fit the slot');
+      assert.equal(wrongSlot.code, 'item_not_owned');
+
       // Vòng hạt đã bị bỏ hẳn: không còn type nào nhận số hạt.
       assert.equal((await post('/api/temple/practice', { type: 'bead', count: 30 }, me.cookie)).status, 400);
 

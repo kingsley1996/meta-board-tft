@@ -11,6 +11,7 @@
 import { randomBytes } from 'node:crypto';
 import { createSession, createUser, type UserRow } from '../accounts.ts';
 import { pool } from '../db.ts';
+import { itemById } from './catalog.ts';
 import type { PlayerProfile } from './protocol.ts';
 import { ensureTempleTables } from './schema.ts';
 
@@ -319,6 +320,8 @@ const ID_PATTERN = /^[0-9a-z_]{1,24}$/;
 // cú tự khai đổi được hình đang mặc mà không trả Kim Cương nào.
 const APPEARANCE_KEYS = ['hair'];
 const EQUIPPED_KEYS = ['robe', 'cape', 'beads', 'cushion', 'hat', 'staff', 'cloud', 'pet'];
+// Mặc sẵn ngày đầu không nằm trong túi (trừ lt_huou), nên vẫn được phép mặc lại.
+const STARTER_EQUIPPED = new Set(['ao_lam', 'chuoi_go', 'bd_nau']);
 
 function cleanId(value: unknown): string | null | undefined {
   if (value === null) return null;
@@ -365,6 +368,27 @@ export function readProfilePatch(body: Record<string, unknown> | undefined): Pro
   }
 
   return Object.keys(patch).length ? patch : null;
+}
+
+export function equippedOwned(
+  equipped: Record<string, string | null>,
+  inventory: Record<string, number>,
+): boolean {
+  return Object.entries(equipped).every(([slot, id]) => {
+    if (id === null) return true;
+    const item = itemById.get(id);
+    if (!item || item.type !== slot) return false;
+    return STARTER_EQUIPPED.has(id) || Number(inventory[id] ?? 0) > 0;
+  });
+}
+
+export async function equipPatchAllowed(
+  userId: string,
+  equipped: Record<string, string | null>,
+): Promise<boolean> {
+  const profile = await templeProfile(userId);
+  if (!profile) return true;
+  return equippedOwned(equipped, profile.inventory);
 }
 
 export async function updateTempleProfile(userId: string, patch: ProfilePatch): Promise<TempleProfile | null> {

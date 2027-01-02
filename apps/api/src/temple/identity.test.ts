@@ -86,6 +86,17 @@ test('toPlayerProfile carries only what the room frame can draw', async () => {
   assert.equal(toPlayerProfile({ ...profile, lobbyAt: new Date(Date.now() - 31 * 60_000).toISOString() }).lobby, undefined);
 });
 
+test('equippedOwned accepts owned/starter items and rejects unowned or wrong-slot ids', async () => {
+  const { equippedOwned } = await import('./identity.ts');
+  const inventory = { lt_huou: 1, ao_vang: 1, chuoi_ngoc: 0 };
+  assert.equal(equippedOwned({ robe: 'ao_lam', beads: 'chuoi_go', cushion: 'bd_nau', pet: null }, inventory), true);
+  assert.equal(equippedOwned({ robe: 'ao_vang', pet: 'lt_huou' }, inventory), true);
+  assert.equal(equippedOwned({ robe: 'ao_vang' }, {}), false, 'unowned gear is rejected');
+  assert.equal(equippedOwned({ robe: 'lt_huou' }, inventory), false, 'item type must match the slot');
+  assert.equal(equippedOwned({ beads: 'chuoi_ngoc' }, inventory), false, 'a zero count is not owned');
+  assert.equal(equippedOwned({ robe: 'not_a_real_item' }, inventory), false);
+});
+
 // --- DB-backed ---
 if (!process.env.DATABASE_URL) {
   try {

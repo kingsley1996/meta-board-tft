@@ -121,12 +121,17 @@ async function persistMessages(
   conversationId: string,
   userMessage: string,
   response: AssistantResponse,
+  clientId: string,
+  userId: string | null,
 ): Promise<string | null> {
-  await appendMessage(conversationId, 'user', truncateForPersist(userMessage));
+  const owner = { clientId, userId };
+  const saved = await appendMessage(conversationId, 'user', truncateForPersist(userMessage), owner);
+  if (!saved) return null;
   const message = await appendMessage(
     conversationId,
     'assistant',
     truncateForPersist(response.answer),
+    owner,
     response.intent,
     response.mode,
     response.status,
@@ -262,7 +267,11 @@ assistantRouter.post('/query', async (req, res) => {
       conversationId: request.conversationId,
       message: error instanceof Error ? error.message.slice(0, 300) : 'unknown error',
     });
-    conversationId = request.conversationId;
+    if (enforced) {
+      await settle(requestId, 'released', { errorCode: 'conversation_load_error' }).catch(() => null);
+    }
+    assistantLog('query_error', { requestId, code: 'assistant_unavailable', durationMs: Date.now() - started });
+    return res.status(503).json({ error: 'assistant is unavailable', code: 'assistant_unavailable', requestId });
   }
 
   // A spend with no durable dispatch intent is one nobody can prove or price, so the
@@ -351,7 +360,7 @@ assistantRouter.post('/query', async (req, res) => {
     // persisted, its id is recorded on the ledger row so a crash in the next line is
     // recovered as a spent turn, and `final` is never sent for a turn the ledger still
     // believes is running.
-    const messageId = await persistMessages(conversationId, request.message, response).catch((error) => {
+    const messageId = await persistMessages(conversationId, request.message, response, client, user?.id ?? null).catch((error) => {
       assistantLog('conversation_persist_error', {
         requestId,
         conversationId,

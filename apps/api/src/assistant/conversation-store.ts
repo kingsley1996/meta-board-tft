@@ -72,23 +72,33 @@ export async function getOrCreateConversation(
 }
 
 /**
- * Append a message to a conversation. Returns the inserted row.
+ * Append a message to a conversation the caller owns. Returns null without
+ * writing when the conversation belongs to someone else.
  */
 export async function appendMessage(
   conversationId: string,
   role: 'user' | 'assistant',
   content: string,
+  owner: { clientId: string; userId?: string | null },
   intent: string | null = null,
   mode: string | null = null,
   status: string | null = null,
   response: AssistantResponse | null = null,
-): Promise<AssistantMessageRow> {
+): Promise<AssistantMessageRow | null> {
+  const userId = owner.userId ?? null;
   const { rows } = await pool.query<AssistantMessageRow>(
     `INSERT INTO assistant_messages (conversation_id, role, content, intent, mode, status, response)
-     VALUES ($1, $2, $3, $4, $5, $6, $7)
+     SELECT $1, $2, $3, $4, $5, $6, $7
+      WHERE EXISTS (
+        SELECT 1 FROM assistant_conversations
+         WHERE id = $1
+           AND (user_id = $9::uuid OR (user_id IS NULL AND client_id = $8))
+      )
      RETURNING id, conversation_id, role, content, intent, mode, status, response, created_at`,
-    [conversationId, role, content, intent, mode, status, response],
+    [conversationId, role, content, intent, mode, status, response, owner.clientId, userId],
   );
+  const row = rows[0];
+  if (!row) return null;
 
   // Update conversation updated_at and derive title from first user message if missing.
   if (role === 'user') {
@@ -96,17 +106,20 @@ export async function appendMessage(
       `UPDATE assistant_conversations
        SET updated_at = now(),
            title = COALESCE(NULLIF(title, ''), $2)
-       WHERE id = $1`,
-      [conversationId, content.slice(0, 80)],
+       WHERE id = $1
+         AND (user_id = $4::uuid OR (user_id IS NULL AND client_id = $3))`,
+      [conversationId, content.slice(0, 80), owner.clientId, userId],
     );
   } else {
     await pool.query(
-      'UPDATE assistant_conversations SET updated_at = now() WHERE id = $1',
-      [conversationId],
+      `UPDATE assistant_conversations SET updated_at = now()
+       WHERE id = $1
+         AND (user_id = $3::uuid OR (user_id IS NULL AND client_id = $2))`,
+      [conversationId, owner.clientId, userId],
     );
   }
 
-  return rows[0];
+  return row;
 }
 
 /**

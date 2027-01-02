@@ -7,7 +7,7 @@ import { adminRouter } from './admin.ts';
 import { gamesRouter } from './games.ts';
 import { hallRouter } from './hall.ts';
 import { heroRouter, heroInBody } from './heroes.ts';
-import { createGuest, ensureTempleProfile, readProfilePatch, templeProfile, updateTempleProfile } from './identity.ts';
+import { createGuest, ensureTempleProfile, equipPatchAllowed, readProfilePatch, templeProfile, updateTempleProfile } from './identity.ts';
 import { lobbyRouter } from './lobby.ts';
 import { practiceRouter } from './practice.ts';
 import { shopRouter } from './shop.ts';
@@ -111,6 +111,9 @@ templeRouter.put('/profile', async (req, res) => {
   if (!patch) return res.status(400).json({ error: 'nothing to change', code: 'invalid_profile_patch' });
   if (user.isGuest && patch.name !== undefined) {
     return res.status(403).json({ error: 'a registered account is required to choose a name', code: 'guest_account_required' });
+  }
+  if (patch.equipped && !(await equipPatchAllowed(user.id, patch.equipped))) {
+    return res.status(400).json({ error: 'item is not owned for that slot', code: 'item_not_owned' });
   }
   const profile = await updateTempleProfile(user.id, patch);
   if (!profile) return res.status(404).json({ error: 'no such temple profile', code: 'profile_not_found' });
