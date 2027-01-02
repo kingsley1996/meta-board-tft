@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { CtaLink } from '@/components/ui';
 import { HomeHeroCompShowcase, type HeroCompCardData } from '@/components/home-hero-comp-showcase';
+import { SUMMON_ICONS } from '@/components/simulate/summon-icons';
 import meta from '@tftiq/shared/data/meta.json' with { type: 'json' };
 import tft from '@tftiq/shared/data/tft.json' with { type: 'json' };
 import season from '@tftiq/shared/data/set.json' with { type: 'json' };
@@ -11,7 +12,7 @@ import type { Tier } from '@/lib/tiers';
 type HeroTrendData = {
   avgDelta: number;
   pickDeltaPct: number;
-  series: { day: string; avg: number }[];
+  series: { day: string; avg: number; pick?: number }[];
 };
 
 type HeroComp = {
@@ -37,10 +38,13 @@ const hasTrend = (comp: HeroComp): comp is HeroComp & { trend: 'up' | 'down'; tr
 function heroCardData(comp: HeroComp & { trend: 'up' | 'down'; trendData: HeroTrendData }, lang: Lang): HeroCompCardData {
   const champion = championByName.get(comp.carry);
   const units = comp.units
-    .map((unit) => ({ name: unit.name, champion: championByName.get(unit.name) }))
-    .filter((unit): unit is { name: string; champion: NonNullable<typeof unit.champion> } => Boolean(unit.champion))
-    .slice(0, 1)
-    .map((unit) => ({ name: unit.name, cost: unit.champion.cost, icon: unit.champion.icon ?? null }));
+    .filter((unit) => unit.name !== comp.carry)
+    .flatMap((unit) => {
+      const unitChampion = championByName.get(unit.name);
+      const icon = unitChampion?.icon ?? SUMMON_ICONS[unit.name] ?? null;
+      return icon ? [{ name: unit.name, cost: unitChampion?.cost ?? 1, icon }] : [];
+    });
+  const latest = comp.trendData.series.at(-1);
   return {
     slug: comp.slug,
     href: `/${lang}/tierlist/comps/${comp.slug}`,
@@ -49,41 +53,24 @@ function heroCardData(comp: HeroComp & { trend: 'up' | 'down'; trendData: HeroTr
     tier: comp.tier as Tier,
     trend: comp.trend,
     trendData: {
-      avgDelta: comp.trendData.avgDelta,
-      pickDeltaPct: comp.trendData.pickDeltaPct,
       series: comp.trendData.series.map(({ day, avg }) => ({ day, avg })),
     },
+    avgPlacement: latest?.avg ?? null,
+    pickRatePct: typeof latest?.pick === 'number' ? latest.pick * 100 : null,
     carryCost: champion?.cost ?? 1,
     carryIcon: champion?.icon ?? null,
     units,
   };
 }
 
-const SHOWCASE_SLUGS = [
-  'trickshot-k-da-draven-kai-sa-reroll',
-  'locke-aurora',
-  'renegade-qiyana-reroll',
-  'classical-jazz-jhin',
-  'sett',
-  'tibbers-i-can-t-see-the-stage-annie-hero-augment',
-];
 const TIER_ORDER = ['S', 'A', 'B', 'C', 'D', 'X'];
 
 function showcaseComps(): Array<HeroComp & { trend: 'up' | 'down'; trendData: HeroTrendData }> {
-  const bySlug = new Map(comps.map((comp) => [comp.slug, comp]));
-  const picked = SHOWCASE_SLUGS
-    .map((slug) => bySlug.get(slug))
-    .filter((comp): comp is HeroComp & { trend: 'up' | 'down'; trendData: HeroTrendData } => Boolean(comp && hasTrend(comp)));
-  if (picked.length < SHOWCASE_SLUGS.length) {
-    const extra = comps
-      .filter(hasTrend)
-      .filter((comp) => !picked.some((chosen) => chosen.slug === comp.slug))
-      .sort((a, b) =>
-        TIER_ORDER.indexOf(a.tier) - TIER_ORDER.indexOf(b.tier)
-        || Math.abs(b.trendData.avgDelta) - Math.abs(a.trendData.avgDelta));
-    picked.push(...extra.slice(0, SHOWCASE_SLUGS.length - picked.length));
-  }
-  return picked;
+  return comps
+    .filter(hasTrend)
+    .sort((a, b) =>
+      TIER_ORDER.indexOf(a.tier) - TIER_ORDER.indexOf(b.tier)
+      || Math.abs(b.trendData.avgDelta) - Math.abs(a.trendData.avgDelta));
 }
 
 export function HomeHero({ lang }: { lang: Lang }) {
@@ -159,7 +146,13 @@ export function HomeHero({ lang }: { lang: Lang }) {
 
           <HomeHeroCompShowcase
             cards={showcaseCards}
-            labels={{ title: t.heroTrendTitle, up: t.heroTrendUp, down: t.heroTrendDown }}
+            labels={{
+              title: t.heroTrendTitle,
+              up: t.heroTrendUp,
+              down: t.heroTrendDown,
+              avg: t.heroTrendAvg,
+              pick: t.heroTrendPick,
+            }}
           />
         </div>
       </div>

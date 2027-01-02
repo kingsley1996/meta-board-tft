@@ -13,21 +13,16 @@ export type HeroCompCardData = {
   tier: Tier;
   trend: 'up' | 'down';
   trendData: {
-    avgDelta: number;
-    pickDeltaPct: number;
     series: { day: string; avg: number }[];
   } | null;
+  avgPlacement: number | null;
+  pickRatePct: number | null;
   carryCost: number;
   carryIcon: string | null;
   units: { name: string; cost: number; icon: string | null }[];
 };
 
 const VISIBLE_CARDS = 3;
-
-const formatDelta = (value: number) => {
-  const sign = value > 0 ? '+' : value < 0 ? '−' : '';
-  return `${sign}${Math.abs(value).toFixed(2)}`;
-};
 
 function TrendSparkline({ series, color }: { series: { avg: number }[]; color: string }) {
   if (series.length < 2) return null;
@@ -64,7 +59,7 @@ export function HomeHeroCompShowcase({
   labels,
 }: {
   cards: HeroCompCardData[];
-  labels: { title: string; up: string; down: string };
+  labels: { title: string; up: string; down: string; avg: string; pick: string };
 }) {
   const [offset, setOffset] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -85,7 +80,7 @@ export function HomeHeroCompShowcase({
 
   return (
     <div
-      className="relative mx-auto hidden h-[310px] w-full max-w-[400px] flex-col lg:flex"
+      className="relative mx-auto hidden h-[320px] w-full max-w-[440px] flex-col lg:flex"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -107,13 +102,13 @@ export function HomeHeroCompShowcase({
               key={`${offset}-${card.slug}`}
               href={card.href}
               title={card.title}
-              className={`${up ? 'hero-trend-rise' : 'hero-trend-fall'} smooth block w-[min(326px,90%)] ${
+              className={`${up ? 'hero-trend-rise' : 'hero-trend-fall'} smooth block w-[min(380px,92%)] ${
                 slot === 0 ? 'self-start' : slot === 1 ? 'self-end' : 'self-center'
               }`}
               style={{ animationDelay: `${slot * 130}ms` }}
             >
               <div
-                className="flex h-[54px] items-center gap-2 rounded-xl border border-line/85 bg-panel/90 px-2.5 shadow-[0_10px_26px_rgba(0,0,0,0.35)] backdrop-blur-md"
+                className="flex h-[72px] items-center gap-2 rounded-xl border border-line/85 bg-panel/90 px-2.5 shadow-[0_10px_26px_rgba(0,0,0,0.35)] backdrop-blur-md"
                 style={{ borderColor: `color-mix(in srgb, ${color} 35%, var(--color-line))` }}
               >
                 <span
@@ -122,30 +117,32 @@ export function HomeHeroCompShowcase({
                 >
                   {card.tier}
                 </span>
-                <UnitHex name={card.units[0]?.name ?? card.title} cost={card.carryCost} icon={card.carryIcon} size={28} tip={false} />
+                <UnitHex name={card.title} cost={card.carryCost} icon={card.carryIcon} size={28} tip={false} />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-xs leading-tight font-semibold text-fog">{card.title}</p>
-                  <p className="mt-0.5 truncate text-[8.5px] font-semibold tracking-wide text-mist uppercase">{card.style}</p>
+                  <div className="mt-1 flex items-center gap-0.5">
+                    {card.units.map((unit) => (
+                      <UnitHex key={unit.name} name={unit.name} cost={unit.cost} icon={unit.icon} size={17} tip={false} />
+                    ))}
+                  </div>
+                  <p className="mt-0.5 truncate text-[8.5px] font-semibold tracking-wide text-mist uppercase">
+                    {card.style}
+                    {card.pickRatePct != null ? ` · ${labels.pick} ${card.pickRatePct.toFixed(1)}%` : ''}
+                    {card.avgPlacement != null ? ` · ${labels.avg} ${card.avgPlacement.toFixed(2)}` : ''}
+                  </p>
                 </div>
                 <div className="flex shrink-0 items-center gap-1.5">
                   {card.trendData ? <TrendSparkline series={card.trendData.series} color={trendColor} /> : null}
-                  <div className="flex flex-col items-end gap-0.5">
-                    <span
-                      className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-[9px] leading-none font-bold uppercase"
-                      style={{
-                        color: trendColor,
-                        backgroundColor: up ? 'rgba(105,219,124,0.13)' : 'rgba(255,84,112,0.13)',
-                      }}
-                    >
-                      <span aria-hidden="true">{up ? '▲' : '▼'}</span>
-                      {up ? labels.up : labels.down}
-                    </span>
-                    {card.trendData ? (
-                      <span className="font-mono text-[8.5px] leading-none text-mist">
-                        {formatDelta(card.trendData.avgDelta)}
-                      </span>
-                    ) : null}
-                  </div>
+                  <span
+                    className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-[9px] leading-none font-bold uppercase"
+                    style={{
+                      color: trendColor,
+                      backgroundColor: up ? 'rgba(105,219,124,0.13)' : 'rgba(255,84,112,0.13)',
+                    }}
+                  >
+                    <span aria-hidden="true">{up ? '▲' : '▼'}</span>
+                    {up ? labels.up : labels.down}
+                  </span>
                 </div>
               </div>
             </Link>
