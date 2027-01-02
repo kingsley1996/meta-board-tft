@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T05:19:41.676Z",
+  "generatedAt": "2027-01-02T08:19:11.647Z",
   "set": 19,
   "patch": "19.2",
   "sources": [
@@ -26,7 +26,7 @@
   "seedSimilar": 0.6,
   "measureSimilar": 0.5,
   "overlaySimilar": 0.6,
-  "total": 12,
+  "total": 11,
   "candidates": [
     {
       "title": "Beach Pop Graves Aurora",
@@ -36,6 +36,7 @@
       "style": "Fast 8",
       "difficulty": 2,
       "trend": null,
+      "trendData": null,
       "playstyle": "Fast 8 · Graves carry",
       "playstyleVi": null,
       "stats": {
@@ -223,6 +224,7 @@
       "style": "Fast 8",
       "difficulty": 2,
       "trend": null,
+      "trendData": null,
       "playstyle": "Fast 8 · Graves carry",
       "playstyleVi": null,
       "stats": {
@@ -421,6 +423,7 @@
       "style": "Fast 9",
       "difficulty": 3,
       "trend": null,
+      "trendData": null,
       "playstyle": "Fast 9 · Aphelios carry",
       "playstyleVi": null,
       "stats": {
@@ -595,188 +598,6 @@
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
     },
     {
-      "title": "Jazz Vladimir Fast 9",
-      "titleVi": null,
-      "tier": "B",
-      "situational": false,
-      "style": "Fast 9",
-      "difficulty": 3,
-      "trend": "up",
-      "playstyle": "Fast 9 · Vladimir carry",
-      "playstyleVi": null,
-      "stats": {
-        "avg": 4.3464,
-        "games": 46748,
-        "level": 9.03
-      },
-      "statsSource": "datatft",
-      "units": [
-        {
-          "name": "Jax",
-          "row": 3,
-          "col": 1,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "K'Sante",
-          "row": 3,
-          "col": 2,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Bard",
-          "row": 3,
-          "col": 6,
-          "items": [
-            "Morellonomicon",
-            "Void Staff"
-          ],
-          "stars": null
-        },
-        {
-          "name": "Mel",
-          "row": 3,
-          "col": 0,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Thresh",
-          "row": 0,
-          "col": 4,
-          "items": [
-            "Gargoyle Stoneplate",
-            "Spirit Visage",
-            "Crownguard"
-          ],
-          "stars": null
-        },
-        {
-          "name": "Nunu & Willump",
-          "row": 2,
-          "col": 3,
-          "items": [],
-          "stars": null
-        },
-        {
-          "name": "Vi",
-          "row": 2,
-          "col": 5,
-          "items": [
-            "Thief's Gloves"
-          ],
-          "stars": null
-        },
-        {
-          "name": "Vladimir",
-          "row": 3,
-          "col": 5,
-          "items": [
-            "Jeweled Gauntlet",
-            "Spear of Shojin"
-          ],
-          "stars": null
-        },
-        {
-          "name": "Smeech",
-          "row": 2,
-          "col": 6,
-          "items": [],
-          "stars": null
-        }
-      ],
-      "early": [
-        "Kobuko",
-        "Ziggs",
-        "Nasus",
-        "Jax"
-      ],
-      "carry": "Vladimir",
-      "items": [
-        "Jeweled Gauntlet",
-        "Spear of Shojin"
-      ],
-      "augments": [
-        "Late Game Scaling",
-        "Duo Queue",
-        "Level Up!",
-        "Buried Treasures III",
-        "Late Game Specialist",
-        "Invested+",
-        "Upward Mobility",
-        "Staffsmith"
-      ],
-      "augmentTypes": [
-        "ITEMS",
-        "ECON",
-        "COMBAT"
-      ],
-      "alt": [
-        {
-          "name": "Vladimir",
-          "stars": null,
-          "items": [
-            "Dawncore",
-            "Eternal Pact"
-          ]
-        }
-      ],
-      "levelNine": [
-        {
-          "name": "Galio",
-          "stars": null,
-          "items": []
-        },
-        {
-          "name": "Swain",
-          "stars": null,
-          "items": []
-        }
-      ],
-      "tips": "BIS Vlad = 2 mana items + AP (double Shojin is good too). Play Galio until Nunu to unlock Smeech. Flex around Swain / Nasus as your frontline on level 8. Try to get Classical to at least halfway to Thresh by the time you unlock Vlad. End game transfer Bard items to Nunu 2.",
-      "tipsVi": null,
-      "stages": [
-        {
-          "stage": "Stage 2",
-          "text": "Ideally play for win streak around 2* upgraded units. You don't need to have Classical in, but try to get some stacks before Vlad unlock. Heavily priority Vlad items."
-        },
-        {
-          "stage": "Stage 3",
-          "text": "Start playing around some Classical if you can to get stacks. Hold Swain, Nasus, Galio with your Jax as frontline. Any Swiftstriker with Bard."
-        },
-        {
-          "stage": "Stage 4",
-          "text": "Unlock Vlad on 8 and immediately transfer AP items. If healthy, you can sac Stage 4 and push level 9 by 5-1 / 5-2. Aim for around 70+ gold for the rolldown."
-        }
-      ],
-      "cover": null,
-      "sources": [
-        "tftacademy"
-      ],
-      "sourceCount": 1,
-      "variants": [],
-      "links": [
-        {
-          "source": "tftacademy",
-          "name": "Jazz Vladimir Fast 9",
-          "url": null,
-          "tier": "B"
-        }
-      ],
-      "slug": "jazz-vladimir-fast-9",
-      "gaps": [],
-      "score": 0.265,
-      "rescued": null,
-      "overlay": {
-        "slug": "vladimir-classical",
-        "jaccard": 1,
-        "tier": "C"
-      },
-      "reason": "1 nguồn guide, số liệu chưa đủ cứu"
-    },
-    {
       "title": "Jazz Xayah Flex",
       "titleVi": null,
       "tier": "B",
@@ -784,12 +605,13 @@
       "style": "Fast 8",
       "difficulty": 3,
       "trend": null,
+      "trendData": null,
       "playstyle": "Fast 8 · Xayah carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 4.5574,
-        "games": 28315,
-        "level": 8.82
+        "avg": 4.5683,
+        "games": 34121,
+        "level": 8.83
       },
       "statsSource": "datatft",
       "units": [
@@ -961,7 +783,7 @@
       ],
       "slug": "jazz-xayah-flex",
       "gaps": [],
-      "score": 0.224,
+      "score": 0.217,
       "rescued": null,
       "overlay": null,
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
@@ -974,6 +796,7 @@
       "style": "Fast 8",
       "difficulty": 2,
       "trend": null,
+      "trendData": null,
       "playstyle": "Fast 8 · Mel carry",
       "playstyleVi": null,
       "stats": {
@@ -1147,6 +970,7 @@
       "style": "Fast 8",
       "difficulty": 2,
       "trend": null,
+      "trendData": null,
       "playstyle": "Fast 8 · Jhin carry",
       "playstyleVi": null,
       "stats": {
@@ -1282,6 +1106,7 @@
       "style": "Reroll",
       "difficulty": 1,
       "trend": null,
+      "trendData": null,
       "playstyle": "Reroll · Kayn carry",
       "playstyleVi": null,
       "stats": {
@@ -1471,12 +1296,13 @@
       "style": "Reroll",
       "difficulty": 1,
       "trend": null,
+      "trendData": null,
       "playstyle": "Reroll · Draven carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 3.9814,
-        "games": 11264,
-        "level": 7.74
+        "avg": 3.9358,
+        "games": 14558,
+        "level": 7.75
       },
       "statsSource": "datatft",
       "units": [
@@ -1603,7 +1429,7 @@
       "gaps": [
         "augments"
       ],
-      "score": 0.356,
+      "score": 0.376,
       "rescued": null,
       "overlay": null,
       "reason": "thiếu: augments"
@@ -1616,12 +1442,60 @@
       "style": "Reroll",
       "difficulty": 1,
       "trend": "down",
+      "trendData": {
+        "avgDelta": 0.3,
+        "pickDeltaPct": 0,
+        "series": [
+          {
+            "day": "2026-12-26",
+            "count": 814,
+            "avg": 4.89,
+            "pick": 0.0043
+          },
+          {
+            "day": "2026-12-27",
+            "count": 1139,
+            "avg": 4.96,
+            "pick": 0.0041
+          },
+          {
+            "day": "2026-12-28",
+            "count": 1652,
+            "avg": 5.03,
+            "pick": 0.004
+          },
+          {
+            "day": "2026-12-29",
+            "count": 1933,
+            "avg": 5.2,
+            "pick": 0.004
+          },
+          {
+            "day": "2026-12-30",
+            "count": 2008,
+            "avg": 5.21,
+            "pick": 0.004
+          },
+          {
+            "day": "2026-12-31",
+            "count": 1869,
+            "avg": 5.25,
+            "pick": 0.0038
+          },
+          {
+            "day": "2027-01-01",
+            "count": 1919,
+            "avg": 5.2,
+            "pick": 0.0037
+          }
+        ]
+      },
       "playstyle": "Reroll · Bard carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 4.4906,
-        "games": 7014,
-        "level": 7.59
+        "avg": 4.5075,
+        "games": 7413,
+        "level": 7.6
       },
       "statsSource": "datatft",
       "units": [
@@ -1764,7 +1638,7 @@
       ],
       "slug": "amumu-bard-reroll",
       "gaps": [],
-      "score": 0.291,
+      "score": 0.292,
       "rescued": null,
       "overlay": {
         "slug": "bard-swiftstriker",
@@ -1780,12 +1654,60 @@
       "situational": true,
       "style": "Reroll",
       "difficulty": 2,
-      "trend": null,
+      "trend": "down",
+      "trendData": {
+        "avgDelta": 0.12,
+        "pickDeltaPct": 0,
+        "series": [
+          {
+            "day": "2026-12-26",
+            "count": 831,
+            "avg": 4.96,
+            "pick": 0.0044
+          },
+          {
+            "day": "2026-12-27",
+            "count": 1166,
+            "avg": 4.99,
+            "pick": 0.0042
+          },
+          {
+            "day": "2026-12-28",
+            "count": 1900,
+            "avg": 5.02,
+            "pick": 0.0046
+          },
+          {
+            "day": "2026-12-29",
+            "count": 2232,
+            "avg": 5.04,
+            "pick": 0.0046
+          },
+          {
+            "day": "2026-12-30",
+            "count": 2238,
+            "avg": 4.98,
+            "pick": 0.0045
+          },
+          {
+            "day": "2026-12-31",
+            "count": 2263,
+            "avg": 5.11,
+            "pick": 0.0046
+          },
+          {
+            "day": "2027-01-01",
+            "count": 2156,
+            "avg": 5.08,
+            "pick": 0.0041
+          }
+        ]
+      },
       "playstyle": "Reroll · Galio carry",
       "playstyleVi": null,
       "stats": {
-        "avg": 5.01,
-        "games": 6480,
+        "avg": 5.06,
+        "games": 6699,
         "level": 7
       },
       "statsSource": "MetaTFT",
@@ -1949,31 +1871,72 @@
     {
       "title": "Slayer Yasuo Yone",
       "titleVi": null,
-      "tier": "B",
+      "tier": "C",
       "situational": false,
       "style": "Fast 8",
       "difficulty": 3,
-      "trend": null,
+      "trend": "up",
+      "trendData": {
+        "avgDelta": -0.11,
+        "pickDeltaPct": 0.5,
+        "series": [
+          {
+            "day": "2026-12-26",
+            "count": 884,
+            "avg": 4.88,
+            "pick": 0.0047
+          },
+          {
+            "day": "2026-12-27",
+            "count": 1239,
+            "avg": 4.91,
+            "pick": 0.0045
+          },
+          {
+            "day": "2026-12-28",
+            "count": 1811,
+            "avg": 4.84,
+            "pick": 0.0044
+          },
+          {
+            "day": "2026-12-29",
+            "count": 2231,
+            "avg": 4.85,
+            "pick": 0.0046
+          },
+          {
+            "day": "2026-12-30",
+            "count": 4031,
+            "avg": 4.83,
+            "pick": 0.0081
+          },
+          {
+            "day": "2026-12-31",
+            "count": 4823,
+            "avg": 4.76,
+            "pick": 0.0098
+          },
+          {
+            "day": "2027-01-01",
+            "count": 4999,
+            "avg": 4.82,
+            "pick": 0.0096
+          }
+        ]
+      },
       "playstyle": "Fast 8 · Yasuo carry",
       "playstyleVi": null,
       "stats": {
-        "avg": null,
-        "games": 0,
-        "level": null
+        "avg": 4.82,
+        "games": 14329,
+        "level": 8
       },
-      "statsSource": null,
+      "statsSource": "MetaTFT",
       "units": [
-        {
-          "name": "Kayn",
-          "row": 3,
-          "col": 1,
-          "items": [],
-          "stars": null
-        },
         {
           "name": "Yasuo",
           "row": 3,
-          "col": 6,
+          "col": 1,
           "items": [
             "Infinity Edge",
             "Hand Of Justice",
@@ -1982,20 +1945,16 @@
           "stars": null
         },
         {
-          "name": "Yone",
-          "row": 3,
-          "col": 5,
-          "items": [
-            "Bloodthirster",
-            "Titan's Resolve",
-            "Last Whisper"
-          ],
+          "name": "Leona",
+          "row": 1,
+          "col": 6,
+          "items": [],
           "stars": null
         },
         {
           "name": "Garen",
           "row": 0,
-          "col": 4,
+          "col": 5,
           "items": [
             "Sterak's Gage",
             "Crownguard",
@@ -2004,32 +1963,43 @@
           "stars": null
         },
         {
-          "name": "Leona",
+          "name": "Kayn",
           "row": 3,
           "col": 0,
           "items": [],
           "stars": null
         },
         {
-          "name": "Viego",
+          "name": "Yone",
           "row": 3,
           "col": 3,
+          "items": [
+            "Bloodthirster",
+            "Titan's Resolve",
+            "Last Whisper"
+          ],
+          "stars": null
+        },
+        {
+          "name": "Viego",
+          "row": 3,
+          "col": 6,
           "items": [],
           "stars": null
         },
         {
           "name": "K'Sante",
-          "row": 1,
-          "col": 3,
+          "row": 3,
+          "col": 2,
           "items": [],
           "stars": null
         }
       ],
       "early": [
         "Elise",
-        "Kayn",
+        "Katarina",
         "Sett",
-        "Katarina"
+        "Kayn"
       ],
       "carry": "Yasuo",
       "items": [
@@ -2050,22 +2020,39 @@
         "ECON",
         "COMBAT"
       ],
-      "alt": [],
+      "alt": [
+        {
+          "name": "Yasuo",
+          "stars": null,
+          "items": [
+            "Mittens",
+            "Gold Collector"
+          ]
+        },
+        {
+          "name": "Yone",
+          "stars": null,
+          "items": [
+            "Rapid Firecannon",
+            "Fishbones"
+          ]
+        }
+      ],
       "levelNine": [
+        {
+          "name": "Ahri",
+          "stars": null,
+          "items": []
+        },
         {
           "name": "Nidalee",
           "stars": null,
           "items": [
             "Slayer Emblem"
           ]
-        },
-        {
-          "name": "Ahri",
-          "stars": null,
-          "items": []
         }
       ],
-      "tips": "Prioritize Yasuo items > Tank Items > leftover on Yone. Aim for at least 1 combat augment that gives damage or survivability for your melee carries. Late game positioning can turn unwinnable fights to winnable if you can get Yasuo to wrap enemy backline.",
+      "tips": "ONLY FOR POSITIONING GENIUSES. Late game positioning can turn unwinnable fights to winnable if you can get Yasuo to wrap enemy backline / avoid tanks. Prioritize Yasuo items > Tank Items > leftover on Yone. Aim for at least 1 combat augment that gives damage or survivability for your melee carries.",
       "tipsVi": null,
       "stages": [
         {
@@ -2078,7 +2065,7 @@
         },
         {
           "stage": "Stage 4",
-          "text": "Level to 8 and roll for Yasuo and Yone 2 + upgraded frontline. Garen and Leona are most common, but flexible if you hit other upgrades."
+          "text": "Level to 8 and do not stop rolling until Yasuo and Yone 2 + upgraded frontline. Prioritize positioning Yasuo to avoid enemy tanks."
         }
       ],
       "cover": null,
@@ -2092,14 +2079,18 @@
           "source": "tftacademy",
           "name": "Slayer Yasuo Yone",
           "url": null,
-          "tier": "B"
+          "tier": "C"
         }
       ],
       "slug": "slayer-yasuo-yone",
       "gaps": [],
-      "score": 0.325,
+      "score": 0.294,
       "rescued": null,
-      "overlay": null,
+      "overlay": {
+        "slug": "viego-slayer",
+        "jaccard": 0.88,
+        "tier": "C"
+      },
       "reason": "1 nguồn guide, số liệu chưa đủ cứu"
     }
   ]
