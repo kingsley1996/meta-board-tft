@@ -171,7 +171,16 @@ function buildIndex(lang: Lang): Entry[] {
       subtitle: `${comp.tier} · ${comp.style}`,
       icon: championIcon(comp.carry),
       href: `/${lang}/tierlist/comps/${comp.slug}`,
-      terms: normalize([title, comp.title, comp.playstyle, comp.playstyleVi ?? '', ...unitNames.flatMap((name) => [name, unitName(name, lang), ...unitTraitNames(name, lang)])].join(' ')),
+      terms: normalize(
+        [
+          title,
+          comp.title,
+          comp.playstyle,
+          comp.playstyleVi ?? '',
+          ...unitNames.flatMap((name) => [name, unitName(name, lang), ...unitTraitNames(name, lang)]),
+          ...(comp.augments ?? []).flatMap((name) => [name, augmentName(name, lang)]),
+        ].join(' '),
+      ),
     });
   }
 

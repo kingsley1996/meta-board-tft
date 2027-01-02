@@ -77,6 +77,20 @@ test('item searches also link to that item in best-in-slot', () => {
   assert.ok(!search('en', 'B.F. Sword').some((result) => result.kind === 'bestInSlot'), 'components have no best-in-slot page');
 });
 
+test('augment searches also surface comps that take the augment', () => {
+  const en = search('en', 'Trade Sector');
+  assert.ok(en.some((result) => result.kind === 'augment' && result.name === 'Trade Sector'));
+  for (const slug of ['renegade-qiyana-reroll', 'k-da-ahri-akali-kai-sa', 'lulu-ashe-reroll', 'renekton-ashe-jax']) {
+    assert.ok(
+      en.some((result) => result.kind === 'comp' && result.href === `/en/tierlist/comps/${slug}`),
+      `expected comp ${slug} for Trade Sector`,
+    );
+  }
+
+  const vi = search('vi', 'Khu Giao Dịch');
+  assert.ok(vi.some((result) => result.kind === 'comp' && result.href === '/vi/tierlist/comps/renegade-qiyana-reroll'));
+});
+
 test('every tool in the nav registry is searchable', () => {
   for (const tool of tools) {
     for (const lang of ['en', 'vi'] as const) {
