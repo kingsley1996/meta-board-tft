@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { CtaLink, UnitHex, tierColor } from '@/components/ui';
+import { CtaLink } from '@/components/ui';
+import { HomeHeroCompShowcase, type HeroCompCardData } from '@/components/home-hero-comp-showcase';
 import meta from '@tftiq/shared/data/meta.json' with { type: 'json' };
 import tft from '@tftiq/shared/data/tft.json' with { type: 'json' };
 import season from '@tftiq/shared/data/set.json' with { type: 'json' };
@@ -20,73 +21,38 @@ type HeroComp = {
 const championByName = new Map(tft.champions.map((champion) => [champion.name, champion]));
 const comps = meta.comps as HeroComp[];
 
-function HeroCompCard({
-  comp,
-  lang,
-  className,
-  delay,
-}: {
-  comp: HeroComp;
-  lang: Lang;
-  className: string;
-  delay?: string;
-}) {
-  const t = messages[lang].home;
-  const tier = comp.tier as Tier;
+function heroCardData(comp: HeroComp, lang: Lang): HeroCompCardData {
   const champion = championByName.get(comp.carry);
-  const title = lang === 'vi' && comp.titleVi ? comp.titleVi : comp.title;
   const units = comp.units
     .map((unit) => ({ name: unit.name, champion: championByName.get(unit.name) }))
     .filter((unit): unit is { name: string; champion: NonNullable<typeof unit.champion> } => Boolean(unit.champion))
-    .slice(0, 6);
-  const color = tierColor[tier];
+    .slice(0, 6)
+    .map((unit) => ({ name: unit.name, cost: unit.champion.cost, icon: unit.champion.icon ?? null }));
+  return {
+    slug: comp.slug,
+    title: lang === 'vi' && comp.titleVi ? comp.titleVi : comp.title,
+    style: comp.style,
+    tier: comp.tier as Tier,
+    unitsLabel: messages[lang].explorer.units(comp.units.length),
+    carryCost: champion?.cost ?? 1,
+    carryIcon: champion?.icon ?? null,
+    units,
+  };
+}
 
-  return (
-    <div className={`hero-float absolute ${className}`} style={delay ? { animationDelay: delay } : undefined}>
-      <div
-        className="relative overflow-hidden rounded-2xl border p-3 shadow-[0_22px_55px_rgba(0,0,0,0.55)] backdrop-blur-md sm:p-3.5"
-        style={{
-          borderColor: `color-mix(in srgb, ${color} 55%, var(--color-line))`,
-          background: 'linear-gradient(180deg, rgba(21,29,34,0.94) 0%, rgba(13,19,23,0.97) 100%)',
-        }}
-      >
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-px"
-          style={{ background: `linear-gradient(90deg, transparent, ${color}, transparent)` }}
-        />
-        <div className="flex items-center justify-between gap-2">
-          <span
-            className="rounded-md px-1.5 py-0.5 font-display text-[10px] leading-none font-black tracking-wide sm:text-[11px]"
-            style={{ backgroundColor: color, color: '#160b05' }}
-          >
-            {tier} TIER
-          </span>
-          <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: color }} />
-        </div>
-        <div className="mt-2.5 flex min-w-0 items-center gap-2.5 sm:mt-3">
-          <UnitHex name={comp.carry} cost={champion?.cost ?? 1} icon={champion?.icon ?? null} size={40} tip={false} />
-          <div className="min-w-0">
-            <p className="line-clamp-2 font-display text-[13px] leading-tight font-bold text-fog sm:text-sm">{title}</p>
-            <p className="mt-0.5 truncate text-[9px] font-semibold tracking-wide text-mist uppercase sm:text-[10px]">
-              {comp.style} · {messages[lang].explorer.units(comp.units.length)}
-            </p>
-          </div>
-        </div>
-        <div className="mt-2.5 flex flex-nowrap items-center gap-1 overflow-hidden border-t border-line/60 pt-2 sm:mt-3 sm:gap-1.5">
-          {units.map((unit) => (
-            <UnitHex key={unit.name} name={unit.name} cost={unit.champion.cost} icon={unit.champion.icon} size={22} tip={false} />
-          ))}
-        </div>
-      </div>
-    </div>
-  );
+function pickComp(slug: string, fallbackTier: string): HeroComp {
+  return comps.find((comp) => comp.slug === slug)
+    ?? comps.find((comp) => comp.tier === fallbackTier)
+    ?? comps[0]!;
 }
 
 export function HomeHero({ lang }: { lang: Lang }) {
   const t = messages[lang].home;
-  const featureA = comps.find((comp) => comp.slug === 'jazz-kayle') ?? comps.find((comp) => comp.tier === 'A')!;
-  const featureB = comps.find((comp) => comp.slug === 'classical-jazz-jhin') ?? comps.find((comp) => comp.tier === 'B')!;
+  const showcaseCards = [
+    pickComp('jazz-kayle', 'A'),
+    pickComp('classical-jazz-jhin', 'B'),
+    pickComp('slayer-viego-briar-reroll', 'B'),
+  ].map((comp) => heroCardData(comp, lang));
 
   return (
     <section
@@ -159,19 +125,7 @@ export function HomeHero({ lang }: { lang: Lang }) {
             </div>
           </div>
 
-          <div className="relative mx-auto hidden h-[330px] w-full max-w-[430px] lg:block">
-            <HeroCompCard
-              comp={featureB}
-              lang={lang}
-              className="right-[2%] bottom-[2%] z-10 w-[56%] max-w-[220px] rotate-[2.5deg]"
-              delay="-2.6s"
-            />
-            <HeroCompCard
-              comp={featureA}
-              lang={lang}
-              className="top-[3%] left-[1%] z-20 w-[60%] max-w-[248px] -rotate-[2.5deg]"
-            />
-          </div>
+          <HomeHeroCompShowcase cards={showcaseCards} />
         </div>
       </div>
     </section>

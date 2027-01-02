@@ -509,17 +509,3 @@ body {
 [data-kind-filter='encounter'] :is(li:not([data-kind='encounter']), [data-kind-block]:not(:has([data-kind='encounter']))) {
   display: none;
 }
-
-@keyframes hero-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
-}
-
-.hero-float {
-  animation: hero-float 6s ease-in-out infinite;
-  will-change: transform;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-float { animation: none; will-change: auto; }
-}
