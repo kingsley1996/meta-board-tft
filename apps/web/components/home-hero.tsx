@@ -14,6 +14,7 @@ type HeroComp = {
   titleVi?: string | null;
   tier: string;
   style: string;
+  trend?: 'up' | 'down' | null;
   carry: string;
   units: { name: string }[];
 };
@@ -26,14 +27,14 @@ function heroCardData(comp: HeroComp, lang: Lang): HeroCompCardData {
   const units = comp.units
     .map((unit) => ({ name: unit.name, champion: championByName.get(unit.name) }))
     .filter((unit): unit is { name: string; champion: NonNullable<typeof unit.champion> } => Boolean(unit.champion))
-    .slice(0, 6)
+    .slice(0, 1)
     .map((unit) => ({ name: unit.name, cost: unit.champion.cost, icon: unit.champion.icon ?? null }));
   return {
     slug: comp.slug,
     title: lang === 'vi' && comp.titleVi ? comp.titleVi : comp.title,
     style: comp.style,
     tier: comp.tier as Tier,
-    unitsLabel: messages[lang].explorer.units(comp.units.length),
+    trend: comp.trend === 'down' ? 'down' : 'up',
     carryCost: champion?.cost ?? 1,
     carryIcon: champion?.icon ?? null,
     units,
@@ -49,11 +50,12 @@ function pickComp(slug: string, fallbackTier: string): HeroComp {
 export function HomeHero({ lang }: { lang: Lang }) {
   const t = messages[lang].home;
   const showcaseCards = [
-    pickComp('renegade-qiyana-reroll', 'S'),
     pickComp('trickshot-k-da-draven-kai-sa-reroll', 'S'),
-    pickComp('jazz-kayle', 'A'),
+    pickComp('renegade-qiyana-reroll', 'S'),
+    pickComp('pentakill-mordekaiser-nidalee', 'B'),
+    pickComp('locke-aurora', 'A'),
+    pickComp('beach-pop-illbeats-encore-graves', 'B'),
     pickComp('classical-jazz-jhin', 'B'),
-    pickComp('slayer-viego-briar-reroll', 'B'),
   ].map((comp) => heroCardData(comp, lang));
 
   return (
@@ -127,7 +129,10 @@ export function HomeHero({ lang }: { lang: Lang }) {
             </div>
           </div>
 
-          <HomeHeroCompShowcase cards={showcaseCards} rankingLabel={t.heroRankingTitle} />
+          <HomeHeroCompShowcase
+            cards={showcaseCards}
+            labels={{ title: t.heroTrendTitle, up: t.heroTrendUp, down: t.heroTrendDown }}
+          />
         </div>
       </div>
     </section>

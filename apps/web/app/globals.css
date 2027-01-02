@@ -509,3 +509,20 @@ body {
 [data-kind-filter='encounter'] :is(li:not([data-kind='encounter']), [data-kind-block]:not(:has([data-kind='encounter']))) {
   display: none;
 }
+
+@keyframes hero-trend-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hero-trend-fall {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-trend-rise { animation: hero-trend-rise 0.65s cubic-bezier(0.22, 0.8, 0.25, 1) both; }
+.hero-trend-fall { animation: hero-trend-fall 0.65s cubic-bezier(0.22, 0.8, 0.25, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-trend-rise, .hero-trend-fall { animation: none; }
+}
